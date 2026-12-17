@@ -1,0 +1,19 @@
+{
+  "run_id": "identity-hypotheses-core-tests-attempt-01",
+  "status": "failed",
+  "authority": "owner-go developmental engineering",
+  "command": "cargo test --offline -p chimera-core --target-dir D:\\phoenix-targets\\ff-ub-greenfield-ii-chimera-v01",
+  "execution_target": "D:\\phoenix-targets\\ff-ub-greenfield-ii-chimera-v01",
+  "compilation": "passed",
+  "tests": {
+    "total": 15,
+    "passed": 14,
+    "failed": 1,
+    "failed_test": "state::tests::rejects_character_offsets_that_split_utf8",
+    "failure": "The fixture used span bytes [0,2) in 'Zoë'. Offset 2 is a valid UTF-8 boundary, so validation correctly accepted it; the test expected a split-character error.",
+    "new_identity_hypothesis_tests": "all passed"
+  },
+  "diagnosis": "Test fixture defect, not an implementation or model failure. The invalid endpoint is byte offset 3, inside the two-byte encoding of ë.",
+  "preservation": "Attempt retained unchanged; no existing target data deleted or modified.",
+  "qualification": "HOLD"
+}

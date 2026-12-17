@@ -1,0 +1,10 @@
+# FDR-10 · Known Limitations & Scope Boundaries (`KNOWN-LIMITATIONS-V01`)
+
+**Campaign:** `orraenix-foundry-fdr10-v01`  
+**Qualification:** `HOLD` | **Production Cutover:** Deferred to FDR-11
+
+1. **Synthesized FDR-07 & FDR-08 Modules:** Standalone `orraenix-foundry-fdr07*` and `orraenix-foundry-fdr08*` experiment directories were absent on disk. FDR-10 implemented `foundry-context` (Section 6 byte budgets `2 KiB`–`32 KiB`, canonical handles, continuation cursors) and `foundry-archaeology` (experiment/receipt/negative-ledger provenance separating `DocumentedAncestry`, `VerifiedBuildProvenance`, and `InferredSimilarity`) directly inside FDR-10.
+2. **Workbench R02 Wrapper Tool Scope (`52` stdio tools):** `workbench_fdr10_rc.py` wraps `D:\orraenix-workbench-r02\workbench.py` (`38` tools including `orraenix_library_register`) + `14` Foundry tools (`52` total) while leaving `serve-workbench-tunnel.py` (`Liber` + `hall_runtime` = `52` R03 tools) completely untouched to honor tunnel SHA-256 pins until FDR-11 cutover.
+3. **Resident `foundry-host` Embedding Mode:** `FoundryAuthorityEngine` uses `DeterministicEmbedBackend` (256-dim) by default inside the isolated FDR-10 test host so qualification executes reproducibly regardless of GPU pipe availability. Live 768-dim `PlugClient` negotiation remains scheduled for FDR-11 activation alongside `Start-LiveEncoder.ps1`.
+4. **Desktop Candidate Interactive Visual Session:** The R10 desktop candidate (`C:\code land\orraenix-r10-fdr10-rc`) compiles cleanly against GPUI 0.2.2 and passes Rust shell unit tests, but an interactive human GUI click-through on screen was not executed by this headless agent (live PID `35476` R08 desktop remained untouched).
+5. **Read-Only Source Inspection & Bounded Population:** Default `foundry-host` dev admission caps files per repository (`140` default, `60` in fast qualification) so cold startup stays interactive without scanning binary build directories or `.git` objects. Full 63-root warm scaling belongs to FDR-11 cutover.

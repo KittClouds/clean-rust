@@ -1,0 +1,18 @@
+CODEX CONTINUITATIS · The Book of Continued Validity · First edition, 2026-12-13. THIST independent Notebook volume, domain_shared, working/HOLD. Separate from Liber Computationis; no new native book namespace asserted. Purpose: thematic inventory of transplantable mathematics, experimental computational organs, negative results, custody and open obligations. 42 catalog entries across six technical chapters; ten grouped failure lessons in VII. Counts refer to entries, not 42 independently validated implementations. GF01 observatory and GF02–GF05 documentary native evidence; GF06 R05 three scientist reference passes, pending native terminal evidence. T=mathematical contract under assumptions; N=reported native campaign evidence, documentary not independently replayed; R=scientist executable reference; P=proposal/open; X=negative. No production qualification or deployment. Chapters pinned at first edition:
+1. Anatomy of a Representation (F01–F06)
+thist-codex-continuity-v01-01-foundations@r-orraenix-cbbdbe0f7f944cd6df690931dd54983caffdeb80167dd025ea613b566d5519b1
+2. Frames, Transport and Numerical Survival (T01–T07)
+thist-codex-continuity-v01-02-transport@r-orraenix-15323db26c66dc4ca982b132c84cceb10fe6fba2665779747b5dd244dcd04d0f
+3. Order Without Invented Authority (O01–O05)
+thist-codex-continuity-v01-03-order@r-orraenix-eab8a00b01469b482de6de78fc873b3b8cd27c163468d0947bb9ef2bfa0aaf95
+4. Multiple Realities and Compatible Frames (A01–A10)
+thist-codex-continuity-v01-04-atlas@r-orraenix-56a4739ea4305432fbdfbff36983c3e9caed8167250cee1ab393f94f6ff7f8f0
+5. Warped Geometry and the Independent Verifier (W01–W07)
+thist-codex-continuity-v01-05-warp@r-orraenix-4bc0d34fe000295b4ed4ad169c055b529b85ac6f8cb451320a4f3cdafb24eedc
+6. The Geometry of Continued Validity (V01–V07)
+thist-codex-continuity-v01-06-validity@r-orraenix-003f3594398977813abc0250d172a5a2e7e4e91e97eff94203671e82386f85a8
+7. Anatomy of Failure and Open Frontiers (N01–N10)
+thist-codex-continuity-v01-07-failures@r-orraenix-186ff047f0f28506a3a3c99e50378c2a94b3b35a2532e629d9e7d4539aa78526
+Curatorial policy: organize by responsibility rather than camp; preserve mathematical assumptions, source locators, strongest evidence, counterexamples, transfer suggestions and remaining obligations. Distinguish known prior art from lab adaptations. Add revisions/errata without rewriting original evidence. Do not promote based on discussion alone. First Breath remains infrastructure. Highest priority transplant candidates for independent evaluation: relative path compiler, exact order recognizer/guards, landmark bounds, exact reflection aligner, weak-duality witness verifier, stale lower-bound transport and query immunity (last three R05 reference only). Next edition: ingest actual GF06 terminal results, crosswalk native source symbols/manifests, test small independent organ extractions only under separate execution authority; retain unsuccessful organs. R06 remains deferred. Standing rescue and completion contracts apply. This index is inventory, not execution authority.
+
+GF06 provisional addendum (2026-12-13): thist-tr01-gf06-scientist-preliminary-review-v01@r-orraenix-12c08b81744cdae53d07541443bd2784ef22833b0ad4149a24234ed96647a9ed. Owner-supplied terminal handoff received; seven Library records reported, not independently retrieved. New independent-well minimum decomposition (T), reported native fast verifier, query-immunity baseline, sequential skipped-reader repair, cache front build, actual TQ4 negative result (N provisional). Do not revise original chapter evidence statuses until terminal documentary crosswalk. Native source/manifest and timing denominator reconciliation outstanding. HOLD, no successor execution.

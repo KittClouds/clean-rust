@@ -1,0 +1,32 @@
+[package]
+name = "pharos-confluence"
+description = "PH-05 Confluence: native cross-organ computational cooperation across GENESIS, Pharos, Graph, First Breath, and BC1."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pharos-lexicon = { path = "../pharos-lexicon" }
+dragonfly-alex = { path = "../../../../../rust/dragonfly/crates/dragonfly-alex" }
+dragonfly-nfa = { path = "../dragonfly-nfa" }
+dragonfly-lev = { path = "../dragonfly-lev" }
+dragonfly-lev-chrysalis = { path = "../dragonfly-lev-chrysalis" }
+memory-ascent-bc1-03-core = { path = "../../../../memory-ascent-bc1-03-numerical-successor-v01-20261206/workspace/crates/bc1-03-core" }
+memory-ascent-bc1-02 = { path = "../../../../memory-ascent-bc1-02-20261204" }
+memory-ascent-graph = { path = "../../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-graph" }
+genesis-core = { path = "../../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/genesis-core" }
+genesis-graph = { path = "../../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/genesis-graph" }
+genesis-types = { path = "../../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/genesis-types" }
+blake3 = "=1.8.9"
+sha2 = "=0.10.9"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+thiserror = "=2.0.21"
+
+[dev-dependencies]
+tempfile = "=3.24.0"

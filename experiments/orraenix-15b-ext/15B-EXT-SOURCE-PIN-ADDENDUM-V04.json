@@ -1,0 +1,21 @@
+{
+  "schema_version": "15B-EXT-SOURCE-PIN-ADDENDUM-v4",
+  "parent": "15B-EXT-SOURCE-PIN-ADDENDUM-V03.json",
+  "created_before_training_and_score_execution": true,
+  "attempt": "15B-ext-a005",
+  "source_identity": "The pinned WSC file is valid WSC273 data, but its actual schema differs from the tentative option1/option2 mapping. No source bytes changed.",
+  "wsc273": {
+    "repo": "lighteval/winograd_wsc@16a88d0c8bee6f44eee3f255081d70c40f7c1277",
+    "lfs_sha256": "f70b91a16b6125d56092b41e78fc585aa29e83a54fbe03877899a48599dbb6ad",
+    "fields": ["text", "pronoun", "pronoun_loc", "quote", "quote_loc", "options", "label", "source"],
+    "candidate_mapping": "options is a list of two strings; pronoun is the resolved mention text; label is the candidate index",
+    "expected_rows": 273,
+    "operator": "Train-derived Number agreement only; if exactly one option's final token has a known Number set intersecting the pronoun's known Number set, choose it; otherwise abstain. No candidate gender, semantic knowledge, gold antecedent or outcome-driven exception."
+  },
+  "fracas": {
+    "repo": "maximoss/fracas@3292c417483ae925810e49fecefc00fc577dbdde",
+    "path": "fracas_in_english_and_french.tsv",
+    "mapping": "Use English original premises/hypothesis fields only; 346 unique IDs; source labels remain as stored; undefined/qualified labels are abstentions in exact-identity scoring."
+  },
+  "status": "source schema correction only; no output scores inspected"
+}

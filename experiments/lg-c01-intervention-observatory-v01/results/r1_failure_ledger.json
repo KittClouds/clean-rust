@@ -1,0 +1,67 @@
+[
+  {
+    "entry_id": "LG-C01-R1-NOTE-001",
+    "camp": "C01-01a-R1",
+    "attempt": "a002",
+    "severity": "resolved_repairs",
+    "summary": "Repairs FAIL-002 (LACUNA), FAIL-003 (noise_tag grouping), FAIL-004 (switching ablations), and FAIL-005 (adaptive quiet coord) verified.",
+    "comparison_vs_a001": {
+      "fail002_d64_multi_law_eta000_acc": {
+        "a001": 0.7507,
+        "a002": 1.0
+      },
+      "fail003_crn_ind_separated": true,
+      "fail004_d256_dense_med_calls": {
+        "a001_orig_fallback": 1818240,
+        "a002_orig_fallback": 685312,
+        "a002_shallow_tripwire": 508416,
+        "a002_cost_aware": 565760
+      },
+      "fail005_d256_parity_eta015_coord_exact_support": {
+        "a001_fixed256": "0/15",
+        "a002_adaptive": "15/15"
+      }
+    }
+  },
+  {
+    "entry_id": "LG-C01-R1-LIMIT-001",
+    "camp": "C01-01a-R1",
+    "attempt": "a002",
+    "severity": "expected_snr_boundary",
+    "summary": "On d64_multi_law_signed_eta015 (influence 0.5, noisy excess 0.1225 vs m=0.11), SCINTILLA-01-R1 leaves groups UNRESOLVED instead of guessing.",
+    "metrics": {
+      "method": "R3_SCINTILLA_R1_COST_AWARE",
+      "noise_tag": "R3_IND_NOISE",
+      "regime": "R3",
+      "n_trials": 20,
+      "exact_support_count": 0,
+      "exact_support_rate": 0.0,
+      "exact_support_ci95": [
+        0.0,
+        0.16113
+      ],
+      "exact_law_count": 0,
+      "exact_law_rate": 0.0,
+      "accepted_law_count": 0,
+      "fwer_false_world_count": 0,
+      "fwer_rate": 0.0,
+      "fwer_zero_fail_ucb95": 0.13911,
+      "total_false_positive_coords": 0,
+      "unresolved_trial_count": 20,
+      "mean_unresolved_coords": 60.8,
+      "mean_precision": 0.1,
+      "mean_recall": 0.03333,
+      "mean_held_out_acc": null,
+      "median_oracle_calls": 35328,
+      "mean_oracle_calls": 40576.0,
+      "median_state_copies": 16896,
+      "median_variables_actuated": 164024,
+      "median_random_bits": 1507328,
+      "mean_cpu_ms": 80.469,
+      "mean_wall_ms": 81.096,
+      "statuses": {
+        "UNRESOLVED_AMBIGUOUS": 20
+      }
+    }
+  }
+]

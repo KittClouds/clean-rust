@@ -1,0 +1,74 @@
+{
+  "schema": "orraenix.r03.entity_registry_activation/v2",
+  "status": "active",
+  "activation_date": "2026-12-11",
+  "release": "R03-A003",
+  "live_service": {
+    "tool_count": 43,
+    "host_pid": 39828,
+    "tunnel_pid": 4652,
+    "ner_assets_verified": true,
+    "codex_plugin_installed": true,
+    "codex_bridge_ready": true,
+    "codex_assistant_state": "ready",
+    "healthz_http": 200,
+    "readyz_http": 200,
+    "entrypoint_sha256": "36ceb4891509058b9ffd66ae295bf2653caa692e7b82ffaaa09609deb7c4a551",
+    "rollback_entrypoint_sha256": "a186169b2d4e7a584d9de3d1cbb5e312b2fbda80bb50d45b0ec90ccbf669747c"
+  },
+  "registry": {
+    "path": "C:\\phoenix-data\\phoenix-library-shell-integrated-20261203-r05\\entity-registry-v1.json",
+    "format": "phoenix.native.entity-registry/v1",
+    "revision": 2,
+    "sha256": "d8f8fde2f019a98d34646cd9954015091db2fdf4df4bf08e60d130735ef0c9b7",
+    "entity_count": 86,
+    "eligible_exact_labels": 56,
+    "runtime_domain_allowlist": [
+      "foxglove"
+    ],
+    "content_has_alias_map": false,
+    "content_has_domain_permission_fields": false
+  },
+  "live_source_check": {
+    "source_local_id": "fg-note_5021da7108344c3f",
+    "revision_id": "r-fg-note_5021da7108344c3f-v2",
+    "source_sha256": "26eaa6a3e7892ca7f8a37426c2296e3fa9bbfec031b03a0772746beee741e3c7",
+    "extracted_mentions": 26,
+    "exact_registry_ids": 0,
+    "deterministic_rescues": 0,
+    "stale_digest_refused": true,
+    "stale_revision_refused": true,
+    "other_domain_registry_empty": true
+  },
+  "armd_positive_probe": {
+    "status": "pass",
+    "input": "ephemeral in-memory registry-label probe; no raw text retained",
+    "neural_windows": 1,
+    "deterministic_rescued_labels": 43,
+    "exact_label_to_id_checks": {
+      "Ryan": "18168781270491801398",
+      "Quicksave": "17946469585019512273"
+    },
+    "identity_note": "Ryan and Quicksave are separate registry records; alias equivalence is not represented or asserted."
+  },
+  "hall_of_chronicles": {
+    "domain": "foxglove:chronicles",
+    "note_id": "note_6bcab3862ff14c02",
+    "revision": 1,
+    "content_sha256": "2e208df971effd4ebc11f1f849d87f56c46c17ae89d00771e0e696955973c40f",
+    "readback_verified": true,
+    "series_catalog": "empty; no series/source revision was inferred"
+  },
+  "limitations": [
+    "The current permission-checked Foxglove source contains no exact eligible registry surface, so live source-bound deterministic rescue remains unobserved.",
+    "The source registry has no explicit alias table or domain-level ACL; R03 applies its own Foxglove-only allowlist while preserving source permission and digest checks.",
+    "The Codex plugin is installed and its app-server bridge is ready; this existing assistant session may require refresh to load newly installed plugin tools."
+  ],
+  "source_sha256": {
+    "source/live_instruments.py": "87c4aed77faf75f05a7b9dd9031c39a37eb2c26946c19138ff51bb28b2fdcf9b",
+    "source/serve-workbench-tunnel-r03.py": "36ceb4891509058b9ffd66ae295bf2653caa692e7b82ffaaa09609deb7c4a551",
+    "source/serve-live.json": "4b99e2037f8f27e89233821f73b82025ebed2b9a7d771db09df79fbe6cd56b05",
+    "source/entity-registry-admission.json": "ef72056f9a11ab46f6a5bfb5000a1f93c58e4f1848153c1a33625f66365121e1"
+  },
+  "raw_source_text_retained": false
+}

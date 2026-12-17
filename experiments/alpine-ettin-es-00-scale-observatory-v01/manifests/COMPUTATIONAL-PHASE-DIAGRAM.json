@@ -1,0 +1,516 @@
+{
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "review": "AI-only (single agent); no human adjudication",
+ "timing_class": "provisional (shared desktop host; background workload present, see RESOURCE-PREFLIGHT and journal)",
+ "schema": "es00.phase_diagram/1",
+ "evidence_classes": {
+  "measured": "cites OK cells",
+  "measured_stop": "cites stopped cells (a resource boundary, not a failure)",
+  "analytical": "derived bound",
+  "unobserved": "not executed"
+ },
+ "territories": [
+  {
+   "id": "B-noisefree",
+   "regime": "Fixed-design-dominated",
+   "axes": {
+    "axis": "arity n",
+    "range": "4..128",
+    "eps": 0.0,
+    "K": 3
+   },
+   "cells": [
+    "B:eps0.0:A2_canonical:s0:8",
+    "B:eps0.0:A2_canonical:s0:16",
+    "B:eps0.0:A2_canonical:s0:32",
+    "B:eps0.0:A2_canonical:s0:64",
+    "B:eps0.0:A2_canonical:s0:128"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "A2_canonical"
+   ],
+   "measured_boundary": "none within n<=128 (A2 lowest J at every price for n>=8)",
+   "note": "A2 uses fewer observations than R32 (-1.92 obs at n=128, CI [-1.98,-1.83]) at ~zero planning cost; CA ties A2 on observations at higher cost."
+  },
+  {
+   "id": "D-noisefree",
+   "regime": "Fixed-design-dominated",
+   "axes": {
+    "axis": "pool size",
+    "range": "2^7..2^20",
+    "K": 2,
+    "eps": 0.0
+   },
+   "cells": [
+    "D:A2_canonical:s0:7",
+    "D:A2_canonical:s0:10",
+    "D:A2_canonical:s0:14",
+    "D:A2_canonical:s0:17",
+    "D:A2_canonical:s0:20"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "A2_canonical"
+   ],
+   "measured_boundary": "none within 2^20",
+   "note": "A2 best J at every declared price."
+  },
+  {
+   "id": "B-noisy",
+   "regime": "Search-dominated",
+   "axes": {
+    "axis": "arity n",
+    "range": "16..128",
+    "eps": 0.1,
+    "K": 3
+   },
+   "cells": [
+    "B:eps0.1:R32_random_plus_exact:s0:16",
+    "B:eps0.1:R32_random_plus_exact:s0:64",
+    "B:eps0.1:R32_random_plus_exact:s0:128",
+    "B:eps0.1:CA_coordinate_ascent:s0:16",
+    "B:eps0.1:CA_coordinate_ascent:s0:64",
+    "B:eps0.1:CA_coordinate_ascent:s0:128"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "A1_random (c_o<=1ms)",
+    "R32_random_plus_exact (10-100 ms)",
+    "CA_coordinate_ascent (1 s, n<=64)"
+   ],
+   "measured_boundary": "fixed design collapses under noise already at n=4 (A2 +0.85 obs vs R32); recruiter choice is price-dependent",
+   "note": "False-claim rates (0.017-0.15) are not matched across policies and are not monetised; A2 has the highest (0.117-0.15)."
+  },
+  {
+   "id": "B-noisy-exhaustive",
+   "regime": "Resource-blocked",
+   "axes": {
+    "axis": "arity n",
+    "eps": 0.1,
+    "mechanism": "A4 exhaustive EIG"
+   },
+   "cells": [
+    "B:eps0.1:A4_exact_eig:s0:cap4096:12"
+   ],
+   "evidence_class": "measured_stop",
+   "pareto_mechanisms": [
+    "(none: A4 stopped)"
+   ],
+   "measured_boundary": "A4 last OK n=8 (eps 0.1); n=12 stopped (1536 MiB cap; 300 s deadline at 4096 MiB)",
+   "note": "3^12 = 531,441 explicit candidates per decision."
+  },
+  {
+   "id": "C-unrestricted",
+   "regime": "Factorization-dominated",
+   "axes": {
+    "axis": "|H|",
+    "range": "64..2.1e6",
+    "family": "all maps"
+   },
+   "cells": [
+    "C:unrestricted:eps0.0:3",
+    "C:unrestricted:eps0.0:4",
+    "C:unrestricted:eps0.0:5",
+    "C:unrestricted:eps0.0:6",
+    "C:unrestricted:eps0.0:7",
+    "C:unrestricted:eps0.1:3",
+    "C:unrestricted:eps0.1:4",
+    "C:unrestricted:eps0.1:5",
+    "C:unrestricted:eps0.1:6",
+    "C:unrestricted:eps0.1:7"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "factored posterior (exact)"
+   ],
+   "measured_boundary": "no factorization boundary within 2.1e6 (factored = joint to <=1e-14)",
+   "note": "joint update 0.28 s/obs at H=2.1e6 vs factored 1.3e-4 s; joint ~1 GiB commit."
+  },
+  {
+   "id": "C-permutation",
+   "regime": "Exact-dominated",
+   "axes": {
+    "axis": "|H|",
+    "range": "120..3.6e6",
+    "family": "permutations (joint constraint)"
+   },
+   "cells": [
+    "C:permutation:eps0.0:5",
+    "C:permutation:eps0.0:6",
+    "C:permutation:eps0.0:7",
+    "C:permutation:eps0.0:8",
+    "C:permutation:eps0.0:9",
+    "C:permutation:eps0.0:10",
+    "C:permutation:eps0.1:5",
+    "C:permutation:eps0.1:6",
+    "C:permutation:eps0.1:7",
+    "C:permutation:eps0.1:8",
+    "C:permutation:eps0.1:9",
+    "C:permutation:eps0.1:10"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "explicit joint posterior"
+   ],
+   "measured_boundary": "factored marginals lose exactness under noise at every n (max |diff| up to 0.97); joint feasible to 3.6e6 (~1.7 GiB)",
+   "note": "Beyond n=10 is unobserved territory (ladder design limit), not a measured failure."
+  },
+  {
+   "id": "D-exhaustive",
+   "regime": "Search-dominated",
+   "axes": {
+    "axis": "pool size",
+    "range": "2^17..2^20",
+    "mechanism": "A4 vs CA/R32"
+   },
+   "cells": [
+    "D:A4_exact_eig:s0:17",
+    "D:CA_coordinate_ascent:s0:20",
+    "D:R32_random_plus_exact:s0:20"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "CA_coordinate_ascent",
+    "R32_random_plus_exact"
+   ],
+   "measured_boundary": "A4 last OK 2^17, TIMEOUT at 2^20 (30 tasks)",
+   "note": "candidate scoring dominates A4 expenditure above ~2^14; recruiters remain flat."
+  },
+  {
+   "id": "E-small",
+   "regime": "Exact-dominated",
+   "axes": {
+    "axis": "horizon h x actions A",
+    "range": "A in {4,8}, h<=8; A=16, h<=4"
+   },
+   "cells": [
+    "E:A4:P4:4",
+    "E:A8:P4:8",
+    "E:A16:P4:4"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "P4 memoised exact",
+    "P0/P3 when regret 0"
+   ],
+   "measured_boundary": "P4 exact within 2.3 s up to A16 h4",
+   "note": "P0/P3 regret up to 0.18 (A16 h3) where exact reference exists."
+  },
+  {
+   "id": "E-deep",
+   "regime": "Foresight-limited",
+   "axes": {
+    "axis": "horizon h",
+    "range": "A=16, h>=8"
+   },
+   "cells": [
+    "E:A16:P1:16",
+    "E:A16:P3:16",
+    "E:A16:P0:16"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "P0",
+    "P1",
+    "P3 (regret unknown)"
+   ],
+   "measured_boundary": "exact planners stop between h=4 (OK) and h=8 (P4 TIMEOUT 120 s at 4096 MiB; RESOURCE_STOP at 1024 MiB)",
+   "note": "Bounded planners complete to h=16 but their regret is unknown beyond h=4; they are not labelled exact."
+  },
+  {
+   "id": "E-compiled-A16",
+   "regime": "Resource-blocked",
+   "axes": {
+    "axis": "actions A",
+    "mechanism": "P5 compiled table"
+   },
+   "cells": [
+    "E:A16:P5:1"
+   ],
+   "evidence_class": "measured_stop",
+   "pareto_mechanisms": [
+    "(none)"
+   ],
+   "measured_boundary": "P5 compile completes at A=8 for h<=8; TIMEOUT at A=16 even for h=1",
+   "note": "Compilation enumerates the full canonical belief table."
+  },
+  {
+   "id": "F-C0",
+   "regime": "Factorization-dominated",
+   "axes": {
+    "axis": "components m",
+    "range": "2..64",
+    "territory": "C0 separate budgets"
+   },
+   "cells": [
+    "F:C0:local_C0:2",
+    "F:C0:local_C0:4",
+    "F:C0:local_C0:8",
+    "F:C0:local_C0:16",
+    "F:C0:local_C0:32",
+    "F:C0:local_C0:64"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "independent local planning"
+   ],
+   "measured_boundary": "joint coordination equal-valued and 11x (m=2) -> 18,600x (m=4) slower; joint TIMEOUT at m=8",
+   "note": "Coordination incurs overhead without benefit in the separable territory."
+  },
+  {
+   "id": "F-C1",
+   "regime": "Approximation-favorable",
+   "axes": {
+    "axis": "components m",
+    "range": "2..64",
+    "territory": "C1 shared budget, additive"
+   },
+   "cells": [
+    "F:C1:frontier_shared:B2:2",
+    "F:C1:frontier_shared:B2:4",
+    "F:C1:frontier_shared:B2:8",
+    "F:C1:frontier_shared:B2:16",
+    "F:C1:frontier_shared:B2:32",
+    "F:C1:frontier_shared:B2:64",
+    "F:C1:frontier_shared:B3:2",
+    "F:C1:frontier_shared:B3:4",
+    "F:C1:frontier_shared:B3:8",
+    "F:C1:frontier_shared:B3:16",
+    "F:C1:frontier_shared:B3:32",
+    "F:C1:frontier_shared:B3:64"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "frontier allocation (regret 0 wherever exact reference exists)",
+    "factored exact (m<=32 B2, m<=8 B3)"
+   ],
+   "measured_boundary": "exact references stop at m=64 (B2 factored) and m=16 (B3 factored); joint at m=8",
+   "note": "Frontier allocation is not certified in general; it matched the exact value at every measured point (B2 m<=32, B3 m<=8)."
+  },
+  {
+   "id": "F-C1xC2",
+   "regime": "Approximation-favorable",
+   "axes": {
+    "axis": "components m",
+    "territory": "shared budget, multiplicative (hybrid)"
+   },
+   "cells": [
+    "F:C1xC2:frontier_shared:B2:2",
+    "F:C1xC2:frontier_shared:B2:4",
+    "F:C1xC2:frontier_shared:B2:8",
+    "F:C1xC2:frontier_shared:B2:16",
+    "F:C1xC2:frontier_shared:B2:32",
+    "F:C1xC2:frontier_shared:B2:64"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "frontier allocation"
+   ],
+   "measured_boundary": "factored exact reference to m=32 (B2) / m=8 (B3)",
+   "note": "AE-04R's corrected hybrid classification of the multiplicative territory is retained; here frontier allocation matched exact on every measured point."
+  },
+  {
+   "id": "F-bounds",
+   "regime": "Unresolved",
+   "axes": {
+    "axis": "components m",
+    "mechanism": "Lagrangian relaxation bound"
+   },
+   "cells": [
+    "F:C1:lagrangian_shared:B2:2",
+    "F:C1:lagrangian_shared:B2:4",
+    "F:C1:lagrangian_shared:B2:8",
+    "F:C1:lagrangian_shared:B2:16",
+    "F:C1:lagrangian_shared:B2:32",
+    "F:C1:lagrangian_shared:B2:64"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "Lagrangian (valid, 0 false certificates)"
+   ],
+   "measured_boundary": "bound gap <= 0.1 but bound cost 4-73 s vs frontier 0.01-0.33 s",
+   "note": "Valid bound, not economically beneficial as a stopping rule in the measured range because the incumbent was already exact."
+  },
+  {
+   "id": "G-coupling",
+   "regime": "Unresolved",
+   "axes": {
+    "axis": "coupling geometry",
+    "m": "2..8"
+   },
+   "cells": [
+    "G:independent:8",
+    "G:pairs:8",
+    "G:chain:8",
+    "G:star:8",
+    "G:cycle:8",
+    "G:dense:8"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "explicit joint (exact)",
+    "factored where regret 0"
+   ],
+   "measured_boundary": "exact cost tracks m (Spearman 0.97) not geometry; factored regret depends on geometry non-monotonically (chain 0.61, pairs 0.40, cycle 0.28, star/dense 0)",
+   "note": "Geometry predicts approximation adequacy, not exact cost, for this mechanism."
+  },
+  {
+   "id": "H-reuse",
+   "regime": "Reuse-dominated",
+   "axes": {
+    "axis": "inventory R",
+    "range": "16..16384",
+    "query_mix": "30/30/30/10 repeat/relabel/fresh/invalid"
+   },
+   "cells": [
+    "H:inventory:16",
+    "H:inventory:64",
+    "H:inventory:256",
+    "H:inventory:1024",
+    "H:inventory:4096",
+    "H:inventory:cap4096:16384"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "ordinary memo",
+    "canonical memo (marginal)"
+   ],
+   "measured_boundary": "ordinary memo beats cold at every R; canonical beats ordinary on stream total by 0.8-1.6 s / 2000 queries after paying 1.1-1.9 ms canonicalisation per lookup",
+   "note": "Amortisation is query-mix dependent; build cost equals R cold solves (ordinary 137 s at R=16384)."
+  },
+  {
+   "id": "H-maintenance",
+   "regime": "Unresolved",
+   "axes": {
+    "axis": "invalidation",
+    "mechanism": "generation bump / restore"
+   },
+   "cells": [
+    "H:inventory:16",
+    "H:inventory:64",
+    "H:inventory:256",
+    "H:inventory:1024",
+    "H:inventory:4096"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "authenticated restore + generation refusal"
+   ],
+   "measured_boundary": "no maintenance-dominated regime observed: restore 0.16-0.78 s per sample of <=64, revalidation 5-26 ms, generation-bumped artifacts refused 100%",
+   "note": "Maintenance-dominated territory not reached within R<=4096 serialised; R=16384 not serialised by design."
+  },
+  {
+   "id": "I-constructive",
+   "regime": "Exact-dominated",
+   "axes": {
+    "axes": "components 1..8, depth 1..32, actions 1..16, budget 1..32"
+   },
+   "cells": [
+    "I:components:8",
+    "I:depth:32",
+    "I:actions:16",
+    "I:budget:32"
+   ],
+   "evidence_class": "measured",
+   "pareto_mechanisms": [
+    "constructive DP (exact by construction)"
+   ],
+   "measured_boundary": "no stop; DP <= 0.12 s everywhere; independent policy-enumeration reference only at m=1 and B<=2 (m=2 enumeration TIMEOUT 120 s)",
+   "note": "Exactness beyond the enumeration-verified points rests on the DP's construction, not on an independent reference."
+  },
+  {
+   "id": "F-joint-large",
+   "regime": "Resource-blocked",
+   "axes": {
+    "axis": "components m",
+    "mechanism": "explicit joint (C0/C1/C1xC2)"
+   },
+   "cells": [
+    "F:C0:joint_C0:8",
+    "F:C1:joint_shared:B2:8",
+    "F:C1xC2:joint_shared:B2:cap4096:8"
+   ],
+   "evidence_class": "measured_stop",
+   "pareto_mechanisms": [
+    "(none)"
+   ],
+   "measured_boundary": "joint last OK m=4; m=8 stops (TIMEOUT 120 s; RESOURCE_STOP at 1024 MiB)",
+   "note": "4^8 = 65,536 joint worlds."
+  },
+  {
+   "id": "unobserved",
+   "regime": "Unresolved",
+   "axes": {
+    "examples": "C n>10 permutations; B n>128; D pool>2^20; F m>64; I m>8; H R>16384"
+   },
+   "cells": [],
+   "evidence_class": "unobserved",
+   "pareto_mechanisms": [],
+   "measured_boundary": "not executed",
+   "note": "Unexecuted territory; no claim."
+  }
+ ],
+ "crossovers": [
+  {
+   "id": "B-noise-fixed-design-to-search",
+   "lower_cell": "B:eps0.0:A2_canonical:s0:4",
+   "upper_cell": "B:eps0.1:A2_canonical:s0:4",
+   "interval": "fixed design dominant at eps 0 vs dominated at eps 0.1 (same n=4): noise level between 0 and 0.1"
+  },
+  {
+   "id": "D-exhaustive-cost-dominates",
+   "lower_cell": "D:A4_exact_eig:s0:14",
+   "upper_cell": "D:A4_exact_eig:s0:17",
+   "interval": "A4 plan time per task exceeds 1 s between pool 2^14 and 2^17"
+  },
+  {
+   "id": "E-exact-foresight",
+   "lower_cell": "E:A16:P4:3",
+   "upper_cell": "E:A16:P4:4",
+   "interval": "P4 latency crosses 1 s between h=3 (0.47 s) and h=4 (2.2 s) at A=16"
+  },
+  {
+   "id": "E-memo-delay",
+   "lower_cell": "E:A16:P2:3",
+   "upper_cell": "E:A16:P2:4",
+   "interval": "unmemoised P2 jumps 0.9 s -> 16.5 s (memo P4 delays this by ~7x)"
+  },
+  {
+   "id": "F-C0-joint",
+   "lower_cell": "F:C0:joint_C0:2",
+   "upper_cell": "F:C0:joint_C0:4",
+   "interval": "coordination penalty grows from 11x to 18,600x between m=2 and m=4"
+  },
+  {
+   "id": "F-factored-exact-B3",
+   "lower_cell": "F:C1:factored_shared:B3:4",
+   "upper_cell": "F:C1:factored_shared:B3:8",
+   "interval": "factored exact crosses 1 s between m=4 (0.7 s) and m=8 (20 s)"
+  },
+  {
+   "id": "H-canonical-hit-gain",
+   "lower_cell": "H:inventory:4096",
+   "upper_cell": "H:inventory:cap4096:16384",
+   "interval": "fresh-query canonical hit rate rises 0.027 -> 0.118"
+  },
+  {
+   "id": "C-joint-update",
+   "lower_cell": "C:unrestricted:eps0.1:6",
+   "upper_cell": "C:unrestricted:eps0.1:7",
+   "interval": "joint update crosses 0.1 s/obs between H=1.2e5 and 2.1e6"
+  }
+ ],
+ "exact_labels": {
+  "P2": "exact",
+  "P4": "exact",
+  "P5": "exact",
+  "P0": "approximate",
+  "P1": "approximate",
+  "P3": "approximate"
+ },
+ "regimes_not_assigned": [
+  "Maintenance-dominated (not observed)"
+ ]
+}

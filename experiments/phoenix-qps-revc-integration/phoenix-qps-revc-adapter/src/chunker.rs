@@ -146,7 +146,11 @@ pub fn chunk_source_document(
 
         // Guarantee strict forward progress even on degenerate 1-char limits
         let final_end = if chosen_end <= start {
-            let first_len = body[start..].chars().next().map(char::len_utf8).unwrap_or(1);
+            let first_len = body[start..]
+                .chars()
+                .next()
+                .map(char::len_utf8)
+                .unwrap_or(1);
             (start + first_len).min(total_bytes)
         } else {
             chosen_end
@@ -203,7 +207,10 @@ mod tests {
         let cfg = ChunkingConfig::default();
         let chunks = chunk_source_document(&doc, cfg, &mut next_id);
 
-        assert!(chunks.len() > 20, "expected monolithic doc to split into chunks");
+        assert!(
+            chunks.len() > 20,
+            "expected monolithic doc to split into chunks"
+        );
         let mut reconstructed = String::new();
         let mut prev_end = 0usize;
         for (i, c) in chunks.iter().enumerate() {
@@ -212,7 +219,10 @@ mod tests {
             assert_eq!(c.provenance.byte_start, prev_end);
             assert!(c.body.len() <= cfg.max_chunk_bytes);
             assert!(count_qps_segments(&c.body) <= cfg.max_chunk_segments);
-            assert_eq!(&body[c.provenance.byte_start..c.provenance.byte_end], c.body);
+            assert_eq!(
+                &body[c.provenance.byte_start..c.provenance.byte_end],
+                c.body
+            );
             reconstructed.push_str(&c.body);
             prev_end = c.provenance.byte_end;
         }

@@ -32,7 +32,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 out_dir: PathBuf::from(arg(&args, 3)?),
                 ..BenchConfig::default()
             };
-            harness::run_bench(Path::new(arg(&args, 1)?), Path::new(arg(&args, 2)?), &config)?;
+            harness::run_bench(
+                Path::new(arg(&args, 1)?),
+                Path::new(arg(&args, 2)?),
+                &config,
+            )?;
             Ok(())
         }
         "resource" => {
@@ -54,7 +58,37 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             )?;
             Ok(())
         }
-        "receipts" => receipts(Path::new(arg(&args, 1)?), Path::new(arg(&args, 2)?), Path::new(arg(&args, 3)?)),
+        "receipts" => receipts(
+            Path::new(arg(&args, 1)?),
+            Path::new(arg(&args, 2)?),
+            Path::new(arg(&args, 3)?),
+        ),
+        "atlas" => {
+            dv00a::atlas::run(
+                Path::new(arg(&args, 1)?),
+                Path::new(arg(&args, 2)?),
+                Path::new(arg(&args, 3)?),
+            )?;
+            Ok(())
+        }
+        "negctl" => {
+            let all_pass = dv00a::negctl::write_receipt(
+                Path::new(arg(&args, 1)?),
+                Path::new(arg(&args, 2)?),
+                Path::new(arg(&args, 3)?),
+            )?;
+            if !all_pass {
+                return Err("a scored negative control failed; receipt preserved".into());
+            }
+            Ok(())
+        }
+        "offset-controls" => {
+            let all_pass = dv00a::offset_controls::write_receipt(Path::new(arg(&args, 1)?))?;
+            if !all_pass {
+                return Err("an independent offset control failed; receipt preserved".into());
+            }
+            Ok(())
+        }
         "debug-fixtures" => debug_fixtures(),
         "bench-child" => {
             let request = ChildRequest {
@@ -74,14 +108,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         _ => {
             eprintln!(
-                "usage: dv00a <doctor|fixtures|inventories|parity|score|bench|resource|replay|receipts|bench-child> ..."
+                "usage: dv00a <doctor|fixtures|inventories|parity|score|bench|resource|replay|receipts|negctl|atlas|bench-child> ..."
             );
             Ok(())
         }
     }
 }
 
-fn arg<'a>(args: &'a [String], index: usize) -> Result<&'a str, String> {
+fn arg(args: &[String], index: usize) -> Result<&str, String> {
     args.get(index)
         .map(String::as_str)
         .ok_or_else(|| format!("missing argument {index}"))
@@ -121,7 +155,6 @@ fn doctor(source: &Path, registry_path: &Path) -> Result<(), Box<dyn std::error:
         build.push(started.elapsed().as_micros());
     }
     build.sort_unstable();
-    let mut stats = dv00a::alex::ScanStats::default();
     let mut scans = Vec::new();
     let mut last = dv00a::alex::ScanStats::default();
     for _ in 0..21 {
@@ -133,7 +166,6 @@ fn doctor(source: &Path, registry_path: &Path) -> Result<(), Box<dyn std::error:
         last = fresh;
     }
     scans.sort_unstable();
-    stats.raw_matches = last.raw_matches;
     println!("alex_surface_count={}", lexicon.surface_count());
     println!("alex_automaton_nodes={}", lexicon.automaton_nodes());
     println!("alex_lexicon_build_median_micros={}", build[3]);
@@ -158,7 +190,10 @@ fn write_fixture_manifest(out: &Path) -> Result<(), Box<dyn std::error::Error>> 
     let manifest = fixtures::manifest(&set);
     std::fs::write(out, manifest.pretty())?;
     println!("fixture_documents={}", set.docs.len());
-    println!("fixture_gold_spans={}", set.docs.iter().map(|d| d.gold.len()).sum::<usize>());
+    println!(
+        "fixture_gold_spans={}",
+        set.docs.iter().map(|d| d.gold.len()).sum::<usize>()
+    );
     println!("fixture_entries={}", set.entries.len());
     println!("fixture_patterns={}", set.patterns.len());
     Ok(())
@@ -195,13 +230,18 @@ fn resource(
 ) -> Result<(), Box<dyn std::error::Error>> {
     let exe = std::env::current_exe()?;
     let bench = json::parse(&std::fs::read_to_string(bench_summary)?)?;
-    let raw_dir = out
-        .parent()
-        .unwrap_or_else(|| Path::new("."))
-        .join("raw");
+    let raw_dir = out.parent().unwrap_or_else(|| Path::new(".")).join("raw");
     std::fs::create_dir_all(&raw_dir)?;
     let mut passes = Vec::new();
-    for (arm, inventory) in [("A0", "REG"), ("A1", "P16"), ("A1", "P64"), ("A1", "P256")] {
+    for (arm, inventory) in [
+        ("A0", "REG"),
+        ("A1", "P16"),
+        ("A1", "P64"),
+        ("A1", "P256"),
+        ("A1_COMBINED", "P16"),
+        ("A1_COMBINED", "P64"),
+        ("A1_COMBINED", "P256"),
+    ] {
         let path = raw_dir.join(format!("alloc-{arm}-{inventory}.jsonl"));
         let status = std::process::Command::new(&exe)
             .arg("bench-child")
@@ -237,13 +277,21 @@ fn resource(
     }
     let report = Json::obj()
         .put("contract", "dv00a.resource-frontier/v1")
-        .put("note", "single allocation pass per arm/inventory; timing passes do not count allocations")
+        .put(
+            "note",
+            "single allocation pass per arm/inventory; timing passes do not count allocations",
+        )
         .put("passes", Json::Arr(passes));
     std::fs::write(out, report.pretty())?;
     Ok(())
 }
 
-fn find_case<'a>(document: &'a Json, arm: &str, inventory: &str, workload: &str) -> Option<&'a Json> {
+fn find_case<'a>(
+    document: &'a Json,
+    arm: &str,
+    inventory: &str,
+    workload: &str,
+) -> Option<&'a Json> {
     document
         .get("cases")
         .and_then(Json::as_arr)?
@@ -255,7 +303,11 @@ fn find_case<'a>(document: &'a Json, arm: &str, inventory: &str, workload: &str)
         })
 }
 
-fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
+fn receipts(
+    source: &Path,
+    registry: &Path,
+    out_dir: &Path,
+) -> Result<(), Box<dyn std::error::Error>> {
     std::fs::create_dir_all(out_dir)?;
     let (bytes, text) = harness::load_source(source)?;
     let registry_bytes = std::fs::read(registry)?;
@@ -264,11 +316,54 @@ fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dy
     let registry_data = harness::load_registry(registry)?;
 
     // SOURCE-FREEZE.json
+    let crate_root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let (src_file_count, src_tree_hash) = hash_tree(&crate_root.join("src"))?;
+    let mut src_file_list = Vec::new();
+    collect_files(
+        &crate_root.join("src"),
+        &crate_root.join("src"),
+        &mut src_file_list,
+    )?;
+    src_file_list.sort();
+    let src_file_hashes: Vec<Json> = src_file_list
+        .iter()
+        .map(|rel| {
+            let full = crate_root.join("src").join(rel);
+            let h = sha256::file_hex(&full).unwrap_or_default();
+            let b = std::fs::metadata(&full).map(|m| m.len()).unwrap_or(0);
+            Json::obj()
+                .put("path", format!("src/{rel}"))
+                .put("bytes", b)
+                .put("sha256", h)
+        })
+        .collect();
+    let cargo_toml_sha = sha256::file_hex(&crate_root.join("Cargo.toml")).unwrap_or_default();
+    let cargo_lock_sha = sha256::file_hex(&crate_root.join("Cargo.lock")).unwrap_or_default();
+    let exe_sha = std::env::current_exe()
+        .ok()
+        .and_then(|p| sha256::file_hex(&p).ok())
+        .unwrap_or_default();
+    let rustc_ver = std::process::Command::new("rustc")
+        .arg("--version")
+        .output()
+        .ok()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .unwrap_or_else(|| "unknown".to_string());
     let source_freeze = Json::obj()
-        .put("contract", "dv00a.source-freeze/v1")
+        .put("contract", "dv00a.source-freeze/v2")
+        .put("execution_contract_id", dv00a::CONTRACT_ID)
+        .put("rustc_version", rustc_ver)
+        .put(
+            "cargo_profile",
+            "release: opt-level=3, lto=thin, codegen-units=1, panic=abort",
+        )
+        .put("executable_sha256", exe_sha)
         .put("source_path", source.display().to_string())
         .put("source_bytes", bytes.len() as u64)
-        .put("source_whitespace_words", text.split_whitespace().count() as u64)
+        .put(
+            "source_whitespace_words",
+            text.split_whitespace().count() as u64,
+        )
         .put("source_sha256", source_sha.clone())
         .put(
             "source_blake3_reported_by_r05_not_recomputed",
@@ -278,7 +373,15 @@ fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dy
         .put("registry_bytes", registry_bytes.len() as u64)
         .put("registry_sha256", registry_sha.clone())
         .put("registry_entities", registry_data.entity_count() as u64)
-        .put("retention", "metadata_only: identities and hashes, not content copies")
+        .put("instrument_src_files", src_file_count)
+        .put("instrument_src_tree_sha256", src_tree_hash)
+        .put("instrument_cargo_toml_sha256", cargo_toml_sha)
+        .put("instrument_cargo_lock_sha256", cargo_lock_sha)
+        .put("instrument_source_files", Json::Arr(src_file_hashes))
+        .put(
+            "retention",
+            "metadata_only: identities and hashes, not content copies",
+        )
         .put(
             "reference_integrity_ok",
             source_sha == dv00a::SOURCE_SHA256
@@ -316,9 +419,8 @@ fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dy
                 .put("tree_sha256", tree_hash),
         );
     }
-    let probe_dir = Path::new(
-        "C:/code land/clean-rust/experiments/phoenix-shortrun-component-probe-20261205",
-    );
+    let probe_dir =
+        Path::new("C:/code land/clean-rust/experiments/phoenix-shortrun-component-probe-20261205");
     let probe_report = probe_dir.join("PHOENIX-SHORTRUN-COMPONENT-REPORT.md");
     let probe_results = probe_dir.join("run-results.json");
     let lexicon = Lexicon::build(&registry_data.entities)?;
@@ -327,7 +429,10 @@ fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dy
     let reference = Json::obj()
         .put("contract", "dv00a.reference-integrity/v1")
         .put("selected_behavioral_reference", "r05_reference (read-only)")
-        .put("implementation_basis", "canonical_rust_native design, independently implemented")
+        .put(
+            "implementation_basis",
+            "standalone clean-room reimplementation of r05_reference behavioral semantics (byte-class AC + LeftmostLongest + SHA-256 fingerprint); canonical_rust_native daachorse/fst/fuzzy architecture inspected and distinguished",
+        )
         .put("alex_implementations", Json::Arr(alex_json))
         .put(
             "r05_report_sha256",
@@ -397,7 +502,10 @@ fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dy
             "fixture_patterns",
             "experimenter-specified bounded grammar, not learned from text",
         )
-        .put("review", "ai_only exploratory evidence; not human-adjudicated")
+        .put(
+            "review",
+            "ai_only exploratory evidence; not human-adjudicated",
+        )
         .put("authority", "proposed_research_only");
     std::fs::write(
         out_dir.join("SUPERVISION-LEDGER.json"),
@@ -425,7 +533,10 @@ fn receipts(source: &Path, registry: &Path, out_dir: &Path) -> Result<(), Box<dy
 
     let mut written = BTreeMap::new();
     written.insert("SOURCE-FREEZE.json", "source and registry identity");
-    written.insert("REFERENCE-INTEGRITY-RECEIPT.json", "three Alex copies and R05 parity");
+    written.insert(
+        "REFERENCE-INTEGRITY-RECEIPT.json",
+        "three Alex copies and R05 parity",
+    );
     written.insert("SUPERVISION-LEDGER.json", "zero model supervision");
     written.insert("POPULATION-MANIFEST.json", "fixtures + P16/P64/P256");
     for (name, purpose) in written {
@@ -487,7 +598,13 @@ fn debug_fixtures() -> Result<(), Box<dyn std::error::Error>> {
     let freq = harness::fixture_freq(&set);
     let pset = dv00a::pattern::PatternSet::compile(set.patterns.clone(), &freq, base.base_len());
     println!("base_len={} patterns={}", base.base_len(), pset.len());
-    for family in ["F01_unicode_decoding", "F03_normalization_collisions", "F10_concentrated_anchor", "F11_common_anchor", "F12_rare_anchor"] {
+    for family in [
+        "F01_unicode_decoding",
+        "F03_normalization_collisions",
+        "F10_concentrated_anchor",
+        "F11_common_anchor",
+        "F12_rare_anchor",
+    ] {
         let doc = set.docs.iter().find(|d| d.family == family).unwrap();
         println!("\n== {family} ==\n{}", doc.text);
         let mut vocab = base.fork();

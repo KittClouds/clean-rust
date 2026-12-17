@@ -36,8 +36,11 @@ use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::PathBuf;
+use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use tokio::io::AsyncWriteExt;
+use tokio::process::Command;
 use url::Url;
 use uuid::Uuid;
 
@@ -60,6 +63,8 @@ pub struct GatewayState {
     pub allowed_hosts: Vec<String>,
     pub owner_pin_sha256: String,
     pub kill_switch: Arc<AtomicBool>,
+    pub orraenix_worker: Option<PathBuf>,
+    pub orraenix_host_config: Option<PathBuf>,
 }
 
 impl GatewayState {
@@ -102,6 +107,8 @@ impl GatewayState {
             allowed_hosts: vec![host],
             owner_pin_sha256: sha256_hex(owner_authorize_pin.trim().as_bytes()),
             kill_switch: Arc::new(AtomicBool::new(false)),
+            orraenix_worker: None,
+            orraenix_host_config: None,
         })
     }
 
@@ -117,6 +124,16 @@ impl GatewayState {
 
     pub fn with_notebook_stores(mut self, stores: MansionStores) -> Self {
         self.notebook_stores = Some(stores);
+        self
+    }
+
+    pub fn with_orraenix_worker(
+        mut self,
+        worker: impl Into<PathBuf>,
+        host_config: impl Into<PathBuf>,
+    ) -> Self {
+        self.orraenix_worker = Some(worker.into());
+        self.orraenix_host_config = Some(host_config.into());
         self
     }
 
@@ -234,10 +251,12 @@ const L0_MCP_PATH: &str = "/mcp/v1";
 const LIBRARY_MCP_PATH: &str = "/mcp/library/v1";
 const NOTEBOOK_MCP_PATH: &str = "/mcp/notebook/v1";
 const FOXGLOVE_MCP_PATH: &str = "/mcp/foxglove/v1";
+const ORRAENIX_MCP_PATH: &str = "/mcp/orraenix/v1";
 const PAGER_MCP_PATH: &str = "/mcp/pager/v1";
 const LIBRARY_METADATA_PATH: &str = "/.well-known/oauth-protected-resource/mcp/library/v1";
 const NOTEBOOK_METADATA_PATH: &str = "/.well-known/oauth-protected-resource/mcp/notebook/v1";
 const FOXGLOVE_METADATA_PATH: &str = "/.well-known/oauth-protected-resource/mcp/foxglove/v1";
+const ORRAENIX_METADATA_PATH: &str = "/.well-known/oauth-protected-resource/mcp/orraenix/v1";
 const PAGER_METADATA_PATH: &str = "/.well-known/oauth-protected-resource/mcp/pager/v1";
 const LIBRARY_NAME: &str = "Kammi Lab Library";
 
@@ -247,6 +266,7 @@ enum McpSurface {
     LibraryOnly,
     Notebook,
     Foxglove,
+    Orraenix,
     Pager,
 }
 
@@ -258,6 +278,8 @@ impl McpSurface {
             Self::Notebook
         } else if path == FOXGLOVE_MCP_PATH {
             Self::Foxglove
+        } else if path == ORRAENIX_MCP_PATH {
+            Self::Orraenix
         } else if path == PAGER_MCP_PATH {
             Self::Pager
         } else {
@@ -278,6 +300,7 @@ fn mcp_bearer_challenge(origin: &str, surface: McpSurface) -> HeaderValue {
             "board:read board:write notebook:read notebook:write",
         ),
         McpSurface::Foxglove => (FOXGLOVE_MCP_PATH, "foxglove:read foxglove:write"),
+        McpSurface::Orraenix => (ORRAENIX_MCP_PATH, "orraenix:read notebook:write"),
         McpSurface::Pager => (PAGER_MCP_PATH, "pager:request pager:read pager:cancel"),
         McpSurface::Full => (L0_MCP_PATH, "board:read board:write"),
     };
@@ -317,6 +340,7 @@ pub fn build_router(state: GatewayState) -> Router {
         .route(LIBRARY_METADATA_PATH, get(protected_resource_meta))
         .route(NOTEBOOK_METADATA_PATH, get(protected_resource_meta))
         .route(FOXGLOVE_METADATA_PATH, get(protected_resource_meta))
+        .route(ORRAENIX_METADATA_PATH, get(protected_resource_meta))
         .route(PAGER_METADATA_PATH, get(protected_resource_meta))
         .route(
             "/.well-known/oauth-authorization-server",
@@ -350,6 +374,12 @@ pub fn build_router(state: GatewayState) -> Router {
         )
         .route(
             FOXGLOVE_MCP_PATH,
+            post(mcp_post_handler)
+                .get(mcp_get_handler)
+                .delete(mcp_delete_handler),
+        )
+        .route(
+            ORRAENIX_MCP_PATH,
             post(mcp_post_handler)
                 .get(mcp_get_handler)
                 .delete(mcp_delete_handler),
@@ -406,10 +436,40 @@ pub fn build_router(state: GatewayState) -> Router {
             "/admin/library/live/watcher",
             post(admin_live_watcher_handler),
         )
-        .route("/admin/library/live/notify", post(admin_live_notify_handler))
+        .route(
+            "/admin/library/live/notify",
+            post(admin_live_notify_handler),
+        )
         .route(
             "/admin/library/live/freshness/{artifact_id}",
             get(admin_live_freshness_handler),
+        )
+        .with_state(state)
+}
+
+/// Isolated OAuth + ORRÆNIX MCP surface for the Gemini pilot. It intentionally does not
+/// register Kammi, Pager, or administrative routes on the ORRÆNIX hostname.
+pub fn build_orraenix_router(state: GatewayState) -> Router {
+    Router::new()
+        .route("/health", get(health_handler))
+        .route(ORRAENIX_METADATA_PATH, get(protected_resource_meta))
+        .route(
+            "/.well-known/oauth-authorization-server",
+            get(auth_server_meta),
+        )
+        .route("/.well-known/openid-configuration", get(auth_server_meta))
+        .route("/oauth/register", post(oauth_register_handler))
+        .route(
+            "/oauth/authorize",
+            get(oauth_authorize_get).post(oauth_authorize_post),
+        )
+        .route("/oauth/token", post(oauth_token_handler))
+        .route("/oauth/revoke", post(oauth_revoke_handler))
+        .route(
+            ORRAENIX_MCP_PATH,
+            post(mcp_post_handler)
+                .get(mcp_get_handler)
+                .delete(mcp_delete_handler),
         )
         .with_state(state)
 }
@@ -470,13 +530,24 @@ async fn protected_resource_meta(
         (
             NOTEBOOK_MCP_PATH,
             "Kammi Lab Workbench (Library, Notebook & Board)",
-            &["board:read", "board:write", "notebook:read", "notebook:write"],
+            &[
+                "board:read",
+                "board:write",
+                "notebook:read",
+                "notebook:write",
+            ],
         )
     } else if uri.path() == FOXGLOVE_METADATA_PATH {
         (
             FOXGLOVE_MCP_PATH,
             "Kammi Foxglove Wing (Creative Continuity)",
             &["foxglove:read", "foxglove:write"],
+        )
+    } else if uri.path() == ORRAENIX_METADATA_PATH {
+        (
+            ORRAENIX_MCP_PATH,
+            "ORRÆNIX Workbench (Library, Notebook, Foxglove & Research)",
+            &["orraenix:read", "notebook:write"],
         )
     } else if uri.path() == PAGER_METADATA_PATH {
         (
@@ -529,6 +600,7 @@ async fn auth_server_meta(State(state): State<GatewayState>, headers: HeaderMap)
                 "board:read", "board:write",
                 "notebook:read", "notebook:write",
                 "foxglove:read", "foxglove:write", "foxglove:sealed",
+                "orraenix:read",
                 "pager:request", "pager:read", "pager:cancel", "pager:worker"
             ],
             "response_types_supported": ["code"],
@@ -666,10 +738,27 @@ async fn oauth_authorize_get(
             .into_response();
     }
 
+    let is_orraenix = scope
+        .split_whitespace()
+        .any(|value| value == "orraenix:read");
+    let page_title = if is_orraenix {
+        "ORRÆNIX Workbench · Gemini Authorization"
+    } else {
+        "Kinetic Kammi Link · Owner OAuth Approval"
+    };
+    let agent_options = if is_orraenix {
+        r#"<option value="orraenix_gemini">ORRÆNIX Workbench (Gemini)</option>"#
+    } else {
+        r#"<option value="scientist_2_gemini">scientist_2_gemini (Scientist 2 · Gemini App)</option>
+    <option value="scientist_1_chatgpt">scientist_1_chatgpt (Scientist 1 · ChatGPT)</option>
+    <option value="writer_foxglove">writer_foxglove (Writer · Foxglove Wing)</option>
+    <option value="owner">owner (Owner · Mansion &amp; Sealed Authority)</option>
+    <option value="l0_readonly_probe">l0_readonly_probe (Read-Only Probe)</option>"#
+    };
     let html = format!(
         r#"<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Kinetic Kammi Link · Owner OAuth Approval</title>
+<head><meta charset="utf-8"><title>{page_title}</title>
 <style>
 body {{ font-family: system-ui, sans-serif; background:#0f1419; color:#e6edf3; max-width:560px; margin:40px auto; padding:20px; }}
 .card {{ background:#161b22; border:1px solid #30363d; border-radius:10px; padding:24px; }}
@@ -679,7 +768,7 @@ button {{ margin-top:20px; padding:10px 18px; border:0; border-radius:6px; backg
 .meta {{ font-size:13px; color:#8b949e; word-break:break-all; }}
 </style></head>
 <body><div class="card">
-<h2>Kinetic Kammi Link · Authorize L0 Client</h2>
+<h2>{page_title}</h2>
 <p class="meta"><strong>Client:</strong> {cname} ({cid})</p>
 <p class="meta"><strong>Redirect URI:</strong> {redir}</p>
 <p class="meta"><strong>Requested Scopes:</strong> {scope}</p>
@@ -692,11 +781,7 @@ button {{ margin-top:20px; padding:10px 18px; border:0; border-radius:6px; backg
   <input type="hidden" name="state" value="{st}">
   <label for="agent_id">Bind Server-Side Agent Identity</label>
   <select id="agent_id" name="agent_id">
-    <option value="scientist_2_gemini">scientist_2_gemini (Scientist 2 · Gemini App)</option>
-    <option value="scientist_1_chatgpt">scientist_1_chatgpt (Scientist 1 · ChatGPT)</option>
-    <option value="writer_foxglove">writer_foxglove (Writer · Foxglove Wing)</option>
-    <option value="owner">owner (Owner · Mansion &amp; Sealed Authority)</option>
-    <option value="l0_readonly_probe">l0_readonly_probe (Read-Only Probe)</option>
+    {agent_options}
   </select>
   <label for="owner_pin">Owner Local Authorization PIN</label>
   <input id="owner_pin" name="owner_pin" type="password" required autocomplete="off" placeholder="Enter PIN from owner_authorize.pin">
@@ -704,6 +789,8 @@ button {{ margin-top:20px; padding:10px 18px; border:0; border-radius:6px; backg
 </form>
 </div></body></html>"#,
         cname = html_escape(&client.client_name),
+        page_title = html_escape(page_title),
+        agent_options = agent_options,
         cid = html_escape(&client.client_id),
         redir = html_escape(&redirect_uri),
         scope = html_escape(&scope),
@@ -1109,6 +1196,14 @@ async fn mcp_post_handler(
         caller.with_transport("streamable_http")
     };
 
+    if surface == McpSurface::Orraenix {
+        let response = dispatch_orraenix_rpc(&state, &caller_with_transport, req).await;
+        if is_notification {
+            return StatusCode::ACCEPTED.into_response();
+        }
+        return (StatusCode::OK, Json(response)).into_response();
+    }
+
     if surface == McpSurface::Pager {
         let response = dispatch_pager_rpc(
             &state.pager,
@@ -1153,6 +1248,189 @@ pub async fn dispatch_l0_rpc(
     dispatch_mcp_rpc_with_hybrid(store, library, None, None, caller, req, McpSurface::Full).await
 }
 
+const ORRAENIX_WRITE_TOOLS: &[&str] = &[
+    "document_publish",
+    "document_patch",
+    "annotation_publish",
+    "working_observation",
+    "lifeboat_create",
+    "lifeboat_update",
+    "lifeboat_checkpoint",
+    "lifeboat_prune",
+    "lifeboat_fork",
+    "lifeboat_merge",
+    "lifeboat_archive",
+    "view_refresh",
+];
+
+const ORRAENIX_EXCLUDED_TOOLS: &[&str] = &[
+    "research_publish",
+    "agent_message",
+    "capability_invoke",
+    "maintenance_tick",
+];
+
+async fn dispatch_orraenix_rpc(
+    state: &GatewayState,
+    caller: &AuthenticatedCaller,
+    req: JsonRpcRequest,
+) -> JsonRpcResponse {
+    if caller.agent_id != "orraenix_gemini" {
+        return JsonRpcResponse::err(req.id, -32003, "ORRÆNIX Gemini identity required");
+    }
+    if !caller.has_scope("orraenix:read") {
+        return JsonRpcResponse::err(req.id, -32003, "ORRÆNIX read grant required");
+    }
+    if req.method == "initialize" {
+        return JsonRpcResponse::ok(
+            req.id,
+            json!({
+                "protocolVersion": "2024-11-05",
+                "capabilities": { "tools": {} },
+                "serverInfo": { "name": "orraenix-workbench-r02", "version": "0.1.0" },
+                "instructions": "ORRÆNIX Workbench. Read admitted Library, Notebook, Foxglove, and Agent Memory records. Write Notebook notes and Lifeboats only."
+            }),
+        );
+    }
+    if matches!(req.method.as_str(), "ping" | "notifications/initialized") {
+        return JsonRpcResponse::ok(req.id, json!({}));
+    }
+    if !matches!(req.method.as_str(), "tools/list" | "tools/call") {
+        return JsonRpcResponse::err(req.id, -32601, "operation unavailable on ORRÆNIX surface");
+    }
+
+    let Some(worker) = state.orraenix_worker.as_ref() else {
+        return JsonRpcResponse::err(req.id, -32000, "ORRÆNIX worker is not configured");
+    };
+    let Some(host_config) = state.orraenix_host_config.as_ref() else {
+        return JsonRpcResponse::err(req.id, -32000, "ORRÆNIX host profile is not configured");
+    };
+
+    let mut params = req.params.clone();
+    if req.method == "tools/call" {
+        let Some(public_name) = params.get("name").and_then(Value::as_str) else {
+            return JsonRpcResponse::err(req.id, -32602, "tool name is required");
+        };
+        let Some(native_name) = public_name.strip_prefix("orraenix_") else {
+            return JsonRpcResponse::err(req.id, -32601, "tool unavailable on ORRÆNIX surface");
+        };
+        if ORRAENIX_EXCLUDED_TOOLS.contains(&native_name) {
+            return JsonRpcResponse::err(req.id, -32601, "tool unavailable on ORRÆNIX surface");
+        }
+        if ORRAENIX_WRITE_TOOLS.contains(&native_name) {
+            if !caller.has_scope("notebook:write") {
+                return JsonRpcResponse::err(req.id, -32003, "Notebook write grant required");
+            }
+            let args = params
+                .get("arguments")
+                .cloned()
+                .unwrap_or_else(|| json!({}));
+            if args.get("domain").and_then(Value::as_str) != Some("notebook") {
+                return JsonRpcResponse::err(
+                    req.id,
+                    -32602,
+                    "writes are restricted to the Notebook domain",
+                );
+            }
+        }
+        params["name"] = Value::String(native_name.to_owned());
+    }
+
+    let input = format!(
+        "{}\n{}\n",
+        json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}),
+        json!({"jsonrpc":"2.0","id":2,"method":req.method,"params":params})
+    );
+    let output = tokio::time::timeout(std::time::Duration::from_secs(20), async {
+        let mut child = Command::new(worker)
+            .arg("serve")
+            .arg(host_config)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .kill_on_drop(true)
+            .spawn()
+            .map_err(|_| "could not start ORRÆNIX worker")?;
+        let mut stdin = child
+            .stdin
+            .take()
+            .ok_or("ORRÆNIX worker stdin unavailable")?;
+        stdin
+            .write_all(input.as_bytes())
+            .await
+            .map_err(|_| "could not send request to ORRÆNIX worker")?;
+        drop(stdin);
+        child
+            .wait_with_output()
+            .await
+            .map_err(|_| "could not read ORRÆNIX worker response")
+    })
+    .await;
+    let output = match output {
+        Ok(Ok(output)) if output.status.success() => output,
+        Ok(Ok(_)) => {
+            return JsonRpcResponse::err(req.id, -32000, "ORRÆNIX worker rejected the request")
+        }
+        Ok(Err(message)) => return JsonRpcResponse::err(req.id, -32000, message),
+        Err(_) => return JsonRpcResponse::err(req.id, -32000, "ORRÆNIX worker timed out"),
+    };
+
+    let response = output.stdout.split(|byte| *byte == b'\n').find_map(|line| {
+        let value: Value = serde_json::from_slice(line).ok()?;
+        (value.get("id") == Some(&json!(2))).then_some(value)
+    });
+    let Some(mut response) = response else {
+        return JsonRpcResponse::err(
+            req.id,
+            -32000,
+            "ORRÆNIX worker returned no complete response",
+        );
+    };
+    if let Some(error) = response.get("error") {
+        return JsonRpcResponse::err(
+            req.id,
+            error.get("code").and_then(Value::as_i64).unwrap_or(-32000),
+            error
+                .get("message")
+                .and_then(Value::as_str)
+                .unwrap_or("ORRÆNIX operation failed"),
+        );
+    }
+    let mut result = response
+        .get_mut("result")
+        .map(Value::take)
+        .unwrap_or_else(|| json!({}));
+    if req.method == "tools/list" {
+        if let Some(tools) = result.get_mut("tools").and_then(Value::as_array_mut) {
+            tools.retain_mut(|tool| {
+                let Some(name) = tool.get("name").and_then(Value::as_str).map(str::to_owned) else { return false; };
+                if ORRAENIX_EXCLUDED_TOOLS.contains(&name.as_str()) { return false; }
+                let write_tool = ORRAENIX_WRITE_TOOLS.contains(&name.as_str());
+                tool["name"] = Value::String(format!("orraenix_{name}"));
+                tool["annotations"] = json!({
+                    "readOnlyHint": !write_tool,
+                    "destructiveHint": matches!(name.as_str(), "document_patch" | "lifeboat_prune" | "lifeboat_merge" | "lifeboat_archive"),
+                    "openWorldHint": false
+                });
+                if write_tool {
+                    if let Some(schema) = tool.get_mut("inputSchema") {
+                        if let Some(properties) = schema.get_mut("properties").and_then(Value::as_object_mut) {
+                        properties.insert("domain".into(), json!({"type":"string","enum":["notebook"]}));
+                        }
+                        if let Some(required) = schema.get_mut("required").and_then(Value::as_array_mut) {
+                            if !required.iter().any(|field| field.as_str() == Some("domain")) {
+                                required.push(Value::String("domain".into()));
+                            }
+                        }
+                    }
+                }
+                true
+            });
+        }
+    }
+    JsonRpcResponse::ok(req.id, result)
+}
+
 fn is_library_surface_tool(name: &str) -> bool {
     matches!(
         name,
@@ -1192,6 +1470,7 @@ fn tool_visible_on_surface(name: &str, surface: McpSurface) -> bool {
                 || name == "board_ping"
                 || (name != "lab_board" && is_notebook_surface_tool(name))
         }
+        McpSurface::Orraenix => false,
         McpSurface::Pager => {
             name == "connector_whoami" || kammi_pager::PAGER_TOOL_NAMES.contains(&name)
         }
@@ -2301,23 +2580,29 @@ fn authenticate_library_admin(
     action: &str,
 ) -> Result<(AuthenticatedCaller, LiveLibrary), Box<Response>> {
     if let Err(msg) = validate_loopback_only_request(headers) {
-        return Err(Box::new((StatusCode::FORBIDDEN, Json(json!({ "error": msg }))).into_response()));
+        return Err(Box::new(
+            (StatusCode::FORBIDDEN, Json(json!({ "error": msg }))).into_response(),
+        ));
     }
     let Ok(tok) = extract_bearer_token(headers) else {
-        return Err(Box::new((
-            StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "unauthorized: library admin bearer token required" })),
-        )
-            .into_response()));
+        return Err(Box::new(
+            (
+                StatusCode::UNAUTHORIZED,
+                Json(json!({ "error": "unauthorized: library admin bearer token required" })),
+            )
+                .into_response(),
+        ));
     };
     let caller = match state.store.authenticate_bearer(&tok) {
         Ok(c) => c,
         Err(e) => {
-            return Err(Box::new((
-                StatusCode::UNAUTHORIZED,
-                Json(json!({ "error": e.to_string() })),
-            )
-                .into_response()))
+            return Err(Box::new(
+                (
+                    StatusCode::UNAUTHORIZED,
+                    Json(json!({ "error": e.to_string() })),
+                )
+                    .into_response(),
+            ))
         }
     };
     if !caller.has_scope(SCOPE_LIBRARY_ADMIN) || caller.connection_id != LIBRARY_ADMIN_CONNECTION_ID
@@ -2328,26 +2613,36 @@ fn authenticate_library_admin(
             false,
             &format!("action={action} missing library:admin or not the local admin connection"),
         );
-        return Err(Box::new((
-            StatusCode::FORBIDDEN,
-            Json(json!({ "error": "forbidden: caller lacks 'library:admin'" })),
-        )
-            .into_response()));
+        return Err(Box::new(
+            (
+                StatusCode::FORBIDDEN,
+                Json(json!({ "error": "forbidden: caller lacks 'library:admin'" })),
+            )
+                .into_response(),
+        ));
     }
     let Some(live) = state.live_library.clone() else {
-        return Err(Box::new((
-            StatusCode::SERVICE_UNAVAILABLE,
-            Json(json!({ "error": "live library maintenance is not enabled on this gateway" })),
-        )
-            .into_response()));
+        return Err(Box::new(
+            (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({ "error": "live library maintenance is not enabled on this gateway" })),
+            )
+                .into_response(),
+        ));
     };
-    let _ = state
-        .store
-        .record_audit("library_live_admin", &caller, true, &format!("action={action}"));
+    let _ = state.store.record_audit(
+        "library_live_admin",
+        &caller,
+        true,
+        &format!("action={action}"),
+    );
     Ok((caller, live))
 }
 
-async fn admin_live_status_handler(State(state): State<GatewayState>, headers: HeaderMap) -> Response {
+async fn admin_live_status_handler(
+    State(state): State<GatewayState>,
+    headers: HeaderMap,
+) -> Response {
     match authenticate_library_admin(&state, &headers, "status") {
         Ok((_, live)) => (StatusCode::OK, Json(live.status())).into_response(),
         Err(resp) => *resp,
@@ -2369,7 +2664,11 @@ fn admin_reason(caller: &AuthenticatedCaller, body: &LiveReasonBody, default: &s
         .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.' | ':'))
         .take(64)
         .collect();
-    format!("admin:{}:{}", caller.connection_id, if reason.is_empty() { default } else { &reason })
+    format!(
+        "admin:{}:{}",
+        caller.connection_id,
+        if reason.is_empty() { default } else { &reason }
+    )
 }
 
 async fn admin_live_reconcile_handler(
@@ -2384,7 +2683,11 @@ async fn admin_live_reconcile_handler(
     let body = body.map(|Json(b)| b).unwrap_or_default();
     let reason = admin_reason(&caller, &body, "manual");
     live.request_reconcile(&reason);
-    (StatusCode::ACCEPTED, Json(json!({ "accepted": true, "trigger": reason }))).into_response()
+    (
+        StatusCode::ACCEPTED,
+        Json(json!({ "accepted": true, "trigger": reason })),
+    )
+        .into_response()
 }
 
 async fn admin_live_refresh_hybrid_handler(
@@ -2399,7 +2702,11 @@ async fn admin_live_refresh_hybrid_handler(
     let body = body.map(|Json(b)| b).unwrap_or_default();
     let reason = admin_reason(&caller, &body, "manual");
     live.request_hybrid_refresh(&reason);
-    (StatusCode::ACCEPTED, Json(json!({ "accepted": true, "trigger": reason }))).into_response()
+    (
+        StatusCode::ACCEPTED,
+        Json(json!({ "accepted": true, "trigger": reason })),
+    )
+        .into_response()
 }
 
 #[derive(Debug, Deserialize)]
@@ -2605,7 +2912,8 @@ mod tests {
             None,
         )
         .unwrap();
-        let mut cfg = kammi_live_library::LiveLibraryConfig::with_defaults(&tmp.path().join("data"));
+        let mut cfg =
+            kammi_live_library::LiveLibraryConfig::with_defaults(&tmp.path().join("data"));
         cfg.debounce = std::time::Duration::from_millis(200);
         cfg.v3_poll_interval = None;
         let live = LiveLibrary::start(lib.clone(), cfg, None).unwrap();
@@ -2623,11 +2931,21 @@ mod tests {
 
         assert_eq!(c.get(&status_url).send().await.unwrap().status(), 401);
         assert_eq!(
-            c.get(&status_url).bearer_auth("tok_reader").send().await.unwrap().status(),
+            c.get(&status_url)
+                .bearer_auth("tok_reader")
+                .send()
+                .await
+                .unwrap()
+                .status(),
             403
         );
         assert_eq!(
-            c.get(&status_url).bearer_auth("tok_rogue_admin_scope").send().await.unwrap().status(),
+            c.get(&status_url)
+                .bearer_auth("tok_rogue_admin_scope")
+                .send()
+                .await
+                .unwrap()
+                .status(),
             403
         );
         assert_eq!(
@@ -2662,7 +2980,14 @@ mod tests {
         assert_eq!(st["schema"], "kammi-live-library.status/v1");
 
         // health exposes a compact, path-free block without authentication
-        let health: Value = c.get(format!("{base}/health")).send().await.unwrap().json().await.unwrap();
+        let health: Value = c
+            .get(format!("{base}/health"))
+            .send()
+            .await
+            .unwrap()
+            .json()
+            .await
+            .unwrap();
         let hl = &health["live_library"];
         assert_eq!(hl["enabled"], true);
         assert!(!hl.to_string().contains(&root.to_string_lossy().to_string()));
@@ -3123,7 +3448,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             camp.join("bad-cred.json"),
-            r#"{"api_key":"sk-proj-1234567890abcdef1234567890abcdef"}"#,
+            r#"{"api_key":"sk-test-fixture-0123456789abcdefghijklmnopqrstuvwxyz"}"#,
         )
         .unwrap();
         std::fs::write(sealed.join("holdout.json"), r#"{"sealed":true}"#).unwrap();
@@ -3534,7 +3859,10 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(s2_inbox["result"]["structuredContent"]["count"], 1);
-        assert_eq!(s2_inbox["result"]["structuredContent"]["messages"][0]["thread_id"], tid);
+        assert_eq!(
+            s2_inbox["result"]["structuredContent"]["messages"][0]["thread_id"],
+            tid
+        );
 
         let s2_read_shared: Value = client
             .post(format!("{base}{NOTEBOOK_MCP_PATH}"))
@@ -3552,7 +3880,10 @@ mod tests {
             .json()
             .await
             .unwrap();
-        assert_eq!(s2_read_shared["result"]["structuredContent"]["entry"]["access_tier"], "domain_shared");
+        assert_eq!(
+            s2_read_shared["result"]["structuredContent"]["entry"]["access_tier"],
+            "domain_shared"
+        );
 
         // lab_board is NOT exposed on /mcp/foxglove/v1
         let fg_board_deny: Value = client

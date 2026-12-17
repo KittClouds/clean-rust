@@ -1,4 +1,6 @@
+pub mod lab_ui;
 pub mod provider;
+pub mod research_graph;
 pub mod session;
 pub mod settings;
 mod settings_ui;
@@ -7,7 +9,12 @@ pub mod ui;
 
 use gpui::{AppContext as _, Entity, ScrollHandle, Task, Window};
 use gpui_component::input::InputState;
-use provider::{spawn_provider_runtime, KammiProviderRuntime};
+use phoenix_kammi_store::{ThreadSearchHit, TypedProposal, VaultPolicy};
+use provider::{
+    spawn_provider_runtime, KammiProviderRuntime, LabArtifactContent, LabBoardMessage,
+    LabDeskSnapshot, LabSearchSnapshot, LabV3RecordSummary,
+};
+use research_graph::ResearchGraphData;
 use session::{KammiSession, MessageState, PendingInsertion};
 use settings::{load_openrouter_key, KammiSettings, ProviderBackend};
 use std::collections::VecDeque;
@@ -43,6 +50,8 @@ pub enum KammiPanel {
     #[default]
     Chat,
     History,
+    Library,
+    Board,
     Settings,
 }
 
@@ -76,6 +85,25 @@ pub struct KammiState {
     pub llama_model_input: Entity<InputState>,
     pub llama_endpoint_input: Entity<InputState>,
     pub system_prompt_input: Entity<InputState>,
+    pub history_search_input: Entity<InputState>,
+    pub library_search_input: Entity<InputState>,
+    pub history_search_hits: Vec<ThreadSearchHit>,
+    pub library_snapshot: Option<LabSearchSnapshot>,
+    pub pain_signals: Vec<LabV3RecordSummary>,
+    pub library_artifact_view: Option<LabArtifactContent>,
+    pub library_status: Option<String>,
+    pub library_loading: bool,
+    pub board_messages: Vec<LabBoardMessage>,
+    pub proposals: Vec<TypedProposal>,
+    pub board_loading: bool,
+    pub graph_view_research: bool,
+    pub research_graph: Option<ResearchGraphData>,
+    pub research_graph_loading: bool,
+    pub selected_research_node_id: Option<u64>,
+    pub active_mansion_domain: String,
+    pub desk_snapshot: Option<LabDeskSnapshot>,
+    pub desk_loading: bool,
+    pub vault_policies: Vec<VaultPolicy>,
     pub session: KammiSession,
     pub history: VecDeque<KammiSession>,
     pub provider: KammiProviderRuntime,
@@ -119,6 +147,13 @@ impl KammiState {
                 .auto_grow(4, 12)
                 .placeholder("Define Kammi's role, voice, boundaries, and working style...")
         });
+        let history_search_input = cx.new(|cx| {
+            InputState::new(window, cx).placeholder("FTS5 search across all Kammi threads...")
+        });
+        let library_search_input = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("Search 8,100+ lab artifacts & V3 research (e.g. bank-07-p0, QPS)...")
+        });
 
         let provider = spawn_provider_runtime()?;
         let has_api_key = load_openrouter_key().ok().flatten().is_some();
@@ -134,6 +169,25 @@ impl KammiState {
             llama_model_input,
             llama_endpoint_input,
             system_prompt_input,
+            history_search_input,
+            library_search_input,
+            history_search_hits: Vec::new(),
+            library_snapshot: None,
+            pain_signals: Vec::new(),
+            library_artifact_view: None,
+            library_status: None,
+            library_loading: false,
+            board_messages: Vec::new(),
+            proposals: Vec::new(),
+            board_loading: false,
+            graph_view_research: false,
+            research_graph: None,
+            research_graph_loading: false,
+            selected_research_node_id: None,
+            active_mansion_domain: "kinetic_kammi".to_string(),
+            desk_snapshot: None,
+            desk_loading: false,
+            vault_policies: Vec::new(),
             session: KammiSession::new(1),
             history: VecDeque::new(),
             provider,
@@ -196,7 +250,6 @@ impl KammiState {
         }
         self.history.retain(|session| session.id != self.session.id);
         self.history.push_front(self.session.clone());
-        self.history.truncate(store::MAX_SESSIONS);
     }
 
     pub fn finish(&mut self, request_id: u64) {

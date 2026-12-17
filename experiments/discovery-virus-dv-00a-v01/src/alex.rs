@@ -13,7 +13,9 @@
 use std::collections::BTreeMap;
 
 use crate::ac::{select_leftmost_longest, AhoCorasick};
-use crate::normalize::{canonicalize, identity_tokens, normalize, source_char_end, starts_upper, strip_possessive};
+use crate::normalize::{
+    canonicalize, identity_tokens, normalize, source_char_end, starts_upper, strip_possessive,
+};
 use crate::sha256;
 
 pub const MAX_ENTRIES: usize = 100_000;
@@ -326,10 +328,9 @@ impl Lexicon {
     pub fn compiled_bytes(&self) -> usize {
         let pattern_bytes: usize = self.patterns.iter().map(|p| p.len()).sum();
         let surface_bytes = self.surfaces.len() * std::mem::size_of::<Surface>();
-        let automaton_bytes = self
-            .matcher
-            .as_ref()
-            .map_or(0, |m| m.node_count() * m.class_count() * 4 + m.node_count() * 8);
+        let automaton_bytes = self.matcher.as_ref().map_or(0, |m| {
+            m.node_count() * m.class_count() * 4 + m.node_count() * 8
+        });
         pattern_bytes + surface_bytes + automaton_bytes
     }
 
@@ -347,11 +348,51 @@ impl Lexicon {
         self.scan_with_stats(text, &mut ScanStats::default())
     }
 
-    pub fn scan_with_stats(&self, text: &str, stats: &mut ScanStats) -> Vec<Hit> {
+    /// Pre-filter whole-word automaton spans before leftmost-longest selection
+    /// and the proper-name capitalization gate. Used only for accessibility
+    /// reporting outside the timed scan path.
+    pub fn raw_boundary_spans(&self, text: &str) -> Vec<(u32, u32)> {
         let Some(matcher) = &self.matcher else {
             return Vec::new();
         };
         let (canon, offsets) = canonicalize(text);
+        let bytes = canon.as_bytes();
+        let mut spans = Vec::new();
+        for m in matcher.find_all(bytes.as_ref()) {
+            let (start, end) = (m.start as usize, m.end as usize);
+            if m.start == m.end || !left_boundary(bytes, start) || !right_boundary(bytes, end) {
+                continue;
+            }
+            let source_start = offsets[start];
+            let source_end = source_char_end(text, offsets[end - 1]);
+            spans.push((source_start, source_end));
+        }
+        spans.sort_unstable();
+        spans.dedup();
+        spans
+    }
+
+    pub fn scan_with_stats(&self, text: &str, stats: &mut ScanStats) -> Vec<Hit> {
+        if self.matcher.is_none() {
+            return Vec::new();
+        }
+        let (canon, offsets) = canonicalize(text);
+        self.scan_canonical(text, &canon, &offsets, stats)
+    }
+
+    /// Scan using a pre-canonicalized stream (`canon`, `offsets`) produced by
+    /// `normalize::canonicalize(text)`. Used by `A1_COMBINED` so canonicalization
+    /// runs once across both lexical matching and tokenization.
+    pub fn scan_canonical(
+        &self,
+        text: &str,
+        canon: &str,
+        offsets: &[u32],
+        stats: &mut ScanStats,
+    ) -> Vec<Hit> {
+        let Some(matcher) = &self.matcher else {
+            return Vec::new();
+        };
         let bytes = canon.as_bytes();
         let raw = matcher.find_all(bytes.as_ref());
         stats.raw_matches = raw.len() as u64;

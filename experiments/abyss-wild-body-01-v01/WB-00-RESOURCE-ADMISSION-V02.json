@@ -1,0 +1,71 @@
+{
+  "schema": "abyss.wild_body.resource_admission.v2",
+  "campaign": "abyss-wild-body-01-v01",
+  "admitted_at": "2026-12-13T08:16:42-05:00",
+  "host": {
+    "os": "Microsoft Windows 11 Pro",
+    "version": "10.0.26300",
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "logical_processors": 16,
+    "physical_memory_bytes": 34239672320,
+    "available_memory_bytes": 11773341696,
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "python": "Python 3.13.15"
+  },
+  "storage_free_bytes": {
+    "C": 157186555904,
+    "D": 249450135552,
+    "G": 245760,
+    "H": 769069056,
+    "I": 6029492224,
+    "J": 771833856
+  },
+  "G_label": "GENIG01M_BUILD; only 245760 bytes available and reserved by another campaign",
+  "build_target": "D:\\abyss-wild-body-target-20261213",
+  "target_reason": "isolated target on D: Elements; G cannot fit a build and is reserved; source/evidence on C:",
+  "bounds": {
+    "max_population_records": 24,
+    "max_total_admitted_payload_bytes": 2097152,
+    "max_single_payload_bytes": 65536,
+    "max_tasks_per_arm": 128,
+    "max_candidate_visits": 10000,
+    "max_auxiliary_state_bytes": 134217728,
+    "max_source_reads": 64,
+    "max_peak_process_tree_working_set_bytes": 1073741824,
+    "max_output_bytes": 67108864,
+    "cargo_jobs": 1,
+    "simultaneous_benchmarks": 1,
+    "max_wall_seconds_per_process": 900,
+    "max_cpu_seconds_per_process_observed": 600,
+    "max_concurrent_processes": 1,
+    "max_build_jobs": 1
+  },
+  "enforcement": {
+    "checked_size_arithmetic": true,
+    "source_read_limit": true,
+    "bounded_batch": true,
+    "sampled_process_tree_gate": true,
+    "sample_interval_ms": 250,
+    "hard_os_memory_cap": false,
+    "repeated_live_database_benchmarks": false,
+    "wall_timeout": "Use bounded runner; terminate at 900 seconds",
+    "cpu_time": "Observed from process tree; no kernel CPU quota"
+  },
+  "initial_admitted_population": {
+    "notebook_records": 24,
+    "record_bytes": 69553,
+    "inheritance_reference_records": 8,
+    "reference_bytes": 30402,
+    "all_local_source_hashes_verified": true
+  },
+  "stop_gates": [
+    "Stop if a source leaves domain_shared or its pinned revision changes",
+    "Stop on missing or corrupt payload hash",
+    "Stop when source list or search coverage is mistaken for a complete census",
+    "Stop if a camp would require unadmitted embeddings, trace logs, binaries or graph traversal",
+    "Stop candidate arm on parity mismatch; independent admitted arms may continue"
+  ],
+  "supersedes": "WB-00-RESOURCE-ADMISSION-V01.json; adds explicit wall/CPU operating budgets before candidate experiments",
+  "status": "ADMITTED_BEFORE_CANDIDATE_EXPERIMENTS"
+}

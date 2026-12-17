@@ -1,0 +1,7 @@
+# Proposed F02 entry contract
+
+F02 may inherit only these scoped successor results after independent review: (1) exact 576-bit binary32 product-grid score arithmetic for dimensions <=768; (2) exact sparse replacement update with sorted, unique, finite edit sets and explicit overflow refusal; (3) the RN32 sufficient guard `delta > 2E(M)` below the exact overflow midpoint, with caller-owned sound margin and magnitude envelopes; (4) endpoint factorization only when the latent historical anchor is explicitly admitted; (5) exact rectangular asynchronous support over independent event increments; (6) dropped-channel L1 remainder; and (7) contract-keyed interval intersection/refusal.
+
+F02 must not inherit the unavailable historical A001/A002 replay, BCI03/Sahasraksha or V-A pins, Living Eye V02, a persistent selector summary, shared producer admission, channel lifecycle/rebase, general top-k proof graph, authenticated receipts, or integrated H0-H5 economics. No production use is implied.
+
+Before broad A003 claims, a successor must implement and independently check producer transition receipts; exact identity, branch, generation and authority binding; persistent rounding-summary construction/invalidation; complete multi-anchor asynchronous relational certificates; channel condensation and rebase; revocation and alternative-anchor recovery; and matched H0-H5 observer outcomes including no-op/deny/fallback controls and complete cost boundaries. Frozen confirmation populations must remain distinct from DEV.

@@ -1,0 +1,35 @@
+{
+  "schema": "abyss.aperture_forge.afe01.negative_result_ledger.v1",
+  "campaign": "abyss-aperture-forge-01-v01",
+  "engineering_pass": "AFE-01",
+  "entries": [
+    {
+      "id": "NEG-01",
+      "finding": "E3 (72.9 us p50) remains 1.516x slower than optimized E2 (48.1 us p50) in warm L3 cache across 12/12 W1 queries, even after a 47.88x speedup over E1.",
+      "mechanism": "4-bit nibble LUT preparation + 256-bit vpshufb aperture scan (~47.6 us) matches E2's entire dense AVX2+FMA exact scan (~48.1 us) on a 96 MB L3 V-Cache CPU.",
+      "status": "MEASURED_ADVERSE_WARM_L3"
+    },
+    {
+      "id": "NEG-02",
+      "finding": "Native TQ4 7-bit u8 quantized LUT (compact.rs contract, E3d2) CAN be given a deterministic worst-case LUT error enclosure, but global max_span/127 quantization inflates radii enough to jump median refined rows from 133.5 (15.4%) to 560.0 (64.7%).",
+      "mechanism": "Shared global scale across 768 dimensions leaves ~0.02-0.05 deterministic LUT slack; resolved by 14-bit dual-u8 pshufb (E3d8) rather than uncertified 7-bit pshufb.",
+      "status": "BOUND_ESTABLISHED_WITH_ADVERSE_SELECTIVITY"
+    },
+    {
+      "id": "NEG-03",
+      "finding": "Original compact.rs native approximate TQ4 scorer (without 14-bit repair or explicit worst-case LUT enclosure) still does not certify exact-real scores on its own.",
+      "status": "PRESERVED_PRIOR_LIMIT"
+    },
+    {
+      "id": "NEG-04",
+      "finding": "Initial AVX2 LUT builder prototype (E3d8 v1) packed 16-bit lanes in-lane with _mm256_packus_epi16(hi_16_perm, hi_16_perm), silently duplicating centroids 0..7 over 8..15 until caught by refined-row sanity check and 10,380-interval containment test.",
+      "mechanism": "Fixed by extracting both 128-bit lanes before _mm_packus_epi16; verified 0 mismatches across 10,380 W1 and 11,264 synthetic intervals.",
+      "status": "FAILED_ATTEMPT_CAUGHT_AND_REPAIRED"
+    },
+    {
+      "id": "NEG-05",
+      "finding": "Cold I/O, physical device traffic, hardware PMU counters, energy, and historical inheritance ZIP remain unavailable in this environment.",
+      "status": "UNAVAILABLE_EVIDENCE"
+    }
+  ]
+}

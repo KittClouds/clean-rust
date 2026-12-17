@@ -1,0 +1,39 @@
+{
+ "schema": "ae03.populations/1",
+ "nature": "synthetic, generated on demand from seeded NumPy generators; no external or protected data",
+ "excluded": [
+  "AE02-CONFIRM (never generated, read or released)",
+  "any AE-03 confirmation population (none materialised)"
+ ],
+ "train": {
+  "edge_scorer": "generator seeds 31001/32001/33001, n in {3,4}",
+  "proposal": "31002/32002/33002",
+  "developmental_v1_v2": "stream seeds drawn from [1e6, 2e6)",
+  "recruitment_gate": "task ids 100000..100599"
+ },
+ "dev_selection": {
+  "scorer_threshold": "seed block 2000",
+  "two_strike_threshold": "seed block 2000",
+  "noisy_inadequacy_threshold": "seeds 2004..2032"
+ },
+ "select": {
+  "scorer_train_arity": "seed block 3000",
+  "developmental_v1": "3000..3006",
+  "acquisition": "3e6 + 1e5*territory + task",
+  "continuity": "3500..3999",
+  "atlas_coherence_selective_risk": "3011..3015"
+ },
+ "stress": {
+  "scorer_held_out_arity": "seed block 4000",
+  "developmental_schedules_v1": "4000 block",
+  "developmental_successor": "4500 block"
+ },
+ "overlap_statement": "Different seeds only. All splits share generators, vocabulary (integers) and function families; they are not independent domains.",
+ "held_out_dimensions": [
+  "arity",
+  "event schedule (successor)",
+  "function family for inadequacy tests"
+ ],
+ "counterfactual_grouping": "bootstrap resamples tasks; all policy arms of a task stay together",
+ "lineage_note": "Seed block 4000 was first used to score v1 developmental models on other schedules; the successor was scored on the 4500 block."
+}

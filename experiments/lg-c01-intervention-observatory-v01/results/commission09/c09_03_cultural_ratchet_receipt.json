@@ -1,0 +1,939 @@
+{
+  "attempt": "a037",
+  "track": "Commission-09 C09-03: Minimum-Cut Cultural Ratchet",
+  "status": "PASS",
+  "dev_suite": {
+    "topology_exact_audit": {
+      "1_tree_P8": {
+        "n_vertices": 8,
+        "n_edges": 7,
+        "cycle_count": 0,
+        "edge_min_cut": 1,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 6
+      },
+      "2_ring_C8": {
+        "n_vertices": 8,
+        "n_edges": 8,
+        "cycle_count": 1,
+        "edge_min_cut": 2,
+        "prov_min_cut": 2,
+        "n_edge_min_cuts": 27
+      },
+      "3_two_K4_bridge": {
+        "n_vertices": 8,
+        "n_edges": 13,
+        "cycle_count": 6,
+        "edge_min_cut": 1,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 1
+      },
+      "4_complete_K8": {
+        "n_vertices": 8,
+        "n_edges": 28,
+        "cycle_count": 21,
+        "edge_min_cut": 7,
+        "prov_min_cut": 7,
+        "n_edge_min_cuts": 7
+      },
+      "5_star_4": {
+        "n_vertices": 4,
+        "n_edges": 3,
+        "cycle_count": 0,
+        "edge_min_cut": 1,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 3
+      },
+      "6_shared_instrument_K4": {
+        "n_vertices": 4,
+        "n_edges": 6,
+        "cycle_count": 3,
+        "edge_min_cut": 3,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 3
+      }
+    },
+    "two_community_coherent_cut_policies": {
+      "1_RANDOM_WITNESS": {
+        "policy": "1_RANDOM_WITNESS",
+        "added_edges": [
+          [
+            1,
+            4
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 10,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "2_CYCLE_COUNT_IMPROVEMENT": {
+        "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+        "added_edges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "final_edge_min_cut": 1,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "3_IMMEDIATE_MIN_CUT_GAIN": {
+        "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+        "added_edges": [
+          [
+            0,
+            5
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 10,
+        "cut_enum_calls": 19,
+        "cpu_s": 0.0
+      },
+      "4_WEAK_CUT_COVERAGE": {
+        "policy": "4_WEAK_CUT_COVERAGE",
+        "added_edges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 5,
+        "cut_enum_calls": 38,
+        "cpu_s": 0.015625
+      },
+      "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+        "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+        "added_edges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 5,
+        "cut_enum_calls": 19,
+        "cpu_s": 0.0
+      },
+      "6_PROVENANCE_AWARE_SELECTION": {
+        "policy": "6_PROVENANCE_AWARE_SELECTION",
+        "added_edges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 5,
+        "cut_enum_calls": 19,
+        "cpu_s": 0.015625
+      }
+    },
+    "four_node_star_plateau_policies": {
+      "star4_b1_plateau": {
+        "1_RANDOM_WITNESS": {
+          "policy": "1_RANDOM_WITNESS",
+          "added_edges": [
+            [
+              1,
+              3
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "2_CYCLE_COUNT_IMPROVEMENT": {
+          "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "3_IMMEDIATE_MIN_CUT_GAIN": {
+          "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 3,
+          "cpu_s": 0.0
+        },
+        "4_WEAK_CUT_COVERAGE": {
+          "policy": "4_WEAK_CUT_COVERAGE",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 6,
+          "cpu_s": 0.0
+        },
+        "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+          "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 3,
+          "cpu_s": 0.0
+        },
+        "6_PROVENANCE_AWARE_SELECTION": {
+          "policy": "6_PROVENANCE_AWARE_SELECTION",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 3,
+          "cpu_s": 0.0
+        }
+      },
+      "star5_b2_lookahead_win": {
+        "1_RANDOM_WITNESS": {
+          "policy": "1_RANDOM_WITNESS",
+          "added_edges": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "2_CYCLE_COUNT_IMPROVEMENT": {
+          "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "3_IMMEDIATE_MIN_CUT_GAIN": {
+          "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 11,
+          "cpu_s": 0.0
+        },
+        "4_WEAK_CUT_COVERAGE": {
+          "policy": "4_WEAK_CUT_COVERAGE",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 22,
+          "cpu_s": 0.0
+        },
+        "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+          "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 15,
+          "cpu_s": 0.0
+        },
+        "6_PROVENANCE_AWARE_SELECTION": {
+          "policy": "6_PROVENANCE_AWARE_SELECTION",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 15,
+          "cpu_s": 0.0
+        }
+      }
+    },
+    "shared_instrument_K4_provenance_policies": {
+      "1_RANDOM_WITNESS": {
+        "policy": "1_RANDOM_WITNESS",
+        "added_edges": [
+          [
+            2,
+            3
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "2_CYCLE_COUNT_IMPROVEMENT": {
+        "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+        "added_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 2,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "3_IMMEDIATE_MIN_CUT_GAIN": {
+        "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+        "added_edges": [],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 3,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "4_WEAK_CUT_COVERAGE": {
+        "policy": "4_WEAK_CUT_COVERAGE",
+        "added_edges": [],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 3,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+        "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+        "added_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 6,
+        "cpu_s": 0.015625
+      },
+      "6_PROVENANCE_AWARE_SELECTION": {
+        "policy": "6_PROVENANCE_AWARE_SELECTION",
+        "added_edges": [
+          [
+            1,
+            3
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 6,
+        "cpu_s": 0.0
+      }
+    },
+    "gauge_ambiguity_preservation": {
+      "zero_anchors": {
+        "n_consistent_assignments": 2,
+        "gauge_ambiguous": true,
+        "unique_recovered": false,
+        "consistent_assignments": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "one_anchor": {
+        "n_consistent_assignments": 1,
+        "gauge_ambiguous": false,
+        "unique_recovered": true,
+        "consistent_assignments": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "cultural_thermal_hazard_grounding_40": {
+      "blind_cultural_melts": 40,
+      "local_r2_validated_melts": 0,
+      "local_r2_rejected_unsafe_tradition": 40
+    }
+  },
+  "confirmation_suite": {
+    "topology_exact_audit": {
+      "1_tree_P8": {
+        "n_vertices": 8,
+        "n_edges": 7,
+        "cycle_count": 0,
+        "edge_min_cut": 1,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 6
+      },
+      "2_ring_C8": {
+        "n_vertices": 8,
+        "n_edges": 8,
+        "cycle_count": 1,
+        "edge_min_cut": 2,
+        "prov_min_cut": 2,
+        "n_edge_min_cuts": 27
+      },
+      "3_two_K4_bridge": {
+        "n_vertices": 8,
+        "n_edges": 13,
+        "cycle_count": 6,
+        "edge_min_cut": 1,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 1
+      },
+      "4_complete_K8": {
+        "n_vertices": 8,
+        "n_edges": 28,
+        "cycle_count": 21,
+        "edge_min_cut": 7,
+        "prov_min_cut": 7,
+        "n_edge_min_cuts": 7
+      },
+      "5_star_4": {
+        "n_vertices": 4,
+        "n_edges": 3,
+        "cycle_count": 0,
+        "edge_min_cut": 1,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 3
+      },
+      "6_shared_instrument_K4": {
+        "n_vertices": 4,
+        "n_edges": 6,
+        "cycle_count": 3,
+        "edge_min_cut": 3,
+        "prov_min_cut": 1,
+        "n_edge_min_cuts": 3
+      }
+    },
+    "two_community_coherent_cut_policies": {
+      "1_RANDOM_WITNESS": {
+        "policy": "1_RANDOM_WITNESS",
+        "added_edges": [
+          [
+            0,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 9,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "2_CYCLE_COUNT_IMPROVEMENT": {
+        "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+        "added_edges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "final_edge_min_cut": 1,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "3_IMMEDIATE_MIN_CUT_GAIN": {
+        "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+        "added_edges": [
+          [
+            0,
+            5
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 10,
+        "cut_enum_calls": 19,
+        "cpu_s": 0.015625
+      },
+      "4_WEAK_CUT_COVERAGE": {
+        "policy": "4_WEAK_CUT_COVERAGE",
+        "added_edges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 5,
+        "cut_enum_calls": 38,
+        "cpu_s": 0.0
+      },
+      "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+        "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+        "added_edges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 5,
+        "cut_enum_calls": 19,
+        "cpu_s": 0.0
+      },
+      "6_PROVENANCE_AWARE_SELECTION": {
+        "policy": "6_PROVENANCE_AWARE_SELECTION",
+        "added_edges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "final_edge_min_cut": 2,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 5,
+        "cut_enum_calls": 19,
+        "cpu_s": 0.015625
+      }
+    },
+    "four_node_star_plateau_policies": {
+      "star4_b1_plateau": {
+        "1_RANDOM_WITNESS": {
+          "policy": "1_RANDOM_WITNESS",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "2_CYCLE_COUNT_IMPROVEMENT": {
+          "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "3_IMMEDIATE_MIN_CUT_GAIN": {
+          "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 3,
+          "cpu_s": 0.0
+        },
+        "4_WEAK_CUT_COVERAGE": {
+          "policy": "4_WEAK_CUT_COVERAGE",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 6,
+          "cpu_s": 0.0
+        },
+        "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+          "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 3,
+          "cpu_s": 0.0
+        },
+        "6_PROVENANCE_AWARE_SELECTION": {
+          "policy": "6_PROVENANCE_AWARE_SELECTION",
+          "added_edges": [
+            [
+              1,
+              2
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 3,
+          "cpu_s": 0.0
+        }
+      },
+      "star5_b2_lookahead_win": {
+        "1_RANDOM_WITNESS": {
+          "policy": "1_RANDOM_WITNESS",
+          "added_edges": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "2_CYCLE_COUNT_IMPROVEMENT": {
+          "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "final_edge_min_cut": 1,
+          "final_prov_min_cut": 1,
+          "final_n_min_cuts": 1,
+          "cut_enum_calls": 0,
+          "cpu_s": 0.0
+        },
+        "3_IMMEDIATE_MIN_CUT_GAIN": {
+          "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 11,
+          "cpu_s": 0.0
+        },
+        "4_WEAK_CUT_COVERAGE": {
+          "policy": "4_WEAK_CUT_COVERAGE",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 22,
+          "cpu_s": 0.0
+        },
+        "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+          "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 15,
+          "cpu_s": 0.0
+        },
+        "6_PROVENANCE_AWARE_SELECTION": {
+          "policy": "6_PROVENANCE_AWARE_SELECTION",
+          "added_edges": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "final_edge_min_cut": 2,
+          "final_prov_min_cut": 2,
+          "final_n_min_cuts": 6,
+          "cut_enum_calls": 15,
+          "cpu_s": 0.0
+        }
+      }
+    },
+    "shared_instrument_K4_provenance_policies": {
+      "1_RANDOM_WITNESS": {
+        "policy": "1_RANDOM_WITNESS",
+        "added_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "2_CYCLE_COUNT_IMPROVEMENT": {
+        "policy": "2_CYCLE_COUNT_IMPROVEMENT",
+        "added_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 2,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "3_IMMEDIATE_MIN_CUT_GAIN": {
+        "policy": "3_IMMEDIATE_MIN_CUT_GAIN",
+        "added_edges": [],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 3,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "4_WEAK_CUT_COVERAGE": {
+        "policy": "4_WEAK_CUT_COVERAGE",
+        "added_edges": [],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 3,
+        "cut_enum_calls": 0,
+        "cpu_s": 0.0
+      },
+      "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD": {
+        "policy": "5_BOUNDED_MULTI_WITNESS_LOOKAHEAD",
+        "added_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 1,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 6,
+        "cpu_s": 0.0
+      },
+      "6_PROVENANCE_AWARE_SELECTION": {
+        "policy": "6_PROVENANCE_AWARE_SELECTION",
+        "added_edges": [
+          [
+            1,
+            3
+          ]
+        ],
+        "final_edge_min_cut": 3,
+        "final_prov_min_cut": 2,
+        "final_n_min_cuts": 1,
+        "cut_enum_calls": 6,
+        "cpu_s": 0.0
+      }
+    },
+    "gauge_ambiguity_preservation": {
+      "zero_anchors": {
+        "n_consistent_assignments": 2,
+        "gauge_ambiguous": true,
+        "unique_recovered": false,
+        "consistent_assignments": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "one_anchor": {
+        "n_consistent_assignments": 1,
+        "gauge_ambiguous": false,
+        "unique_recovered": true,
+        "consistent_assignments": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "cultural_thermal_hazard_grounding_40": {
+      "blind_cultural_melts": 40,
+      "local_r2_validated_melts": 0,
+      "local_r2_rejected_unsafe_tradition": 40
+    }
+  },
+  "resources": {
+    "cpu_seconds": 0.1875,
+    "cpu_core_hours": 5.2e-05,
+    "cap_core_hours": 0.15,
+    "peak_rss_gib": 0.0365,
+    "host_avail_ram_gib": 12.8915
+  },
+  "qualification": "HOLD"
+}

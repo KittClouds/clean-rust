@@ -1,0 +1,10 @@
+# Negative and limiting observations · Identity Resolution v05
+
+- **Preserved v02 model result:** The earlier resolver emitted `SELECTED` for one Acme occurrence from an admitted `located_in(Acme, Paris)` proposal in “Alice works for Acme in Paris.” The proposal's endpoint spans are exact, but the sentence has no explicit same-sentence relation cue tying Acme to Paris. This is an ambiguous attachment, not an established identity truth.
+- **Resolver v03 replay:** The same stored model output now yields `DEFERRED / SAME_SENTENCE_GRAPH_SUPPORT_NOT_TEXT_CORROBORATED`; both Acme IDs remain. No new model inference occurred. This demonstrates a conservative policy change on one saved output, not correctness or generalization.
+- **Synthetic bridge:** Exact endpoint-bound graph evidence across two sentence spans can still select when the candidate-conditioned raw G-reasoner rank agrees. The claim remains an extractor proposal, not verified truth.
+- **Finite fixtures:** Eight new targeted checks and the preserved 15-case suite pass. Hand-authored fixtures establish code behavior only; they do not estimate identity accuracy.
+- **Model integration:** No new First Light end-to-end model run was made. A pure adapter self-test passes; selected-start feedback had exact parity in the older v02 run, while unresolved union preservation is established here by replay plus adapter-path inspection, not by a fresh graph forward.
+- **Resource gate:** Host available memory stayed below 8 GiB (7.26 GiB at the measured self-test start; 6.81 GiB at end; later read-only check 7.52 GiB). No new model execution was attempted.
+- **Environment:** The installed Python lacks `psutil`. First Light now lazily uses it when available and otherwise uses Windows-native resource APIs. The native fallback was exercised successfully; no package installation occurred.
+- **Scientific status:** No learned identity head, calibrated identity probability, relational truth, independent evaluation, or qualification claim was produced.

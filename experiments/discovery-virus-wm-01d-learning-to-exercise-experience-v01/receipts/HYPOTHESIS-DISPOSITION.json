@@ -1,0 +1,26 @@
+{
+  "campaign": "discovery-virus-wm-01d-learning-to-exercise-experience-v01",
+  "qualification": "HOLD",
+  "hypotheses": [
+    {"id": "WD-H01", "claim": "REL2 calibrated witness reliability reduces NLL/ECE vs deterministic SP7 cw", "disposition": "SUPPORTED", "evidence": "DA-ACQ OOF NLL_Rt 0.7002->0.5655, ECE_Rt 0.1223->0.0223; DA-CAL ECE 0.0260 (420B f32)"},
+    {"id": "WD-H02", "claim": "L1 write-gate improves downstream Joint F1 across both ACQ and CAL", "disposition": "MIXED_NEGATIVE_PROSPECTIVE", "evidence": "DA-ACQ OOF +0.348 pp vs DD4, but DA-CAL -0.074 pp (29.329%->29.256%, d=31 vs 23)"},
+    {"id": "WD-H03", "claim": "Bounded P_learned <= 24 shortlist lifts same-cluster witness recall over DD4/DD3", "disposition": "SUPPORTED", "evidence": "Recall 90.92%->98.65% on DA-ACQ and 92.24%->97.76% on DA-CAL"},
+    {"id": "WD-H04", "claim": "Grouped null ranker abstains accurately on all-invalid targets", "disposition": "SUPPORTED", "evidence": "97.54% null-option abstention accuracy on DA-ACQ OOF, 0.52% shared-type negative FP"},
+    {"id": "WD-H05", "claim": "Learned L2 compatibility resolves same-surface homonyms cleanly without rich context", "disposition": "REFUTED", "evidence": "44.46% hard-neg same-surface FP rate; CAL_CMP6 dropped -0.235 pp vs DD4"},
+    {"id": "WD-H06", "claim": "L3 counterfactual utility-cost recruitment REC7 outperforms EIG CA-3 (REC6)", "disposition": "SUPPORTED", "evidence": "DA-CAL postings 3337 vs 43478 (-92%), damage_d 6 vs 21, U(lam=2) +52 vs +13"},
+    {"id": "WD-H07", "claim": "L3 utility recruitment + L4 scalar gating cuts collateral damage cleanly on DA-SELECT", "disposition": "SUPPORTED", "evidence": "DA-SELECT WM01D_FROZEN d=4 (vs DD4 d=15, AM3 d=32), U(lam=2)=+16 (vs +5), CRAFT +FP=0, postings -48%"},
+    {"id": "WD-H08", "claim": "Scalar/gated L4 matches or improves upon DD4 Joint F1 on DA-SELECT", "disposition": "EQUIVALENT_OR_SLIGHTLY_BELOW_DD4_POINT", "evidence": "DA-SELECT 35.292% vs DD4 35.414% (-0.119 pp mean bootstrap, 95% CI [-0.376, +0.094], P(>0)=0.162)"},
+    {"id": "WD-H09", "claim": "Modular learned policy beats AM3_D128 on DA-SELECT Pareto frontier", "disposition": "SUPPORTED_ON_SAFETY_PARITY_ON_F1", "evidence": "35.292% vs AM3 35.208% (+0.081 pp, CI [-0.315,+0.461]), 8x lower damage d=4 vs d=32, 0 vs 2 CRAFT FP"},
+    {"id": "WD-H10", "claim": "Modular REC7+ScalarL4 beats Unified 2nd-stage KM on selective collateral damage", "disposition": "SUPPORTED", "evidence": "d=4 (U=+16, CRAFT +0) vs Unified KM d=200 (U=-262, CRAFT +24) on DA-SELECT"},
+    {"id": "WD-H11", "claim": "Full 4-layer additive composition (L1+L2+L3+L4_Add) wins Joint F1 on DA-SELECT", "disposition": "REFUTED", "evidence": "34.537% (-0.890 pp vs DD4, CI [-1.799,-0.048], d=74, U=-76)"},
+    {"id": "WD-H12", "claim": "Low-rank UV^T (r=4) matches materialized dense bilinear within <1e-12 while saving params", "disposition": "SUPPORTED_EXACT_MATCH_MIXED_TASK", "evidence": "max diff 5.77e-15 (271 vs 735 params), though additive L4 still hurt net damage on CAL"},
+    {"id": "WD-H13", "claim": "AT2 lossless early exit stays exact under arbitrary additive L4 heads", "disposition": "REFUTED", "evidence": "351 diffs observed on DA-CAL when additive L4 acts on SP7-unchanged candidates"},
+    {"id": "WD-H14", "claim": "FIREFLY C dw=0 constraint yields <1e-11 protected residual & rejects infeasible constraints", "disposition": "SUPPORTED", "evidence": "Feasible residual 1.95e-13; deliberate infeasible conflict rejected"},
+    {"id": "WD-H15", "claim": "Duplicate 5x witness storm & AG2 10x copies are idempotently bounded", "disposition": "SUPPORTED", "evidence": "LC05 delta=0.000 pp at 10/25/35%; AG2 mean_abs_dup_diff=0.0"},
+    {"id": "WD-H16", "claim": "Zero-entity-evidence contract restores bit-exact frozen dispositions", "disposition": "SUPPORTED_AFTER_D8_RESCUE", "evidence": "Pre-fix LC11=41 (bucket direct-read); post-fix LC11=0 across 163 DA-CAL docs"},
+    {"id": "WD-H17", "claim": "Learned memory path L1..L4 preserves strict CausalPrefixOnly invariance", "disposition": "SUPPORTED_AFTER_D8_RESCUE", "evidence": "Pre-fix LC13=467; post-fix LC13_mem=0 (raw text parent IDF diffs=82)"},
+    {"id": "WD-H18", "claim": "L1..L4 beats FROZEN_BASE_E3 significantly on DA-SELECT", "disposition": "SUPPORTED", "evidence": "+0.685 pp bootstrap mean, 95% CI [+0.333, +1.084], P(>0)=1.000 over 159 components"},
+    {"id": "WD-H19", "claim": "Current heap-allocated WM01D wrapper beats zero-copy DD4_OFF wall latency", "disposition": "REFUTED_OUTSIDE_ARENA", "evidence": "WM01D_FROZEN 894.6 ms (2.44M allocs) vs zero-copy DD4_OFF 494.9 ms (265k allocs)"},
+    {"id": "WD-H20", "claim": "Strictly causal WM01D_FROZEN_CAU beats DD4_SP7_CAU on selective utility & postings", "disposition": "SUPPORTED", "evidence": "U=+1 vs -1, d=6 vs 10, postings 1455 vs 2346 (-38%), CRAFT +FP=0"}
+  ]
+}

@@ -1,4 +1,4 @@
-use crate::{wire::*, Bundle, Error, Result, VoiceAsset};
+use crate::{wire::*, Bundle, Engine, Error, Result, VoiceAsset};
 use phoenix_reader_session::AudioCache;
 use phoenix_tts_contract::{
     AlignmentLevel, AudioFormat, Binding, Capabilities, Digest, Envelope, Event, FinishReason,
@@ -133,6 +133,15 @@ impl NativeProvider {
         {
             return Err(Error::Invalid("request bounds or stale epoch"));
         }
+        match self.bundle.engine() {
+            Engine::Qwen if voice.is_none() || !r.instruction.is_empty() => {
+                return Err(Error::Invalid("Qwen voices are clones without a direction"));
+            }
+            Engine::Qwen | Engine::Breeze => {}
+        }
+        if voice.is_some_and(|asset| asset.engine() != self.bundle.engine()) {
+            return Err(Error::Invalid("voice belongs to another engine"));
+        }
         check(cancel, Instant::now() + self.request_timeout)?;
         self.last_epoch = r.epoch;
         let id = self.next_request;
@@ -189,7 +198,7 @@ impl NativeProvider {
                 || started.request != id
                 || started.sequence != 0
                 || started.value == 0
-                || started.value > 2048
+                || started.value > self.bundle.max_context_tokens() as u64
             {
                 return Err(Error::Invalid("worker admission failed"));
             }
@@ -207,7 +216,7 @@ impl NativeProvider {
                 Capabilities {
                     provider: identity.provider,
                     format: AudioFormat::PCM24,
-                    max_context_tokens: 2048,
+                    max_context_tokens: self.bundle.max_context_tokens(),
                     max_output_frames: 1_440_000,
                     concurrency: 1,
                     cancellation: true,
@@ -330,16 +339,30 @@ impl NativeProvider {
             std::path::PathBuf::from(&system).join("System32"),
         ])
         .map_err(|_| Error::Invalid("DLL search path"))?;
-        let mut child = Command::new(&self.bundle.executable)
+        let mut command = Command::new(&self.bundle.executable);
+        command
             .current_dir(&self.bundle.dll_directory)
-            .arg(&self.bundle.model_path)
+            .arg(&self.bundle.model_path);
+        if let Some(codec) = &self.bundle.codec_path {
+            command.arg(codec);
+        }
+        command
             .arg(listener.local_addr()?.port().to_string())
             .arg(nonce_hex)
             .env_clear()
             .env("SystemRoot", system)
-            .env("PATH", path)
-            .env("GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM", "1")
-            .env("GGML_VK_DISABLE_COOPMAT2", "1")
+            .env("PATH", path);
+        match self.bundle.engine() {
+            Engine::Breeze => {
+                command
+                    .env("GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM", "1")
+                    .env("GGML_VK_DISABLE_COOPMAT2", "1");
+            }
+            Engine::Qwen => {
+                command.env("QT_MAX_CTX", crate::bundle::QWEN_MAX_CTX);
+            }
+        }
+        let mut child = command
             .creation_flags(0x08000000)
             .stdin(Stdio::null())
             .stdout(Stdio::null())

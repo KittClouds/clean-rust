@@ -1,0 +1,58 @@
+{
+  "campaign": "orraenix-foundry-fdr09-v01",
+  "title": "FDR-09 Continuous Maintenance and Recovery (The Living Index)",
+  "qualification": "HOLD",
+  "authority": "proposed",
+  "review_kind": "exploratory_ai_only",
+  "environment": "isolated_native_rust",
+  "inherited_campaigns": [
+    {
+      "id": "orraenix-foundry-fdr02-v01",
+      "path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr02-v01",
+      "crates": ["foundry-contract", "foundry-content", "foundry-catalog", "foundry-git", "foundry-acquisition"],
+      "modified_by_fdr09": false
+    },
+    {
+      "id": "orraenix-foundry-fdr03-v01",
+      "path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr03-v01",
+      "crates": ["foundry-syntax", "foundry-structure"],
+      "modified_by_fdr09": false
+    },
+    {
+      "id": "orraenix-foundry-fdr04-05-v01",
+      "path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr04-05-v01",
+      "crates": ["foundry-chrysalis", "foundry-genesis", "foundry-first-breath", "foundry-retrieval"],
+      "modified_by_fdr09": false
+    },
+    {
+      "id": "orraenix-foundry-fdr06-v01",
+      "path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr06-v01",
+      "crates": ["foundry-resolution", "foundry-graph"],
+      "modified_by_fdr09": false
+    },
+    {
+      "id": "orraenix-foundry-fdr06-c07-c08-v01",
+      "path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr06-c07-c08-v01",
+      "crates": ["foundry-governed", "foundry-reactive-pub"],
+      "modified_by_fdr09": false
+    }
+  ],
+  "reused_organs": {
+    "filesystem_watcher": "foundry_acquisition::LiveWorktreeWatcher",
+    "coalescing_and_stable_reads": ["foundry_acquisition::coalesce_events", "foundry_acquisition::read_stable_file"],
+    "usn_journal_probe": "foundry_acquisition::probe_usn_journal",
+    "catalog_events_v2": "foundry_governed::GovernedCatalogObserver::poll_events_v2",
+    "syntax_cache_and_treesitter": "foundry_structure::StructurePipeline + foundry_syntax::parse_and_extract",
+    "fst_and_approx_primitives": ["incremental_fst::IncrementalFstMap", "dragonfly_lev_chrysalis::ApproximateDictionary"],
+    "e1_embedding_representation": "foundry_first_breath::EmbeddingArm::E1SigAndDoc + PlugClient + VectorCache",
+    "partitioned_reactive_graph": "foundry_reactive_pub::PartitionedReactiveWorkspace + DependencyIndex + FileFingerprintBundle",
+    "governed_graph": "foundry_governed::GovernedGraph"
+  },
+  "guards": {
+    "no_second_watcher": true,
+    "no_new_embedding_model": true,
+    "no_source_tree_writes": true,
+    "self_trigger_exclusion_required": true,
+    "single_writer_lockfile_required": true
+  }
+}

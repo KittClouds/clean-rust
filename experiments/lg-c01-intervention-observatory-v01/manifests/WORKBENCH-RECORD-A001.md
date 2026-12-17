@@ -1,0 +1,21 @@
+[record=research_run | campaign=lg-c01 | run=c00-c01a-pilot | attempt=a001 | status=succeeded | authority=proposed | retention=metadata_only | review=ai_only, no independent human adjudication | produced_by=antigravity_maeris (self-declared)]
+
+Registered 2026-12-15T12:07:22Z. Root: C:/code land/clean-rust. Disposition: exploratory, qualification HOLD, C01-01b/C01-02+ HOLD, AMPHORA SEALED.
+
+Summary: Executed Operation Looking Glass LG-C01 Camp 00 (TERRA-01 exact-flow thermal metrology gate + independent analytical/RK4 oracles) and bounded Camp 01a Influence Observatory pilot (26/26 conditions, 1,895 trials across d=64 sentinel and d=256 expanded tiers) under CPU-only Owner GO envelope (0.08248/4.0000 CPU core-hours, 0.0717/2.0 GiB peak RSS, 8.56 GiB min host free RAM). Initial C01-00 attempt failed (8/10) and caught a silent 64-bit Windows RSS ctypes bug (LG-C01-FAIL-001); repaired and verified PASS (10/10). C01-01a verified R0/R1/R2/R3 regime isolation, 0/40 pure-null FWER at d=64 and d=256 (exact 95% UCB 7.22%), R0 GF(2) dominance on clean parity (112-304 calls), R3_COORD_MEDIAN collapse on dense laws (0/20, 0/10), SCINTILLA-01 randomized vs fixed-mask cancellation (20/20 vs 0/20), global confounder rejection (0/20 vs 20/20 passive FPs), sleeping-dependency conditional context recovery, CRN vs independent noise ceiling at eta=0.35, and logged open repairs FAIL-002 (Stage-2 premature parity lock on majority) and FAIL-004 (dense fallback overhead). Immutable Chapter V/VI archives remain PENDING_IMMUTABLE_SOURCE on this host.
+
+Artifacts:
+- report: experiments/lg-c01-intervention-observatory-v01/reports/LG-C01-C00-C01A-REPORT.md | 15397 bytes | sha256 cc4f5d670ea62f8cd6d73154df1a50adbc962acfed41415a9b05a32ac8499ded (client-computed)
+- c01_00_receipt: experiments/lg-c01-intervention-observatory-v01/results/c01_00_receipt.json | 5530 bytes | sha256 7d1882ebba929178eda5850126ef99a6382ed33ede331063b198ba3862f13741 (client-computed)
+- c01_01a_summary: experiments/lg-c01-intervention-observatory-v01/results/c01_01a_summary.json | 119758 bytes | sha256 2d070b276028dea6264f6c11a9e883fa18befb2a06323939826a7f3fe09ea9be (client-computed)
+- c01_01a_trials_jsonl: experiments/lg-c01-intervention-observatory-v01/results/c01_01a_trials.jsonl | 2276037 bytes | sha256 af8943dae1353e0446b596385996d3923bf0bc62dc917146e4c19e2f6edb969a (client-computed)
+- resource_ledger: experiments/lg-c01-intervention-observatory-v01/results/resource_ledger.json | 21892 bytes | sha256 f5f6b09304ab6b5fa2a44242ae244681d9ec575187268d28c4d3fc29ca2a769f (client-computed)
+- failure_ledger: experiments/lg-c01-intervention-observatory-v01/results/failure_ledger.json | 4558 bytes | sha256 bce34064bdb6974747ac38e22bf3564e9a9ba5552ee433b3b60bfd813c25ba16 (client-computed)
+- archive_manifest: experiments/lg-c01-intervention-observatory-v01/immutable_originals/MANIFEST.json | 853 bytes | sha256 91a3df803baa7017ce1fca0481940c7647d5567e45a164fdffb1ac5893bfa080 (client-computed)
+- sim_terra01: experiments/lg-c01-intervention-observatory-v01/sim/terra01.py | 26928 bytes | sha256 9de8399f2f2b05e19250bec4867a797fb0647a0e02e187c35d83ecd186b41744 (client-computed)
+- sim_binary_world: experiments/lg-c01-intervention-observatory-v01/sim/binary_world.py | 18378 bytes | sha256 1945ad75a2748bedec0d3aec4ec178a4c6c222739abd414ebd47b1a9c8937a22 (client-computed)
+- sim_resource_guard: experiments/lg-c01-intervention-observatory-v01/sim/resource_guard.py | 7971 bytes | sha256 02a7cc81a0f6cd8394ea62f8892b43641b62d652583bc0edacf42f55deeca85f (client-computed)
+- oracle_independent: experiments/lg-c01-intervention-observatory-v01/oracles/independent_oracle.py | 4176 bytes | sha256 57142969494a49078044129dec3549f34bde338bb3a7ba502d41f389535068fa (client-computed)
+- acquirers_learners: experiments/lg-c01-intervention-observatory-v01/acquirers/learners.py | 29825 bytes | sha256 498b9e2bbebec2f0de91b70046b5bcecdf1758c3ec25ea66f2a55de44a07f11d (client-computed)
+- eval_c01_00_gate: experiments/lg-c01-intervention-observatory-v01/eval/run_c01_00_gate.py | 17644 bytes | sha256 75b8fa0c20959bff7bf31b2b884314ccbd3f4a919b995bc70d2c78e2679dcbbc (client-computed)
+- eval_c01_01a_pilot: experiments/lg-c01-intervention-observatory-v01/eval/run_c01_01a_pilot.py | 31212 bytes | sha256 7a0fc6fbf5eeb7a0eb82c15fbca6185d828e59d1e2ffd9409d39dcab15a3c193 (client-computed)

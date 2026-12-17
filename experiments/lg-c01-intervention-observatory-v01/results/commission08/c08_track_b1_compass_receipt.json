@@ -1,0 +1,255 @@
+{
+  "attempt": "a030",
+  "track": "Commission-08 Track B1: Symmetry Compass & Invariant Registry",
+  "status": "PASS",
+  "registry_size": 4,
+  "exact_cases": {
+    "pylara_1_composable_x_xor_7": {
+      "disposition": "REACHABLE_IN_FAMILY",
+      "sub_reason": "INVARIANTS_AND_CLOSURE_VERIFIED",
+      "violated_certificate": null,
+      "candidate_proposals": [],
+      "min_mismatch": 0,
+      "threshold_k_alpha": null,
+      "witness": {
+        "delta": 7
+      },
+      "cpu_s": 0.0
+    },
+    "pylara_1_insufficient_depth1": {
+      "disposition": "INSUFFICIENT_SEARCH_BUDGET",
+      "sub_reason": "ALL_INVARIANTS_PASSED_DEPTH_CAP_EXCEEDED",
+      "violated_certificate": null,
+      "candidate_proposals": [
+        "increase_search_depth_or_recruit_macro"
+      ],
+      "min_mismatch": 0,
+      "threshold_k_alpha": null,
+      "witness": {
+        "depth_limit": 1,
+        "delta": 7
+      },
+      "cpu_s": 0.0
+    },
+    "pylara_2_cond_toggle": {
+      "disposition": "PROVEN_IMPOSSIBLE_WITHIN_FAMILY",
+      "sub_reason": "BROKEN_TRANSLATION_SYMMETRY",
+      "violated_certificate": "INV_XOR_TRANSLATION_SYMMETRY",
+      "candidate_proposals": [
+        "propose_conditional_toggle",
+        "propose_state_gated_op"
+      ],
+      "min_mismatch": null,
+      "threshold_k_alpha": null,
+      "witness": [
+        0,
+        1
+      ],
+      "cpu_s": 0.0
+    },
+    "pylara_3_reset_zero": {
+      "disposition": "PROVEN_IMPOSSIBLE_WITHIN_FAMILY",
+      "sub_reason": "NON_BIJECTIVE_SINK_OUTSIDE_REVERSIBLE_GROUP",
+      "violated_certificate": "INV_BIJECTIVITY",
+      "candidate_proposals": [
+        "propose_reset_or_sink",
+        "propose_projection_op"
+      ],
+      "min_mismatch": null,
+      "threshold_k_alpha": null,
+      "witness": [
+        0,
+        1,
+        0
+      ],
+      "cpu_s": 0.0
+    },
+    "pylara_4_hidden_history": {
+      "disposition": "MISSING_OBSERVATIONAL_DISTINCTION",
+      "sub_reason": "HIDDEN_STATE_REQUIRED_NON_DETERMINISTIC_IN_OBS",
+      "violated_certificate": "INV_STATE_DETERMINISM",
+      "candidate_proposals": [
+        "add_latent_history_bit",
+        "check_confounder"
+      ],
+      "min_mismatch": null,
+      "threshold_k_alpha": null,
+      "witness": [
+        0,
+        0,
+        1
+      ],
+      "cpu_s": 0.0
+    },
+    "luz_1_projected_identity": {
+      "disposition": "MISSING_OBSERVATIONAL_DISTINCTION",
+      "sub_reason": "LOSSY_OBSERVATION_CHANNEL_OR_ALIASING",
+      "violated_certificate": null,
+      "candidate_proposals": [
+        "acquire_full_state_sensor",
+        "disambiguate_hidden_context"
+      ],
+      "min_mismatch": null,
+      "threshold_k_alpha": null,
+      "witness": {
+        "n_samples": 8,
+        "full_state_observable": false
+      },
+      "cpu_s": 0.0
+    },
+    "luz_2_outside_gf2_subgroup_x4": {
+      "disposition": "PROVEN_IMPOSSIBLE_WITHIN_FAMILY",
+      "sub_reason": "OUTSIDE_GF2_GENERATOR_SPAN",
+      "violated_certificate": "INV_GF2_SUBGROUP_SPAN",
+      "candidate_proposals": [
+        "propose_xor_generator_bitmask_4"
+      ],
+      "min_mismatch": null,
+      "threshold_k_alpha": null,
+      "witness": {
+        "delta": 4,
+        "closure_masks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "cpu_s": 0.0
+    }
+  },
+  "compute_comparison": {
+    "dfs_cpu_s": 0.0,
+    "invariant_cpu_s": 0.0
+  },
+  "naive_false_exclusions_4000": {
+    "eta_0.00": {
+      "false_excl": 0,
+      "reps": 4000,
+      "rate": 0.0
+    },
+    "eta_0.01": {
+      "false_excl": 284,
+      "reps": 4000,
+      "rate": 0.071
+    },
+    "eta_0.05": {
+      "false_excl": 1352,
+      "reps": 4000,
+      "rate": 0.338
+    },
+    "eta_0.20": {
+      "false_excl": 3354,
+      "reps": 4000,
+      "rate": 0.8385
+    }
+  },
+  "noise_aware_sweep_4000": {
+    "n_8": {
+      "k_alpha": 3,
+      "reps": 4000,
+      "valid_xor7": {
+        "rejected": 31,
+        "rate": 0.0077
+      },
+      "conditional": {
+        "rejected": 2803,
+        "rate": 0.7007
+      },
+      "rare_gate": {
+        "rejected": 526,
+        "rate": 0.1315
+      },
+      "reset": {
+        "rejected": 3998,
+        "rate": 0.9995
+      }
+    },
+    "n_32": {
+      "k_alpha": 6,
+      "reps": 4000,
+      "valid_xor7": {
+        "rejected": 18,
+        "rate": 0.0045
+      },
+      "conditional": {
+        "rejected": 3999,
+        "rate": 0.9998
+      },
+      "rare_gate": {
+        "rejected": 1713,
+        "rate": 0.4283
+      },
+      "reset": {
+        "rejected": 4000,
+        "rate": 1.0
+      }
+    },
+    "n_64": {
+      "k_alpha": 9,
+      "reps": 4000,
+      "valid_xor7": {
+        "rejected": 16,
+        "rate": 0.004
+      },
+      "conditional": {
+        "rejected": 4000,
+        "rate": 1.0
+      },
+      "rare_gate": {
+        "rejected": 2951,
+        "rate": 0.7378
+      },
+      "reset": {
+        "rejected": 4000,
+        "rate": 1.0
+      }
+    },
+    "n_128": {
+      "k_alpha": 14,
+      "reps": 4000,
+      "valid_xor7": {
+        "rejected": 24,
+        "rate": 0.006
+      },
+      "conditional": {
+        "rejected": 4000,
+        "rate": 1.0
+      },
+      "rare_gate": {
+        "rejected": 3870,
+        "rate": 0.9675
+      },
+      "reset": {
+        "rejected": 4000,
+        "rate": 1.0
+      }
+    }
+  },
+  "proposal_r2_disambiguation": {
+    "true_reset_zero": {
+      "surviving_proposals": [
+        "reset_zero"
+      ],
+      "probes_asked": 2,
+      "uniquely_identified": true,
+      "rejected_all": false
+    },
+    "true_clamp_low_bit0": {
+      "surviving_proposals": [
+        "clamp_low_bit0"
+      ],
+      "probes_asked": 2,
+      "uniquely_identified": true,
+      "rejected_all": false
+    }
+  },
+  "resources": {
+    "cpu_seconds": 0.3906,
+    "cpu_core_hours": 0.000109,
+    "cap_core_hours": 0.15,
+    "peak_rss_gib": 0.0469,
+    "host_avail_ram_gib": 12.0063
+  },
+  "qualification": "HOLD"
+}

@@ -1,0 +1,30 @@
+[package]
+name = "abyss-wild-body-02"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+bytemuck = "1.23"
+hashbrown = "0.15"
+memchr = "2.7"
+memmap2 = "0.9"
+phoenix-turboquant = { path = "../../rust-native/phoenix-spikes/phoenix-turboquant" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+simdutf8 = "0.1"
+
+[dev-dependencies]
+criterion = "0.7"
+
+[[bench]]
+name = "rank"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

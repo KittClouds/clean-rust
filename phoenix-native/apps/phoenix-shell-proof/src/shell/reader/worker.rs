@@ -98,6 +98,8 @@ pub(super) struct Config {
     cast: Option<CastProfile>,
     #[serde(default)]
     pub supertonic: Option<engines::CpuConfig>,
+    #[serde(default)]
+    pub qwen: Option<engines::QwenConfig>,
 }
 impl Config {
     pub fn load_voices(&mut self) -> anyhow::Result<()> {

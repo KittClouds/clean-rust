@@ -303,9 +303,7 @@ fn parse_string(bytes: &[u8], pos: &mut usize) -> Result<String, String> {
                     b'r' => out.push('\r'),
                     b't' => out.push('\t'),
                     b'u' => {
-                        let hex = bytes
-                            .get(*pos..*pos + 4)
-                            .ok_or("short unicode escape")?;
+                        let hex = bytes.get(*pos..*pos + 4).ok_or("short unicode escape")?;
                         let code = u32::from_str_radix(
                             std::str::from_utf8(hex).map_err(|e| e.to_string())?,
                             16,

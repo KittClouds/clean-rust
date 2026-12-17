@@ -1,0 +1,960 @@
+{
+  "schema": "ae02a.specimen_accounting_reconciliation/1",
+  "counts": {
+    "total_trained_neural_checkpoints": 49,
+    "primary_3seed_checkpoints": 24,
+    "control_and_structural_checkpoints": 25,
+    "frozen_confirmation_neural_configs": 30,
+    "frozen_from_primary": 24,
+    "frozen_from_controls": 6,
+    "unfrozen_exploratory_neural_configs": 19,
+    "algorithmic_exact_reference_specimens": 1,
+    "total_ae_confirm_evaluated_entries": 31,
+    "frozen_checkpoint_sha256_verified": 30
+  },
+  "reconciliation_note": "AE-01 trained 49 neural PyTorch checkpoints on GPU (24 in MATRIX-RESULTS-PRIMARY + 25 in MATRIX-RESULTS-CONTROLS). Of those 49, exactly 30 were locked into SPECIMEN-FREEZE-MANIFEST.json and evaluated on AE-CONFIRM (all 24 primary 3-seed runs + 4 typed_role_slots + 2 D3_TYPED_AST). The remaining 19 neural checkpoints (W32 ablations, T=1/T=8 tick sweeps, S2-FIXED/MDISABLED/explicit_noop, bilinear_interaction, tp_binding, S3-FIXED/ZERO, S4-FIXED/NOSYNC) were NEVER frozen for AE-CONFIRM and served strictly as AE-SELECT / A3 exploratory & mechanistic controls. ExactS0Machine is 1 deterministic algorithmic Rust specimen (0 trained weights), yielding 30 neural + 1 ExactS0 = 31 confirmation rows.",
+  "complete_49_checkpoint_ledger": [
+    {
+      "run_id": "S1_GRU__STANDARD__W32_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "capacity_w32",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "width": 32,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "a22067feba78c4556e72ae0515d8a9bdaa83667e659a54cef936524f437985c2"
+    },
+    {
+      "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "3e215137386f8ca55291355edc40cc3ce70fed5cbd52f0db9d816b3c781faba3"
+    },
+    {
+      "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "05cf4b5b4bb70fc8a939b21095d3ce22655709507d0680c711960256fbdd411f"
+    },
+    {
+      "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "3a96b85ac324438a27e3c1e0a77f798500e831db6e16712eb1312a2168f3c3b0"
+    },
+    {
+      "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "structural_rescue",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "c3b7b2a1fad8992855b7b477a94e85770a871bd6145e18eade00e8d745e333b2"
+    },
+    {
+      "run_id": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S1_MLP",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 1,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "03c68ecc743612d43667219fdd62ffb2fe199179c2c34242488ee5870edefd30"
+    },
+    {
+      "run_id": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S1_MLP",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 1,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "177e76f4be31ec6a0bd89c2936749a959db4f5b0c7e74ca3459979d633d8b799"
+    },
+    {
+      "run_id": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S1_MLP",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 1,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "660b53177a636e6dd35b54abae697c709a11534261f0e5dcdfb476a7bc293636"
+    },
+    {
+      "run_id": "S2_CMM__S2-FIXED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "within_control",
+      "family": "S2_CMM",
+      "control": "S2-FIXED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "5489fd7d83917e4fcfd220fdf181e377217da31a42e4dc083bd43326a36fccf0"
+    },
+    {
+      "run_id": "S2_CMM__S2-MDISABLED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "within_control",
+      "family": "S2_CMM",
+      "control": "S2-MDISABLED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "f3e351f3612a623971e4823eba123a3c5fb804964470a38c5c0081ae95573c39"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W32_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "capacity_w32",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 32,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "61e8726e1b2bc5961ac277cd7edbd23466d6ee0fad6d59a9ed6d70a83580b23e"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "tick_ladder",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 1,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "062a1f1feb525953eaf081208781c58cef99cf6ee08f17200161d13e96c2ce5b"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__explicit_noop__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "sink_control",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "explicit_noop",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "a078104c8e06c17e663240e30308918670aad6147b028532064f48069fc1dd06"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__bilinear_interaction__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "structural_rescue",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "bilinear_interaction",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "1850aca7192cf1377c4fc8626feb26922a42a00bfc985b8cbe64b97655876d41"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "8ab9497edc94f0a123009912839877a96d87e198e19b7dfd18958340a3a2ee3f"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "19e73a36f64aa9bb418e573305ee7f0391e3691b9cc0159b95636772c3a4b488"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "b18b86a56047185d9b5d53be1fb54c74140c1713229eb9c8c252e911ed40c0e8"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D3_TYPED_AST__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "typed_hybrid_d3",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D3_TYPED_AST",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "848856273e84ecede920ed83729d0c550a8057eeced4cef4aa5796fcecb88c60"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__tp_binding__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "structural_rescue",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "tp_binding",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "fe0fe9dad5775fe22acdafff65583ae83f726108f2ebb3744d7400005866c1b7"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "structural_rescue",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "40d2076aabdf54556604fabead9375de81092cf72e19c14f6c0a80e2d2f064c9"
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T8__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "tick_ladder",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 8,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "4b0edd4e11d85baea739d9cd8fe542f1821097fbab11c097051dd52b84ce0be6"
+    },
+    {
+      "run_id": "S3_FPI__S3-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_FPI",
+      "control": "S3-ADAPTIVE",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "dec386625a26dbae6bce71f68e62b23f643c32b6eff40965c79fee32d9fca0d0"
+    },
+    {
+      "run_id": "S3_FPI__S3-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_FPI",
+      "control": "S3-ADAPTIVE",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "440e87315c177ef7b004388c52af132a6b59581215af9eab239a4ae8144b328f"
+    },
+    {
+      "run_id": "S3_FPI__S3-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_FPI",
+      "control": "S3-ADAPTIVE",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "f8b6670aaaa04fdf6f3a999d7169a0410336ace60f8d56e90d30e76bcdbc7578"
+    },
+    {
+      "run_id": "S3_FPI__S3-FIXED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "within_control",
+      "family": "S3_FPI",
+      "control": "S3-FIXED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "4e86260132d708e91a42b874984e2983d29d62155c66f7bbd26b11afe4211a12"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W32_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "capacity_w32",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 32,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "f6f79e766f0c6b28f60a8f53d1bed3230462f92bf64619c60451651ea647ab0e"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T1__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "tick_ladder",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 64,
+      "T_ticks": 1,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "12c34ab29444ba81039bd0d16c9f9d4a69db281d367e720c5c5e121c3b9e3572"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "a3f94abf4d98e136f8b756f78455ac20cbf889d3a6470b1c06acf887b7390b50"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "ccc68693d7f7a65e2074c18f3eb22ebe26410ea8fa404914d83e1f25da05e910"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "ccc16db572b4a325f1486a6df49c29acb7ee6929214ced771836f3ffc8692090"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D3_TYPED_AST__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "typed_hybrid_d3",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D3_TYPED_AST",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "853649f1f77895ceddcd112d8ab92f282664b017113bbc895beb4f94d1121094"
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T8__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "tick_ladder",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "width": 64,
+      "T_ticks": 8,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "846bd51c48d3812dffe58867acd91bb36a4ed02bf66ce6ed47b5024f2b8d9567"
+    },
+    {
+      "run_id": "S3_FPI__S3-ZERO__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "within_control",
+      "family": "S3_FPI",
+      "control": "S3-ZERO",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "7e8de4f6676a9bf23887299a2a621a41e8bc6c520e096d45eca57829a74f83d3"
+    },
+    {
+      "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_SEAM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "4809c8cc4ddac5219f849cd803dc3d3b2a2e0dfbe32982f42b54fca85b973a84"
+    },
+    {
+      "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_SEAM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "ac36dff396913de2775bcf6b8e28980a2811e4f9bf2972d994ead4d8ab09dbd5"
+    },
+    {
+      "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S3_SEAM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "92d600c7085b2fe4e94fe58142acc2cd0fc3a71528bcd20b2b22e8828cf23850"
+    },
+    {
+      "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "structural_rescue",
+      "family": "S3_SEAM",
+      "control": "STANDARD",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "f774fed88167c13f39bb150b4742ba041f34d2010ee899bfd9cbc58a81fb87e6"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-ADAPTIVE",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "5c65d28603127ce929e9eda619b6662a6590eec931ebfa25415b3c7510ca7080"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-ADAPTIVE",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "a397064f731f8152ae49df04a579e86f2a1954e79e4e95723dcc725d52fef0e9"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-ADAPTIVE",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "fd9b9962effb456e87e658f14eb3cb153f622dad173de565e8d7bbef7b15a787"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-FIXED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "within_control",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-FIXED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "16a193e514a060aebd5699d204aee6f206d81b85f966f304860cb5806491b92e"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W32_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "capacity_w32",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 32,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "e4c26c4a547e234f1f05035790c7027265e56edf1042cf77e0cac28f5762a402"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T1__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "tick_ladder",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 64,
+      "T_ticks": 1,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "17ef9a64de9c86b473de567d3c51262fbab262ee7ae922801222e312e20d930d"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "21d880c016470fab9d628b3fefc64525076287a1abe73e92b3ae75feccde15fd"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261208",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261208,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "4d1ea73be43c30c7e53da79514827131b00f286b071351cff725203dd07e5a63"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261209",
+      "matrix_origin": "PRIMARY_3SEED",
+      "matrix_group": "primary_3seed",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261209,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "c4edbcefa0e69e71a8a274be6d6e8c4f44acaed7a487d7af96433f49e70d374d"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "structural_rescue",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": true,
+      "evaluated_on_splits": [
+        "AE-SELECT",
+        "AE-DEV",
+        "AE-CONFIRM_EXPOSED"
+      ],
+      "checkpoint_pt_sha256": "70cd5bf1bb2713f12aa86a0f7a50fb14180aabfdb7035f715037a08a7f3a0509"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T8__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "tick_ladder",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "width": 64,
+      "T_ticks": 8,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "0a670970d9b56316d822905436b9c2841a20fd66e92f9a3c91492d9f97b12fd5"
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-NOSYNC__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "matrix_origin": "CONTROLS_DIAGNOSTICS",
+      "matrix_group": "within_control",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-NOSYNC",
+      "width": 64,
+      "T_ticks": 4,
+      "sink_mode": "soft_sink",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "seed": 20261207,
+      "frozen_for_ae_confirm": false,
+      "evaluated_on_splits": [
+        "AE-SELECT"
+      ],
+      "checkpoint_pt_sha256": "5ba77699a7009c8d96af859651ddc9bcf64ea8a96e9ef8d311e3304e2863f852"
+    }
+  ]
+}

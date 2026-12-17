@@ -16,7 +16,7 @@
 //!   `DisabledIncumbentL0` and `OptInStagingRevC`, enforcing `establishes_documentary_completeness = false`.
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, AtomicUsize, AtomicU8, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, AtomicU8, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, SyncSender, TrySendError};
 use std::sync::{Arc, Mutex, RwLock};
 use std::thread::{self, JoinHandle};
@@ -437,9 +437,7 @@ impl QpsRevCStagingController {
     }
 
     pub fn stop(&mut self) {
-        self.handle
-            .control
-            .set_pause_shadow_worker(false);
+        self.handle.control.set_pause_shadow_worker(false);
         if let Some(sender) = self.handle.sender.take() {
             let _ = sender.send(ShadowJob::Shutdown);
         }

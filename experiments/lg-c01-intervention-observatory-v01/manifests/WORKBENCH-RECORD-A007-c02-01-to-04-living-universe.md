@@ -1,0 +1,17 @@
+[record=research_run | campaign=lg-c01 | run=c02-01-to-04-living-universe | attempt=a007 | status=completed | authority=proposed | retention=metadata_only | review=ai_only, no independent human adjudication | produced_by=antigravity_maeris (self-declared)]
+
+Registered 2026-12-15T16:27:39Z. Root: C:/code land/clean-rust. Disposition: exploratory, qualification HOLD, C01-02+/ARIADNE/VELARI HOLD, AMPHORA SEALED.
+
+Summary: C02-01..04 Living Universe COMPLETED (489.59s = 0.13600h <= 0.850h incl. logged 218.78s KeyError abort + 28.34s smoke check; 0.0381 GiB RSS). Strict R2 forward-only guards & epistemic provenance enforced (no reset/clone, imagined blocked from empirical ledger). C02-01: R2_COORD achieved 95-100% recall (0 FP) across invariant, coupled-ambient, state-dependent, and changing-regime populations vs 0% for R1_PASSIVE; R2_GROUP succeeded at eta=0 (100%) but stayed budget-unresolved at eta=0.15 (0 FP). C02-02: 3-arm thermal ID separated supplied grid ref, learned param model (7.7% C / 6.5% g err on A), and reduced history learner (best 0.904 K MAE on 2-body misspec). C02-03: pure R2 belief-based CONSTRAINED_GREEDY (8/30 melts) and BOUNDED_ARIADNE (9/30 melts) cut melts ~3x vs GREEDY_INFO (26/30) and passed lost-opportunity & sequential accumulation fixtures, yet exposed model-conditional overconfidence vs privileged truth shield (0/30 melts). C02-04: belief propagation beat stale history on 25% drift (Brier 0.1837 vs 0.2425) and chronological triage handled all 7 regimes.
+
+Artifacts:
+- c02_01_to_04_summary: experiments/lg-c01-intervention-observatory-v01/results/commission03/c02_01_to_04_summary.json | 33285 bytes | sha256 e248f53d2fb1ec1f3c10bda9f949b7d37edfdf5d24fe70be64de789eff7084d0 (client-computed)
+- c02_01_trials: experiments/lg-c01-intervention-observatory-v01/results/commission03/c02_01_forward_trials.jsonl | 61768 bytes | sha256 f210f742bf42a65e6d629b13e3a708a75dd5b4fdaeead3f59dcd367e6e2bf2c4 (client-computed)
+- c02_01_failure_ledger: experiments/lg-c01-intervention-observatory-v01/results/commission03/c02_01_to_04_failure_ledger.json | 474 bytes | sha256 873e60569493a4ff2110ad73a89185f074e808d4cd1598de91e0b4f57c419ef4 (client-computed)
+- sim_forward_world: experiments/lg-c01-intervention-observatory-v01/sim/forward_world.py | 10556 bytes | sha256 c0bfc6524bfcc5f124fa0f92c5d3d076a12c67b47a9ad22f88196fe4ef8850c5 (client-computed)
+- acq_r2_scouting: experiments/lg-c01-intervention-observatory-v01/acquirers/r2_scouting.py | 12687 bytes | sha256 ea9d71867f7b5ac86d0a7a3e60beb1b5d8a1d3d0342123433dfc959253c1c795 (client-computed)
+- learn_c03: experiments/lg-c01-intervention-observatory-v01/learners/c03_learners.py | 15608 bytes | sha256 97a9dc07794fa289aa379e29c9c97906c860c97b4b63331c17284cfb4ff7f431 (client-computed)
+- plan_ariadne: experiments/lg-c01-intervention-observatory-v01/planners/ariadne.py | 11194 bytes | sha256 d2f720010d67a4cb8db1a720ef74e1d1bb9743623fa15ba288692f233c087213 (client-computed)
+- eval_c02_01_04: experiments/lg-c01-intervention-observatory-v01/eval/run_c02_01_to_04.py | 28462 bytes | sha256 2a8a5a1263e650cb4d1abde71e481b5557130e10c5e6d3ab6ef6b90ffed1a36a (client-computed)
+
+Related runs: research-run-lg-c01-c02-00-seams-a006, looking-glass-c01-ch10-luz-forward-world-review-v01, looking-glass-c01-ch12-luz-imagination-contract-v01

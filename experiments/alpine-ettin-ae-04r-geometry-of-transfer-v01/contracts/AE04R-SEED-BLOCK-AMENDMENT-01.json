@@ -1,0 +1,17 @@
+{
+  "schema": "ae04r.seed_block_amendment/1",
+  "amends": "contracts/AE04R-STATISTICAL-PRECOMMITMENT.json (populations.dev.seed_block, populations.heldout.seed_block)",
+  "status": "amended_before_any_principal_population_was_generated",
+  "date": "2026-12-07",
+  "reason": "The precommitted dev block 7000 and held-out block 8000 coincide with AE-04 predecessor seed clusters under the predecessor rule base + 1000*ti + i (bases 5000 dev, 6000 held-out). Audit: 48 of 60 dev seeds and 36 of 60 held-out seeds fall inside predecessor seeds (manifests/SEED-BLOCK-AUDIT.json). Generating them would regenerate AE-04 dev and held-out instances, which the AE-04R precommitment classes as protected.",
+  "changes": {
+    "dev": {"was": 7000, "now": 30000, "rule": "block + 1000*ti + i, ti in 0..4, i in 0..11 for AE-04R R01 (smoke only, not the decision)"},
+    "heldout": {"was": 8000, "now": 40000, "rule": "block + 1000*ti + i, ti in 0..4, i in 0..11 for AE-04R R01 (decision population)"},
+    "component_library": {"was": 7500, "now": 7500, "note": "No predecessor overlap (0 of 60); retained."}
+  },
+  "unchanged": ["generator family and integer symbol set", "thresholds", "tolerances", "bootstrap", "dispositions", "no_redefinition_after_results"],
+  "disclosure_predecessor_touch": "R00 coverage (runs/r00_adjudication.py) recomputed exact values over the AE-04 atlas seed blocks 5000 (dev) and 6000 (held-out), using the predecessor's own generator. These are the predecessor's populations. No AE-04R decision was tuned on them; the R00 values are exact recomputations and were compared with recorded AE-04 values. The coverage is nevertheless an access to AE-04's held-out block that the precommitment would now classify as protected. It is disclosed here and in the disposition, not hidden.",
+  "audit_file": "manifests/SEED-BLOCK-AUDIT.json",
+  "authority": "proposed",
+  "qualification": "HOLD"
+}

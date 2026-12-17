@@ -448,7 +448,8 @@ impl PhoenixQpsRevCAdapter {
 
         // Opt-in confirmed `It3_RevC` path: T4 trigger (`l0_len < 10 || top1_idf_cov < 0.85`)
         let orig_toks = literal_query_tokens_for_trigger(query_text);
-        let tfeats = compute_trigger_features(&orig_toks, &l0_hits, &self.lexicon, &self.guard_index);
+        let tfeats =
+            compute_trigger_features(&orig_toks, &l0_hits, &self.lexicon, &self.guard_index);
         let triggered = REVC_PRIMARY_TRIGGER.should_trigger(&tfeats);
 
         if !triggered {
@@ -518,12 +519,8 @@ impl PhoenixQpsRevCAdapter {
 
         // Stage 3: FastDocGuardIndex + FastQueryGuardPlan + BoundedLazyMerge
         let t_s3 = Instant::now();
-        let plan = FastQueryGuardPlan::compile(
-            &self.guard_index,
-            &prof,
-            &cmap,
-            RevBGuardMode::StrictRevB,
-        );
+        let plan =
+            FastQueryGuardPlan::compile(&self.guard_index, &prof, &cmap, RevBGuardMode::StrictRevB);
         let mut tel = RevBGuardTelemetry::default();
         let mut fallback_calls = 0usize;
         let merged_ids = merge_m1_indexed_bounded_lazy(
@@ -617,7 +614,8 @@ impl PhoenixQpsRevCAdapter {
             &mut scratch.hits_buf,
         )?;
         let orig_toks = literal_query_tokens_for_trigger(query_text);
-        let tfeats = compute_trigger_features(&orig_toks, &l0_hits, &self.lexicon, &self.guard_index);
+        let tfeats =
+            compute_trigger_features(&orig_toks, &l0_hits, &self.lexicon, &self.guard_index);
         if !REVC_PRIMARY_TRIGGER.should_trigger(&tfeats) {
             return Ok(l0_hits.iter().take(output_k).map(|x| x.0).collect());
         }
@@ -674,7 +672,12 @@ fn build_lexicon_from_chunks(chunks: &[(String, String)]) -> DatasetLexicon {
     }
     let idf: HashMap<String, f64> = df
         .iter()
-        .map(|(k, &v)| (k.clone(), (((n_docs as f64) + 1.0) / ((v as f64) + 1.0)).ln() + 1.0))
+        .map(|(k, &v)| {
+            (
+                k.clone(),
+                (((n_docs as f64) + 1.0) / ((v as f64) + 1.0)).ln() + 1.0,
+            )
+        })
         .collect();
     let stems = build_inflection_buckets(&df);
     DatasetLexicon {
@@ -785,7 +788,11 @@ mod tests {
         assert_eq!(revc.mode_executed, RetrievalMode::OptInRevC);
         assert!(revc.trigger.triggered);
         assert_eq!(revc.candidate_id, CONFIRMED_REVC_CANDIDATE_ID);
-        let ids: Vec<u64> = revc.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+        let ids: Vec<u64> = revc
+            .candidates
+            .iter()
+            .map(|c| c.candidate_chunk_id)
+            .collect();
         let naive = adapter
             .search_revc_naive_reference_ids(q, opt_cfg.output_k, &mut scratch)
             .unwrap();
@@ -815,16 +822,19 @@ mod tests {
                 ),
             })
             .collect();
-        let adapter = Arc::new(
-            PhoenixQpsRevCAdapter::build(&sources, ChunkingConfig::default()).unwrap(),
-        );
+        let adapter =
+            Arc::new(PhoenixQpsRevCAdapter::build(&sources, ChunkingConfig::default()).unwrap());
         let opt_cfg = PhoenixRetrievalConfig {
             mode: RetrievalMode::OptInRevC,
             ..Default::default()
         };
         let mut s0 = AdapterSearchScratch::for_adapter(&adapter);
         let expected: Vec<u64> = adapter
-            .search("which workers in checkpoint-seal-v3 ran out of memory?", &opt_cfg, &mut s0)
+            .search(
+                "which workers in checkpoint-seal-v3 ran out of memory?",
+                &opt_cfg,
+                &mut s0,
+            )
             .unwrap()
             .candidates
             .into_iter()
@@ -845,7 +855,11 @@ mod tests {
                             &mut sc,
                         )
                         .unwrap();
-                    let got: Vec<u64> = resp.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+                    let got: Vec<u64> = resp
+                        .candidates
+                        .iter()
+                        .map(|c| c.candidate_chunk_id)
+                        .collect();
                     assert_eq!(got, exp);
                 }
             }));

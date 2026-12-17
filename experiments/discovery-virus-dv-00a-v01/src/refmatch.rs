@@ -63,6 +63,15 @@ pub fn candidate_hash(candidates: &[Candidate]) -> String {
     })
 }
 
+pub fn combined_hash(reconciled: &[crate::matcher_a1::ReconciledSpan]) -> String {
+    hash_lines(reconciled, |r| {
+        format!(
+            "{}\t{}\t{}\t{}",
+            r.start_byte, r.end_byte, r.lexical_hits, r.slot_candidates
+        )
+    })
+}
+
 /// Direct byte-comparison reference for A0, with the same boundary and
 /// capitalization rules as the lexical reference.
 pub fn reference_surface_hits(lexicon: &Lexicon, text: &str) -> Vec<Hit> {
@@ -130,13 +139,7 @@ pub fn reference_candidates(pset: &PatternSet, tokens: &[TokenSpan]) -> Vec<Cand
     for start in 0..tokens.len() {
         for pattern in &pset.patterns {
             let mut ends = Vec::new();
-            reference_match(
-                &pattern.items,
-                0,
-                start,
-                tokens,
-                &mut ends,
-            );
+            reference_match(&pattern.items, 0, start, tokens, &mut ends);
             for end in ends {
                 if end <= start || end > tokens.len() {
                     continue;
@@ -226,7 +229,11 @@ pub fn surface_parity(lexicon: &Lexicon, text: &str) -> Parity<Hit> {
     }
 }
 
-pub fn candidate_parity(pset: &PatternSet, tokens: &[TokenSpan], optimized: &[Candidate]) -> Parity<Candidate> {
+pub fn candidate_parity(
+    pset: &PatternSet,
+    tokens: &[TokenSpan],
+    optimized: &[Candidate],
+) -> Parity<Candidate> {
     let reference = reference_candidates(pset, tokens);
     let mismatches = optimized
         .iter()
@@ -258,7 +265,7 @@ pub fn candidate_parity(pset: &PatternSet, tokens: &[TokenSpan], optimized: &[Ca
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::alex::{Entry, EntityKind};
+    use crate::alex::{EntityKind, Entry};
     use crate::pattern::{build_pattern, PatternSet};
     use crate::token::Vocab;
 
@@ -288,8 +295,8 @@ mod tests {
         for id in 0..vocab.len() as u32 {
             freq.insert(id, 10);
         }
-        let pattern = build_pattern(0, "house *{1..2} vale", "fixture", None, &|t| vocab.id(t))
-            .unwrap();
+        let pattern =
+            build_pattern(0, "house *{1..2} vale", "fixture", None, &|t| vocab.id(t)).unwrap();
         let pset = PatternSet::compile(vec![pattern], &freq, vocab.len() as u32);
         let text = "the house of the old vale and house of vale";
         let output = crate::matcher_a1::scan_text(&pset, &vocab, text).unwrap();

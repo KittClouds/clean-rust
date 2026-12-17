@@ -1,0 +1,33 @@
+{
+  "actual_source": {
+    "dimension": 768,
+    "objects": 865,
+    "queries": 12,
+    "query_state": "Previously exposed W1 diagnostic tasks; not a protected or prospective holdout",
+    "source_manifest": "data/admission-bundle-v01/SHA256-MANIFEST.json"
+  },
+  "campaign": "abyss-aperture-forge-01-v01",
+  "schema": "abyss.aperture_forge.frozen_task_population.v1",
+  "synthetic_control": {
+    "manifest": "data/populations-v01/POPULATION-MANIFEST-V01.json",
+    "manifest_sha256": "aac2c30913ff0c39fdc36161cc4167845afbf9f41547dec4be952a55f9913310",
+    "selection_note": "Fresh controls frozen before their checks, but candidate formula was informed by exposed W1; these are not blind holdouts.",
+    "splits": [
+      {
+        "name": "DEV",
+        "queries": 8,
+        "rows": 128
+      },
+      {
+        "name": "SELECT",
+        "queries": 8,
+        "rows": 256
+      },
+      {
+        "name": "STRESS",
+        "queries": 16,
+        "rows": 512
+      }
+    ]
+  }
+}

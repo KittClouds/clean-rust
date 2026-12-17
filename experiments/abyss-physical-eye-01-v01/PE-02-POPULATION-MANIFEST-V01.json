@@ -1,0 +1,93 @@
+{
+  "campaign": "abyss-physical-eye-01-v01",
+  "families": [
+    "contiguous",
+    "clustered",
+    "uniform",
+    "strided",
+    "task_groups",
+    "crossed",
+    "mixed",
+    "drift",
+    "read_update_conflict",
+    "duplicates",
+    "conditional"
+  ],
+  "frozen_before_candidate_selection": true,
+  "generator": "scripts/freeze_populations.py",
+  "generator_seed_map": {
+    "DEV": 2026121301,
+    "SELECT": 2026121302,
+    "STRESS": 2026121303
+  },
+  "populations": [
+    {
+      "bytes": 513137,
+      "families": [
+        "contiguous",
+        "clustered",
+        "uniform",
+        "strided",
+        "task_groups",
+        "crossed",
+        "mixed",
+        "drift",
+        "read_update_conflict",
+        "duplicates",
+        "conditional"
+      ],
+      "objects": 128,
+      "path": "data/frozen/pe-dev-v01.json",
+      "population": "DEV",
+      "requests": 4092,
+      "seed": 2026121301,
+      "sha256": "806b46b4741840870eedf6aca28f86bd5e507b8de5821c532b4039fc54f8be65"
+    },
+    {
+      "bytes": 2527809,
+      "families": [
+        "contiguous",
+        "clustered",
+        "uniform",
+        "strided",
+        "task_groups",
+        "crossed",
+        "mixed",
+        "drift",
+        "read_update_conflict",
+        "duplicates",
+        "conditional"
+      ],
+      "objects": 1024,
+      "path": "data/frozen/pe-select-v01.json",
+      "population": "SELECT",
+      "requests": 8184,
+      "seed": 2026121302,
+      "sha256": "a08a9ae03a07c178223c34cb53ff32e7a7122aa4abc6efb6d37048afadf82153"
+    },
+    {
+      "bytes": 8587987,
+      "families": [
+        "contiguous",
+        "clustered",
+        "uniform",
+        "strided",
+        "task_groups",
+        "crossed",
+        "mixed",
+        "drift",
+        "read_update_conflict",
+        "duplicates",
+        "conditional"
+      ],
+      "objects": 4096,
+      "path": "data/frozen/pe-stress-v01.json",
+      "population": "STRESS",
+      "requests": 8184,
+      "seed": 2026121303,
+      "sha256": "7f933f23b80181fd5fd0ab92d3b74d0e691301cc1a3babed6a0a2bebf5f567dc"
+    }
+  ],
+  "schema": "abyss.physical_eye.population_manifest.v1",
+  "training_policy": "DEV only; SELECT may select frozen policy; STRESS/drift never train or select"
+}

@@ -11,6 +11,9 @@ pub struct VoiceSpec {
     pub asset: Option<PathBuf>,
     #[serde(default)]
     pub supertonic_style: Option<String>,
+    /// This reference asset is a QWNV clone and must use the Qwen GPU bundle.
+    #[serde(default)]
+    pub qwen: bool,
 }
 impl Default for VoiceSpec {
     fn default() -> Self {
@@ -26,6 +29,7 @@ impl Default for VoiceSpec {
             },
             asset: None,
             supertonic_style: None,
+            qwen: false,
         }
     }
 }
@@ -91,7 +95,20 @@ pub fn prepare(
         } else {
             delivery
         };
-        let instruction = if profile.reference.is_some() {
+        if spec.qwen {
+            anyhow::ensure!(
+                profile.reference.is_some() && spec.asset.is_some(),
+                "Qwen voices require a saved reference clone"
+            );
+            anyhow::ensure!(
+                delivery.is_empty(),
+                "Qwen clones keep their recording's delivery and do not accept directions"
+            );
+            anyhow::ensure!(spec.supertonic_style.is_none(), "Voice engine is ambiguous");
+        }
+        let instruction = if spec.qwen {
+            String::new()
+        } else if profile.reference.is_some() {
             delivery.to_owned()
         } else if delivery.is_empty() {
             profile.description.clone()
@@ -148,7 +165,18 @@ pub fn load_library(storage: &std::path::Path, specs: &mut Vec<VoiceSpec>) -> an
     }
     let root = storage.join("voices");
     let library = phoenix_reader_session::VoiceLibrary::open(&root)?;
-    for spec in specs.iter() {
+    for spec in specs.iter_mut() {
+        if spec.asset.as_deref().is_some_and(is_qwen_path) {
+            spec.qwen = true;
+        }
+        anyhow::ensure!(
+            !spec.qwen || spec.asset.as_deref().is_some_and(is_qwen_path),
+            "Qwen profiles must reference a .qwen asset"
+        );
+        anyhow::ensure!(
+            !(spec.qwen && spec.supertonic_style.is_some()),
+            "Voice cannot use both Qwen and Supertonic"
+        );
         library.save(&spec.profile)?;
     }
     for profile in library.list()? {
@@ -159,10 +187,23 @@ pub fn load_library(storage: &std::path::Path, specs: &mut Vec<VoiceSpec>) -> an
         {
             continue;
         }
-        let asset = profile
-            .reference
-            .as_ref()
-            .map(|r| root.join(format!("{}.breeze", blake3::Hash::from(r.encoded).to_hex())));
+        let (asset, qwen) = match profile.reference.as_ref() {
+            Some(reference) => {
+                let stem = blake3::Hash::from(reference.encoded).to_hex();
+                let qwen_path = root.join(format!("{stem}.qwen"));
+                let breeze_path = root.join(format!("{stem}.breeze"));
+                anyhow::ensure!(
+                    !(qwen_path.exists() && breeze_path.exists()),
+                    "Voice reference has ambiguous Qwen/Breeze assets"
+                );
+                if qwen_path.exists() {
+                    (Some(qwen_path), true)
+                } else {
+                    (Some(breeze_path), false)
+                }
+            }
+            None => (None, false),
+        };
         let supertonic_style = phoenix_tts_native::supertonic::STYLES
             .iter()
             .find(|style| profile.id == cpu_id(style))
@@ -171,6 +212,7 @@ pub fn load_library(storage: &std::path::Path, specs: &mut Vec<VoiceSpec>) -> an
             profile,
             asset,
             supertonic_style,
+            qwen,
         });
     }
     anyhow::ensure!(specs.len() <= 257, "Voice catalog bounds");
@@ -199,7 +241,79 @@ pub fn add_cpu_voices(specs: &mut Vec<VoiceSpec>) {
             },
             asset: None,
             supertonic_style: Some(style.into()),
+            qwen: false,
         });
+    }
+}
+
+fn is_qwen_path(path: &std::path::Path) -> bool {
+    path.extension()
+        .is_some_and(|ext| ext.to_string_lossy().eq_ignore_ascii_case("qwen"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct TestDir(PathBuf);
+    impl Drop for TestDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn library_discovers_saved_qwen_asset_without_classifying_it_as_breeze() {
+        let storage = std::env::temp_dir().join(format!(
+            "phoenix-reader-qwen-catalog-{}",
+            uuid::Uuid::new_v4()
+        ));
+        std::fs::create_dir_all(&storage).unwrap();
+        let _cleanup = TestDir(storage.clone());
+        let root = storage.join("voices");
+        let encoded = *blake3::hash(b"saved-qwen-reference").as_bytes();
+        let asset = root.join(format!("{}.qwen", blake3::Hash::from(encoded).to_hex()));
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(&asset, b"QWNV-test-profile-asset").unwrap();
+        let profile = VoiceProfile {
+            id: [17; 32],
+            revision: 1,
+            name: "Saved Qwen clone".into(),
+            description: "Qwen reference clone".into(),
+            reference: Some(phoenix_reader_session::VoiceReference {
+                encoded,
+                original_audio: [18; 32],
+                transcript: [19; 32],
+                model: [20; 32],
+                codec: [21; 32],
+            }),
+            default_delivery: String::new(),
+            seed: 42,
+        };
+        phoenix_reader_session::VoiceLibrary::open(&root)
+            .unwrap()
+            .save(&profile)
+            .unwrap();
+
+        let mut specs = vec![VoiceSpec::default()];
+        load_library(&storage, &mut specs).unwrap();
+        let loaded = specs
+            .iter()
+            .find(|spec| spec.profile.id == profile.id)
+            .unwrap();
+        assert!(loaded.qwen);
+        assert_eq!(loaded.asset.as_deref(), Some(asset.as_path()));
+        assert!(loaded.supertonic_style.is_none());
+    }
+
+    #[test]
+    fn inline_qwen_asset_extension_is_authoritative_and_qwen_flag_is_backward_compatible() {
+        let parsed: VoiceSpec = serde_json::from_str(
+            r#"{"profile":{"id":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"revision":1,"name":"Qwen","description":"clone","reference":null,"default_delivery":"","seed":1},"asset":"voice.qwen"}"#,
+        )
+        .unwrap();
+        assert!(!parsed.qwen);
+        assert!(is_qwen_path(parsed.asset.as_deref().unwrap()));
     }
 }
 

@@ -246,7 +246,11 @@ fn compute_diff_deltas_at_k(
     (revc_dcg - l0_dcg, revc_rel - l0_rel, revc_high - l0_high)
 }
 
-fn summarize_cutoff(records: &[&UnblindedCardRecord], cutoff_k: usize, total_queries: usize) -> CutoffOutcome {
+fn summarize_cutoff(
+    records: &[&UnblindedCardRecord],
+    cutoff_k: usize,
+    total_queries: usize,
+) -> CutoffOutcome {
     let mut pref_revc = 0usize;
     let mut pref_tie = 0usize;
     let mut pref_l0 = 0usize;
@@ -260,8 +264,18 @@ fn summarize_cutoff(records: &[&UnblindedCardRecord], cutoff_k: usize, total_que
 
     for r in records {
         let (pref, ddcg, drel, dhigh) = match cutoff_k {
-            10 => (r.pref_at_10_unblinded, r.delta_dcg_at_10, r.delta_rel_hits_at_10, 0),
-            20 => (r.pref_at_20_unblinded, r.delta_dcg_at_20, r.delta_rel_hits_at_20, 0),
+            10 => (
+                r.pref_at_10_unblinded,
+                r.delta_dcg_at_10,
+                r.delta_rel_hits_at_10,
+                0,
+            ),
+            20 => (
+                r.pref_at_20_unblinded,
+                r.delta_dcg_at_20,
+                r.delta_rel_hits_at_20,
+                0,
+            ),
             _ => (
                 r.pref_at_100_unblinded,
                 r.delta_dcg_at_100,
@@ -331,9 +345,8 @@ fn summarize_cutoff(records: &[&UnblindedCardRecord], cutoff_k: usize, total_que
 }
 
 fn main() -> Result<()> {
-    let results_dir = PathBuf::from(
-        r"c:\code land\clean-rust\experiments\phoenix-qps-revc-integration\results",
-    );
+    let results_dir =
+        PathBuf::from(r"c:\code land\clean-rust\experiments\phoenix-qps-revc-integration\results");
     let packet_bytes = fs::read(results_dir.join("gate_b_blinded_rank_diff_packet.json"))?;
     assert_eq!(sha256_hex(&packet_bytes), FROZEN_PACKET_SHA256);
     let packet: FrozenPacket = serde_json::from_slice(&packet_bytes)?;
@@ -345,8 +358,9 @@ fn main() -> Result<()> {
     assert!(judgments_file.frozen_before_unblinding);
     assert_eq!(judgments_file.cards_count, 47);
 
-    let sheet: ReviewSheet =
-        serde_json::from_reader(File::open(results_dir.join("gate_b_47_cards_blinded_review_sheet.json"))?)?;
+    let sheet: ReviewSheet = serde_json::from_reader(File::open(
+        results_dir.join("gate_b_47_cards_blinded_review_sheet.json"),
+    )?)?;
     assert_eq!(sheet.cards_count, 47);
 
     let proxy: ProxyEvalReport =
@@ -514,6 +528,9 @@ fn main() -> Result<()> {
         "Negation/Qual fidelity: Pass={} Fail={} NA={} | Identifier/Version fidelity: Pass={} Fail={} NA={} | Proxy-vs-Independent top100 outcome disagreements: {}/47",
         neg_pass, neg_fail, neg_na, id_pass, id_fail, id_na, proxy_disagreed_cards
     );
-    println!("Wrote independent unblinded report to {}", out_path.display());
+    println!(
+        "Wrote independent unblinded report to {}",
+        out_path.display()
+    );
     Ok(())
 }

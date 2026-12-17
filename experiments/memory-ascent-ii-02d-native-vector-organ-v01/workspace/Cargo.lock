@@ -151,6 +151,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "dragonfly-lev"
+version = "0.1.0"
+
+[[package]]
+name = "dragonfly-lev-chrysalis"
+version = "0.1.0"
+dependencies = [
+ "dragonfly-lev",
+ "incremental-fst",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -207,6 +219,12 @@ name = "foldhash"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+
+[[package]]
+name = "fst"
+version = "0.4.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ab85b9b05e3978cc9a9cf8fea7f01b494e1a09ed3037e16ba39edc7a29eb61a"
 
 [[package]]
 name = "generic-array"
@@ -312,6 +330,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "incremental-fst"
+version = "0.1.0"
+dependencies = [
+ "fst",
+ "serde",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -387,6 +413,7 @@ name = "memory-ascent-first-breath"
 version = "0.1.0"
 dependencies = [
  "blake3",
+ "dragonfly-lev-chrysalis",
  "genesis-graph",
  "genesis-types",
  "memory-ascent-bc1-02",

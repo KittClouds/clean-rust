@@ -1,0 +1,93 @@
+{
+  "attempt": "a077",
+  "track": "Commission-14 C14-03: DIALECTICA-00 Core, Telemetry & Rare Quarantine",
+  "status": "PASS",
+  "scientific_qualification": "HOLD",
+  "hard_gate": {
+    "pre_sensor_telemetry_d_fault_ge_2": true,
+    "shared_kernel_solves_string_witness": true,
+    "os_severed_rare_24_of_24_retained": true
+  },
+  "summary": {
+    "attempt": "a077",
+    "pre_sensor_raw_telemetry": {
+      "with_raw_taps": {
+        "e": 0,
+        "s": 1,
+        "required_strict_gt": 1,
+        "min_d_fault": 3,
+        "worst_pair": [
+          0,
+          1,
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "guarantee_status": "GUARANTEE_VALID",
+        "certified": true
+      },
+      "without_raw_taps": {
+        "e": 0,
+        "s": 1,
+        "required_strict_gt": 1,
+        "min_d_fault": 0,
+        "worst_pair": [
+          0,
+          1,
+          []
+        ],
+        "guarantee_status": "FAULT_DISTANCE_INSUFFICIENT => WITHHOLD_GUARANTEE",
+        "certified": false
+      }
+    },
+    "dialectica_string_interrogation": {
+      "action": "COMMIT",
+      "queries": [
+        {
+          "probe": "'\\xa0999'",
+          "observed": 0,
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "unique_patch": [
+        [
+          "P",
+          "",
+          "FU "
+        ],
+        0
+      ]
+    },
+    "dialectica_rare_quarantine_os_severed": {
+      "life1": {
+        "life": 1,
+        "pid": 35608,
+        "rare_retained": 24,
+        "rare_total": 24,
+        "heap": 2172210
+      },
+      "life2": {
+        "life": 2,
+        "pid": 37024,
+        "quarantined_rare_items": 24,
+        "promoted": 12,
+        "retired_tombstones": 0,
+        "heap": 1814597
+      },
+      "distinct_pids": true
+    }
+  },
+  "resources": {
+    "cpu_seconds": 1.7235,
+    "cpu_core_hours": 0.000479,
+    "cap_core_hours": 0.04,
+    "peak_rss_gib": 0.0248,
+    "host_avail_ram_gib": 8.4257,
+    "tracemalloc_peak_heap_bytes": 283100
+  }
+}

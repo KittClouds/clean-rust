@@ -1,0 +1,62 @@
+{
+  "campaign": "pharos-ph05-confluence-v01",
+  "document_role": "component_custody_and_admission_manifest",
+  "generated_at_utc": "2026-12-07T10:30:00Z",
+  "pinned_git_commit": "04e983a7fe989b36f9fc3117d77bfcbd68e9ce24",
+  "pinned_git_tag": "memory-ascent-bc1-03-numerical-successor-v02",
+  "exclusions_verified": [
+    "genesis-foundry-i-casting-20261205-v01 (CASTING_PARTIAL) NOT selected",
+    "discovery-virus-dv-ek-01 (HOLD, no native bc1-03 interface) omitted cleanly without delaying Confluence",
+    "Protected rust/, PH-01..PH-04 bundles, Memory Ascent releases unmodified"
+  ],
+  "components": [
+    {
+      "organ": "Pharos + Three Eyes + Conservation of Identity",
+      "crate": "pharos-lexicon",
+      "source_lineage": "experiments/pharos-ph04-conservation-of-identity-v01 (PHAROS_PH04_CONSERVATION_OF_IDENTITY_COMPLETE_SCOPED)",
+      "lockfile_sha256": "f4ac671c2ccc3a1566e994fbe14e45bb076dc33b005edf6c446295b9babf25bb",
+      "adaptation_note": "Copied into isolated pharos-ph05-confluence-v01/workspace/crates/pharos-lexicon; blake3 pinned to =1.8.2 inside workspace copy to match memory-ascent-vector without modifying PH-04.",
+      "admission": "ADMITTED_SCOPED"
+    },
+    {
+      "organ": "Chrysalis & Dragonfly I (R2 Exact)",
+      "crates": ["dragonfly-alex", "dragonfly-aho", "dragonfly-chrysalis", "incremental-fst"],
+      "source_lineage": "rust/dragonfly/crates/* and rust/incremental-fst (protected, untouched)",
+      "admission": "ADMITTED"
+    },
+    {
+      "organ": "Dragonfly II & III (Thompson A2 & Lev/OSA A2)",
+      "crates": ["dragonfly-nfa", "dragonfly-lev", "dragonfly-lev-chrysalis"],
+      "source_lineage": "PH-03 / PH-04 verified copies (32/32 frozen files)",
+      "admission": "ADMITTED"
+    },
+    {
+      "organ": "Memory Ascent BC1-03 Persistence",
+      "crate": "memory-ascent-bc1-03-core",
+      "path": "experiments/memory-ascent-bc1-03-numerical-successor-v01-20261206/workspace/crates/bc1-03-core",
+      "lockfile_sha256": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+      "disposition": "FIRST_BREATH_NUMERICAL_SUCCESSOR_RELEASE_CANDIDATE_SCOPED",
+      "admission": "ADMITTED_SCOPED"
+    },
+    {
+      "organ": "GENESIS Physical Core & Graph Traversal",
+      "crates": ["genesis-core", "genesis-types", "genesis-graph", "memory-ascent-graph", "memory-ascent-bc1-02"],
+      "path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/*",
+      "lockfile_sha256": "e2c7bda383bbd81d42cd74e5ecd6d6f37442e8b225b68f61d3c0779f66b240fe",
+      "cross_check_note": "Matches genesis-confluence-physical-v01 (art_c7787fa07394c128) and serves memory-ascent-ii-02d; avoids CASTING_PARTIAL.",
+      "admission": "ADMITTED_SCOPED"
+    },
+    {
+      "organ": "First Breath Native Numerical Organ",
+      "crates": ["memory-ascent-vector", "memory-ascent-first-breath", "phoenix-turboquant-owned"],
+      "path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/*",
+      "lockfile_sha256": "e2c7bda383bbd81d42cd74e5ecd6d6f37442e8b225b68f61d3c0779f66b240fe",
+      "contract_notes": [
+        "STRICT_INTEGRITY_RETAINED__OPTIMIZATION_DEFERRED preserved (82-91% baseline integrity check cost intact)",
+        "4,096 occurrence row limit, top_k 1..=128, 2-bit/4-bit quantized + ExactBacked shortlist",
+        "denied_revisions parameter enforced on acquire & resolve; no native global restricted-population shortlist guarantee"
+      ],
+      "admission": "ADMITTED_SCOPED"
+    }
+  ]
+}

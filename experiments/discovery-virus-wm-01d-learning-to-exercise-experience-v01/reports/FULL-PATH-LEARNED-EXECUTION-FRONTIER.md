@@ -1,0 +1,32 @@
+# Stage D7 · Full-Path Learned Execution Frontier (`24` Workloads x `3 x (5 + 30)` SOLO)
+
+- **Host Isolation:** `PROVISIONAL_PARTIAL_ISOLATION` (`median_host_cpu_pct = 20.31%`, `peak_ws = 408.22 MiB`)
+- **24-Workload Sum of Mean Latency:** `RV_E3 = 357.279 ms` | `DD4_OFF = 494.910 ms` | `DD3_CAP3 = 791.924 ms` | `AM3_D128 = 417.968 ms` | `WM01D_FROZEN = 894.598 ms` | `WM01D_FULL = 1652.588 ms`
+- **24-Workload Heap Allocs (`CountingAllocator`):** `RV_E3 = 265300` | `DD4_OFF = 265251` | `WM01D_FROZEN = 2440327` | `WM01D_FULL = 9905965`
+
+| Workload | Bytes | `RV_E3` ms | `DD4_OFF` ms | `DD3` ms | `AM3` ms | `WM01D_FROZEN` ms | `WM01D_FULL` ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `W0_mechanical_offsets` | 94 | 0.029 | 0.029 | 0.031 | 0.035 | 0.049 | 0.075 |
+| `W1_shortrun` | 159398 | 32.180 | 33.303 | 36.005 | 36.782 | 56.869 | 81.438 |
+| `W2_diverse_1x` | 159398 | 27.617 | 27.475 | 27.013 | 27.506 | 36.380 | 49.911 |
+| `W7_ORIG_RUNON_25K` | 159398 | 19.850 | 20.265 | 20.320 | 20.369 | 20.729 | 20.989 |
+| `W7B_DV7_ENTITY_BEARING_32K` | 32773 | 14.928 | 19.854 | 32.053 | 21.535 | 53.980 | 121.466 |
+| `W7B_EK01_ENTITY_RUNON_25K` | 159398 | 75.777 | 169.142 | 411.681 | 93.109 | 297.981 | 618.945 |
+| `W9_entity_free_background` | 159398 | 28.315 | 26.414 | 26.762 | 27.763 | 35.910 | 50.404 |
+| `W10_nested_overlap_stress` | 159398 | 42.906 | 68.884 | 88.957 | 47.222 | 99.996 | 182.068 |
+| `NL_HIGH_DENSITY` | 32586 | 12.296 | 12.766 | 12.980 | 13.814 | 23.136 | 42.354 |
+| `NL_CROSSNER_TECH` | 21823 | 7.497 | 7.431 | 7.569 | 7.969 | 12.015 | 21.262 |
+| `NL_WNUT_UGC_LOWER` | 32730 | 9.772 | 10.134 | 10.081 | 11.067 | 16.697 | 24.120 |
+| `NL_GUM_NEWS` | 10921 | 3.134 | 3.195 | 3.322 | 3.556 | 4.603 | 7.262 |
+| `NL_LITBANK_NESTED` | 28887 | 7.359 | 7.392 | 7.291 | 7.613 | 9.509 | 12.513 |
+| `NL_ENTITY_FREE` | 32746 | 7.622 | 7.460 | 7.421 | 7.623 | 9.334 | 11.960 |
+| `WM_S1_DENSE_REPEATED_ENTITIES` | 65536 | 13.163 | 19.714 | 27.351 | 19.053 | 49.530 | 93.649 |
+| `WM_S2_COMPETING_SAME_SURFACE` | 49152 | 7.860 | 9.123 | 11.175 | 10.478 | 20.783 | 35.320 |
+| `WM_S3_LONG_RECURRENCE_GAPS` | 62079 | 6.584 | 6.491 | 6.453 | 7.101 | 13.841 | 19.479 |
+| `WM_S4_LONG_NATURAL_DISCOURSE` | 16207 | 4.440 | 4.341 | 4.524 | 4.410 | 5.373 | 6.624 |
+| `WM_S5_CAPACITY_EXHAUSTION` | 25620 | 5.066 | 5.134 | 5.286 | 5.673 | 13.873 | 44.399 |
+| `WC_S1_CAP_BOUNDARY_48_576` | 3716 | 0.818 | 0.780 | 0.871 | 1.167 | 2.283 | 4.356 |
+| `WC_S2_REPEATED_MENTION_FANOUT` | 48000 | 9.276 | 12.165 | 14.982 | 13.504 | 32.335 | 61.302 |
+| `WC_S3_CONFLICTING_BINDINGS_COMPETING` | 40000 | 7.462 | 7.669 | 7.668 | 8.975 | 16.768 | 26.980 |
+| `WC_S4_SPARSE_INTERVENTION_HIGH_CONF` | 17120 | 5.175 | 6.362 | 9.229 | 8.074 | 19.144 | 45.552 |
+| `WD_S5_LEARNED_ALIAS_OOO_MIX` | 44000 | 8.154 | 9.386 | 12.898 | 13.568 | 43.477 | 70.158 |

@@ -10,8 +10,32 @@
 //! - capitalization is recorded, never used as an admission gate;
 //! - overlapping hypotheses are preserved; only exact duplicates collapse.
 
+use crate::alex::{Hit, Lexicon, ScanStats};
 use crate::pattern::{Candidate, Item, MatchStats, PatternSet};
 use crate::token::{TokenSpan, Vocab};
+
+/// Unified materialized hypothesis produced by `A1_COMBINED`, reconciling
+/// `A0` Alex-equivalent lexical hits and `A1` variable-slot candidates on exact
+/// source byte spans without discarding overlapping hypotheses.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReconciledSpan {
+    pub start_byte: u32,
+    pub end_byte: u32,
+    pub lexical_hits: u32,
+    pub slot_candidates: u32,
+}
+
+pub struct CombinedOutput {
+    pub hits: Vec<Hit>,
+    pub a0_stats: ScanStats,
+    pub candidates: Vec<Candidate>,
+    pub a1_stats: MatchStats,
+    pub per_pattern: Vec<u32>,
+    pub reconciled: Vec<ReconciledSpan>,
+    pub tokens: Vec<TokenSpan>,
+    pub sentences: Vec<(u32, u32)>,
+    pub vocab_len: u32,
+}
 
 pub struct A1Output {
     pub candidates: Vec<Candidate>,
@@ -57,6 +81,82 @@ pub fn scan_text(pset: &PatternSet, base: &Vocab, text: &str) -> Result<A1Output
     })
 }
 
+/// Full `A1_COMBINED` timed boundary: raw UTF-8 `text` in -> single shared
+/// canonicalization pass -> `A0` lexical recognition + `A1` shared tokenization
+/// + `A1` CSR variable-slot matching -> deduplicated, reconciled output.
+pub fn scan_combined(
+    lexicon: &Lexicon,
+    pset: &PatternSet,
+    base: &Vocab,
+    text: &str,
+) -> Result<CombinedOutput, String> {
+    if std::str::from_utf8(text.as_bytes()).is_err() {
+        return Err("input is not valid UTF-8".to_string());
+    }
+    let (canon, offsets) = crate::normalize::canonicalize(text);
+    let mut a0_stats = ScanStats::default();
+    let hits = lexicon.scan_canonical(text, &canon, &offsets, &mut a0_stats);
+
+    let mut vocab = base.fork();
+    let (tokens, sentences) = crate::token::tokenize_canonical(text, &canon, &offsets, &mut vocab);
+    let mut a1_stats = MatchStats {
+        tokens: tokens.len() as u64,
+        sentences: sentences.len() as u64,
+        ..MatchStats::default()
+    };
+    let mut candidates = Vec::new();
+    run(pset, &tokens, &mut candidates, &mut a1_stats);
+    let mut per_pattern = vec![0u32; pset.len()];
+    for candidate in &candidates {
+        per_pattern[candidate.pattern_id as usize] += 1;
+    }
+    let reconciled = reconcile_spans(&hits, &candidates);
+    Ok(CombinedOutput {
+        hits,
+        a0_stats,
+        candidates,
+        a1_stats,
+        per_pattern,
+        reconciled,
+        tokens,
+        sentences,
+        vocab_len: vocab.len() as u32,
+    })
+}
+
+/// Deterministically merge and reconcile `A0` lexical hits and `A1` slot
+/// candidates by `(start_byte, end_byte)` while keeping every hypothesis count.
+pub fn reconcile_spans(hits: &[Hit], candidates: &[Candidate]) -> Vec<ReconciledSpan> {
+    let mut entries: Vec<(u32, u32, bool)> = Vec::with_capacity(hits.len() + candidates.len());
+    for hit in hits {
+        entries.push((hit.start, hit.end, false));
+    }
+    for cand in candidates {
+        entries.push((cand.start_byte, cand.end_byte, true));
+    }
+    entries.sort_unstable();
+    let mut out: Vec<ReconciledSpan> = Vec::with_capacity(entries.len());
+    for (start_byte, end_byte, is_slot) in entries {
+        if let Some(last) = out.last_mut() {
+            if last.start_byte == start_byte && last.end_byte == end_byte {
+                if is_slot {
+                    last.slot_candidates += 1;
+                } else {
+                    last.lexical_hits += 1;
+                }
+                continue;
+            }
+        }
+        out.push(ReconciledSpan {
+            start_byte,
+            end_byte,
+            lexical_hits: u32::from(!is_slot),
+            slot_candidates: u32::from(is_slot),
+        });
+    }
+    out
+}
+
 /// Match against an existing token stream (used by parity/replay paths).
 pub fn scan_tokens(pset: &PatternSet, tokens: &[TokenSpan]) -> (Vec<Candidate>, MatchStats) {
     let mut stats = MatchStats {
@@ -94,7 +194,13 @@ fn run(
             }
             starts.clear();
             ends.clear();
-            collect_backward(&pattern.items[..anchor_item], position, tokens, &mut starts, stats);
+            collect_backward(
+                &pattern.items[..anchor_item],
+                position,
+                tokens,
+                &mut starts,
+                stats,
+            );
             collect_forward(
                 &pattern.items[anchor_item + 1..],
                 position + 1,
@@ -213,11 +319,10 @@ mod tests {
 
     #[test]
     fn bounded_slots_recover_full_span() {
-        let (vocab, df) = vocab_and_df(&[
-            "house", "of", "vale", "the", "old", "tower", "said", "mira",
-        ]);
-        let pattern = build_pattern(0, "house *{1..2} vale", "fixture", None, &|t| vocab.id(t))
-            .unwrap();
+        let (vocab, df) =
+            vocab_and_df(&["house", "of", "vale", "the", "old", "tower", "said", "mira"]);
+        let pattern =
+            build_pattern(0, "house *{1..2} vale", "fixture", None, &|t| vocab.id(t)).unwrap();
         let pset = PatternSet::compile(vec![pattern], &df, vocab.len() as u32);
         let text = "The House of Vale stood. Mira said the House of the Vale fell.";
         let output = scan_text(&pset, &vocab, text).unwrap();
@@ -232,8 +337,8 @@ mod tests {
     #[test]
     fn does_not_cross_sentence_boundaries() {
         let (vocab, df) = vocab_and_df(&["house", "of", "vale", "said"]);
-        let pattern = build_pattern(0, "house *{1..2} vale", "fixture", None, &|t| vocab.id(t))
-            .unwrap();
+        let pattern =
+            build_pattern(0, "house *{1..2} vale", "fixture", None, &|t| vocab.id(t)).unwrap();
         let pset = PatternSet::compile(vec![pattern], &df, vocab.len() as u32);
         let output = scan_text(&pset, &vocab, "House of. Vale stood.").unwrap();
         assert!(output.candidates.is_empty());
@@ -243,10 +348,44 @@ mod tests {
     #[test]
     fn lowercase_is_not_an_admission_gate() {
         let (vocab, df) = vocab_and_df(&["house", "of", "vale"]);
-        let pattern = build_pattern(0, "house *{1..1} vale", "fixture", None, &|t| vocab.id(t))
-            .unwrap();
+        let pattern =
+            build_pattern(0, "house *{1..1} vale", "fixture", None, &|t| vocab.id(t)).unwrap();
         let pset = PatternSet::compile(vec![pattern], &df, vocab.len() as u32);
         let output = scan_text(&pset, &vocab, "the house of vale").unwrap();
         assert_eq!(output.candidates.len(), 1);
+    }
+
+    #[test]
+    fn combined_path_matches_standalone_a0_and_a1() {
+        use crate::alex::{EntityKind, Entry};
+        let lexicon = Lexicon::build(&[
+            Entry {
+                id: 1,
+                label: "House of Vale".into(),
+                aliases: vec![],
+                kind: EntityKind::Concept,
+            },
+            Entry {
+                id: 2,
+                label: "Mira".into(),
+                aliases: vec![],
+                kind: EntityKind::Character,
+            },
+        ])
+        .unwrap();
+        let (vocab, df) = vocab_and_df(&["house", "of", "vale", "stood", "mira"]);
+        let pattern =
+            build_pattern(0, "house *{1..1} vale", "fixture", None, &|t| vocab.id(t)).unwrap();
+        let pset = PatternSet::compile(vec![pattern], &df, vocab.len() as u32);
+        let text = "Mira saw the House of Vale.";
+        let standalone_hits = lexicon.scan(text);
+        let standalone_a1 = scan_text(&pset, &vocab, text).unwrap();
+        let combined = scan_combined(&lexicon, &pset, &vocab, text).unwrap();
+        assert_eq!(combined.hits, standalone_hits);
+        assert_eq!(combined.candidates, standalone_a1.candidates);
+        assert_eq!(combined.reconciled.len(), 2);
+        assert_eq!(combined.reconciled[0].lexical_hits, 1);
+        assert_eq!(combined.reconciled[1].lexical_hits, 1);
+        assert_eq!(combined.reconciled[1].slot_candidates, 1);
     }
 }

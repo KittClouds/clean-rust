@@ -1,0 +1,75 @@
+{
+  "format": "CHIMERA_NATIVE_JOINTIE_SURFACE_COMPARISON_V01",
+  "status": "COMPARISON_COMPLETE",
+  "classification": "same-input implementation/span comparison; not an accuracy evaluation",
+  "native_model_revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "python_model_revision": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "device": "cpu",
+  "documents": [
+    {
+      "source_id": "synthetic-doc-002",
+      "revision": "synthetic-fixture-v02",
+      "left_count": 5,
+      "right_count": 5,
+      "exact_matches": 5,
+      "left_only": [],
+      "right_only": [],
+      "shared": [
+        [
+          "Acme",
+          16,
+          20,
+          "organization"
+        ],
+        [
+          "Acme",
+          42,
+          46,
+          "organization"
+        ],
+        [
+          "Alice",
+          0,
+          5,
+          "person"
+        ],
+        [
+          "Bob",
+          31,
+          34,
+          "person"
+        ],
+        [
+          "Paris",
+          24,
+          29,
+          "location"
+        ]
+      ],
+      "exact_set_match": true
+    }
+  ],
+  "query": {
+    "left_count": 1,
+    "right_count": 1,
+    "exact_matches": 1,
+    "left_only": [],
+    "right_only": [],
+    "shared": [
+      [
+        "Alice",
+        27,
+        32,
+        "person"
+      ]
+    ],
+    "exact_set_match": true
+  },
+  "relations_compared": false,
+  "limitations": [
+    "The native runner performs entity-only extraction; it does not emit JointIE relations.",
+    "Exact span/type overlap does not establish that either extractor output is correct.",
+    "Observer confidence values come from different execution heads and are not compared.",
+    "This is one synthetic document and one query, not a generalization estimate."
+  ]
+}

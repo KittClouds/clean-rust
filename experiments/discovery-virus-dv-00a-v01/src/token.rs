@@ -201,12 +201,16 @@ pub fn sentence_ranges(text: &str) -> Vec<(u32, u32)> {
             }
         }
         if b == b'\n' {
-            // Blank-line paragraph break.
+            // Blank-line paragraph break (two or more newlines with optional CR/spaces/tabs).
             let mut j = i + 1;
-            while j < bytes.len() && (bytes[j] == b'\n' || bytes[j] == b'\r') {
+            let mut newlines = 1usize;
+            while j < bytes.len() && matches!(bytes[j], b'\n' | b'\r' | b' ' | b'\t') {
+                if bytes[j] == b'\n' {
+                    newlines += 1;
+                }
                 j += 1;
             }
-            if j >= bytes.len() || bytes[j] == b'\n' || bytes[j] == b'\r' {
+            if newlines >= 2 || j >= bytes.len() {
                 let end = i;
                 if end > start {
                     ranges.push((start as u32, end as u32));
@@ -229,6 +233,16 @@ pub fn sentence_ranges(text: &str) -> Vec<(u32, u32)> {
 /// the caller), no per-token allocation when the token is already interned.
 pub fn tokenize(text: &str, vocab: &mut Vocab) -> (Vec<TokenSpan>, Vec<(u32, u32)>) {
     let (canon, offsets) = normalize::canonicalize(text);
+    tokenize_canonical(text, &canon, &offsets, vocab)
+}
+
+/// Tokenize from a pre-canonicalized `(canon, offsets)` pair.
+pub fn tokenize_canonical(
+    text: &str,
+    canon: &str,
+    offsets: &[u32],
+    vocab: &mut Vocab,
+) -> (Vec<TokenSpan>, Vec<(u32, u32)>) {
     let ranges = sentence_ranges(text);
     let mut tokens = Vec::with_capacity(canon.len() / 5 + 16);
     let bytes = canon.as_bytes();

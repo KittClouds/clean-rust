@@ -145,7 +145,6 @@ pub enum Scheduler {
 enum Runner {
     Phoenix {
         runner: OrtTextEmbedder,
-        tokenizer: Tokenizer,
         scheduler: Scheduler,
         batch: usize,
     },
@@ -159,15 +158,12 @@ impl Runner {
             let path = runner.model_path.clone();
             return Ok((Runner::Bge(Box::new(runner)), path));
         }
-        let tokenizer = family_tokenizer(&config.model_root, config.max_length)
-            .map_err(|e| format!("tokenizer: {e}"))?;
         let runner = OrtTextEmbedder::load(config).map_err(|e| e.to_string())?;
         let path = runner.info().model_path.clone();
         let (scheduler, batch) = (family.scheduler(), config.batch_size);
         Ok((
             Runner::Phoenix {
                 runner,
-                tokenizer,
                 scheduler,
                 batch,
             },
@@ -179,10 +175,9 @@ impl Runner {
         match self {
             Runner::Phoenix {
                 runner,
-                tokenizer,
                 scheduler,
                 batch,
-            } => run_scheduled(runner, tokenizer, *scheduler, *batch, texts),
+            } => run_scheduled(runner, *scheduler, *batch, texts),
             Runner::Bge(runner) => texts.iter().map(|t| runner.embed_one(t)).collect(),
         }
     }
@@ -191,37 +186,20 @@ impl Runner {
 /// Runs `texts` through the runner under `scheduler`, returning rows in input order.
 fn run_scheduled(
     runner: &OrtTextEmbedder,
-    tokenizer: &Tokenizer,
     scheduler: Scheduler,
     batch: usize,
     texts: &[String],
 ) -> Result<Vec<Vec<f32>>, String> {
+    if texts.is_empty() {
+        return Ok(Vec::new());
+    }
     if scheduler != Scheduler::PadFree || texts.len() == 1 {
         return runner.embed_texts(texts).map_err(|e| e.to_string());
     }
-    let encodings = tokenizer
-        .encode_batch(texts.iter().map(String::as_str).collect::<Vec<_>>(), true)
+    let (batch_out, _telemetry) = runner
+        .embed_pad_free_flat(texts, batch.max(1))
         .map_err(|e| e.to_string())?;
-    let mut groups: std::collections::BTreeMap<usize, Vec<usize>> =
-        std::collections::BTreeMap::new();
-    for (index, encoding) in encodings.iter().enumerate() {
-        groups.entry(encoding.len()).or_default().push(index);
-    }
-    let mut rows: Vec<Option<Vec<f32>>> = vec![None; texts.len()];
-    for indexes in groups.values() {
-        for chunk in indexes.chunks(batch.max(1)) {
-            let slice: Vec<&str> = chunk.iter().map(|&i| texts[i].as_str()).collect();
-            for (&index, row) in chunk
-                .iter()
-                .zip(runner.embed_texts(&slice).map_err(|e| e.to_string())?)
-            {
-                rows[index] = Some(row);
-            }
-        }
-    }
-    rows.into_iter()
-        .map(|r| r.ok_or_else(|| "scheduler lost a row".to_string()))
-        .collect()
+    Ok(batch_out.into_rows())
 }
 
 /// The runner's tokenizer configuration (family `max_length`, right truncation, no padding),

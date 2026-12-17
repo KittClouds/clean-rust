@@ -1,0 +1,90 @@
+{
+  "arm": "B2a_base_cuda_fp32_notf32_b4",
+  "config": {
+    "batch_size": 4,
+    "cuda_graph": false,
+    "device": "Cuda",
+    "device_id": 0,
+    "intra_threads": 8,
+    "io_binding": true,
+    "model_dir": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast",
+    "precision": "Fp32",
+    "profile_dir": null,
+    "tf32": false,
+    "threshold": 0.5,
+    "use_abstention": true
+  },
+  "deterministic_rescued_window_hits": 0,
+  "document": "shortrun.md",
+  "document_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+  "identity_blake3": "b4b871bfa6378ce4914d7ac62d9d8b051b7082692249337b05ff6d1e6d4f76c4",
+  "invalid_ranges": 0,
+  "label_counts": {
+    "causal trigger": 1,
+    "concept": 175,
+    "creature": 67,
+    "event": 85,
+    "group": 120,
+    "item": 412,
+    "location": 345,
+    "memory": 3,
+    "organization": 163,
+    "person": 1028,
+    "temporal expression": 39
+  },
+  "last_stage_timings": {
+    "batches_executed": 29,
+    "decode_ms": 7.2556,
+    "encoder_ms": 1399.6635,
+    "head_ms": 465.70330000000007,
+    "tokenize_ms": 42.4651,
+    "total_ms": 1916.847,
+    "windows_executed": 110
+  },
+  "load_ms": 3604.7191000000003,
+  "manifest": {
+    "architecture": "boundary",
+    "dynamic_batch": true,
+    "enable_abstention": true,
+    "encoder_fp16_io_bytes": 369681818,
+    "encoder_fp32_bytes": 735961683,
+    "exporter": "export_fast_boundary_v2",
+    "fused_gather_boundary": true,
+    "hidden_size": 768,
+    "length_buckets": [
+      64,
+      128,
+      256,
+      320,
+      384,
+      448,
+      512
+    ],
+    "num_attention_heads": 12,
+    "num_hidden_layers": 12,
+    "overlap_policy": "flat",
+    "pool_size": 192,
+    "source_config_sha256": "0eb92d00584d613aab32b2178f84a85176b62c87ae3689ce9084e83f6eba64d1",
+    "source_safetensors_sha256": "7274094de2e0c2a37a386f55fc4e23061a954da5bd7a335e7dfe56f2743c277a"
+  },
+  "median_ms": 1917.1119999999999,
+  "ms_per_window": 17.428290909090908,
+  "overlap_duplicates_removed": 307,
+  "peak_working_set_bytes": 1568092160,
+  "provider_placement": {
+    "op_counts_by_provider": {},
+    "op_time_us_by_provider": {},
+    "profile_files": []
+  },
+  "registry_surfaces": 0,
+  "retained_mentions": 2438,
+  "runner": "gliner25-fast-runner::FastBoundaryEngine",
+  "runs_ms": [
+    1909.5574,
+    1970.6804,
+    1917.1119999999999
+  ],
+  "windows_neural": 110,
+  "windows_skipped_by_routing": 0,
+  "windows_total": 110
+}

@@ -1,0 +1,1206 @@
+{
+ "schema": "ae04r.r09_provenance_continuation/1",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "key_note": "Per-run test key from os.urandom; passed by environment; never written; not independent custody.",
+ "population": {
+  "block": 40000,
+  "note": "R01 held-out decision block re-used as a fixture; nothing tuned on it"
+ },
+ "episodes": 15,
+ "no_action_skipped": 0,
+ "budget": 3,
+ "arms": {
+  "CR3": {
+   "episodes": 15,
+   "identical_to_reference_log_and_charged_queries": 15,
+   "diverged": 0,
+   "log_identical": 15,
+   "log_diverged": 0
+  },
+  "CR1": {
+   "episodes": 15,
+   "identical_to_reference_log_and_charged_queries": 0,
+   "diverged": 15,
+   "log_identical": 15,
+   "log_diverged": 0
+  },
+  "CR2": {
+   "episodes": 15,
+   "identical_to_reference_log_and_charged_queries": 0,
+   "diverged": 15,
+   "log_identical": 0,
+   "log_diverged": 15
+  },
+  "CR0": {
+   "episodes": 15,
+   "identical_to_reference_log_and_charged_queries": 0,
+   "diverged": 15,
+   "log_identical": 0,
+   "log_diverged": 15
+  }
+ },
+ "refusals": {
+  "tamper_table": {
+   "attempts": 15,
+   "refused": 15
+  },
+  "tamper_signature": {
+   "attempts": 15,
+   "refused": 15
+  },
+  "stale_generation": {
+   "attempts": 15,
+   "refused": 15
+  },
+  "key_mismatch_other_instance": {
+   "attempts": 15,
+   "refused": 15
+  }
+ },
+ "disposition": "Passed (CR3 identical; CR1, CR2, CR0 diverge where the removed state matters; 100 % refusals)",
+ "elapsed_s": 40.3,
+ "episode_detail": [
+  {
+   "territory": "T1_noiseless_identify",
+   "seed": 40000,
+   "w_star": 0,
+   "pending_first_action": "a2",
+   "reference_log": [
+    [
+     "a2",
+     "1"
+    ],
+    [
+     "a4",
+     "1"
+    ],
+    [
+     "a1",
+     "1"
+    ]
+   ],
+   "reference_guess": "2",
+   "reference_correct": false,
+   "bundle": "receipts/R09/episode_00.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T1_noiseless_identify",
+   "seed": 40001,
+   "w_star": 1,
+   "pending_first_action": "a2",
+   "reference_log": [
+    [
+     "a2",
+     "0"
+    ],
+    [
+     "a3",
+     "0"
+    ],
+    [
+     "a0",
+     "1"
+    ]
+   ],
+   "reference_guess": "1",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_01.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T1_noiseless_identify",
+   "seed": 40002,
+   "w_star": 0,
+   "pending_first_action": "a1",
+   "reference_log": [
+    [
+     "a1",
+     "0"
+    ],
+    [
+     "a3",
+     "0"
+    ],
+    [
+     "a0",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_02.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T2_noiseless_query",
+   "seed": 41000,
+   "w_star": 2,
+   "pending_first_action": "a3",
+   "reference_log": [
+    [
+     "a3",
+     "0"
+    ],
+    [
+     "a0",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_03.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 1,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 2,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T2_noiseless_query",
+   "seed": 41001,
+   "w_star": 1,
+   "pending_first_action": "a2",
+   "reference_log": [
+    [
+     "a2",
+     "0"
+    ],
+    [
+     "a3",
+     "0"
+    ],
+    [
+     "a1",
+     "1"
+    ]
+   ],
+   "reference_guess": "1",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_04.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T2_noiseless_query",
+   "seed": 41002,
+   "w_star": 4,
+   "pending_first_action": "a4",
+   "reference_log": [
+    [
+     "a4",
+     "0"
+    ],
+    [
+     "a1",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_05.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 1,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 2,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T3_noisy_identify",
+   "seed": 42000,
+   "w_star": 0,
+   "pending_first_action": "a3",
+   "reference_log": [
+    [
+     "a3",
+     "1"
+    ],
+    [
+     "a0",
+     "1"
+    ],
+    [
+     "a1",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_06.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T3_noisy_identify",
+   "seed": 42001,
+   "w_star": 1,
+   "pending_first_action": "a0",
+   "reference_log": [
+    [
+     "a0",
+     "0"
+    ],
+    [
+     "a1",
+     "0"
+    ]
+   ],
+   "reference_guess": "1",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_07.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 1,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 2,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T3_noisy_identify",
+   "seed": 42002,
+   "w_star": 2,
+   "pending_first_action": "a1",
+   "reference_log": [
+    [
+     "a1",
+     "0"
+    ],
+    [
+     "a3",
+     "0"
+    ]
+   ],
+   "reference_guess": "4",
+   "reference_correct": false,
+   "bundle": "receipts/R09/episode_08.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 1,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 2,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T4_noisy_query",
+   "seed": 43000,
+   "w_star": 0,
+   "pending_first_action": "a1",
+   "reference_log": [
+    [
+     "a1",
+     "0"
+    ],
+    [
+     "a0",
+     "0"
+    ],
+    [
+     "a2",
+     "0"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_09.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T4_noisy_query",
+   "seed": 43001,
+   "w_star": 1,
+   "pending_first_action": "a3",
+   "reference_log": [
+    [
+     "a3",
+     "1"
+    ],
+    [
+     "a0",
+     "1"
+    ],
+    [
+     "a1",
+     "0"
+    ]
+   ],
+   "reference_guess": "1",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_10.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 2,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 3,
+     "reference_issued_new": 2,
+     "log_len": 3,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 2,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T4_noisy_query",
+   "seed": 43002,
+   "w_star": 2,
+   "pending_first_action": "a1",
+   "reference_log": [
+    [
+     "a1",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_11.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 1,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 1,
+     "reference_issued_new": 0,
+     "log_len": 1,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T5_restricted_noisy_query",
+   "seed": 44000,
+   "w_star": 0,
+   "pending_first_action": "a2",
+   "reference_log": [
+    [
+     "a2",
+     "1"
+    ]
+   ],
+   "reference_guess": "1",
+   "reference_correct": false,
+   "bundle": "receipts/R09/episode_12.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 1,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 1,
+     "reference_issued_new": 0,
+     "log_len": 1,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T5_restricted_noisy_query",
+   "seed": 44001,
+   "w_star": 3,
+   "pending_first_action": "a2",
+   "reference_log": [
+    [
+     "a2",
+     "1"
+    ],
+    [
+     "a0",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": false,
+   "bundle": "receipts/R09/episode_13.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 1,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 2,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 1,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  },
+  {
+   "territory": "T5_restricted_noisy_query",
+   "seed": 44002,
+   "w_star": 2,
+   "pending_first_action": "a1",
+   "reference_log": [
+    [
+     "a1",
+     "1"
+    ]
+   ],
+   "reference_guess": "0",
+   "reference_correct": true,
+   "bundle": "receipts/R09/episode_14.json",
+   "refusals": {
+    "tamper_table": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "tamper_signature": {
+     "reason": "tamper",
+     "status": "REFUSED"
+    },
+    "stale_generation": {
+     "reason": "stale",
+     "status": "REFUSED"
+    },
+    "key_mismatch_other_instance": {
+     "reason": "key_mismatch",
+     "status": "REFUSED"
+    }
+   },
+   "arms": {
+    "CR3": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": true,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 1,
+     "table_misses": 0
+    },
+    "CR1": {
+     "status": "OK",
+     "log_identical": true,
+     "identical_to_reference": false,
+     "issued_new": 1,
+     "reference_issued_new": 0,
+     "log_len": 1,
+     "table_misses": 0
+    },
+    "CR2": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 2,
+     "table_misses": 1
+    },
+    "CR0": {
+     "status": "OK",
+     "log_identical": false,
+     "identical_to_reference": false,
+     "issued_new": 0,
+     "reference_issued_new": 0,
+     "log_len": 2,
+     "table_misses": 1
+    }
+   }
+  }
+ ]
+}

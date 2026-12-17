@@ -1,0 +1,16 @@
+{
+  "run_id": "chimera-first-light-cpu-v07",
+  "tests": [
+    {"name": "first_light_pure_adapter_self_test", "status": "PASS"},
+    {"name": "graph_adapter_self_test", "status": "PASS", "scope": "fake GraphReasoner adapter and separate direct-reference scores equal exactly"},
+    {"name": "qwen_pooling_and_contract_self_test", "status": "PASS"},
+    {"name": "rustfmt_check", "status": "PASS", "scope": "campaign Rust source files only"},
+    {"name": "cargo_metadata", "status": "PASS", "scope": "manifest metadata only; no build"},
+    {"name": "cpu_model_vertical_smoke", "status": "PASS", "scope": "GLiNER JointIE and classifier, Qwen, direct G-reasoner graph forward"},
+    {"name": "adapter_vs_direct_reference", "status": "PASS_EXACT", "bitwise_equal": true, "max_absolute_deviation": 0.0, "scope": "same model, graph tensors, features and binary start mask"},
+    {"name": "v06_v07_repeatability", "status": "PASS", "scope": "exact equality of JointIE outputs, classification, graph, raw and typed rankings, identity groups"},
+    {"name": "rust_unit_and_integration_tests", "status": "BLOCKED_NOT_RUN", "reason": "G: target drive has 245760 bytes free"},
+    {"name": "native_gliner_onnx_comparison", "status": "BLOCKED_NOT_RUN", "reason": "native runner depends on the unbuilt Rust target"}
+  ],
+  "test_classification": "synthetic engineering checks; no accuracy, generalization or qualification claim"
+}

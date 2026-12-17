@@ -1,0 +1,68 @@
+{
+  "schema": "ae02a.capsule_abi_reconciliation/1",
+  "authoritative_v1_hmac_domain": "HMAC-SHA256(key = manifest_hmac_key, msg = SHA256(bytes[0 .. total_len - 64]))",
+  "header_extension_reconciliation": "Fixed header is 120 bytes: bytes [0..72] fields + bytes [72..120] 48-byte zero-enforced reserved padding.",
+  "historical_doc_discrepancies": [
+    "AE-01 contracts/AE-CAPSULE-V1-ABI.md line 32 ambiguously stated 'Recompute SHA256 and HMAC-SHA256 over bytes [0 .. total_len - 64]', contradicting line 26 ('msg = payload_sha256') and both Rust/Python codecs.",
+    "AE-01 contracts/INFORMATION-AUTHORITY-CONTRACT.md line 22 stated 'SHA-256 + HMAC-SHA256 verification over [0 .. len - 64]'.",
+    "AE-01 contracts/AE-CAPSULE-V1-ABI.md lines 6-15 documented 72 header bytes without explicitly naming bytes [72..120] ([0u8; 48] checked in src/capsule.rs:310 & capsule_io.py:297)."
+  ],
+  "verified_capsules": [
+    {
+      "capsule": "S1_GRU__STANDARD__W32_T4__soft_sink__none__D0_RAW__s20261207.aecap",
+      "bytes": 341523,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207.aecap",
+      "bytes": 1217430,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261208.aecap",
+      "bytes": 1217430,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261209.aecap",
+      "bytes": 1217430,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_GRU__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207.aecap",
+      "bytes": 1329160,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261207.aecap",
+      "bytes": 1106808,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261208.aecap",
+      "bytes": 1106808,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    },
+    {
+      "capsule": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261209.aecap",
+      "bytes": 1106808,
+      "reserved_72_120_all_zero": true,
+      "matches_sha256_digest_domain": true,
+      "matches_raw_body_domain": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "thist_gf03"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Isolated Greenfield III campaign crate. No path dependencies: the predecessor algorithms are
+# transcribed (see src/gf02.rs) and cross-checked against recorded GF02 results.
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+debug = false

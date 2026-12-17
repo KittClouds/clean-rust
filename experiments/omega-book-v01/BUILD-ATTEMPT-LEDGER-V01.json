@@ -1,0 +1,32 @@
+{
+  "schema_version": "OMEGA-BOOK-ATTEMPT-LEDGER-v1",
+  "campaign": "OMEGA-BOOK-V01",
+  "qualification": "HOLD",
+  "attempts": [
+    {
+      "attempt": "rfc-path-error-retrospective",
+      "phase": "source acquisition",
+      "status": "failed",
+      "evidence_quality": "retrospective session record; raw command receipt was not retained",
+      "summary": "An initial RFC fetch used an incorrect URL path (/rfc9110.txt) and failed before writing the admitted corpus. Corrected the path to /rfc/rfc9110.txt before the successful build. Exact invocation count is not asserted."
+    },
+    {
+      "attempt": "corpus-lexical-build",
+      "phase": "source acquisition and C14 lexical store",
+      "status": "completed",
+      "summary": "Built 95,594 item corpus, staged 11,130,821 plaintext bytes, and produced a 4,583,244-byte lexical store fit on dev only."
+    },
+    {
+      "attempt": "exact-8gram-a001",
+      "phase": "exact split overlap audit",
+      "status": "aborted",
+      "summary": "Stopped after approximately 1,820.73 CPU seconds and 536,150,016 working-set bytes. The 1,760 CPU-second headroom had been exceeded. No overlap count is claimed."
+    },
+    {
+      "attempt": "exact-8gram-a002",
+      "phase": "exact split overlap audit",
+      "status": "completed",
+      "summary": "Optimized exact audit passed source/byte checks and source-group disjointness; 5,047 shared unique 8-grams; 12.328 CPU seconds."
+    }
+  ]
+}

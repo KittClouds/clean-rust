@@ -1,0 +1,101 @@
+{
+  "attempt": "a075",
+  "track": "Commission-14 C14-01: Surgical ctw_core_rs & Adaptive Mirror",
+  "status": "PASS",
+  "scientific_qualification": "HOLD",
+  "hard_gate": {
+    "rust_loc_le_250": true,
+    "bit_exact_rel_parity_le_1e12": true,
+    "adaptive_mirror_bounds_worst_case": true
+  },
+  "summary": {
+    "attempt": "a075",
+    "rust_dll_compiled_and_loaded": true,
+    "rust_src_loc": 123,
+    "max_abs_parity_diff": 1.4551915228366852e-11,
+    "max_rel_parity_diff": 6.181310609052287e-16,
+    "parity_and_speedup": [
+      {
+        "depth": 4,
+        "n_bits": 512,
+        "py_bits": 459.80069969,
+        "rs_bits": 459.80069969,
+        "abs_diff": 2.8421709430404007e-13,
+        "rel_diff": 6.181310609052287e-16,
+        "py_wall_s": 0.006573,
+        "rs_wall_s": 0.000138,
+        "speedup_x": 47.7
+      },
+      {
+        "depth": 8,
+        "n_bits": 4096,
+        "py_bits": 3116.36943901,
+        "rs_bits": 3116.36943901,
+        "abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "py_wall_s": 0.077623,
+        "rs_wall_s": 0.00032,
+        "speedup_x": 242.35
+      },
+      {
+        "depth": 8,
+        "n_bits": 32768,
+        "py_bits": 23735.38375919,
+        "rs_bits": 23735.38375919,
+        "abs_diff": 1.4551915228366852e-11,
+        "rel_diff": 6.130895281071655e-16,
+        "py_wall_s": 0.609064,
+        "rs_wall_s": 0.000688,
+        "speedup_x": 885.14
+      },
+      {
+        "depth": 10,
+        "n_bits": 65536,
+        "py_bits": 46896.12579763,
+        "rs_bits": 46896.12579763,
+        "abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "py_wall_s": 1.606011,
+        "rs_wall_s": 0.002859,
+        "speedup_x": 561.84
+      }
+    ],
+    "adaptive_mirror_held_out": {
+      "stdlib_32kib": {
+        "bytes_audited": 19711,
+        "L_flat_bits": 109625.6388,
+        "L_bifocal_total_bits": 109558.0924,
+        "L_adaptive_bits": 109559.0924,
+        "chosen_arm": "BIFOCAL",
+        "adaptive_vs_always_bifocal_saved_bits": -1.0,
+        "adaptive_vs_always_flat_delta_bits": -66.5465
+      },
+      "jubilees_1917_32kib": {
+        "bytes_audited": 27951,
+        "L_flat_bits": 138099.365,
+        "L_bifocal_total_bits": 138992.8874,
+        "L_adaptive_bits": 138100.365,
+        "chosen_arm": "FLAT",
+        "adaptive_vs_always_bifocal_saved_bits": 892.5224,
+        "adaptive_vs_always_flat_delta_bits": 1.0
+      },
+      "mixed_case_16kib": {
+        "bytes_audited": 16384,
+        "L_flat_bits": 58094.9477,
+        "L_bifocal_total_bits": 56422.9024,
+        "L_adaptive_bits": 56423.9024,
+        "chosen_arm": "BIFOCAL",
+        "adaptive_vs_always_bifocal_saved_bits": -1.0,
+        "adaptive_vs_always_flat_delta_bits": -1671.0453
+      }
+    }
+  },
+  "resources": {
+    "cpu_seconds": 16.7188,
+    "cpu_core_hours": 0.004644,
+    "cap_core_hours": 0.04,
+    "peak_rss_gib": 0.065,
+    "host_avail_ram_gib": 7.9647,
+    "tracemalloc_peak_heap_bytes": 19761925
+  }
+}

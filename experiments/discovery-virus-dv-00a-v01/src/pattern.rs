@@ -167,7 +167,11 @@ impl PatternSet {
     /// Materialized size of the compiled representation, in bytes.
     pub fn compiled_bytes(&self) -> usize {
         self.patterns.len() * std::mem::size_of::<Pattern>()
-            + self.patterns.iter().map(|p| p.items.len() * 4).sum::<usize>()
+            + self
+                .patterns
+                .iter()
+                .map(|p| p.items.len() * 4)
+                .sum::<usize>()
             + self.patterns.iter().map(|p| p.spec.len()).sum::<usize>()
             + self.anchor_offsets.len() * 4
             + self.anchor_patterns.len() * 4
@@ -206,11 +210,17 @@ pub fn parse_spec(spec: &str) -> Result<Vec<Item>, String> {
                 (1u8, 1u8)
             } else if let Some(body) = slot.strip_prefix('{').and_then(|s| s.strip_suffix('}')) {
                 if let Some((a, b)) = body.split_once("..") {
-                    let min = a.parse::<u8>().map_err(|_| format!("bad slot min: {raw}"))?;
-                    let max = b.parse::<u8>().map_err(|_| format!("bad slot max: {raw}"))?;
+                    let min = a
+                        .parse::<u8>()
+                        .map_err(|_| format!("bad slot min: {raw}"))?;
+                    let max = b
+                        .parse::<u8>()
+                        .map_err(|_| format!("bad slot max: {raw}"))?;
                     (min, max)
                 } else {
-                    let n = body.parse::<u8>().map_err(|_| format!("bad slot width: {raw}"))?;
+                    let n = body
+                        .parse::<u8>()
+                        .map_err(|_| format!("bad slot width: {raw}"))?;
                     (n, n)
                 }
             } else {

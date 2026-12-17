@@ -1,0 +1,56 @@
+{
+  "schema_version": "OMEGA-BOOK-V02-SPLIT-LOCK-v1",
+  "campaign": "OMEGA-BOOK-V02",
+  "parent": "OMEGA-BOOK-V01",
+  "created_at_utc": "2026-12-16T08:46:57.6981589Z",
+  "status": "LOCKED_BEFORE_V02_SOURCE_ACQUISITION",
+  "authority": "Owner GO 15A-v02",
+  "scientific_qualification": "HOLD",
+  "assignment_basis": "Whole derivation families and source subsystems assigned before source content acquisition; no model output, oracle label, answer, or post-overlap reassignment used.",
+  "split_names": {
+    "dev": "development-only source families; eligible for dev lexical fit",
+    "confirm": "fresh source-family confirmation; never fitted, used only after v02 seal under a separate authorization"
+  },
+  "families": [
+    {"family_id": "ietf-http-quic-tls-core", "register": "technical_procedural", "split": "dev", "members": ["RFC 8446", "RFC 9000", "RFC 9110", "RFC 9111", "RFC 9112", "RFC 9113", "RFC 9114", "RFC 9115", "RFC 9293", "RFC 9530"], "rationale": "HTTP semantics/version lineage and directly related HTTP/QUIC/TLS specifications remain in one split; RFC 9113 and RFC 9114 explicitly co-located."},
+    {"family_id": "ietf-uuid-lineage", "register": "technical_procedural", "split": "confirm", "members": ["RFC 4122", "RFC 9562"], "rationale": "UUID specification and replacement are one lineage family."},
+    {"family_id": "ietf-dns-lineage", "register": "technical_procedural", "split": "confirm", "members": ["RFC 1035", "RFC 2181", "RFC 4343"], "rationale": "DNS core specification and clarifications are co-located."},
+    {"family_id": "ietf-json-lineage", "register": "technical_procedural", "split": "confirm", "members": ["RFC 8259"], "rationale": "JSON interchange specification family; only one selected item in this bounded population."},
+    {"family_id": "cpython-asyncio", "register": "technical_procedural", "split": "dev", "members": ["Python 3.15.3 asyncio documentation"], "rationale": "Whole subsystem."},
+    {"family_id": "cpython-email", "register": "technical_procedural", "split": "dev", "members": ["Python 3.15.3 email documentation"], "rationale": "Whole subsystem."},
+    {"family_id": "cpython-http-url", "register": "technical_procedural", "split": "dev", "members": ["Python 3.15.3 http and urllib documentation"], "rationale": "Related HTTP and URL subsystems co-located."},
+    {"family_id": "cpython-unittest", "register": "technical_procedural", "split": "dev", "members": ["Python 3.15.3 unittest documentation"], "rationale": "Whole subsystem."},
+    {"family_id": "cpython-typing", "register": "technical_procedural", "split": "dev", "members": ["Python 3.15.3 typing documentation"], "rationale": "Whole subsystem."},
+    {"family_id": "cpython-profiling", "register": "technical_procedural", "split": "confirm", "members": ["Python 3.15.3 profiling, profiling.tracing, profiling.sampling documentation"], "rationale": "New Python 3.15 package family; kept intact as a confirmation source family."},
+    {"family_id": "openstax-physics-book", "register": "physical_science", "split": "dev", "members": ["openstax/osbooks-physics at 56e71824e73e371c0d20eb68a77611aa438b5f89"], "rationale": "All selected modules from this book remain in a single split; only the exact pinned CC BY 4.0 repository revision is eligible."},
+    {"family_id": "wiki-geology-topic", "register": "encyclopedia_reference", "split": "dev", "members": ["Earthquake", "Plate tectonics", "Volcano"], "rationale": "Topic cluster assigned as a whole."},
+    {"family_id": "wiki-traditional-crafts-topic", "register": "encyclopedia_reference", "split": "confirm", "members": ["Blacksmithing", "Pottery", "Weaving"], "rationale": "Topic cluster assigned as a whole."},
+    {"family_id": "gutenberg-h-g-wells", "register": "historical_literary", "split": "dev", "members": ["Project Gutenberg ebook 35, The Time Machine"], "rationale": "Whole author group."},
+    {"family_id": "gutenberg-l-frank-baum", "register": "historical_literary", "split": "confirm", "members": ["Project Gutenberg ebook 55, The Wonderful Wizard of Oz"], "rationale": "Whole author group."},
+    {"family_id": "tatoeba-new-contributor-families", "register": "contemporary_sentence_fragments", "split": "by-contributor-hash", "members": ["At most 8 previously unrepresented contributors per split; at most 5 sentences per contributor"], "rationale": "A contributor is indivisible and assigned by SHA-256 of the literal contributor ID with the fixed omega-book-v02 salt. Sentences remain independent fragments, not dialogue."}
+  ],
+  "excluded_or_limited": [
+    "No v01 confirmation item or source family is reused as v02 confirmation.",
+    "Previously audited HTTP/QUIC/TLS RFC family may appear in v02 development only.",
+    "OpenStax sources with unresolved edition-specific license terms are excluded.",
+    "Tatoeba does not represent multi-turn dialogue.",
+    "No D:\\1Download access; no Heritage Reporting Corp. SCOTUS transcript access."
+  ],
+  "tatoeba_assignment": {
+    "candidate_source": "Official read-only Tatoeba API, stable /v1/sentences endpoint",
+    "eligibility": "English, owned, approved, CC BY 2.0 FR, contributor absent from v01, sentence ID absent from v01",
+    "family_key": "contributor ID",
+    "split_rule": "SHA256(UTF8('omega-book-v02:tatoeba-owner:' + contributor_id)); first digest byte even=dev, odd=confirm",
+    "selection_rule": "Among API-random eligible contributors, choose lexicographically smallest contributor hashes per split; keep up to 5 API-random eligible sentences per contributor, ranked by SHA256('omega-book-v02:sentence:' + sentence_id)."
+  },
+  "gate": {
+    "exact_overlap": "Unicode NFKC + casefold word 8-grams, token expression [^\\W_]+, exact bijective token-ID packing, document-bounded.",
+    "lineage": "Zero source-family or subsystem group may occur in both dev and confirm.",
+    "residual_overlap": "All cross-split grams require source-span ledger review; only generic unavoidable boilerplate/idiom may remain, with no copied phrases in the ledger.",
+    "lexical_image": "Fit dev only; <= 8 MiB."
+  },
+  "immutable_inputs": {
+    "v01_directory": "experiments/omega-book-v01 (read-only)",
+    "frozen_clone_directories": ["experiments/orraenix-agent-frozen-clone-v01", "experiments/orraenix-agent-frozen-clone-v02"]
+  }
+}

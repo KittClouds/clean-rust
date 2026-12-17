@@ -1,0 +1,263 @@
+{
+  "format": "CHIMERA_JOINTIE_STAGE_V01",
+  "model": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "query_entities": [
+    {
+      "label": "person",
+      "text": "Acme",
+      "confidence": 0.955409586429596,
+      "start": 14,
+      "end": 18
+    },
+    {
+      "label": "organization",
+      "text": "Acme",
+      "confidence": 0.5189360976219177,
+      "start": 14,
+      "end": 18
+    }
+  ],
+  "document_outputs": [
+    {
+      "source_id": "synthetic-identity-context-swap-doc-001",
+      "revision": "synthetic-identity-context-swap-v01",
+      "result": {
+        "entities": [
+          {
+            "id": "e1",
+            "type": "person",
+            "text": "Bob",
+            "start": 0,
+            "end": 3,
+            "confidence": 0.9950256595795949
+          },
+          {
+            "id": "e2",
+            "type": "organization",
+            "text": "Acme",
+            "start": 11,
+            "end": 15,
+            "confidence": 0.9982164416322196
+          },
+          {
+            "id": "e3",
+            "type": "person",
+            "text": "Alice",
+            "start": 27,
+            "end": 32,
+            "confidence": 0.9954282020619015
+          },
+          {
+            "id": "e4",
+            "type": "organization",
+            "text": "Acme",
+            "start": 43,
+            "end": 47,
+            "confidence": 0.9994686070983034
+          },
+          {
+            "id": "e5",
+            "type": "location",
+            "text": "Paris",
+            "start": 51,
+            "end": 56,
+            "confidence": 0.9865695719992587
+          },
+          {
+            "id": "e6",
+            "type": "location",
+            "text": "London",
+            "start": 58,
+            "end": 64,
+            "confidence": 0.9546581742810949
+          }
+        ],
+        "relations": [
+          {
+            "type": "works_for",
+            "head": "e3",
+            "tail": "e4",
+            "confidence": 0.721490033487474
+          }
+        ],
+        "feasible": true
+      }
+    }
+  ],
+  "graph_candidates": {
+    "nodes": [
+      {
+        "canonical_id": "e:1901a64995d3c21cd9b0d153e574ee04d4b801221eecbbe30092b88130e7822a",
+        "name": "Paris",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: Paris\ntype: location",
+        "source": {
+          "source_id": "synthetic-identity-context-swap-doc-001",
+          "revision": "synthetic-identity-context-swap-v01"
+        },
+        "span_bytes": {
+          "start": 51,
+          "end": 56
+        },
+        "joint_entity_id": "e5",
+        "joint_score": 0.9865695719992587
+      },
+      {
+        "canonical_id": "e:28b04dd6552af5ddfc92dc288f4416a46ae32365534cdfe0a7c973eb6bbb65cb",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-identity-context-swap-doc-001",
+          "revision": "synthetic-identity-context-swap-v01"
+        },
+        "span_bytes": {
+          "start": 11,
+          "end": 15
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9982164416322196
+      },
+      {
+        "canonical_id": "e:6ca9b0085a9e9b7ba04116587a0acaeb51579f74991583d3244f5189a5a7f94f",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-identity-context-swap-doc-001",
+          "revision": "synthetic-identity-context-swap-v01"
+        },
+        "span_bytes": {
+          "start": 43,
+          "end": 47
+        },
+        "joint_entity_id": "e4",
+        "joint_score": 0.9994686070983034
+      },
+      {
+        "canonical_id": "e:96f3f8fd26bd1b31d00c8eb0428437ab6ae6769c5da299e7effa38ddba6bc1c9",
+        "name": "London",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: London\ntype: location",
+        "source": {
+          "source_id": "synthetic-identity-context-swap-doc-001",
+          "revision": "synthetic-identity-context-swap-v01"
+        },
+        "span_bytes": {
+          "start": 58,
+          "end": 64
+        },
+        "joint_entity_id": "e6",
+        "joint_score": 0.9546581742810949
+      },
+      {
+        "canonical_id": "e:9e910b3c08ce1621c9fe41c9c989f5a498f6c05acbae05526793e27aa3fe5dc7",
+        "name": "Bob",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Bob\ntype: person",
+        "source": {
+          "source_id": "synthetic-identity-context-swap-doc-001",
+          "revision": "synthetic-identity-context-swap-v01"
+        },
+        "span_bytes": {
+          "start": 0,
+          "end": 3
+        },
+        "joint_entity_id": "e1",
+        "joint_score": 0.9950256595795949
+      },
+      {
+        "canonical_id": "e:ce810bcae391167aafd282a674612954d19ec55db41d8bb1e5929ae9ad500e82",
+        "name": "Alice",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Alice\ntype: person",
+        "source": {
+          "source_id": "synthetic-identity-context-swap-doc-001",
+          "revision": "synthetic-identity-context-swap-v01"
+        },
+        "span_bytes": {
+          "start": 27,
+          "end": 32
+        },
+        "joint_entity_id": "e3",
+        "joint_score": 0.9954282020619015
+      }
+    ],
+    "relations": [
+      {
+        "predicate": "works_for",
+        "inverse": false,
+        "embedding_text": "name: works_for"
+      },
+      {
+        "predicate": "works_for",
+        "inverse": true,
+        "embedding_text": "name: inverse_works_for"
+      }
+    ],
+    "edges": [
+      {
+        "source": 2,
+        "target": 5,
+        "relation": 1,
+        "claim_index": 0,
+        "origin": "SyntheticInverse"
+      },
+      {
+        "source": 5,
+        "target": 2,
+        "relation": 0,
+        "claim_index": 0,
+        "origin": "ExplicitClaim"
+      }
+    ],
+    "claims": [
+      {
+        "subject": "e:ce810bcae391167aafd282a674612954d19ec55db41d8bb1e5929ae9ad500e82",
+        "predicate": "works_for",
+        "object": "e:6ca9b0085a9e9b7ba04116587a0acaeb51579f74991583d3244f5189a5a7f94f",
+        "polarity": "Positive",
+        "modality": "Asserted",
+        "admission": "Admitted",
+        "score": 0.721490033487474,
+        "evidence": [
+          {
+            "source": {
+              "source_id": "synthetic-identity-context-swap-doc-001",
+              "revision": "synthetic-identity-context-swap-v01"
+            },
+            "span": {
+              "start": 27,
+              "end": 32
+            },
+            "occurrence": null
+          },
+          {
+            "source": {
+              "source_id": "synthetic-identity-context-swap-doc-001",
+              "revision": "synthetic-identity-context-swap-v01"
+            },
+            "span": {
+              "start": 43,
+              "end": 47
+            },
+            "occurrence": null
+          }
+        ],
+        "model": {
+          "family": "fastino/gliner2.5-small-v1-joint-ie",
+          "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+          "schema_revision": "chimera-joint-schema-v01"
+        }
+      }
+    ]
+  },
+  "graph_admission_threshold": 0.5,
+  "raw_scores_are_calibrated": false
+}

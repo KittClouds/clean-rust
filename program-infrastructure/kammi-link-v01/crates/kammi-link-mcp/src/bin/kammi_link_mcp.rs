@@ -26,15 +26,21 @@ async fn main() -> Result<()> {
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--endpoint" => {
-                endpoint = args.next().ok_or_else(|| anyhow!("missing value for --endpoint"))?;
+                endpoint = args
+                    .next()
+                    .ok_or_else(|| anyhow!("missing value for --endpoint"))?;
             }
             "--token-file" => {
                 token_file = Some(PathBuf::from(
-                    args.next().ok_or_else(|| anyhow!("missing value for --token-file"))?,
+                    args.next()
+                        .ok_or_else(|| anyhow!("missing value for --token-file"))?,
                 ));
             }
             "--agent" => {
-                expected_agent = Some(args.next().ok_or_else(|| anyhow!("missing value for --agent"))?);
+                expected_agent = Some(
+                    args.next()
+                        .ok_or_else(|| anyhow!("missing value for --agent"))?,
+                );
             }
             "--token" => {
                 return Err(anyhow!(
@@ -102,7 +108,8 @@ async fn main() -> Result<()> {
         let val: Value = match serde_json::from_str(trimmed) {
             Ok(v) => v,
             Err(e) => {
-                let err = JsonRpcResponse::err(Some(Value::Null), -32700, format!("Parse error: {e}"));
+                let err =
+                    JsonRpcResponse::err(Some(Value::Null), -32700, format!("Parse error: {e}"));
                 writeln!(out, "{}", serde_json::to_string(&err)?)?;
                 out.flush()?;
                 continue;

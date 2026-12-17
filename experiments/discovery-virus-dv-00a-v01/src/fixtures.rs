@@ -310,13 +310,9 @@ pub fn generate(docs_per_family: usize) -> FixtureSet {
 
     let mut patterns = Vec::new();
     for spec in &specs {
-        let pattern = build_pattern(
-            patterns.len() as u32,
-            spec,
-            "fixture",
-            None,
-            &|token| vocab.id(token),
-        )
+        let pattern = build_pattern(patterns.len() as u32, spec, "fixture", None, &|token| {
+            vocab.id(token)
+        })
         .expect("fixture pattern must resolve");
         patterns.push(pattern);
     }
@@ -508,12 +504,13 @@ fn fixture_ambiguous(b: &mut Builder, rng: &mut Rng) {
 fn fixture_ordering(b: &mut Builder, rng: &mut Rng, index: usize) {
     for _ in 0..8 {
         let n = rng.range(2, 3);
-    b.filler_sentence(rng, n);
-        let suffix = if index % 2 == 0 { "Hall" } else { "Gate" };
-        b.plant_multi(
-            &["Vale", "of", suffix],
-            &format!("Vale *{{1..1}} {suffix}"),
-        );
+        b.filler_sentence(rng, n);
+        let suffix = if index.is_multiple_of(2) {
+            "Hall"
+        } else {
+            "Gate"
+        };
+        b.plant_multi(&["Vale", "of", suffix], &format!("Vale *{{1..1}} {suffix}"));
     }
     let n = rng.range(2, 3);
     b.filler_sentence(rng, n);
@@ -547,7 +544,9 @@ fn fixture_common(b: &mut Builder, rng: &mut Rng) {
 }
 
 fn fixture_rare(b: &mut Builder, rng: &mut Rng, index: usize) {
-    let names = ["zephyr", "quill", "onyx", "ember", "cobalt", "morrow", "sallow", "tallow"];
+    let names = [
+        "zephyr", "quill", "onyx", "ember", "cobalt", "morrow", "sallow", "tallow",
+    ];
     let n = rng.range(2, 3);
     b.filler_sentence(rng, n);
     let name = names[index % names.len()];

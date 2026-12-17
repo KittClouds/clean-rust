@@ -1,0 +1,172 @@
+{
+  "attempt": "a049",
+  "track": "Commission-11 C11-01: Autonomous Spectral Rank & Directional OOM",
+  "status": "PASS",
+  "dev_summary": {
+    "exact_population_directional_ring": {
+      "row_conv_vs_true_TV": 0.512,
+      "row_conv_vs_reversed_TV": 2.948e-15,
+      "fwd_col_vs_true_TV": 2.89e-15,
+      "fwd_col_vs_reversed_TV": 0.512,
+      "tv_below_1e12": true
+    },
+    "controls": {
+      "1_two_state_switch": {
+        "selected_rank": 2,
+        "status": "VALID_RANK_DISCOVERED",
+        "cand_ranks": [
+          1,
+          2
+        ],
+        "weyl_floor": 0.00904,
+        "markov1_test_nll": 0.632531,
+        "oom_test_nll": 0.623534
+      },
+      "2_directed_6ring_raw_unstabilized": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION",
+        "cand_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cone_violations_count": 4
+      },
+      "3_directed_6ring_ridge01_regularized": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION",
+        "cand_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "markov1_test_nll": 0.673607,
+        "oom_test_nll": 0.693155
+      },
+      "4_reversed_6ring": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION"
+      },
+      "5_iid_fair_coin": {
+        "selected_rank": 1,
+        "status": "IID_OR_RANK1_FALLBACK",
+        "cand_ranks": [
+          1
+        ]
+      },
+      "6_small_sample_cone_stress": {
+        "status": "SPECTRAL_CONE_VIOLATION",
+        "n_violations": 1
+      },
+      "3b_directed_6ring_windowed_projection": {
+        "valid": false,
+        "status": "SPECTRAL_CONE_VIOLATION",
+        "nll": null
+      },
+      "7_unseen_rank4_ring": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION",
+        "cand_ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "confirmation_summary": {
+    "exact_population_directional_ring": {
+      "row_conv_vs_true_TV": 0.512,
+      "row_conv_vs_reversed_TV": 2.948e-15,
+      "fwd_col_vs_true_TV": 2.89e-15,
+      "fwd_col_vs_reversed_TV": 0.512,
+      "tv_below_1e12": true
+    },
+    "controls": {
+      "1_two_state_switch": {
+        "selected_rank": 2,
+        "status": "VALID_RANK_DISCOVERED",
+        "cand_ranks": [
+          1,
+          2
+        ],
+        "weyl_floor": 0.007781,
+        "markov1_test_nll": 0.640653,
+        "oom_test_nll": 0.631665
+      },
+      "2_directed_6ring_raw_unstabilized": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION",
+        "cand_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cone_violations_count": 4
+      },
+      "3_directed_6ring_ridge01_regularized": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION",
+        "cand_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "markov1_test_nll": 0.670494,
+        "oom_test_nll": 0.693174
+      },
+      "4_reversed_6ring": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION"
+      },
+      "5_iid_fair_coin": {
+        "selected_rank": 1,
+        "status": "IID_OR_RANK1_FALLBACK",
+        "cand_ranks": [
+          1
+        ]
+      },
+      "6_small_sample_cone_stress": {
+        "status": "SPECTRAL_CONE_VIOLATION",
+        "n_violations": 1
+      },
+      "3b_directed_6ring_windowed_projection": {
+        "valid": false,
+        "status": "SPECTRAL_CONE_VIOLATION",
+        "nll": null
+      },
+      "7_unseen_rank4_ring": {
+        "selected_rank": 1,
+        "status": "COLLAPSED_TO_RANK1_AFTER_CONE_REJECTION",
+        "cand_ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "cone_violations_logged": 10,
+  "resources": {
+    "cpu_seconds": 6.4375,
+    "cpu_core_hours": 0.001788,
+    "cap_core_hours": 0.075,
+    "peak_rss_gib": 0.0369,
+    "host_avail_ram_gib": 8.9843
+  },
+  "qualification": "HOLD"
+}

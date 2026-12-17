@@ -1,0 +1,55 @@
+{
+  "campaign": "cast-tts-audit-r05",
+  "run_slug": "alex-r05-writeup-probes",
+  "title": "Alex registry lexicon and speaker attribution, R05: write-up and probe tests",
+  "summary": "Write-up of the Alex registry lexicon (phoenix-alex) and the speaker attribution built on it (phoenix-attribution v1) in the R05 source at 5d16cb29, with 18 code chunks and ranked risks R1 to R10. Probe tests ran in a scratch copy of the crates, not in the R05 tree. (a) A non-speech verb after a quote binds a direct speaker: reproduced for began and added. Controls: shouted binds, turned does not, He began does not. (b) An honorific label, Dr. Mercer, gets no bare-surname form. Control: Ryan Quicksave does get one. Existing suites pass: phoenix-alex 10 unit tests, phoenix-attribution 11 unit tests, and the frozen fixture with 112 of 200 quotes bound at 99.1 percent precision and 1 false binding. The probes are constructed cases; real-prose rates were not measured. The scratch copy removed one dev-dependency used only by examples; receipts/alex-probe-scratch.patch records every change. Proposed exploratory evidence only: no authority, no promotion, no production use. AI-only review by one reviewer; not human-adjudicated; not independently verified.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "r05/crates/phoenix-alex/src/lib.rs": "1160d3eb30e14779b0852f2b4d54b1fc68cbf42bfa73ebd42b6c58a19059c12f",
+    "r05/crates/phoenix-alex/src/normalize.rs": "864a1a790da71ca18f599662ba820e7566d5576e8b68b2b097a1e666871e3db3",
+    "r05/crates/phoenix-alex/src/tests.rs": "56ac2f1e82953a03e6691bf499e128aaf1926430eb47e3fd5d3999fbf56b842e",
+    "r05/crates/phoenix-attribution/src/lib.rs": "9933e030502899503c71c9d99aadd7171c02a4dd60f5c1e4e42fa94d28303ecb",
+    "r05/crates/phoenix-attribution/src/quotes.rs": "fd5df5b0f63932ab4b60ec8c188a8e231cad71424476a7507afec1ea32cea8f9",
+    "r05/crates/phoenix-attribution/src/tests.rs": "7b510e84814e74fe63019051b4e04eb76f8e0dc1cff008024a0ecc2859c0dc8e",
+    "r05/crates/phoenix-attribution/tests/fixture.rs": "30431247da8b91ce8d442865d59f5ab6e0220e9f973031718f652ac545a72cb6",
+    "r05/crates/phoenix-graph-generation-v2/src/speaker.rs": "c9142b7d318e399e22402b90f42f9b8c26b0c33db5f1e6a0f1cb5d0a1c7ca603",
+    "r05/crates/phoenix-app-core/src/scene_authority_v2.rs": "0069958efbd1468860fcdaeeac11d29d26c5381e7cb190c83bedf62d829d3105",
+    "r05/crates/phoenix-app-core/src/appearances.rs": "23428ce955488b724393b0c3b9a9d867645dd340ca4b82797b74253b3908c6b7",
+    "r05/crates/phoenix-entity-producer/src/build.rs": "754bbc45cd78c1b31117a8d082805177dd09ae9785ec86cff15f20688c507a43",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/entity_cast.rs": "703f727f5eec6d2e239b79fd29f6e58a91425198aadcfc6f3c0316c669b699b6",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/entity_dialogue.rs": "ac1af2d6d0b9bf4c9445df6e2f5d48fa545ce0370d20d38acdeb4d9feb9123be"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code (Haiku 5.5)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": ["Claude Code (Haiku 5.5)"]
+  },
+  "tags": ["alex", "phoenix-alex", "attribution", "speaker", "r05", "probe", "constructed-cases", "proposed-engineering", "metadata-only"],
+  "artifacts": [
+    {
+      "label": "ALEX-R05-WRITEUP.md",
+      "path": "ALEX-R05-WRITEUP.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "alex-probe-tests.log",
+      "path": "receipts/alex-probe-tests.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "alex-probe-scratch.patch",
+      "path": "receipts/alex-probe-scratch.patch",
+      "artifact_class": "receipt",
+      "media_type": "text/x-diff"
+    }
+  ]
+}

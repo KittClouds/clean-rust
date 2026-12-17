@@ -1,0 +1,45 @@
+{
+  "all_corrupted_seeds_rejected": true,
+  "attempt": "a001",
+  "clean_tasks_verified": 4,
+  "corrupted_seeds_tested": 6,
+  "phase": "LOOM-01",
+  "seeds": [
+    {
+      "mismatch_count": 1,
+      "rejected": true,
+      "sample": "SymbolOrRepoMismatch { index: 0, expected: \"disposable-pharos::GatewayRouter::handle@rev-disposable-001#foundry-gen-disposable-001\", actual: \"disposable-pharos::WrongSymbolInSameRepo::bad@rev-disposable-001#foundry-gen-disposable-001\" }",
+      "seed": "wrong_symbol_in_right_repo"
+    },
+    {
+      "mismatch_count": 1,
+      "rejected": true,
+      "sample": "GenerationMismatch { expected: \"foundry-gen-disposable-001\", actual: \"foundry-gen-disposable-001-stale\" }",
+      "seed": "wrong_generation"
+    },
+    {
+      "mismatch_count": 1,
+      "rejected": true,
+      "sample": "SliceSha256OrBytesMismatch { id: \"disposable-pharos::src/pharos_engine.rs\", expected: \"rev-disposable-001:117:28498e33746dca1c0f6d3d8568308ed98000e585b13d44b412124396ac076877\", actual: \"rev-disposable-001:117:a8498e33746dca1c0f6d3d8568308ed98000e585b13d44b412124396ac076877\" }",
+      "seed": "changed_byte"
+    },
+    {
+      "mismatch_count": 1,
+      "rejected": true,
+      "sample": "EdgeMismatch { expected: [EdgeRecord { from: \"GatewayRouter::handle\", kind: \"calls\", to: \"PolicyFilter::allow\" }, EdgeRecord { from: \"PolicyFilter::allow\", kind: \"calls\", to: \"PharosEngine::query\" }], actual: [EdgeRecord { from: \"PolicyFilter::allow\", kind: \"calls\", to: \"GatewayRouter::handle\" }, EdgeRecord { from: \"PolicyFilter::allow\", kind: \"calls\", to: \"PharosEngine::query\" }] }",
+      "seed": "reversed_edge"
+    },
+    {
+      "mismatch_count": 1,
+      "rejected": true,
+      "sample": "ScoreBitMismatch { symbol: \"GatewayRouter::handle\", expected_bits: 4607002274814922588, actual_bits: 4607002274814922589 }",
+      "seed": "altered_score_bit"
+    },
+    {
+      "mismatch_count": 1,
+      "rejected": true,
+      "sample": "TieOrderMismatch { expected: [\"GatewayRouter::handle\", \"PharosEngine::query\", \"PolicyFilter::allow\", \"GatewayRouter::audit\", \"PolicyFilter::check_tie\"], actual: [\"GatewayRouter::handle\", \"PharosEngine::query\", \"PolicyFilter::allow\", \"PolicyFilter::check_tie\", \"GatewayRouter::audit\"] }",
+      "seed": "reordered_tie"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "attempt": "a058",
+  "track": "Commission-12 C12-02: The Broken Chord (Packed uint4 Resonator)",
+  "status": "PASS",
+  "scientific_qualification": "HOLD",
+  "hard_gate": {
+    "exact_packed_d_half_bytes": true,
+    "zero_wrong_valid_gated": true,
+    "zero_false_convergences_on_canceling_slots": true,
+    "slot_only_exposes_vulnerability": true
+  },
+  "summary": {
+    "attempt": "a058",
+    "D": 1024,
+    "V_per_factor": 24,
+    "packed_bytes_per_vector": 512,
+    "persisted_codebook_bytes": 36864,
+    "valid_superposition_sweep": [
+      {
+        "K_superposed": 1,
+        "n_trials": 20,
+        "composite_gated": {
+          "correct": 20,
+          "abstain": 0,
+          "wrong": 0
+        },
+        "slot_only_ablation": {
+          "correct": 20,
+          "wrong": 0
+        }
+      },
+      {
+        "K_superposed": 3,
+        "n_trials": 20,
+        "composite_gated": {
+          "correct": 17,
+          "abstain": 3,
+          "wrong": 0
+        },
+        "slot_only_ablation": {
+          "correct": 20,
+          "wrong": 0
+        }
+      },
+      {
+        "K_superposed": 12,
+        "n_trials": 20,
+        "composite_gated": {
+          "correct": 17,
+          "abstain": 3,
+          "wrong": 0
+        },
+        "slot_only_ablation": {
+          "correct": 17,
+          "wrong": 0
+        }
+      }
+    ],
+    "adversarial_canceling_slot_trials": 25,
+    "adversarial_slot_only_false_convergences": 25,
+    "adversarial_composite_gated_false_convergences": 0,
+    "adversarial_examples": [
+      {
+        "trial": 0,
+        "slot_only": {
+          "status": "CONVERGED",
+          "triple": [
+            7,
+            6,
+            2
+          ],
+          "min_slot_sim": 0.4698,
+          "comp_sim": 0.4698,
+          "comp_gap": 0.00794
+        },
+        "composite_gated": {
+          "status": "RESONATOR_NONCONVERGENCE",
+          "reason": "COMPOSITE_GATE_REJECTED",
+          "triple": null,
+          "min_slot_sim": 0.4698,
+          "comp_sim": 0.4698,
+          "comp_gap": 0.00794
+        }
+      },
+      {
+        "trial": 1,
+        "slot_only": {
+          "status": "CONVERGED",
+          "triple": [
+            21,
+            21,
+            23
+          ],
+          "min_slot_sim": 0.50259,
+          "comp_sim": 0.50259,
+          "comp_gap": 0.02574
+        },
+        "composite_gated": {
+          "status": "RESONATOR_NONCONVERGENCE",
+          "reason": "COMPOSITE_GATE_REJECTED",
+          "triple": null,
+          "min_slot_sim": 0.50259,
+          "comp_sim": 0.50259,
+          "comp_gap": 0.02574
+        }
+      },
+      {
+        "trial": 2,
+        "slot_only": {
+          "status": "CONVERGED",
+          "triple": [
+            16,
+            22,
+            4
+          ],
+          "min_slot_sim": 0.49284,
+          "comp_sim": 0.49284,
+          "comp_gap": 0.00687
+        },
+        "composite_gated": {
+          "status": "RESONATOR_NONCONVERGENCE",
+          "reason": "COMPOSITE_GATE_REJECTED",
+          "triple": null,
+          "min_slot_sim": 0.49284,
+          "comp_sim": 0.49284,
+          "comp_gap": 0.00687
+        }
+      },
+      {
+        "trial": 3,
+        "slot_only": {
+          "status": "CONVERGED",
+          "triple": [
+            18,
+            2,
+            5
+          ],
+          "min_slot_sim": 0.51268,
+          "comp_sim": 0.51268,
+          "comp_gap": 0.04213
+        },
+        "composite_gated": {
+          "status": "RESONATOR_NONCONVERGENCE",
+          "reason": "COMPOSITE_GATE_REJECTED",
+          "triple": null,
+          "min_slot_sim": 0.51268,
+          "comp_sim": 0.51268,
+          "comp_gap": 0.04213
+        }
+      },
+      {
+        "trial": 4,
+        "slot_only": {
+          "status": "CONVERGED",
+          "triple": [
+            1,
+            9,
+            23
+          ],
+          "min_slot_sim": 0.50145,
+          "comp_sim": 0.50145,
+          "comp_gap": 0.02451
+        },
+        "composite_gated": {
+          "status": "RESONATOR_NONCONVERGENCE",
+          "reason": "COMPOSITE_GATE_REJECTED",
+          "triple": null,
+          "min_slot_sim": 0.50145,
+          "comp_sim": 0.50145,
+          "comp_gap": 0.02451
+        }
+      }
+    ]
+  },
+  "resources": {
+    "cpu_seconds": 7.9219,
+    "cpu_core_hours": 0.002201,
+    "cap_core_hours": 0.07,
+    "peak_rss_gib": 0.0378,
+    "host_avail_ram_gib": 9.6752,
+    "tracemalloc_peak_heap_bytes": 2249216
+  }
+}

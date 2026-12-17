@@ -1,0 +1,62 @@
+[
+  {
+    "entry_id": "LG-C01-FAIL-001",
+    "camp": "C01-00",
+    "attempt": "a001_initial_gate",
+    "severity": "metrology_bug_and_test_harness",
+    "summary": "First C01-00 gate run exited HOLD_FAILED (8/10 passed) and exposed a silent 64-bit ctypes handle truncation bug in sim/resource_guard.py (process RSS reported 0.0 GiB).",
+    "details": {
+      "bug_1_rss_guard": "GetCurrentProcess() lacked restype=c_void_p on 64-bit Windows, causing GetProcessMemoryInfo to fail silently and report 0 bytes RSS. Fixed by declaring explicit argtypes/restype and using K32GetProcessMemoryInfo; verified live RSS ~35-72 MiB.",
+      "control_2_finite_diff": "Finite-diff Jacobian with eps=1e-6 had passive sigma_2 = 1.106e-8 (relative 1.14e-10) against absolute threshold 1e-8. Fixed step to eps=1e-5 and relative rank tolerance sigma_2/sigma_1 < 1e-9.",
+      "control_7_equilibrium_horizon": "Adiabatic energy conserved to 2.73e-12 (relative 5.3e-16), but t=127 left 2.55e-6 transient mode decay vs 1e-6 equilibrium check. Extended horizon to t=277 and tightened check to 1e-9."
+    },
+    "disposition": "REPAIRED_AND_VERIFIED_PASS"
+  },
+  {
+    "entry_id": "LG-C01-FAIL-002",
+    "camp": "C01-01a",
+    "attempt": "a001_pilot",
+    "severity": "stage2_reconstruction_defect",
+    "summary": "Stage-2 bounded law fitter prematurely locked onto single full-support 6-way parity on y = sign(AB + CD + EF) (parity Fourier coeff = -0.50 > 0.25), capping clean held-out accuracy at 75.1% despite 20/20 exact 6/6 support discovery by SCINTILLA-01.",
+    "details": {
+      "root_cause": "maj(AB, CD, EF) = 0.5*AB + 0.5*CD + 0.5*EF - 0.5*ABCDEF has |M_S| = 0.50, exceeding the naive single-monomial shortcut threshold 0.25 without checking empirical residual error against calibrated noise floor.",
+      "repair_needed": "Require Stage-2 validation error to match calibrated noise rate q_hat before accepting single-monomial parity; otherwise fall through to bounded multi-factor ridge/sparse fit."
+    },
+    "disposition": "OPEN_REPAIR_BEFORE_C01_01B"
+  },
+  {
+    "entry_id": "LG-C01-FAIL-003",
+    "camp": "C01-01a",
+    "attempt": "a001_pilot",
+    "severity": "reporting_aggregation_key",
+    "summary": "In c01_01a_summary.json, d64_crn_ceiling_vs_ind_eta035 aggregated R3_IND_NOISE and R3_CRN together under method='R3_SCINTILLA_01' because summary grouping keyed on (condition_id, method) instead of (condition_id, method, noise_tag).",
+    "details": {
+      "raw_data_intact": "Per-trial JSONL preserved exact noise_tag separation: R3_CRN achieved 20/20 exact support (13/20 exact law, 0/20 FWER, 83.65% clean acc, 102,144 med calls), whereas R3_IND_NOISE achieved 0/20 exact support (18/20 UNRESOLVED, 0/20 FWER, 49.44% acc, 10,304 med calls).",
+      "repair_needed": "Key future summary tables on (condition_id, method, noise_tag)."
+    },
+    "disposition": "LOGGED_SEPARATED_IN_REPORT"
+  },
+  {
+    "entry_id": "LG-C01-FAIL-004",
+    "camp": "C01-01a",
+    "attempt": "a001_pilot",
+    "severity": "acquisition_cost_regression",
+    "summary": "SCINTILLA-01 dense coordinate fallback spent 1,818,240 median oracle calls (4.37 s CPU) on d256_dense_k153_eta015 because it exhausted 128 tree visits before falling back to coordinate probes at n_fb=3072.",
+    "details": {
+      "root_cause": "On dense laws (k=153/256), nearly every internal tree node rings; paying full tree visits plus high-look coordinate fallback is ~13.4x costlier than direct coordinate scouting (though direct coordinate at 256 probes/dim left 102.7 coords unresolved).",
+      "repair_needed": "Add an early density detector (e.g., if >75% of level-2/level-3 groups ring, switch immediately to adaptive-look coordinate scouting)."
+    },
+    "disposition": "OPEN_REPAIR_BEFORE_C01_01B"
+  },
+  {
+    "entry_id": "LG-C01-FAIL-005",
+    "camp": "C01-01a",
+    "attempt": "a001_pilot",
+    "severity": "expected_regime_limitation",
+    "summary": "Fixed-budget R3_COORD_REPEAT_CAL at 256 probes/dim achieved P=1.000, R=1.000, 100% held-out accuracy at eta<=0.15, yet certified 0/20 exact_support because r_tot = 0.179 > m = 0.11 prevented any inactive coordinate from reaching QUIET_AT_RESOLUTION.",
+    "details": {
+      "insight": "Empirically validates Pylara's three-state chamber: certifying all d-k inactive coordinates quiet individually requires O(d * log(d/delta) / m^2) calls (~590k calls at d=256), whereas SCINTILLA-01 certifies entire inactive subtrees quiet in a single group test (~147k-171k calls at d=256)."
+    },
+    "disposition": "SCIENTIFIC_FINDING"
+  }
+]

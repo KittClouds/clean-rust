@@ -58,6 +58,14 @@ impl KammiSession {
     }
 }
 
+#[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialEq)]
+pub struct ToolCallBadge {
+    pub tool_name: String,
+    pub ok: bool,
+    pub latency_ms: u64,
+    pub summary: String,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct KammiMessage {
     pub id: u64,
@@ -67,6 +75,14 @@ pub struct KammiMessage {
     pub model: Option<String>,
     #[serde(default)]
     pub state: MessageState,
+    #[serde(default)]
+    pub doc_entry_id: Option<u64>,
+    #[serde(default)]
+    pub doc_revision: Option<u64>,
+    #[serde(default)]
+    pub doc_content_hash: Option<String>,
+    #[serde(default)]
+    pub tool_badges: Vec<ToolCallBadge>,
 }
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, Eq, PartialEq)]
@@ -122,6 +138,10 @@ mod tests {
             content: String::new(),
             model: None,
             state,
+            doc_entry_id: None,
+            doc_revision: None,
+            doc_content_hash: None,
+            tool_badges: Vec::new(),
         }
     }
 

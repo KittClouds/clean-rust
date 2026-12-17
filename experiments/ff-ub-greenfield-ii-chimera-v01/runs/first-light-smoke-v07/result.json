@@ -1,0 +1,770 @@
+{
+  "format": "CHIMERA_FIRST_LIGHT_V04",
+  "status": "SMOKE_COMPLETE",
+  "classification": "nonblind developmental engineering smoke; no accuracy evaluation",
+  "qualification": "HOLD",
+  "query": "Which organization employs Alice?",
+  "identity": {
+    "gliner_model": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+    "qwen_model": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "greasoner_model": "rmanluo/G-reasoner-34M@a3a4ed2c62281e1c3e0551bd42f2072d9204674f",
+    "device": "cpu",
+    "gfm_source_commit": "b441d578f4853f7c149225eb9aeccc82fe69eb8d",
+    "aggregation": "PyG generic message/aggregate path; fused RSPMM parity not yet verified",
+    "qwen_backend": "Transformers compatibility implementation; upstream vLLM parity not yet verified",
+    "model_artifacts": {
+      "gliner": {
+        "config": {
+          "path": "D:\\phoenix-models\\gliner2.5-small-v1-source\\config.json",
+          "bytes": 4104,
+          "sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97"
+        },
+        "weights": {
+          "path": "D:\\phoenix-models\\gliner2.5-small-v1-source\\model.safetensors",
+          "bytes": 295567700,
+          "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+        }
+      },
+      "qwen": {
+        "config": {
+          "path": "D:\\phoenix-models\\chimera\\qwen-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3\\config.json",
+          "bytes": 727,
+          "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9"
+        },
+        "weights": {
+          "path": "D:\\phoenix-models\\chimera\\qwen-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3\\model.safetensors",
+          "bytes": 1191586416,
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+        },
+        "tokenizer": {
+          "path": "D:\\phoenix-models\\chimera\\qwen-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3\\tokenizer.json",
+          "bytes": 11423705,
+          "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+        }
+      },
+      "greasoner": {
+        "config": {
+          "path": "D:\\phoenix-models\\chimera\\greasoner-a3a4ed2c62281e1c3e0551bd42f2072d9204674f\\config.json",
+          "bytes": 1294,
+          "sha256": "75d14b97d6a077ebc17b09a21170a3ad9272251db59f7ac8cc853165efb2efd5"
+        },
+        "weights": {
+          "path": "D:\\phoenix-models\\chimera\\greasoner-a3a4ed2c62281e1c3e0551bd42f2072d9204674f\\model.pth",
+          "bytes": 138583777,
+          "sha256": "2f2a1a2d2f5725133428941b785f3898255666b06041b58420f75e60599d387d"
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "relation_admission_cutoff": 0.5,
+    "meaning": "fixed development cutoff for graph inclusion; raw GLiNER scores are not calibrated probabilities"
+  },
+  "query_entities": [
+    {
+      "label": "person",
+      "text": "Alice",
+      "confidence": 0.9677509069442749,
+      "start": 27,
+      "end": 32
+    }
+  ],
+  "request_classification": {
+    "status": "OBSERVER_OUTPUT",
+    "model_revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+    "schema_revision": "chimera-request-type-v01",
+    "labels": [
+      "relational_query",
+      "entity_lookup",
+      "attribute_query",
+      "other"
+    ],
+    "result": {
+      "request_type": {
+        "value": "entity_lookup",
+        "confidence": 0.9252505684264811,
+        "probabilities": {
+          "relational_query": 0.02509756578108229,
+          "entity_lookup": 0.9252505684264811,
+          "attribute_query": 0.03006358148340802,
+          "other": 0.019588284309028547
+        }
+      },
+      "_meta": {
+        "feasible": true,
+        "decoder": "independent",
+        "exact": true,
+        "objective": 1.1959835290908813,
+        "violations": []
+      }
+    },
+    "used_for_routing": false,
+    "scores_are_calibrated": false
+  },
+  "classification_used_for_routing": false,
+  "answer_type_hints": {
+    "types": [
+      "organization"
+    ],
+    "source": "exact_public_type_mention",
+    "used_for_filtering": true
+  },
+  "answer_type_filtered_candidates": [
+    {
+      "node": {
+        "canonical_id": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 16,
+          "end": 20
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9996660943863133
+      },
+      "score_raw": -7.220827579498291,
+      "source_backed_path": [
+        {
+          "from": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+          "to": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+          "predicate": "name: works_for",
+          "claim_index": 1,
+          "claim_score_raw": 0.7887670194053324,
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "origin": "ExplicitClaim"
+        }
+      ]
+    },
+    {
+      "node": {
+        "canonical_id": "e:3e55834482a724d9aac74dcc27fc576eaf8962e2b0ded3e8bb9c7f1d293bfde6",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 42,
+          "end": 46
+        },
+        "joint_entity_id": "e5",
+        "joint_score": 0.9993484617173211
+      },
+      "score_raw": -10.361616134643555,
+      "source_backed_path": []
+    }
+  ],
+  "native_query_entities": null,
+  "native_gliner_jointie_comparison": {
+    "status": "UNAVAILABLE_NOT_BUILT",
+    "matched": null,
+    "joint_only": null,
+    "native_only": null
+  },
+  "start_node_candidates": [
+    {
+      "node_index": 4,
+      "canonical_id": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+      "name": "Alice",
+      "entity_type": "person"
+    }
+  ],
+  "jointie_document_outputs": [
+    {
+      "source_id": "synthetic-doc-002",
+      "revision": "synthetic-fixture-v02",
+      "text": "Alice works for Acme in Paris. Bob joined Acme last year.",
+      "result": {
+        "entities": [
+          {
+            "id": "e1",
+            "type": "person",
+            "text": "Alice",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.9959285767076989
+          },
+          {
+            "id": "e2",
+            "type": "organization",
+            "text": "Acme",
+            "start": 16,
+            "end": 20,
+            "confidence": 0.9996660943863133
+          },
+          {
+            "id": "e3",
+            "type": "location",
+            "text": "Paris",
+            "start": 24,
+            "end": 29,
+            "confidence": 0.9990406516976138
+          },
+          {
+            "id": "e4",
+            "type": "person",
+            "text": "Bob",
+            "start": 31,
+            "end": 34,
+            "confidence": 0.9965689159411207
+          },
+          {
+            "id": "e5",
+            "type": "organization",
+            "text": "Acme",
+            "start": 42,
+            "end": 46,
+            "confidence": 0.9993484617173211
+          }
+        ],
+        "relations": [
+          {
+            "type": "located_in",
+            "head": "e2",
+            "tail": "e3",
+            "confidence": 0.5180188880667349
+          },
+          {
+            "type": "works_for",
+            "head": "e1",
+            "tail": "e2",
+            "confidence": 0.7887670194053324
+          }
+        ],
+        "feasible": true
+      }
+    }
+  ],
+  "jointie_stage_receipt": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\first-light-smoke-v07\\result.jointie-stage.json",
+  "graph": {
+    "nodes": [
+      {
+        "canonical_id": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 16,
+          "end": 20
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9996660943863133
+      },
+      {
+        "canonical_id": "e:3e55834482a724d9aac74dcc27fc576eaf8962e2b0ded3e8bb9c7f1d293bfde6",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 42,
+          "end": 46
+        },
+        "joint_entity_id": "e5",
+        "joint_score": 0.9993484617173211
+      },
+      {
+        "canonical_id": "e:4ae9c6d44c91dcb2f79952142c6c45910e42ed82286f8a7fb5b74efc7a701fc7",
+        "name": "Bob",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Bob\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 31,
+          "end": 34
+        },
+        "joint_entity_id": "e4",
+        "joint_score": 0.9965689159411207
+      },
+      {
+        "canonical_id": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64",
+        "name": "Paris",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: Paris\ntype: location",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 24,
+          "end": 29
+        },
+        "joint_entity_id": "e3",
+        "joint_score": 0.9990406516976138
+      },
+      {
+        "canonical_id": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+        "name": "Alice",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Alice\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 0,
+          "end": 5
+        },
+        "joint_entity_id": "e1",
+        "joint_score": 0.9959285767076989
+      }
+    ],
+    "relations": [
+      {
+        "predicate": "located_in",
+        "inverse": false,
+        "embedding_text": "name: located_in"
+      },
+      {
+        "predicate": "works_for",
+        "inverse": false,
+        "embedding_text": "name: works_for"
+      },
+      {
+        "predicate": "located_in",
+        "inverse": true,
+        "embedding_text": "name: inverse_located_in"
+      },
+      {
+        "predicate": "works_for",
+        "inverse": true,
+        "embedding_text": "name: inverse_works_for"
+      }
+    ],
+    "edges": [
+      {
+        "source": 0,
+        "target": 3,
+        "relation": 0,
+        "claim_index": 0,
+        "origin": "ExplicitClaim"
+      },
+      {
+        "source": 0,
+        "target": 4,
+        "relation": 3,
+        "claim_index": 1,
+        "origin": "SyntheticInverse"
+      },
+      {
+        "source": 3,
+        "target": 0,
+        "relation": 2,
+        "claim_index": 0,
+        "origin": "SyntheticInverse"
+      },
+      {
+        "source": 4,
+        "target": 0,
+        "relation": 1,
+        "claim_index": 1,
+        "origin": "ExplicitClaim"
+      }
+    ],
+    "claims": [
+      {
+        "subject": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "predicate": "located_in",
+        "object": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64",
+        "polarity": "Positive",
+        "modality": "Asserted",
+        "admission": "Admitted",
+        "score": 0.5180188880667349,
+        "evidence": [
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 16,
+              "end": 20
+            },
+            "occurrence": null
+          },
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 24,
+              "end": 29
+            },
+            "occurrence": null
+          }
+        ],
+        "model": {
+          "family": "fastino/gliner2.5-small-v1-joint-ie",
+          "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+          "schema_revision": "chimera-joint-schema-v01"
+        }
+      },
+      {
+        "subject": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+        "predicate": "works_for",
+        "object": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "polarity": "Positive",
+        "modality": "Asserted",
+        "admission": "Admitted",
+        "score": 0.7887670194053324,
+        "evidence": [
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 0,
+              "end": 5
+            },
+            "occurrence": null
+          },
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 16,
+              "end": 20
+            },
+            "occurrence": null
+          }
+        ],
+        "model": {
+          "family": "fastino/gliner2.5-small-v1-joint-ie",
+          "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+          "schema_revision": "chimera-joint-schema-v01"
+        }
+      }
+    ]
+  },
+  "identity_candidate_groups": [
+    {
+      "normalized_surface": "acme",
+      "entity_type": "organization",
+      "status": "AMBIGUOUS_IDENTITY_CANDIDATES",
+      "canonical_ids": [
+        "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "e:3e55834482a724d9aac74dcc27fc576eaf8962e2b0ded3e8bb9c7f1d293bfde6"
+      ],
+      "occurrences": [
+        {
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "span_bytes": {
+            "start": 16,
+            "end": 20
+          },
+          "canonical_id": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2"
+        },
+        {
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "span_bytes": {
+            "start": 42,
+            "end": 46
+          },
+          "canonical_id": "e:3e55834482a724d9aac74dcc27fc576eaf8962e2b0ded3e8bb9c7f1d293bfde6"
+        }
+      ],
+      "merged": false
+    },
+    {
+      "normalized_surface": "alice",
+      "entity_type": "person",
+      "status": "SINGLE_OBSERVATION",
+      "canonical_ids": [
+        "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069"
+      ],
+      "occurrences": [
+        {
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "span_bytes": {
+            "start": 0,
+            "end": 5
+          },
+          "canonical_id": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069"
+        }
+      ],
+      "merged": false
+    },
+    {
+      "normalized_surface": "bob",
+      "entity_type": "person",
+      "status": "SINGLE_OBSERVATION",
+      "canonical_ids": [
+        "e:4ae9c6d44c91dcb2f79952142c6c45910e42ed82286f8a7fb5b74efc7a701fc7"
+      ],
+      "occurrences": [
+        {
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "span_bytes": {
+            "start": 31,
+            "end": 34
+          },
+          "canonical_id": "e:4ae9c6d44c91dcb2f79952142c6c45910e42ed82286f8a7fb5b74efc7a701fc7"
+        }
+      ],
+      "merged": false
+    },
+    {
+      "normalized_surface": "paris",
+      "entity_type": "location",
+      "status": "SINGLE_OBSERVATION",
+      "canonical_ids": [
+        "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64"
+      ],
+      "occurrences": [
+        {
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "span_bytes": {
+            "start": 24,
+            "end": 29
+          },
+          "canonical_id": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64"
+        }
+      ],
+      "merged": false
+    }
+  ],
+  "ranked_nodes": [
+    {
+      "node": {
+        "canonical_id": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+        "name": "Alice",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Alice\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 0,
+          "end": 5
+        },
+        "joint_entity_id": "e1",
+        "joint_score": 0.9959285767076989
+      },
+      "score_raw": -3.7977771759033203,
+      "source_backed_path": []
+    },
+    {
+      "node": {
+        "canonical_id": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 16,
+          "end": 20
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9996660943863133
+      },
+      "score_raw": -7.220827579498291,
+      "source_backed_path": [
+        {
+          "from": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+          "to": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+          "predicate": "name: works_for",
+          "claim_index": 1,
+          "claim_score_raw": 0.7887670194053324,
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "origin": "ExplicitClaim"
+        }
+      ]
+    },
+    {
+      "node": {
+        "canonical_id": "e:3e55834482a724d9aac74dcc27fc576eaf8962e2b0ded3e8bb9c7f1d293bfde6",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 42,
+          "end": 46
+        },
+        "joint_entity_id": "e5",
+        "joint_score": 0.9993484617173211
+      },
+      "score_raw": -10.361616134643555,
+      "source_backed_path": []
+    },
+    {
+      "node": {
+        "canonical_id": "e:4ae9c6d44c91dcb2f79952142c6c45910e42ed82286f8a7fb5b74efc7a701fc7",
+        "name": "Bob",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Bob\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 31,
+          "end": 34
+        },
+        "joint_entity_id": "e4",
+        "joint_score": 0.9965689159411207
+      },
+      "score_raw": -11.24155330657959,
+      "source_backed_path": []
+    },
+    {
+      "node": {
+        "canonical_id": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64",
+        "name": "Paris",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: Paris\ntype: location",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 24,
+          "end": 29
+        },
+        "joint_entity_id": "e3",
+        "joint_score": 0.9990406516976138
+      },
+      "score_raw": -13.554981231689453,
+      "source_backed_path": [
+        {
+          "from": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+          "to": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+          "predicate": "name: works_for",
+          "claim_index": 1,
+          "claim_score_raw": 0.7887670194053324,
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "origin": "ExplicitClaim"
+        },
+        {
+          "from": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+          "to": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64",
+          "predicate": "name: located_in",
+          "claim_index": 0,
+          "claim_score_raw": 0.5180188880667349,
+          "source": {
+            "source_id": "synthetic-doc-002",
+            "revision": "synthetic-fixture-v02"
+          },
+          "origin": "ExplicitClaim"
+        }
+      ]
+    }
+  ],
+  "adapter_reference_parity": {
+    "status": "PASS_EXACT",
+    "bitwise_equal": true,
+    "max_absolute_deviation": 0.0,
+    "reference": "separately assembled PyG Data and direct GraphReasoner.forward call"
+  },
+  "claims_are_truth": false,
+  "graph_is_complete": false,
+  "scores_are_calibrated": false,
+  "limitations": [
+    "GLiNER outputs are proposals with source pointers, not verified facts.",
+    "The graph contains only supplied documents and is incomplete.",
+    "A source-backed path is provenance, not a logical proof of the answer.",
+    "This smoke run does not estimate task accuracy or generalization.",
+    "Native Rust GLiNER ONNX runner comparison is deferred until its binary can be built on G:."
+  ],
+  "timings_ms": {
+    "jointie_extraction": 1670.6741000525653,
+    "request_classification": 9767.126099905,
+    "qwen_embedding_and_load": 3658.968700096011,
+    "greasoner_load_and_forward": 1295.7597998902202,
+    "total": 32334.216699935496
+  },
+  "runtime": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 2
+  },
+  "resource": {
+    "measurement": "psutil process counters and OS-visible available memory; CPU-only process",
+    "start": {
+      "process_rss_bytes": 501657600,
+      "process_peak_working_set_bytes": 501657600,
+      "process_vms_bytes": 929456128,
+      "cpu_user_seconds": 1.984375,
+      "cpu_system_seconds": 0.75,
+      "host_available_memory_bytes": 11350605824,
+      "output_volume_free_bytes": 220347404288
+    },
+    "end": {
+      "process_rss_bytes": 3498872832,
+      "process_peak_working_set_bytes": 3506831360,
+      "process_vms_bytes": 4234829824,
+      "cpu_user_seconds": 28.9375,
+      "cpu_system_seconds": 10.15625,
+      "host_available_memory_bytes": 9019310080,
+      "output_volume_free_bytes": 220089581568
+    },
+    "cpu_user_seconds_delta": 26.953125,
+    "cpu_system_seconds_delta": 9.40625,
+    "peak_working_set_bytes": 3506831360,
+    "cuda_used": false
+  }
+}

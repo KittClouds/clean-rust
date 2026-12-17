@@ -1,0 +1,30 @@
+{
+  "schema_version": "15B-EXT-SOURCE-PIN-ADDENDUM-v2",
+  "parent": "15B-EXT-SOURCE-PIN-ADDENDUM-V01.json",
+  "created_before_alternative_source_content_or_scoring": true,
+  "attempt": "15B-ext-a004",
+  "reason": "The a001 Stanford host was unreachable and a002/a003 Gist resolution returned an unrelated RSS feed; those failed attempts remain preserved.",
+  "source_cache": "data/source-cache-v04",
+  "unchanged_git_sources": "Reverify and copy only the 53 pinned Git blobs recorded in 15B-EXT-ACQUISITION-FAILURE-A001.json.",
+  "direct_sources": [
+    {
+      "name": "FraCaS English and French TSV derivative",
+      "origin": "maximoss/fracas Hugging Face dataset",
+      "revision": "3292c417483ae925810e49fecefc00fc577dbdde",
+      "path": "fracas_in_english_and_french.tsv",
+      "url": "https://huggingface.co/datasets/maximoss/fracas/resolve/3292c417483ae925810e49fecefc00fc577dbdde/fracas_in_english_and_french.tsv?download=true",
+      "license_reported_by_dataset_card": "CC-BY-NC-SA-4.0",
+      "scope": "Pinned derivative; retain only English rows after parsing, and require 346 distinct problem IDs with labels before scoring. Not claimed byte-identical to Bill MacCartney XML."
+    },
+    {
+      "name": "WSC273 parquet",
+      "origin": "lighteval/winograd_wsc",
+      "revision": "16a88d0c8bee6f44eee3f255081d70c40f7c1277",
+      "path": "wsc273/test-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/lighteval/winograd_wsc/resolve/16a88d0c8bee6f44eee3f255081d70c40f7c1277/wsc273/test-00000-of-00001.parquet?download=true",
+      "license_reported_by_dataset_card": "CC-BY-4.0",
+      "scope": "Require 273 rows and the declared text, pronoun, two-option, label, and item ID fields."
+    }
+  ],
+  "status": "prospective source binding; no benchmark outputs inspected"
+}

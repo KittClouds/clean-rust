@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/loom-contracts",
+    "crates/loom-sandbox",
+    "crates/loom-broker",
+    "crates/loom-harness",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145" }
+sha2 = { version = "=0.10.9" }
+blake3 = { version = "=1.8.9" }
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+tempfile = { version = "=3.24.0" }
+loom-contracts = { path = "crates/loom-contracts" }
+loom-sandbox = { path = "crates/loom-sandbox" }
+loom-broker = { path = "crates/loom-broker" }

@@ -1,0 +1,95 @@
+{
+  "format": "CHIMERA_IDENTITY_RESOLVER_V03_REGRESSIONS",
+  "classification": "CPU-only synthetic engineering regressions; no model or truth artifact access",
+  "status": "PASS",
+  "check_count": 10,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "same_sentence_graph_only_defers",
+      "status": "PASS",
+      "detail": "same-sentence graph-only proposal must preserve both identity hypotheses and defer"
+    },
+    {
+      "name": "explicit_local_text_graph_and_rank_select",
+      "status": "PASS",
+      "detail": "exact relation wording, exact endpoint-bound claim, and agreeing raw GFM rank select one candidate"
+    },
+    {
+      "name": "raw_gfm_disagreement_defers",
+      "status": "PASS",
+      "detail": "GFM score is only a rank check; disagreement preserves unresolved identity"
+    },
+    {
+      "name": "exact_endpoint_cross_sentence_bridge_selects",
+      "status": "PASS",
+      "detail": "same-document graph claim may bridge distinct sentence spans when it binds both exact mentions"
+    },
+    {
+      "name": "same_source_wrong_endpoint_span_rejected",
+      "status": "PASS",
+      "detail": "matching document identity cannot substitute for exact endpoint occurrence binding"
+    },
+    {
+      "name": "wrong_source_endpoint_rejected",
+      "status": "PASS",
+      "detail": "claim evidence must point to the target's exact source and revision"
+    },
+    {
+      "name": "context_swap_selects_supported_occurrence",
+      "status": "PASS",
+      "detail": "selection follows the occurrence supported by the explicit relation context"
+    },
+    {
+      "name": "relation_reversal_defers",
+      "status": "PASS",
+      "detail": "inverse direction is not treated as the requested relation"
+    },
+    {
+      "name": "preserved_15_case_stress_regression",
+      "status": "PASS",
+      "detail": "retained historical synthetic fixture behavior across 15 cases"
+    },
+    {
+      "name": "preserved_model_output_now_defers_ambiguous_attachment",
+      "status": "PASS",
+      "detail": "V03 read-only replay of the preserved model output rejects the unsupported same-sentence binding"
+    }
+  ],
+  "preserved_model_output_replay": {
+    "input_path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\result.json",
+    "input_bytes": 36071,
+    "input_sha256": "498075f12e6df302e1066f5078d7c47ce0e2b041c4ed48b7298133b18aef847f",
+    "prior_resolver_format": "CHIMERA_IDENTITY_RESOLUTION_V01",
+    "prior_status": "SELECTED",
+    "prior_reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+    "current_format": "CHIMERA_IDENTITY_RESOLUTION_V03",
+    "current_status": "DEFERRED",
+    "current_reason": "SAME_SENTENCE_GRAPH_SUPPORT_NOT_TEXT_CORROBORATED",
+    "current_selected_entity": null,
+    "current_retained_candidate_ids": [
+      "e:5e87e03cd4b74b2c6e191802ff328c0a1b16fe4b6a8c828ba4d0c3099e57b25a",
+      "e:d416a06e4d669d51ab5fd52619272112d952b5be7f41c7587e76cd13bf51510b"
+    ],
+    "rejected_claim_evidence_count": 0
+  },
+  "resource": {
+    "device": "CPU",
+    "cuda_used": false,
+    "wall_seconds": 0.00555610004812479,
+    "process_cpu_seconds": 0.015625,
+    "memory_start": {
+      "host_available_memory_bytes": 7783006208,
+      "process_working_set_bytes": 21843968,
+      "process_peak_working_set_bytes": 21843968,
+      "measurement": "Windows GlobalMemoryStatusEx and GetProcessMemoryInfo"
+    },
+    "memory_end": {
+      "host_available_memory_bytes": 7783079936,
+      "process_working_set_bytes": 22061056,
+      "process_peak_working_set_bytes": 22061056,
+      "measurement": "Windows GlobalMemoryStatusEx and GetProcessMemoryInfo"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "attempt": "materialization-a006",
+  "status": "failed",
+  "phase": "clone_manifest_integrity_review",
+  "error": "1 listed artifact hash differed",
+  "cause": "The existing clone manifest was included in its own artifacts list during regeneration, so the new manifest digest could not match the previous digest.",
+  "source_and_binary_payloads_unchanged": true,
+  "remediation": "Exclude FROZEN-CLONE-MANIFEST-V01.json from its own artifacts list and record its digest externally after sealing.",
+  "review_kind": "exploratory_ai_only",
+  "qualification": "HOLD"
+}

@@ -1,0 +1,77 @@
+{
+  "attempt": "a001",
+  "candidates": [
+    {
+      "name": "Candidate A: NativePlanEngine",
+      "status": "PASSED_REFERENCE_CONTROL",
+      "wall_ms": 0
+    },
+    {
+      "candidate": "Wasmtime+QuickJS-WASM",
+      "details": {
+        "reason": "No local wasmtime, QuickJS/WASI toolchain, C compiler, or offline wasmtime/rquickjs Cargo crates present.",
+        "tools_on_path": {
+          "clang": false,
+          "cmake": false,
+          "gcc": false,
+          "qjs": false,
+          "wasmtime": false
+        }
+      },
+      "status": "BLOCKED_LOCAL_TOOLCHAIN"
+    },
+    {
+      "cold_spawn_ms": 69,
+      "name": "Candidate C: V8IsolatedWorker",
+      "status": "SELECTED_AND_PASSED",
+      "warm_reuse_ms": 1
+    }
+  ],
+  "lifecycle_and_safety_tests": {
+    "cross_run_isolation": true,
+    "fanout_budget_stop_at_4": true,
+    "infinite_loop_killed_ms": 322,
+    "mid_host_call_cancelled": true,
+    "oom_32mb_killed_result": "Err(MemoryExceeded(\"V8 worker terminated on 32 MiB heap/OS limit\"))",
+    "recovered_after_cancel": true,
+    "recovered_after_infinite_loop": true,
+    "recovered_after_oom": true,
+    "security_probes": [
+      {
+        "observed": "Ok(SandboxExecutionResult { output: String(\"EvalError\"), wall_ms: 1, worker_recycled: false })",
+        "passed": true,
+        "probe": "eval_blocked"
+      },
+      {
+        "observed": "Ok(SandboxExecutionResult { output: String(\"EvalError\"), wall_ms: 1, worker_recycled: false })",
+        "passed": true,
+        "probe": "function_ctor_blocked"
+      },
+      {
+        "observed": "Ok(SandboxExecutionResult { output: String(\"undefined\"), wall_ms: 1, worker_recycled: false })",
+        "passed": true,
+        "probe": "process_hidden"
+      },
+      {
+        "observed": "Ok(SandboxExecutionResult { output: String(\"undefined\"), wall_ms: 1, worker_recycled: false })",
+        "passed": true,
+        "probe": "require_hidden"
+      },
+      {
+        "observed": "Ok(SandboxExecutionResult { output: String(\"undefined\"), wall_ms: 1, worker_recycled: false })",
+        "passed": true,
+        "probe": "fetch_hidden"
+      },
+      {
+        "observed": "Ok(SandboxExecutionResult { output: String(\"TypeError\"), wall_ms: 1, worker_recycled: false })",
+        "passed": true,
+        "probe": "dynamic_import_blocked"
+      }
+    ],
+    "thrown_error_sanitized": true
+  },
+  "phase": "LOOM-02",
+  "reference_control": "NativePlanEngine (bounded non-JS plan runner)",
+  "selected_sandbox": "V8IsolatedWorker (Node v24 --permission --disallow-code-generation-from-strings --max-old-space-size=32 + node:vm null-proto context + Win32 Job Object)",
+  "soak_caveat": "Cold/warm single-run timings observed under concurrent 24h Foundry soak; unloaded 3x100 benchmark deferred."
+}

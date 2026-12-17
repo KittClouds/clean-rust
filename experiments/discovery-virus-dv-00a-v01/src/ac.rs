@@ -92,8 +92,7 @@ impl AhoCorasick {
         // BFS failure links. The root's children fail to the root.
         let mut fail = vec![0u32; output.len()];
         let mut queue = std::collections::VecDeque::new();
-        for class in 0..classes {
-            let child = goto[class];
+        for child in goto.iter().copied().take(classes) {
             if child != 0 {
                 fail[child as usize] = 0;
                 queue.push_back(child);

@@ -1,0 +1,291 @@
+{
+  "attempt": "a034",
+  "track": "Commission-09 C09-00: Fossil Bed Fairness & Inclusion Audit",
+  "status": "PASS",
+  "inspected_source": {
+    "path": "substrates/vesper/fossil_bed.py",
+    "bytes": 11481,
+    "sha256": "d219d0ba7c3530a98c00ff4fc87b0db7eceea009d11044d3b8cad40e799bb79a"
+  },
+  "observed_inclusion_law": "NON_UNIFORM_SIZE_BIASED: Under variable record sizes with secondary random eviction, small records retain a small-size survival advantage (e.g., mixed small > large) because admitting a large record requires evicting >=1 additional random victim while large victims free multi-slot budget; records exceeding stratum quota are deterministically rejected (`rejected_too_large`). Strict uniform-reservoir guarantees hold ONLY for fixed/equal record sizes or within dedicated size-stratified sub-quotas.",
+  "exact_enumerable_permutations": {
+    "perm3_cap192": {
+      "0": 0.5013,
+      "1": 0.51,
+      "2": 0.4453
+    },
+    "perm4_cap192": {
+      "0": 0.485,
+      "1": 0.48,
+      "2": 0.4792,
+      "3": 0.4312
+    }
+  },
+  "dev_populations": {
+    "equal_sizes": {
+      "scenario": "equal_sizes",
+      "small_inclusion": {
+        "frozen_uniform": 1.0,
+        "frozen_mixed": 0.5635,
+        "fixed_slot_ref": 0.4167,
+        "size_stratified": 0.5983,
+        "surprise_only": 0.2
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.0,
+        "frozen_mixed": 0.0,
+        "fixed_slot_ref": 0.0,
+        "size_stratified": 0.0,
+        "surprise_only": 0.0
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 0
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 6540
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 54914,
+        "frozen_mixed": 36691,
+        "size_stratified": 33278,
+        "surprise_only": 11802
+      }
+    },
+    "mixed_small_large": {
+      "scenario": "mixed_small_large",
+      "small_inclusion": {
+        "frozen_uniform": 0.7654,
+        "frozen_mixed": 0.4654,
+        "fixed_slot_ref": 0.4189,
+        "size_stratified": 0.8333,
+        "surprise_only": 0.2
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.7593,
+        "frozen_mixed": 0.4,
+        "fixed_slot_ref": 0.41,
+        "size_stratified": 0.7,
+        "surprise_only": 0.2
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 0
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 8239
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65531,
+        "frozen_mixed": 42499,
+        "size_stratified": 65324,
+        "surprise_only": 17922
+      }
+    },
+    "late_arriving_large": {
+      "scenario": "late_arriving_large",
+      "small_inclusion": {
+        "frozen_uniform": 0.729,
+        "frozen_mixed": 0.3653,
+        "fixed_slot_ref": 0.4176,
+        "size_stratified": 0.8356,
+        "surprise_only": 0.2511
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.7423,
+        "frozen_mixed": 0.4607,
+        "fixed_slot_ref": 0.414,
+        "size_stratified": 0.6533,
+        "surprise_only": 0.2467
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 0
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 8622
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65536,
+        "frozen_mixed": 42778,
+        "size_stratified": 65224,
+        "surprise_only": 22776
+      }
+    },
+    "surprise_saturation": {
+      "scenario": "surprise_saturation",
+      "small_inclusion": {
+        "frozen_uniform": 0.9541,
+        "frozen_mixed": 0.599,
+        "fixed_slot_ref": 0.4175,
+        "size_stratified": 0.718,
+        "surprise_only": 1.0
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.9555,
+        "frozen_mixed": 0.356,
+        "fixed_slot_ref": 0.4125,
+        "size_stratified": 1.0,
+        "surprise_only": 0.0
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 0
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 7601
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65504,
+        "frozen_mixed": 42610,
+        "size_stratified": 55866,
+        "surprise_only": 45914
+      }
+    },
+    "oversize_record_and_rev_crit": {
+      "scenario": "oversize_record_and_rev_crit",
+      "small_inclusion": {
+        "frozen_uniform": 0.9563,
+        "frozen_mixed": 0.5236,
+        "fixed_slot_ref": 0.4165,
+        "size_stratified": 0.5993,
+        "surprise_only": 0.3339
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.0,
+        "frozen_mixed": 0.0,
+        "fixed_slot_ref": 0.0,
+        "size_stratified": 0.0,
+        "surprise_only": 0.0
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 40
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 8268
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65469,
+        "frozen_mixed": 42137,
+        "size_stratified": 46343,
+        "surprise_only": 18986
+      }
+    }
+  },
+  "heap_allocation_audit": {
+    "metered_serialized_bytes": 41897,
+    "actual_traced_current_bytes": 138192,
+    "actual_traced_peak_bytes": 140040,
+    "heap_to_metered_ratio": 3.342,
+    "retained_records": 419
+  },
+  "fresh_confirmation_populations": {
+    "mixed_small_large": {
+      "scenario": "mixed_small_large",
+      "small_inclusion": {
+        "frozen_uniform": 0.7654,
+        "frozen_mixed": 0.4654,
+        "fixed_slot_ref": 0.4189,
+        "size_stratified": 0.8333,
+        "surprise_only": 0.2
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.7593,
+        "frozen_mixed": 0.4,
+        "fixed_slot_ref": 0.41,
+        "size_stratified": 0.7,
+        "surprise_only": 0.2
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 0
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 8239
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65531,
+        "frozen_mixed": 42499,
+        "size_stratified": 65324,
+        "surprise_only": 17922
+      }
+    },
+    "late_arriving_large": {
+      "scenario": "late_arriving_large",
+      "small_inclusion": {
+        "frozen_uniform": 0.729,
+        "frozen_mixed": 0.3653,
+        "fixed_slot_ref": 0.4176,
+        "size_stratified": 0.8356,
+        "surprise_only": 0.2511
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.7423,
+        "frozen_mixed": 0.4607,
+        "fixed_slot_ref": 0.414,
+        "size_stratified": 0.6533,
+        "surprise_only": 0.2467
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 0
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 8622
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65536,
+        "frozen_mixed": 42778,
+        "size_stratified": 65224,
+        "surprise_only": 22776
+      }
+    },
+    "oversize_record_and_rev_crit": {
+      "scenario": "oversize_record_and_rev_crit",
+      "small_inclusion": {
+        "frozen_uniform": 0.9549,
+        "frozen_mixed": 0.5071,
+        "fixed_slot_ref": 0.4169,
+        "size_stratified": 0.5992,
+        "surprise_only": 0.3339
+      },
+      "large_inclusion": {
+        "frozen_uniform": 0.0,
+        "frozen_mixed": 0.0,
+        "fixed_slot_ref": 0.0,
+        "size_stratified": 0.0,
+        "surprise_only": 0.0
+      },
+      "oversized_rejected": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 40
+      },
+      "evictions_counter": {
+        "frozen_uniform": 0,
+        "frozen_mixed": 8509
+      },
+      "max_metered_bytes": {
+        "frozen_uniform": 65470,
+        "frozen_mixed": 42134,
+        "size_stratified": 46341,
+        "surprise_only": 18986
+      }
+    }
+  },
+  "resources": {
+    "cpu_seconds": 5.7344,
+    "cpu_core_hours": 0.001593,
+    "cap_core_hours": 0.05,
+    "peak_rss_gib": 0.037,
+    "host_avail_ram_gib": 15.3411
+  },
+  "qualification": "HOLD"
+}

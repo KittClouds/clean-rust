@@ -1,0 +1,112 @@
+{
+  "total_classes": 15,
+  "passed_classes": 15,
+  "failed_classes": 0,
+  "outcomes": [
+    {
+      "id": 1,
+      "failure_class": "Mid-transaction crash during source acquisition",
+      "passed": true,
+      "elapsed_ms": 16.8319,
+      "observation": "reopened journal preserved 1 un-ACKed acquisition event cleanly"
+    },
+    {
+      "id": 2,
+      "failure_class": "Crash during structural parse",
+      "passed": true,
+      "elapsed_ms": 14.597199999999999,
+      "observation": "aborted parse left prior structure generation & parity intact"
+    },
+    {
+      "id": 3,
+      "failure_class": "Crash during Chrysalis or GENESIS incremental update",
+      "passed": true,
+      "elapsed_ms": 21.836000000000002,
+      "observation": "LatestCoherent preserved cohort 1 when new lexical staging aborted"
+    },
+    {
+      "id": 4,
+      "failure_class": "Crash during First Breath embedding batch",
+      "passed": true,
+      "elapsed_ms": 12.1136,
+      "observation": "queued 1 failed batch unit and flushed upon backend recovery"
+    },
+    {
+      "id": 5,
+      "failure_class": "Crash during Pharos incremental graph resolution",
+      "passed": true,
+      "elapsed_ms": 22.337699999999998,
+      "observation": "active pointer held valid pharos generation through staged corruption"
+    },
+    {
+      "id": 6,
+      "failure_class": "Crash after publication before watermark advancement",
+      "passed": true,
+      "elapsed_ms": 32.9188,
+      "observation": "idempotent replay converged to seq watermark with zero duplicate work"
+    },
+    {
+      "id": 7,
+      "failure_class": "Filesystem watcher overflow or missed events",
+      "passed": true,
+      "elapsed_ms": 25.6342,
+      "observation": "detected 1 -> 10 source_gen gap and flagged worktree reconciliation"
+    },
+    {
+      "id": 8,
+      "failure_class": "Corrupt maintenance journal",
+      "passed": true,
+      "elapsed_ms": 26.6327,
+      "observation": "quarantined corrupt journal to .bak and recreated clean SQLite journal"
+    },
+    {
+      "id": 9,
+      "failure_class": "Corrupt staged index partition",
+      "passed": true,
+      "elapsed_ms": 23.3208,
+      "observation": "corrupt staged partition rejected before pointer swap"
+    },
+    {
+      "id": 10,
+      "failure_class": "Disk-full or quota-exceeded during staging",
+      "passed": true,
+      "elapsed_ms": 22.661,
+      "observation": "quota/staging failure rolled back staged file while keeping active cohort"
+    },
+    {
+      "id": 11,
+      "failure_class": "GPU daemon unavailable at startup and recovered later",
+      "passed": true,
+      "elapsed_ms": 20.1362,
+      "observation": "Chrysalis/GENESIS/Pharos kept running during outage; E1 queue caught up on reconnect"
+    },
+    {
+      "id": 12,
+      "failure_class": "Disconnected drive or unavailable external root",
+      "passed": true,
+      "elapsed_ms": 15.0978,
+      "observation": "marked unavailable root OfflineDisconnected without deleting historical symbols"
+    },
+    {
+      "id": 13,
+      "failure_class": "Reused drive letter with wrong volume identity",
+      "passed": true,
+      "elapsed_ms": 16.4454,
+      "observation": "quarantined worktree on volume mismatch (prevented catastrophic mass delete)"
+    },
+    {
+      "id": 14,
+      "failure_class": "Permission revocation during recovery",
+      "passed": true,
+      "elapsed_ms": 15.2315,
+      "observation": "ACL revocation enforced on both live and recovered query paths"
+    },
+    {
+      "id": 15,
+      "failure_class": "Competing worker startup lockfile exclusion",
+      "passed": true,
+      "elapsed_ms": 5.6352,
+      "observation": "second competing worker cleanly refused; lock released on clean drop"
+    }
+  ]
+}

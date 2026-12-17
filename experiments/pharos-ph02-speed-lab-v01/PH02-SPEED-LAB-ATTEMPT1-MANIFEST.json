@@ -1,0 +1,39 @@
+{
+  "campaign": "pharos-ph02-speed-lab-v01",
+  "run_slug": "ph02-speed-lab-attempt1-strict-v1",
+  "title": "PH-02 Speed Lab Attempt 1: strict-contract v1-digest floor (select 2,972x faster, metadata mutation 98.5x faster, 200k register 6.86x faster)",
+  "summary": "Exploratory optimization Attempt 1 in isolated workspace pharos-ph02-speed-lab-v01 preserving 100% bit-for-bit v1 digests and zero changes to rust/ or pharos-ph02-first-light-v01. Fixed latent Publisher::Stale bug on resynchronise store reset, added O(1) ensure_coherent mirror_epoch, cached AuthorityState digests, single-pass bulk_upsert, Arc structural reuse, pre-decoded slot-indexed CompactRefs, and ASCII canonicalizer LUT. 62/62 tests pass, clippy -D warnings clean. 25k select_1kib: 18.72 ms -> 6.3 us (2,972x); 25k metadata_only_mutation: 224.04 ms -> 2.28 ms (98.5x); 200k register: 18.05 s -> 2.63 s (6.86x); 200k resynchronise: 16.96 s -> 4.13 s (4.11x). Review ai_only, proposed exploratory evidence.",
+  "status": "succeeded",
+  "provenance": {
+    "produced_by": {"label": "antigravity", "basis": "manifest_declared"},
+    "retention": "metadata_only"
+  },
+  "review": {"kind": "ai_only", "reviewers": []},
+  "tags": ["pharos", "ph-02", "speed-lab", "attempt-1", "performance", "chrysalis", "exploratory"],
+  "artifacts": [
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\pharos-ph02-speed-lab-v01\\receipts\\attempt1-test.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Attempt 1 cargo test output (62/62 passed)"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\pharos-ph02-speed-lab-v01\\receipts\\attempt1-clippy.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Attempt 1 cargo clippy -D warnings output (clean)"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\pharos-ph02-speed-lab-v01\\receipts\\attempt1-measure-1k-25k.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Attempt 1 release ph02_measure 1000 and 25000 identities"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\pharos-ph02-speed-lab-v01\\receipts\\attempt1-resync-200k.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Attempt 1 release ph02_measure resync-only 200000 identities"
+    }
+  ]
+}

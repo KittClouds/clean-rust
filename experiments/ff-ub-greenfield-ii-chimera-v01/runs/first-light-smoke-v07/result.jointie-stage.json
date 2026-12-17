@@ -1,0 +1,299 @@
+{
+  "format": "CHIMERA_JOINTIE_STAGE_V01",
+  "model": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "query_entities": [
+    {
+      "label": "person",
+      "text": "Alice",
+      "confidence": 0.9677509069442749,
+      "start": 27,
+      "end": 32
+    }
+  ],
+  "document_outputs": [
+    {
+      "source_id": "synthetic-doc-002",
+      "revision": "synthetic-fixture-v02",
+      "result": {
+        "entities": [
+          {
+            "id": "e1",
+            "type": "person",
+            "text": "Alice",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.9959285767076989
+          },
+          {
+            "id": "e2",
+            "type": "organization",
+            "text": "Acme",
+            "start": 16,
+            "end": 20,
+            "confidence": 0.9996660943863133
+          },
+          {
+            "id": "e3",
+            "type": "location",
+            "text": "Paris",
+            "start": 24,
+            "end": 29,
+            "confidence": 0.9990406516976138
+          },
+          {
+            "id": "e4",
+            "type": "person",
+            "text": "Bob",
+            "start": 31,
+            "end": 34,
+            "confidence": 0.9965689159411207
+          },
+          {
+            "id": "e5",
+            "type": "organization",
+            "text": "Acme",
+            "start": 42,
+            "end": 46,
+            "confidence": 0.9993484617173211
+          }
+        ],
+        "relations": [
+          {
+            "type": "located_in",
+            "head": "e2",
+            "tail": "e3",
+            "confidence": 0.5180188880667349
+          },
+          {
+            "type": "works_for",
+            "head": "e1",
+            "tail": "e2",
+            "confidence": 0.7887670194053324
+          }
+        ],
+        "feasible": true
+      }
+    }
+  ],
+  "graph_candidates": {
+    "nodes": [
+      {
+        "canonical_id": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 16,
+          "end": 20
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9996660943863133
+      },
+      {
+        "canonical_id": "e:3e55834482a724d9aac74dcc27fc576eaf8962e2b0ded3e8bb9c7f1d293bfde6",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 42,
+          "end": 46
+        },
+        "joint_entity_id": "e5",
+        "joint_score": 0.9993484617173211
+      },
+      {
+        "canonical_id": "e:4ae9c6d44c91dcb2f79952142c6c45910e42ed82286f8a7fb5b74efc7a701fc7",
+        "name": "Bob",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Bob\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 31,
+          "end": 34
+        },
+        "joint_entity_id": "e4",
+        "joint_score": 0.9965689159411207
+      },
+      {
+        "canonical_id": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64",
+        "name": "Paris",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: Paris\ntype: location",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 24,
+          "end": 29
+        },
+        "joint_entity_id": "e3",
+        "joint_score": 0.9990406516976138
+      },
+      {
+        "canonical_id": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+        "name": "Alice",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Alice\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-002",
+          "revision": "synthetic-fixture-v02"
+        },
+        "span_bytes": {
+          "start": 0,
+          "end": 5
+        },
+        "joint_entity_id": "e1",
+        "joint_score": 0.9959285767076989
+      }
+    ],
+    "relations": [
+      {
+        "predicate": "located_in",
+        "inverse": false,
+        "embedding_text": "name: located_in"
+      },
+      {
+        "predicate": "works_for",
+        "inverse": false,
+        "embedding_text": "name: works_for"
+      },
+      {
+        "predicate": "located_in",
+        "inverse": true,
+        "embedding_text": "name: inverse_located_in"
+      },
+      {
+        "predicate": "works_for",
+        "inverse": true,
+        "embedding_text": "name: inverse_works_for"
+      }
+    ],
+    "edges": [
+      {
+        "source": 0,
+        "target": 3,
+        "relation": 0,
+        "claim_index": 0,
+        "origin": "ExplicitClaim"
+      },
+      {
+        "source": 0,
+        "target": 4,
+        "relation": 3,
+        "claim_index": 1,
+        "origin": "SyntheticInverse"
+      },
+      {
+        "source": 3,
+        "target": 0,
+        "relation": 2,
+        "claim_index": 0,
+        "origin": "SyntheticInverse"
+      },
+      {
+        "source": 4,
+        "target": 0,
+        "relation": 1,
+        "claim_index": 1,
+        "origin": "ExplicitClaim"
+      }
+    ],
+    "claims": [
+      {
+        "subject": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "predicate": "located_in",
+        "object": "e:845d2cc05c21ceec384dc57c9a0c1a3fef02f281b73d31d615b2cd35cae68f64",
+        "polarity": "Positive",
+        "modality": "Asserted",
+        "admission": "Admitted",
+        "score": 0.5180188880667349,
+        "evidence": [
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 16,
+              "end": 20
+            },
+            "occurrence": null
+          },
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 24,
+              "end": 29
+            },
+            "occurrence": null
+          }
+        ],
+        "model": {
+          "family": "fastino/gliner2.5-small-v1-joint-ie",
+          "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+          "schema_revision": "chimera-joint-schema-v01"
+        }
+      },
+      {
+        "subject": "e:ca474e3e4f114bcdf884eec663f36d79acf53c49db80fc99d3e5cb3dc6a62069",
+        "predicate": "works_for",
+        "object": "e:1ab465fb2f8e1ef8cf440f81b50fe56a0a1c19de1b84378005a61ff575430cd2",
+        "polarity": "Positive",
+        "modality": "Asserted",
+        "admission": "Admitted",
+        "score": 0.7887670194053324,
+        "evidence": [
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 0,
+              "end": 5
+            },
+            "occurrence": null
+          },
+          {
+            "source": {
+              "source_id": "synthetic-doc-002",
+              "revision": "synthetic-fixture-v02"
+            },
+            "span": {
+              "start": 16,
+              "end": 20
+            },
+            "occurrence": null
+          }
+        ],
+        "model": {
+          "family": "fastino/gliner2.5-small-v1-joint-ie",
+          "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+          "schema_revision": "chimera-joint-schema-v01"
+        }
+      }
+    ]
+  },
+  "graph_admission_threshold": 0.5,
+  "raw_scores_are_calibrated": false
+}

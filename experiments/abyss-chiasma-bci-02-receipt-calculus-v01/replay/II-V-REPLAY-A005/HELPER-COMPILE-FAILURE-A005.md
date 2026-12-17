@@ -1,0 +1,3 @@
+# A005 Helper Compile Failure
+
+The A005 pre-execution C# helper compilation failed before the runner launched. The compiler identified a private ResumeThread import called by ReplayChild and one residual Accounting type reference after the struct rename. No Python process started; no historical source or expected result was opened for execution; no replay output or replay CPU was produced. The failed A005 runner remains unchanged. The corrected helper is versioned as A006.

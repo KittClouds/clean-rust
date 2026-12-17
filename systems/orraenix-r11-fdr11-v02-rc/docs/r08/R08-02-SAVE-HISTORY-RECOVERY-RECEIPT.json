@@ -1,0 +1,73 @@
+{
+  "schema": "phoenix-r08-save-history-recovery-v1",
+  "attempt": "phoenix-r08-20261211-a001",
+  "status": "bounded-pass",
+  "test_scope": "disposable consistent SQLite backup under D:\\phoenix-r08-fixtures; no live manuscript mutation",
+  "limits": {
+    "chapter_bytes": 1048576,
+    "utf8_segment_bytes": 48000,
+    "history_rows": 128,
+    "recovery_delay_ms": 700,
+    "recovery_snapshots_per_variant": 2
+  },
+  "store_controls": {
+    "atomic_immediate_transaction": "pass",
+    "stale_book_revision_conflict": "pass",
+    "operation_id_idempotent_replay": "pass",
+    "same_operation_id_different_bytes_rejected": "pass",
+    "utf8_and_crlf_roundtrip": "pass",
+    "chapter_growth_and_shrink": "pass",
+    "history_revision_created": "pass",
+    "restore_original_content_and_digest": "pass",
+    "fixture_clone_exit_code": 0,
+    "restored_byte_length": 36226,
+    "fixture_clone_sha256_after_restore": "192a9f7ae3c66a4659eb7e34f9c1dd019fd7173808d2b50810d55c5645cec944"
+  },
+  "final_binary_end_to_end_smoke": {
+    "status": "passed",
+    "bridge_sha256": "E0F1F2ED8BB6C777A8AB22C292BF94B7A46DC7CA16E33175068DEF778397ECB3",
+    "fixture_dir": "D:\\phoenix-r08-fixtures\\bridge-smoke-r08-a001",
+    "series_count": 1,
+    "book_count": 8,
+    "opened_byte_len": 36226,
+    "history_rows": 2,
+    "idempotent_replay": true,
+    "stale_revision_rejected": true,
+    "restored_original_digest": true,
+    "fixture_database_sha256_before": "acaa4725b721e0bfc819933dba0cc078a9ef6cded951446c1557133d6164d524",
+    "fixture_database_sha256_after": "0874050ef5c76635281ae4c8dd3ba35998427247203c81d8addb46285380f2f6",
+    "source_text_emitted": false
+  },
+  "automated_tests": {
+    "kammi_notebook_store_hall_tests": {
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        "hall_write_open_touches_only_the_chronicles_database",
+        "phoenix_hall_commit_is_atomic_idempotent_and_recoverable",
+        "readonly_hall_open_preserves_the_source_database_bytes"
+      ]
+    },
+    "phoenix_shell_recovery_binding_test": {
+      "passed": 1,
+      "failed": 0,
+      "case": "recovery_is_bound_to_revision_and_variant_and_kept_bounded"
+    }
+  },
+  "permissions": {
+    "default_bridge_mode": "read-only",
+    "fixture_write_escape_rejected": true,
+    "oversized_request_rejected": true,
+    "live_owner_write_flag": "available but not used against the live manuscript store"
+  },
+  "ui_boundary": {
+    "save_discard_history_controls": "implemented in the isolated R08 shell",
+    "chapter_switch_dirty_guard": "implemented and compiled",
+    "gui_save_path": "not manually exercised because user input was detected in the review window; direct bridge and store transaction paths were exercised"
+  },
+  "search_publication": {
+    "state": "pending",
+    "detail": "Committed source revisions require the separate ORRÆNIX Chrysalis/First Breath publisher refresh; R08 does not publish derived indexes."
+  },
+  "retained_source_text": false
+}

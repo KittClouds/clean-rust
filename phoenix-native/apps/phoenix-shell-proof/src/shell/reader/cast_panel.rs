@@ -23,6 +23,11 @@ impl PhoenixShell {
                 .flex().flex_col().gap_4()
                 .child(div().text_sm().text_color(rgb(0xc0c9c3)).child("Preview a sample, then choose a voice for your book."))
                 .when(!self.reader.notice.is_empty(), |view| view.child(div().w_full().flex_shrink_0().p_3().rounded_lg().bg(rgb(0x203b30)).child(self.reader.notice.clone())))
+                .when(s.phase == super::worker::presentation::Phase::Failed, |view| view.child(
+                    div().w_full().flex_shrink_0().p_3().rounded_lg().border_1().border_color(rgb(0x75413c)).bg(rgb(0x2b1d1b)).flex().flex_col().gap_2()
+                        .child(div().text_sm().font_semibold().text_color(rgb(0xf7a49e)).child("Narration failed"))
+                        .child(div().text_sm().text_color(rgb(0xe0c2be)).child(s.message.clone()))
+                ))
                 .when(self.reader.audition.is_some(), |view| view.child(Button::new("reader-stop-sample").label("Stop sample").on_click(cx.listener(|this, _, _, cx| {
                     if let Some(sample) = &this.reader.audition { sample.cancel(); }
                     this.reader.audition_then_listen = false;
@@ -31,17 +36,24 @@ impl PhoenixShell {
                 .when(self.reader.studio.is_none(), |view| view
                 .child(div().text_xs().text_color(rgb(0xaab9b1)).child("YOUR VOICES"))
                 .child(div().flex().flex_wrap().gap_2()
-                    .child(Button::new("voices-breeze-tab").label("Breeze · expressive").small().when(!self.reader.cpu_voices, |b|b.primary()).on_click(cx.listener(|this,_,_,cx| {this.reader.cpu_voices=false;cx.notify();})))
-                    .child(Button::new("voices-cpu-tab").label("Supertonic · CPU").small().when(self.reader.cpu_voices, |b|b.primary()).on_click(cx.listener(|this,_,_,cx| {this.reader.cpu_voices=true;cx.notify();}))))
-                .child(div().w_full().min_w_0().flex_shrink_0().flex().flex_col().gap_2().children(self.reader.voice_choices.iter().enumerate().filter(|(i,_)|self.reader.voice_details.get(*i).is_some_and(|(_,_,cpu)|*cpu==self.reader.cpu_voices)).map(|(index, (name, choice))| {
+                    .child(Button::new("voices-breeze-tab").label("Breeze · expressive").small().when(self.reader.voice_tab == super::VoiceTab::Breeze, |b|b.primary()).on_click(cx.listener(|this,_,_,cx| {this.reader.voice_tab=super::VoiceTab::Breeze;cx.notify();})))
+                    .child(Button::new("voices-qwen-tab").label("Qwen · GPU").small().when(self.reader.voice_tab == super::VoiceTab::Qwen, |b|b.primary()).on_click(cx.listener(|this,_,_,cx| {this.reader.voice_tab=super::VoiceTab::Qwen;cx.notify();})))
+                    .child(Button::new("voices-cpu-tab").label("Supertonic · CPU").small().when(self.reader.voice_tab == super::VoiceTab::Cpu, |b|b.primary()).on_click(cx.listener(|this,_,_,cx| {this.reader.voice_tab=super::VoiceTab::Cpu;cx.notify();}))))
+                .child(div().w_full().min_w_0().flex_shrink_0().flex().flex_col().gap_2().children(self.reader.voice_choices.iter().enumerate().filter(|(i,_)|self.reader.voice_details.get(*i).is_some_and(|detail|detail.tab==self.reader.voice_tab)).map(|(index, (name, choice))| {
                     let choice = *choice;
                     let selected = self.reader.selected_voice == Some(choice);
-                    let (description, reference, cpu) = self.reader.voice_details.get(index)
-                        .map(|(description, reference, cpu)| (description.as_str(), *reference, *cpu)).unwrap_or(("", false, false));
+                    let detail = self.reader.voice_details.get(index);
+                    let description = detail.map(|detail| detail.description.as_str()).unwrap_or("");
+                    let reference = detail.is_some_and(|detail| detail.reference);
                     div().w_full().min_w_0().flex_shrink_0().p_3().rounded_lg().border_1().border_color(rgb(if selected { 0x72d6b3 } else { 0x35443c }))
                         .bg(rgb(if selected { 0x203b30 } else { 0x222824 })).flex().flex_col().gap_2()
                         .child(div().text_color(rgb(0xe8e6df)).child(name.clone()))
-                        .child(div().text_xs().text_color(rgb(0xaab9b1)).child(if cpu { "Supertonic 3 · CPU voice" } else if reference { "Breeze · Reference voice" } else { "Breeze · Voice design" }))
+                        .child(div().text_xs().text_color(rgb(0xaab9b1)).child(match self.reader.voice_tab {
+                            super::VoiceTab::Cpu => "Supertonic 3 · CPU voice",
+                            super::VoiceTab::Qwen => "Qwen · GPU reference clone",
+                            super::VoiceTab::Breeze if reference => "Breeze · Reference voice",
+                            super::VoiceTab::Breeze => "Breeze · Voice design",
+                        }))
                         .child(div().text_sm().text_color(rgb(0xc0c9c3)).child(description.to_owned()))
                         .when(selected, |view| view.child(div().text_sm().text_color(rgb(0x72d6b3)).child("✓ Selected for this book")))
                         .child(div().w_full().flex().flex_wrap().gap_2()
@@ -67,8 +79,12 @@ impl PhoenixShell {
                                 cx.notify();
                             }))))
                 })))
-                .child(div().text_sm().text_color(rgb(0xaab9b1)).child(if self.reader.cpu_voices { "Ten fixed voices for CPU playback. If no voices appear, the local Supertonic runtime needs configuring." } else { "Breeze designs voices from descriptions. These are your saved designs, not a downloaded speaker catalogue." })))
-                .child(Button::new("reader-studio").label(if self.reader.studio.is_some() { "Back to voices" } else { "Create a voice" })
+                .child(div().text_sm().text_color(rgb(0xaab9b1)).child(match self.reader.voice_tab {
+                    super::VoiceTab::Cpu => "Ten fixed voices for CPU playback. If no voices appear, configure the local Supertonic runtime.",
+                    super::VoiceTab::Qwen => "Saved Qwen clones use the configured GPU worker. Books cannot mix Qwen and Breeze voices.",
+                    super::VoiceTab::Breeze => "Breeze designs voices from descriptions. These are your saved designs, not a downloaded speaker catalogue.",
+                })))
+                .child(Button::new("reader-studio").label(if self.reader.studio.is_some() { "Back to voices" } else if self.reader.voice_tab == super::VoiceTab::Qwen { "Create a Breeze voice" } else { "Create a voice" })
                     .icon(IconName::Plus).small().on_click(cx.listener(|this, _, window, cx| {
                         if this.reader.studio.is_some() { this.reader.studio = None; cx.notify(); }
                         else { this.open_voice_studio(false, window, cx); }
@@ -89,7 +105,6 @@ impl PhoenixShell {
                     .on_click(cx.listener(|this, _, _, cx| this.reader_command(Command::ReturnBookmark, cx))))
                 .child(Button::new("reader-stop").label("End listening session").ghost()
                     .on_click(cx.listener(|this, _, _, cx| this.reader_command(Command::Stop, cx)))))
-                .when(s.phase == super::worker::presentation::Phase::Failed, |view| view.child(div().text_color(rgb(0xf7a49e)).child(s.message.clone())))
                 .child(Button::new("reader-details-toggle").label("Playback details").icon(IconName::Info).ghost().small()
                     .on_click(cx.listener(|this, _, _, cx| { this.reader.details = !this.reader.details; cx.notify(); })))
                 .when(self.reader.details, |view| view.child(div().p_3().rounded_lg().bg(rgb(0x222824)).flex().flex_col().gap_2().text_sm()

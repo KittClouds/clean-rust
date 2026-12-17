@@ -1,0 +1,54 @@
+{
+  "schema_version": "15B-EXT-EXECUTION-LOCK-v1",
+  "parent_contract": "15B-EXT-EXECUTION-CONTRACT-V01.json",
+  "created_before_data_acquisition_and_scoring": true,
+  "attempt": "15B-ext-a001",
+  "runtime": {
+    "clone": "orraenix-agent-frozen-clone-v02",
+    "adapter_state_base": "C:/Users/shuga/AppData/Local/ORRAENIX/FDR11-Agent-Frozen-Clone-V02/state/15B-ext",
+    "modes": ["exact", "fuzzy", "lexical"],
+    "semantic_jina": "disabled"
+  },
+  "parser": {
+    "algorithm": "Arc-Hybrid static-oracle sparse averaged perceptron",
+    "beam_width": 8,
+    "epochs": 3,
+    "seed": 1503,
+    "shuffle": "deterministic sentence order; no shuffle",
+    "features": ["form/UPOS at top 3 stack and first 3 buffer positions", "adjacent form and UPOS conjunctions", "stack-buffer form and UPOS conjunctions", "leftmost/rightmost assigned child UPOS and relation", "distance bucket", "valency bucket"],
+    "input_contract": "gold UD tokenization and gold UPOS supplied to isolate dependency parsing; no gold heads, relations, lemmas or morphology supplied at inference",
+    "training_population": "pinned EWT and GUM train partitions; projective sentences only for static-oracle updates",
+    "selection": "single predeclared model after three epochs; no dev-selected threshold or checkpoint",
+    "incomplete_beam": "BEAM_COVERAGE_INCOMPLETE; semantic outputs abstain"
+  },
+  "morphology": {
+    "method": "induced suffix rewrite transducer over train lemma/form pairs",
+    "max_suffix_context": 6,
+    "minimum_rule_count": 2,
+    "tie_break": "highest count, then longest context, then lexical rule order",
+    "unmatched": "abstain"
+  },
+  "benchmark_readout": {
+    "ud": "UAS, LAS, complete parse coverage, projective fraction, best-vs-second complete beam margin",
+    "syntaxgym_marvin_linzen": "paired preference from parse score only when both members have complete parses; otherwise abstain; no LM-surprisal claim",
+    "fracas_med": "four-valued exact/morphological identity operator only; unsupported lexical or world-knowledge cases abstain",
+    "wsc273": "agreement/reflexive-locality sieve only; unresolved when both or neither candidate is uniquely licensed",
+    "intervals": "exact 95 percent Clopper-Pearson for covered binomial decisions; zero-event 3/n approximation also printed"
+  },
+  "budget": {
+    "cpu_seconds_hard_cap": 360,
+    "peak_rss_bytes_hard_cap": 2147483648,
+    "minimum_free_ram_bytes": 4294967296,
+    "no_retry_after_terminal_scoring": true
+  },
+  "known_unavailable": {
+    "luz_10_seam_gauntlet": "not transferred locally; no narrative substitute"
+  },
+  "boundaries": {
+    "omega_v01_v02_and_15b_omega": "untouched and unscored",
+    "clone_snapshots": "read-only",
+    "live_services": "zero runtime calls",
+    "qualification": "HOLD",
+    "production": "closed"
+  }
+}

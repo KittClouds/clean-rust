@@ -1,0 +1,206 @@
+{
+  "campaign": "LG-C01",
+  "camp": "C01-00",
+  "status": "PASS",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "timestamp_utc": "2026-12-15T11:54:55Z",
+  "controls_total": 10,
+  "controls_passed": 10,
+  "controls": [
+    {
+      "control": "passive_equivalent_AB_equal_g_over_C",
+      "passed": true,
+      "metrics": {
+        "max_ab_diff": 0.0,
+        "max_oracle_err": 5.684341886080802e-14
+      }
+    },
+    {
+      "control": "pulse_separation_and_jacobian_rank_restoration",
+      "passed": true,
+      "metrics": {
+        "pulse_sep_at_tp": 37.5,
+        "expected_sep": 37.5,
+        "passive_svals_sim": [
+          97.12717509634372,
+          1.5989884671780916e-09
+        ],
+        "passive_svals_oracle": [
+          97.12717509963585,
+          7.536443801682121e-15
+        ],
+        "active_svals_sim": [
+          91.85298975082006,
+          35.141975830239545
+        ],
+        "active_svals_oracle": [
+          91.85298975394623,
+          35.14197582892628
+        ],
+        "jacobian_passive_max_err": 2.9325875061658735e-09,
+        "jacobian_active_max_err": 5.2909712444648704e-09
+      }
+    },
+    {
+      "control": "unrelated_melt_isolation_and_exact_root_time",
+      "passed": true,
+      "metrics": {
+        "sim_melt_time": 2.1559860029307476,
+        "oracle_melt_time": 2.1559860029307476,
+        "root_time_err": 0.0,
+        "causally_affected_bodies": [
+          "A"
+        ],
+        "B_temp_err": 0.0
+      }
+    },
+    {
+      "control": "instantaneous_pulse_melt_and_recooling",
+      "passed": true,
+      "metrics": {
+        "sim_T_final": 369.5280802734053,
+        "oracle_T_final": 369.5280802734053,
+        "abs_err": 0.0,
+        "sim_phase": "liquid",
+        "oracle_phase": "liquid",
+        "melt_time": 1.5
+      }
+    },
+    {
+      "control": "nested_containment_and_cycle_rejection",
+      "passed": true,
+      "metrics": {
+        "chain": [
+          "vial",
+          "box",
+          "room"
+        ],
+        "self_cycle_rejected": true,
+        "indirect_cycle_rejected": true
+      }
+    },
+    {
+      "control": "simultaneous_event_tie_policy",
+      "passed": true,
+      "metrics": {
+        "order_run1": [
+          [
+            "A_first",
+            "MELT",
+            2
+          ],
+          [
+            "B_second",
+            "MELT",
+            2
+          ]
+        ],
+        "order_run2": [
+          [
+            "A_first",
+            "MELT",
+            2
+          ],
+          [
+            "B_second",
+            "MELT",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "control": "adiabatic_coupled_energy_conservation",
+      "passed": true,
+      "metrics": {
+        "E0": 5175.0,
+        "max_energy_err": 5.4569682106375694e-12,
+        "equilibrium_T_expected": 345.0,
+        "final_equilibrium_err": 3.979039320256561e-13
+      }
+    },
+    {
+      "control": "coupled_dt_refinement_independent_rk4_oracle",
+      "passed": true,
+      "metrics": {
+        "dts": [
+          0.2,
+          0.05,
+          0.01,
+          0.002
+        ],
+        "max_abs_errors": [
+          6.189030341374746e-05,
+          2.1968560304230778e-07,
+          3.427089723118115e-10,
+          8.526512829121202e-13
+        ],
+        "monotone_convergence": true
+      }
+    },
+    {
+      "control": "deterministic_replay_and_checkpoint_parity",
+      "passed": true,
+      "metrics": {
+        "hash_orig": "fbe70559cfe380e08e0258112475a6c71083adc5785b76912c84cb06a22b2861",
+        "hash_replay": "fbe70559cfe380e08e0258112475a6c71083adc5785b76912c84cb06a22b2861",
+        "hash_restored": "fbe70559cfe380e08e0258112475a6c71083adc5785b76912c84cb06a22b2861"
+      }
+    },
+    {
+      "control": "access_regime_isolation_and_noise_streams",
+      "passed": true,
+      "metrics": {
+        "R0_blocks_pulse": true,
+        "R1_blocks_pulse": true,
+        "R2_allows_pulse": true,
+        "R2_blocks_clone": true,
+        "R2_blocks_checkpoint": true,
+        "R3_crn_exact_match": true,
+        "R3_independent_differs": true,
+        "sensor_obs_physics_invariant": true
+      }
+    }
+  ],
+  "resource_ledger": {
+    "envelope": {
+      "max_cpu_core_hours": 4.0,
+      "max_process_rss_gib": 2.0,
+      "min_host_free_ram_gib": 2.5
+    },
+    "total_wall_s": 0.2845,
+    "total_cpu_s": 0.2656,
+    "total_cpu_core_hours": 7.4e-05,
+    "peak_rss_bytes": 37871616,
+    "peak_rss_gib": 0.0353,
+    "min_host_free_bytes": 10014982144,
+    "min_host_free_gib": 9.3272,
+    "checkpoints": [
+      {
+        "label": "c01_00_launch",
+        "timestamp_utc": "2026-12-15T11:54:55Z",
+        "elapsed_wall_s": 0.0442,
+        "elapsed_cpu_s": 0.0312,
+        "elapsed_cpu_core_hours": 9e-06,
+        "process_rss_gib": 0.0325,
+        "process_peak_rss_gib": 0.0334,
+        "host_avail_ram_gib": 9.3423,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c01_00_complete",
+        "timestamp_utc": "2026-12-15T11:54:55Z",
+        "elapsed_wall_s": 0.2844,
+        "elapsed_cpu_s": 0.2656,
+        "elapsed_cpu_core_hours": 7.4e-05,
+        "process_rss_gib": 0.0353,
+        "process_peak_rss_gib": 0.0353,
+        "host_avail_ram_gib": 9.3272,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "entry_id": "LG-C01-C03-FAIL-001",
+    "branch": "C02-00",
+    "attempt": "a006_run1",
+    "cpu_seconds_charged": 138.38,
+    "status": "HOLD_FAILED",
+    "summary": "Initial C02-00 gate failed 4/10 checks while passing d4096_t4 repair (5.71M -> 240.6k calls) and d1024_k8 (1.73M -> 327k calls).",
+    "details": {
+      "d4096_k4_t2": "1 quiet width-128 subtree stayed UNRESOLVED_AMBIGUOUS at max_look=3072 (no false switch, 0 FPs); widened tail look to 4096.",
+      "d1024_k16": "depth_4 (16 bins) still reached 12-14/16 occupancy on k=16 sparse parity, matching Luz's ch10 geometry note (16.6% depth-4 trigger); moved check_depth to 5 (32 bins) for d>=128 so k<=16 cannot exceed 50%.",
+      "lag_triage_thresholds": "Half-stream max lag_rise > 0.06 and disp > 1.85 gave 5/200 IID false corr flags and 3/200 world-change blocks; tuned to 0.09 and 2.25."
+    }
+  },
+  {
+    "entry_id": "LG-C01-C03-FAIL-002",
+    "branch": "C02-00",
+    "attempt": "a006_run2",
+    "cpu_seconds_charged": 79.73,
+    "status": "HOLD_FAILED",
+    "summary": "9/10 checks passed; d256_dense_distinguishable_variants_pass failed (depth_scaled_occupancy 2/3 exact, 1 coord unresolved at clipped fb_looks<=3072, and depth 5 waited until 63/128 nodes).",
+    "details": {
+      "fix": "Allowed 4096 in fallback looks and added depth-4 extreme saturation trigger (>=15/16 = 0.9375, ~0.018% for k<=16 vs 100% for dense) while keeping depth-5 >=0.80 guard."
+    }
+  }
+]

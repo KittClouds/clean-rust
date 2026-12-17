@@ -1,0 +1,38 @@
+{
+  "attempt": "a002",
+  "concurrency_parity_checks": [
+    {
+      "all_ok": true,
+      "clients": 1,
+      "hall_lock_violations": 0,
+      "leaked_handles": 0
+    },
+    {
+      "all_ok": true,
+      "clients": 4,
+      "hall_lock_violations": 0,
+      "leaked_handles": 0
+    },
+    {
+      "all_ok": true,
+      "clients": 8,
+      "hall_lock_violations": 0,
+      "leaked_handles": 0
+    }
+  ],
+  "deferred_unloaded_benchmarks": "4-task x 3-process x 100-iteration benchmark deferred until active 24h Foundry soak completes.",
+  "deterministic_tie_order": [
+    "GatewayRouter::handle",
+    "PharosEngine::query",
+    "PolicyFilter::allow",
+    "GatewayRouter::audit",
+    "PolicyFilter::check_tie"
+  ],
+  "mid_run_cache_revalidation_denied_after_revoke": true,
+  "oversized_batch_rejected": true,
+  "partial_batch_failure_isolated": true,
+  "phase": "LOOM-05",
+  "revocation_during_fanout_denied": true,
+  "same_snapshot_dedup_hits": 1,
+  "status": "PASSED_FUNCTIONAL_WITH_DEFERRED_UNLOADED_BENCH"
+}

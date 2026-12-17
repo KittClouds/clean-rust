@@ -1,0 +1,41 @@
+{
+  "campaign": "discovery-virus-wm-01d-learning-to-exercise-experience-v01",
+  "qualification": "HOLD",
+  "attempts": [
+    {
+      "attempt_id": "A01_CROSS_BANK_QUARANTINE",
+      "stage": "D1",
+      "issue": "969 cross-bank shared doc_ids between LA-02 and DV-BANKV2 had differing component boundaries.",
+      "resolution": "Took strict graph connected-component closure union(la02:component_id, bankv2:component_id), quarantining 16 DA-ACQ + 1 DA-CAL + 4 DA-SELECT docs (+14 fresh-exposed + GUM_court_mental); verified 0 cross-fold and 0 cross-split component overlaps in GROUPED-FOLD-MANIFEST.json.",
+      "outcome": "RESOLVED"
+    },
+    {
+      "attempt_id": "A02_WM01DGEN_DIGEST_FIELD",
+      "stage": "D5",
+      "issue": "wm01d_d2_d5_run panicked on payload_sha256 equality check (file SHA-256 vs inner payload SHA-256) and Json::to_pretty method name.",
+      "resolution": "Unified payload_sha256 to inner payload SHA-256 matching Wm01dLearnedGeneration::decode_bytes; re-ran wm01d_d2_d5_run cleanly (54.30s, 5479-byte generation).",
+      "outcome": "RESOLVED"
+    },
+    {
+      "attempt_id": "A03_LC11_LC13_LC15_INVARIANCE_RESCUE",
+      "stage": "D6->D8",
+      "issue": "D6 invariance harness caught LC11=41 (ExactWitnessRegister BUCKET_DIRECT_SURFACE_MATCH bypassing empty edge list), LC13=467 (batch register pre-write + whole-doc evaluate_regime_hook + non-containment inline BC1), and LC15=458 (newline padding changing sentence count + inline BC1).",
+      "resolution": "Extracted unified evaluate_doc_closed_loop in src/wm01d_d4_d5.rs with explicit zero-evidence short-circuit, strict interleaved CausalPrefixOnly streaming (read c_i -> write c_i + prefix-only running regime counters), and space-preserving Pass-1 rebuild via build_operational_document_from_frozen. Verified in wm01d_d8_verify (LC11_fixed=0, LC13_mem_fixed=0, LC14=0, LC15_space_fixed=0; parent Pass-1 doc_cache IDF diffs=82 disclosed cleanly) and updated SEL_CAU_FIXED=34.843% (d=6, postings=1455, U=+1).",
+      "outcome": "RESOLVED_WITH_PARENT_IDF_DISCLOSED"
+    },
+    {
+      "attempt_id": "A04_UNIFIED_AND_FULL_MODULAR_NEGATIVE_OUTCOME",
+      "stage": "D6/D7",
+      "issue": "Unified KM 2nd-stage (d=200 DA-SELECT, d=315 DA-CAL) and Full Modular L1+L2+L3+L4_Additive (34.537% DA-SELECT, d=74) exhibited excessive collateral damage compared to DD4 and WM01D_FROZEN (35.292%, d=4).",
+      "resolution": "Pre-committed WM01D_FROZEN_L3_SCALAR_L4 prior to DA-SELECT access; preserved both negative comparator outcomes honestly.",
+      "outcome": "DOCUMENTED_HONEST_NEGATIVE"
+    },
+    {
+      "attempt_id": "A05_PHYSICAL_ALLOCATION_OVERHEAD",
+      "stage": "D7",
+      "issue": "WM01D_FROZEN (894.6 ms, 2.44M allocs) ran slower than zero-copy DD4_OFF (494.9 ms, 265k allocs) due to heap-allocating DocFeatureContext string maps and ExactWitnessRegister per doc outside DemandScratchArena.",
+      "resolution": "Disclosed verbatim in FULL-PATH-LEARNED-EXECUTION-FRONTIER.md and recommended native DemandScratchArena integration in WM01E-RESEARCH-RECOMMENDATION.md.",
+      "outcome": "OPEN_ENGINEERING_OPPORTUNITY"
+    }
+  ]
+}

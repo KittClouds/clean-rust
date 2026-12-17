@@ -1,0 +1,13 @@
+[record=research_run | campaign=lg-c01 | run=c03-03-duel | attempt=a013 | status=completed | authority=proposed | retention=metadata_only | review=ai_only, no independent human adjudication | produced_by=antigravity_maeris (self-declared)]
+
+Registered 2026-12-15T17:19:06Z. Root: C:/code land/clean-rust. Disposition: exploratory, qualification HOLD, C01-02+/ARIADNE/VELARI HOLD, AMPHORA SEALED.
+
+Summary: C03-03 Matched Duel COMPLETED across all 5 frozen arenas (120 trials/arm, horizons [1,2,4,6]) plus Commission 04 closeout report. Summary: VESPER-01 led 1_archivist (1.000 vs 0.3667 CHLADNI), 2_entangled_foxes (5/5 resolved at 1.000, 15/20 honest UNRESOLVED_AMBIGUOUS, 0 false discoveries vs CHLADNI 0.5047 chance), 3_causal_scar (1.000 vs CHLADNI 0.5167), and 5_overconfident_imagination (0.9000 coverage, 0 false-safe melts vs POINT_POSTERIOR 0.6417 and CHLADNI_WAVE_ROLLOUT 0.0500 / 13 melts). CHLADNI-02_SEQUENTIAL led 4_silent_witness (0.9000 bit retention vs VESPER 0.5000/abst=1.0 and MEMORYLESS 0.4667/10 melts). Preserved FAIL-003 (14.0s) and FAIL-004 (122.03s). C03-03 CPU=322.4062s (0.089557h <= 0.300h); Track B CPU=0.096128h <= 0.900h; Comm04 CPU=0.161569h <= 1.050h; Cumulative LG-C01=2.200109h (reserve=1.799891h). Authority=proposed, qualification=HOLD.
+
+Artifacts:
+- c03_03_duel_summary.json: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission04\c03_03_duel_summary.json | 14655 bytes | sha256 c9a62646745fedad215303544de771a02d80358f6018fd3696a6516f338c90cf (client-computed)
+- c03_03_duel_trials.jsonl: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission04\c03_03_duel_trials.jsonl | 183321 bytes | sha256 56555f8f288407f9008092472c825e5ab3d25043f9463daf188e9a97debeaea3 (client-computed)
+- c03_03_failure_ledger.json: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission04\c03_03_failure_ledger.json | 1309 bytes | sha256 3786f93d014f19fee8425f44383dcf37205873a1d7c652b8f03a512c1bc286df (client-computed)
+- LG-C01-COMMISSION-04-REPORT.md: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\reports\LG-C01-COMMISSION-04-REPORT.md | 17710 bytes | sha256 901c53f1177b4139159ce3c2ee1d39af3e85dc250ca3162a6cab6fd012b623e3 (client-computed)
+
+Related runs: research-run-lg-c01-c03-00-metrology-a010, research-run-lg-c01-c03-01-vesper01-a011, research-run-lg-c01-c03-02-chladni02-a012

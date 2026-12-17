@@ -1,0 +1,289 @@
+{
+  "schema": "chimera.bci00.execution_receipt.v1",
+  "campaign": "chimera-bci-00-inheritance-v01",
+  "attempt": "a001",
+  "status": "PASS_WITH_REFERENCE_C_UNAVAILABLE",
+  "science_qualification": "HOLD",
+  "references": {
+    "A": "dense integer unnormalized statevector; exact amplitudes and probability fractions",
+    "B": "explicit Hadamard path enumeration with terminal signed-count aggregation only",
+    "C": "Qiskit Aer CPU statevector; unavailable because neither qiskit nor qiskit_aer is installed"
+  },
+  "parity": {
+    "fixtures": 12,
+    "full_signed_vector_comparisons": 12,
+    "mismatches": 0,
+    "predicate_contract": "Boolean AST evaluated on q0 as the least significant bit",
+    "probability_contract": "sum of squared integer amplitudes over accepted outputs divided by 2^h"
+  },
+  "matched_spectrum_formula_arithmetic": [
+    {
+      "r": 2,
+      "p_z": "0",
+      "p_x": "387/512",
+      "identity_only_estimate": "7/8",
+      "absolute_error_z": "7/8",
+      "absolute_error_x": "61/512",
+      "arithmetic_check": true
+    },
+    {
+      "r": 3,
+      "p_z": "0",
+      "p_x": "3367/4096",
+      "identity_only_estimate": "7/8",
+      "absolute_error_z": "7/8",
+      "absolute_error_x": "217/4096",
+      "arithmetic_check": true
+    }
+  ],
+  "resource_contract": {
+    "max_qubits": 12,
+    "max_hadamards": 16,
+    "max_explicit_paths": 65536,
+    "stress_fixture_paths": 65536,
+    "process_memory_cap_enforced": false,
+    "no_external_data_or_cloud": true
+  },
+  "host_snapshot": {
+    "os": "Windows 11 Pro 10.0.26300",
+    "python": "3.13.15",
+    "total_ram_kib": 33437180,
+    "available_ram_kib_before_run": 5559596,
+    "c_drive_free_bytes_before_run": 189055569920,
+    "g_drive_free_bytes_before_run": 245760,
+    "cpu_model": "not captured by available CIM query"
+  },
+  "elapsed_wall_ns": 167584400,
+  "fixtures": [
+    {
+      "fixture": "H_H_cancellation",
+      "qubits": 1,
+      "hadamards": 2,
+      "raw_path_leaves": 4,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        2,
+        0
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "H_Z_H_phase_kickback",
+      "qubits": 1,
+      "hadamards": 2,
+      "raw_path_leaves": 4,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        0,
+        2
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "LSB_q0",
+      "qubits": 3,
+      "hadamards": 0,
+      "raw_path_leaves": 1,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "high_wire_q2",
+      "qubits": 3,
+      "hadamards": 0,
+      "raw_path_leaves": 1,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "asymmetric_CX",
+      "qubits": 2,
+      "hadamards": 0,
+      "raw_path_leaves": 1,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "asymmetric_CCX",
+      "qubits": 3,
+      "hadamards": 0,
+      "raw_path_leaves": 1,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "Bell",
+      "qubits": 2,
+      "hadamards": 1,
+      "raw_path_leaves": 2,
+      "nonzero_terminal_states": 2,
+      "terminal_signed_vector": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 2,
+        "reduced": "1/2"
+      }
+    },
+    {
+      "fixture": "GHZ",
+      "qubits": 3,
+      "hadamards": 1,
+      "raw_path_leaves": 2,
+      "nonzero_terminal_states": 2,
+      "terminal_signed_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 2,
+        "reduced": "1/2"
+      }
+    },
+    {
+      "fixture": "all_false_acceptance",
+      "qubits": 2,
+      "hadamards": 1,
+      "raw_path_leaves": 2,
+      "nonzero_terminal_states": 2,
+      "terminal_signed_vector": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "accepted_probability": {
+        "numerator": 0,
+        "denominator": 1,
+        "reduced": "0"
+      }
+    },
+    {
+      "fixture": "all_true_acceptance",
+      "qubits": 2,
+      "hadamards": 1,
+      "raw_path_leaves": 2,
+      "nonzero_terminal_states": 2,
+      "terminal_signed_vector": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "accepted_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "reduced": "1"
+      }
+    },
+    {
+      "fixture": "three_qubit_OR",
+      "qubits": 3,
+      "hadamards": 3,
+      "raw_path_leaves": 8,
+      "nonzero_terminal_states": 8,
+      "terminal_signed_vector": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "accepted_probability": {
+        "numerator": 7,
+        "denominator": 8,
+        "reduced": "7/8"
+      }
+    },
+    {
+      "fixture": "explicit_path_cap",
+      "qubits": 1,
+      "hadamards": 16,
+      "raw_path_leaves": 65536,
+      "nonzero_terminal_states": 1,
+      "terminal_signed_vector": [
+        256,
+        0
+      ],
+      "accepted_probability": {
+        "numerator": 0,
+        "denominator": 1,
+        "reduced": "0"
+      }
+    }
+  ]
+}

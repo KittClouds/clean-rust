@@ -1,0 +1,3 @@
+# Replay resource refusal A003
+
+A003 launched the first Pass II replay in a job-limited child, with assertions enabled and Python site initialization disabled. The monitor observed four OS threads against the two-thread ceiling and stopped the process. Available RAM remained above 6 GiB; peak working set was 18,075,648 bytes. No replay result file was generated. The archive, frozen extraction, expected files, and run source copies remain intact. This refusal is not a scientific result.

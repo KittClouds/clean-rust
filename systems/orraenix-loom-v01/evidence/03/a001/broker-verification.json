@@ -1,0 +1,41 @@
+{
+  "attempt": "a001",
+  "checks": {
+    "actor_spoof_blocked": "ACTOR_OVERRIDE_FORBIDDEN",
+    "cross_actor_forged_expired_stale_handles_blocked": true,
+    "foundry_pre_traversal_acl_path": {
+      "denied": "RESOURCE_UNAVAILABLE_OR_DENIED",
+      "edges": [
+        {
+          "from": "GatewayRouter::handle",
+          "kind": "calls",
+          "to": "PolicyFilter::allow"
+        },
+        {
+          "from": "PolicyFilter::allow",
+          "kind": "calls",
+          "to": "PharosEngine::query"
+        }
+      ],
+      "path_len": 2
+    },
+    "foxglove_generation_skew_caught": "GENERATION_STALE",
+    "hall_lock_never_held_during_guest": true,
+    "positive_handles_and_cleanup": {
+      "active_after": 0,
+      "handles_released": 3,
+      "ok": true
+    },
+    "private_and_custody_denied": [
+      "RESOURCE_UNAVAILABLE_OR_DENIED",
+      "RESOURCE_UNAVAILABLE_OR_DENIED"
+    ],
+    "restricted_actor_denied": "RESOURCE_UNAVAILABLE_OR_DENIED",
+    "utf8_boundary_truncation_first_item": {
+      "truncated": true,
+      "truncated_first_item_preview": "{\"text\":\"Café "
+    }
+  },
+  "phase": "LOOM-03",
+  "status": "PASSED"
+}

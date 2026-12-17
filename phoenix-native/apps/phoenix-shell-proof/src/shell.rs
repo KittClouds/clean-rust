@@ -209,6 +209,38 @@ impl PhoenixShell {
                 .fold(kammi.session.max_identity(), u64::max);
             kammi.next_request_id = highest_id.saturating_add(1);
         }
+        if let Ok(proposals) =
+            kammi::store::KammiStoreV1::list_proposals(kernel.workspace_path(), None, 50)
+        {
+            kammi.proposals = proposals;
+        }
+        let history_search_input = kammi.history_search_input.clone();
+        cx.subscribe(
+            &history_search_input,
+            |shell: &mut Self, _, event: &InputEvent, cx| {
+                if matches!(event, InputEvent::Change) {
+                    let q = shell
+                        .kammi
+                        .history_search_input
+                        .read(cx)
+                        .value()
+                        .trim()
+                        .to_string();
+                    shell.kammi.history_search_hits = if q.is_empty() {
+                        Vec::new()
+                    } else {
+                        kammi::store::KammiStoreV1::search_messages(
+                            shell.kernel.workspace_path(),
+                            &q,
+                            20,
+                        )
+                        .unwrap_or_default()
+                    };
+                    cx.notify();
+                }
+            },
+        )
+        .detach();
         let atlas_control_focus = atlas_control::focus_handle(cx);
         cx.subscribe(
             &atlas_search,
@@ -360,6 +392,7 @@ impl PhoenixShell {
         };
         shell.start_agent_control_loop(agent_control_rx, cx);
         shell.start_kammi_event_loop(cx);
+        shell.refresh_vault_policies_from_store();
         shell.initialize_highlights(cx);
         if shell.kernel.analysis_runtime_info().configured
             && std::env::var("PHOENIX_NATIVE_PREWARM_MODELS")
@@ -466,6 +499,35 @@ impl PhoenixShell {
                     return false;
                 }
             }
+            kammi::provider::ProviderEvent::ToolCallStarted {
+                request_id,
+                tool_name,
+            } => {
+                if self.kammi.active_request_id() != Some(request_id) {
+                    return false;
+                }
+                self.status = format!("KAMMI / MCP TOOL {tool_name}...").into();
+            }
+            kammi::provider::ProviderEvent::ToolCallFinished {
+                request_id,
+                tool_name,
+                ok,
+                latency_ms,
+                summary,
+            } => {
+                if self.kammi.active_request_id() != Some(request_id) {
+                    return false;
+                }
+                if let Some(message) = self.kammi.session.streaming_assistant_mut(request_id) {
+                    message.tool_badges.push(kammi::session::ToolCallBadge {
+                        tool_name: tool_name.clone(),
+                        ok,
+                        latency_ms,
+                        summary,
+                    });
+                }
+                self.status = format!("KAMMI / MCP {} ({} ms)", tool_name, latency_ms).into();
+            }
             kammi::provider::ProviderEvent::Delta { request_id, text } => {
                 if self.kammi.active_request_id() != Some(request_id) {
                     return false;
@@ -495,6 +557,9 @@ impl PhoenixShell {
                 self.kammi.error_banner = Some(error);
                 self.status = "KAMMI BLOCKED / PROVIDER RUNTIME UNAVAILABLE".into();
             }
+            kammi::provider::ProviderEvent::LabResult(payload) => {
+                self.apply_lab_result(payload);
+            }
         }
         true
     }
@@ -521,7 +586,13 @@ impl PhoenixShell {
         cx.spawn(async move |shell, async_cx| {
             while ui_receiver.recv().await.is_ok() {
                 if shell
-                    .update(async_cx, |_this, cx| {
+                    .update(async_cx, |this, cx| {
+                        if this.kammi.graph_view_research {
+                            if let Some(graph) = this.graph.borrow().as_ref() {
+                                this.kammi.selected_research_node_id =
+                                    graph.selected_research_node();
+                            }
+                        }
                         cx.notify();
                         cx.refresh_windows();
                     })
@@ -686,6 +757,9 @@ impl PhoenixShell {
     fn set_edit_mode(&mut self, mode: EditMode, window: &mut Window, cx: &mut Context<Self>) {
         self.edit_mode = mode;
         self.delete_armed = None;
+        self.right_open = true;
+        self.right_sidebar_page = kammi::RightSidebarPage::Inspector;
+        self.reader.sidebar = false;
         let value = if mode == EditMode::Rename {
             self.selected_entry()
                 .map(|entry| entry.name.clone())

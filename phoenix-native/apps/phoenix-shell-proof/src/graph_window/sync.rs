@@ -8,6 +8,9 @@ use std::time::Instant;
 
 impl EmbeddedGraphApp {
     pub(super) fn sync_resident_scene(&mut self) -> Result<()> {
+        if self.research_mode {
+            return Ok(());
+        }
         let snapshot = self.kernel.snapshot().context("read kernel snapshot")?;
         let scene = snapshot.resident_scene.ok_or_else(|| {
             anyhow!("[PHX_SCENE_MISSING] resident graph generation was withdrawn")

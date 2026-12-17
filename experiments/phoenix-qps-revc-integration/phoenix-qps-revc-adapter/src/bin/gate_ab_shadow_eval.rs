@@ -669,7 +669,11 @@ fn run_shadow_isolation_stress(
         )?;
         panic_lats.push(t0.elapsed().as_secs_f64() * 1e6);
         assert!(sh.is_none());
-        let got: Vec<u64> = live.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+        let got: Vec<u64> = live
+            .candidates
+            .iter()
+            .map(|c| c.candidate_chunk_id)
+            .collect();
         if got != ref_ids[i] {
             panic_mis += 1;
         }
@@ -694,7 +698,11 @@ fn run_shadow_isolation_stress(
         )?;
         shed_lats.push(t0.elapsed().as_secs_f64() * 1e6);
         assert!(sh.is_none());
-        let got: Vec<u64> = live.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+        let got: Vec<u64> = live
+            .candidates
+            .iter()
+            .map(|c| c.candidate_chunk_id)
+            .collect();
         if got != ref_ids[i] {
             shed_mis += 1;
         }
@@ -888,7 +896,10 @@ fn main() -> Result<()> {
     println!("Loading genuine 1,958-source Phoenix/Bonsai corpus (FIPS 180-4 SHA-256)...");
     let (docs, mem_store) = collect_genuine_phoenix_sources_sha256(&repo_root)?;
     let corpus_bytes: usize = docs.iter().map(|d| d.body.len()).sum();
-    let adapter = Arc::new(PhoenixQpsRevCAdapter::build(&docs, ChunkingConfig::default())?);
+    let adapter = Arc::new(PhoenixQpsRevCAdapter::build(
+        &docs,
+        ChunkingConfig::default(),
+    )?);
 
     let rubrics = build_140_categorized_phoenix_queries();
     let query_strs: Vec<&str> = rubrics.iter().map(|r| r.query_text).collect();
@@ -902,7 +913,10 @@ fn main() -> Result<()> {
         verify_gate_a_live_rollback_and_boundaries(Arc::clone(&adapter), &query_strs, 8)?;
     assert_eq!(gate_a_receipt.phase2_revc_vs_reference_mismatches, 0);
     assert_eq!(gate_a_receipt.phase2_top8_lock_invariance_violations, 0);
-    assert_eq!(gate_a_receipt.phase3_bit_for_bit_l0_restoration_mismatches, 0);
+    assert_eq!(
+        gate_a_receipt.phase3_bit_for_bit_l0_restoration_mismatches,
+        0
+    );
     assert!(gate_a_receipt.boundary1_documentary_completeness_always_false);
     assert!(gate_a_receipt.boundary2_mode_independent_refusal_verified);
     println!(
@@ -915,7 +929,10 @@ fn main() -> Result<()> {
     assert_eq!(stress_receipt.simulated_panic_live_l0_errors, 0);
     assert_eq!(stress_receipt.simulated_panic_live_l0_ranking_mismatches, 0);
     assert_eq!(stress_receipt.simulated_overload_live_l0_errors, 0);
-    assert_eq!(stress_receipt.simulated_overload_live_l0_ranking_mismatches, 0);
+    assert_eq!(
+        stress_receipt.simulated_overload_live_l0_ranking_mismatches,
+        0
+    );
     println!(
         "  Gate B Isolation PASS: {}/{} panics isolated (0 live errors), {}/{} overload tasks shed (0 live errors; baseline L0 med {:.1} us vs shed med {:.1} us).",
         stress_receipt.simulated_panic_isolated_count,
@@ -954,8 +971,7 @@ fn main() -> Result<()> {
     let all_refs: Vec<&ShadowComparisonRecord> = shadow_records.iter().collect();
     let overall_summary = summarize_shadow_category("ALL_200_PHOENIX_QUERIES", &all_refs);
     assert_eq!(
-        overall_summary.top8_identical_when_l0_ge_8,
-        overall_summary.l0_ge_8_total,
+        overall_summary.top8_identical_when_l0_ge_8, overall_summary.l0_ge_8_total,
         "Mathematical theorem violated: top-8 must be identical whenever |L0| >= 8!"
     );
 
@@ -1089,10 +1105,8 @@ fn main() -> Result<()> {
     let all_diff_evals: Vec<&BlindedCardUnblindedEvaluation> = evaluations.iter().collect();
 
     let top10_summary = summarize_blinded_stratum("top10_rank_diff", &top10_evals);
-    let top20_summary =
-        summarize_blinded_stratum("top10_plus_top20_rank_diff", &top20_evals);
-    let all_diff_summary =
-        summarize_blinded_stratum("all_top100_rank_diff", &all_diff_evals);
+    let top20_summary = summarize_blinded_stratum("top10_plus_top20_rank_diff", &top20_evals);
+    let all_diff_summary = summarize_blinded_stratum("all_top100_rank_diff", &all_diff_evals);
 
     println!(
         "  Gate B Blinded Rank-Diff Evaluation (Top-10 Stratum: {} diff queries): RevC Wins={}, Ties={}, Losses={}, Net Relevant Hits={:+}, Mean ΔDCG@10={:+.4}",

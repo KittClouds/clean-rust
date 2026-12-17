@@ -1,0 +1,29 @@
+[package]
+name = "abyss-living-eye-01-corrected"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[features]
+# fix: without exact float parsing, reloaded certificate endpoints drift by several ulps
+default = ["roundtrip"]
+roundtrip = ["serde_json/float_roundtrip"]
+
+[dependencies]
+blake3 = "1.8.2"
+bytemuck = "1.23.2"
+hashbrown = "0.15.2"
+memchr = "2.7.4"
+memmap2 = "0.9.5"
+phoenix-turboquant = { path = "../../../rust-native/phoenix-spikes/phoenix-turboquant" }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+sha2 = "0.10.8"
+simdutf8 = "0.1.5"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

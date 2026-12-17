@@ -10,6 +10,7 @@ const DOCUMENT_MAGIC: [u8; 16] = *b"PHXDOCPACKV1\0\0\0\0";
 const DOCUMENT_VERSION: u32 = 1;
 const HEADER_BYTES: usize = 80;
 const DOCUMENT_DIRECTORY: &str = "documents-v1";
+const DOCUMENT_REVISION_DIRECTORY: &str = "document-revisions-v1";
 const DOCUMENT_EXTENSION: &str = "phxdoc";
 pub const MAX_DOCUMENT_BYTES: usize = 16 * 1024 * 1024;
 
@@ -141,6 +142,22 @@ pub fn commit_document(
         source,
     })?;
     let bytes = encode(&lease)?;
+    // Preserve immutable historical snapshot before updating head document.
+    if let Ok(rev_path) = revision_document_path(workspace_path, base.entry_id, revision.0) {
+        if let Some(rev_parent) = rev_path.parent() {
+            let _ = fs::create_dir_all(rev_parent);
+        }
+        if !rev_path.exists() {
+            let rev_temp = temporary_path(&rev_path);
+            if write_synced(&rev_temp, &bytes).is_ok() {
+                if move_new_file(&rev_path, &rev_temp).is_err() {
+                    let _ = fs::remove_file(&rev_temp);
+                }
+            } else {
+                let _ = fs::remove_file(&rev_temp);
+            }
+        }
+    }
     let temp = temporary_path(&path);
     if let Err(error) = write_synced(&temp, &bytes) {
         let _ = fs::remove_file(&temp);
@@ -155,6 +172,64 @@ pub fn commit_document(
         let _ = fs::remove_file(&temp);
     }
     result.map(|()| lease)
+}
+
+pub fn open_document_revision(
+    workspace_path: &Path,
+    workspace: &WorkspaceDocument,
+    entry_id: EntryId,
+    revision: u64,
+) -> Result<DocumentLease, WorkspaceError> {
+    require_note(workspace, entry_id)?;
+    let rev_path = revision_document_path(workspace_path, entry_id, revision)?;
+    if rev_path.is_file() {
+        let bytes = fs::read(&rev_path).map_err(|source| WorkspaceError::Io {
+            path: rev_path.clone(),
+            source,
+        })?;
+        return decode(entry_id, &bytes);
+    }
+    let current = open_document(workspace_path, workspace, entry_id)?;
+    if current.revision.0 == revision {
+        return Ok(current);
+    }
+    Err(WorkspaceError::StaleDocumentLease {
+        entry: entry_id,
+        expected: revision,
+        actual: current.revision.0,
+    })
+}
+
+pub fn list_document_revisions(
+    workspace_path: &Path,
+    entry_id: EntryId,
+) -> Result<Vec<u64>, WorkspaceError> {
+    let parent = workspace_path
+        .parent()
+        .ok_or_else(|| WorkspaceError::CorruptDocument(entry_id, "workspace path has no parent"))?;
+    let rev_dir = parent.join(DOCUMENT_REVISION_DIRECTORY);
+    let prefix = format!("{:016x}_r", entry_id.0);
+    let mut revs = Vec::new();
+    if rev_dir.is_dir() {
+        for entry in fs::read_dir(&rev_dir)
+            .map_err(|source| WorkspaceError::Io {
+                path: rev_dir.clone(),
+                source,
+            })?
+            .flatten()
+        {
+            if let Some(stem) = entry.path().file_stem().and_then(|s| s.to_str()) {
+                if let Some(num_str) = stem.strip_prefix(&prefix) {
+                    if let Ok(r) = num_str.parse::<u64>() {
+                        revs.push(r);
+                    }
+                }
+            }
+        }
+    }
+    revs.sort_unstable();
+    revs.dedup();
+    Ok(revs)
 }
 
 fn require_note(workspace: &WorkspaceDocument, entry_id: EntryId) -> Result<(), WorkspaceError> {
@@ -174,6 +249,20 @@ fn document_path(workspace_path: &Path, entry_id: EntryId) -> Result<PathBuf, Wo
     Ok(parent
         .join(DOCUMENT_DIRECTORY)
         .join(format!("{:016x}.{DOCUMENT_EXTENSION}", entry_id.0)))
+}
+
+fn revision_document_path(
+    workspace_path: &Path,
+    entry_id: EntryId,
+    revision: u64,
+) -> Result<PathBuf, WorkspaceError> {
+    let parent = workspace_path
+        .parent()
+        .ok_or_else(|| WorkspaceError::CorruptDocument(entry_id, "workspace path has no parent"))?;
+    Ok(parent.join(DOCUMENT_REVISION_DIRECTORY).join(format!(
+        "{:016x}_r{:08}.{DOCUMENT_EXTENSION}",
+        entry_id.0, revision
+    )))
 }
 
 fn encode(lease: &DocumentLease) -> Result<Vec<u8>, WorkspaceError> {
@@ -306,8 +395,18 @@ mod tests {
         assert_eq!(empty.revision, DocumentRevision(0));
         let saved = commit_document(&path, &workspace, empty.token(), "# Phoenix\n\nDurable.")?;
         assert_eq!(saved.revision, DocumentRevision(1));
+        let rev2 = commit_document(
+            &path,
+            &workspace,
+            saved.token(),
+            "# Phoenix\n\nChapter 1 Rev 2.",
+        )?;
+        assert_eq!(rev2.revision, DocumentRevision(2));
+        let hist_rev1 = open_document_revision(&path, &workspace, entry, 1)?;
+        assert_eq!(hist_rev1.content.as_ref(), "# Phoenix\n\nDurable.");
+        assert_eq!(list_document_revisions(&path, entry)?, vec![1, 2]);
         let reopened = open_document(&path, &WorkspaceDocument::load(&path)?, entry)?;
-        assert_eq!(reopened, saved);
+        assert_eq!(reopened, rev2);
         fs::remove_dir_all(path.parent().ok_or("missing test parent")?)?;
         Ok(())
     }

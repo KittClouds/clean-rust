@@ -1,0 +1,169 @@
+{
+  "format": "CHIMERA_IDENTITY_CUE_REGRESSION_RESULT_V01",
+  "run_id": "chimera-identity-resolution-v04-cue-guard",
+  "completed_utc": "2026-12-13T21:51:20.789020+00:00",
+  "status": "COMPLETED_SYNTHETIC_CUE_GUARD_PASS",
+  "qualification": "HOLD",
+  "stress_cases": 15,
+  "cue_cases": 4,
+  "cue_case_results": [
+    {
+      "case": "bare_in_work_context_does_not_bind_acme_to_paris",
+      "status": "PASS",
+      "expected_text_status": "DEFERRED",
+      "actual_text_status": "DEFERRED",
+      "text_reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": null,
+      "expected_resolver_status": "DEFERRED",
+      "actual_resolver_status": "DEFERRED",
+      "resolver_reason": "INSUFFICIENT_RELATIONAL_EVIDENCE",
+      "resolver_selected": null,
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    },
+    {
+      "case": "explicit_text_without_graph_still_defers",
+      "status": "PASS",
+      "expected_text_status": "SELECTED",
+      "actual_text_status": "SELECTED",
+      "text_reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": "explicit_text_without_graph_still_defers:cand:0",
+      "expected_resolver_status": "DEFERRED",
+      "actual_resolver_status": "DEFERRED",
+      "resolver_reason": "TEXT_ONLY_SUPPORT",
+      "resolver_selected": null,
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    },
+    {
+      "case": "explicit_graph_and_text_with_matching_raw_rank_selects",
+      "status": "PASS",
+      "expected_text_status": "SELECTED",
+      "actual_text_status": "SELECTED",
+      "text_reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": "explicit_graph_and_text_with_matching_raw_rank_selects:cand:0",
+      "expected_resolver_status": "SELECTED",
+      "actual_resolver_status": "SELECTED",
+      "resolver_reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+      "resolver_selected": "explicit_graph_and_text_with_matching_raw_rank_selects:cand:0",
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    },
+    {
+      "case": "raw_rank_disagreement_defers_without_probability_claim",
+      "status": "PASS",
+      "expected_text_status": "SELECTED",
+      "actual_text_status": "SELECTED",
+      "text_reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": "raw_rank_disagreement_defers_without_probability_claim:cand:0",
+      "expected_resolver_status": "DEFERRED",
+      "actual_resolver_status": "DEFERRED",
+      "resolver_reason": "GRAPH_MODEL_DISAGREES_WITH_SUPPORTED_TARGET",
+      "resolver_selected": null,
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    }
+  ],
+  "identity_organ_metrics": {
+    "selected_correct": 6,
+    "selected_count": 6,
+    "selective_accuracy": 1.0,
+    "coverage_on_unique_cases": 0.75,
+    "selected_wrong": 0,
+    "deferred_on_unique": 2,
+    "deferred_on_unresolved": 7,
+    "mandatory_selection_cases_passed": 15
+  },
+  "public_text_metrics": {
+    "selected_count": 7,
+    "selective_accuracy": 1.0,
+    "selected_wrong": 0,
+    "selected_correct": 7,
+    "deferred_on_unique": 1
+  },
+  "preserved_failed_attempt": {
+    "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v04\\CUE-REGRESSION-ATTEMPT-01-FAILURE.json",
+    "bytes": 987,
+    "sha256": "4cf072b59f741ce4b9f69cf314e078269410df2c376e86de4b4069c84dc398f0"
+  },
+  "resource": [
+    {
+      "stage": "existing_15_case_identity_stress",
+      "device": "CPU",
+      "cuda_used": false,
+      "wall_seconds": 0.0027219001203775406,
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_start_bytes": 22691840,
+      "rss_end_bytes": 22724608,
+      "peak_working_set_bytes": 22724608,
+      "host_available_memory_start_bytes": 8198787072,
+      "host_available_memory_end_bytes": 8198778880,
+      "interpretation": "one small hand-authored synthetic suite; not a throughput benchmark"
+    },
+    {
+      "stage": "four_case_predicate_cue_regression",
+      "device": "CPU",
+      "cuda_used": false,
+      "wall_seconds": 0.001058399910107255,
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.0,
+      "rss_start_bytes": 22257664,
+      "rss_end_bytes": 22290432,
+      "peak_working_set_bytes": 22290432,
+      "host_available_memory_start_bytes": 7815266304,
+      "host_available_memory_end_bytes": 7815258112
+    }
+  ],
+  "source_hashes": {
+    "python/chimera_neural/first_light.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\python\\chimera_neural\\first_light.py",
+      "bytes": 42874,
+      "sha256": "af65b30908fa5ccc3cd0a152e06aa61a9412e18b79e610dc2f4f3ba500d694ff"
+    },
+    "python/chimera_neural/identity_resolver.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\python\\chimera_neural\\identity_resolver.py",
+      "bytes": 19807,
+      "sha256": "4e270b5e401ea64d8ecc5a1ed3132c2f1475f8a8c15ed5850ed93d5401676705"
+    },
+    "scripts/run_identity_resolution_stress_v01.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\scripts\\run_identity_resolution_stress_v01.py",
+      "bytes": 21052,
+      "sha256": "591b45cc5f350a8bb7e625a0932712d8284276080d56938e8fddb9dc6ca5bf92"
+    },
+    "scripts/run_identity_cue_regression_v01.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\scripts\\run_identity_cue_regression_v01.py",
+      "bytes": 7076,
+      "sha256": "f0f14d5bd8032c2e2da789370fa251a8a35ec8e92240d19820566f7e87dad522"
+    },
+    "scripts/finalize_identity_cue_regression_v01.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\scripts\\finalize_identity_cue_regression_v01.py",
+      "bytes": 8023,
+      "sha256": "51d6921787b921e959c56b9d55ca6f1e51003fde76e9a2d78ae621bf61e7a18d"
+    },
+    "source-snapshots/identity-resolution-v01/identity_resolver.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\source-snapshots\\identity-resolution-v01\\identity_resolver.py",
+      "bytes": 19652,
+      "sha256": "06dda2efbe6a7ec614fb54e63284a0eedea1d7bfee024c11302d501d9c1a7788"
+    },
+    "source-snapshots/identity-resolution-v01/run_identity_resolution_stress_v01.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\source-snapshots\\identity-resolution-v01\\run_identity_resolution_stress_v01.py",
+      "bytes": 21052,
+      "sha256": "591b45cc5f350a8bb7e625a0932712d8284276080d56938e8fddb9dc6ca5bf92"
+    },
+    "runs/identity-resolution-v04/CUE-REGRESSION-CONTRACT.md": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v04\\CUE-REGRESSION-CONTRACT.md",
+      "bytes": 1104,
+      "sha256": "b37871dce5598199705692ebfc92d86ae5c48ed5bff909fb334a5a7a5ddc7ba6"
+    },
+    "runs/identity-resolution-v04/CUE-REGRESSION-ATTEMPT-01-FAILURE.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v04\\CUE-REGRESSION-ATTEMPT-01-FAILURE.json",
+      "bytes": 987,
+      "sha256": "4cf072b59f741ce4b9f69cf314e078269410df2c376e86de4b4069c84dc398f0"
+    }
+  },
+  "nonclaims": [
+    "Synthetic rule tests are not model accuracy or task qualification.",
+    "Raw GFM score fixtures are rankings, not probabilities."
+  ]
+}

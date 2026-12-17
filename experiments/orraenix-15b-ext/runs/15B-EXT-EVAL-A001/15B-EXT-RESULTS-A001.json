@@ -1,0 +1,69 @@
+{
+  "schema_version": "15B-EXT-RESULTS-v1",
+  "attempt": "15B-ext-eval-a001",
+  "status": "partial_ud_cpu_cap",
+  "contract_sha256": "fd51ec5aeef5e7cae5be02bc73bd0e60de94cc7963ead1fcc5c49fa2c81ffa0b",
+  "source_manifest_sha256": "8db6db23d77c5c8225d4cb2fd63fd9057a2c34f488f25906b4fe84e3a52e163e",
+  "cpu_cap_seconds": 360.0,
+  "fit_budget_seconds": 175.0,
+  "start_peak_working_set_bytes": 44834816,
+  "start_available_ram_bytes": 9507328000,
+  "stages": {
+    "fit": {
+      "status": "complete",
+      "train_sentences": 23858,
+      "projective_train_sentences": 23230,
+      "epochs": 1,
+      "transition_parameters": 532385,
+      "relation_parameters": 388993,
+      "cpu_seconds": 166.90625
+    },
+    "ud_dev": {
+      "ewt": {
+        "sentences": 2001,
+        "complete_parse_sentences": 2001,
+        "complete_parse_rate": 1.0,
+        "tokens": 25148,
+        "UAS": 0.694409098139017,
+        "LAS": 0.6663750596468904,
+        "robust_arc_rate_of_tokens": 0.6359949101320185,
+        "root_arcs": 2008,
+        "mean_complete_beam_margin": 35.36888381152631,
+        "margin_count": 1901
+      },
+      "gum": {
+        "sentences": 1575,
+        "complete_parse_sentences": 1575,
+        "complete_parse_rate": 1.0,
+        "tokens": 28119,
+        "UAS": 0.6681958817881148,
+        "LAS": 0.6394964259041929,
+        "robust_arc_rate_of_tokens": 0.7134677620114513,
+        "root_arcs": 1575,
+        "mean_complete_beam_margin": 34.945617952444124,
+        "margin_count": 1563
+      }
+    },
+    "cpu_cap_stop": "CPU cap guard reached during parser evaluation"
+  },
+  "dataset_census": {
+    "train_sentences": 23858,
+    "projective_train_sentences": 23230,
+    "dev_sentences": {
+      "ewt": 2001,
+      "gum": 1575
+    },
+    "test_sentences": {
+      "ewt": 2077,
+      "gum": 1464
+    },
+    "load_cpu_seconds": 2.28125
+  },
+  "model_parameters": {
+    "transition": 532385,
+    "relation": 388993,
+    "total": 921378,
+    "peak_working_set_bytes": 498229248,
+    "available_ram_bytes": 8635117568
+  }
+}

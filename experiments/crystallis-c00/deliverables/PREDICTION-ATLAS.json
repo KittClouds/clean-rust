@@ -1,0 +1,27 @@
+{
+  "cpu_q4_i8_roofline_fit": {
+    "alpha_ms": -43.91273781094526,
+    "beta_ms_per_tok": 2.2910908106526193
+  },
+  "heldout_predictions": [
+    {
+      "abs_rel_err": 1.2861074680977398,
+      "actual_ms": 25.3586,
+      "predicted_ms": -7.25528484050335,
+      "tokens": 16.0
+    },
+    {
+      "abs_rel_err": 0.09836324329153859,
+      "actual_ms": 113.9229,
+      "predicted_ms": 102.71707407082238,
+      "tokens": 64.0
+    },
+    {
+      "abs_rel_err": 0.3143556869209499,
+      "actual_ms": 412.8308,
+      "predicted_ms": 542.6065097161253,
+      "tokens": 256.0
+    }
+  ],
+  "policy_rule": "Route to GPU when free_vram >= 350 MiB and GPU uncontended (latency 0.96-3.9 ms); route to CRYSTALLIS CPU Q4 when GPU saturated with generative inference (P4 coexistence zero-VRAM contention, <0.96x penalty)."
+}

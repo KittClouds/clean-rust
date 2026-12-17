@@ -1,0 +1,424 @@
+[
+ {
+  "id": "A1",
+  "verdict": "supported",
+  "claim": "The f64 outward-rounded route certificate (+ - * / sqrt only) enclosed the 140-bit rational enclosure on every case",
+  "source": "r05a",
+  "values": {
+   "cases": 3000,
+   "failures": 0,
+   "max_rel_width": 3.7735818493884756e-15,
+   "us_f64": 0.6311333333333333,
+   "us_exact": 1109.5630333333334
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "A2",
+  "verdict": "rejected",
+  "claim": "An uncertified f64 dual evaluation is a safe bound",
+  "source": "r05a",
+  "values": {
+   "exceeded_certified_lower": 1546,
+   "exceeded_certified_upper": 1293
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "A3",
+  "verdict": "rejected",
+  "claim": "ln D' >= ln a + ln D transported on the half-angle log representation is a lower bound",
+  "source": "r05a",
+  "values": {
+   "sweep_points": 27,
+   "excluded_truth": 27
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "A4",
+  "verdict": "supported",
+  "claim": "The intrinsic path envelope bounded the observed perturbation in every trial; the naive sum of parameter changes did not",
+  "source": "r05a",
+  "values": {
+   "envelope_violations": 0,
+   "median_envelope_over_actual": 1.4361059922302524,
+   "naive_sum_violations": 122,
+   "trials": 150,
+   "worst_actual_over_naive": 2066.347548042444
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "A5",
+  "verdict": "supported",
+  "claim": "Exact cancellation of the shared prefix gives resolved relative distances to depth 1500 where the float word compiler does not",
+  "source": "r05a",
+  "values": {
+   "depths": [
+    10,
+    100,
+    400,
+    1000,
+    1500
+   ],
+   "all_resolved": true
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "B1",
+  "verdict": "supported",
+  "claim": "The theta-independent front DP returned exactly the enumeration value on every front population",
+  "source": "r05b",
+  "values": {
+   "populations": 7,
+   "mismatches": 0,
+   "max_front": 6
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "B2",
+  "verdict": "qualified",
+  "claim": "The dwell filter is safe (rejects no improving excursion) but is weak as a selector",
+  "source": "r05b",
+  "values": {
+   "candidates": 200000,
+   "counterexample_retained_not_improving": {
+    "W": 1.0,
+    "direct_cost": 10.04987562112089,
+    "direct_length": 1.0,
+    "excursion_cost": 14.141428428542849,
+    "excursion_length": 10.0,
+    "m": 0.7,
+    "retained_by_necessary_condition": true,
+    "theta": 10.0
+   },
+   "improving_but_rejected": 0,
+   "reach_test_disagreements": 0,
+   "retained_but_not_improving": 65514,
+   "retained_necessary": 91402,
+   "strictly_improving": 25888
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "B3",
+  "verdict": "rejected",
+  "claim": "A route with smaller total length and smaller minimum warp dominates (two-scalar elimination)",
+  "source": "r05b",
+  "values": {
+   "concave_order_certifies": false,
+   "grid_certifies_short_dominates": false,
+   "longer_portal": [
+    11.23317558040103,
+    11.233175580401047
+   ],
+   "longer_wins": true,
+   "shorter_portal": [
+    11.99989999749987,
+    11.999899997499883
+   ],
+   "two_scalar_rule_would_drop_longer": true
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "B4",
+  "verdict": "supported",
+  "claim": "The warp-tail order certificate, outward rounded, certifies nearly all that its exact form does, far faster than a grid",
+  "source": "r05b",
+  "values": {
+   "grid4": {
+    "certified": 343,
+    "us": 2.3966666666666665
+   },
+   "grid32": {
+    "certified": 347,
+    "us": 13.067000000000002
+   },
+   "warp_tail": {
+    "certified": 270,
+    "us": 27.56933333333333
+   },
+   "warp_tail_f64": {
+    "certified": 269,
+    "us": 0.17766666666666667
+   },
+   "concave_order": {
+    "certified": 320,
+    "us": 202.43833333333333
+   },
+   "concave_order_f64": {
+    "certified": 176,
+    "us": 0.24583333333333332
+   }
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "C1",
+  "verdict": "supported",
+  "claim": "Every sound validity engine returned exactly the recomputed ranking in every sequence",
+  "source": "r05c",
+  "values": {
+   "witness_immune": 0,
+   "witness_no_immunity": 0,
+   "lower_bound_transport": 0,
+   "lower_bound_ratio_only": 0,
+   "witness_lazy": 0,
+   "witness_adaptive": 0
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "C2",
+  "verdict": "rejected",
+  "claim": "Query immunity validates the cached pair values",
+  "source": "r05c",
+  "values": {
+   "wrong_in_random_sequences": 0,
+   "wrong_in_adversarial": 126,
+   "confirmation_fresh_seeds": 284
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "C3",
+  "verdict": "supported",
+  "claim": "The exterior portal front stays exact for pairs inside a moved subtree",
+  "source": "r05c",
+  "values": {
+   "pairs": 4560,
+   "wrong": 0,
+   "global_distances_changed": 1137
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "C4",
+  "verdict": "supported",
+  "claim": "A net revision ratio is far tighter than chaining the ratio of each revision",
+  "source": "r05c",
+  "values": {
+   "net": 1.035833255061873,
+   "chained": 6.746605314831933
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D1",
+  "verdict": "supported",
+  "claim": "All engines in the lifecycle matched the stateless front engine",
+  "source": "r05d",
+  "values": {
+   "wrong": 0
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D2",
+  "verdict": "supported",
+  "claim": "Immunity with no pair cache already removes most recomputation (stateless / control serve time, n=100k, central and mixed)",
+  "source": "r05d",
+  "values": {
+   "min": 4.098821981504591,
+   "max": 6.692812548249116
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D3",
+  "verdict": "supported",
+  "claim": "Caching pair bounds gains a further factor over the immunity-only control (same populations), at 10.2 MB for 8 queries",
+  "source": "r05d",
+  "values": {
+   "min": 9.472696112430139,
+   "max": 50.393366381946954
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D4",
+  "verdict": "supported",
+  "claim": "Building the cache by one front pass instead of per-pair scans removes a build cost of tens of seconds",
+  "source": "r05d",
+  "values": {
+   "scan_build_s": [
+    32.0451332,
+    30.6339779,
+    31.7549583
+   ],
+   "front_build_s": [
+    0.4915631,
+    0.4496689,
+    0.4673807
+   ]
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D5",
+  "verdict": "rejected",
+  "claim": "The witness-floor repair is faster than Pass III lower-bound transport",
+  "source": "r05d",
+  "values": {
+   "witness_over_lower_bound_serve_time_min": 0.5295866806084606,
+   "max": 1.7205891706723129,
+   "median": 1.3265814235589117
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D6",
+  "verdict": "supported",
+  "claim": "Chunked copy-on-write publication beats dense copying at 100k and above; at 10k the difference is a microsecond or two",
+  "source": "r05d",
+  "values": {
+   "10000": {
+    "chunked": 0.62885,
+    "dense": 2.045,
+    "radix": 0.50055
+   },
+   "100000": {
+    "chunked": 3.7626,
+    "dense": 22.608050000000002,
+    "radix": 1.01
+   },
+   "1000000": {
+    "chunked": 28.8145,
+    "dense": 2249.3552499999996,
+    "radix": 1.78145
+   }
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "D7",
+  "verdict": "supported",
+  "claim": "No reader saw a mixed generation with atomic snapshot publication; the torn-publication control did",
+  "source": "r05d",
+  "values": {
+   "reads": 613338,
+   "inconsistent": 0,
+   "torn_inconsistent": 266692
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "E1",
+  "verdict": "supported",
+  "claim": "On the real 8,488-node tree with real span anchors every engine matched recomputation",
+  "source": "r05e-real",
+  "values": {
+   "spans_with_direction": 4596,
+   "refused_zero_anchor": 444,
+   "wrong": 0
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "E2",
+  "verdict": "supported",
+  "claim": "The orthogonal-residual angle bound for the actual 4-bit codec held on every check",
+  "source": "r05e-tq4",
+  "values": {
+   "checks": 3186400,
+   "violations": 0
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "E3",
+  "verdict": "rejected",
+  "claim": "That bound prunes enough to be an economical certified acquisition step",
+  "source": "r05e-tq4",
+  "values": {
+   "survivor_fraction_4bit": 0.3700100426813959,
+   "survivor_fraction_2bit": 1.0,
+   "uncertified_band_survivors": 0.0014436354506653277,
+   "codec_ms": 0.4776,
+   "exact_f32_ms": 2.6375
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "E4",
+  "verdict": "rejected",
+  "claim": "Structure added to the angle improves title retrieval over cosine on the selection split",
+  "source": "r05e-quality",
+  "values": {
+   "resource_context_interval": {
+    "foxglove": [
+     -0.0017353330220977277,
+     0.03336251167133521
+    ],
+    "notebook": [
+     0.0,
+     0.0
+    ],
+    "library": [
+     0.0,
+     0.0
+    ]
+   },
+   "tree_arm_delta": {
+    "foxglove": 0.0,
+    "notebook": 0.0,
+    "library": 0.0
+   }
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "F1",
+  "verdict": "supported",
+  "claim": "Confirmation on fresh seeds passed all six preset criteria",
+  "source": "confirm/verdict",
+  "values": {
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "C4": true,
+   "C5": true,
+   "C6": true
+  },
+  "evidence_matches": true
+ },
+ {
+  "id": "F2",
+  "verdict": "supported",
+  "claim": "The separately written Python reference agreed (same author: consistency, not independent review)",
+  "source": "reference-independent",
+  "values": {
+   "numeric": {
+    "worst_errors": {
+     "transport_rel": 7.498824193081144e-16,
+     "cosh_abs": 1.1182264904789173e-13,
+     "angle_rel": 7.847989056486067e-17
+    },
+    "certified_word_intervals_checked": 4,
+    "outside_interval": 0
+   },
+   "forest": {
+    "values_checked": 127,
+    "max_relative_difference": 0.0,
+    "discretised_paths_below_formula": 0,
+    "dijkstra_mean_relative_gap": {
+     "24": 0.002482934669504613,
+     "96": 0.00014493942334719326
+    },
+    "dijkstra_max_relative_gap": {
+     "24": 0.007033053213694722,
+     "96": 0.0005014127413280645
+    }
+   },
+   "validity": {
+    "rankings_checked": 960,
+    "differing": 0
+   }
+  },
+  "evidence_matches": true
+ }
+]

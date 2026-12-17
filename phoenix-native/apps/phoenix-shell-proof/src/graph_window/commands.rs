@@ -1,9 +1,12 @@
 use super::{GraphGpuTelemetry, InteractionStressProof};
+use graph_model::GraphSnapshot;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::SyncSender;
 
 pub(super) enum GraphWindowCommand {
     SyncKernelState,
+    ShowResearchSnapshot(GraphSnapshot),
+    RestoreResidentScene,
     InspectCaps {
         space_only: bool,
         depth: u8,

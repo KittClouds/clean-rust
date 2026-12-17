@@ -346,9 +346,7 @@ fn phoenix_native_shadow_mode_isolates_panics_and_sheds_queue_overload_without_a
     coordinator.shutdown().expect("shutdown");
 }
 
-fn populate_realistic_staging_corpus(
-    coordinator: &DualFaceIngestionCoordinator<FixtureProducer>,
-) {
+fn populate_realistic_staging_corpus(coordinator: &DualFaceIngestionCoordinator<FixtureProducer>) {
     // 120 workspace documents covering Phoenix/Bonsai architecture, identifiers, versions, and phrases
     let doc_templates = [
         "Worker checkpoint_seal_v3 exited with OOM during shard flush compaction replay.",
@@ -384,7 +382,11 @@ fn populate_realistic_staging_corpus(
             t % 9
         );
         let reply = if t == 0 { None } else { Some(t - 1) };
-        let id_bytes: &'static [u8] = Box::leak(format!("turn/staging/{t:02}").into_bytes().into_boxed_slice());
+        let id_bytes: &'static [u8] = Box::leak(
+            format!("turn/staging/{t:02}")
+                .into_bytes()
+                .into_boxed_slice(),
+        );
         coordinator
             .try_ingest_turn(IngestTurn {
                 conversation: conv.clone(),
@@ -497,8 +499,8 @@ fn revc_staging_sustained_load_interference_profile() {
 
     for round in 0..20usize {
         let mut run_batch = |c: &DualFaceIngestionCoordinator<FixtureProducer>,
-                         out: &mut Vec<u64>,
-                         verify_vs_inc: bool| {
+                             out: &mut Vec<u64>,
+                             verify_vs_inc: bool| {
             for j in 0..100usize {
                 let idx = (round * 100 + j) % queries.len();
                 let req = recall_turn(b"q/bench", queries[idx]);
@@ -507,7 +509,9 @@ fn revc_staging_sustained_load_interference_profile() {
                 out.push(t0.elapsed().as_nanos() as u64);
                 if verify_vs_inc && j == 0 {
                     let ref_pkt = coord_inc.try_recall(req).unwrap().wait().unwrap();
-                    if pkt.items != ref_pkt.items || pkt.lexical.path_id != LexicalRecallPathId::PositionalV1 {
+                    if pkt.items != ref_pkt.items
+                        || pkt.lexical.path_id != LexicalRecallPathId::PositionalV1
+                    {
                         authority_mismatches += 1;
                     }
                 }
@@ -523,35 +527,39 @@ fn revc_staging_sustained_load_interference_profile() {
             run_batch(&coord_inc, &mut inc_ns, false);
         }
     }
-    assert_eq!(authority_mismatches, 0, "Shadow mode must never alter authoritative ContextPacket.items");
+    assert_eq!(
+        authority_mismatches, 0,
+        "Shadow mode must never alter authoritative ContextPacket.items"
+    );
 
     // Sustained 4-thread concurrent burst load: 4 client threads x 400 recalls = 1,600 concurrent recalls per mode
-    let run_concurrent_burst = |c: &Arc<DualFaceIngestionCoordinator<FixtureProducer>>| -> (Vec<u64>, f64) {
-        let t_wall = Instant::now();
-        let mut handles = Vec::new();
-        for tid in 0..4usize {
-            let coord = Arc::clone(c);
-            let qs = queries.clone();
-            handles.push(thread::spawn(move || -> Vec<u64> {
-                let mut lats = Vec::with_capacity(400);
-                for k in 0..400usize {
-                    let q = qs[(tid * 97 + k) % qs.len()];
-                    let req = recall_turn(b"q/burst", q);
-                    let t0 = Instant::now();
-                    let _ = coord.try_recall(req).unwrap().wait().unwrap();
-                    lats.push(t0.elapsed().as_nanos() as u64);
-                }
-                lats
-            }));
-        }
-        let mut all = Vec::with_capacity(1_600);
-        for h in handles {
-            all.extend(h.join().unwrap());
-        }
-        let wall_sec = t_wall.elapsed().as_secs_f64();
-        let qps = (all.len() as f64) / wall_sec;
-        (all, qps)
-    };
+    let run_concurrent_burst =
+        |c: &Arc<DualFaceIngestionCoordinator<FixtureProducer>>| -> (Vec<u64>, f64) {
+            let t_wall = Instant::now();
+            let mut handles = Vec::new();
+            for tid in 0..4usize {
+                let coord = Arc::clone(c);
+                let qs = queries.clone();
+                handles.push(thread::spawn(move || -> Vec<u64> {
+                    let mut lats = Vec::with_capacity(400);
+                    for k in 0..400usize {
+                        let q = qs[(tid * 97 + k) % qs.len()];
+                        let req = recall_turn(b"q/burst", q);
+                        let t0 = Instant::now();
+                        let _ = coord.try_recall(req).unwrap().wait().unwrap();
+                        lats.push(t0.elapsed().as_nanos() as u64);
+                    }
+                    lats
+                }));
+            }
+            let mut all = Vec::with_capacity(1_600);
+            for h in handles {
+                all.extend(h.join().unwrap());
+            }
+            let wall_sec = t_wall.elapsed().as_secs_f64();
+            let qps = (all.len() as f64) / wall_sec;
+            (all, qps)
+        };
 
     let (burst_inc_ns, burst_inc_qps) = run_concurrent_burst(&coord_inc);
     let (burst_sh100_ns, burst_sh100_qps) = run_concurrent_burst(&coord_sh100);
@@ -567,7 +575,8 @@ fn revc_staging_sustained_load_interference_profile() {
     let (sh10_p50, sh10_p95, sh10_p99, sh10_max, sh10_mean) = summarize_us(&sh10_ns);
 
     let (binc_p50, binc_p95, binc_p99, binc_max, binc_mean) = summarize_us(&burst_inc_ns);
-    let (bsh100_p50, bsh100_p95, bsh100_p99, bsh100_max, bsh100_mean) = summarize_us(&burst_sh100_ns);
+    let (bsh100_p50, bsh100_p95, bsh100_p99, bsh100_max, bsh100_mean) =
+        summarize_us(&burst_sh100_ns);
     let (bsh10_p50, bsh10_p95, bsh10_p99, bsh10_max, bsh10_mean) = summarize_us(&burst_sh10_ns);
 
     println!(
@@ -690,16 +699,31 @@ fn revc_staging_sustained_load_interference_profile() {
         snap_sh10.shadow_errors_isolated,
     );
 
-    let out_path = PathBuf::from(r"c:\code land\clean-rust\experiments\phoenix-qps-revc-integration\results\phoenix_native_staging_integration_qual.json");
+    let out_path = PathBuf::from(
+        r"c:\code land\clean-rust\experiments\phoenix-qps-revc-integration\results\phoenix_native_staging_integration_qual.json",
+    );
     if let Some(parent) = out_path.parent() {
         let _ = fs::create_dir_all(parent);
     }
     let mut f = File::create(&out_path).expect("create native staging qual json");
-    f.write_all(out_json.as_bytes()).expect("write native staging qual json");
+    f.write_all(out_json.as_bytes())
+        .expect("write native staging qual json");
 
-    Arc::try_unwrap(coord_inc).ok().unwrap().shutdown().expect("shutdown inc");
-    Arc::try_unwrap(coord_sh100).ok().unwrap().shutdown().expect("shutdown sh100");
-    Arc::try_unwrap(coord_sh10).ok().unwrap().shutdown().expect("shutdown sh10");
+    Arc::try_unwrap(coord_inc)
+        .ok()
+        .unwrap()
+        .shutdown()
+        .expect("shutdown inc");
+    Arc::try_unwrap(coord_sh100)
+        .ok()
+        .unwrap()
+        .shutdown()
+        .expect("shutdown sh100");
+    Arc::try_unwrap(coord_sh10)
+        .ok()
+        .unwrap()
+        .shutdown()
+        .expect("shutdown sh10");
 }
 
 fn json_escape_str(s: &str) -> String {
@@ -742,7 +766,13 @@ struct OrganicQuerySpec {
 }
 
 fn collect_organic_workspace_files(root: &std::path::Path) -> Vec<(String, String)> {
-    let scan_roots = ["docs", "phoenix-native/crates", "phoenix-native/docs", "rust", "experiments"];
+    let scan_roots = [
+        "docs",
+        "phoenix-native/crates",
+        "phoenix-native/docs",
+        "rust",
+        "experiments",
+    ];
     let skip_sub = [
         "target",
         ".cargo-target",
@@ -781,10 +811,17 @@ fn collect_organic_workspace_files(root: &std::path::Path) -> Vec<(String, Strin
                     stack.push(p);
                 }
             } else if p.is_file() {
-                if name_low.contains("validation") || name_low.contains("heldout") || name_low.contains("held_out") {
+                if name_low.contains("validation")
+                    || name_low.contains("heldout")
+                    || name_low.contains("held_out")
+                {
                     continue;
                 }
-                let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
+                let ext = p
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .unwrap_or("")
+                    .to_lowercase();
                 if matches!(ext.as_str(), "md" | "rs" | "toml" | "txt") {
                     if let Ok(meta) = fs::metadata(&p) {
                         if meta.len() >= 350 && meta.len() <= 28 * 1024 {
@@ -817,12 +854,16 @@ fn collect_organic_workspace_files(root: &std::path::Path) -> Vec<(String, Strin
     out
 }
 
-fn build_organic_query_stream(rows: &[OrganicCorpusRowMeta], target_count: usize) -> Vec<OrganicQuerySpec> {
+fn build_organic_query_stream(
+    rows: &[OrganicCorpusRowMeta],
+    target_count: usize,
+) -> Vec<OrganicQuerySpec> {
     use std::collections::HashSet;
 
     let mut nl_pool: Vec<String> = vec![
         "why does lexical recall reject oversized corpora without falling back to full scan".into(),
-        "how does coordinator preserve exact document chunks and conversation turn boundaries".into(),
+        "how does coordinator preserve exact document chunks and conversation turn boundaries"
+            .into(),
         "what ensures shadow evaluation never mutates authoritative context packet items".into(),
         "why does verified context expansion fail closed on source hash mismatch".into(),
         "how does the staging rollback toggle restore incumbent literal scoring".into(),
@@ -931,8 +972,13 @@ fn build_organic_query_stream(rows: &[OrganicCorpusRowMeta], target_count: usize
             }
             let lower = trimmed.to_lowercase();
             // Extract identifiers containing '_' or '-' with >= 2 segments
-            for raw_tok in trimmed.split(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-') {
-                if raw_tok.len() >= 10 && raw_tok.len() <= 48 && (raw_tok.contains('_') || raw_tok.contains('-')) {
+            for raw_tok in
+                trimmed.split(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-')
+            {
+                if raw_tok.len() >= 10
+                    && raw_tok.len() <= 48
+                    && (raw_tok.contains('_') || raw_tok.contains('-'))
+                {
                     let alpha_cnt = raw_tok.chars().filter(|c| c.is_ascii_alphabetic()).count();
                     if alpha_cnt >= 5 && !stop.contains(raw_tok.to_lowercase().as_str()) {
                         id_pool.push(raw_tok.trim_matches(|c| c == '_' || c == '-').to_string());
@@ -1025,7 +1071,12 @@ fn build_organic_query_stream(rows: &[OrganicCorpusRowMeta], target_count: usize
     let dedup = |pool: Vec<String>, seen: &mut HashSet<String>| -> Vec<String> {
         let mut out = Vec::new();
         for q in pool {
-            let norm = q.split_whitespace().collect::<Vec<_>>().join(" ").trim().to_string();
+            let norm = q
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .trim()
+                .to_string();
             if norm.len() < 6 {
                 continue;
             }
@@ -1047,9 +1098,16 @@ fn build_organic_query_stream(rows: &[OrganicCorpusRowMeta], target_count: usize
     let mut corpus_terms: Vec<String> = Vec::new();
     let mut term_seen = HashSet::new();
     for row in rows {
-        for tok in row.text.split(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-') {
+        for tok in row
+            .text
+            .split(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-')
+        {
             let tl = tok.to_lowercase();
-            if tok.len() >= 5 && tok.len() <= 24 && !stop.contains(tl.as_str()) && term_seen.insert(tl) {
+            if tok.len() >= 5
+                && tok.len() <= 24
+                && !stop.contains(tl.as_str())
+                && term_seen.insert(tl)
+            {
                 corpus_terms.push(tok.to_string());
                 if corpus_terms.len() >= 600 {
                     break;
@@ -1158,7 +1216,8 @@ fn build_organic_query_stream(rows: &[OrganicCorpusRowMeta], target_count: usize
                 }
             }
         }
-        if idx_nl >= nl.len() && idx_id >= ids.len() && idx_ver >= ver.len() && idx_neg >= neg.len() {
+        if idx_nl >= nl.len() && idx_id >= ids.len() && idx_ver >= ver.len() && idx_neg >= neg.len()
+        {
             break;
         }
     }
@@ -1175,7 +1234,11 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
 
     let root = PathBuf::from(r"c:\code land\clean-rust");
     let raw_files = collect_organic_workspace_files(&root);
-    assert!(raw_files.len() >= 30, "need genuine workspace files, found {}", raw_files.len());
+    assert!(
+        raw_files.len() >= 30,
+        "need genuine workspace files, found {}",
+        raw_files.len()
+    );
 
     // Build genuine chunked workspace documents (capped cleanly for rapid deterministic publish)
     let chunk_cfg = ChunkingConfig {
@@ -1284,7 +1347,11 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
         for (t_idx, body) in conv_turns.iter().enumerate() {
             let ord = t_idx as u32;
             let reply = if ord == 0 { None } else { Some(ord - 1) };
-            let id_bytes: &'static [u8] = Box::leak(format!("turn/organic/{ord:02}").into_bytes().into_boxed_slice());
+            let id_bytes: &'static [u8] = Box::leak(
+                format!("turn/organic/{ord:02}")
+                    .into_bytes()
+                    .into_boxed_slice(),
+            );
             coord
                 .try_ingest_turn(IngestTurn {
                     conversation: conv.clone(),
@@ -1299,8 +1366,9 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
     let temp_inc = TempDir::new().expect("temp_inc");
     let mut cfg_inc = test_config(temp_inc.path());
     cfg_inc.queue_capacity = 32;
-    let coord_inc = DualFaceIngestionCoordinator::new(cfg_inc, Arc::new(FixtureProducer::default()))
-        .expect("coord_inc");
+    let coord_inc =
+        DualFaceIngestionCoordinator::new(cfg_inc, Arc::new(FixtureProducer::default()))
+            .expect("coord_inc");
     populate(&coord_inc);
 
     let temp_sh10 = TempDir::new().expect("temp_sh10");
@@ -1309,12 +1377,17 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
     cfg_sh10.revc_staging = QpsRevCStagingConfig::shadow_10pct_controlled();
     assert_eq!(cfg_sh10.revc_staging.shadow_queue_capacity, 8);
     assert_eq!(cfg_sh10.revc_staging.shadow_sample_denominator, 10);
-    let coord_sh10 = DualFaceIngestionCoordinator::new(cfg_sh10, Arc::new(FixtureProducer::default()))
-        .expect("coord_sh10");
+    let coord_sh10 =
+        DualFaceIngestionCoordinator::new(cfg_sh10, Arc::new(FixtureProducer::default()))
+            .expect("coord_sh10");
     populate(&coord_sh10);
 
     let query_stream = build_organic_query_stream(&row_metas, 1500);
-    assert_eq!(query_stream.len(), 1500, "expected 1500 distinct organic queries");
+    assert_eq!(
+        query_stream.len(),
+        1500,
+        "expected 1500 distinct organic queries"
+    );
 
     // Warmup 100 incumbent recalls before timed organic replay
     for (w_idx, qspec) in query_stream.iter().take(100).enumerate() {
@@ -1372,7 +1445,9 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
             }
             let meta_opt = match &item.locator {
                 crate::MemorySourceLocator::Document { entry_id, .. } => entry_lookup.get(entry_id),
-                crate::MemorySourceLocator::ConversationTurn { turn_ordinal, .. } => turn_lookup.get(turn_ordinal),
+                crate::MemorySourceLocator::ConversationTurn { turn_ordinal, .. } => {
+                    turn_lookup.get(turn_ordinal)
+                }
             };
             if let Some(meta) = meta_opt {
                 if sample_item_for_fail_closed.is_none() {
@@ -1387,7 +1462,8 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
                     &store,
                     ContextExpansionConfig::default(),
                 );
-                if !exp.is_verified_and_interpretable() || exp.establishes_documentary_completeness {
+                if !exp.is_verified_and_interpretable() || exp.establishes_documentary_completeness
+                {
                     provenance_failures += 1;
                 }
             }
@@ -1396,16 +1472,27 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
         joint_e2e_ns.push(t_e2e_start.elapsed().as_nanos() as u64);
     }
 
-    assert_eq!(authority_mismatches, 0, "Controlled 10% shadow must never alter live L0 items");
+    assert_eq!(
+        authority_mismatches, 0,
+        "Controlled 10% shadow must never alter live L0 items"
+    );
 
     // Wait cleanly for non-shed organic shadow work to complete
     let drain_deadline = Instant::now() + Duration::from_secs(15);
     loop {
         let cur = coord_sh10.revc_staging_snapshot();
-        let done = cur.shadow_completed.saturating_sub(snap_before.shadow_completed);
-        let errs = cur.shadow_errors_isolated.saturating_sub(snap_before.shadow_errors_isolated);
-        let shed = cur.shadow_shed_queue_full.saturating_sub(snap_before.shadow_shed_queue_full);
-        let submitted = cur.shadow_submitted.saturating_sub(snap_before.shadow_submitted);
+        let done = cur
+            .shadow_completed
+            .saturating_sub(snap_before.shadow_completed);
+        let errs = cur
+            .shadow_errors_isolated
+            .saturating_sub(snap_before.shadow_errors_isolated);
+        let shed = cur
+            .shadow_shed_queue_full
+            .saturating_sub(snap_before.shadow_shed_queue_full);
+        let submitted = cur
+            .shadow_submitted
+            .saturating_sub(snap_before.shadow_submitted);
         if done + errs + shed >= submitted || Instant::now() >= drain_deadline {
             break;
         }
@@ -1415,14 +1502,25 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
     let snap_after_organic = coord_sh10.revc_staging_snapshot();
     let organic_events = coord_sh10.revc_staging_control().drain_organic_events();
 
-    let organic_submitted = snap_after_organic.shadow_submitted.saturating_sub(snap_before.shadow_submitted);
-    let organic_completed = snap_after_organic.shadow_completed.saturating_sub(snap_before.shadow_completed);
-    let organic_triggered = snap_after_organic.shadow_triggered.saturating_sub(snap_before.shadow_triggered);
-    let organic_shed = snap_after_organic.shadow_shed_queue_full.saturating_sub(snap_before.shadow_shed_queue_full);
-    let organic_errors = snap_after_organic.shadow_errors_isolated.saturating_sub(snap_before.shadow_errors_isolated);
+    let organic_submitted = snap_after_organic
+        .shadow_submitted
+        .saturating_sub(snap_before.shadow_submitted);
+    let organic_completed = snap_after_organic
+        .shadow_completed
+        .saturating_sub(snap_before.shadow_completed);
+    let organic_triggered = snap_after_organic
+        .shadow_triggered
+        .saturating_sub(snap_before.shadow_triggered);
+    let organic_shed = snap_after_organic
+        .shadow_shed_queue_full
+        .saturating_sub(snap_before.shadow_shed_queue_full);
+    let organic_errors = snap_after_organic
+        .shadow_errors_isolated
+        .saturating_sub(snap_before.shadow_errors_isolated);
 
     // Fail-closed negative provenance verification checks on an organic returned ContextItem
-    let (sample_item, sample_meta) = sample_item_for_fail_closed.expect("at least one recalled organic item");
+    let (sample_item, sample_meta) =
+        sample_item_for_fail_closed.expect("at least one recalled organic item");
     let mut tampered_store = InMemorySourceStore::new();
     let mut bad_bytes = sample_meta.text.as_bytes().to_vec();
     if !bad_bytes.is_empty() {
@@ -1478,7 +1576,8 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
     let mut blinded_cards_json = Vec::new();
     let mut sealed_keys_json = Vec::new();
     let mut card_counter = 0usize;
-    let mut diff_by_cat: HashMap<&'static str, (usize, usize, usize, usize, usize)> = HashMap::new(); // (total, trig, d10, d20, d100)
+    let mut diff_by_cat: HashMap<&'static str, (usize, usize, usize, usize, usize)> =
+        HashMap::new(); // (total, trig, d10, d20, d100)
 
     for (ev_idx, ev) in organic_events.iter().enumerate() {
         sampled_l0_us.push((ev.shadow_l0_us as f64) * 1000.0); // store ns for percentile helper reuse
@@ -1524,7 +1623,10 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
         };
 
         let mut differing_ranks = Vec::new();
-        let max_len = ev.l0_top100_chunk_ids.len().max(ev.revc_top100_chunk_ids.len());
+        let max_len = ev
+            .l0_top100_chunk_ids
+            .len()
+            .max(ev.revc_top100_chunk_ids.len());
         for r in 0..max_len {
             if ev.l0_top100_chunk_ids.get(r) != ev.revc_top100_chunk_ids.get(r) {
                 differing_ranks.push(r + 1);
@@ -1608,8 +1710,16 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
             render_slots(arm_b_ids),
         ));
 
-        let arm_a_label = if arm_a_is_revc { "OptInRevC" } else { "IncumbentL0" };
-        let arm_b_label = if arm_a_is_revc { "IncumbentL0" } else { "OptInRevC" };
+        let arm_a_label = if arm_a_is_revc {
+            "OptInRevC"
+        } else {
+            "IncumbentL0"
+        };
+        let arm_b_label = if arm_a_is_revc {
+            "IncumbentL0"
+        } else {
+            "OptInRevC"
+        };
         sealed_keys_json.push(format!(
             "    {{\"card_id\":{},\"arm_a\":{},\"arm_b\":{},\"arm_a_is_revc\":{},\"revc_triggered\":{},\"top8_identical\":{},\"top10_differs\":{},\"top20_differs\":{},\"top100_differs\":{},\"delta_unique_sources_top10\":{}}}",
             json_escape_str(&card_id),
@@ -1628,17 +1738,24 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
     // Stress check: bounded concurrency cap=8, overload shedding, and panic isolation
     let prev_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(|_| {}));
-    coord_sh10.revc_staging_control().set_pause_shadow_worker(true);
+    coord_sh10
+        .revc_staging_control()
+        .set_pause_shadow_worker(true);
     let mut stress_l0_mismatches = 0usize;
     for s_idx in 0..200usize {
-        let req = recall_turn(b"q/stress-ov", &query_stream[s_idx % query_stream.len()].query_text);
+        let req = recall_turn(
+            b"q/stress-ov",
+            &query_stream[s_idx % query_stream.len()].query_text,
+        );
         let p = coord_sh10.try_recall(req).unwrap().wait().unwrap();
         if p.lexical.path_id != LexicalRecallPathId::PositionalV1 {
             stress_l0_mismatches += 1;
         }
     }
     let snap_paused = coord_sh10.revc_staging_snapshot();
-    coord_sh10.revc_staging_control().set_pause_shadow_worker(false);
+    coord_sh10
+        .revc_staging_control()
+        .set_pause_shadow_worker(false);
     let resume_deadline = Instant::now() + Duration::from_secs(5);
     while coord_sh10.revc_staging_snapshot().shadow_completed
         < snap_paused.shadow_submitted - snap_paused.shadow_shed_queue_full
@@ -1646,31 +1763,47 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
     {
         std::thread::sleep(Duration::from_millis(5));
     }
-    coord_sh10.revc_staging_control().set_inject_shadow_fault(true);
+    coord_sh10
+        .revc_staging_control()
+        .set_inject_shadow_fault(true);
     for p_idx in 0..100usize {
-        let req = recall_turn(b"q/stress-panic", &query_stream[p_idx % query_stream.len()].query_text);
+        let req = recall_turn(
+            b"q/stress-panic",
+            &query_stream[p_idx % query_stream.len()].query_text,
+        );
         let p = coord_sh10.try_recall(req).unwrap().wait().unwrap();
         if p.lexical.path_id != LexicalRecallPathId::PositionalV1 {
             stress_l0_mismatches += 1;
         }
     }
     let panic_deadline = Instant::now() + Duration::from_secs(5);
-    while coord_sh10.revc_staging_snapshot().shadow_errors_isolated
-        < organic_errors + 10
+    while coord_sh10.revc_staging_snapshot().shadow_errors_isolated < organic_errors + 10
         && Instant::now() < panic_deadline
     {
         std::thread::sleep(Duration::from_millis(5));
     }
-    coord_sh10.revc_staging_control().set_inject_shadow_fault(false);
+    coord_sh10
+        .revc_staging_control()
+        .set_inject_shadow_fault(false);
     std::panic::set_hook(prev_hook);
 
     let snap_final = coord_sh10.revc_staging_snapshot();
     assert_eq!(stress_l0_mismatches, 0);
-    assert!(snap_final.shadow_max_inflight_observed <= 8, "concurrency cap 8 exceeded");
-    assert!(snap_final.shadow_shed_queue_full > organic_shed, "expected overload shedding under queue saturation");
-    assert!(snap_final.shadow_errors_isolated >= organic_errors + 10, "expected isolated panic count >= 10");
+    assert!(
+        snap_final.shadow_max_inflight_observed <= 8,
+        "concurrency cap 8 exceeded"
+    );
+    assert!(
+        snap_final.shadow_shed_queue_full > organic_shed,
+        "expected overload shedding under queue saturation"
+    );
+    assert!(
+        snap_final.shadow_errors_isolated >= organic_errors + 10,
+        "expected isolated panic count >= 10"
+    );
 
-    let results_dir = PathBuf::from(r"c:\code land\clean-rust\experiments\phoenix-qps-revc-integration\results");
+    let results_dir =
+        PathBuf::from(r"c:\code land\clean-rust\experiments\phoenix-qps-revc-integration\results");
     let _ = fs::create_dir_all(&results_dir);
 
     let blinded_packet_str = format!(
@@ -1680,8 +1813,11 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
         blinded_cards_json.join(",\n"),
     );
     let blinded_packet_sha256 = sha256_hex(blinded_packet_str.as_bytes());
-    fs::write(results_dir.join("post_merge_organic_blinded_packet.json"), &blinded_packet_str)
-        .expect("write blinded packet");
+    fs::write(
+        results_dir.join("post_merge_organic_blinded_packet.json"),
+        &blinded_packet_str,
+    )
+    .expect("write blinded packet");
 
     let sealed_key_str = format!(
         "{{\n  \"schema\": \"phoenix.qps_revc.post_merge_organic_sealed_key.v1\",\n  \"blinded_packet_sha256\": \"{}\",\n  \"entries_count\": {},\n  \"sealed_entries\": [\n{}\n  ]\n}}\n",
@@ -1689,8 +1825,11 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
         sealed_keys_json.len(),
         sealed_keys_json.join(",\n"),
     );
-    fs::write(results_dir.join("post_merge_organic_sealed_key.json"), &sealed_key_str)
-        .expect("write sealed key");
+    fs::write(
+        results_dir.join("post_merge_organic_sealed_key.json"),
+        &sealed_key_str,
+    )
+    .expect("write sealed key");
 
     let stats_us = |samples_ns: &[u64]| -> (f64, f64, f64, f64) {
         let mut s = samples_ns.to_vec();
@@ -1816,16 +1955,19 @@ fn revc_post_merge_controlled_10pct_organic_shadow_eval() {
         fail_closed_missing_refused,
         authority_mismatches,
         snap_final.shadow_shed_queue_full,
-        snap_final.shadow_errors_isolated.saturating_sub(organic_errors),
+        snap_final
+            .shadow_errors_isolated
+            .saturating_sub(organic_errors),
         snap_final.shadow_max_inflight_observed,
         blinded_cards_json.len(),
     );
 
-    fs::write(results_dir.join("post_merge_10pct_organic_shadow_report.json"), report_json)
-        .expect("write organic shadow report");
+    fs::write(
+        results_dir.join("post_merge_10pct_organic_shadow_report.json"),
+        report_json,
+    )
+    .expect("write organic shadow report");
 
     coord_inc.shutdown().expect("shutdown coord_inc");
     coord_sh10.shutdown().expect("shutdown coord_sh10");
 }
-
-

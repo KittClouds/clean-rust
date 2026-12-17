@@ -311,10 +311,7 @@ impl LexicalRecallIndex {
             if let Some(ctrl) = revc_control {
                 ctrl.record_incumbent_l0_recall();
             }
-            self.hits
-                .iter()
-                .map(|h| (h.external_id, h.score))
-                .collect()
+            self.hits.iter().map(|h| (h.external_id, h.score)).collect()
         };
 
         let mut returned_bytes = 0_usize;

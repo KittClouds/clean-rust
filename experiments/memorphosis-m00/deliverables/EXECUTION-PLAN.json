@@ -1,0 +1,848 @@
+[
+  {
+    "plan_id": "memorphosis-AllGpuResidentAr-ctx512",
+    "policy": "AllGpuResidentAr",
+    "use_cuda_graphs": true,
+    "host_pin_token_embd": false,
+    "fuse_hadamard_butterfly": true,
+    "repack_ptq1_coalesced": true,
+    "fused_lm_head_topk": true,
+    "delta_net_staged_commit": true,
+    "gpu_kv_cells": 512,
+    "cpu_prefix_kv_cells": 0,
+    "pcie_vmm_cells": 0,
+    "predicted_step_ms": 19.367028436338618,
+    "predicted_committed_tok_s": 51.63414734930045,
+    "predicted_vram_bytes": 6922025472,
+    "predicted_host_bytes": 0,
+    "objects": [
+      {
+        "logical_id": "weights.trunk.ptq1_0",
+        "shape": [
+          400
+        ],
+        "numerical_repr": "PTQ1_0_COALESCED",
+        "byte_len": 5441600000,
+        "authoritative_storage": "NvmeFileStore",
+        "materialization": "GpuVramCoalescedRepacked",
+        "producer": "gguf.mmap.repack",
+        "consumers": [
+          "sm86.gemv_ptq"
+        ],
+        "mutation_rule": "Immutable",
+        "lifetime": "ModelImmutable",
+        "migration_cost_us": 0.0,
+        "fidelity_contract": "Exact bit-identical ternary weights + f16 scale",
+        "speculative_epoch_scoped": false
+      },
+      {
+        "logical_id": "state.deltanet.committed",
+        "shape": [
+          48,
+          48,
+          128,
+          128
+        ],
+        "numerical_repr": "F32",
+        "byte_len": 156631040,
+        "authoritative_storage": "GpuVramResident",
+        "materialization": "GpuVramResident",
+        "producer": "sm86.gdn_step",
+        "consumers": [
+          "sm86.gdn_step",
+          "host.slot_park"
+        ],
+        "mutation_rule": "TransactionalStagedCommit",
+        "lifetime": "TurnRollingInPlace",
+        "migration_cost_us": 5860.0,
+        "fidelity_contract": "Byte-exact invariance on zero-accept rejection",
+        "speculative_epoch_scoped": true
+      }
+    ],
+    "boundaries": [
+      {
+        "operation": "token_embd.lookup",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "1..4 sparse 128-blk PTQ1_0 rows (or decoded F32)",
+        "transferred_bytes_per_step": 10240,
+        "naive_bytes_avoided": 278118400,
+        "composition_op": "Zero-overhead H2D DMA row inject",
+        "error_bound": "0.0 (bit-exact)",
+        "invalid_when": "Prefill batch > 2048 unique tokens with ample VRAM"
+      },
+      {
+        "operation": "full_attn.online_softmax_prefix",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "Per-head (m_max, l_sum, unnormalized O_num) across 16 layers",
+        "transferred_bytes_per_step": 396288,
+        "naive_bytes_avoided": 0,
+        "composition_op": "Exact log-sum-exp online softmax merge",
+        "error_bound": "< 1e-4 L2 vs monolithic GPU attention",
+        "invalid_when": "cpu_prefix_kv_cells spills L3 cache onto DDR4 where PCIe VMM is faster"
+      },
+      {
+        "operation": "lm_head.topk_reduction",
+        "upstream_territory": "GpuVramCoalescedRepacked",
+        "downstream_territory": "CpuPinnedHostRam",
+        "interface_payload": "Argmax / top-k candidate pairs (id, logit)",
+        "transferred_bytes_per_step": 256,
+        "naive_bytes_avoided": 993280,
+        "composition_op": "Distributed warp/block top-k merge",
+        "error_bound": "0.0 exact argmax / top-k match",
+        "invalid_when": "Full vocabulary temperature distribution required on host"
+      }
+    ],
+    "ops": [
+      {
+        "op_id": "op.norm_fwht_q8",
+        "kind": "FusedRmsNormExplicitSignsFwht1024",
+        "territory": "GPU SM8.6 SharedMem",
+        "kernel_strategy": "Register butterfly + warp shfl (zero 4 MiB matrix)",
+        "inputs": [
+          "hidden",
+          "norm_w",
+          "signs"
+        ],
+        "outputs": [
+          "act_fwht"
+        ],
+        "fused_with": [
+          "SignFlip",
+          "FWHT1024"
+        ],
+        "estimated_cost_ms": 0.35,
+        "temp_alloc_bytes": 0
+      },
+      {
+        "op_id": "op.gdn_layer_48x",
+        "kind": "FusedConvRingAndDeltaNet",
+        "territory": "GPU SM8.6 Persistent",
+        "kernel_strategy": "In-place circular conv slot + staged delta update",
+        "inputs": [
+          "qkv",
+          "alpha",
+          "beta",
+          "S_committed"
+        ],
+        "outputs": [
+          "gdn_out"
+        ],
+        "fused_with": [
+          "ConvShift",
+          "SiLU",
+          "L2Norm",
+          "GDN"
+        ],
+        "estimated_cost_ms": 4.5,
+        "temp_alloc_bytes": 131072
+      }
+    ]
+  },
+  {
+    "plan_id": "memorphosis-AllGpuResidentAr-ctx1024",
+    "policy": "AllGpuResidentAr",
+    "use_cuda_graphs": true,
+    "host_pin_token_embd": false,
+    "fuse_hadamard_butterfly": true,
+    "repack_ptq1_coalesced": true,
+    "fused_lm_head_topk": true,
+    "delta_net_staged_commit": true,
+    "gpu_kv_cells": 1024,
+    "cpu_prefix_kv_cells": 0,
+    "pcie_vmm_cells": 0,
+    "predicted_step_ms": 19.41117900475967,
+    "predicted_committed_tok_s": 51.51670590203704,
+    "predicted_vram_bytes": 6955579904,
+    "predicted_host_bytes": 0,
+    "objects": [
+      {
+        "logical_id": "weights.trunk.ptq1_0",
+        "shape": [
+          400
+        ],
+        "numerical_repr": "PTQ1_0_COALESCED",
+        "byte_len": 5441600000,
+        "authoritative_storage": "NvmeFileStore",
+        "materialization": "GpuVramCoalescedRepacked",
+        "producer": "gguf.mmap.repack",
+        "consumers": [
+          "sm86.gemv_ptq"
+        ],
+        "mutation_rule": "Immutable",
+        "lifetime": "ModelImmutable",
+        "migration_cost_us": 0.0,
+        "fidelity_contract": "Exact bit-identical ternary weights + f16 scale",
+        "speculative_epoch_scoped": false
+      },
+      {
+        "logical_id": "state.deltanet.committed",
+        "shape": [
+          48,
+          48,
+          128,
+          128
+        ],
+        "numerical_repr": "F32",
+        "byte_len": 156631040,
+        "authoritative_storage": "GpuVramResident",
+        "materialization": "GpuVramResident",
+        "producer": "sm86.gdn_step",
+        "consumers": [
+          "sm86.gdn_step",
+          "host.slot_park"
+        ],
+        "mutation_rule": "TransactionalStagedCommit",
+        "lifetime": "TurnRollingInPlace",
+        "migration_cost_us": 5860.0,
+        "fidelity_contract": "Byte-exact invariance on zero-accept rejection",
+        "speculative_epoch_scoped": true
+      }
+    ],
+    "boundaries": [
+      {
+        "operation": "token_embd.lookup",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "1..4 sparse 128-blk PTQ1_0 rows (or decoded F32)",
+        "transferred_bytes_per_step": 10240,
+        "naive_bytes_avoided": 278118400,
+        "composition_op": "Zero-overhead H2D DMA row inject",
+        "error_bound": "0.0 (bit-exact)",
+        "invalid_when": "Prefill batch > 2048 unique tokens with ample VRAM"
+      },
+      {
+        "operation": "full_attn.online_softmax_prefix",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "Per-head (m_max, l_sum, unnormalized O_num) across 16 layers",
+        "transferred_bytes_per_step": 396288,
+        "naive_bytes_avoided": 0,
+        "composition_op": "Exact log-sum-exp online softmax merge",
+        "error_bound": "< 1e-4 L2 vs monolithic GPU attention",
+        "invalid_when": "cpu_prefix_kv_cells spills L3 cache onto DDR4 where PCIe VMM is faster"
+      },
+      {
+        "operation": "lm_head.topk_reduction",
+        "upstream_territory": "GpuVramCoalescedRepacked",
+        "downstream_territory": "CpuPinnedHostRam",
+        "interface_payload": "Argmax / top-k candidate pairs (id, logit)",
+        "transferred_bytes_per_step": 256,
+        "naive_bytes_avoided": 993280,
+        "composition_op": "Distributed warp/block top-k merge",
+        "error_bound": "0.0 exact argmax / top-k match",
+        "invalid_when": "Full vocabulary temperature distribution required on host"
+      }
+    ],
+    "ops": [
+      {
+        "op_id": "op.norm_fwht_q8",
+        "kind": "FusedRmsNormExplicitSignsFwht1024",
+        "territory": "GPU SM8.6 SharedMem",
+        "kernel_strategy": "Register butterfly + warp shfl (zero 4 MiB matrix)",
+        "inputs": [
+          "hidden",
+          "norm_w",
+          "signs"
+        ],
+        "outputs": [
+          "act_fwht"
+        ],
+        "fused_with": [
+          "SignFlip",
+          "FWHT1024"
+        ],
+        "estimated_cost_ms": 0.35,
+        "temp_alloc_bytes": 0
+      },
+      {
+        "op_id": "op.gdn_layer_48x",
+        "kind": "FusedConvRingAndDeltaNet",
+        "territory": "GPU SM8.6 Persistent",
+        "kernel_strategy": "In-place circular conv slot + staged delta update",
+        "inputs": [
+          "qkv",
+          "alpha",
+          "beta",
+          "S_committed"
+        ],
+        "outputs": [
+          "gdn_out"
+        ],
+        "fused_with": [
+          "ConvShift",
+          "SiLU",
+          "L2Norm",
+          "GDN"
+        ],
+        "estimated_cost_ms": 4.5,
+        "temp_alloc_bytes": 131072
+      }
+    ]
+  },
+  {
+    "plan_id": "memorphosis-AllGpuResidentAr-ctx2048",
+    "policy": "AllGpuResidentAr",
+    "use_cuda_graphs": true,
+    "host_pin_token_embd": false,
+    "fuse_hadamard_butterfly": true,
+    "repack_ptq1_coalesced": true,
+    "fused_lm_head_topk": true,
+    "delta_net_staged_commit": true,
+    "gpu_kv_cells": 2048,
+    "cpu_prefix_kv_cells": 0,
+    "pcie_vmm_cells": 0,
+    "predicted_step_ms": 19.499480141601776,
+    "predicted_committed_tok_s": 51.2834184674759,
+    "predicted_vram_bytes": 7022688768,
+    "predicted_host_bytes": 0,
+    "objects": [
+      {
+        "logical_id": "weights.trunk.ptq1_0",
+        "shape": [
+          400
+        ],
+        "numerical_repr": "PTQ1_0_COALESCED",
+        "byte_len": 5441600000,
+        "authoritative_storage": "NvmeFileStore",
+        "materialization": "GpuVramCoalescedRepacked",
+        "producer": "gguf.mmap.repack",
+        "consumers": [
+          "sm86.gemv_ptq"
+        ],
+        "mutation_rule": "Immutable",
+        "lifetime": "ModelImmutable",
+        "migration_cost_us": 0.0,
+        "fidelity_contract": "Exact bit-identical ternary weights + f16 scale",
+        "speculative_epoch_scoped": false
+      },
+      {
+        "logical_id": "state.deltanet.committed",
+        "shape": [
+          48,
+          48,
+          128,
+          128
+        ],
+        "numerical_repr": "F32",
+        "byte_len": 156631040,
+        "authoritative_storage": "GpuVramResident",
+        "materialization": "GpuVramResident",
+        "producer": "sm86.gdn_step",
+        "consumers": [
+          "sm86.gdn_step",
+          "host.slot_park"
+        ],
+        "mutation_rule": "TransactionalStagedCommit",
+        "lifetime": "TurnRollingInPlace",
+        "migration_cost_us": 5860.0,
+        "fidelity_contract": "Byte-exact invariance on zero-accept rejection",
+        "speculative_epoch_scoped": true
+      }
+    ],
+    "boundaries": [
+      {
+        "operation": "token_embd.lookup",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "1..4 sparse 128-blk PTQ1_0 rows (or decoded F32)",
+        "transferred_bytes_per_step": 10240,
+        "naive_bytes_avoided": 278118400,
+        "composition_op": "Zero-overhead H2D DMA row inject",
+        "error_bound": "0.0 (bit-exact)",
+        "invalid_when": "Prefill batch > 2048 unique tokens with ample VRAM"
+      },
+      {
+        "operation": "full_attn.online_softmax_prefix",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "Per-head (m_max, l_sum, unnormalized O_num) across 16 layers",
+        "transferred_bytes_per_step": 396288,
+        "naive_bytes_avoided": 0,
+        "composition_op": "Exact log-sum-exp online softmax merge",
+        "error_bound": "< 1e-4 L2 vs monolithic GPU attention",
+        "invalid_when": "cpu_prefix_kv_cells spills L3 cache onto DDR4 where PCIe VMM is faster"
+      },
+      {
+        "operation": "lm_head.topk_reduction",
+        "upstream_territory": "GpuVramCoalescedRepacked",
+        "downstream_territory": "CpuPinnedHostRam",
+        "interface_payload": "Argmax / top-k candidate pairs (id, logit)",
+        "transferred_bytes_per_step": 256,
+        "naive_bytes_avoided": 993280,
+        "composition_op": "Distributed warp/block top-k merge",
+        "error_bound": "0.0 exact argmax / top-k match",
+        "invalid_when": "Full vocabulary temperature distribution required on host"
+      }
+    ],
+    "ops": [
+      {
+        "op_id": "op.norm_fwht_q8",
+        "kind": "FusedRmsNormExplicitSignsFwht1024",
+        "territory": "GPU SM8.6 SharedMem",
+        "kernel_strategy": "Register butterfly + warp shfl (zero 4 MiB matrix)",
+        "inputs": [
+          "hidden",
+          "norm_w",
+          "signs"
+        ],
+        "outputs": [
+          "act_fwht"
+        ],
+        "fused_with": [
+          "SignFlip",
+          "FWHT1024"
+        ],
+        "estimated_cost_ms": 0.35,
+        "temp_alloc_bytes": 0
+      },
+      {
+        "op_id": "op.gdn_layer_48x",
+        "kind": "FusedConvRingAndDeltaNet",
+        "territory": "GPU SM8.6 Persistent",
+        "kernel_strategy": "In-place circular conv slot + staged delta update",
+        "inputs": [
+          "qkv",
+          "alpha",
+          "beta",
+          "S_committed"
+        ],
+        "outputs": [
+          "gdn_out"
+        ],
+        "fused_with": [
+          "ConvShift",
+          "SiLU",
+          "L2Norm",
+          "GDN"
+        ],
+        "estimated_cost_ms": 4.5,
+        "temp_alloc_bytes": 131072
+      }
+    ]
+  },
+  {
+    "plan_id": "memorphosis-AllGpuResidentAr-ctx3584",
+    "policy": "AllGpuResidentAr",
+    "use_cuda_graphs": true,
+    "host_pin_token_embd": false,
+    "fuse_hadamard_butterfly": true,
+    "repack_ptq1_coalesced": true,
+    "fused_lm_head_topk": true,
+    "delta_net_staged_commit": true,
+    "gpu_kv_cells": 3584,
+    "cpu_prefix_kv_cells": 0,
+    "pcie_vmm_cells": 0,
+    "predicted_step_ms": 19.631931846864934,
+    "predicted_committed_tok_s": 50.937422144713295,
+    "predicted_vram_bytes": 7123352064,
+    "predicted_host_bytes": 0,
+    "objects": [
+      {
+        "logical_id": "weights.trunk.ptq1_0",
+        "shape": [
+          400
+        ],
+        "numerical_repr": "PTQ1_0_COALESCED",
+        "byte_len": 5441600000,
+        "authoritative_storage": "NvmeFileStore",
+        "materialization": "GpuVramCoalescedRepacked",
+        "producer": "gguf.mmap.repack",
+        "consumers": [
+          "sm86.gemv_ptq"
+        ],
+        "mutation_rule": "Immutable",
+        "lifetime": "ModelImmutable",
+        "migration_cost_us": 0.0,
+        "fidelity_contract": "Exact bit-identical ternary weights + f16 scale",
+        "speculative_epoch_scoped": false
+      },
+      {
+        "logical_id": "state.deltanet.committed",
+        "shape": [
+          48,
+          48,
+          128,
+          128
+        ],
+        "numerical_repr": "F32",
+        "byte_len": 156631040,
+        "authoritative_storage": "GpuVramResident",
+        "materialization": "GpuVramResident",
+        "producer": "sm86.gdn_step",
+        "consumers": [
+          "sm86.gdn_step",
+          "host.slot_park"
+        ],
+        "mutation_rule": "TransactionalStagedCommit",
+        "lifetime": "TurnRollingInPlace",
+        "migration_cost_us": 5860.0,
+        "fidelity_contract": "Byte-exact invariance on zero-accept rejection",
+        "speculative_epoch_scoped": true
+      }
+    ],
+    "boundaries": [
+      {
+        "operation": "token_embd.lookup",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "1..4 sparse 128-blk PTQ1_0 rows (or decoded F32)",
+        "transferred_bytes_per_step": 10240,
+        "naive_bytes_avoided": 278118400,
+        "composition_op": "Zero-overhead H2D DMA row inject",
+        "error_bound": "0.0 (bit-exact)",
+        "invalid_when": "Prefill batch > 2048 unique tokens with ample VRAM"
+      },
+      {
+        "operation": "full_attn.online_softmax_prefix",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "Per-head (m_max, l_sum, unnormalized O_num) across 16 layers",
+        "transferred_bytes_per_step": 396288,
+        "naive_bytes_avoided": 0,
+        "composition_op": "Exact log-sum-exp online softmax merge",
+        "error_bound": "< 1e-4 L2 vs monolithic GPU attention",
+        "invalid_when": "cpu_prefix_kv_cells spills L3 cache onto DDR4 where PCIe VMM is faster"
+      },
+      {
+        "operation": "lm_head.topk_reduction",
+        "upstream_territory": "GpuVramCoalescedRepacked",
+        "downstream_territory": "CpuPinnedHostRam",
+        "interface_payload": "Argmax / top-k candidate pairs (id, logit)",
+        "transferred_bytes_per_step": 256,
+        "naive_bytes_avoided": 993280,
+        "composition_op": "Distributed warp/block top-k merge",
+        "error_bound": "0.0 exact argmax / top-k match",
+        "invalid_when": "Full vocabulary temperature distribution required on host"
+      }
+    ],
+    "ops": [
+      {
+        "op_id": "op.norm_fwht_q8",
+        "kind": "FusedRmsNormExplicitSignsFwht1024",
+        "territory": "GPU SM8.6 SharedMem",
+        "kernel_strategy": "Register butterfly + warp shfl (zero 4 MiB matrix)",
+        "inputs": [
+          "hidden",
+          "norm_w",
+          "signs"
+        ],
+        "outputs": [
+          "act_fwht"
+        ],
+        "fused_with": [
+          "SignFlip",
+          "FWHT1024"
+        ],
+        "estimated_cost_ms": 0.35,
+        "temp_alloc_bytes": 0
+      },
+      {
+        "op_id": "op.gdn_layer_48x",
+        "kind": "FusedConvRingAndDeltaNet",
+        "territory": "GPU SM8.6 Persistent",
+        "kernel_strategy": "In-place circular conv slot + staged delta update",
+        "inputs": [
+          "qkv",
+          "alpha",
+          "beta",
+          "S_committed"
+        ],
+        "outputs": [
+          "gdn_out"
+        ],
+        "fused_with": [
+          "ConvShift",
+          "SiLU",
+          "L2Norm",
+          "GDN"
+        ],
+        "estimated_cost_ms": 4.5,
+        "temp_alloc_bytes": 131072
+      }
+    ]
+  },
+  {
+    "plan_id": "H5_512_hybrid_cpu_l3",
+    "policy": "AllGpuResidentAr",
+    "use_cuda_graphs": true,
+    "host_pin_token_embd": false,
+    "fuse_hadamard_butterfly": true,
+    "repack_ptq1_coalesced": true,
+    "fused_lm_head_topk": true,
+    "delta_net_staged_commit": true,
+    "gpu_kv_cells": 512,
+    "cpu_prefix_kv_cells": 0,
+    "pcie_vmm_cells": 0,
+    "predicted_step_ms": 19.335295215285985,
+    "predicted_committed_tok_s": 51.71888967122808,
+    "predicted_vram_bytes": 6897908224,
+    "predicted_host_bytes": 0,
+    "objects": [
+      {
+        "logical_id": "weights.trunk.ptq1_0",
+        "shape": [
+          400
+        ],
+        "numerical_repr": "PTQ1_0_COALESCED",
+        "byte_len": 5441600000,
+        "authoritative_storage": "NvmeFileStore",
+        "materialization": "GpuVramCoalescedRepacked",
+        "producer": "gguf.mmap.repack",
+        "consumers": [
+          "sm86.gemv_ptq"
+        ],
+        "mutation_rule": "Immutable",
+        "lifetime": "ModelImmutable",
+        "migration_cost_us": 0.0,
+        "fidelity_contract": "Exact bit-identical ternary weights + f16 scale",
+        "speculative_epoch_scoped": false
+      },
+      {
+        "logical_id": "state.deltanet.committed",
+        "shape": [
+          48,
+          48,
+          128,
+          128
+        ],
+        "numerical_repr": "F32",
+        "byte_len": 156631040,
+        "authoritative_storage": "GpuVramResident",
+        "materialization": "GpuVramResident",
+        "producer": "sm86.gdn_step",
+        "consumers": [
+          "sm86.gdn_step",
+          "host.slot_park"
+        ],
+        "mutation_rule": "TransactionalStagedCommit",
+        "lifetime": "TurnRollingInPlace",
+        "migration_cost_us": 5860.0,
+        "fidelity_contract": "Byte-exact invariance on zero-accept rejection",
+        "speculative_epoch_scoped": true
+      }
+    ],
+    "boundaries": [
+      {
+        "operation": "token_embd.lookup",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "1..4 sparse 128-blk PTQ1_0 rows (or decoded F32)",
+        "transferred_bytes_per_step": 10240,
+        "naive_bytes_avoided": 278118400,
+        "composition_op": "Zero-overhead H2D DMA row inject",
+        "error_bound": "0.0 (bit-exact)",
+        "invalid_when": "Prefill batch > 2048 unique tokens with ample VRAM"
+      },
+      {
+        "operation": "full_attn.online_softmax_prefix",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "Per-head (m_max, l_sum, unnormalized O_num) across 16 layers",
+        "transferred_bytes_per_step": 396288,
+        "naive_bytes_avoided": 0,
+        "composition_op": "Exact log-sum-exp online softmax merge",
+        "error_bound": "< 1e-4 L2 vs monolithic GPU attention",
+        "invalid_when": "cpu_prefix_kv_cells spills L3 cache onto DDR4 where PCIe VMM is faster"
+      },
+      {
+        "operation": "lm_head.topk_reduction",
+        "upstream_territory": "GpuVramCoalescedRepacked",
+        "downstream_territory": "CpuPinnedHostRam",
+        "interface_payload": "Argmax / top-k candidate pairs (id, logit)",
+        "transferred_bytes_per_step": 256,
+        "naive_bytes_avoided": 993280,
+        "composition_op": "Distributed warp/block top-k merge",
+        "error_bound": "0.0 exact argmax / top-k match",
+        "invalid_when": "Full vocabulary temperature distribution required on host"
+      }
+    ],
+    "ops": [
+      {
+        "op_id": "op.norm_fwht_q8",
+        "kind": "FusedRmsNormExplicitSignsFwht1024",
+        "territory": "GPU SM8.6 SharedMem",
+        "kernel_strategy": "Register butterfly + warp shfl (zero 4 MiB matrix)",
+        "inputs": [
+          "hidden",
+          "norm_w",
+          "signs"
+        ],
+        "outputs": [
+          "act_fwht"
+        ],
+        "fused_with": [
+          "SignFlip",
+          "FWHT1024"
+        ],
+        "estimated_cost_ms": 0.35,
+        "temp_alloc_bytes": 0
+      },
+      {
+        "op_id": "op.gdn_layer_48x",
+        "kind": "FusedConvRingAndDeltaNet",
+        "territory": "GPU SM8.6 Persistent",
+        "kernel_strategy": "In-place circular conv slot + staged delta update",
+        "inputs": [
+          "qkv",
+          "alpha",
+          "beta",
+          "S_committed"
+        ],
+        "outputs": [
+          "gdn_out"
+        ],
+        "fused_with": [
+          "ConvShift",
+          "SiLU",
+          "L2Norm",
+          "GDN"
+        ],
+        "estimated_cost_ms": 4.5,
+        "temp_alloc_bytes": 131072
+      }
+    ]
+  },
+  {
+    "plan_id": "H6_1024_hybrid_cpu_l3",
+    "policy": "AllGpuResidentAr",
+    "use_cuda_graphs": true,
+    "host_pin_token_embd": false,
+    "fuse_hadamard_butterfly": true,
+    "repack_ptq1_coalesced": true,
+    "fused_lm_head_topk": true,
+    "delta_net_staged_commit": true,
+    "gpu_kv_cells": 1024,
+    "cpu_prefix_kv_cells": 0,
+    "pcie_vmm_cells": 0,
+    "predicted_step_ms": 19.347712562654408,
+    "predicted_committed_tok_s": 51.68569652674254,
+    "predicted_vram_bytes": 6907345408,
+    "predicted_host_bytes": 0,
+    "objects": [
+      {
+        "logical_id": "weights.trunk.ptq1_0",
+        "shape": [
+          400
+        ],
+        "numerical_repr": "PTQ1_0_COALESCED",
+        "byte_len": 5441600000,
+        "authoritative_storage": "NvmeFileStore",
+        "materialization": "GpuVramCoalescedRepacked",
+        "producer": "gguf.mmap.repack",
+        "consumers": [
+          "sm86.gemv_ptq"
+        ],
+        "mutation_rule": "Immutable",
+        "lifetime": "ModelImmutable",
+        "migration_cost_us": 0.0,
+        "fidelity_contract": "Exact bit-identical ternary weights + f16 scale",
+        "speculative_epoch_scoped": false
+      },
+      {
+        "logical_id": "state.deltanet.committed",
+        "shape": [
+          48,
+          48,
+          128,
+          128
+        ],
+        "numerical_repr": "F32",
+        "byte_len": 156631040,
+        "authoritative_storage": "GpuVramResident",
+        "materialization": "GpuVramResident",
+        "producer": "sm86.gdn_step",
+        "consumers": [
+          "sm86.gdn_step",
+          "host.slot_park"
+        ],
+        "mutation_rule": "TransactionalStagedCommit",
+        "lifetime": "TurnRollingInPlace",
+        "migration_cost_us": 5860.0,
+        "fidelity_contract": "Byte-exact invariance on zero-accept rejection",
+        "speculative_epoch_scoped": true
+      }
+    ],
+    "boundaries": [
+      {
+        "operation": "token_embd.lookup",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "1..4 sparse 128-blk PTQ1_0 rows (or decoded F32)",
+        "transferred_bytes_per_step": 10240,
+        "naive_bytes_avoided": 278118400,
+        "composition_op": "Zero-overhead H2D DMA row inject",
+        "error_bound": "0.0 (bit-exact)",
+        "invalid_when": "Prefill batch > 2048 unique tokens with ample VRAM"
+      },
+      {
+        "operation": "full_attn.online_softmax_prefix",
+        "upstream_territory": "GpuVramResident",
+        "downstream_territory": "GpuVramResident",
+        "interface_payload": "Per-head (m_max, l_sum, unnormalized O_num) across 16 layers",
+        "transferred_bytes_per_step": 396288,
+        "naive_bytes_avoided": 0,
+        "composition_op": "Exact log-sum-exp online softmax merge",
+        "error_bound": "< 1e-4 L2 vs monolithic GPU attention",
+        "invalid_when": "cpu_prefix_kv_cells spills L3 cache onto DDR4 where PCIe VMM is faster"
+      },
+      {
+        "operation": "lm_head.topk_reduction",
+        "upstream_territory": "GpuVramCoalescedRepacked",
+        "downstream_territory": "CpuPinnedHostRam",
+        "interface_payload": "Argmax / top-k candidate pairs (id, logit)",
+        "transferred_bytes_per_step": 256,
+        "naive_bytes_avoided": 993280,
+        "composition_op": "Distributed warp/block top-k merge",
+        "error_bound": "0.0 exact argmax / top-k match",
+        "invalid_when": "Full vocabulary temperature distribution required on host"
+      }
+    ],
+    "ops": [
+      {
+        "op_id": "op.norm_fwht_q8",
+        "kind": "FusedRmsNormExplicitSignsFwht1024",
+        "territory": "GPU SM8.6 SharedMem",
+        "kernel_strategy": "Register butterfly + warp shfl (zero 4 MiB matrix)",
+        "inputs": [
+          "hidden",
+          "norm_w",
+          "signs"
+        ],
+        "outputs": [
+          "act_fwht"
+        ],
+        "fused_with": [
+          "SignFlip",
+          "FWHT1024"
+        ],
+        "estimated_cost_ms": 0.35,
+        "temp_alloc_bytes": 0
+      },
+      {
+        "op_id": "op.gdn_layer_48x",
+        "kind": "FusedConvRingAndDeltaNet",
+        "territory": "GPU SM8.6 Persistent",
+        "kernel_strategy": "In-place circular conv slot + staged delta update",
+        "inputs": [
+          "qkv",
+          "alpha",
+          "beta",
+          "S_committed"
+        ],
+        "outputs": [
+          "gdn_out"
+        ],
+        "fused_with": [
+          "ConvShift",
+          "SiLU",
+          "L2Norm",
+          "GDN"
+        ],
+        "estimated_cost_ms": 4.5,
+        "temp_alloc_bytes": 131072
+      }
+    ]
+  }
+]

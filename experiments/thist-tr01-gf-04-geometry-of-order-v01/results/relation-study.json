@@ -1,0 +1,341 @@
+{
+  "composition": {
+    "admitted": 11,
+    "admitted_table": [
+      [
+        "Ancestor",
+        "Ancestor",
+        "Ancestor"
+      ],
+      [
+        "Ancestor",
+        "Parent",
+        "Ancestor"
+      ],
+      [
+        "Descendant",
+        "Descendant",
+        "Descendant"
+      ],
+      [
+        "Descendant",
+        "Child",
+        "Descendant"
+      ],
+      [
+        "Parent",
+        "Ancestor",
+        "Ancestor"
+      ],
+      [
+        "Parent",
+        "Parent",
+        "Ancestor"
+      ],
+      [
+        "Child",
+        "Descendant",
+        "Descendant"
+      ],
+      [
+        "Child",
+        "Child",
+        "Descendant"
+      ],
+      [
+        "Before",
+        "Before",
+        "Before"
+      ],
+      [
+        "After",
+        "After",
+        "After"
+      ],
+      [
+        "IsA",
+        "IsA",
+        "IsA"
+      ]
+    ],
+    "cases": {
+      "before_before_same_timeline": {
+        "inferred": "Before",
+        "provenance": [
+          "t1",
+          "t2"
+        ]
+      },
+      "before_before_two_timelines": {
+        "obstruction": "ContextMismatch(1, 2)"
+      },
+      "causes_causes": {
+        "obstruction": "NoCompositionRule(Causes, Causes)"
+      },
+      "disconnected": {
+        "obstruction": "Disconnected"
+      },
+      "is_a_across_taxonomies": {
+        "obstruction": "ContextMismatch(1, 2)"
+      },
+      "missing_evidence": {
+        "obstruction": "MissingEvidence"
+      },
+      "mixed_before_causes": {
+        "obstruction": "NoCompositionRule(Before, Causes)"
+      },
+      "similar_similar": {
+        "obstruction": "NoCompositionRule(Similar, Similar)"
+      },
+      "supports_contradicts": {
+        "obstruction": "NoCompositionRule(Supports, Contradicts)"
+      },
+      "supports_supports": {
+        "obstruction": "NoCompositionRule(Supports, Supports)"
+      },
+      "three_step_parent_chain": {
+        "inferred": "Ancestor",
+        "provenance": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    "inverse_coherence": {
+      "checked": 10,
+      "incoherent": 0,
+      "inverse_is_involution": true
+    },
+    "ordered_pairs": 121,
+    "refused": 110,
+    "relations": 11
+  },
+  "direction": {
+    "cone_contains(general, specific)": true,
+    "cone_contains(specific, general)": false,
+    "logical_reading": "is_a(specific, general) is the inverse direction of the cone observation"
+  },
+  "open_world": {
+    "absent_inside_closed_scope": "AdmittedNegative",
+    "absent_outside_closed_scope": "Unknown",
+    "absent_parent_edge_not_closed": "Unknown",
+    "absent_support_is_not_false": "Unknown",
+    "admitted": "AdmittedPositive",
+    "inverse_admitted": "AdmittedPositive",
+    "note": "Geometric observations have their own type and never write into this store.",
+    "outside_relation_domain": "DomainIncompatible"
+  },
+  "traversal": [
+    {
+      "nodes": 121,
+      "routes": [
+        {
+          "edges_or_pairs_examined": 306,
+          "false_predictions": 0,
+          "found": 306,
+          "omitted": 0,
+          "route": "exact_graph_traversal",
+          "total_ms": 0.0846,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 225,
+          "false_predictions": 0,
+          "found": 225,
+          "omitted": 81,
+          "route": "bounded_lookup_h2_r24_c0.8",
+          "total_ms": 0.0664,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 306,
+          "false_predictions": 0,
+          "found": 306,
+          "omitted": 0,
+          "route": "bounded_h4_r48_c2.0",
+          "total_ms": 0.0707,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 14280,
+          "false_predictions": 0,
+          "found": 0,
+          "omitted": 306,
+          "route": "geometric_P2_distance_first_dim8",
+          "total_ms": 0.07200000000000001,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 14280,
+          "false_predictions": 0,
+          "found": 0,
+          "omitted": 306,
+          "route": "geometric_P2_distance_first_dim8_validated",
+          "total_ms": 0.0692,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 14280,
+          "false_predictions": 0,
+          "found": 306,
+          "omitted": 0,
+          "route": "geometric_P3_cone_arc_sectors",
+          "total_ms": 0.0628,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 14280,
+          "false_predictions": 0,
+          "found": 306,
+          "omitted": 0,
+          "route": "geometric_P3_cone_arc_sectors_validated",
+          "total_ms": 0.06160000000000001,
+          "true_pairs": 306,
+          "validation_parent_steps": 270,
+          "validations": 306
+        },
+        {
+          "edges_or_pairs_examined": 156,
+          "false_predictions": 0,
+          "found": 46,
+          "omitted": 260,
+          "route": "graph_walk_filtered_by_C0_TypeHierarchy",
+          "total_ms": 0.0158,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 306,
+          "false_predictions": 0,
+          "found": 306,
+          "omitted": 0,
+          "route": "graph_walk_filtered_by_C0_DocumentContainment",
+          "total_ms": 0.0208,
+          "true_pairs": 306,
+          "validation_parent_steps": 0,
+          "validations": 0
+        }
+      ],
+      "tree": "ternary121 synthetic"
+    },
+    {
+      "nodes": 951,
+      "routes": [
+        {
+          "edges_or_pairs_examined": 2189,
+          "false_predictions": 0,
+          "found": 2189,
+          "omitted": 0,
+          "route": "exact_graph_traversal",
+          "total_ms": 0.44279999999999997,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 1620,
+          "false_predictions": 0,
+          "found": 1617,
+          "omitted": 572,
+          "route": "bounded_lookup_h2_r24_c0.8",
+          "total_ms": 0.4386,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 2130,
+          "false_predictions": 0,
+          "found": 2128,
+          "omitted": 61,
+          "route": "bounded_h4_r48_c2.0",
+          "total_ms": 0.3221,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 901550,
+          "false_predictions": 0,
+          "found": 437,
+          "omitted": 1752,
+          "route": "geometric_P2_distance_first_dim8",
+          "total_ms": 5.0858,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 901550,
+          "false_predictions": 0,
+          "found": 437,
+          "omitted": 1752,
+          "route": "geometric_P2_distance_first_dim8_validated",
+          "total_ms": 6.8774999999999995,
+          "true_pairs": 2189,
+          "validation_parent_steps": 511,
+          "validations": 437
+        },
+        {
+          "edges_or_pairs_examined": 901550,
+          "false_predictions": 0,
+          "found": 2189,
+          "omitted": 0,
+          "route": "geometric_P3_cone_arc_sectors",
+          "total_ms": 3.9553000000000003,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 901550,
+          "false_predictions": 0,
+          "found": 2189,
+          "omitted": 0,
+          "route": "geometric_P3_cone_arc_sectors_validated",
+          "total_ms": 5.9829,
+          "true_pairs": 2189,
+          "validation_parent_steps": 1918,
+          "validations": 2189
+        },
+        {
+          "edges_or_pairs_examined": 1295,
+          "false_predictions": 0,
+          "found": 403,
+          "omitted": 1786,
+          "route": "graph_walk_filtered_by_C0_TypeHierarchy",
+          "total_ms": 0.1912,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        },
+        {
+          "edges_or_pairs_examined": 2189,
+          "false_predictions": 0,
+          "found": 2189,
+          "omitted": 0,
+          "route": "graph_walk_filtered_by_C0_DocumentContainment",
+          "total_ms": 0.27559999999999996,
+          "true_pairs": 2189,
+          "validation_parent_steps": 0,
+          "validations": 0
+        }
+      ],
+      "tree": "h0 heading tree (real)"
+    }
+  ]
+}

@@ -62,9 +62,9 @@ impl Generator {
                                 .generate(request, style, &mut cache, &job.cancel, |_| Ok(()))?;
                         } else {
                             provider
-                                .breeze
+                                .gpu
                                 .as_mut()
-                                .ok_or_else(|| anyhow::anyhow!("Breeze provider unavailable"))?
+                                .ok_or_else(|| anyhow::anyhow!("GPU voice provider unavailable"))?
                                 .generate_voiced_streamed(
                                     request,
                                     job.voice.asset.as_ref(),

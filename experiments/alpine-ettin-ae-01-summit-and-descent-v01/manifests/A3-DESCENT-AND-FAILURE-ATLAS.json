@@ -1,0 +1,2127 @@
+{
+  "schema": "ae01.a3_descent/1",
+  "results": [
+    {
+      "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.3786,
+          "per_container_acc": 0.7465,
+          "clipped_nll": 0.6716,
+          "rel_tristate_acc": 0.7258,
+          "abstain_auroc": 0.9819
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.361,
+          "per_container_acc": 0.7292,
+          "clipped_nll": 0.7266,
+          "rel_tristate_acc": 0.729,
+          "abstain_auroc": 0.9811
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3547,
+          "per_container_acc": 0.7245,
+          "clipped_nll": 0.7428,
+          "rel_tristate_acc": 0.7258,
+          "abstain_auroc": 0.9814
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.356,
+          "per_container_acc": 0.723,
+          "clipped_nll": 0.75,
+          "rel_tristate_acc": 0.7323,
+          "abstain_auroc": 0.9812
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3447,
+          "per_container_acc": 0.7198,
+          "clipped_nll": 0.7552,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9818
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3723,
+          "per_container_acc": 0.7428,
+          "clipped_nll": 0.674,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9711
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6316,
+          "per_container_acc": 0.8553,
+          "clipped_nll": 0.4359,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9962
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3648,
+          "per_container_acc": 0.739,
+          "clipped_nll": 0.683,
+          "rel_tristate_acc": 0.7226,
+          "abstain_auroc": 0.8956
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6316,
+          "per_container_acc": 0.8553,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.4359
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.21,
+          "per_container_acc": 0.6562,
+          "rel_tristate_acc": 0.8478,
+          "clipped_nll": 0.7836
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.398,
+          "per_container_acc": 0.762,
+          "rel_tristate_acc": 0.6957,
+          "clipped_nll": 0.6729
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.3422,
+          "per_container_acc": 0.7264,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6561
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4365,
+          "per_container_acc": 0.7785,
+          "rel_tristate_acc": 0.7258,
+          "clipped_nll": 0.6912
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2267,
+          "per_container_acc": 0.655,
+          "rel_tristate_acc": 0.6912,
+          "clipped_nll": 0.9606
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6316,
+          "d4_minus_d3_pp": -1.13
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 42.16
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6553
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.398
+        }
+      ]
+    },
+    {
+      "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "family": "S1_GRU",
+      "control": "STANDARD",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4403,
+          "per_container_acc": 0.7915,
+          "clipped_nll": 0.5799,
+          "rel_tristate_acc": 0.729,
+          "abstain_auroc": 0.9879
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3962,
+          "per_container_acc": 0.7547,
+          "clipped_nll": 0.6732,
+          "rel_tristate_acc": 0.7097,
+          "abstain_auroc": 0.9894
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3711,
+          "per_container_acc": 0.7513,
+          "clipped_nll": 0.6789,
+          "rel_tristate_acc": 0.7032,
+          "abstain_auroc": 0.9886
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3748,
+          "per_container_acc": 0.7525,
+          "clipped_nll": 0.6774,
+          "rel_tristate_acc": 0.7032,
+          "abstain_auroc": 0.9885
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3736,
+          "per_container_acc": 0.7547,
+          "clipped_nll": 0.6819,
+          "rel_tristate_acc": 0.7226,
+          "abstain_auroc": 0.991
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.4352,
+          "per_container_acc": 0.7918,
+          "clipped_nll": 0.5826,
+          "rel_tristate_acc": 0.7258,
+          "abstain_auroc": 0.9802
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.9053,
+          "clipped_nll": 0.2868,
+          "rel_tristate_acc": 0.7059,
+          "abstain_auroc": 0.9918
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.4377,
+          "per_container_acc": 0.7899,
+          "clipped_nll": 0.5945,
+          "rel_tristate_acc": 0.7097,
+          "abstain_auroc": 0.9407
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.9053,
+          "rel_tristate_acc": 0.7059,
+          "clipped_nll": 0.2868
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.345,
+          "per_container_acc": 0.7625,
+          "rel_tristate_acc": 0.8478,
+          "clipped_nll": 0.6039
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.432,
+          "per_container_acc": 0.7815,
+          "rel_tristate_acc": 0.7087,
+          "clipped_nll": 0.6251
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.4262,
+          "per_container_acc": 0.792,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.5198
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4625,
+          "per_container_acc": 0.7907,
+          "rel_tristate_acc": 0.729,
+          "clipped_nll": 0.656
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.26,
+          "per_container_acc": 0.6783,
+          "rel_tristate_acc": 0.7206,
+          "clipped_nll": 1.0513
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6842,
+          "d4_minus_d3_pp": -0.12
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 33.92
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6264
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.432
+        }
+      ]
+    },
+    {
+      "run_id": "S1_MLP__STANDARD__W64_T1__soft_sink__none__D0_RAW__s20261207",
+      "family": "S1_MLP",
+      "control": "STANDARD",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4226,
+          "per_container_acc": 0.7783,
+          "clipped_nll": 0.6219,
+          "rel_tristate_acc": 0.7677,
+          "abstain_auroc": 0.9546
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3937,
+          "per_container_acc": 0.7368,
+          "clipped_nll": 0.7968,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9543
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3987,
+          "per_container_acc": 0.7465,
+          "clipped_nll": 0.7913,
+          "rel_tristate_acc": 0.7484,
+          "abstain_auroc": 0.9522
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.4,
+          "per_container_acc": 0.7462,
+          "clipped_nll": 0.789,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9508
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3975,
+          "per_container_acc": 0.7453,
+          "clipped_nll": 0.7831,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9554
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.4226,
+          "per_container_acc": 0.7789,
+          "clipped_nll": 0.6233,
+          "rel_tristate_acc": 0.7645,
+          "abstain_auroc": 0.9503
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6526,
+          "per_container_acc": 0.8737,
+          "clipped_nll": 0.3962,
+          "rel_tristate_acc": 0.7941,
+          "abstain_auroc": 0.8865
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.4214,
+          "per_container_acc": 0.7796,
+          "clipped_nll": 0.6268,
+          "rel_tristate_acc": 0.7581,
+          "abstain_auroc": 0.9421
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6526,
+          "per_container_acc": 0.8737,
+          "rel_tristate_acc": 0.7941,
+          "clipped_nll": 0.3962
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.24,
+          "per_container_acc": 0.7113,
+          "rel_tristate_acc": 0.8913,
+          "clipped_nll": 0.6636
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.452,
+          "per_container_acc": 0.787,
+          "rel_tristate_acc": 0.7391,
+          "clipped_nll": 0.648
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.4037,
+          "per_container_acc": 0.772,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.5881
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4528,
+          "per_container_acc": 0.7883,
+          "rel_tristate_acc": 0.7677,
+          "clipped_nll": 0.6647
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.1867,
+          "per_container_acc": 0.6067,
+          "rel_tristate_acc": 0.6912,
+          "clipped_nll": 1.2038
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6526,
+          "d4_minus_d3_pp": -0.25
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 41.26
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6025
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.452
+        }
+      ]
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__bilinear_interaction__D0_RAW__s20261207",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "structural_mode": "bilinear_interaction",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4189,
+          "per_container_acc": 0.772,
+          "clipped_nll": 0.6351,
+          "rel_tristate_acc": 0.7387,
+          "abstain_auroc": 0.9895
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3761,
+          "per_container_acc": 0.7415,
+          "clipped_nll": 0.7727,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9897
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3836,
+          "per_container_acc": 0.7374,
+          "clipped_nll": 0.7749,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9893
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3836,
+          "per_container_acc": 0.7387,
+          "clipped_nll": 0.7702,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9885
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3698,
+          "per_container_acc": 0.7393,
+          "clipped_nll": 0.7742,
+          "rel_tristate_acc": 0.7516,
+          "abstain_auroc": 0.9908
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.4075,
+          "per_container_acc": 0.7651,
+          "clipped_nll": 0.6414,
+          "rel_tristate_acc": 0.7258,
+          "abstain_auroc": 0.9638
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6526,
+          "per_container_acc": 0.8842,
+          "clipped_nll": 0.3975,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9885
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3849,
+          "per_container_acc": 0.7519,
+          "clipped_nll": 0.6798,
+          "rel_tristate_acc": 0.7161,
+          "abstain_auroc": 0.8989
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6526,
+          "per_container_acc": 0.8842,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.3975
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.27,
+          "per_container_acc": 0.6937,
+          "rel_tristate_acc": 0.8261,
+          "clipped_nll": 0.7139
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.434,
+          "per_container_acc": 0.782,
+          "rel_tristate_acc": 0.7174,
+          "clipped_nll": 0.6493
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.3852,
+          "per_container_acc": 0.7623,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6114
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4723,
+          "per_container_acc": 0.7875,
+          "rel_tristate_acc": 0.7387,
+          "clipped_nll": 0.6651
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.1867,
+          "per_container_acc": 0.635,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 1.1712
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6526,
+          "d4_minus_d3_pp": -1.38
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 38.26
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6302
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.434
+        }
+      ]
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.3774,
+          "per_container_acc": 0.7484,
+          "clipped_nll": 0.6522,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9855
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.366,
+          "per_container_acc": 0.7296,
+          "clipped_nll": 0.7117,
+          "rel_tristate_acc": 0.7516,
+          "abstain_auroc": 0.9832
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3648,
+          "per_container_acc": 0.7318,
+          "clipped_nll": 0.7226,
+          "rel_tristate_acc": 0.7613,
+          "abstain_auroc": 0.983
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.361,
+          "per_container_acc": 0.7296,
+          "clipped_nll": 0.7274,
+          "rel_tristate_acc": 0.7484,
+          "abstain_auroc": 0.9825
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3547,
+          "per_container_acc": 0.7261,
+          "clipped_nll": 0.7409,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9836
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3774,
+          "per_container_acc": 0.7437,
+          "clipped_nll": 0.6564,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9766
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6,
+          "per_container_acc": 0.85,
+          "clipped_nll": 0.4312,
+          "rel_tristate_acc": 0.7353,
+          "abstain_auroc": 0.9918
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3547,
+          "per_container_acc": 0.7264,
+          "clipped_nll": 0.7037,
+          "rel_tristate_acc": 0.7226,
+          "abstain_auroc": 0.9083
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6,
+          "per_container_acc": 0.85,
+          "rel_tristate_acc": 0.7353,
+          "clipped_nll": 0.4312
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.25,
+          "per_container_acc": 0.6687,
+          "rel_tristate_acc": 0.8913,
+          "clipped_nll": 0.773
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.386,
+          "per_container_acc": 0.761,
+          "rel_tristate_acc": 0.7304,
+          "clipped_nll": 0.6473
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.3586,
+          "per_container_acc": 0.7387,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.65
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4072,
+          "per_container_acc": 0.7638,
+          "rel_tristate_acc": 0.7548,
+          "clipped_nll": 0.655
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2267,
+          "per_container_acc": 0.6283,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 1.0023
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6,
+          "d4_minus_d3_pp": -0.63
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 35.0
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6453
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.386
+        }
+      ]
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D3_TYPED_AST__s20261207",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "structural_mode": "none",
+      "diagnostic_mode": "D3_TYPED_AST",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.317,
+          "per_container_acc": 0.6972,
+          "clipped_nll": 1.0778,
+          "rel_tristate_acc": 0.729,
+          "abstain_auroc": 0.9849
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.405,
+          "per_container_acc": 0.7676,
+          "clipped_nll": 0.6839,
+          "rel_tristate_acc": 0.729,
+          "abstain_auroc": 0.9833
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.4075,
+          "per_container_acc": 0.7682,
+          "clipped_nll": 0.6781,
+          "rel_tristate_acc": 0.729,
+          "abstain_auroc": 0.9852
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.4013,
+          "per_container_acc": 0.7682,
+          "clipped_nll": 0.6781,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9857
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.4038,
+          "per_container_acc": 0.7657,
+          "clipped_nll": 0.6722,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9839
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3195,
+          "per_container_acc": 0.6994,
+          "clipped_nll": 1.0567,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9822
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.3474,
+          "per_container_acc": 0.7553,
+          "clipped_nll": 1.0611,
+          "rel_tristate_acc": 0.7059,
+          "abstain_auroc": 0.9841
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3321,
+          "per_container_acc": 0.7047,
+          "clipped_nll": 0.9968,
+          "rel_tristate_acc": 0.7323,
+          "abstain_auroc": 0.8878
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.3474,
+          "per_container_acc": 0.7553,
+          "rel_tristate_acc": 0.7059,
+          "clipped_nll": 1.0611
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.13,
+          "per_container_acc": 0.51,
+          "rel_tristate_acc": 0.8478,
+          "clipped_nll": 1.4879
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.386,
+          "per_container_acc": 0.761,
+          "rel_tristate_acc": 0.7087,
+          "clipped_nll": 0.9253
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.2643,
+          "per_container_acc": 0.667,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 1.1366
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4007,
+          "per_container_acc": 0.7451,
+          "rel_tristate_acc": 0.729,
+          "clipped_nll": 1.0031
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.22,
+          "per_container_acc": 0.62,
+          "rel_tristate_acc": 0.6176,
+          "clipped_nll": 1.4102
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF02",
+          "territory": "Incorrect role localization",
+          "delta_pp": 8.8
+        },
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.3474,
+          "d4_minus_d3_pp": 0.25
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 21.74
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.5962
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.386
+        }
+      ]
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__tp_binding__D0_RAW__s20261207",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "structural_mode": "tp_binding",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.3849,
+          "per_container_acc": 0.7635,
+          "clipped_nll": 0.663,
+          "rel_tristate_acc": 0.7258,
+          "abstain_auroc": 0.9871
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3736,
+          "per_container_acc": 0.7481,
+          "clipped_nll": 0.7271,
+          "rel_tristate_acc": 0.7129,
+          "abstain_auroc": 0.9846
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3686,
+          "per_container_acc": 0.7437,
+          "clipped_nll": 0.7312,
+          "rel_tristate_acc": 0.7032,
+          "abstain_auroc": 0.9822
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3686,
+          "per_container_acc": 0.7443,
+          "clipped_nll": 0.7321,
+          "rel_tristate_acc": 0.6968,
+          "abstain_auroc": 0.9822
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3761,
+          "per_container_acc": 0.7494,
+          "clipped_nll": 0.7334,
+          "rel_tristate_acc": 0.7,
+          "abstain_auroc": 0.9834
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3761,
+          "per_container_acc": 0.7575,
+          "clipped_nll": 0.6682,
+          "rel_tristate_acc": 0.7258,
+          "abstain_auroc": 0.9803
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6105,
+          "per_container_acc": 0.8816,
+          "clipped_nll": 0.4166,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9912
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3522,
+          "per_container_acc": 0.7428,
+          "clipped_nll": 0.6976,
+          "rel_tristate_acc": 0.7097,
+          "abstain_auroc": 0.9114
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6105,
+          "per_container_acc": 0.8816,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.4166
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.22,
+          "per_container_acc": 0.6913,
+          "rel_tristate_acc": 0.8478,
+          "clipped_nll": 0.7611
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.408,
+          "per_container_acc": 0.77,
+          "rel_tristate_acc": 0.6957,
+          "clipped_nll": 0.6716
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.3525,
+          "per_container_acc": 0.7546,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6407
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4365,
+          "per_container_acc": 0.7777,
+          "rel_tristate_acc": 0.7258,
+          "clipped_nll": 0.6914
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.22,
+          "per_container_acc": 0.6517,
+          "rel_tristate_acc": 0.6618,
+          "clipped_nll": 1.1501
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6105,
+          "d4_minus_d3_pp": 0.75
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 39.05
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6239
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.408
+        }
+      ]
+    },
+    {
+      "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "family": "S2_CMM",
+      "control": "STANDARD",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4352,
+          "per_container_acc": 0.7918,
+          "clipped_nll": 0.5634,
+          "rel_tristate_acc": 0.7097,
+          "abstain_auroc": 0.9916
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3975,
+          "per_container_acc": 0.7594,
+          "clipped_nll": 0.682,
+          "rel_tristate_acc": 0.7,
+          "abstain_auroc": 0.992
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3899,
+          "per_container_acc": 0.75,
+          "clipped_nll": 0.6973,
+          "rel_tristate_acc": 0.7065,
+          "abstain_auroc": 0.991
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3925,
+          "per_container_acc": 0.7506,
+          "clipped_nll": 0.6972,
+          "rel_tristate_acc": 0.7065,
+          "abstain_auroc": 0.9908
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3962,
+          "per_container_acc": 0.7522,
+          "clipped_nll": 0.7113,
+          "rel_tristate_acc": 0.7,
+          "abstain_auroc": 0.9916
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.4352,
+          "per_container_acc": 0.7903,
+          "clipped_nll": 0.5662,
+          "rel_tristate_acc": 0.7032,
+          "abstain_auroc": 0.9786
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6947,
+          "per_container_acc": 0.9079,
+          "clipped_nll": 0.3017,
+          "rel_tristate_acc": 0.7059,
+          "abstain_auroc": 0.9907
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.4189,
+          "per_container_acc": 0.7827,
+          "clipped_nll": 0.576,
+          "rel_tristate_acc": 0.6806,
+          "abstain_auroc": 0.9097
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6947,
+          "per_container_acc": 0.9079,
+          "rel_tristate_acc": 0.7059,
+          "clipped_nll": 0.3017
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.295,
+          "per_container_acc": 0.76,
+          "rel_tristate_acc": 0.8043,
+          "clipped_nll": 0.5712
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.442,
+          "per_container_acc": 0.7825,
+          "rel_tristate_acc": 0.6913,
+          "clipped_nll": 0.6091
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.4119,
+          "per_container_acc": 0.7864,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.5082
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4723,
+          "per_container_acc": 0.8005,
+          "rel_tristate_acc": 0.7097,
+          "clipped_nll": 0.6336
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2133,
+          "per_container_acc": 0.6483,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 1.0805
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6947,
+          "d4_minus_d3_pp": 0.37
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 39.97
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6038
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.442
+        }
+      ]
+    },
+    {
+      "run_id": "S3_FPI__S3-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S3_FPI",
+      "control": "S3-ADAPTIVE",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.395,
+          "per_container_acc": 0.7588,
+          "clipped_nll": 0.6398,
+          "rel_tristate_acc": 0.7323,
+          "abstain_auroc": 0.9828
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3786,
+          "per_container_acc": 0.7403,
+          "clipped_nll": 0.6926,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9813
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3698,
+          "per_container_acc": 0.7355,
+          "clipped_nll": 0.7003,
+          "rel_tristate_acc": 0.7387,
+          "abstain_auroc": 0.9812
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3698,
+          "per_container_acc": 0.7365,
+          "clipped_nll": 0.7107,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.981
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3811,
+          "per_container_acc": 0.7412,
+          "clipped_nll": 0.704,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9868
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3887,
+          "per_container_acc": 0.7588,
+          "clipped_nll": 0.6443,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9684
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.8842,
+          "clipped_nll": 0.3979,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9896
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3686,
+          "per_container_acc": 0.7465,
+          "clipped_nll": 0.6583,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9267
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.8842,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.3979
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.245,
+          "per_container_acc": 0.6787,
+          "rel_tristate_acc": 0.8261,
+          "clipped_nll": 0.7303
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.4,
+          "per_container_acc": 0.767,
+          "rel_tristate_acc": 0.7087,
+          "clipped_nll": 0.6503
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.377,
+          "per_container_acc": 0.7485,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6268
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4235,
+          "per_container_acc": 0.7752,
+          "rel_tristate_acc": 0.7323,
+          "clipped_nll": 0.6562
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2067,
+          "per_container_acc": 0.64,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 0.9824
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6842,
+          "d4_minus_d3_pp": 1.13
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 43.92
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6189
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.4
+        }
+      ]
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.395,
+          "per_container_acc": 0.7588,
+          "clipped_nll": 0.6398,
+          "rel_tristate_acc": 0.7323,
+          "abstain_auroc": 0.9828
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3786,
+          "per_container_acc": 0.7403,
+          "clipped_nll": 0.6926,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9814
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3698,
+          "per_container_acc": 0.7355,
+          "clipped_nll": 0.7003,
+          "rel_tristate_acc": 0.7387,
+          "abstain_auroc": 0.9812
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3698,
+          "per_container_acc": 0.7365,
+          "clipped_nll": 0.7107,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.981
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3811,
+          "per_container_acc": 0.7409,
+          "clipped_nll": 0.704,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9868
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3887,
+          "per_container_acc": 0.7588,
+          "clipped_nll": 0.6443,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9684
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.8842,
+          "clipped_nll": 0.3979,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9896
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3686,
+          "per_container_acc": 0.7465,
+          "clipped_nll": 0.6583,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9267
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.8842,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.3979
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.245,
+          "per_container_acc": 0.6787,
+          "rel_tristate_acc": 0.8261,
+          "clipped_nll": 0.7303
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.4,
+          "per_container_acc": 0.767,
+          "rel_tristate_acc": 0.7087,
+          "clipped_nll": 0.6503
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.377,
+          "per_container_acc": 0.7485,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6268
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4235,
+          "per_container_acc": 0.7752,
+          "rel_tristate_acc": 0.7323,
+          "clipped_nll": 0.6562
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2067,
+          "per_container_acc": 0.64,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 0.9824
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6842,
+          "d4_minus_d3_pp": 1.13
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 43.92
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6189
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.4
+        }
+      ]
+    },
+    {
+      "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D3_TYPED_AST__s20261207",
+      "family": "S3_FPI",
+      "control": "S3-GUARDED",
+      "structural_mode": "none",
+      "diagnostic_mode": "D3_TYPED_AST",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.3069,
+          "per_container_acc": 0.6956,
+          "clipped_nll": 0.9551,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9803
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3912,
+          "per_container_acc": 0.7557,
+          "clipped_nll": 0.6965,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9805
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.4013,
+          "per_container_acc": 0.7613,
+          "clipped_nll": 0.6972,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9833
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.395,
+          "per_container_acc": 0.7616,
+          "clipped_nll": 0.6982,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9833
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.4075,
+          "per_container_acc": 0.7607,
+          "clipped_nll": 0.698,
+          "rel_tristate_acc": 0.7355,
+          "abstain_auroc": 0.9855
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3094,
+          "per_container_acc": 0.6959,
+          "clipped_nll": 0.9425,
+          "rel_tristate_acc": 0.7484,
+          "abstain_auroc": 0.9684
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.3895,
+          "per_container_acc": 0.7658,
+          "clipped_nll": 0.8451,
+          "rel_tristate_acc": 0.7941,
+          "abstain_auroc": 0.9923
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3157,
+          "per_container_acc": 0.6987,
+          "clipped_nll": 0.9281,
+          "rel_tristate_acc": 0.7613,
+          "abstain_auroc": 0.9172
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.3895,
+          "per_container_acc": 0.7658,
+          "rel_tristate_acc": 0.7941,
+          "clipped_nll": 0.8451
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.11,
+          "per_container_acc": 0.5212,
+          "rel_tristate_acc": 0.8478,
+          "clipped_nll": 1.3403
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.37,
+          "per_container_acc": 0.752,
+          "rel_tristate_acc": 0.713,
+          "clipped_nll": 0.8294
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.2725,
+          "per_container_acc": 0.6757,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.9747
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.3616,
+          "per_container_acc": 0.7272,
+          "rel_tristate_acc": 0.7419,
+          "clipped_nll": 0.9302
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2067,
+          "per_container_acc": 0.6167,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 1.2393
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF02",
+          "territory": "Incorrect role localization",
+          "delta_pp": 8.43
+        },
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.3895,
+          "d4_minus_d3_pp": 1.25
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 27.95
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.5925
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.37
+        }
+      ]
+    },
+    {
+      "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S3_SEAM",
+      "control": "STANDARD",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.395,
+          "per_container_acc": 0.7594,
+          "clipped_nll": 0.6397,
+          "rel_tristate_acc": 0.7323,
+          "abstain_auroc": 0.9827
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3761,
+          "per_container_acc": 0.7393,
+          "clipped_nll": 0.6925,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9811
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3673,
+          "per_container_acc": 0.7349,
+          "clipped_nll": 0.7003,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.981
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.366,
+          "per_container_acc": 0.7352,
+          "clipped_nll": 0.7106,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9809
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3811,
+          "per_container_acc": 0.7406,
+          "clipped_nll": 0.704,
+          "rel_tristate_acc": 0.7548,
+          "abstain_auroc": 0.9866
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3887,
+          "per_container_acc": 0.7594,
+          "clipped_nll": 0.6439,
+          "rel_tristate_acc": 0.7323,
+          "abstain_auroc": 0.9681
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.8842,
+          "clipped_nll": 0.3976,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9896
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3711,
+          "per_container_acc": 0.7478,
+          "clipped_nll": 0.6578,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9269
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6842,
+          "per_container_acc": 0.8842,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.3976
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.245,
+          "per_container_acc": 0.6787,
+          "rel_tristate_acc": 0.8261,
+          "clipped_nll": 0.7305
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.4,
+          "per_container_acc": 0.768,
+          "rel_tristate_acc": 0.7087,
+          "clipped_nll": 0.6502
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.377,
+          "per_container_acc": 0.7495,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6269
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4235,
+          "per_container_acc": 0.7752,
+          "rel_tristate_acc": 0.7323,
+          "clipped_nll": 0.656
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2067,
+          "per_container_acc": 0.64,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 0.9819
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6842,
+          "d4_minus_d3_pp": 1.51
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 43.92
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6189
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.4
+        }
+      ]
+    },
+    {
+      "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "family": "S3_SEAM",
+      "control": "STANDARD",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4503,
+          "per_container_acc": 0.7981,
+          "clipped_nll": 0.5831,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9892
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3547,
+          "per_container_acc": 0.7267,
+          "clipped_nll": 0.7823,
+          "rel_tristate_acc": 0.7226,
+          "abstain_auroc": 0.9876
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.3459,
+          "per_container_acc": 0.7214,
+          "clipped_nll": 0.7866,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9869
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3472,
+          "per_container_acc": 0.7211,
+          "clipped_nll": 0.7828,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9865
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3371,
+          "per_container_acc": 0.7189,
+          "clipped_nll": 0.7824,
+          "rel_tristate_acc": 0.7226,
+          "abstain_auroc": 0.9908
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.439,
+          "per_container_acc": 0.7906,
+          "clipped_nll": 0.5861,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9817
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.7474,
+          "per_container_acc": 0.9263,
+          "clipped_nll": 0.2912,
+          "rel_tristate_acc": 0.6765,
+          "abstain_auroc": 0.9874
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.4327,
+          "per_container_acc": 0.7836,
+          "clipped_nll": 0.602,
+          "rel_tristate_acc": 0.7097,
+          "abstain_auroc": 0.9223
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.7474,
+          "per_container_acc": 0.9263,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 0.2912
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.36,
+          "per_container_acc": 0.7937,
+          "rel_tristate_acc": 0.8478,
+          "clipped_nll": 0.5774
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.43,
+          "per_container_acc": 0.7755,
+          "rel_tristate_acc": 0.7,
+          "clipped_nll": 0.6394
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.4283,
+          "per_container_acc": 0.793,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.525
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4853,
+          "per_container_acc": 0.8062,
+          "rel_tristate_acc": 0.7194,
+          "clipped_nll": 0.6568
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2267,
+          "per_container_acc": 0.645,
+          "rel_tristate_acc": 0.7206,
+          "clipped_nll": 1.0619
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.7474,
+          "d4_minus_d3_pp": -1.01
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 38.74
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6629
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.43
+        }
+      ]
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-ADAPTIVE",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4038,
+          "per_container_acc": 0.7575,
+          "clipped_nll": 0.6488,
+          "rel_tristate_acc": 0.7613,
+          "abstain_auroc": 0.9876
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3497,
+          "per_container_acc": 0.7305,
+          "clipped_nll": 0.7102,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9877
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.356,
+          "per_container_acc": 0.734,
+          "clipped_nll": 0.7238,
+          "rel_tristate_acc": 0.7452,
+          "abstain_auroc": 0.9872
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3484,
+          "per_container_acc": 0.7314,
+          "clipped_nll": 0.7267,
+          "rel_tristate_acc": 0.7484,
+          "abstain_auroc": 0.9874
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3522,
+          "per_container_acc": 0.7314,
+          "clipped_nll": 0.736,
+          "rel_tristate_acc": 0.7516,
+          "abstain_auroc": 0.9885
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.395,
+          "per_container_acc": 0.7538,
+          "clipped_nll": 0.6483,
+          "rel_tristate_acc": 0.7645,
+          "abstain_auroc": 0.9853
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6421,
+          "per_container_acc": 0.8711,
+          "clipped_nll": 0.4193,
+          "rel_tristate_acc": 0.7647,
+          "abstain_auroc": 0.9951
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.366,
+          "per_container_acc": 0.7362,
+          "clipped_nll": 0.6688,
+          "rel_tristate_acc": 0.7484,
+          "abstain_auroc": 0.9127
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6421,
+          "per_container_acc": 0.8711,
+          "rel_tristate_acc": 0.7647,
+          "clipped_nll": 0.4193
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.22,
+          "per_container_acc": 0.6587,
+          "rel_tristate_acc": 0.8913,
+          "clipped_nll": 0.7816
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.432,
+          "per_container_acc": 0.7755,
+          "rel_tristate_acc": 0.7348,
+          "clipped_nll": 0.641
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.377,
+          "per_container_acc": 0.7454,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.6396
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4463,
+          "per_container_acc": 0.7769,
+          "rel_tristate_acc": 0.7613,
+          "clipped_nll": 0.6605
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2067,
+          "per_container_acc": 0.63,
+          "rel_tristate_acc": 0.6912,
+          "clipped_nll": 1.0122
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6421,
+          "d4_minus_d3_pp": 0.38
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 42.21
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6478
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.432
+        }
+      ]
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "structural_mode": "none",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4013,
+          "per_container_acc": 0.7553,
+          "clipped_nll": 0.6511,
+          "rel_tristate_acc": 0.7677,
+          "abstain_auroc": 0.9874
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.3522,
+          "per_container_acc": 0.7324,
+          "clipped_nll": 0.7116,
+          "rel_tristate_acc": 0.7419,
+          "abstain_auroc": 0.9876
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.356,
+          "per_container_acc": 0.7305,
+          "clipped_nll": 0.7243,
+          "rel_tristate_acc": 0.7484,
+          "abstain_auroc": 0.9871
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.3535,
+          "per_container_acc": 0.7311,
+          "clipped_nll": 0.7268,
+          "rel_tristate_acc": 0.7516,
+          "abstain_auroc": 0.9873
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.3522,
+          "per_container_acc": 0.7311,
+          "clipped_nll": 0.7358,
+          "rel_tristate_acc": 0.7613,
+          "abstain_auroc": 0.9884
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.3899,
+          "per_container_acc": 0.7525,
+          "clipped_nll": 0.6504,
+          "rel_tristate_acc": 0.7677,
+          "abstain_auroc": 0.9841
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6421,
+          "per_container_acc": 0.8632,
+          "clipped_nll": 0.4177,
+          "rel_tristate_acc": 0.8235,
+          "abstain_auroc": 0.9912
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.3648,
+          "per_container_acc": 0.7346,
+          "clipped_nll": 0.6707,
+          "rel_tristate_acc": 0.7581,
+          "abstain_auroc": 0.9182
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6421,
+          "per_container_acc": 0.8632,
+          "rel_tristate_acc": 0.8235,
+          "clipped_nll": 0.4177
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.22,
+          "per_container_acc": 0.655,
+          "rel_tristate_acc": 0.8913,
+          "clipped_nll": 0.7843
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.428,
+          "per_container_acc": 0.775,
+          "rel_tristate_acc": 0.7348,
+          "clipped_nll": 0.6439
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.377,
+          "per_container_acc": 0.7439,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.641
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4397,
+          "per_container_acc": 0.7736,
+          "rel_tristate_acc": 0.7677,
+          "clipped_nll": 0.6639
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2,
+          "per_container_acc": 0.6267,
+          "rel_tristate_acc": 0.6912,
+          "clipped_nll": 1.0124
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6421,
+          "d4_minus_d3_pp": -0.13
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 42.21
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.6478
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.428
+        }
+      ]
+    },
+    {
+      "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__typed_role_slots__D0_RAW__s20261207",
+      "family": "S4_PLASTIC_CTM",
+      "control": "S4-GUARDED",
+      "structural_mode": "typed_role_slots",
+      "diagnostic_mode": "D0_RAW",
+      "axes": {
+        "D0_RAW": {
+          "world_exact_match": 0.4491,
+          "per_container_acc": 0.8009,
+          "clipped_nll": 0.5563,
+          "rel_tristate_acc": 0.7097,
+          "abstain_auroc": 0.9909
+        },
+        "D1_ROLE_SPANS": {
+          "world_exact_match": 0.4176,
+          "per_container_acc": 0.7701,
+          "clipped_nll": 0.6569,
+          "rel_tristate_acc": 0.7032,
+          "abstain_auroc": 0.9918
+        },
+        "D2_BOUND_HANDLES": {
+          "world_exact_match": 0.4088,
+          "per_container_acc": 0.7654,
+          "clipped_nll": 0.6658,
+          "rel_tristate_acc": 0.7194,
+          "abstain_auroc": 0.9917
+        },
+        "D3_TYPED_AST": {
+          "world_exact_match": 0.4088,
+          "per_container_acc": 0.7654,
+          "clipped_nll": 0.665,
+          "rel_tristate_acc": 0.7161,
+          "abstain_auroc": 0.9913
+        },
+        "D4_KNOWN_MEANINGS": {
+          "world_exact_match": 0.4075,
+          "per_container_acc": 0.7679,
+          "clipped_nll": 0.6711,
+          "rel_tristate_acc": 0.729,
+          "abstain_auroc": 0.9926
+        },
+        "D5_REDUCED_DEPTH": {
+          "world_exact_match": 0.4314,
+          "per_container_acc": 0.7947,
+          "clipped_nll": 0.5693,
+          "rel_tristate_acc": 0.7,
+          "abstain_auroc": 0.9522
+        },
+        "D6_PRIMITIVE_L0": {
+          "world_exact_match": 0.6421,
+          "per_container_acc": 0.9026,
+          "clipped_nll": 0.2652,
+          "rel_tristate_acc": 0.6765,
+          "abstain_auroc": 0.9956
+        },
+        "D7_ADAPTIVE_ISOLATED": {
+          "world_exact_match": 0.4101,
+          "per_container_acc": 0.7855,
+          "clipped_nll": 0.5831,
+          "rel_tristate_acc": 0.6968,
+          "abstain_auroc": 0.901
+        }
+      },
+      "strata": {
+        "L0": {
+          "n": 100,
+          "world_exact_match": 0.6421,
+          "per_container_acc": 0.9026,
+          "rel_tristate_acc": 0.6765,
+          "clipped_nll": 0.2652
+        },
+        "L1": {
+          "n": 200,
+          "world_exact_match": 0.36,
+          "per_container_acc": 0.7825,
+          "rel_tristate_acc": 0.8043,
+          "clipped_nll": 0.5528
+        },
+        "L2": {
+          "n": 500,
+          "world_exact_match": 0.448,
+          "per_container_acc": 0.789,
+          "rel_tristate_acc": 0.6957,
+          "clipped_nll": 0.6117
+        },
+        "EXECUTION": {
+          "n": 490,
+          "world_exact_match": 0.4221,
+          "per_container_acc": 0.7976,
+          "rel_tristate_acc": 0.0,
+          "clipped_nll": 0.5013
+        },
+        "RELATIONAL": {
+          "n": 310,
+          "world_exact_match": 0.4919,
+          "per_container_acc": 0.8062,
+          "rel_tristate_acc": 0.7097,
+          "clipped_nll": 0.6262
+        },
+        "heldout_templates_select": {
+          "n": 150,
+          "world_exact_match": 0.2467,
+          "per_container_acc": 0.6467,
+          "rel_tristate_acc": 0.6912,
+          "clipped_nll": 1.0677
+        }
+      },
+      "af_failures": [
+        {
+          "id": "AF07",
+          "territory": "Failed lexical acquisition",
+          "l0_acc": 0.6421,
+          "d4_minus_d3_pp": -0.13
+        },
+        {
+          "id": "AF08",
+          "territory": "Failed functional composition (L1 < L0)",
+          "l0_minus_l1_pp": 28.21
+        },
+        {
+          "id": "AF09",
+          "territory": "Incorrect execution under known meanings",
+          "residual_err": 0.5925
+        },
+        {
+          "id": "AF10",
+          "territory": "Credit assignment / multi-clause interference",
+          "l2_acc": 0.448
+        }
+      ]
+    }
+  ]
+}

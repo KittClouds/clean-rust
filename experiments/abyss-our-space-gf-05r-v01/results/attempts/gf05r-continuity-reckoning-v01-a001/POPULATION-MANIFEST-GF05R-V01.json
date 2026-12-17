@@ -1,0 +1,84 @@
+{
+  "schema": "gf05r.population-manifest.v1",
+  "freeze_id": "gf05r-fresh-populations-v01",
+  "frozen_date": "2026-12-12",
+  "selection_tuning_allowed": false,
+  "generator": "scripts/freeze_populations.py",
+  "generator_sha256": "aa39a9e3fc26d5801589e46a1890a51742f46085da4e27390ccf1036bc86184e",
+  "populations": [
+    {
+      "role": "DEV",
+      "file": "data/gf05r-populations/ranking-dev.json",
+      "sha256": "e502f56e853a476770b73b0aa16fe12f4c8118597ab9a546499258c2c20e5e6a",
+      "bytes": 40331,
+      "candidate_universe": 128,
+      "initial_active": 104,
+      "dimension": 64,
+      "topk": 10,
+      "reserve": 24,
+      "actions": 64,
+      "seed": 369152
+    },
+    {
+      "role": "SELECT",
+      "file": "data/gf05r-populations/ranking-select.json",
+      "sha256": "802313259dd97ddd9fd4ff9979db27b12ff9f190509ed969f602b20cb5c66e6b",
+      "bytes": 228995,
+      "candidate_universe": 1024,
+      "initial_active": 1000,
+      "dimension": 64,
+      "topk": 10,
+      "reserve": 24,
+      "actions": 64,
+      "seed": 369153
+    },
+    {
+      "role": "STRESS",
+      "file": "data/gf05r-populations/ranking-stress.json",
+      "sha256": "2f0a15ebe15b020d279e958b460254bcfee424172ebbed8f749f4fbc852f3a92",
+      "bytes": 3488649,
+      "candidate_universe": 16384,
+      "initial_active": 16360,
+      "dimension": 64,
+      "topk": 10,
+      "reserve": 24,
+      "actions": 64,
+      "seed": 369154
+    },
+    {
+      "role": "CONTROL-BURST-DELETE",
+      "file": "data/gf05r-populations/ranking-burst-deletion-control.json",
+      "sha256": "6ae9ad88aa3d22ebc48620ba1ccf9c4d2933f7f5332d8e23839a0f0c43d2c299",
+      "bytes": 562,
+      "candidate_universe": 6,
+      "initial_active": 3,
+      "dimension": 1,
+      "topk": 2,
+      "reserve": 1,
+      "actions": 5,
+      "seed": 2684682243
+    }
+  ],
+  "capacity_sweep": "k, k+8, k+reserve, min(n,64), min(n,256), min(n,4096), deduplicated",
+  "mutation_schedule": "two complete 12-object high-score insertions, each followed by deletion of the first 11 inserted identities; then 16 seeded updates",
+  "guards": {
+    "max_candidates": 16384,
+    "max_dimension": 128,
+    "max_actions": 256,
+    "max_fixture_bytes": 67108864
+  },
+  "inherited_v03_regression_inputs": [
+    {
+      "file": "data/gf05-v03-ranking/ranking-dev.json",
+      "sha256": "4a7e53c3a011f869f665d7599f92b6880cc4416022f9a9152489f9a0cb7a400f"
+    },
+    {
+      "file": "data/gf05-v03-ranking/ranking-select.json",
+      "sha256": "2eaa25ef115401d7989c1ed15aedb82dedd4a198ac96db16cbd4b288382f6abc"
+    },
+    {
+      "file": "data/gf05-v03-ranking/ranking-stress.json",
+      "sha256": "83ded1615ad7a52d01aea4b97da13687a130d015fc391dc9104132637b0db9b5"
+    }
+  ]
+}

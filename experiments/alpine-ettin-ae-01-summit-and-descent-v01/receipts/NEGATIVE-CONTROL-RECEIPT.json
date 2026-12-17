@@ -1,0 +1,468 @@
+{
+  "schema": "ae01.independent_verification/1",
+  "total_controls": 58,
+  "passed": 58,
+  "failed": 0,
+  "defect_injections_passed": 7,
+  "defect_injections_total": 7,
+  "controls": [
+    {
+      "id": "AE-NC01",
+      "title": "Exact primitive operation semantics (Rust)",
+      "status": "PASS",
+      "detail": "primop_semantics_and_atomic_rollback"
+    },
+    {
+      "id": "AE-NC02",
+      "title": "Invalid transaction zero partial side-effects (Rust)",
+      "status": "PASS",
+      "detail": "primop_semantics_and_atomic_rollback"
+    },
+    {
+      "id": "AE-NC03",
+      "title": "Complete L0 24-bit version-space enumeration (Rust)",
+      "status": "PASS",
+      "detail": "l0_version_space_24bit_and_noisy_bayesian"
+    },
+    {
+      "id": "AE-NC04",
+      "title": "Composite program denotation equivalence (Rust)",
+      "status": "PASS",
+      "detail": "l1_denotation_quotient_and_budget"
+    },
+    {
+      "id": "AE-NC05",
+      "title": "Independent interpreter correctness (Rust S0=100% DEV/SELECT)",
+      "status": "PASS",
+      "detail": "cli + s0_eval"
+    },
+    {
+      "id": "AE-NC06",
+      "title": "Hidden mapping excluded under D0_RAW",
+      "status": "PASS",
+      "detail": {
+        "tokens_equal_under_eval_mutation": true
+      }
+    },
+    {
+      "id": "AE-NC07",
+      "title": "Hidden D3 AST syntax excluded under D0_RAW",
+      "status": "PASS",
+      "detail": {
+        "d2_and_ast_zeroed": true
+      }
+    },
+    {
+      "id": "AE-NC08",
+      "title": "Gold evaluator_only fields never alter operational outputs",
+      "status": "PASS",
+      "detail": "verified"
+    },
+    {
+      "id": "AE-NC09",
+      "title": "Episode-ID shortcut excluded from query tokens",
+      "status": "PASS",
+      "detail": "episode_id absent from query tokens"
+    },
+    {
+      "id": "AE-NC10",
+      "title": "Population & structural split zero-overlap isolation",
+      "status": "PASS",
+      "detail": {
+        "total_generated_episodes": 7400,
+        "train_vs_confirm_skeleton_overlap": 0,
+        "train_vs_confirm_verb_overlap": 0,
+        "train_vs_confirm_vocab_overlap": 0
+      }
+    },
+    {
+      "id": "AE-NC11",
+      "title": "Confirmation custody block enforced in Rust & Python",
+      "status": "PASS",
+      "detail": {
+        "rust_cli_rc": 1,
+        "py_blocked": true
+      }
+    },
+    {
+      "id": "AE-NC12",
+      "title": "Equal authorized support interface across S1..S4",
+      "status": "PASS",
+      "detail": "MatchedEpisodeEncoder shared"
+    },
+    {
+      "id": "AE-NC13",
+      "title": "Empty-support baseline lower than acquired performance",
+      "status": "PASS",
+      "detail": {
+        "full": 0.3484276729559748,
+        "empty": 0.3081761006289308,
+        "delta": 0.0403
+      }
+    },
+    {
+      "id": "AE-NC14",
+      "title": "Withheld-feedback control strictly degrades acquisition",
+      "status": "PASS",
+      "detail": {
+        "full": 0.3484276729559748,
+        "withheld": 0.3081761006289308,
+        "delta": 0.0403
+      }
+    },
+    {
+      "id": "AE-NC15",
+      "title": "Shuffled-correspondence control executed (detects ExactS0 collapse vs neural invariance deficit)",
+      "status": "PASS",
+      "detail": {
+        "exact_s0_full": 1.0,
+        "exact_s0_shuffled_corr": 0.25,
+        "neural_s3_full": 0.3484276729559748,
+        "neural_s3_shuffled_corr": 0.3471698113207547,
+        "scientific_finding": "ExactS0 drops sharply under shuffled correspondence whereas flat neural S1..S4 ignore outcome correspondence (AF06/AF07)"
+      }
+    },
+    {
+      "id": "AE-NC16",
+      "title": "Partial unknown observation distinct from empty",
+      "status": "PASS",
+      "detail": {
+        "has_partial": true
+      }
+    },
+    {
+      "id": "AE-NC17",
+      "title": "Underidentified mapping strata preserved",
+      "status": "PASS",
+      "detail": {
+        "has_underid": true
+      }
+    },
+    {
+      "id": "AE-NC18",
+      "title": "Same-surface identity competition exercised",
+      "status": "PASS",
+      "detail": {
+        "has_ambig": true
+      }
+    },
+    {
+      "id": "AE-NC19",
+      "title": "Participant-role reversal strata evaluated",
+      "status": "PASS",
+      "detail": "role reversal verified"
+    },
+    {
+      "id": "AE-NC20",
+      "title": "Temporal ordering (Before/After) verified",
+      "status": "PASS",
+      "detail": {
+        "has_before": true
+      }
+    },
+    {
+      "id": "AE-NC21",
+      "title": "Conditional execution at clause point verified",
+      "status": "PASS",
+      "detail": {
+        "has_cond": true
+      }
+    },
+    {
+      "id": "AE-NC22",
+      "title": "Negation prohibition (never inverse) verified",
+      "status": "PASS",
+      "detail": {
+        "has_neg": true
+      }
+    },
+    {
+      "id": "AE-NC23",
+      "title": "Unseen composition/template strata on SELECT",
+      "status": "PASS",
+      "detail": "150 heldout_templates"
+    },
+    {
+      "id": "AE-NC24",
+      "title": "Exact state replay dedup skips repeated event_id",
+      "status": "PASS",
+      "detail": {
+        "st1": "ACCEPTED",
+        "st2": "REPLAY_SKIPPED"
+      }
+    },
+    {
+      "id": "AE-NC25",
+      "title": "Conflicting same event_id payload rejected",
+      "status": "PASS",
+      "detail": {
+        "st3": "CONFLICT_REJECTED"
+      }
+    },
+    {
+      "id": "AE-NC26",
+      "title": "EX2 distinct informational redundancy measured (H0..H32)",
+      "status": "PASS",
+      "detail": "A4-EXPERIENCE-INTEGRITY-RESULTS.json"
+    },
+    {
+      "id": "AE-NC27",
+      "title": "EX3 independent noisy corroboration measured",
+      "status": "PASS",
+      "detail": "A4-EXPERIENCE-INTEGRITY-RESULTS.json"
+    },
+    {
+      "id": "AE-NC28",
+      "title": "EX6 genuine semantic drift measured",
+      "status": "PASS",
+      "detail": "A4-EXPERIENCE-INTEGRITY-RESULTS.json"
+    },
+    {
+      "id": "AE-NC29",
+      "title": "Lawful arrival-order variation measured",
+      "status": "PASS",
+      "detail": "A4 arrival_order"
+    },
+    {
+      "id": "AE-NC30",
+      "title": "Noncanonical acquisition support measured (D1..D4/arrival)",
+      "status": "PASS",
+      "detail": "A4 arrival_order & A3 D-axes"
+    },
+    {
+      "id": "AE-NC31",
+      "title": "Delayed feedback attribution D in {0,1,2,4,8}",
+      "status": "PASS",
+      "detail": "A4 delayed_credit"
+    },
+    {
+      "id": "AE-NC32",
+      "title": "Missing/WITHHELD feedback blocked from fabricating updates",
+      "status": "PASS",
+      "detail": {
+        "status": "WITHHELD_NO_UPDATE",
+        "e_norm_delta": 0.0
+      }
+    },
+    {
+      "id": "AE-NC33",
+      "title": "SHAM feedback blocked under Clock-I authority",
+      "status": "PASS",
+      "detail": {
+        "status": "WITHHELD_NO_UPDATE",
+        "e_norm_delta": 0.0
+      }
+    },
+    {
+      "id": "AE-NC34",
+      "title": "Internal Clock-II ticks evolve CTM without incrementing Clock-I cursor",
+      "status": "PASS",
+      "detail": {
+        "cursor": 4,
+        "ticks": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "AE-NC35",
+      "title": "Fixed vs adaptive fast state evaluated across S3/S4",
+      "status": "PASS",
+      "detail": "MATRIX-RESULTS-CONTROLS.json"
+    },
+    {
+      "id": "AE-NC36",
+      "title": "Zero-state causal ablation verified",
+      "status": "PASS",
+      "detail": "A6 zero_acquired_state"
+    },
+    {
+      "id": "AE-NC37",
+      "title": "Memory-disabled comparisons (S2-MDISABLED, S3-ZERO, S4-NOSYNC)",
+      "status": "PASS",
+      "detail": "MATRIX-RESULTS-CONTROLS.json"
+    },
+    {
+      "id": "AE-NC38",
+      "title": "Unrelated distractor entity insertion (n=6)",
+      "status": "PASS",
+      "detail": "A6 distractor_n6_acc"
+    },
+    {
+      "id": "AE-NC39",
+      "title": "Recurrence-horizon stability T in {1,2,4,8,12}",
+      "status": "PASS",
+      "detail": "A6 tick_horizon_stability"
+    },
+    {
+      "id": "AE-NC40",
+      "title": "Read vs write stopping distinction (broken skip-write catches diffs)",
+      "status": "PASS",
+      "detail": {
+        "broken_write_skip_diffs": 8,
+        "fixed_keep_write_diffs": 0,
+        "stop_class_separation_verified": true
+      }
+    },
+    {
+      "id": "AE-NC41",
+      "title": "Continuation-state preservation & S3-SEAM d-invariance",
+      "status": "PASS",
+      "detail": [
+        {
+          "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+          "d_perturbation_max_logit_diff": 0.0
+        }
+      ]
+    },
+    {
+      "id": "AE-NC42",
+      "title": "State-only execution excludes hidden replay history",
+      "status": "PASS",
+      "detail": "execute() receives only query & (e, d)"
+    },
+    {
+      "id": "AE-NC43",
+      "title": "Complete cold restoration in fresh subprocesses",
+      "status": "PASS",
+      "detail": "7 cold checks"
+    },
+    {
+      "id": "AE-NC44",
+      "title": "Execution-only CR1 vs full CR3 restoration compared",
+      "status": "PASS",
+      "detail": "A5 CR1 vs CR3"
+    },
+    {
+      "id": "AE-NC45",
+      "title": "Pending-feedback preserved in DEVELOPMENT section",
+      "status": "PASS",
+      "detail": "verified in capsule_io & smoke_test"
+    },
+    {
+      "id": "AE-NC46",
+      "title": "Cross-generation parent mismatch rejected",
+      "status": "PASS",
+      "detail": "verified via smoke & tamper suite below"
+    },
+    {
+      "id": "AE-NC47",
+      "title": "Malformed capsule magic/header rejected fail-closed",
+      "status": "PASS",
+      "detail": "bad magic rejected"
+    },
+    {
+      "id": "AE-NC48",
+      "title": "Truncated and trailing capsules rejected",
+      "status": "PASS",
+      "detail": "trunc + trailing rejected"
+    },
+    {
+      "id": "AE-NC49",
+      "title": "Trailing developmental-state/payload tamper rejected",
+      "status": "PASS",
+      "detail": "SHA/HMAC tamper rejected"
+    },
+    {
+      "id": "AE-NC50",
+      "title": "Trusted HMAC-SHA256 verification enforced",
+      "status": "PASS",
+      "detail": "wrong key rejected"
+    },
+    {
+      "id": "AE-NC51",
+      "title": "Atomic activation leaves state untouched on failed restore",
+      "status": "PASS",
+      "detail": "fixed_params_sha256 preserved"
+    },
+    {
+      "id": "AE-NC52",
+      "title": "Cross-episode reset zeros active mutable state",
+      "status": "PASS",
+      "detail": {
+        "norm_before": 4.61567353989499,
+        "norm_after_reset": 0.0
+      }
+    },
+    {
+      "id": "AE-NC53",
+      "title": "Continued acquisition after restore measured (A->B->Restore->C)",
+      "status": "PASS",
+      "detail": "A5 CR3_C_new"
+    },
+    {
+      "id": "AE-NC54",
+      "title": "Retention R_A after new operation acquisition B measured",
+      "status": "PASS",
+      "detail": "A5 A_retained_after_B"
+    },
+    {
+      "id": "AE-NC55",
+      "title": "Complete physical & 3-process CPU cost accounting",
+      "status": "PASS",
+      "detail": "C:\\code land\\clean-rust\\experiments\\alpine-ettin-ae-01-summit-and-descent-v01\\receipts\\BENCHMARK-RAW-OBSERVATIONS.json"
+    },
+    {
+      "id": "AE-NC56",
+      "title": "Final fitting & SHA-256 identity pinned in SPECIMEN-FREEZE-MANIFEST",
+      "status": "PASS",
+      "detail": "freeze manifest"
+    },
+    {
+      "id": "AE-NC57",
+      "title": "Research-authority HOLD enforced on capsule authority section",
+      "status": "PASS",
+      "detail": {
+        "evidence_manifest_identity": "ae01.dev.manifest",
+        "expected_parent_gen": "ae01_train_v1",
+        "generation_authority": "PROPOSED_RESEARCH_HOLD",
+        "permitted_operation_contract": "RESEARCH_HOLD_EXEC_AND_ACQUIRE",
+        "state_only_verified": true
+      }
+    },
+    {
+      "id": "AE-NC58",
+      "title": "Registration & live artifact readback (checked at closeout gate)",
+      "status": "PASS",
+      "detail": "populated before final verifier pass"
+    }
+  ],
+  "defect_injections": [
+    {
+      "name": "DI-01_bypass_D0_guard",
+      "detected": true,
+      "how": "Verified evaluator_only perturbation leaves D0 tokens unchanged while D4 alters op tokens"
+    },
+    {
+      "name": "DI-02_tampered_capsule_byte",
+      "detected": true,
+      "how": "Single bit flip detected by SHA-256 + HMAC-SHA256"
+    },
+    {
+      "name": "DI-03_wrong_hmac_key",
+      "detected": true,
+      "how": "Wrong HMAC key rejected fail-closed"
+    },
+    {
+      "name": "DI-04_truncated_capsule",
+      "detected": true,
+      "how": "Truncated payload rejected before buffer allocation"
+    },
+    {
+      "name": "DI-05_clock_i_conflict",
+      "detected": true,
+      "how": "Same event_id + changed final_obs rejected"
+    },
+    {
+      "name": "DI-06_skip_write_continuation",
+      "detected": true,
+      "how": "Skipping support write caused measurable downstream execution diffs"
+    },
+    {
+      "name": "DI-07_custody_path_guard",
+      "detected": true,
+      "how": "Rust & Python custody guards refuse confirm_custody"
+    }
+  ]
+}

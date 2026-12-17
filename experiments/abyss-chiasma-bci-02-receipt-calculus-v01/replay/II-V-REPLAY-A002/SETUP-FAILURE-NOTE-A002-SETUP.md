@@ -1,0 +1,3 @@
+# Replay setup attempt A002-SETUP
+
+The first directory-copy command used `Copy-Item -LiteralPath` with a wildcard, so PowerShell treated the wildcard literally and copied no payloads. No replay process launched and no original or frozen evidence changed. The copy step was corrected by enumerating the source directory entries before copying. The corrected replay runner is `RUN-ASSERTION-REPLAYS-A002.ps1`; run files and expected outputs are checked against the frozen manifest before execution.

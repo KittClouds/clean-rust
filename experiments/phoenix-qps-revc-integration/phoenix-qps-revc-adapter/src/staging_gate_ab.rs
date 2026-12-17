@@ -330,12 +330,19 @@ pub fn verify_gate_a_live_rollback_and_boundaries(
     );
     let exp_intact_l0 =
         expand_candidate_context(sample_l0, &intact_store, ContextExpansionConfig::default());
-    let exp_intact_revc =
-        expand_candidate_context(sample_revc, &intact_store, ContextExpansionConfig::default());
+    let exp_intact_revc = expand_candidate_context(
+        sample_revc,
+        &intact_store,
+        ContextExpansionConfig::default(),
+    );
     let boundary1_ok = !exp_intact_l0.establishes_documentary_completeness
         && !exp_intact_revc.establishes_documentary_completeness
-        && !ref_l0[0].downstream_boundary.establishes_documentary_completeness
-        && !ref_revc[0].downstream_boundary.establishes_documentary_completeness;
+        && !ref_l0[0]
+            .downstream_boundary
+            .establishes_documentary_completeness
+        && !ref_revc[0]
+            .downstream_boundary
+            .establishes_documentary_completeness;
 
     // Tampered store -> Boundary 2 check (`SourceHashMismatch` refused identically in L0 and RevC)
     let mut tampered_store = InMemorySourceStore::new();
@@ -349,10 +356,16 @@ pub fn verify_gate_a_live_rollback_and_boundaries(
         sample_l0.source_provenance.source_uri.clone(),
         tampered_bytes,
     );
-    let exp_tamper_l0 =
-        expand_candidate_context(sample_l0, &tampered_store, ContextExpansionConfig::default());
-    let exp_tamper_revc =
-        expand_candidate_context(sample_revc, &tampered_store, ContextExpansionConfig::default());
+    let exp_tamper_l0 = expand_candidate_context(
+        sample_l0,
+        &tampered_store,
+        ContextExpansionConfig::default(),
+    );
+    let exp_tamper_revc = expand_candidate_context(
+        sample_revc,
+        &tampered_store,
+        ContextExpansionConfig::default(),
+    );
 
     let b2_l0_tamper = !exp_tamper_l0.is_verified_and_interpretable()
         && exp_tamper_l0.chunk_text.is_empty()
@@ -638,12 +651,13 @@ impl IsolatedShadowRunner {
             output_k: self.cfg.output_k,
             ..Default::default()
         };
-        let shadow_outcome = catch_unwind(AssertUnwindSafe(|| -> Result<PhoenixRetrievalResponse> {
-            if inject_panic {
-                panic!("Simulated shadow OptInRevC fault for Gate B isolation test");
-            }
-            self.adapter.search(query_text, &revc_cfg, shadow_scratch)
-        }));
+        let shadow_outcome =
+            catch_unwind(AssertUnwindSafe(|| -> Result<PhoenixRetrievalResponse> {
+                if inject_panic {
+                    panic!("Simulated shadow OptInRevC fault for Gate B isolation test");
+                }
+                self.adapter.search(query_text, &revc_cfg, shadow_scratch)
+            }));
 
         self.inflight_shadow.fetch_sub(1, Ordering::Release);
 
@@ -836,7 +850,8 @@ pub fn build_blinded_rank_diff_packet(
         };
 
         let card_id = format!("blind-card-{:03}", cards.len() + 1);
-        let hash = sha256_hex(format!("{blinding_seed}:{}:{}", rec.query_id, rec.query_text).as_bytes());
+        let hash =
+            sha256_hex(format!("{blinding_seed}:{}:{}", rec.query_id, rec.query_text).as_bytes());
         let first_nibble = u8::from_str_radix(&hash[0..2], 16).unwrap_or(0);
         let arm_a_is_revc = (first_nibble & 1) == 1;
 
@@ -976,7 +991,13 @@ mod tests {
 
         // 1. Normal shadow execution produces a rank-diff comparison record
         let (live1, rec1) = runner
-            .execute_live_with_isolated_shadow("q-1", "natural_language", q, &mut live_sc, &mut shadow_sc)
+            .execute_live_with_isolated_shadow(
+                "q-1",
+                "natural_language",
+                q,
+                &mut live_sc,
+                &mut shadow_sc,
+            )
             .unwrap();
         assert_eq!(live1.mode_executed, RetrievalMode::IncumbentL0);
         let rec1 = rec1.expect("shadow record must be produced");
@@ -986,7 +1007,13 @@ mod tests {
         // 2. Simulated shadow panic MUST be isolated without failing live L0
         runner.set_inject_shadow_panic(true);
         let (live2, rec2) = runner
-            .execute_live_with_isolated_shadow("q-2", "natural_language", q, &mut live_sc, &mut shadow_sc)
+            .execute_live_with_isolated_shadow(
+                "q-2",
+                "natural_language",
+                q,
+                &mut live_sc,
+                &mut shadow_sc,
+            )
             .unwrap();
         assert_eq!(live2.mode_executed, RetrievalMode::IncumbentL0);
         assert!(rec2.is_none());
@@ -995,7 +1022,13 @@ mod tests {
         // 3. Simulated shadow overload MUST shed shadow task immediately without blocking live L0
         runner.force_inflight_permits_for_test(2);
         let (live3, rec3) = runner
-            .execute_live_with_isolated_shadow("q-3", "natural_language", q, &mut live_sc, &mut shadow_sc)
+            .execute_live_with_isolated_shadow(
+                "q-3",
+                "natural_language",
+                q,
+                &mut live_sc,
+                &mut shadow_sc,
+            )
             .unwrap();
         assert_eq!(live3.mode_executed, RetrievalMode::IncumbentL0);
         assert!(rec3.is_none());

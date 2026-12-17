@@ -305,6 +305,13 @@ impl GpuScene {
         let started = Instant::now();
         self.node_buffer.validate_capacity(snapshot.nodes.len())?;
         self.edge_buffer.validate_capacity(snapshot.edges.len())?;
+        // Switching to a raw snapshot detaches any prior archive product-index binding
+        // so custom scenes (e.g. Kammi Research Graph) are never filtered by stale masks.
+        self.bound_product_hash = None;
+        self.node_product_data.clear();
+        self.edge_product_data.clear();
+        self.review_override_slots.clear();
+        self.review_dirty_slots.clear();
         self.state.set_snapshot(snapshot)?;
         let bindings_changed = self.rebuild_projection(device, queue)?;
 

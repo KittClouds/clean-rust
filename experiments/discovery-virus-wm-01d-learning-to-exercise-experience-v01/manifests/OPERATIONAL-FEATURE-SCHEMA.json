@@ -1,0 +1,17 @@
+{
+  "contract": "wm01d.operational-feature-schema/v1",
+  "schema_id": "wm01d.features.base34_sit20_pair22/v1",
+  "d_cand_base": 34,
+  "d_sit_evid": 20,
+  "d_rel_pair": 22,
+  "d_rel_null": 12,
+  "zero_evidence_identity_rule": "witnesses.is_empty() => sit[0..18] identically 0.0; only sit[18..20] carry observable regime stats",
+  "causal_invariance_rule": "ExecutionMode::CausalPrefixOnly uses strict prefix-only [0..i) bucket counts, prior-only regime accumulators, and prefix-only candidate proposals",
+  "prohibited_features": [
+    "document_id",
+    "source_id",
+    "gold_labels",
+    "cluster_id",
+    "future_tokens_or_suffix_counts_in_causal"
+  ]
+}

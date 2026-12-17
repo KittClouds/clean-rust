@@ -1,0 +1,77 @@
+{
+  "schema": "phoenix-r08-regression-v1",
+  "attempt": "phoenix-r08-20261211-a001",
+  "scope": "isolated Phoenix shell target and Foxglove Hall store target",
+  "results": {
+    "phoenix_shell_check_locked": {
+      "command": "cargo check --locked -p phoenix-shell",
+      "status": "passed"
+    },
+    "final_shell_build": {
+      "command": "cargo build --locked -p phoenix-shell --bin phoenix-library-shell --target-dir D:\\phoenix-target-overgraph-r08-a001",
+      "status": "passed",
+      "binary_sha256": "7A9E747B8A54F465994F815FF0213FE671B23E0EF5227FEB45BCF557E84EF3D9",
+      "binary_bytes": 151595008
+    },
+    "final_store_bridge_build": {
+      "command": "cargo build --locked -p kammi-notebook-store --bin phoenix_hall_store --target-dir D:\\phoenix-target-overgraph-r08-a001",
+      "status": "passed",
+      "binary_sha256": "E0F1F2ED8BB6C777A8AB22C292BF94B7A46DC7CA16E33175068DEF778397ECB3",
+      "binary_bytes": 3747840
+    },
+    "phoenix_shell_tests": {
+      "command": "cargo test --locked -p phoenix-shell --bin phoenix-library-shell",
+      "passed": 115,
+      "failed": 0,
+      "ignored": 0,
+      "status": "passed"
+    },
+    "hall_store_tests": {
+      "command": "cargo test --locked -p kammi-notebook-store hall -- --nocapture",
+      "passed": 3,
+      "failed": 0,
+      "status": "passed"
+    },
+    "recovery_focus": {
+      "command": "cargo test --locked -p phoenix-shell --bin phoenix-library-shell recovery_is_bound_to_revision_and_variant_and_kept_bounded -- --nocapture",
+      "passed": 1,
+      "failed": 0,
+      "status": "passed"
+    },
+    "app_clippy_strict": {
+      "status": "failed_on_inherited_lints",
+      "warning_count": 5,
+      "lints": {
+        "too_many_arguments": 2,
+        "unnecessary_lazy_evaluations": 1,
+        "manual_is_multiple_of": 1,
+        "redundant_pattern_matching": 1
+      },
+      "locations": [
+        "shell/agent_control.rs",
+        "shell/appearances.rs",
+        "shell/atlas_control/timeline.rs",
+        "shell/kammi/lab_ui.rs",
+        "shell/reader/worker.rs"
+      ],
+      "hall_module_warning": false
+    },
+    "app_clippy_with_inherited_lints_suppressed": {
+      "command": "cargo clippy --locked -p phoenix-shell --bin phoenix-library-shell --no-deps -- -D warnings -A clippy::too_many_arguments -A clippy::unnecessary_lazy_evaluations -A clippy::manual_is_multiple_of -A clippy::redundant_pattern_matching",
+      "status": "passed"
+    },
+    "store_clippy": {
+      "command": "cargo clippy --locked -p kammi-notebook-store --all-targets --no-deps -- -D warnings",
+      "status": "passed",
+      "repair": "Introduced HallWriteContext, a named segment-reference type, and usize::div_ceil; no lint was suppressed."
+    },
+    "diff_whitespace_check": {
+      "app": "passed",
+      "store": "passed"
+    }
+  },
+  "unrun": [
+    "Entire multi-crate workspace test suite; verification was scoped to the changed shell and store responsibilities.",
+    "Automated GUI save click sequence; direct transaction/API controls passed and the review window had manual user input."
+  ]
+}

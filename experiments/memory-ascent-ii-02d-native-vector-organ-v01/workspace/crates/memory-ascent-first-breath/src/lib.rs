@@ -7,6 +7,7 @@
 //! * `resources`: process memory sampling for the qualification run.
 
 pub mod consumer;
+pub mod chrysalis;
 pub mod corpus;
 pub mod exercise;
 pub mod framing;

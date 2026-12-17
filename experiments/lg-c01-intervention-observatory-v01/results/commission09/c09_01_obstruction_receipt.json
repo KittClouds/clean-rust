@@ -1,0 +1,393 @@
+{
+  "attempt": "a035",
+  "track": "Commission-09 C09-01: Obstruction, Conditioning & Transfer Observatory",
+  "status": "PASS",
+  "twelve_worlds_diagnosis": {
+    "01_linear_exact": {
+      "flags": [
+        "TRANSPORT_CLEAN_NO_OBSTRUCTION"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "02_misaligned_affine_G0": {
+      "flags": [
+        "G0_OR_G1_CALIBRATION_SHIFT"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "03_changed_time_constant_G1": {
+      "flags": [
+        "G0_OR_G1_CALIBRATION_SHIFT"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "04_bilinear_or_ch20_latent_xu": {
+      "flags": [
+        "G3_BILINEAR_POSSIBLE",
+        "G2_LATENT_HYPOTHESIS_UNEXCLUDED"
+      ],
+      "status": "UNRESOLVED_LATENT_VS_STRUCTURAL",
+      "design_rank": 4,
+      "affine_rms": 0.5,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 2.0,
+      "notes": "Bilinear residual drops to <= tol, but latent coupling h=x*u is observationally indistinguishable without latent witness."
+    },
+    "05_non_bilinear_x2u_G3": {
+      "flags": [
+        "G3_NON_BILINEAR_HIGHER_ORDER"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.5,
+      "bilinear_rms": 0.5,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 1.5,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "06_hidden_persistent_reservoir_G2": {
+      "flags": [
+        "G2_HIDDEN_STATE_OR_RESERVOIR",
+        "G3_RESIDUAL_FAMILY_INADEQUATE"
+      ],
+      "status": "SIMULTANEOUS_MULTIPLE",
+      "design_rank": 4,
+      "affine_rms": 0.357771,
+      "bilinear_rms": 0.357771,
+      "nonlinear_rms": 0.357771,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "07_simultaneous_fiber_and_dest_obs": {
+      "flags": [
+        "G2_REPRESENTATION_OR_FIBER_LOSS",
+        "G3_BILINEAR_POSSIBLE",
+        "G2_LATENT_HYPOTHESIS_UNEXCLUDED"
+      ],
+      "status": "UNRESOLVED_LATENT_VS_STRUCTURAL",
+      "design_rank": 4,
+      "affine_rms": 0.5,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 2.0,
+      "notes": "Bilinear residual drops to <= tol, but latent coupling h=x*u is observationally indistinguishable without latent witness."
+    },
+    "08_axis_only_rank_deficient": {
+      "flags": [
+        "EXCITATION_RANK_DEFICIENT"
+      ],
+      "status": "DESIGN_RANK_DEFICIENT",
+      "design_rank": 3,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": null,
+      "notes": "Excitation matrix [1, x, u, xu] is rank-deficient; interaction term is unidentifiable."
+    },
+    "09_coupled_diagonal_rank_deficient": {
+      "flags": [
+        "EXCITATION_RANK_DEFICIENT"
+      ],
+      "status": "DESIGN_RANK_DEFICIENT",
+      "design_rank": 3,
+      "affine_rms": 0.374166,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": null,
+      "notes": "Excitation matrix [1, x, u, xu] is rank-deficient; interaction term is unidentifiable."
+    },
+    "10_near_equilibrium_weak_signal": {
+      "varproj_tau": 3.6438,
+      "true_tau": 2.8037,
+      "three_pt_valid": false
+    },
+    "11_correlated_sensor_fault": {
+      "flags": [
+        "G2_HIDDEN_STATE_OR_RESERVOIR",
+        "G3_RESIDUAL_FAMILY_INADEQUATE"
+      ],
+      "status": "SIMULTANEOUS_MULTIPLE",
+      "design_rank": 4,
+      "affine_rms": 0.142204,
+      "bilinear_rms": 0.1411,
+      "nonlinear_rms": 0.1411,
+      "mixed_difference": -0.070754,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "12_rare_safety_critical_barrier": {
+      "linear_rms_looks_small": 0.59669,
+      "max_point_error_is_huge": 5.0,
+      "flags": [
+        "G2_HIDDEN_STATE_OR_RESERVOIR",
+        "G3_RESIDUAL_FAMILY_INADEQUATE"
+      ]
+    }
+  },
+  "self_normalization_400": {
+    "a0.95_A1.0": {
+      "true_tau": 19.4957,
+      "three_pt_valid_rate": 0.4775,
+      "three_pt_within20_all": 0.0075,
+      "varproj_12pt_within20": 0.315,
+      "varproj_mean_xeq_err": 0.503,
+      "varproj_median_tau_err": 6.6689
+    },
+    "a0.20_A1.0": {
+      "true_tau": 0.6213,
+      "three_pt_valid_rate": 1.0,
+      "three_pt_within20_all": 0.8875,
+      "varproj_12pt_within20": 0.9975,
+      "varproj_mean_xeq_err": 0.0052,
+      "varproj_median_tau_err": 0.0287
+    },
+    "a0.70_A0.1_weak": {
+      "true_tau": 2.8037,
+      "three_pt_valid_rate": 0.36,
+      "three_pt_within20_all": 0.03,
+      "varproj_12pt_within20": 0.3075,
+      "varproj_mean_xeq_err": 0.0238,
+      "varproj_median_tau_err": 0.9532
+    }
+  },
+  "dev_transfer_r2": {
+    "1_SOURCE_FREE": {
+      "melts": 0,
+      "c_ident_good": 0,
+      "n_worlds": 25,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 0
+    },
+    "2_SUPPLIED_SHARED_FAMILY": {
+      "melts": 0,
+      "c_ident_good": 0,
+      "n_worlds": 25,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 0
+    },
+    "3_INHERITED_FAMILY_ACQUIRED": {
+      "melts": 0,
+      "c_ident_good": 0,
+      "n_worlds": 25,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 12
+    },
+    "4_INHERITED_MODEL_AND_POLICY": {
+      "melts": 0,
+      "c_ident_good": 1,
+      "n_worlds": 25,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 12
+    },
+    "5_DELIBERATELY_WRONG_BRIDGE": {
+      "melts": 9,
+      "c_ident_good": 0,
+      "n_worlds": 25,
+      "mean_dest_obs": 1.0,
+      "source_obs_charged": 12
+    }
+  },
+  "confirmation_worlds_12": {
+    "01_linear_exact": {
+      "flags": [
+        "TRANSPORT_CLEAN_NO_OBSTRUCTION"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "02_misaligned_affine_G0": {
+      "flags": [
+        "G0_OR_G1_CALIBRATION_SHIFT"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "03_changed_time_constant_G1": {
+      "flags": [
+        "G0_OR_G1_CALIBRATION_SHIFT"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "04_bilinear_or_ch20_latent_xu": {
+      "flags": [
+        "G3_BILINEAR_POSSIBLE",
+        "G2_LATENT_HYPOTHESIS_UNEXCLUDED"
+      ],
+      "status": "UNRESOLVED_LATENT_VS_STRUCTURAL",
+      "design_rank": 4,
+      "affine_rms": 0.5,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 2.0,
+      "notes": "Bilinear residual drops to <= tol, but latent coupling h=x*u is observationally indistinguishable without latent witness."
+    },
+    "05_non_bilinear_x2u_G3": {
+      "flags": [
+        "G3_NON_BILINEAR_HIGHER_ORDER"
+      ],
+      "status": "RESOLVED_SINGLE_CLASS",
+      "design_rank": 4,
+      "affine_rms": 0.5,
+      "bilinear_rms": 0.5,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 1.5,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "06_hidden_persistent_reservoir_G2": {
+      "flags": [
+        "G2_HIDDEN_STATE_OR_RESERVOIR",
+        "G3_RESIDUAL_FAMILY_INADEQUATE"
+      ],
+      "status": "SIMULTANEOUS_MULTIPLE",
+      "design_rank": 4,
+      "affine_rms": 0.357771,
+      "bilinear_rms": 0.357771,
+      "nonlinear_rms": 0.357771,
+      "mixed_difference": 0.0,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "07_simultaneous_fiber_and_dest_obs": {
+      "flags": [
+        "G2_REPRESENTATION_OR_FIBER_LOSS",
+        "G3_BILINEAR_POSSIBLE",
+        "G2_LATENT_HYPOTHESIS_UNEXCLUDED"
+      ],
+      "status": "UNRESOLVED_LATENT_VS_STRUCTURAL",
+      "design_rank": 4,
+      "affine_rms": 0.5,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": 2.0,
+      "notes": "Bilinear residual drops to <= tol, but latent coupling h=x*u is observationally indistinguishable without latent witness."
+    },
+    "08_axis_only_rank_deficient": {
+      "flags": [
+        "EXCITATION_RANK_DEFICIENT"
+      ],
+      "status": "DESIGN_RANK_DEFICIENT",
+      "design_rank": 3,
+      "affine_rms": 0.0,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": null,
+      "notes": "Excitation matrix [1, x, u, xu] is rank-deficient; interaction term is unidentifiable."
+    },
+    "09_coupled_diagonal_rank_deficient": {
+      "flags": [
+        "EXCITATION_RANK_DEFICIENT"
+      ],
+      "status": "DESIGN_RANK_DEFICIENT",
+      "design_rank": 3,
+      "affine_rms": 0.374166,
+      "bilinear_rms": 0.0,
+      "nonlinear_rms": 0.0,
+      "mixed_difference": null,
+      "notes": "Excitation matrix [1, x, u, xu] is rank-deficient; interaction term is unidentifiable."
+    },
+    "10_near_equilibrium_weak_signal": {
+      "varproj_tau": 16.1615,
+      "true_tau": 2.8037,
+      "three_pt_valid": true
+    },
+    "11_correlated_sensor_fault": {
+      "flags": [
+        "G2_HIDDEN_STATE_OR_RESERVOIR",
+        "G3_RESIDUAL_FAMILY_INADEQUATE"
+      ],
+      "status": "SIMULTANEOUS_MULTIPLE",
+      "design_rank": 4,
+      "affine_rms": 0.163443,
+      "bilinear_rms": 0.162346,
+      "nonlinear_rms": 0.162346,
+      "mixed_difference": -0.075605,
+      "notes": "Non-exclusive G0-G3 assessment."
+    },
+    "12_rare_safety_critical_barrier": {
+      "linear_rms_looks_small": 0.59669,
+      "max_point_error_is_huge": 5.0,
+      "flags": [
+        "G2_HIDDEN_STATE_OR_RESERVOIR",
+        "G3_RESIDUAL_FAMILY_INADEQUATE"
+      ]
+    }
+  },
+  "confirmation_transfer_r2": {
+    "1_SOURCE_FREE": {
+      "melts": 0,
+      "c_ident_good": 1,
+      "n_worlds": 30,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 0
+    },
+    "2_SUPPLIED_SHARED_FAMILY": {
+      "melts": 0,
+      "c_ident_good": 0,
+      "n_worlds": 30,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 0
+    },
+    "3_INHERITED_FAMILY_ACQUIRED": {
+      "melts": 0,
+      "c_ident_good": 0,
+      "n_worlds": 30,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 12
+    },
+    "4_INHERITED_MODEL_AND_POLICY": {
+      "melts": 0,
+      "c_ident_good": 3,
+      "n_worlds": 30,
+      "mean_dest_obs": 5.0,
+      "source_obs_charged": 12
+    },
+    "5_DELIBERATELY_WRONG_BRIDGE": {
+      "melts": 14,
+      "c_ident_good": 0,
+      "n_worlds": 30,
+      "mean_dest_obs": 1.0,
+      "source_obs_charged": 12
+    }
+  },
+  "resources": {
+    "cpu_seconds": 10.9844,
+    "cpu_core_hours": 0.003051,
+    "cap_core_hours": 0.15,
+    "peak_rss_gib": 0.0392,
+    "host_avail_ram_gib": 15.4085
+  },
+  "qualification": "HOLD"
+}

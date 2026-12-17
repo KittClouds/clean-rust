@@ -1,0 +1,28 @@
+[package]
+name = "chiasma-f01r-phase-h-a003-a003"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+exclude = ["core", "phase-a003", "a002-support"]
+
+[dependencies]
+abyss_chiasma_folded_eye_f01_r = { package = "abyss-chiasma-folded-eye-f01-r", path = "core" }
+chiasma_f01r_phase_h_a003 = { package = "chiasma-f01r-phase-h-a003", path = "phase-a003" }
+chiasma_f01r_phase_h_a003_a002 = { package = "chiasma-f01r-phase-h-a003-a002", path = "a002-support" }
+memmap2 = "=0.9.12"
+bytemuck = "=1.25.2"
+hashbrown = "=0.16.1"
+sha2 = "=0.10.9"
+smallvec = "=1.15.2"
+
+[[bin]]
+name = "f01r-a003-observatory-a003"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

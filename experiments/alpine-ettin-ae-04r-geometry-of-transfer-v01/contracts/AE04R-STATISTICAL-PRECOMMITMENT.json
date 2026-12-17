@@ -1,0 +1,35 @@
+{
+  "schema": "ae04r.statistical_precommitment/1",
+  "status": "precommitted_before_principal_tests",
+  "written_before": ["R01 kill test", "R03 composition runs", "R04 bound runs", "R05 architectural runs", "R09 continuity runs"],
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "populations": {
+    "dev": {"seed_block": 7000, "use": "design choices, rescue variants, instrument debugging"},
+    "heldout": {"seed_block": 8000, "use": "locked evaluation; no tuning after generation"},
+    "component_library": "frozen from seed block 7500 before any composition is generated; composition manifests list component ids",
+    "held_out_composition": "component pairs and budgets excluded from the dev compositions",
+    "protected": "AE02-CONFIRM and every AE-03/AE-04/AE-04R confirmation population: NOT generated, NOT accessed",
+    "overlap_statement": "All blocks share the generator family and the integer symbol set. Held-out differs in seeds and in composition manifests; it is not a structurally independent domain. R4 (held-out structural families) is not admitted."
+  },
+  "tolerances": {"exact_vs_reference_abs": 1e-9, "bound_validity_slack": 0, "timing": "provisional, busy host"},
+  "bootstrap": {"method": "grouped paired bootstrap over instances; all arms of an instance stay together", "replicates": 2000, "rng_seed": 7},
+  "seeds_for_learned_claims": {"minimum_matched_seeds": 3, "note": "No learned mechanism is admitted in AE-04R. Any future learned claim must use at least three matched seeds."},
+  "pre_registered_thresholds": {
+    "W1_adaptive_advantage_expected": 0.05,
+    "W2_optimal_value_expected": 1.0,
+    "W2_greedy_value_expected": 0.4,
+    "W3_I_T_A_zero": true,
+    "W3_I_T_AB_one_bit": true,
+    "R01_kill_net_benefit_min_fraction_on_R1_heldout": 0.2,
+    "R01_kill_rule": "Canonical reuse is kept only if, on held-out R1 relabelings, total wall time including canonicalisation, verification and lookup is at least 20 % lower than cold DP at identical exact value. Otherwise killed.",
+    "R03_factored_equals_joint_tolerance": 1e-9,
+    "R03_frontier_only_regret_reported": "Yes; no threshold. Frontier-only is a negative control.",
+    "R04_bound_valid_on_every_instance": true,
+    "R04_bound_gap_reported": "Yes",
+    "R05_null_rule": "S6 and S7 must match outputs exactly under matched information; an asymmetry is admitted only if it is declared, charged and survives matched controls with positive net benefit",
+    "R09_restoration_required": "CR3 trajectories identical to uninterrupted reference; CR1 and CR2 must diverge where the removed state matters; tampered and stale artifacts refused 100 %"
+  },
+  "dispositions": ["Supported", "Supported within restricted scope", "Falsified", "Inconclusive", "Not admitted", "Resource blocked", "Implementation blocked", "Authority blocked", "Killed by pre-registered rule", "Not executed"],
+  "no_redefinition_after_results": true
+}

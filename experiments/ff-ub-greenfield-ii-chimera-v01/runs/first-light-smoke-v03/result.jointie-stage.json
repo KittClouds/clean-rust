@@ -1,0 +1,134 @@
+{
+  "format": "CHIMERA_JOINTIE_STAGE_V01",
+  "model": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "query_entities": [
+    {
+      "label": "person",
+      "text": "Alice",
+      "confidence": 0.9677509069442749,
+      "start": 27,
+      "end": 32
+    }
+  ],
+  "document_outputs": [
+    {
+      "source_id": "synthetic-doc-001",
+      "revision": "synthetic-fixture-v01",
+      "result": {
+        "entities": [
+          {
+            "id": "e1",
+            "type": "person",
+            "text": "Alice",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.9995377477380142
+          },
+          {
+            "id": "e2",
+            "type": "organization",
+            "text": "Acme",
+            "start": 16,
+            "end": 20,
+            "confidence": 0.9995446843119457
+          },
+          {
+            "id": "e3",
+            "type": "organization",
+            "text": "Acme",
+            "start": 22,
+            "end": 26,
+            "confidence": 0.9997972967676932
+          },
+          {
+            "id": "e4",
+            "type": "location",
+            "text": "Paris",
+            "start": 41,
+            "end": 46,
+            "confidence": 0.9981686415353636
+          }
+        ],
+        "relations": [],
+        "feasible": true
+      }
+    }
+  ],
+  "graph_candidates": {
+    "nodes": [
+      {
+        "canonical_id": "e:2d72592cae92814141e6f7314fd84b610529e0f331dd2107f0fe1eadfdd46d68",
+        "name": "Alice",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Alice\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 0,
+          "end": 5
+        },
+        "joint_entity_id": "e1",
+        "joint_score": 0.9995377477380142
+      },
+      {
+        "canonical_id": "e:941fce5e186d4ad6e707b441217e686d9bfed7c91e545fc6dd848d2ad7d9aaef",
+        "name": "Paris",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: Paris\ntype: location",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 41,
+          "end": 46
+        },
+        "joint_entity_id": "e4",
+        "joint_score": 0.9981686415353636
+      },
+      {
+        "canonical_id": "e:b582fe992987809d317efdb4f5e87c667c173b2b75c8b287207bf7eec61c94e8",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 22,
+          "end": 26
+        },
+        "joint_entity_id": "e3",
+        "joint_score": 0.9997972967676932
+      },
+      {
+        "canonical_id": "e:e236e04c3604e545865aefc22e47b8b7c7e72038f6fb97704ca74333f2299900",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 16,
+          "end": 20
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9995446843119457
+      }
+    ],
+    "relations": [],
+    "edges": [],
+    "claims": []
+  },
+  "graph_admission_threshold": 0.5,
+  "raw_scores_are_calibrated": false
+}

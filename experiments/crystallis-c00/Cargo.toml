@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/crystallis-core",
+    "crates/crystallis-quant",
+    "crates/crystallis-cpu",
+    "crates/crystallis-cuda",
+    "crates/crystallis-engine",
+    "crates/crystallis-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["KittClouds / Antigravity"]
+
+[workspace.dependencies]
+blake3 = "1.8"
+bytemuck = { version = "1.23", features = ["derive"] }
+half = "2.7"
+libloading = "0.8"
+memmap2 = "0.9"
+ort = { version = "=2.0.0-rc.9", default-features = false, features = ["ndarray", "load-dynamic"] }
+rayon = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokenizers = { version = "0.22.2", default-features = false, features = ["onig"] }
+wide = "0.7"
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+phoenix-embed = { path = "../../rust-native/phoenix/crates/phoenix-embed" }
+phoenix-memory-embeddings = { path = "../../phoenix-native/crates/phoenix-memory-embeddings" }
+phoenix-turboquant-owned = { path = "../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned" }

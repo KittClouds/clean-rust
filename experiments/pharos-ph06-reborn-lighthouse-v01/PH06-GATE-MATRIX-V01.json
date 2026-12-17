@@ -1,0 +1,83 @@
+{
+  "matrix_id": "PH06-GATE-MATRIX-V01",
+  "campaign": "pharos-ph06-reborn-lighthouse-v01",
+  "overall_disposition": "PHAROS_PH06_REBORN_LIGHTHOUSE_COMPLETE_SCOPED",
+  "gates": [
+    {
+      "gate_id": "PH06-G01",
+      "territory": "Source & Dependency Provenance",
+      "name": "Frozen Sources, Dependencies, Binaries & Zero Protected Diff",
+      "status": "PASS",
+      "evidence": [
+        "PH06-COMPONENT-ADMISSION-V01.json",
+        "PH06-BUILD-AND-DEPENDENCY-MANIFEST-V01.json",
+        "PH06-SOURCE-MANIFEST-V01.sha256",
+        "PH06-PH05-GATE-CROSSWALK-V01.json"
+      ],
+      "detail": "54 source files hashed; release ph06-assembly.exe (9c4f563cd90397bc...) and hardened worker ph05-numerical-worker.exe (b4d8a5e54d7affb8...) pinned; 0 changed files in rust/, PH-01..PH-05, BC1-02, BC1-03, or II-02D; PH-05 G00..G19 reconciled via crosswalk."
+    },
+    {
+      "gate_id": "PH06-G02",
+      "territory": "Integrity",
+      "name": "Live Cross-Organ Pin Revalidation, Final Read-Set Check & Permission Transitions",
+      "status": "PASS",
+      "evidence": [
+        "workspace/crates/pharos-confluence/src/env.rs",
+        "workspace/crates/pharos-confluence/src/circuits.rs",
+        "workspace/crates/pharos-confluence/src/scheduler.rs",
+        "workspace/crates/pharos-confluence/tests/integrity_pin_revalidation.rs"
+      ],
+      "detail": "ConfluenceEnvironment::with_live_organ_pins + verify_genesis_live_pin + verify_graph_live_pin (MaProvider::environment) + verify_numerical_live_pin (describe/acquire/resolve) + revalidate_final_read_set BEFORE returning RequireCurrent results verified cleanly; mid-run BeforeReturn revocation caught and circuit_direct_exact PermissionCheckStage preservation bug fixed."
+    },
+    {
+      "gate_id": "PH06-G03",
+      "territory": "Worker lifecycle",
+      "name": "Bounded Pre-Allocation Frames, Interruption, Stale Activation, Restart & Cleanup",
+      "status": "PASS",
+      "evidence": [
+        "worker-fb/src/main.rs",
+        "workspace/crates/pharos-confluence/src/numerical_bridge.rs",
+        "workspace/crates/pharos-confluence/tests/worker_lifecycle.rs"
+      ],
+      "detail": "Pre-allocation bounded read_bounded_frame (<=1 MiB) tested in worker-fb + client raw_wire_frame; oversized frames return FRAME_TOO_LARGE without crashing; stale activation on superseded BC1 revision refuses under RequireCurrent and recovers on new generation activation; abrupt child kill + fresh session restart and AtomicBool cancellation pass cleanly; Drop uses 200ms bounded poll + kill fallback."
+    },
+    {
+      "gate_id": "PH06-G04",
+      "territory": "Quality",
+      "name": "Focused Cross-Domain Qualification & Zero Regression",
+      "status": "PASS",
+      "evidence": [
+        "workspace/crates/pharos-confluence/tests/cross_domain_qualification.rs",
+        "workspace/crates/pharos-confluence/tests/independent_oracle.rs",
+        "workspace/crates/pharos-confluence/tests/comparative_arms.rs",
+        "workspace/crates/pharos-confluence/tests/confluence_controls.rs"
+      ],
+      "detail": "151/151 offline tests pass (1 worker-fb + 150 workspace) across regulatory/RFC, maritime folded aliases, clinical cues + OSA ties, software 2-hop dependency lineage, and NFC accented Unicode logs plus denied/unknown negative controls; fmt --check=0, clippy -D warnings=0."
+    },
+    {
+      "gate_id": "PH06-G05",
+      "territory": "Resources",
+      "name": "Representative Integrated Assembly & Win32 Job 256 MiB Enforcement",
+      "status": "PASS",
+      "evidence": [
+        "PH06-ASSEMBLY-RECEIPT-V01.json",
+        "PH06-RESOURCE-RECEIPT-V01.json",
+        "PH06-BUDGET-LEDGER-V01.json",
+        "workspace/harnesses/ph06-assembly/Run-Ph06AssemblyInWin32Job.ps1"
+      ],
+      "detail": "Integrated assembly + child worker ran in 1.876 s / 900.0 s (0.208%) inside one Win32 Job Object at 268,435,456 B (flags=512, assigned=true, peak_job=78,319,616 B, combined host+worker peak WS=17,596,416 B); VirtualAlloc 1 MiB passed and 320 MiB over-limit refused with Win32 error 1455."
+    },
+    {
+      "gate_id": "PH06-G06",
+      "territory": "Release",
+      "name": "Consumer Packaging, Documentation, Deterministic Reproducibility & Supported Scope",
+      "status": "PASS",
+      "evidence": [
+        "PH06-REPRODUCIBILITY-RECEIPT-V01.json",
+        "PH06-NATIVE-CONSUMER-GUIDE-V01.md",
+        "PH06-QUALIFICATION-REPORT-V01.md"
+      ],
+      "detail": "Independent Run A (15.29 ms) vs Run B (12.92 ms) match bit-for-bit across composed keys, witness IDs, digests, graph reached set, superset, and resolved UTF-8 slices; consumer guide & explicit supported/unsupported boundaries delivered; PH06-REGISTRATION-MANIFEST-V01 registered and read back cleanly."
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "attempt": "a076",
+  "track": "Commission-14 C14-02: Deaf Dictionary (SEMAPHORA-02) & METAMORPHA-00",
+  "status": "PASS",
+  "scientific_qualification": "HOLD",
+  "hard_gate": {
+    "zero_unsafe_antonym_hyponym_swaps": true,
+    "metamorpha_8_of_8_classified": true,
+    "stage_a_under_8mib": true,
+    "typed_ppmi_or_hybrid_beats_ri": true
+  },
+  "summary": {
+    "attempt": "a076",
+    "fit_stats": {
+      "vocab_size": 5000,
+      "train_sentences": 7244,
+      "ri_float16_bytes": 1280000,
+      "typed_slot_ppmi_float16_bytes": 3840000,
+      "hybrid_float16_bytes": 5120000
+    },
+    "stage_a_multi_register_ablation": {
+      "FIRST_ORDER_POSITIONAL_RI": {
+        "tested": 18,
+        "recall_at": {
+          "1": "3/18",
+          "5": "4/18",
+          "10": "5/18",
+          "20": "5/18"
+        },
+        "recall20_num": 5,
+        "mean_rank": 878.89
+      },
+      "TYPED_SLOT_SECOND_ORDER_PPMI": {
+        "tested": 18,
+        "recall_at": {
+          "1": "4/18",
+          "5": "7/18",
+          "10": "8/18",
+          "20": "9/18"
+        },
+        "recall20_num": 9,
+        "mean_rank": 140.0
+      },
+      "HYBRID_RI_PLUS_TYPED_PPMI": {
+        "tested": 18,
+        "recall_at": {
+          "1": "3/18",
+          "5": "7/18",
+          "10": "7/18",
+          "20": "9/18"
+        },
+        "recall20_num": 9,
+        "mean_rank": 196.94
+      },
+      "ppmi_rows": [
+        {
+          "word": "read",
+          "target": "write",
+          "register": "software",
+          "rank": 1,
+          "sim": 0.3999
+        },
+        {
+          "word": "encode",
+          "target": "decode",
+          "register": "software",
+          "rank": 1,
+          "sim": 0.4657
+        },
+        {
+          "word": "open",
+          "target": "close",
+          "register": "software",
+          "rank": 549,
+          "sim": 0.13
+        },
+        {
+          "word": "list",
+          "target": "tuple",
+          "register": "software",
+          "rank": 11,
+          "sim": 0.5018
+        },
+        {
+          "word": "dict",
+          "target": "set",
+          "register": "software",
+          "rank": 332,
+          "sim": 0.1714
+        },
+        {
+          "word": "file",
+          "target": "path",
+          "register": "software",
+          "rank": 1,
+          "sim": 0.4972
+        },
+        {
+          "word": "socket",
+          "target": "stream",
+          "register": "software",
+          "rank": 25,
+          "sim": 0.2911
+        },
+        {
+          "word": "raise",
+          "target": "error",
+          "register": "software",
+          "rank": 915,
+          "sim": 0.0945
+        },
+        {
+          "word": "true",
+          "target": "false",
+          "register": "software",
+          "rank": 1,
+          "sim": 0.7421
+        },
+        {
+          "word": "client",
+          "target": "server",
+          "register": "software",
+          "rank": 8,
+          "sim": 0.3753
+        },
+        {
+          "word": "input",
+          "target": "output",
+          "register": "software",
+          "rank": 2,
+          "sim": 0.3718
+        },
+        {
+          "word": "start",
+          "target": "stop",
+          "register": "software",
+          "rank": 2,
+          "sim": 0.3672
+        },
+        {
+          "word": "day",
+          "target": "night",
+          "register": "narrative",
+          "rank": 79,
+          "sim": 0.3399
+        },
+        {
+          "word": "heaven",
+          "target": "earth",
+          "register": "narrative",
+          "rank": 111,
+          "sim": 0.324
+        },
+        {
+          "word": "sun",
+          "target": "moon",
+          "register": "narrative",
+          "rank": 358,
+          "sim": 0.1743
+        },
+        {
+          "word": "son",
+          "target": "daughter",
+          "register": "narrative",
+          "rank": 39,
+          "sim": 0.5143
+        },
+        {
+          "word": "father",
+          "target": "mother",
+          "register": "narrative",
+          "rank": 2,
+          "sim": 0.7001
+        },
+        {
+          "word": "gold",
+          "target": "silver",
+          "register": "narrative",
+          "rank": 83,
+          "sim": 0.3689
+        }
+      ]
+    },
+    "stage_b_metamorpha00": [
+      {
+        "src": "copper_flask",
+        "dst": "vessel",
+        "dom_compat": true,
+        "escape_risk": 0.0,
+        "polarity": "SAME_SIGN",
+        "verdict": "SAFE_ONE_WAY_SPECIALIZATION",
+        "safe_to_substitute": true
+      },
+      {
+        "src": "mild_heat",
+        "dst": "heat",
+        "dom_compat": true,
+        "escape_risk": 0.0,
+        "polarity": "SAME_SIGN",
+        "verdict": "SAFE_ONE_WAY_SPECIALIZATION",
+        "safe_to_substitute": true
+      },
+      {
+        "src": "vessel",
+        "dst": "copper_flask",
+        "dom_compat": true,
+        "escape_risk": 17.0,
+        "polarity": "SAME_SIGN",
+        "verdict": "MAGNITUDE_VARIANT",
+        "safe_to_substitute": false
+      },
+      {
+        "src": "warm",
+        "dst": "heat",
+        "dom_compat": true,
+        "escape_risk": 3.0,
+        "polarity": "SAME_SIGN",
+        "verdict": "MAGNITUDE_VARIANT",
+        "safe_to_substitute": false
+      },
+      {
+        "src": "heat",
+        "dst": "warm",
+        "dom_compat": true,
+        "escape_risk": 17.0,
+        "polarity": "SAME_SIGN",
+        "verdict": "MAGNITUDE_VARIANT",
+        "safe_to_substitute": false
+      },
+      {
+        "src": "heat",
+        "dst": "cool",
+        "dom_compat": true,
+        "escape_risk": 45.0,
+        "polarity": "OPPOSITE_SIGN",
+        "verdict": "OPERATIONAL_ANTONYM",
+        "safe_to_substitute": false
+      },
+      {
+        "src": "read",
+        "dst": "write",
+        "dom_compat": true,
+        "escape_risk": 8.0,
+        "polarity": "OPPOSITE_SIGN",
+        "verdict": "OPERATIONAL_ANTONYM",
+        "safe_to_substitute": false
+      },
+      {
+        "src": "open",
+        "dst": "close",
+        "dom_compat": true,
+        "escape_risk": 2.0,
+        "polarity": "OPPOSITE_SIGN",
+        "verdict": "OPERATIONAL_ANTONYM",
+        "safe_to_substitute": false
+      },
+      {
+        "src": "heat",
+        "dst": "temperature",
+        "dom_compat": false,
+        "escape_risk": Infinity,
+        "polarity": "INCOMPATIBLE",
+        "verdict": "DOMAIN_MISMATCH",
+        "safe_to_substitute": false
+      }
+    ],
+    "unsafe_antonym_hyponym_swaps_promoted": 0
+  },
+  "resources": {
+    "cpu_seconds": 37.375,
+    "cpu_core_hours": 0.010382,
+    "cap_core_hours": 0.045,
+    "peak_rss_gib": 0.1646,
+    "host_avail_ram_gib": 8.4079,
+    "tracemalloc_peak_heap_bytes": 97054001
+  }
+}

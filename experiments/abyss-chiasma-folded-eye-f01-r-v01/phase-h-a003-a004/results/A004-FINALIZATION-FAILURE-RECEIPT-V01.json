@@ -1,0 +1,10 @@
+{
+  "schema": "CHIASMA-F01R-A004-FINALIZATION-FAILURE-V01",
+  "campaign": "abyss-chiasma-folded-eye-f01-r-v01",
+  "attempt": "phase-h-a003-a004",
+  "observed_utc": "2026-12-17T04:19:46.424437+00:00",
+  "stage": "original runner final report assembly in finally/Write-Summary",
+  "failure": "PowerShell evaluated bare `false` entries in the summary hashtable as a command; final summary emission failed with `The term 'false' is not recognized as the name of a cmdlet, function, script file, or operable program.`",
+  "impact": "A004-PAIRED-ECONOMICS-V01.json was not emitted by the original runner. The append-only paired JSONL, child logs, guard journals, usage journal, and resource ledger survived. No timed child was relaunched for this repair.",
+  "repair": "This separate sealing script derives the summary only from persisted pair records. It does not modify Rust source or binaries and does not rerun parity or timing."
+}

@@ -1,0 +1,3040 @@
+{
+  "schema": "hm00-s4-summit-results-v02",
+  "config_sha256": "0a2fad76a5d8848ccf2c78a0180b8f60746ba61af297cb6e1754d4ffb5bbd1a2",
+  "dev_summary": {
+    "h0_cert_rate": 1.0,
+    "h0_mean_cost": 353.88,
+    "h0_noacq_mean_cost": 353.0
+  },
+  "eval_paired_summary": {
+    "H0": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 1.0,
+      "mean_env_cost": 333.22,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "diff_cert_vs_H0": 0.0,
+      "diff_cert_ci95_half": 0.0,
+      "diff_cost_vs_H0": 0.0,
+      "diff_cost_ci95_half": 0.0,
+      "pct_cost_saving_vs_H0": 0.0
+    },
+    "H0_noacq": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 1.0,
+      "mean_env_cost": 333.22,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "diff_cert_vs_H0": 0.0,
+      "diff_cert_ci95_half": 0.0,
+      "diff_cost_vs_H0": 0.0,
+      "diff_cost_ci95_half": 4.11,
+      "pct_cost_saving_vs_H0": 0.0
+    },
+    "H0_random": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 0.2568,
+      "mean_env_cost": 558.0,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        0.2461,
+        0.269,
+        0.2762,
+        0.2483
+      ],
+      "diff_cert_vs_H0": -0.7432,
+      "diff_cert_ci95_half": 0.0268,
+      "diff_cost_vs_H0": 224.78,
+      "diff_cost_ci95_half": 30.64,
+      "pct_cost_saving_vs_H0": -67.46
+    },
+    "H1": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 0.7477,
+      "mean_env_cost": 784.39,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        1.0,
+        1.0,
+        0.9896,
+        1.0
+      ],
+      "diff_cert_vs_H0": -0.2523,
+      "diff_cert_ci95_half": 0.0124,
+      "diff_cost_vs_H0": 451.17,
+      "diff_cost_ci95_half": 14.32,
+      "pct_cost_saving_vs_H0": -135.4
+    },
+    "H2": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 0.681,
+      "mean_env_cost": 828.52,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        0.93,
+        0.9199,
+        0.8086,
+        0.9129
+      ],
+      "diff_cert_vs_H0": -0.319,
+      "diff_cert_ci95_half": 0.0191,
+      "diff_cost_vs_H0": 495.3,
+      "diff_cost_ci95_half": 12.5,
+      "pct_cost_saving_vs_H0": -148.64
+    },
+    "H3": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 0.5127,
+      "mean_env_cost": 1078.68,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        0.6104,
+        0.6226,
+        0.7772,
+        0.6132
+      ],
+      "diff_cert_vs_H0": -0.4873,
+      "diff_cert_ci95_half": 0.0022,
+      "diff_cost_vs_H0": 745.46,
+      "diff_cost_ci95_half": 18.47,
+      "pct_cost_saving_vs_H0": -223.71
+    },
+    "H4-P": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 0.0,
+      "mean_env_cost": 421.33,
+      "mean_illegal_commits": 0.0,
+      "block_cert_rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff_cert_vs_H0": -1.0,
+      "diff_cert_ci95_half": 0.0,
+      "diff_cost_vs_H0": 88.11,
+      "diff_cost_ci95_half": 20.23,
+      "pct_cost_saving_vs_H0": -26.44
+    },
+    "H4-M": {
+      "n_lifetimes": 32,
+      "mean_certified_rate": 0.0003,
+      "mean_env_cost": 32.0,
+      "mean_illegal_commits": 10.656,
+      "block_cert_rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0013
+      ],
+      "diff_cert_vs_H0": -0.9997,
+      "diff_cert_ci95_half": 0.0006,
+      "diff_cost_vs_H0": -301.22,
+      "diff_cost_ci95_half": 20.23,
+      "pct_cost_saving_vs_H0": 90.4
+    }
+  },
+  "counterfactual_acquisition_roi_h0": {
+    "h0_with_acq_mean_cost": 333.22,
+    "h0_without_acq_mean_cost": 333.22,
+    "net_lifetime_saving": 0.0
+  },
+  "screening_h3_vs_h0": {
+    "cert_diff_pp": -48.73,
+    "cost_saving_pct": -223.71,
+    "h3_mean_illegal": 0.0,
+    "passed_exploratory_screen": false
+  },
+  "reverse_descent_diagnosis": [
+    "Instinct/Synapse: Dense Plastic CTM (T=4) underperformed simpler GRU H1 within CPU/horizon budget.",
+    "Positive Organ Contribution Confirmed: H0..H3 + AccountableEye/Grimoire substantially outperformed neural-only H4-P/H4-M."
+  ],
+  "train_ledger": [
+    {
+      "arm": "H1",
+      "seed": 101,
+      "lifetimes_trained": 80,
+      "transitions": 13629,
+      "cpu_s": 170.172,
+      "wall_s": 172.251,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 655,
+          "mean_cert": 0.2031,
+          "mean_cost": 518.5,
+          "mean_return": 1.66,
+          "cpu_s": 8.09
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1293,
+          "mean_cert": 0.2734,
+          "mean_cost": 510.5,
+          "mean_return": 3.918,
+          "cpu_s": 15.84
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1934,
+          "mean_cert": 0.2656,
+          "mean_cost": 526.5,
+          "mean_return": 3.513,
+          "cpu_s": 23.84
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2585,
+          "mean_cert": 0.3047,
+          "mean_cost": 530.0,
+          "mean_return": 4.82,
+          "cpu_s": 31.7
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3234,
+          "mean_cert": 0.2812,
+          "mean_cost": 510.5,
+          "mean_return": 4.235,
+          "cpu_s": 39.7
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 3856,
+          "mean_cert": 0.2812,
+          "mean_cost": 497.0,
+          "mean_return": 4.338,
+          "cpu_s": 47.7
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 4548,
+          "mean_cert": 0.3047,
+          "mean_cost": 553.5,
+          "mean_return": 4.57,
+          "cpu_s": 56.14
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 5136,
+          "mean_cert": 0.25,
+          "mean_cost": 443.0,
+          "mean_return": 3.825,
+          "cpu_s": 63.83
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 5738,
+          "mean_cert": 0.2266,
+          "mean_cost": 471.25,
+          "mean_return": 2.823,
+          "cpu_s": 71.81
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 6421,
+          "mean_cert": 0.25,
+          "mean_cost": 566.5,
+          "mean_return": 2.658,
+          "cpu_s": 80.38
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 7028,
+          "mean_cert": 0.2578,
+          "mean_cost": 482.5,
+          "mean_return": 3.685,
+          "cpu_s": 88.23
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 7798,
+          "mean_cert": 0.3203,
+          "mean_cost": 611.75,
+          "mean_return": 4.595,
+          "cpu_s": 97.95
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 8523,
+          "mean_cert": 0.3438,
+          "mean_cost": 604.0,
+          "mean_return": 5.278,
+          "cpu_s": 107.02
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 9251,
+          "mean_cert": 0.3359,
+          "mean_cost": 599.5,
+          "mean_return": 5.125,
+          "cpu_s": 115.83
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 9934,
+          "mean_cert": 0.3281,
+          "mean_cost": 549.0,
+          "mean_return": 5.305,
+          "cpu_s": 124.5
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 10683,
+          "mean_cert": 0.4219,
+          "mean_cost": 601.5,
+          "mean_return": 7.808,
+          "cpu_s": 133.95
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 11349,
+          "mean_cert": 0.3906,
+          "mean_cost": 528.25,
+          "mean_return": 7.443,
+          "cpu_s": 142.23
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 12173,
+          "mean_cert": 0.4609,
+          "mean_cost": 652.0,
+          "mean_return": 8.515,
+          "cpu_s": 152.39
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 12833,
+          "mean_cert": 0.4453,
+          "mean_cost": 522.75,
+          "mean_return": 9.22,
+          "cpu_s": 160.66
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 13629,
+          "mean_cert": 0.4531,
+          "mean_cost": 635.75,
+          "mean_return": 8.375,
+          "cpu_s": 170.17
+        }
+      ]
+    },
+    {
+      "arm": "H1",
+      "seed": 202,
+      "lifetimes_trained": 80,
+      "transitions": 17239,
+      "cpu_s": 201.062,
+      "wall_s": 204.526,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 753,
+          "mean_cert": 0.2188,
+          "mean_cost": 597.75,
+          "mean_return": 1.515,
+          "cpu_s": 8.91
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1536,
+          "mean_cert": 0.2656,
+          "mean_cost": 629.0,
+          "mean_return": 2.57,
+          "cpu_s": 18.23
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2363,
+          "mean_cert": 0.4453,
+          "mean_cost": 674.5,
+          "mean_return": 7.988,
+          "cpu_s": 28.22
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 3174,
+          "mean_cert": 0.3359,
+          "mean_cost": 665.25,
+          "mean_return": 4.538,
+          "cpu_s": 37.78
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 4007,
+          "mean_cert": 0.3828,
+          "mean_cost": 691.5,
+          "mean_return": 5.788,
+          "cpu_s": 47.62
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4870,
+          "mean_cert": 0.4922,
+          "mean_cost": 715.75,
+          "mean_return": 9.148,
+          "cpu_s": 57.66
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 5695,
+          "mean_cert": 0.4609,
+          "mean_cost": 678.0,
+          "mean_return": 8.348,
+          "cpu_s": 67.27
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 6569,
+          "mean_cert": 0.4531,
+          "mean_cost": 722.25,
+          "mean_return": 7.753,
+          "cpu_s": 77.27
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 7331,
+          "mean_cert": 0.4141,
+          "mean_cost": 627.25,
+          "mean_return": 7.343,
+          "cpu_s": 86.3
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 8077,
+          "mean_cert": 0.3672,
+          "mean_cost": 609.25,
+          "mean_return": 6.093,
+          "cpu_s": 94.92
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 8983,
+          "mean_cert": 0.3984,
+          "mean_cost": 719.0,
+          "mean_return": 6.12,
+          "cpu_s": 105.5
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 9904,
+          "mean_cert": 0.3984,
+          "mean_cost": 771.25,
+          "mean_return": 5.728,
+          "cpu_s": 116.0
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 10937,
+          "mean_cert": 0.5156,
+          "mean_cost": 869.25,
+          "mean_return": 8.71,
+          "cpu_s": 127.16
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 11832,
+          "mean_cert": 0.5391,
+          "mean_cost": 754.0,
+          "mean_return": 10.313,
+          "cpu_s": 137.5
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 12726,
+          "mean_cert": 0.4844,
+          "mean_cost": 738.25,
+          "mean_return": 8.598,
+          "cpu_s": 147.95
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 13636,
+          "mean_cert": 0.5312,
+          "mean_cost": 762.5,
+          "mean_return": 9.858,
+          "cpu_s": 158.73
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 14541,
+          "mean_cert": 0.4688,
+          "mean_cost": 760.75,
+          "mean_return": 7.99,
+          "cpu_s": 169.53
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 15483,
+          "mean_cert": 0.5938,
+          "mean_cost": 797.75,
+          "mean_return": 11.58,
+          "cpu_s": 180.16
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 16335,
+          "mean_cert": 0.6016,
+          "mean_cost": 703.25,
+          "mean_return": 12.57,
+          "cpu_s": 190.17
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 17239,
+          "mean_cert": 0.5469,
+          "mean_cost": 741.0,
+          "mean_return": 10.603,
+          "cpu_s": 201.06
+        }
+      ]
+    },
+    {
+      "arm": "H1",
+      "seed": 303,
+      "lifetimes_trained": 80,
+      "transitions": 15105,
+      "cpu_s": 183.094,
+      "wall_s": 187.889,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 716,
+          "mean_cert": 0.2266,
+          "mean_cost": 580.75,
+          "mean_return": 1.928,
+          "cpu_s": 9.19
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1404,
+          "mean_cert": 0.3125,
+          "mean_cost": 546.75,
+          "mean_return": 4.883,
+          "cpu_s": 17.55
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2159,
+          "mean_cert": 0.3203,
+          "mean_cost": 607.75,
+          "mean_return": 4.568,
+          "cpu_s": 26.66
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2951,
+          "mean_cert": 0.3906,
+          "mean_cost": 645.25,
+          "mean_return": 6.425,
+          "cpu_s": 36.22
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3667,
+          "mean_cert": 0.3516,
+          "mean_cost": 601.25,
+          "mean_return": 5.608,
+          "cpu_s": 45.06
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4477,
+          "mean_cert": 0.4453,
+          "mean_cost": 684.25,
+          "mean_return": 7.89,
+          "cpu_s": 55.17
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 5271,
+          "mean_cert": 0.3828,
+          "mean_cost": 644.75,
+          "mean_return": 6.345,
+          "cpu_s": 64.83
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 6095,
+          "mean_cert": 0.4062,
+          "mean_cost": 697.25,
+          "mean_return": 6.558,
+          "cpu_s": 74.75
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 6872,
+          "mean_cert": 0.3594,
+          "mean_cost": 643.25,
+          "mean_return": 5.603,
+          "cpu_s": 84.11
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 7640,
+          "mean_cert": 0.4219,
+          "mean_cost": 660.25,
+          "mean_return": 7.385,
+          "cpu_s": 93.25
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 8383,
+          "mean_cert": 0.3906,
+          "mean_cost": 611.5,
+          "mean_return": 6.78,
+          "cpu_s": 102.17
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 9199,
+          "mean_cert": 0.5625,
+          "mean_cost": 691.25,
+          "mean_return": 11.505,
+          "cpu_s": 111.69
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 9983,
+          "mean_cert": 0.4766,
+          "mean_cost": 658.25,
+          "mean_return": 8.973,
+          "cpu_s": 121.02
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 10669,
+          "mean_cert": 0.3906,
+          "mean_cost": 568.25,
+          "mean_return": 7.153,
+          "cpu_s": 129.22
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 11410,
+          "mean_cert": 0.4297,
+          "mean_cost": 634.75,
+          "mean_return": 7.708,
+          "cpu_s": 138.12
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 12142,
+          "mean_cert": 0.5703,
+          "mean_cost": 592.5,
+          "mean_return": 12.508,
+          "cpu_s": 147.03
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 12862,
+          "mean_cert": 0.4766,
+          "mean_cost": 604.0,
+          "mean_return": 9.408,
+          "cpu_s": 155.7
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 13606,
+          "mean_cert": 0.4219,
+          "mean_cost": 623.5,
+          "mean_return": 7.515,
+          "cpu_s": 164.55
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 14313,
+          "mean_cert": 0.5234,
+          "mean_cost": 588.0,
+          "mean_return": 11.135,
+          "cpu_s": 173.19
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 15105,
+          "mean_cert": 0.4688,
+          "mean_cost": 649.25,
+          "mean_return": 8.773,
+          "cpu_s": 183.08
+        }
+      ]
+    },
+    {
+      "arm": "H2",
+      "seed": 101,
+      "lifetimes_trained": 80,
+      "transitions": 13731,
+      "cpu_s": 177.438,
+      "wall_s": 182.253,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 690,
+          "mean_cert": 0.2969,
+          "mean_cost": 545.5,
+          "mean_return": 4.365,
+          "cpu_s": 9.0
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1444,
+          "mean_cert": 0.2891,
+          "mean_cost": 592.0,
+          "mean_return": 3.72,
+          "cpu_s": 18.38
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2123,
+          "mean_cert": 0.25,
+          "mean_cost": 532.5,
+          "mean_return": 3.058,
+          "cpu_s": 27.28
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2710,
+          "mean_cert": 0.2031,
+          "mean_cost": 437.5,
+          "mean_return": 2.403,
+          "cpu_s": 35.16
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3318,
+          "mean_cert": 0.2188,
+          "mean_cost": 477.0,
+          "mean_return": 2.505,
+          "cpu_s": 43.03
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 3864,
+          "mean_cert": 0.2344,
+          "mean_cost": 412.0,
+          "mean_return": 3.663,
+          "cpu_s": 50.27
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 4464,
+          "mean_cert": 0.3906,
+          "mean_cost": 466.0,
+          "mean_return": 8.048,
+          "cpu_s": 58.25
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 5168,
+          "mean_cert": 0.3047,
+          "mean_cost": 542.0,
+          "mean_return": 4.625,
+          "cpu_s": 67.27
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 5768,
+          "mean_cert": 0.2422,
+          "mean_cost": 462.25,
+          "mean_return": 3.368,
+          "cpu_s": 75.17
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 6423,
+          "mean_cert": 0.25,
+          "mean_cost": 524.5,
+          "mean_return": 3.073,
+          "cpu_s": 83.59
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 7137,
+          "mean_cert": 0.3125,
+          "mean_cost": 594.0,
+          "mean_return": 4.415,
+          "cpu_s": 92.73
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 7893,
+          "mean_cert": 0.3672,
+          "mean_cost": 630.0,
+          "mean_return": 5.863,
+          "cpu_s": 102.39
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 8628,
+          "mean_cert": 0.4219,
+          "mean_cost": 599.75,
+          "mean_return": 7.828,
+          "cpu_s": 111.61
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 9322,
+          "mean_cert": 0.4219,
+          "mean_cost": 569.5,
+          "mean_return": 8.04,
+          "cpu_s": 120.56
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 10086,
+          "mean_cert": 0.5078,
+          "mean_cost": 623.25,
+          "mean_return": 10.288,
+          "cpu_s": 130.08
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 10809,
+          "mean_cert": 0.3984,
+          "mean_cost": 589.5,
+          "mean_return": 7.13,
+          "cpu_s": 139.47
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 11539,
+          "mean_cert": 0.4688,
+          "mean_cost": 604.25,
+          "mean_return": 9.233,
+          "cpu_s": 148.92
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 12260,
+          "mean_cert": 0.4531,
+          "mean_cost": 621.0,
+          "mean_return": 8.588,
+          "cpu_s": 158.23
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 12986,
+          "mean_cert": 0.5391,
+          "mean_cost": 600.5,
+          "mean_return": 11.478,
+          "cpu_s": 167.94
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 13731,
+          "mean_cert": 0.4922,
+          "mean_cost": 614.25,
+          "mean_return": 9.828,
+          "cpu_s": 177.44
+        }
+      ]
+    },
+    {
+      "arm": "H2",
+      "seed": 202,
+      "lifetimes_trained": 80,
+      "transitions": 15047,
+      "cpu_s": 199.797,
+      "wall_s": 202.143,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 637,
+          "mean_cert": 0.2344,
+          "mean_cost": 495.75,
+          "mean_return": 2.91,
+          "cpu_s": 8.47
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1367,
+          "mean_cert": 0.3047,
+          "mean_cost": 583.75,
+          "mean_return": 4.355,
+          "cpu_s": 18.03
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2093,
+          "mean_cert": 0.2734,
+          "mean_cost": 597.75,
+          "mean_return": 3.125,
+          "cpu_s": 27.58
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2844,
+          "mean_cert": 0.3281,
+          "mean_cost": 605.75,
+          "mean_return": 4.803,
+          "cpu_s": 37.19
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3666,
+          "mean_cert": 0.2969,
+          "mean_cost": 644.25,
+          "mean_return": 3.548,
+          "cpu_s": 48.62
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4338,
+          "mean_cert": 0.3203,
+          "mean_cost": 531.0,
+          "mean_return": 5.303,
+          "cpu_s": 58.39
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 5016,
+          "mean_cert": 0.2734,
+          "mean_cost": 530.75,
+          "mean_return": 3.795,
+          "cpu_s": 67.61
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 5685,
+          "mean_cert": 0.3047,
+          "mean_cost": 535.5,
+          "mean_return": 4.77,
+          "cpu_s": 77.2
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 6464,
+          "mean_cert": 0.4531,
+          "mean_cost": 617.25,
+          "mean_return": 8.785,
+          "cpu_s": 87.59
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 7240,
+          "mean_cert": 0.4609,
+          "mean_cost": 629.0,
+          "mean_return": 8.898,
+          "cpu_s": 97.67
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 8016,
+          "mean_cert": 0.5078,
+          "mean_cost": 616.0,
+          "mean_return": 10.658,
+          "cpu_s": 107.72
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 8788,
+          "mean_cert": 0.5547,
+          "mean_cost": 610.75,
+          "mean_return": 12.113,
+          "cpu_s": 117.86
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 9531,
+          "mean_cert": 0.4766,
+          "mean_cost": 598.0,
+          "mean_return": 9.66,
+          "cpu_s": 127.5
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 10315,
+          "mean_cert": 0.5547,
+          "mean_cost": 631.0,
+          "mean_return": 11.925,
+          "cpu_s": 137.59
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 11097,
+          "mean_cert": 0.5547,
+          "mean_cost": 607.5,
+          "mean_return": 12.088,
+          "cpu_s": 147.98
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 11880,
+          "mean_cert": 0.5391,
+          "mean_cost": 603.5,
+          "mean_return": 11.585,
+          "cpu_s": 158.33
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 12615,
+          "mean_cert": 0.5234,
+          "mean_cost": 600.25,
+          "mean_return": 11.155,
+          "cpu_s": 168.12
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 13415,
+          "mean_cert": 0.6016,
+          "mean_cost": 645.0,
+          "mean_return": 13.288,
+          "cpu_s": 178.69
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 14245,
+          "mean_cert": 0.6875,
+          "mean_cost": 658.75,
+          "mean_return": 15.91,
+          "cpu_s": 189.55
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 15047,
+          "mean_cert": 0.6562,
+          "mean_cost": 656.75,
+          "mean_return": 14.838,
+          "cpu_s": 199.8
+        }
+      ]
+    },
+    {
+      "arm": "H2",
+      "seed": 303,
+      "lifetimes_trained": 80,
+      "transitions": 16450,
+      "cpu_s": 206.844,
+      "wall_s": 209.014,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 700,
+          "mean_cert": 0.2188,
+          "mean_cost": 569.25,
+          "mean_return": 1.778,
+          "cpu_s": 8.84
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1512,
+          "mean_cert": 0.3047,
+          "mean_cost": 661.0,
+          "mean_return": 3.575,
+          "cpu_s": 19.06
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2314,
+          "mean_cert": 0.3672,
+          "mean_cost": 634.25,
+          "mean_return": 5.858,
+          "cpu_s": 29.16
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 3067,
+          "mean_cert": 0.3516,
+          "mean_cost": 615.25,
+          "mean_return": 5.48,
+          "cpu_s": 38.91
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3799,
+          "mean_cert": 0.2656,
+          "mean_cost": 599.0,
+          "mean_return": 2.943,
+          "cpu_s": 48.22
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4566,
+          "mean_cert": 0.3438,
+          "mean_cost": 615.5,
+          "mean_return": 5.168,
+          "cpu_s": 58.03
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 5408,
+          "mean_cert": 0.375,
+          "mean_cost": 696.0,
+          "mean_return": 5.6,
+          "cpu_s": 68.45
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 6208,
+          "mean_cert": 0.375,
+          "mean_cost": 667.25,
+          "mean_return": 5.795,
+          "cpu_s": 78.53
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 7047,
+          "mean_cert": 0.3594,
+          "mean_cost": 665.75,
+          "mean_return": 5.268,
+          "cpu_s": 89.2
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 7931,
+          "mean_cert": 0.3281,
+          "mean_cost": 727.75,
+          "mean_return": 3.763,
+          "cpu_s": 100.28
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 8774,
+          "mean_cert": 0.3906,
+          "mean_cost": 711.5,
+          "mean_return": 5.86,
+          "cpu_s": 110.94
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 9637,
+          "mean_cert": 0.4219,
+          "mean_cost": 710.0,
+          "mean_return": 6.918,
+          "cpu_s": 121.88
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 10499,
+          "mean_cert": 0.4062,
+          "mean_cost": 722.75,
+          "mean_return": 6.223,
+          "cpu_s": 132.73
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 11274,
+          "mean_cert": 0.4375,
+          "mean_cost": 641.25,
+          "mean_return": 7.988,
+          "cpu_s": 142.52
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 12161,
+          "mean_cert": 0.4297,
+          "mean_cost": 736.5,
+          "mean_return": 6.84,
+          "cpu_s": 153.58
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 13085,
+          "mean_cert": 0.5156,
+          "mean_cost": 762.0,
+          "mean_return": 9.385,
+          "cpu_s": 164.84
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 13992,
+          "mean_cert": 0.5625,
+          "mean_cost": 755.25,
+          "mean_return": 10.96,
+          "cpu_s": 176.16
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 14819,
+          "mean_cert": 0.5312,
+          "mean_cost": 681.0,
+          "mean_return": 10.603,
+          "cpu_s": 186.38
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 15611,
+          "mean_cert": 0.5312,
+          "mean_cost": 662.25,
+          "mean_return": 10.848,
+          "cpu_s": 196.34
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 16450,
+          "mean_cert": 0.5625,
+          "mean_cost": 688.5,
+          "mean_return": 11.55,
+          "cpu_s": 206.84
+        }
+      ]
+    },
+    {
+      "arm": "H3",
+      "seed": 101,
+      "lifetimes_trained": 80,
+      "transitions": 14819,
+      "cpu_s": 576.484,
+      "wall_s": 585.583,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 660,
+          "mean_cert": 0.2109,
+          "mean_cost": 509.25,
+          "mean_return": 1.925,
+          "cpu_s": 25.88
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1331,
+          "mean_cert": 0.2656,
+          "mean_cost": 551.75,
+          "mean_return": 3.313,
+          "cpu_s": 51.98
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1949,
+          "mean_cert": 0.25,
+          "mean_cost": 516.75,
+          "mean_return": 3.015,
+          "cpu_s": 76.45
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2587,
+          "mean_cert": 0.3125,
+          "mean_cost": 514.75,
+          "mean_return": 5.068,
+          "cpu_s": 101.59
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3287,
+          "mean_cert": 0.2656,
+          "mean_cost": 569.25,
+          "mean_return": 3.075,
+          "cpu_s": 128.77
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4099,
+          "mean_cert": 0.3828,
+          "mean_cost": 655.25,
+          "mean_return": 5.98,
+          "cpu_s": 159.77
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 4780,
+          "mean_cert": 0.3359,
+          "mean_cost": 557.5,
+          "mean_return": 5.413,
+          "cpu_s": 186.14
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 5446,
+          "mean_cert": 0.2812,
+          "mean_cost": 543.0,
+          "mean_return": 3.86,
+          "cpu_s": 212.08
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 6076,
+          "mean_cert": 0.2188,
+          "mean_cost": 516.25,
+          "mean_return": 2.113,
+          "cpu_s": 236.86
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 6832,
+          "mean_cert": 0.2969,
+          "mean_cost": 616.5,
+          "mean_return": 3.675,
+          "cpu_s": 268.06
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 7624,
+          "mean_cert": 0.3047,
+          "mean_cost": 627.5,
+          "mean_return": 3.895,
+          "cpu_s": 300.09
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 8387,
+          "mean_cert": 0.2891,
+          "mean_cost": 602.75,
+          "mean_return": 3.65,
+          "cpu_s": 330.14
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 9173,
+          "mean_cert": 0.2812,
+          "mean_cost": 616.0,
+          "mean_return": 3.207,
+          "cpu_s": 360.31
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 9974,
+          "mean_cert": 0.3281,
+          "mean_cost": 646.25,
+          "mean_return": 4.488,
+          "cpu_s": 390.89
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 10734,
+          "mean_cert": 0.3906,
+          "mean_cost": 620.0,
+          "mean_return": 6.608,
+          "cpu_s": 420.23
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 11532,
+          "mean_cert": 0.4531,
+          "mean_cost": 654.0,
+          "mean_return": 8.285,
+          "cpu_s": 450.59
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 12315,
+          "mean_cert": 0.2812,
+          "mean_cost": 645.0,
+          "mean_return": 2.983,
+          "cpu_s": 480.52
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 13133,
+          "mean_cert": 0.3906,
+          "mean_cost": 662.5,
+          "mean_return": 6.2,
+          "cpu_s": 511.92
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 13905,
+          "mean_cert": 0.4219,
+          "mean_cost": 631.75,
+          "mean_return": 7.52,
+          "cpu_s": 542.06
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 14819,
+          "mean_cert": 0.4609,
+          "mean_cost": 738.0,
+          "mean_return": 7.773,
+          "cpu_s": 576.48
+        }
+      ]
+    },
+    {
+      "arm": "H3",
+      "seed": 202,
+      "lifetimes_trained": 80,
+      "transitions": 15180,
+      "cpu_s": 574.906,
+      "wall_s": 582.691,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 699,
+          "mean_cert": 0.2422,
+          "mean_cost": 559.0,
+          "mean_return": 2.58,
+          "cpu_s": 26.86
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1463,
+          "mean_cert": 0.1484,
+          "mean_cost": 604.75,
+          "mean_return": -0.833,
+          "cpu_s": 55.86
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2057,
+          "mean_cert": 0.2188,
+          "mean_cost": 455.25,
+          "mean_return": 2.71,
+          "cpu_s": 79.36
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2732,
+          "mean_cert": 0.2578,
+          "mean_cost": 550.5,
+          "mean_return": 3.088,
+          "cpu_s": 105.3
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3395,
+          "mean_cert": 0.2188,
+          "mean_cost": 536.25,
+          "mean_return": 2.058,
+          "cpu_s": 130.42
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4180,
+          "mean_cert": 0.2891,
+          "mean_cost": 641.25,
+          "mean_return": 3.273,
+          "cpu_s": 160.66
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 4969,
+          "mean_cert": 0.375,
+          "mean_cost": 651.5,
+          "mean_return": 5.975,
+          "cpu_s": 191.11
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 5738,
+          "mean_cert": 0.3047,
+          "mean_cost": 623.75,
+          "mean_return": 3.948,
+          "cpu_s": 221.02
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 6692,
+          "mean_cert": 0.4922,
+          "mean_cost": 787.5,
+          "mean_return": 8.493,
+          "cpu_s": 256.66
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 7494,
+          "mean_cert": 0.3438,
+          "mean_cost": 650.0,
+          "mean_return": 4.968,
+          "cpu_s": 283.55
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 8342,
+          "mean_cert": 0.3984,
+          "mean_cost": 707.0,
+          "mean_return": 6.355,
+          "cpu_s": 313.64
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 9141,
+          "mean_cert": 0.4219,
+          "mean_cost": 642.25,
+          "mean_return": 7.503,
+          "cpu_s": 344.27
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 9996,
+          "mean_cert": 0.4062,
+          "mean_cost": 723.75,
+          "mean_return": 6.268,
+          "cpu_s": 377.02
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 10719,
+          "mean_cert": 0.3359,
+          "mean_cost": 596.5,
+          "mean_return": 5.07,
+          "cpu_s": 404.78
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 11446,
+          "mean_cert": 0.3047,
+          "mean_cost": 596.75,
+          "mean_return": 4.15,
+          "cpu_s": 432.86
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 12234,
+          "mean_cert": 0.3906,
+          "mean_cost": 642.75,
+          "mean_return": 6.435,
+          "cpu_s": 463.28
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 12981,
+          "mean_cert": 0.4219,
+          "mean_cost": 630.0,
+          "mean_return": 7.585,
+          "cpu_s": 490.52
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 13753,
+          "mean_cert": 0.5,
+          "mean_cost": 671.75,
+          "mean_return": 9.698,
+          "cpu_s": 516.2
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 14475,
+          "mean_cert": 0.4062,
+          "mean_cost": 607.5,
+          "mean_return": 7.24,
+          "cpu_s": 544.7
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 15180,
+          "mean_cert": 0.3828,
+          "mean_cost": 581.0,
+          "mean_return": 6.805,
+          "cpu_s": 574.91
+        }
+      ]
+    },
+    {
+      "arm": "H3",
+      "seed": 303,
+      "lifetimes_trained": 80,
+      "transitions": 15572,
+      "cpu_s": 531.828,
+      "wall_s": 541.001,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 725,
+          "mean_cert": 0.3281,
+          "mean_cost": 586.5,
+          "mean_return": 5.04,
+          "cpu_s": 29.25
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1412,
+          "mean_cert": 0.25,
+          "mean_cost": 544.5,
+          "mean_return": 2.898,
+          "cpu_s": 57.55
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 2124,
+          "mean_cert": 0.3281,
+          "mean_cost": 560.0,
+          "mean_return": 5.245,
+          "cpu_s": 86.02
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2904,
+          "mean_cert": 0.3516,
+          "mean_cost": 642.5,
+          "mean_return": 5.308,
+          "cpu_s": 115.78
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3671,
+          "mean_cert": 0.3516,
+          "mean_cost": 627.75,
+          "mean_return": 5.363,
+          "cpu_s": 141.14
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 4510,
+          "mean_cert": 0.3906,
+          "mean_cost": 667.5,
+          "mean_return": 6.38,
+          "cpu_s": 168.81
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 5231,
+          "mean_cert": 0.3438,
+          "mean_cost": 588.25,
+          "mean_return": 5.465,
+          "cpu_s": 192.91
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 6027,
+          "mean_cert": 0.3359,
+          "mean_cost": 640.0,
+          "mean_return": 4.74,
+          "cpu_s": 218.95
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 6856,
+          "mean_cert": 0.4375,
+          "mean_cost": 672.75,
+          "mean_return": 7.638,
+          "cpu_s": 246.33
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 7618,
+          "mean_cert": 0.3594,
+          "mean_cost": 644.75,
+          "mean_return": 5.438,
+          "cpu_s": 271.53
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 8457,
+          "mean_cert": 0.3906,
+          "mean_cost": 698.0,
+          "mean_return": 5.958,
+          "cpu_s": 298.88
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 9242,
+          "mean_cert": 0.3906,
+          "mean_cost": 650.25,
+          "mean_return": 6.31,
+          "cpu_s": 324.66
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 10090,
+          "mean_cert": 0.5078,
+          "mean_cost": 694.75,
+          "mean_return": 9.65,
+          "cpu_s": 351.92
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 10865,
+          "mean_cert": 0.3672,
+          "mean_cost": 637.0,
+          "mean_return": 5.68,
+          "cpu_s": 377.0
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 11701,
+          "mean_cert": 0.3828,
+          "mean_cost": 693.0,
+          "mean_return": 5.655,
+          "cpu_s": 404.44
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 12527,
+          "mean_cert": 0.3594,
+          "mean_cost": 679.0,
+          "mean_return": 5.0,
+          "cpu_s": 431.62
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 13308,
+          "mean_cert": 0.3672,
+          "mean_cost": 655.0,
+          "mean_return": 5.558,
+          "cpu_s": 457.27
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 14109,
+          "mean_cert": 0.4688,
+          "mean_cost": 667.0,
+          "mean_return": 8.62,
+          "cpu_s": 483.28
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 14838,
+          "mean_cert": 0.4375,
+          "mean_cost": 600.5,
+          "mean_return": 8.28,
+          "cpu_s": 507.66
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 15572,
+          "mean_cert": 0.2812,
+          "mean_cost": 594.75,
+          "mean_return": 3.385,
+          "cpu_s": 531.83
+        }
+      ]
+    },
+    {
+      "arm": "H4-P",
+      "seed": 101,
+      "lifetimes_trained": 80,
+      "transitions": 14708,
+      "cpu_s": 125.922,
+      "wall_s": 127.413,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 585,
+          "mean_cert": 0.0391,
+          "mean_cost": 504.25,
+          "mean_return": -378.8,
+          "cpu_s": 5.14
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1169,
+          "mean_cert": 0.0859,
+          "mean_cost": 501.0,
+          "mean_return": -352.267,
+          "cpu_s": 10.25
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1759,
+          "mean_cert": 0.0625,
+          "mean_cost": 533.0,
+          "mean_return": -318.342,
+          "cpu_s": 15.45
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2361,
+          "mean_cert": 0.1094,
+          "mean_cost": 540.5,
+          "mean_return": -396.922,
+          "cpu_s": 20.83
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3002,
+          "mean_cert": 0.0469,
+          "mean_cost": 562.5,
+          "mean_return": -374.142,
+          "cpu_s": 26.28
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 3754,
+          "mean_cert": 0.0938,
+          "mean_cost": 671.0,
+          "mean_return": -363.722,
+          "cpu_s": 32.66
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 4452,
+          "mean_cert": 0.0938,
+          "mean_cost": 599.25,
+          "mean_return": -373.007,
+          "cpu_s": 38.72
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 5184,
+          "mean_cert": 0.1172,
+          "mean_cost": 655.5,
+          "mean_return": -347.82,
+          "cpu_s": 45.05
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 5867,
+          "mean_cert": 0.1094,
+          "mean_cost": 611.5,
+          "mean_return": -327.64,
+          "cpu_s": 50.89
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 6573,
+          "mean_cert": 0.0312,
+          "mean_cost": 637.75,
+          "mean_return": -365.402,
+          "cpu_s": 57.08
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 7285,
+          "mean_cert": 0.0859,
+          "mean_cost": 608.0,
+          "mean_return": -373.342,
+          "cpu_s": 63.39
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 8147,
+          "mean_cert": 0.0938,
+          "mean_cost": 742.75,
+          "mean_return": -364.467,
+          "cpu_s": 70.53
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 9033,
+          "mean_cert": 0.1016,
+          "mean_cost": 791.25,
+          "mean_return": -319.715,
+          "cpu_s": 77.91
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 9940,
+          "mean_cert": 0.0625,
+          "mean_cost": 793.25,
+          "mean_return": -355.977,
+          "cpu_s": 85.55
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 10787,
+          "mean_cert": 0.1094,
+          "mean_cost": 759.25,
+          "mean_return": -384.125,
+          "cpu_s": 92.64
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 11696,
+          "mean_cert": 0.1172,
+          "mean_cost": 837.75,
+          "mean_return": -364.655,
+          "cpu_s": 100.2
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 12470,
+          "mean_cert": 0.0547,
+          "mean_cost": 696.25,
+          "mean_return": -305.235,
+          "cpu_s": 106.72
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 13210,
+          "mean_cert": 0.0547,
+          "mean_cost": 647.0,
+          "mean_return": -429.745,
+          "cpu_s": 113.12
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 14034,
+          "mean_cert": 0.1094,
+          "mean_cost": 747.75,
+          "mean_return": -364.002,
+          "cpu_s": 120.08
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 14708,
+          "mean_cert": 0.0547,
+          "mean_cost": 591.75,
+          "mean_return": -359.192,
+          "cpu_s": 125.92
+        }
+      ]
+    },
+    {
+      "arm": "H4-P",
+      "seed": 202,
+      "lifetimes_trained": 80,
+      "transitions": 6661,
+      "cpu_s": 65.391,
+      "wall_s": 66.917,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 494,
+          "mean_cert": 0.0625,
+          "mean_cost": 426.5,
+          "mean_return": -372.267,
+          "cpu_s": 4.42
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1026,
+          "mean_cert": 0.0703,
+          "mean_cost": 465.75,
+          "mean_return": -357.41,
+          "cpu_s": 9.25
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1549,
+          "mean_cert": 0.0547,
+          "mean_cost": 448.5,
+          "mean_return": -347.735,
+          "cpu_s": 13.94
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2023,
+          "mean_cert": 0.0469,
+          "mean_cost": 411.5,
+          "mean_return": -352.617,
+          "cpu_s": 18.3
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 2428,
+          "mean_cert": 0.0469,
+          "mean_cost": 318.25,
+          "mean_return": -336.687,
+          "cpu_s": 22.19
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 2877,
+          "mean_cert": 0.0625,
+          "mean_cost": 371.25,
+          "mean_return": -346.717,
+          "cpu_s": 26.45
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 3227,
+          "mean_cert": 0.0391,
+          "mean_cost": 282.75,
+          "mean_return": -381.577,
+          "cpu_s": 29.8
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 3556,
+          "mean_cert": 0.0391,
+          "mean_cost": 261.5,
+          "mean_return": -381.365,
+          "cpu_s": 32.86
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 3877,
+          "mean_cert": 0.0469,
+          "mean_cost": 243.75,
+          "mean_return": -375.94,
+          "cpu_s": 36.0
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 4235,
+          "mean_cert": 0.0312,
+          "mean_cost": 282.25,
+          "mean_return": -316.825,
+          "cpu_s": 39.48
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 4517,
+          "mean_cert": 0.0625,
+          "mean_cost": 201.25,
+          "mean_return": -340.012,
+          "cpu_s": 42.28
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 4822,
+          "mean_cert": 0.0312,
+          "mean_cost": 224.5,
+          "mean_return": -301.245,
+          "cpu_s": 45.16
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 5134,
+          "mean_cert": 0.0156,
+          "mean_cost": 233.75,
+          "mean_return": -396.837,
+          "cpu_s": 48.23
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 5398,
+          "mean_cert": 0.0312,
+          "mean_cost": 169.25,
+          "mean_return": -325.692,
+          "cpu_s": 51.05
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 5662,
+          "mean_cert": 0.0156,
+          "mean_cost": 184.25,
+          "mean_return": -356.342,
+          "cpu_s": 53.94
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 5873,
+          "mean_cert": 0.0312,
+          "mean_cost": 126.25,
+          "mean_return": -340.262,
+          "cpu_s": 56.33
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 6087,
+          "mean_cert": 0.0078,
+          "mean_cost": 127.75,
+          "mean_return": -396.027,
+          "cpu_s": 58.67
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 6286,
+          "mean_cert": 0.0156,
+          "mean_cost": 108.25,
+          "mean_return": -405.582,
+          "cpu_s": 60.98
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 6460,
+          "mean_cert": 0.0156,
+          "mean_cost": 82.0,
+          "mean_return": -390.32,
+          "cpu_s": 63.0
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 6661,
+          "mean_cert": 0.0078,
+          "mean_cost": 114.0,
+          "mean_return": -375.89,
+          "cpu_s": 65.39
+        }
+      ]
+    },
+    {
+      "arm": "H4-P",
+      "seed": 303,
+      "lifetimes_trained": 80,
+      "transitions": 9609,
+      "cpu_s": 87.688,
+      "wall_s": 89.136,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 596,
+          "mean_cert": 0.0469,
+          "mean_cost": 528.25,
+          "mean_return": -383.79,
+          "cpu_s": 5.09
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1142,
+          "mean_cert": 0.0625,
+          "mean_cost": 481.5,
+          "mean_return": -327.827,
+          "cpu_s": 10.16
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1699,
+          "mean_cert": 0.0781,
+          "mean_cost": 479.0,
+          "mean_return": -307.297,
+          "cpu_s": 14.98
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2272,
+          "mean_cert": 0.0703,
+          "mean_cost": 504.25,
+          "mean_return": -347.807,
+          "cpu_s": 19.97
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 2855,
+          "mean_cert": 0.0859,
+          "mean_cost": 528.0,
+          "mean_return": -342.545,
+          "cpu_s": 25.09
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 3363,
+          "mean_cert": 0.1172,
+          "mean_cost": 447.5,
+          "mean_return": -345.732,
+          "cpu_s": 29.77
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 3854,
+          "mean_cert": 0.1016,
+          "mean_cost": 409.25,
+          "mean_return": -380.852,
+          "cpu_s": 34.11
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 4467,
+          "mean_cert": 0.0547,
+          "mean_cost": 544.5,
+          "mean_return": -303.705,
+          "cpu_s": 39.56
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 4959,
+          "mean_cert": 0.0312,
+          "mean_cost": 411.75,
+          "mean_return": -423.122,
+          "cpu_s": 43.98
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 5464,
+          "mean_cert": 0.0312,
+          "mean_cost": 427.25,
+          "mean_return": -363.275,
+          "cpu_s": 48.77
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 5962,
+          "mean_cert": 0.0312,
+          "mean_cost": 411.75,
+          "mean_return": -323.12,
+          "cpu_s": 53.2
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 6425,
+          "mean_cert": 0.0625,
+          "mean_cost": 387.75,
+          "mean_return": -421.88,
+          "cpu_s": 57.48
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 6882,
+          "mean_cert": 0.0938,
+          "mean_cost": 379.75,
+          "mean_return": -335.802,
+          "cpu_s": 61.72
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 7294,
+          "mean_cert": 0.0703,
+          "mean_cost": 338.5,
+          "mean_return": -371.135,
+          "cpu_s": 65.59
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 7749,
+          "mean_cert": 0.0469,
+          "mean_cost": 372.0,
+          "mean_return": -392.22,
+          "cpu_s": 69.86
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 8214,
+          "mean_cert": 0.0469,
+          "mean_cost": 382.0,
+          "mean_return": -362.322,
+          "cpu_s": 74.02
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 8533,
+          "mean_cert": 0.0156,
+          "mean_cost": 241.25,
+          "mean_return": -366.912,
+          "cpu_s": 77.28
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 8898,
+          "mean_cert": 0.0391,
+          "mean_cost": 300.25,
+          "mean_return": -361.757,
+          "cpu_s": 80.83
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 9236,
+          "mean_cert": 0.0312,
+          "mean_cost": 259.75,
+          "mean_return": -381.597,
+          "cpu_s": 84.11
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 9609,
+          "mean_cert": 0.0391,
+          "mean_cost": 294.75,
+          "mean_return": -321.697,
+          "cpu_s": 87.69
+        }
+      ]
+    },
+    {
+      "arm": "H4-M",
+      "seed": 101,
+      "lifetimes_trained": 80,
+      "transitions": 8631,
+      "cpu_s": 109.062,
+      "wall_s": 111.277,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 549,
+          "mean_cert": 0.0312,
+          "mean_cost": 468.0,
+          "mean_return": -408.695,
+          "cpu_s": 6.48
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1191,
+          "mean_cert": 0.0938,
+          "mean_cost": 563.0,
+          "mean_return": -377.64,
+          "cpu_s": 14.17
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1849,
+          "mean_cert": 0.0547,
+          "mean_cost": 578.25,
+          "mean_return": -449.047,
+          "cpu_s": 22.19
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2493,
+          "mean_cert": 0.0859,
+          "mean_cost": 561.75,
+          "mean_return": -327.887,
+          "cpu_s": 30.0
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 3055,
+          "mean_cert": 0.0312,
+          "mean_cost": 504.0,
+          "mean_return": -374.052,
+          "cpu_s": 36.8
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 3642,
+          "mean_cert": 0.0859,
+          "mean_cost": 523.5,
+          "mean_return": -352.497,
+          "cpu_s": 44.2
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 4146,
+          "mean_cert": 0.0781,
+          "mean_cost": 441.5,
+          "mean_return": -336.922,
+          "cpu_s": 50.45
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 4633,
+          "mean_cert": 0.0781,
+          "mean_cost": 419.0,
+          "mean_return": -296.7,
+          "cpu_s": 56.47
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 5046,
+          "mean_cert": 0.0391,
+          "mean_cost": 339.25,
+          "mean_return": -417.15,
+          "cpu_s": 61.8
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 5400,
+          "mean_cert": 0.0391,
+          "mean_cost": 298.0,
+          "mean_return": -401.73,
+          "cpu_s": 66.45
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 5729,
+          "mean_cert": 0.0312,
+          "mean_cost": 265.0,
+          "mean_return": -431.652,
+          "cpu_s": 70.81
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 6112,
+          "mean_cert": 0.0547,
+          "mean_cost": 326.0,
+          "mean_return": -426.51,
+          "cpu_s": 75.62
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 6457,
+          "mean_cert": 0.0391,
+          "mean_cost": 275.75,
+          "mean_return": -361.512,
+          "cpu_s": 80.17
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 6777,
+          "mean_cert": 0.0391,
+          "mean_cost": 247.5,
+          "mean_return": -446.225,
+          "cpu_s": 84.38
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 7146,
+          "mean_cert": 0.0547,
+          "mean_cost": 300.75,
+          "mean_return": -411.262,
+          "cpu_s": 89.19
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 7485,
+          "mean_cert": 0.0625,
+          "mean_cost": 276.75,
+          "mean_return": -415.77,
+          "cpu_s": 93.44
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 7786,
+          "mean_cert": 0.0312,
+          "mean_cost": 240.5,
+          "mean_return": -376.405,
+          "cpu_s": 97.42
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 8061,
+          "mean_cert": 0.0391,
+          "mean_cost": 204.25,
+          "mean_return": -375.792,
+          "cpu_s": 101.23
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 8357,
+          "mean_cert": 0.0078,
+          "mean_cost": 223.25,
+          "mean_return": -421.985,
+          "cpu_s": 105.23
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 8631,
+          "mean_cert": 0.0312,
+          "mean_cost": 209.0,
+          "mean_return": -351.092,
+          "cpu_s": 109.06
+        }
+      ]
+    },
+    {
+      "arm": "H4-M",
+      "seed": 202,
+      "lifetimes_trained": 80,
+      "transitions": 7942,
+      "cpu_s": 101.203,
+      "wall_s": 102.547,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 573,
+          "mean_cert": 0.0703,
+          "mean_cost": 496.25,
+          "mean_return": -352.722,
+          "cpu_s": 6.78
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1061,
+          "mean_cert": 0.0781,
+          "mean_cost": 427.75,
+          "mean_return": -331.78,
+          "cpu_s": 12.62
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1584,
+          "mean_cert": 0.0781,
+          "mean_cost": 454.5,
+          "mean_return": -357.05,
+          "cpu_s": 19.36
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 2093,
+          "mean_cert": 0.0547,
+          "mean_cost": 466.25,
+          "mean_return": -382.92,
+          "cpu_s": 25.5
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 2537,
+          "mean_cert": 0.0859,
+          "mean_cost": 391.75,
+          "mean_return": -341.175,
+          "cpu_s": 30.94
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 2983,
+          "mean_cert": 0.0625,
+          "mean_cost": 397.0,
+          "mean_return": -341.972,
+          "cpu_s": 36.48
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 3423,
+          "mean_cert": 0.0547,
+          "mean_cost": 394.75,
+          "mean_return": -432.202,
+          "cpu_s": 42.14
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 3798,
+          "mean_cert": 0.0469,
+          "mean_cost": 304.25,
+          "mean_return": -386.542,
+          "cpu_s": 46.91
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 4197,
+          "mean_cert": 0.0234,
+          "mean_cost": 350.75,
+          "mean_return": -332.762,
+          "cpu_s": 51.92
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 4648,
+          "mean_cert": 0.0547,
+          "mean_cost": 387.5,
+          "mean_return": -357.127,
+          "cpu_s": 57.61
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 5083,
+          "mean_cert": 0.1172,
+          "mean_cost": 360.0,
+          "mean_return": -359.852,
+          "cpu_s": 63.23
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 5507,
+          "mean_cert": 0.0625,
+          "mean_cost": 351.75,
+          "mean_return": -381.52,
+          "cpu_s": 68.67
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 5862,
+          "mean_cert": 0.0703,
+          "mean_cost": 286.5,
+          "mean_return": -355.617,
+          "cpu_s": 73.08
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 6196,
+          "mean_cert": 0.0156,
+          "mean_cost": 264.25,
+          "mean_return": -377.142,
+          "cpu_s": 77.53
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 6548,
+          "mean_cert": 0.0391,
+          "mean_cost": 282.25,
+          "mean_return": -366.572,
+          "cpu_s": 82.14
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 6841,
+          "mean_cert": 0.0547,
+          "mean_cost": 220.5,
+          "mean_return": -355.455,
+          "cpu_s": 86.06
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 7123,
+          "mean_cert": 0.0703,
+          "mean_cost": 223.0,
+          "mean_return": -384.982,
+          "cpu_s": 89.92
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 7417,
+          "mean_cert": 0.0469,
+          "mean_cost": 216.0,
+          "mean_return": -350.66,
+          "cpu_s": 93.83
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 7693,
+          "mean_cert": 0.0391,
+          "mean_cost": 212.75,
+          "mean_return": -345.877,
+          "cpu_s": 97.66
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 7942,
+          "mean_cert": 0.0312,
+          "mean_cost": 175.0,
+          "mean_return": -380.75,
+          "cpu_s": 101.2
+        }
+      ]
+    },
+    {
+      "arm": "H4-M",
+      "seed": 303,
+      "lifetimes_trained": 80,
+      "transitions": 8050,
+      "cpu_s": 101.391,
+      "wall_s": 103.685,
+      "censored_reason": null,
+      "curve": [
+        {
+          "update": 0,
+          "lifetimes": 4,
+          "transitions": 478,
+          "mean_cert": 0.0703,
+          "mean_cost": 404.75,
+          "mean_return": -371.802,
+          "cpu_s": 5.91
+        },
+        {
+          "update": 1,
+          "lifetimes": 8,
+          "transitions": 1007,
+          "mean_cert": 0.1172,
+          "mean_cost": 470.0,
+          "mean_return": -375.952,
+          "cpu_s": 12.16
+        },
+        {
+          "update": 2,
+          "lifetimes": 12,
+          "transitions": 1511,
+          "mean_cert": 0.0625,
+          "mean_cost": 440.75,
+          "mean_return": -332.415,
+          "cpu_s": 18.2
+        },
+        {
+          "update": 3,
+          "lifetimes": 16,
+          "transitions": 1966,
+          "mean_cert": 0.0547,
+          "mean_cost": 380.25,
+          "mean_return": -402.065,
+          "cpu_s": 23.69
+        },
+        {
+          "update": 4,
+          "lifetimes": 20,
+          "transitions": 2444,
+          "mean_cert": 0.0625,
+          "mean_cost": 408.0,
+          "mean_return": -342.08,
+          "cpu_s": 29.55
+        },
+        {
+          "update": 5,
+          "lifetimes": 24,
+          "transitions": 2891,
+          "mean_cert": 0.0703,
+          "mean_cost": 358.75,
+          "mean_return": -341.34,
+          "cpu_s": 34.91
+        },
+        {
+          "update": 6,
+          "lifetimes": 28,
+          "transitions": 3294,
+          "mean_cert": 0.0547,
+          "mean_cost": 336.5,
+          "mean_return": -366.62,
+          "cpu_s": 40.0
+        },
+        {
+          "update": 7,
+          "lifetimes": 32,
+          "transitions": 3710,
+          "mean_cert": 0.0312,
+          "mean_cost": 342.0,
+          "mean_return": -387.425,
+          "cpu_s": 45.19
+        },
+        {
+          "update": 8,
+          "lifetimes": 36,
+          "transitions": 4125,
+          "mean_cert": 0.0391,
+          "mean_cost": 348.25,
+          "mean_return": -372.235,
+          "cpu_s": 50.31
+        },
+        {
+          "update": 9,
+          "lifetimes": 40,
+          "transitions": 4543,
+          "mean_cert": 0.0312,
+          "mean_cost": 355.75,
+          "mean_return": -352.56,
+          "cpu_s": 55.67
+        },
+        {
+          "update": 10,
+          "lifetimes": 44,
+          "transitions": 4904,
+          "mean_cert": 0.0469,
+          "mean_cost": 286.25,
+          "mean_return": -336.362,
+          "cpu_s": 60.33
+        },
+        {
+          "update": 11,
+          "lifetimes": 48,
+          "transitions": 5233,
+          "mean_cert": 0.0078,
+          "mean_cost": 255.25,
+          "mean_return": -372.305,
+          "cpu_s": 64.72
+        },
+        {
+          "update": 12,
+          "lifetimes": 52,
+          "transitions": 5628,
+          "mean_cert": 0.0625,
+          "mean_cost": 326.25,
+          "mean_return": -331.27,
+          "cpu_s": 69.72
+        },
+        {
+          "update": 13,
+          "lifetimes": 56,
+          "transitions": 6015,
+          "mean_cert": 0.0469,
+          "mean_cost": 314.75,
+          "mean_return": -371.647,
+          "cpu_s": 74.75
+        },
+        {
+          "update": 14,
+          "lifetimes": 60,
+          "transitions": 6325,
+          "mean_cert": 0.0234,
+          "mean_cost": 233.75,
+          "mean_return": -386.587,
+          "cpu_s": 78.8
+        },
+        {
+          "update": 15,
+          "lifetimes": 64,
+          "transitions": 6635,
+          "mean_cert": 0.0156,
+          "mean_cost": 234.25,
+          "mean_return": -416.842,
+          "cpu_s": 83.0
+        },
+        {
+          "update": 16,
+          "lifetimes": 68,
+          "transitions": 6996,
+          "mean_cert": 0.0625,
+          "mean_cost": 281.0,
+          "mean_return": -365.81,
+          "cpu_s": 87.59
+        },
+        {
+          "update": 17,
+          "lifetimes": 72,
+          "transitions": 7311,
+          "mean_cert": 0.0312,
+          "mean_cost": 245.0,
+          "mean_return": -401.45,
+          "cpu_s": 91.75
+        },
+        {
+          "update": 18,
+          "lifetimes": 76,
+          "transitions": 7675,
+          "mean_cert": 0.0547,
+          "mean_cost": 286.5,
+          "mean_return": -351.115,
+          "cpu_s": 96.62
+        },
+        {
+          "update": 19,
+          "lifetimes": 80,
+          "transitions": 8050,
+          "mean_cert": 0.0312,
+          "mean_cost": 307.75,
+          "mean_return": -352.08,
+          "cpu_s": 101.39
+        }
+      ]
+    }
+  ],
+  "resource_ledger": {
+    "s3_cpu_s": 63.938,
+    "s4_a001_halted_cpu_s": 3619.891,
+    "s4_a002_train_cpu_s": 3412.28,
+    "s4_a002_eval_cpu_s": 461.8,
+    "s4_a002_total_cpu_s": 3897.97,
+    "combined_aggregate_cpu_s": 7581.8,
+    "aggregate_envelope_cap_cpu_s": 34200.0,
+    "s4_a002_total_wall_s": 3963.17,
+    "peak_python_traced_mb": 65.41
+  }
+}

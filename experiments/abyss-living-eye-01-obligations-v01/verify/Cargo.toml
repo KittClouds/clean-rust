@@ -1,0 +1,20 @@
+[package]
+name = "le-obligations-verify"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+orig = { package = "abyss-living-eye-01", path = "../../abyss-living-eye-01-v01" }
+fixed = { package = "abyss-living-eye-01-corrected", path = "../corrected", default-features = false }
+afe = { package = "abyss-aperture-forge-01-afe01", path = "../../abyss-aperture-forge-01-afe01-v01" }
+serde_json = "1.0.140"
+sha2 = "0.10.8"
+
+[features]
+roundtrip = ["fixed/roundtrip"]
+
+[profile.release]
+opt-level = 3

@@ -143,7 +143,21 @@ impl PhoenixShell {
                             .text_xs()
                             .text_color(rgb(0x72d6b3))
                             .truncate()
-                            .child(phase.headline()),
+                            .when(phase == Phase::Failed, |label| {
+                                label.child(
+                                    Button::new("reader-failure-details")
+                                        .label(phase.headline())
+                                        .ghost()
+                                        .small()
+                                        .tooltip("Open the actual playback error")
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.show_reader_sidebar(true, cx);
+                                        })),
+                                )
+                            })
+                            .when(phase != Phase::Failed, |label| {
+                                label.child(phase.headline())
+                            }),
                     ),
             )
             .child(

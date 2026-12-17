@@ -1,0 +1,45 @@
+{
+  "contract_declared_actions": 8,
+  "phase_d_executed_actions": 5,
+  "crosswalk": [
+    {
+      "phase_d_idx": 0,
+      "wm01d_exec": "A0_Zero",
+      "wm01dr_canonical": "DR-A0_StopFrozen",
+      "acq_rules": "none"
+    },
+    {
+      "phase_d_idx": 1,
+      "wm01d_exec": "A1_Exact",
+      "wm01dr_canonical": "DR-A1_ExactSelfSurface",
+      "acq_rules": "AQ0"
+    },
+    {
+      "phase_d_idx": 2,
+      "wm01d_exec": "A2_ExactAlias",
+      "wm01dr_canonical": "DR-A2_NarrowAlias",
+      "acq_rules": "AQ0+AQ2"
+    },
+    {
+      "phase_d_idx": 3,
+      "wm01d_exec": "A3_DD4",
+      "wm01dr_canonical": "DR-A3_DD4ExactNarrow",
+      "acq_rules": "AQ0+AQ2+AQ7"
+    },
+    {
+      "phase_d_idx": 4,
+      "wm01d_exec": "A4_DD3_ALL",
+      "wm01dr_canonical": "DR-A4_FullExactScan",
+      "acq_rules": "ALL (AQ0..AQ7)"
+    },
+    {
+      "wm01dr_new": "DR-A5_BoundedDisagreementChecked",
+      "acq_rules": "AQ0+AQ2+AQ7 + EI3 disagreement + clip_B"
+    },
+    {
+      "wm01dr_new": "DR-A6_TwoStepScoutThenProbe",
+      "acq_rules": "DR-A1/DR-A3 cheap scout -> selective expand iff ambiguous & no STOP_CERTIFIED"
+    }
+  ],
+  "cost_decomposition_rule": "Separate one-time doc-level INIT cost (index/edge construction) from marginal per-candidate READ/POST cost"
+}

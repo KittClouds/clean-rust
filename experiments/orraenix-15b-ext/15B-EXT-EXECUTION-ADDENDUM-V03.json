@@ -1,0 +1,13 @@
+{
+  "schema_version": "15B-EXT-EXECUTION-ADDENDUM-v3",
+  "parent": "15B-EXT-EXECUTION-ADDENDUM-V02.json",
+  "created_before_full_candidate_fitting_and_benchmark_scoring": true,
+  "attempt": "15B-ext-eval-a001",
+  "change": "Arc-Hybrid fit reduced from three passes to one complete deterministic pass over all pinned projective EWT+GUM train sentences.",
+  "reason": "The locked 20-sentence implementation smoke required 0.125 process CPU seconds for one pass; extrapolation places three full passes near or beyond the 360-second combined 15B-ext cap before evaluation. One pass preserves full TRAIN population and leaves bounded CPU for held-out scoring.",
+  "training": {"epochs": 1, "shuffle": "none", "seed": 1503, "dev_checkpoint_selection": false, "training_cpu_budget_seconds": 175},
+  "total_budget_seconds": 360,
+  "remaining_test_priority": ["UD dev/test", "morphology", "FraCaS/MED exact-identity", "WSC number sieve", "raw-text syntax suites if budget remains"],
+  "no_rerun_or_post_score_repair": true,
+  "status": "supersedes only the epoch count in execution-lock-v01; all other choices remain fixed"
+}

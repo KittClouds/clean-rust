@@ -26,9 +26,7 @@ pub use context_expansion::{
     ContextExpansionStatus, ExpandedCandidateContext, FilesystemSourceStore, InMemorySourceStore,
     SourceByteReader, SourceGroupedEntry,
 };
-pub use shared_vocab_guard::{
-    SharedVocabGuardIndex, SimulatedQpsVocabView, VocabReuseEconomics,
-};
+pub use shared_vocab_guard::{SharedVocabGuardIndex, SimulatedQpsVocabView, VocabReuseEconomics};
 pub use staging_gate_ab::{
     build_blinded_rank_diff_packet, verify_gate_a_live_rollback_and_boundaries,
     BlindedRankDiffCard, BlindedSlotEvidence, ControllerTelemetrySnapshot, GateALiveToggleReceipt,

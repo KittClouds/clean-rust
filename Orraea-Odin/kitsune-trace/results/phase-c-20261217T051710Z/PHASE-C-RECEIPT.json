@@ -1,0 +1,252 @@
+﻿{
+    "schema":  "kitsune-trace-phase-c-v1",
+    "generated_utc":  "20261217T051710Z",
+    "odin_version":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "repetitions":  5,
+    "bounds_checks_disabled":  false,
+    "binary":  {
+                   "path":  "C:\\orraea-odin-target\\kitsune-trace-bench.exe",
+                   "size_bytes":  797184,
+                   "sha256":  "aff09426b62c5b49ab8e2949b08413e05858c985d0d7fa34eef7e69d1c05ff0c"
+               },
+    "summary":  {
+                    "fnf_normalize_100k":  {
+                                               "median_ms":  12.436,
+                                               "min_ms":  11.784,
+                                               "max_ms":  13.8935,
+                                               "median_rss_mib":  16.36,
+                                               "checksum":  45581,
+                                               "layers":  45065
+                                           },
+                    "trace_collapse_k8":  {
+                                              "median_ms":  0.3346,
+                                              "min_ms":  0.2414,
+                                              "max_ms":  0.3899,
+                                              "median_rss_mib":  2.61,
+                                              "checksum":  36000,
+                                              "naive_states":  256,
+                                              "lazy_states":  1,
+                                              "naive_median_ms":  0.1315,
+                                              "lazy_median_ms":  1.7045
+                                          },
+                    "pomset_rope_5k":  {
+                                           "median_ms":  11.74,
+                                           "min_ms":  10.842,
+                                           "max_ms":  15.955,
+                                           "median_rss_mib":  12.73,
+                                           "checksum":  17002796344283913292,
+                                           "recomputed_nodes":  73572,
+                                           "sibling_recomputed":  0,
+                                           "scratch_one_median_ms":  0.2824
+                                       },
+                    "trace_lens_roundtrip_10k":  {
+                                                     "median_ms":  104.8485,
+                                                     "min_ms":  87.1475,
+                                                     "max_ms":  106.7401,
+                                                     "median_rss_mib":  4.03,
+                                                     "checksum":  350000
+                                                 }
+                },
+    "samples":  [
+                    {
+                        "scenario":  "fnf_normalize_100k",
+                        "repetition":  0,
+                        "elapsed_ns":  12436000,
+                        "checksum":  45581,
+                        "peak_rss_bytes":  23814144,
+                        "stdout":  "engine=kitsune_trace scenario=fnf_normalize_100k elapsed_ns=12436000 count=100000 layers=45065 checksum=45581",
+                        "layers":  45065
+                    },
+                    {
+                        "scenario":  "trace_collapse_k8",
+                        "repetition":  0,
+                        "elapsed_ns":  241400,
+                        "checksum":  36000,
+                        "peak_rss_bytes":  2736128,
+                        "stdout":  "engine=kitsune_trace scenario=trace_collapse_k8 elapsed_ns=241400 naive_ns=108300 lazy_ns=1942400 count=8000 naive_states=256 lazy_states=1 async_state_bytes=64 checksum=36000",
+                        "naive_ns":  108300,
+                        "lazy_ns":  1942400,
+                        "naive_states":  256,
+                        "lazy_states":  1
+                    },
+                    {
+                        "scenario":  "pomset_rope_5k",
+                        "repetition":  0,
+                        "elapsed_ns":  10842000,
+                        "checksum":  17002796344283913292,
+                        "peak_rss_bytes":  14135296,
+                        "stdout":  "engine=kitsune_trace scenario=pomset_rope_5k elapsed_ns=10842000 scratch_one_ns=224000 count=5000 recomputed_nodes=73572 sibling_recomputed=0 checksum=17002796344283913292",
+                        "scratch_one_ns":  224000,
+                        "recomputed_nodes":  73572,
+                        "sibling_recomputed":  0
+                    },
+                    {
+                        "scenario":  "trace_lens_roundtrip_10k",
+                        "repetition":  0,
+                        "elapsed_ns":  91497100,
+                        "checksum":  350000,
+                        "peak_rss_bytes":  4231168,
+                        "stdout":  "engine=kitsune_trace scenario=trace_lens_roundtrip_10k elapsed_ns=91497100 count=10000 checksum=350000"
+                    },
+                    {
+                        "scenario":  "trace_collapse_k8",
+                        "repetition":  1,
+                        "elapsed_ns":  269100,
+                        "checksum":  36000,
+                        "peak_rss_bytes":  2736128,
+                        "stdout":  "engine=kitsune_trace scenario=trace_collapse_k8 elapsed_ns=269100 naive_ns=148200 lazy_ns=1528500 count=8000 naive_states=256 lazy_states=1 async_state_bytes=64 checksum=36000",
+                        "naive_ns":  148200,
+                        "lazy_ns":  1528500,
+                        "naive_states":  256,
+                        "lazy_states":  1
+                    },
+                    {
+                        "scenario":  "pomset_rope_5k",
+                        "repetition":  1,
+                        "elapsed_ns":  13981500,
+                        "checksum":  17002796344283913292,
+                        "peak_rss_bytes":  10862592,
+                        "stdout":  "engine=kitsune_trace scenario=pomset_rope_5k elapsed_ns=13981500 scratch_one_ns=274800 count=5000 recomputed_nodes=73572 sibling_recomputed=0 checksum=17002796344283913292",
+                        "scratch_one_ns":  274800,
+                        "recomputed_nodes":  73572,
+                        "sibling_recomputed":  0
+                    },
+                    {
+                        "scenario":  "trace_lens_roundtrip_10k",
+                        "repetition":  1,
+                        "elapsed_ns":  105203300,
+                        "checksum":  350000,
+                        "peak_rss_bytes":  4227072,
+                        "stdout":  "engine=kitsune_trace scenario=trace_lens_roundtrip_10k elapsed_ns=105203300 count=10000 checksum=350000"
+                    },
+                    {
+                        "scenario":  "fnf_normalize_100k",
+                        "repetition":  1,
+                        "elapsed_ns":  12552300,
+                        "checksum":  45581,
+                        "peak_rss_bytes":  17158144,
+                        "stdout":  "engine=kitsune_trace scenario=fnf_normalize_100k elapsed_ns=12552300 count=100000 layers=45065 checksum=45581",
+                        "layers":  45065
+                    },
+                    {
+                        "scenario":  "pomset_rope_5k",
+                        "repetition":  2,
+                        "elapsed_ns":  11740000,
+                        "checksum":  17002796344283913292,
+                        "peak_rss_bytes":  15458304,
+                        "stdout":  "engine=kitsune_trace scenario=pomset_rope_5k elapsed_ns=11740000 scratch_one_ns=295600 count=5000 recomputed_nodes=73572 sibling_recomputed=0 checksum=17002796344283913292",
+                        "scratch_one_ns":  295600,
+                        "recomputed_nodes":  73572,
+                        "sibling_recomputed":  0
+                    },
+                    {
+                        "scenario":  "trace_lens_roundtrip_10k",
+                        "repetition":  2,
+                        "elapsed_ns":  87147500,
+                        "checksum":  350000,
+                        "peak_rss_bytes":  4227072,
+                        "stdout":  "engine=kitsune_trace scenario=trace_lens_roundtrip_10k elapsed_ns=87147500 count=10000 checksum=350000"
+                    },
+                    {
+                        "scenario":  "fnf_normalize_100k",
+                        "repetition":  2,
+                        "elapsed_ns":  11784000,
+                        "checksum":  45581,
+                        "peak_rss_bytes":  17264640,
+                        "stdout":  "engine=kitsune_trace scenario=fnf_normalize_100k elapsed_ns=11784000 count=100000 layers=45065 checksum=45581",
+                        "layers":  45065
+                    },
+                    {
+                        "scenario":  "trace_collapse_k8",
+                        "repetition":  2,
+                        "elapsed_ns":  350200,
+                        "checksum":  36000,
+                        "peak_rss_bytes":  2727936,
+                        "stdout":  "engine=kitsune_trace scenario=trace_collapse_k8 elapsed_ns=350200 naive_ns=139000 lazy_ns=2020500 count=8000 naive_states=256 lazy_states=1 async_state_bytes=64 checksum=36000",
+                        "naive_ns":  139000,
+                        "lazy_ns":  2020500,
+                        "naive_states":  256,
+                        "lazy_states":  1
+                    },
+                    {
+                        "scenario":  "trace_lens_roundtrip_10k",
+                        "repetition":  3,
+                        "elapsed_ns":  104848500,
+                        "checksum":  350000,
+                        "peak_rss_bytes":  4222976,
+                        "stdout":  "engine=kitsune_trace scenario=trace_lens_roundtrip_10k elapsed_ns=104848500 count=10000 checksum=350000"
+                    },
+                    {
+                        "scenario":  "fnf_normalize_100k",
+                        "repetition":  3,
+                        "elapsed_ns":  12192300,
+                        "checksum":  45581,
+                        "peak_rss_bytes":  15994880,
+                        "stdout":  "engine=kitsune_trace scenario=fnf_normalize_100k elapsed_ns=12192300 count=100000 layers=45065 checksum=45581",
+                        "layers":  45065
+                    },
+                    {
+                        "scenario":  "trace_collapse_k8",
+                        "repetition":  3,
+                        "elapsed_ns":  334600,
+                        "checksum":  36000,
+                        "peak_rss_bytes":  2736128,
+                        "stdout":  "engine=kitsune_trace scenario=trace_collapse_k8 elapsed_ns=334600 naive_ns=131500 lazy_ns=1704500 count=8000 naive_states=256 lazy_states=1 async_state_bytes=64 checksum=36000",
+                        "naive_ns":  131500,
+                        "lazy_ns":  1704500,
+                        "naive_states":  256,
+                        "lazy_states":  1
+                    },
+                    {
+                        "scenario":  "pomset_rope_5k",
+                        "repetition":  3,
+                        "elapsed_ns":  15955000,
+                        "checksum":  17002796344283913292,
+                        "peak_rss_bytes":  8724480,
+                        "stdout":  "engine=kitsune_trace scenario=pomset_rope_5k elapsed_ns=15955000 scratch_one_ns=358800 count=5000 recomputed_nodes=73572 sibling_recomputed=0 checksum=17002796344283913292",
+                        "scratch_one_ns":  358800,
+                        "recomputed_nodes":  73572,
+                        "sibling_recomputed":  0
+                    },
+                    {
+                        "scenario":  "fnf_normalize_100k",
+                        "repetition":  4,
+                        "elapsed_ns":  13893500,
+                        "checksum":  45581,
+                        "peak_rss_bytes":  14397440,
+                        "stdout":  "engine=kitsune_trace scenario=fnf_normalize_100k elapsed_ns=13893500 count=100000 layers=45065 checksum=45581",
+                        "layers":  45065
+                    },
+                    {
+                        "scenario":  "trace_collapse_k8",
+                        "repetition":  4,
+                        "elapsed_ns":  389900,
+                        "checksum":  36000,
+                        "peak_rss_bytes":  2732032,
+                        "stdout":  "engine=kitsune_trace scenario=trace_collapse_k8 elapsed_ns=389900 naive_ns=107200 lazy_ns=1453400 count=8000 naive_states=256 lazy_states=1 async_state_bytes=64 checksum=36000",
+                        "naive_ns":  107200,
+                        "lazy_ns":  1453400,
+                        "naive_states":  256,
+                        "lazy_states":  1
+                    },
+                    {
+                        "scenario":  "pomset_rope_5k",
+                        "repetition":  4,
+                        "elapsed_ns":  11023600,
+                        "checksum":  17002796344283913292,
+                        "peak_rss_bytes":  13344768,
+                        "stdout":  "engine=kitsune_trace scenario=pomset_rope_5k elapsed_ns=11023600 scratch_one_ns=282400 count=5000 recomputed_nodes=73572 sibling_recomputed=0 checksum=17002796344283913292",
+                        "scratch_one_ns":  282400,
+                        "recomputed_nodes":  73572,
+                        "sibling_recomputed":  0
+                    },
+                    {
+                        "scenario":  "trace_lens_roundtrip_10k",
+                        "repetition":  4,
+                        "elapsed_ns":  106740100,
+                        "checksum":  350000,
+                        "peak_rss_bytes":  4227072,
+                        "stdout":  "engine=kitsune_trace scenario=trace_lens_roundtrip_10k elapsed_ns=106740100 count=10000 checksum=350000"
+                    }
+                ]
+}

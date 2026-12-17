@@ -1,0 +1,40 @@
+{
+  "schema": "ae02.instrument_release/1",
+  "campaign": "alpine-ettin-ae-02-geometry-of-meaning-v01",
+  "rust_crate": {
+    "manifest": "Cargo.toml",
+    "modules": [
+      "src/world.rs",
+      "src/source_maps.rs",
+      "src/exact_s0_v2.rs",
+      "src/capsule_v2.rs",
+      "src/population_gen.rs",
+      "src/bin/ae02_cli.rs"
+    ],
+    "binary": "target/release/ae02_cli.exe",
+    "commands": [
+      "generate-open-populations",
+      "eval-s0v2",
+      "source-map-compose",
+      "verify-capsule"
+    ]
+  },
+  "python_package": {
+    "root": "python/ae02",
+    "modules": [
+      "python/ae02/common.py",
+      "python/ae02/correspondence_cartography.py",
+      "python/ae02/encoding.py",
+      "python/ae02/counterfactual_suite.py",
+      "python/ae02/organs.py",
+      "python/ae02/equivariant_organ.py",
+      "python/ae02/train_and_eval.py",
+      "python/ae02/verify_s0_and_sourcemap.py",
+      "python/ae02/functional_factorial.py",
+      "python/ae02/hosts_and_continuity.py",
+      "python/ae02/benchmark_economics.py"
+    ]
+  },
+  "independent_verifier": "verifier/run_ae02_verifier.py",
+  "custody_restrictions": "Open populations and research artifacts only; AE02-CONFIRM remains sealed under D:\\Kinetic-Kammi\\Research-Banks\\AE-02\\confirm_custody awaiting independent external seed."
+}

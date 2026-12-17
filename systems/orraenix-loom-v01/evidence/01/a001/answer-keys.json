@@ -1,0 +1,207 @@
+[
+  {
+    "denied_refs": [],
+    "edges": [
+      {
+        "from": "library::alignment-project",
+        "kind": "inspired_by",
+        "to": "library::calibration-project"
+      },
+      {
+        "from": "library::alignment-project",
+        "kind": "tested_by",
+        "to": "library::alignment-run"
+      },
+      {
+        "from": "library::alignment-run",
+        "kind": "produced",
+        "to": "library::alignment-artifact"
+      }
+    ],
+    "generation_pin": "library-head-v1",
+    "generation_skew_detected": false,
+    "slices": [
+      {
+        "bytes": 61,
+        "id": "library::alignment-artifact",
+        "revision_id": "artifact-1",
+        "sha256": "6b18312a62de73f500490fc92fe3af7b9f55e27fff81c83dc4f352410f0610cb"
+      },
+      {
+        "bytes": 61,
+        "id": "library::alignment-project",
+        "revision_id": "project-1",
+        "sha256": "7b6e825dc260a9748e3d83ebc45b18ce086fc8e6af3829f0388d4d56262717c3"
+      },
+      {
+        "bytes": 52,
+        "id": "library::alignment-run",
+        "revision_id": "run-1",
+        "sha256": "191fb132e457d2726ca63d8ef78cd869a3db219d0492bfd77bbc8678dd0f2706"
+      }
+    ],
+    "symbols": [
+      {
+        "generation_id": "library-head-v1",
+        "repository": "library",
+        "revision_id": "project-1",
+        "score": 1.0,
+        "symbol": "alignment-project"
+      },
+      {
+        "generation_id": "library-head-v1",
+        "repository": "library",
+        "revision_id": "run-1",
+        "score": 0.9,
+        "symbol": "alignment-run"
+      },
+      {
+        "generation_id": "library-head-v1",
+        "repository": "library",
+        "revision_id": "artifact-1",
+        "score": 0.8,
+        "symbol": "alignment-artifact"
+      }
+    ],
+    "synthetic_disposable_during_soak": false,
+    "task_id": "task1_library_to_notebook"
+  },
+  {
+    "denied_refs": [
+      "RestrictedSecretGate::verify_token"
+    ],
+    "edges": [
+      {
+        "from": "GatewayRouter::handle",
+        "kind": "calls",
+        "to": "PolicyFilter::allow"
+      },
+      {
+        "from": "PolicyFilter::allow",
+        "kind": "calls",
+        "to": "PharosEngine::query"
+      }
+    ],
+    "generation_pin": "foundry-gen-disposable-001",
+    "generation_skew_detected": false,
+    "slices": [
+      {
+        "bytes": 117,
+        "id": "disposable-pharos::src/pharos_engine.rs",
+        "revision_id": "rev-disposable-001",
+        "sha256": "28498e33746dca1c0f6d3d8568308ed98000e585b13d44b412124396ac076877"
+      }
+    ],
+    "symbols": [
+      {
+        "generation_id": "foundry-gen-disposable-001",
+        "repository": "disposable-pharos",
+        "revision_id": "rev-disposable-001",
+        "score": 0.98,
+        "symbol": "GatewayRouter::handle"
+      },
+      {
+        "generation_id": "foundry-gen-disposable-001",
+        "repository": "disposable-pharos",
+        "revision_id": "rev-disposable-001",
+        "score": 0.95,
+        "symbol": "PharosEngine::query"
+      },
+      {
+        "generation_id": "foundry-gen-disposable-001",
+        "repository": "disposable-pharos",
+        "revision_id": "rev-disposable-001",
+        "score": 0.91,
+        "symbol": "PolicyFilter::allow"
+      },
+      {
+        "generation_id": "foundry-gen-disposable-001",
+        "repository": "disposable-pharos",
+        "revision_id": "rev-disposable-001",
+        "score": 0.85,
+        "symbol": "GatewayRouter::audit"
+      },
+      {
+        "generation_id": "foundry-gen-disposable-001",
+        "repository": "disposable-pharos",
+        "revision_id": "rev-disposable-001",
+        "score": 0.85,
+        "symbol": "PolicyFilter::check_tie"
+      }
+    ],
+    "synthetic_disposable_during_soak": true,
+    "task_id": "task2_foundry_to_pharos_disposable"
+  },
+  {
+    "denied_refs": [],
+    "edges": [],
+    "generation_pin": "chapter-nine",
+    "generation_skew_detected": true,
+    "slices": [
+      {
+        "bytes": 11,
+        "id": "foxglove::chapter-one",
+        "revision_id": "chapter-one",
+        "sha256": "7aa963e13ea0810e4158dd909fdfac0b02a9c2c31e3e38af1859749d2212d5fe"
+      }
+    ],
+    "symbols": [
+      {
+        "generation_id": "chapter-nine",
+        "repository": "foxglove",
+        "revision_id": "chapter-one",
+        "score": 1.0,
+        "symbol": "chapter-one"
+      },
+      {
+        "generation_id": "chapter-nine",
+        "repository": "foxglove",
+        "revision_id": "chap9-gen2",
+        "score": 0.9,
+        "symbol": "chapter-nine"
+      }
+    ],
+    "synthetic_disposable_during_soak": false,
+    "task_id": "task3_foxglove_to_hall_generation_change"
+  },
+  {
+    "denied_refs": [
+      "library::private-fixture@private-1"
+    ],
+    "edges": [
+      {
+        "from": "notebook::liber-computationis-ch01",
+        "kind": "cites_evidence",
+        "to": "library::alignment-artifact"
+      }
+    ],
+    "generation_pin": "r-orraenix-7c97bf5e63f36e60e1d1bebf195698228b3562c508a31a0065d935f79822e15d",
+    "generation_skew_detected": false,
+    "slices": [
+      {
+        "bytes": 228,
+        "id": "notebook::liber-computationis-ch01",
+        "revision_id": "r-orraenix-b8b84451814fc6183173c2f8327301f288c8e0c137df39359f3abc5d84a1e0b0",
+        "sha256": "b08883f8f2e5f277eb7770f4433e5a8768ce84c8c6a648c08e1eec3eb933f8da"
+      }
+    ],
+    "symbols": [
+      {
+        "generation_id": "r-orraenix-7c97bf5e63f36e60e1d1bebf195698228b3562c508a31a0065d935f79822e15d",
+        "repository": "notebook",
+        "revision_id": "r-orraenix-7c97bf5e63f36e60e1d1bebf195698228b3562c508a31a0065d935f79822e15d",
+        "score": 1.0,
+        "symbol": "liber-computationis-ch01"
+      },
+      {
+        "generation_id": "r-orraenix-7c97bf5e63f36e60e1d1bebf195698228b3562c508a31a0065d935f79822e15d",
+        "repository": "library",
+        "revision_id": "artifact-1",
+        "score": 0.9,
+        "symbol": "alignment-artifact"
+      }
+    ],
+    "synthetic_disposable_during_soak": false,
+    "task_id": "task4_liber_to_evidence_and_lifeboat"
+  }
+]

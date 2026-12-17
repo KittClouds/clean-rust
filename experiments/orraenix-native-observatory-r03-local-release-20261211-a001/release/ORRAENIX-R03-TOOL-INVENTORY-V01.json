@@ -1,0 +1,4527 @@
+{
+  "schema": "orraenix.r03.tool-inventory/v1",
+  "status": "LOCAL_SCHEMA_EXPORT",
+  "preserved_r02_tool_count": 36,
+  "r03_tool_count": 43,
+  "tool_count_includes_unavailable_instruments": [
+    "lexical_lookup",
+    "numerical_search",
+    "ner_extract"
+  ],
+  "tools": [
+    {
+      "name": "annotation_publish",
+      "description": "Publish a separately authored annotation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "source_binding": {
+            "type": "object",
+            "properties": {
+              "binding_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "occurrence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "object",
+                    "properties": {
+                      "domain_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "local_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ]
+                  },
+                  "revision_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "revision_id"
+                ]
+              },
+              "byte_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "coordinate_kind": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "binary_bytes",
+                  "utf8_bytes"
+                ]
+              },
+              "evidence_role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "binding_id",
+              "occurrence_id",
+              "source",
+              "byte_start",
+              "byte_end",
+              "coordinate_kind",
+              "evidence_role"
+            ]
+          },
+          "shared": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text",
+          "target"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "archive_search",
+      "description": "Search one or more authorized archives",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 256
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "max_graph_hops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "lexical",
+                "temporal",
+                "graph",
+                "first_breath"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "numerical": {
+            "type": "boolean"
+          },
+          "include_context": {
+            "type": "boolean"
+          },
+          "include_trace": {
+            "type": "boolean"
+          },
+          "families": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "governance",
+                "source",
+                "identity",
+                "observation",
+                "epistemic",
+                "evidential",
+                "temporal",
+                "experiential",
+                "functional",
+                "organizational",
+                "computational",
+                "operational",
+                "scientific",
+                "collaborative",
+                "narrative",
+                "spatial",
+                "custodial",
+                "continuity"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "identities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "temporal": {
+            "type": "object",
+            "properties": {
+              "as_of_event_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "as_of_recorded_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "as_of_knowledge_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "valid_start_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "valid_end_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "max_disclosure_ordinal": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "holder_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 256
+              },
+              "include_world_truth": {
+                "type": "boolean"
+              },
+              "reference_time_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "calendar_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "include_world_truth"
+            ]
+          },
+          "continuation": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cursor_offset": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "request_digest": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "lexical_generation_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 256
+                  },
+                  "numerical_generation_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "cursor_offset",
+                  "domain_id",
+                  "request_digest"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domains",
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "capability_check",
+      "description": "Check a capability, schema and inputs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "schema_tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "object",
+                  "properties": {
+                    "domain_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "local_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "domain_id",
+                    "local_id"
+                  ]
+                },
+                "revision_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "revision_id"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 128
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference",
+          "schema_tag"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "capability_find",
+      "description": "Discover native capabilities",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "claim_inspect",
+      "description": "Inspect an existing claim and its justification",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "connection_propose",
+      "description": "Create a scientist-authored, evidence-bound Notebook proposal. It remains working/proposed and does not alter canonical graph knowledge.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain",
+          "request"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "const": "notebook"
+          },
+          "request": {
+            "type": "object",
+            "required": [
+              "local_id",
+              "title",
+              "operation_id",
+              "relation_kind",
+              "rationale",
+              "from",
+              "to",
+              "evidence",
+              "shared"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "local_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "operation_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "relation_kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "from": {
+                "$ref": "#/$defs/record_ref"
+              },
+              "to": {
+                "$ref": "#/$defs/record_ref"
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "reference",
+                    "binding_id"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "reference": {
+                      "$ref": "#/$defs/record_ref"
+                    },
+                    "binding_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  }
+                }
+              },
+              "shared": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "$defs": {
+          "record_ref": {
+            "type": "object",
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "object",
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "document_patch",
+      "description": "Append or replace a UTF-8 interval against an expected revision",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "expected_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id",
+          "expected_revision",
+          "operation_id",
+          "text"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "document_publish",
+      "description": "Create or revise a working notebook document",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "expected_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "source_binding": {
+            "type": "object",
+            "properties": {
+              "binding_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "occurrence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "object",
+                    "properties": {
+                      "domain_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "local_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ]
+                  },
+                  "revision_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "revision_id"
+                ]
+              },
+              "byte_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "coordinate_kind": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "binary_bytes",
+                  "utf8_bytes"
+                ]
+              },
+              "evidence_role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "binding_id",
+              "occurrence_id",
+              "source",
+              "byte_start",
+              "byte_end",
+              "coordinate_kind",
+              "evidence_role"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "evidence_collect",
+      "description": "Read up to 16 exact source bindings, under a 16 KiB aggregate byte cap.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain",
+          "items",
+          "max_bytes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "required": [
+                "reference",
+                "binding_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "reference": {
+                  "$ref": "#/$defs/record_ref"
+                },
+                "binding_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              }
+            }
+          }
+        },
+        "$defs": {
+          "record_ref": {
+            "type": "object",
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "object",
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "evidence_list",
+      "description": "List authorized source bindings for a pinned record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "evidence_read",
+      "description": "Resolve an exact supporting span",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "binding_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference",
+          "binding_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "foxglove_perspective",
+      "description": "Read a branch-qualified, authorized narrative projection",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "holder": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "chapter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "include_world_truth": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 96
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "branch"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "graph_explore",
+      "description": "Bounded traversal of recorded typed relations. Connectivity is not entailment.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain",
+          "roots",
+          "direction",
+          "hops",
+          "max_nodes",
+          "max_edges"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roots": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/$defs/record_ref"
+            }
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "both",
+              "outgoing",
+              "incoming"
+            ]
+          },
+          "hops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "max_nodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 96
+          },
+          "max_edges": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 384
+          },
+          "kinds": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        },
+        "$defs": {
+          "record_ref": {
+            "type": "object",
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "object",
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "legacy_resolve",
+      "description": "Resolve an authorized legacy identity mapping",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "source_system": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "source_system",
+          "source_key"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lexical_lookup",
+      "description": "Exact Chrysalis lookup on a pinned generation and revision; returns only authorized current source references.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain",
+          "generation",
+          "snapshot_sha256",
+          "key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "generation": {
+            "type": "object",
+            "required": [
+              "generation_id",
+              "revision_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "generation_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lifeboat_archive",
+      "description": "Archive a capsule",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "expected_current_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "lifeboat_checkpoint",
+      "description": "Commit a capsule checkpoint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "expected_current_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "checkpoint_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "session": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "principal_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "conversation_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                      "active",
+                      "detached",
+                      "abruptly_terminated"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "session_id",
+                  "principal_id",
+                  "conversation_label",
+                  "state"
+                ]
+              },
+              "execution_state": {
+                "type": "object",
+                "properties": {
+                  "current_focus": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "active_branch": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "open_questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "next_actions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "latest_checkpoint_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "current_focus",
+                  "open_questions",
+                  "next_actions"
+                ]
+              },
+              "unsaved_state_note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "checkpoint_id",
+              "label",
+              "summary",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "lifeboat_create",
+      "description": "Create an authored capsule",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "access_tier": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "private",
+                  "domain_shared"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "document": {
+                "type": "object",
+                "properties": {
+                  "schema_version": {
+                    "const": 1
+                  },
+                  "capsule_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "curator_principal_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "collaborator_principals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                      "active",
+                      "forked",
+                      "merged",
+                      "archived"
+                    ]
+                  },
+                  "archive_rationale": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "persona_profile": {
+                    "type": "object",
+                    "properties": {
+                      "communication_style": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "intellectual_dispositions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 512
+                        },
+                        "minItems": 0,
+                        "maxItems": 64
+                      },
+                      "agent_role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      },
+                      "responsibilities": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        },
+                        "minItems": 0,
+                        "maxItems": 64
+                      },
+                      "working_identity": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "communication_style",
+                      "intellectual_dispositions",
+                      "agent_role",
+                      "responsibilities",
+                      "working_identity"
+                    ]
+                  },
+                  "project_orientation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "execution_state": {
+                    "type": "object",
+                    "properties": {
+                      "current_focus": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "active_branch": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "open_questions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        },
+                        "minItems": 0,
+                        "maxItems": 128
+                      },
+                      "next_actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        },
+                        "minItems": 0,
+                        "maxItems": 128
+                      },
+                      "latest_checkpoint_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "current_focus",
+                      "open_questions",
+                      "next_actions"
+                    ]
+                  },
+                  "attached_sessions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "session_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "principal_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "conversation_label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 512
+                        },
+                        "state": {
+                          "type": "string",
+                          "minLength": 1,
+                          "enum": [
+                            "active",
+                            "detached",
+                            "abruptly_terminated"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "session_id",
+                        "principal_id",
+                        "conversation_label",
+                        "state"
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "forked_from": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "capsule": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "object",
+                                "properties": {
+                                  "domain_id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  },
+                                  "local_id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 256
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "domain_id",
+                                  "local_id"
+                                ]
+                              },
+                              "revision_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "key",
+                              "revision_id"
+                            ]
+                          },
+                          "relation_kind": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "rationale": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "capsule",
+                          "relation_kind",
+                          "rationale"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "merged_from": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "capsule": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "object",
+                              "properties": {
+                                "domain_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "local_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 256
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "domain_id",
+                                "local_id"
+                              ]
+                            },
+                            "revision_id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "key",
+                            "revision_id"
+                          ]
+                        },
+                        "relation_kind": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "rationale": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "capsule",
+                        "relation_kind",
+                        "rationale"
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "retention_policy": {
+                    "type": "object",
+                    "properties": {
+                      "protect_unresolved_obligations": {
+                        "type": "boolean"
+                      },
+                      "protect_core_items": {
+                        "type": "boolean"
+                      },
+                      "default_resume_budget_bytes": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 32768
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "protect_unresolved_obligations",
+                      "protect_core_items"
+                    ]
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "category": {
+                          "type": "string",
+                          "minLength": 1,
+                          "enum": [
+                            "accumulated_knowledge",
+                            "active_hypothesis",
+                            "disagreement",
+                            "decision",
+                            "negative_result",
+                            "open_question",
+                            "obligation",
+                            "execution_state",
+                            "next_action",
+                            "collaboration_history",
+                            "source_reference"
+                          ]
+                        },
+                        "epistemic_status": {
+                          "type": "string",
+                          "minLength": 1,
+                          "enum": [
+                            "observed_fact",
+                            "hypothesis",
+                            "speculation",
+                            "personal_interpretation"
+                          ]
+                        },
+                        "retention_class": {
+                          "type": "string",
+                          "minLength": 1,
+                          "enum": [
+                            "core",
+                            "active",
+                            "reference",
+                            "transient"
+                          ]
+                        },
+                        "summary": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 8192
+                        },
+                        "detail": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "rationale": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "protected": {
+                          "type": "boolean"
+                        },
+                        "retired": {
+                          "type": "boolean"
+                        },
+                        "retirement_rationale": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "inherited_from": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "object",
+                                  "properties": {
+                                    "domain_id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 128
+                                    },
+                                    "local_id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 256
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "domain_id",
+                                    "local_id"
+                                  ]
+                                },
+                                "revision_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 256
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "key",
+                                "revision_id"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "object",
+                                "properties": {
+                                  "domain_id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  },
+                                  "local_id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 256
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "domain_id",
+                                  "local_id"
+                                ]
+                              },
+                              "revision_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "key",
+                              "revision_id"
+                            ]
+                          },
+                          "minItems": 0,
+                          "maxItems": 256
+                        },
+                        "external_reference_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "minItems": 0,
+                          "maxItems": 256
+                        },
+                        "supersedes_item_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "item_id",
+                        "category",
+                        "epistemic_status",
+                        "retention_class",
+                        "summary",
+                        "protected",
+                        "retired",
+                        "references",
+                        "external_reference_ids"
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 4096
+                  },
+                  "checkpoints": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "checkpoint_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "revision_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "commit_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 512
+                        },
+                        "summary": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "session_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "unsaved_state_note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "checkpoint_id",
+                        "revision_id",
+                        "commit_id",
+                        "label",
+                        "summary"
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 1024
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "schema_version",
+                  "capsule_id",
+                  "project_id",
+                  "curator_principal_id",
+                  "collaborator_principals",
+                  "status",
+                  "persona_profile",
+                  "project_orientation",
+                  "execution_state",
+                  "attached_sessions",
+                  "merged_from",
+                  "retention_policy",
+                  "items",
+                  "checkpoints"
+                ]
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "initial_session": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "principal_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "conversation_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                      "active",
+                      "detached",
+                      "abruptly_terminated"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "session_id",
+                  "principal_id",
+                  "conversation_label",
+                  "state"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id",
+              "access_tier",
+              "title",
+              "document",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "lifeboat_fork",
+      "description": "Fork a capsule",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "object",
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ]
+                  },
+                  "revision_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "revision_id"
+                ]
+              },
+              "target_key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "target_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "curator_principal_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "initial_session": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "principal_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "conversation_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                      "active",
+                      "detached",
+                      "abruptly_terminated"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "session_id",
+                  "principal_id",
+                  "conversation_label",
+                  "state"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "target_key",
+              "target_revision_id",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "lifeboat_list",
+      "description": "Discover project capsules",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lifeboat_merge",
+      "description": "Apply an explicit selective capsule merge",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "target_key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "expected_target_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "new_target_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "source_capsule": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "object",
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ]
+                  },
+                  "revision_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "revision_id"
+                ]
+              },
+              "conflict_resolutions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "choice": {
+                      "type": "string",
+                      "minLength": 1,
+                      "enum": [
+                        "keep_target",
+                        "take_source"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "item_id",
+                    "choice"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "include_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "target_key",
+              "expected_target_revision_id",
+              "new_target_revision_id",
+              "source_capsule",
+              "conflict_resolutions",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "lifeboat_prune",
+      "description": "Apply curator-directed pruning",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "expected_current_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "condense_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "condensed_summary": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8192
+                    },
+                    "preserve_references": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "object",
+                            "properties": {
+                              "domain_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "local_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "domain_id",
+                              "local_id"
+                            ]
+                          },
+                          "revision_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "key",
+                          "revision_id"
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "item_id",
+                    "condensed_summary",
+                    "preserve_references",
+                    "rationale"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "retire_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "rationale": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "item_id",
+                    "rationale"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "drop_transient_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "condense_items",
+              "retire_items",
+              "drop_transient_ids",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "lifeboat_read",
+      "description": "Inspect an exact capsule revision",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lifeboat_resume",
+      "description": "Acquire a bounded capsule resume package",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "capsule",
+              "expand_item_ids",
+              "expand_references",
+              "reference_excerpt_bytes"
+            ],
+            "description": "Resume one exact capsule revision. Referenced sources are acquired separately with evidence/source tools.",
+            "properties": {
+              "capsule": {
+                "type": "object",
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "object",
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "revision_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "max_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12000,
+                "default": 12000
+              },
+              "expand_item_ids": {
+                "type": "array",
+                "maxItems": 64,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "expand_references": {
+                "const": false,
+                "description": "Reference expansion is unavailable in resume; use explicit source tools."
+              },
+              "reference_excerpt_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2048
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lifeboat_update",
+      "description": "Revise a capsule with a compare-and-swap request",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "expected_current_revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "add_collaborators": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "minItems": 0,
+                "maxItems": 128
+              },
+              "remove_collaborators": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "minItems": 0,
+                "maxItems": 128
+              },
+              "upsert_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "category": {
+                      "type": "string",
+                      "minLength": 1,
+                      "enum": [
+                        "accumulated_knowledge",
+                        "active_hypothesis",
+                        "disagreement",
+                        "decision",
+                        "negative_result",
+                        "open_question",
+                        "obligation",
+                        "execution_state",
+                        "next_action",
+                        "collaboration_history",
+                        "source_reference"
+                      ]
+                    },
+                    "epistemic_status": {
+                      "type": "string",
+                      "minLength": 1,
+                      "enum": [
+                        "observed_fact",
+                        "hypothesis",
+                        "speculation",
+                        "personal_interpretation"
+                      ]
+                    },
+                    "retention_class": {
+                      "type": "string",
+                      "minLength": 1,
+                      "enum": [
+                        "core",
+                        "active",
+                        "reference",
+                        "transient"
+                      ]
+                    },
+                    "summary": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8192
+                    },
+                    "detail": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "rationale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "protected": {
+                      "type": "boolean"
+                    },
+                    "retired": {
+                      "type": "boolean"
+                    },
+                    "retirement_rationale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "inherited_from": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "object",
+                              "properties": {
+                                "domain_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "local_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 256
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "domain_id",
+                                "local_id"
+                              ]
+                            },
+                            "revision_id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "key",
+                            "revision_id"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "references": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "object",
+                            "properties": {
+                              "domain_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "local_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "domain_id",
+                              "local_id"
+                            ]
+                          },
+                          "revision_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "key",
+                          "revision_id"
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    },
+                    "external_reference_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    },
+                    "supersedes_item_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "item_id",
+                    "category",
+                    "epistemic_status",
+                    "retention_class",
+                    "summary",
+                    "protected",
+                    "retired",
+                    "references",
+                    "external_reference_ids"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "session_updates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "session_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "principal_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "conversation_label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "state": {
+                      "type": "string",
+                      "minLength": 1,
+                      "enum": [
+                        "active",
+                        "detached",
+                        "abruptly_terminated"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "session_id",
+                    "principal_id",
+                    "conversation_label",
+                    "state"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 128
+              },
+              "commit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "access_tier": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "private",
+                  "domain_shared"
+                ]
+              },
+              "persona_profile": {
+                "type": "object",
+                "properties": {
+                  "communication_style": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "intellectual_dispositions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "minItems": 0,
+                    "maxItems": 64
+                  },
+                  "agent_role": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "responsibilities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "minItems": 0,
+                    "maxItems": 64
+                  },
+                  "working_identity": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "communication_style",
+                  "intellectual_dispositions",
+                  "agent_role",
+                  "responsibilities",
+                  "working_identity"
+                ]
+              },
+              "project_orientation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "execution_state": {
+                "type": "object",
+                "properties": {
+                  "current_focus": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "active_branch": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "open_questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "next_actions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "latest_checkpoint_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "current_focus",
+                  "open_questions",
+                  "next_actions"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "add_collaborators",
+              "remove_collaborators",
+              "upsert_items",
+              "session_updates",
+              "commit_id",
+              "idempotency_key"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "request"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "maintenance_list",
+      "description": "List maintenance jobs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ner_extract",
+      "description": "Source-bound extraction request for the fixed Phoenix story-boundary 11-label schema. Currently unavailable: R06 exposes a full analysis producer, not a safe extraction-only remote operation.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain",
+          "reference",
+          "start_byte",
+          "end_byte",
+          "content_digest",
+          "schema_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "$ref": "#/$defs/record_ref"
+          },
+          "start_byte": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "end_byte": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "content_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "schema_id": {
+            "const": "phoenix-story-boundary-shadow-v1"
+          }
+        },
+        "$defs": {
+          "record_ref": {
+            "type": "object",
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "object",
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "numerical_search",
+      "description": "One bounded First Breath operation: verify the pinned generation, embed the query in its declared numerical space, derive source permissions from the authenticated actor, search, resolve exact source intervals and release. It never falls back to the legacy Plug.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain",
+          "generation",
+          "query",
+          "top_k",
+          "mode"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "generation": {
+            "type": "object",
+            "required": [
+              "resource_id",
+              "revision_id",
+              "generation_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "generation_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "approximate",
+              "shortlist_exact_refined"
+            ]
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "include_source": {
+            "type": "boolean"
+          },
+          "max_source_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384,
+            "default": 4096
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "procedure_read",
+      "description": "Inspect a registered procedure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "project_orientation",
+      "description": "Read a current maintained project view",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recall",
+      "description": "Native Context Weaver Recall with explicit lanes. First Breath uses the exact host-admitted generation per domain and returns that generation binding; it never falls back to the legacy Plug.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domains",
+          "query",
+          "lanes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "lexical",
+                "temporal",
+                "graph",
+                "first_breath"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "max_graph_hops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "include_context": {
+            "type": "boolean"
+          },
+          "include_trace": {
+            "type": "boolean"
+          },
+          "families": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string"
+            }
+          },
+          "identities": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string"
+            }
+          },
+          "branch": {
+            "type": "string"
+          },
+          "temporal": {
+            "type": "object"
+          },
+          "continuation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "record_current",
+      "description": "Inspect the current record by local identity",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "record_history",
+      "description": "List visible revision identities",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "record_inspect",
+      "description": "Inspect a pinned resource revision",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "records_list",
+      "description": "List bounded records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "governance",
+              "source",
+              "identity",
+              "observation",
+              "epistemic",
+              "evidential",
+              "temporal",
+              "experiential",
+              "functional",
+              "organizational",
+              "computational",
+              "operational",
+              "scientific",
+              "collaborative",
+              "narrative",
+              "spatial",
+              "custodial",
+              "continuity"
+            ]
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "representations",
+      "description": "List native representation generations",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "research_graph",
+      "description": "Project bounded recorded relations and ancestry",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "object",
+                  "properties": {
+                    "domain_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "local_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "domain_id",
+                    "local_id"
+                  ]
+                },
+                "revision_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "revision_id"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 96
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "both",
+              "outgoing",
+              "incoming"
+            ]
+          },
+          "hops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "max_nodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 96
+          },
+          "max_edges": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 384
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 96
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "minItems": 0,
+            "maxItems": 128
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "revision_compare",
+      "description": "Compare two pinned revisions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "newer": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "older": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "older",
+          "newer"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "source_read",
+      "description": "Read an authorized exact byte interval",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "binary": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "reference",
+          "length"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "task_read",
+      "description": "Inspect a native task or obligation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "view_refresh",
+      "description": "Refresh a maintained view against its expected revision",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "expected_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "local_id",
+          "expected_revision",
+          "operation_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "working_observation",
+      "description": "Publish a working observation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "notebook"
+            ]
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "object",
+                "properties": {
+                  "domain_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ]
+              },
+              "revision_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "revision_id"
+            ]
+          },
+          "source_binding": {
+            "type": "object",
+            "properties": {
+              "binding_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "occurrence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "object",
+                    "properties": {
+                      "domain_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "local_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ]
+                  },
+                  "revision_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "revision_id"
+                ]
+              },
+              "byte_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "coordinate_kind": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "binary_bytes",
+                  "utf8_bytes"
+                ]
+              },
+              "evidence_role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "binding_id",
+              "occurrence_id",
+              "source",
+              "byte_start",
+              "byte_end",
+              "coordinate_kind",
+              "evidence_role"
+            ]
+          },
+          "shared": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "workspace_discover",
+      "description": "List authorized workspace domains",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

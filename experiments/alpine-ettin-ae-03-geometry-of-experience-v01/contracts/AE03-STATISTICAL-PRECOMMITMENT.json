@@ -1,0 +1,25 @@
+{
+  "schema": "ae03.statistical_precommitment/1",
+  "written_before_fitting": true,
+  "date": "2026-12-07",
+  "model_seeds": [31, 32, 33],
+  "population_seeds": {"train": 1000, "dev": 2000, "select": 3000, "stress": 4000},
+  "arity": {"train": [3, 4], "held_out": [2, 5, 8, 12]},
+  "bootstrap": {"replicates": 2000, "unit": "hidden function / task (all counterfactual arms of a task stay together)", "paired": true, "interval": 0.95, "seed": 7},
+  "sizes": {"uncertainty_eval_tasks_per_cell": 1000, "acquisition_tasks_per_cell": 400, "developmental_streams_per_condition": 600, "continuity_tasks": 120},
+  "gates": {
+    "G0": "predecessor and information integrity: AE-02R entry open and immutability drift 0",
+    "G1": "AE-02R reconciliation closed with a disposition for every item",
+    "G2": "exact reference vs second implementation: max absolute posterior difference <= 1e-9 on every exhaustive small world; truth never outside a noise-free support",
+    "G3": "learned uncertainty: exact-state classification >= 0.95 and expected calibration error <= 0.05 on held-out evaluation at training arities, per seed",
+    "G4": "causal correspondence: for counterfactual function pairs, both-correct >= 0.90 and grouped 95% CI lower bound >= 0.85",
+    "G5": "exact EIG needs >= 20% fewer observations than random lawful (paired CI excludes 0) in constrained territories; learned proposal within +10% of exact EIG; learned+exact within +5%",
+    "G6": "learned scorer at held-out arity: query accuracy >= 0.95 x exact per arity; permutation equivariance max logit difference <= 1e-5",
+    "G7": "developmental twins: agreement with the informed Bayesian reference >= 0.95; the execution-only control must fail",
+    "G8": "preservation-adaptation at eps 0.1: retention after one corrupted observation following >= 4 supports >= 0.95, and median adaptation latency after a real change <= 4 observations",
+    "G9": "continuation: complete bundle gives 0 trajectory mismatches for delays 0,1,2,4,8; 100% of tamper, truncation and wrong-generation cases rejected",
+    "G10": "acquisition economics: full costs and a break-even statement for favourable, moderate, unfavourable and never regimes",
+    "G11": "headline claims recomputed from raw observations; injected defects detected; Library read-back confirmed"
+  },
+  "dispositions": ["Supported", "Supported within restricted scope", "Falsified", "Inconclusive", "Not admitted", "Resource blocked", "Implementation blocked", "Authority blocked"]
+}

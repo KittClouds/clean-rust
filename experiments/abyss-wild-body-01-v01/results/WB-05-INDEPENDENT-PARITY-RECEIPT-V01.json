@@ -1,0 +1,78 @@
+{
+  "schema": "abyss.wild_body.independent_parity.v1",
+  "campaign": "abyss-wild-body-01-v01",
+  "status": "PASS_BOUNDED_CONTROLS",
+  "independent_implementation": "Python 3 standard library; separate from Rust candidate and proof constructor",
+  "checks": {
+    "source_records": 32,
+    "historical_revision": 1,
+    "task_answers": 48,
+    "selected_merkle_proofs": 24,
+    "block_sizes": 3,
+    "coalescer_settings": 4,
+    "conditional_layouts": 3,
+    "balanced_partitions": 3,
+    "mutation_generations": 2,
+    "balanced_placement_minimum_cost": 2
+  },
+  "conditional_reference": [
+    {
+      "layout": [
+        0,
+        0,
+        1
+      ],
+      "weighted_adaptive_cost": 12,
+      "full_fixed_cost": 16
+    },
+    {
+      "layout": [
+        0,
+        1,
+        1
+      ],
+      "weighted_adaptive_cost": 16,
+      "full_fixed_cost": 16
+    },
+    {
+      "layout": [
+        0,
+        0,
+        1
+      ],
+      "weighted_adaptive_cost": 16,
+      "full_fixed_cost": 16
+    }
+  ],
+  "gap_reference": [
+    {
+      "cost_units": 69553,
+      "acquisitions": 24,
+      "materialized_bytes": 69553,
+      "added_gap_bytes": 0
+    },
+    {
+      "cost_units": 72625,
+      "acquisitions": 24,
+      "materialized_bytes": 69553,
+      "added_gap_bytes": 0
+    },
+    {
+      "cost_units": 80956,
+      "acquisitions": 1,
+      "materialized_bytes": 76860,
+      "added_gap_bytes": 7307
+    },
+    {
+      "cost_units": 93244,
+      "acquisitions": 1,
+      "materialized_bytes": 76860,
+      "added_gap_bytes": 7307
+    }
+  ],
+  "limitations": [
+    "Independent parity covers only the frozen 24-record local mirror and stated synthetic controls.",
+    "The finite-world policy oracle is bounded to three binary observations and eight worlds.",
+    "The balanced placement reference is the four-item, two-block unit fixture; it is not a scale result."
+  ]
+}

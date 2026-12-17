@@ -1,0 +1,110 @@
+{
+  "schema_version": "OMEGA-BOOK-EXACT-OVERLAP-AUDIT-v1",
+  "campaign": "OMEGA-BOOK-V01",
+  "attempt": "exact-8gram-a002",
+  "created_at_utc": "2026-12-16T06:46:41Z",
+  "status": "PASS_SOURCE_AND_BYTE_INTEGRITY",
+  "scientific_qualification": "HOLD",
+  "source_manifest": {
+    "path": "SOURCE-MANIFEST-V01.json.gz",
+    "sha256": "1546e97798a6f9b9b9588458e47ff0f648c495a715834a49f43266e24b211027",
+    "logical_bytes": 117755544,
+    "compressed_bytes": 8906441,
+    "compressed_sha256": "9e848943a391a85cb4833110a6793b716188d3e43c21823e1b57f131325bfd83"
+  },
+  "item_count": 95594,
+  "integrity_errors": [],
+  "source_split_census": {
+    "registers": {
+      "contemporary_sentence_fragments": {
+        "items": 94873,
+        "dev_bytes": 2960534,
+        "confirm_bytes": 1030868
+      },
+      "encyclopedia_reference": {
+        "items": 162,
+        "dev_bytes": 489418,
+        "confirm_bytes": 587071
+      },
+      "historical_literary": {
+        "items": 4,
+        "dev_bytes": 974240,
+        "confirm_bytes": 996629
+      },
+      "physical_science": {
+        "items": 13,
+        "dev_bytes": 72163,
+        "confirm_bytes": 136671
+      },
+      "technical_procedural": {
+        "items": 542,
+        "dev_bytes": 2154561,
+        "confirm_bytes": 1537478
+      }
+    },
+    "cross_split_source_groups": [],
+    "unique_source_groups": 2649
+  },
+  "source_group_disjointness_pass": true,
+  "ngram_audit": {
+    "algorithm": "exact document-bounded Unicode NFKC+casefold word 8-grams; words are Unicode alphanumeric runs with underscore excluded",
+    "exactness": "Each token string receives a unique integer ID. Each 8-gram is an 8 x uint32 BLOB primary key; no probabilistic digest is used for equality.",
+    "documents_are_tokenized_independently": true,
+    "token_count": {
+      "dev": 1202653,
+      "confirm": 714285
+    },
+    "8gram_window_occurrences": {
+      "dev": 746389,
+      "confirm": 561311
+    },
+    "unique_8grams_by_split": {
+      "dev": 721791,
+      "confirm": 549375
+    },
+    "unique_exact_8gram_overlap": 5047,
+    "overlap_fraction_of_confirmation_unique_8grams": 0.0091868,
+    "audit_cpu_seconds": 12.328125,
+    "audit_wall_seconds": 12.524134,
+    "pairwise_register_overlap_unique_8grams": [
+      {
+        "dev_register": "contemporary_sentence_fragments",
+        "confirm_register": "contemporary_sentence_fragments",
+        "shared_unique_8grams": 55
+      },
+      {
+        "dev_register": "contemporary_sentence_fragments",
+        "confirm_register": "encyclopedia_reference",
+        "shared_unique_8grams": 2
+      },
+      {
+        "dev_register": "contemporary_sentence_fragments",
+        "confirm_register": "historical_literary",
+        "shared_unique_8grams": 17
+      },
+      {
+        "dev_register": "encyclopedia_reference",
+        "confirm_register": "encyclopedia_reference",
+        "shared_unique_8grams": 116
+      },
+      {
+        "dev_register": "historical_literary",
+        "confirm_register": "contemporary_sentence_fragments",
+        "shared_unique_8grams": 16
+      },
+      {
+        "dev_register": "physical_science",
+        "confirm_register": "physical_science",
+        "shared_unique_8grams": 7
+      },
+      {
+        "dev_register": "technical_procedural",
+        "confirm_register": "technical_procedural",
+        "shared_unique_8grams": 4834
+      }
+    ],
+    "split_source_group_disjointness": "evaluated separately from n-gram overlap; common language does not rewrite source lineage"
+  },
+  "integrity_and_audit_cpu_seconds": 16.0625,
+  "interpretation": "An exact overlap is reported, not silently removed. The disjoint-source check is the split construction gate; any nonzero phrase overlap remains visible for scientist review."
+}
