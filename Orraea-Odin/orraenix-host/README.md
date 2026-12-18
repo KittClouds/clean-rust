@@ -29,3 +29,7 @@ The script defaults to `http://10.77.0.1:8787`; the URL can be changed with `ORR
 ## Cutover boundary
 
 The listener uses the LAN bridge at `10.77.0.1:8787`. The public lab hostname remains behind Cloudflare Access and continues to serve the existing ttyd shell; this package does not change tunnel ingress or retire legacy MCP/daemon routes.
+
+## 24-hour bridge soak
+
+`soak/host_soak_supervisor.py` runs an observation-only soak against the LAN listener. It checks authenticated health every 60 seconds and, every 5 minutes, validates MCP initialization, the seven-tool catalog, and one read-only `workspace_exec` probe. It checks authorization, queued cancellation, and path rejection on the first cycle. Samples include latency and host process memory/CPU at five-minute intervals; bearer values are never written to receipts. Only intervals bounded by successful probes count toward the 24-hour target, so downtime or failed checks extend the wall-clock finish time. The supervisor can resume from its status files after a process or Windows restart. It leaves the listener and legacy routes running at completion.
