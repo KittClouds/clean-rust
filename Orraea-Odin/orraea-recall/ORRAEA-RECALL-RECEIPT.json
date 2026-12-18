@@ -1,0 +1,95 @@
+{
+  "receipt_version": "ORRAEA-RECALL-RECEIPT-V01",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run_id": "orraea-recall",
+  "attempt": "a001",
+  "authority_status": "proposed",
+  "qualification": "HOLD",
+  "review_kind": "ai_only",
+  "package": "Orraea-Odin/orraea-recall",
+  "compiler": {
+    "toolchain": "Odin dev-2026-12",
+    "test_flags": "-o:speed -microarch:native -vet -vet-packages:orraea_recall",
+    "bounds_checks": "ON",
+    "mmap_in_recall_memory_storage": false,
+    "bm25_in_src": false
+  },
+  "architecture_invariants": [
+    "Epoch-cached Dragonfly Aho-Corasick Identity alias matcher (0 SQLite Identity scans on warm prepare_query)",
+    "Pluggable Lexical_Organ_VTable backed by frozen Ring 2 syve-weave (a020, R2_E_ZFBXQ_RIDF, ACL u64 bitmask + bitset, zero BM25)",
+    "In-process numerical organ via bionic-jina (Q8_Row GPU) + bionic-quant Cow_Directory (0 named pipes, 0 vector BLOBs in SQLite)",
+    "Watermarked incremental sync_domain_deltas + orraea-memory inline_threshold_bytes=512",
+    "Reusable Recall_Workspace bump arena + open-addressed Corresp_Table (0 warm heap allocs across 1,000 queries)"
+  ],
+  "gates_r1_to_r5": {
+    "command": "powershell -ExecutionPolicy Bypass -File \"C:\\code land\\clean-rust\\Orraea-Odin\\orraea-recall\\build.ps1\" -TestOnly",
+    "total_tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "tracking_allocator_leaks": 0,
+    "vet_warnings": 0,
+    "warm_workspace_allocs_r5": 0,
+    "warm_identity_sqlite_reads_r5": 0
+  },
+  "gate_r6_paired_benchmark": {
+    "repetitions_rotated": 5,
+    "corpus": {
+      "documents": 5000,
+      "identities": 250,
+      "capsules": 50,
+      "foxglove_records": 1000,
+      "sqlite_synchronous": "FULL",
+      "odin_inline_threshold_bytes": 512,
+      "rust_incumbent": "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates (orraea-recall + orraea-foundation, compiled untouched in C:\\orraea-recall-target\\rust-r6-bench)"
+    },
+    "odin": {
+      "gpu_jina_enabled": true,
+      "crystal_path": "C:\\bionic-jina-target\\jina-v5-c6b-q8v.bjin01",
+      "vram_delta_bytes": 127926272,
+      "vram_delta_mib": 122.00,
+      "peak_rss_bytes": 498229248,
+      "peak_rss_mib": 475.15,
+      "sqlite_bytes": 18685928,
+      "bc0_bytes": 134217728,
+      "tracking_allocator_leaks": 0,
+      "B1_plan_and_lexical_recall": { "p50_ms": 1903.786, "p95_ms": 2074.209, "min_ms": 1401.478, "max_ms": 2544.770, "parity_ok": true },
+      "B2_hybrid_lex_plus_vector_recall": { "p50_ms": 1188.203, "p95_ms": 1234.178, "min_ms": 921.755, "max_ms": 1244.912, "parity_ok": true },
+      "B3_foxglove_and_lifeboat_weave": { "p50_ms": 4611.126, "p95_ms": 4612.438, "min_ms": 4269.878, "max_ms": 4751.712, "parity_ok": true },
+      "B4_incremental_1doc_delta_sync": { "p50_ms": 15.285, "p95_ms": 15.435, "min_ms": 13.899, "max_ms": 16.192, "parity_ok": true },
+      "B5_context_env_1000_slices": { "p50_ms": 150.107, "p95_ms": 153.356, "min_ms": 127.238, "max_ms": 160.029, "parity_ok": true }
+    },
+    "rust": {
+      "peak_rss_bytes": 115511296,
+      "peak_rss_mib": 110.16,
+      "sqlite_bytes": 48250111,
+      "B1_plan_and_lexical_recall": { "p50_ms": 10074.286, "p95_ms": 10939.132, "min_ms": 7932.771, "max_ms": 10939.132, "parity_ok": true },
+      "B2_hybrid_lex_plus_vector_recall": { "p50_ms": 3671.891, "p95_ms": 3879.878, "min_ms": 2820.741, "max_ms": 3879.878, "parity_ok": true },
+      "B3_foxglove_and_lifeboat_weave": { "p50_ms": 7908.587, "p95_ms": 8160.914, "min_ms": 6193.273, "max_ms": 8160.914, "parity_ok": true },
+      "B4_incremental_1doc_delta_sync": { "p50_ms": 4270.603, "p95_ms": 5209.135, "min_ms": 3555.317, "max_ms": 5209.135, "parity_ok": true },
+      "B5_context_env_1000_slices": { "p50_ms": 353.484, "p95_ms": 408.660, "min_ms": 293.670, "max_ms": 408.660, "parity_ok": true }
+    },
+    "odin_vs_rust_p50_speedup": {
+      "B1_plan_and_lexical_recall": 5.292,
+      "B2_hybrid_lex_plus_vector_recall": 3.090,
+      "B3_foxglove_and_lifeboat_weave": 1.715,
+      "B4_incremental_1doc_delta_sync": 279.398,
+      "B5_context_env_1000_slices": 2.355,
+      "notes": "Odin B2 & B4 executed live in-process CUDA Q8_Row bionic-jina embeddings; Rust B2 & B4 used an instantaneous in-process named-pipe responder for PlugConnection + real SQLite vector BLOB scan. Odin SQLite shrunk 61.3% (18.69 MB vs 48.25 MB) with zero SQLite vector BLOBs plus a 134.22 MB preallocated BC0 .kpak segment; Odin RSS includes the loaded bionic-jina crystal and CUDA runtime."
+    }
+  },
+  "artifacts": [
+    { "path": "Orraea-Odin/orraea-recall/build.ps1", "bytes": 1308, "sha256": "494e103bc40c679eaac20d65f3a51624b2887bc9323aa980f951387f538b7e19" },
+    { "path": "Orraea-Odin/orraea-recall/src/types.odin", "bytes": 21682, "sha256": "cbf4fc866730405c248c165bdf43e2ea39c4340f38ea8cf1390ba2aac50a2ad4" },
+    { "path": "Orraea-Odin/orraea-recall/src/workspace.odin", "bytes": 5787, "sha256": "3ef154dba17c5364b8ea4ab70685c8b866c9ee8ed5063a617e8e43b8e4434be4" },
+    { "path": "Orraea-Odin/orraea-recall/src/backend.odin", "bytes": 10666, "sha256": "fae500533068505a09b0e95f5cda4e8baa104e9bc887ac7b3d8d44b3ed62ee63" },
+    { "path": "Orraea-Odin/orraea-recall/src/lexical_socket.odin", "bytes": 14533, "sha256": "87f8a6d275c7149e5b0a6b8e9e6e72c50ec79947491c2c9c110cbc803af52cc2" },
+    { "path": "Orraea-Odin/orraea-recall/src/planner.odin", "bytes": 16965, "sha256": "024de5117aaaca4a81e9cc4c090f8cc00d0a6aa93ed11297ec00ee6e66cbfda7" },
+    { "path": "Orraea-Odin/orraea-recall/src/organs.odin", "bytes": 34794, "sha256": "7787eac94c9c4578810786a6388988e2614e58afc582817b9f7ef5d744b3b373" },
+    { "path": "Orraea-Odin/orraea-recall/src/confluence.odin", "bytes": 8471, "sha256": "7493342218eb97cd411c13ecf14184304cb72c4ac9dc2f8dab79b55f95fe264e" },
+    { "path": "Orraea-Odin/orraea-recall/src/weaver.odin", "bytes": 22992, "sha256": "c0c0bb78662ebe7ab62dc306cd42e7866662b4f2e139bf54930e862108b28183" },
+    { "path": "Orraea-Odin/orraea-recall/src/environment.odin", "bytes": 6086, "sha256": "5d4121b2dfc780a9fd6a7dc4554f7ba02597d37eb9dc03a20b7752f17ce4165f" },
+    { "path": "Orraea-Odin/orraea-recall/src/index.odin", "bytes": 36742, "sha256": "91a17cd99de2598f74087c6c9e6c9ace38b65f686f69a9d0ac8dde7845557349" },
+    { "path": "Orraea-Odin/orraea-recall/src/recall_test.odin", "bytes": 39754, "sha256": "4d74d157cc8044795efa99bef5ef68f2f75a03e9162dd2f310b21860f1cbeea6" },
+    { "path": "Orraea-Odin/orraea-recall/bench/main.odin", "bytes": 24293, "sha256": "1a885b8490bb178ea9b61fe368ad4488bdcdcc0587efd2f567cceb35efd2c7f3" }
+  ]
+}
