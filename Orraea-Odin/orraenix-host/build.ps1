@@ -1,10 +1,10 @@
 param(
-    [switch]$TestOnly
+    [switch]$TestOnly,
+    [string]$OutDir = "G:\orraenix-host-target"
 )
 
 $ErrorActionPreference = "Stop"
 $odin = "C:\Tools\Odin\dev-2026-12\odin.exe"
-$outDir = "C:\foundry-target"
 if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir | Out-Null }
 
 $pkgDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -23,4 +23,18 @@ $flags = @(
 )
 
 & $odin @flags
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+if ($TestOnly) { exit 0 }
+
+$buildFlags = @(
+    "build", (Join-Path $pkgDir "server"),
+    "-out:$outDir\orraenix_host_server.exe",
+    "-o:speed", "-microarch:native",
+    "-vet", "-vet-packages:orraenix_host",
+    "-collection:kitsune_origin_slp=$originSlp",
+    "-collection:kitsune=$kitsuneFst",
+    "-extra-linker-flags:/LIBPATH:C:\orraea-odin-target"
+)
+
+& $odin @buildFlags
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

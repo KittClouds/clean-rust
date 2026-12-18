@@ -1,6 +1,7 @@
 package orraenix_host
 
 import "core:fmt"
+import "core:encoding/json"
 import "core:os"
 import "core:strings"
 import "core:testing"
@@ -49,7 +50,7 @@ test_orraenix_host_mcp_foundry_memory_and_fail_closed :: proc(t: ^testing.T) {
 	testing.expect(t, ok && host != nil, "orraenix_host_init must succeed")
 	defer orraenix_host_destroy(host)
 
-	orraenix_host_register_token(host, "tok-owner", "owner-1", 0x07, .Owner)
+	orraenix_host_register_token(host, "tok-owner", "owner-1", 0x07|HOST_ACL_WORKSPACE_EXEC, .Owner)
 	orraenix_host_register_token(host, "tok-reader", "reader-1", 0x01, .Restricted)
 
 	wt, wok := fc.catalog_register_worktree(host.catalog, "orraea", wt_dir, 0x01, false)
@@ -71,6 +72,10 @@ test_orraenix_host_mcp_foundry_memory_and_fail_closed :: proc(t: ^testing.T) {
 	denied_resp := mcp_dispatch(host, "tok-unknown", decoded.payload)
 	defer delete(denied_resp)
 	testing.expect(t, strings.contains(denied_resp, "ACCESS_DENIED"), "unknown token must fail closed with ACCESS_DENIED")
+	list_resp := mcp_dispatch(host, "tok-reader", `{"jsonrpc":"2.0","id":11,"method":"tools/list","params":{}}`)
+	defer delete(list_resp)
+	_, list_json_err := json.parse(transmute([]u8)list_resp, .JSON, true, context.temp_allocator)
+	testing.expect(t, list_json_err == .None && strings.contains(list_resp, "inputSchema"), "MCP tool catalog must be valid JSON with typed schemas")
 
 	// Authorized MCP foundry_search + foundry_archaeology + graph_impact
 	search_resp := mcp_dispatch(host, decoded.token, decoded.payload)
@@ -116,14 +121,21 @@ test_orraenix_host_ssh_bridge_scope_and_cancel :: proc(t: ^testing.T) {
 	host, ok := orraenix_host_init(cfg)
 	testing.expect(t, ok, "init host for ssh test")
 	defer orraenix_host_destroy(host)
-	orraenix_host_register_token(host, "tok-owner", "owner-1", 0x07, .Owner)
+	orraenix_host_register_token(host, "tok-owner", "owner-1", 0x07|HOST_ACL_WORKSPACE_EXEC, .Owner)
 
 	// Path scoping checks (must reject Windows paths & traversal)
 	testing.expect(t, ssh_validate_workspace_path(host.ssh_cfg, "/workspace/clean-rust"), "/workspace/clean-rust valid")
 	testing.expect(t, !ssh_validate_workspace_path(host.ssh_cfg, "C:\\code land\\clean-rust"), "Windows drive path rejected")
 	testing.expect(t, !ssh_validate_workspace_path(host.ssh_cfg, "/workspace/../etc"), "traversal rejected")
+	testing.expect(t, !ssh_validate_workspace_path(host.ssh_cfg, "/workspace/contains space"), "shell-unsafe workspace path rejected")
+	testing.expect(t, http_origin_allowed("https://lab.kittcloudworx.dpdns.org"), "configured lab origin accepted")
+	testing.expect(t, !http_origin_allowed("https://untrusted.example"), "untrusted browser origin rejected")
 
 	// Cancellation check
+	denied_exec := mcp_dispatch(host, "tok-reader", `{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"workspace_exec","arguments":{"remote_path":"/workspace","command":"printf denied"}}}`)
+	defer delete(denied_exec)
+	testing.expect(t, strings.contains(denied_exec, "ACCESS_DENIED"), "non-owner must not acquire workspace execution")
+
 	cancel_resp := mcp_dispatch(host, "tok-owner", `{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"workspace_cancel","arguments":{"job_id":"job-cancel-1"}}}`)
 	defer delete(cancel_resp)
 	testing.expect(t, strings.contains(cancel_resp, `\"cancelled\":true`), "workspace_cancel must mark job cancelled")
@@ -131,6 +143,11 @@ test_orraenix_host_ssh_bridge_scope_and_cancel :: proc(t: ^testing.T) {
 	exec_res := ssh_exec_remote(host, "job-cancel-1", "/workspace/clean-rust", "echo hi")
 	defer ssh_exec_result_destroy(&exec_res)
 	testing.expect(t, exec_res.status == .Cancelled, "cancelled job must return .Cancelled")
+
+	argv, argv_ok := ssh_build_exec_argv(host.ssh_cfg, "/workspace/clean-rust", "printf one", context.temp_allocator)
+	testing.expect(t, argv_ok && len(argv) > 0, "valid workspace command should produce SSH argv")
+	testing.expect(t, strings.contains(argv[len(argv)-1], "timeout --signal=TERM") && strings.contains(argv[len(argv)-1], "ReadWritePaths=/workspace") && strings.contains(argv[len(argv)-1], "ProtectSystem=strict"), "SSH command should be time-bounded and workspace-write-scoped")
+	free_all(context.temp_allocator)
 
 	// Live probe to 10.77.0.2:2222 (informational; offline LAN host is reported cleanly)
 	reachable := ssh_probe_reachable(host.ssh_cfg)

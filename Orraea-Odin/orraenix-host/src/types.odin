@@ -25,8 +25,8 @@ DEFAULT_HOST_CONFIG :: Host_Config{
 	domain_id              = "orraenix-main",
 	ssh_host               = "10.77.0.2",
 	ssh_port               = 2222,
-	ssh_user               = "orraenix",
-	ssh_key_path           = "C:\\Users\\shuga\\.ssh\\id_ed25519",
+	ssh_user               = "kittcloud",
+	ssh_key_path           = "",
 	ssh_workspace_root     = "/workspace",
 	require_verified_reads = true,
 }
@@ -59,6 +59,8 @@ Ssh_Job_State :: struct {
 	cancelled: bool,
 	completed: bool,
 }
+
+HOST_ACL_WORKSPACE_EXEC :: u64(1) << 32
 
 Ipc_Frame :: struct {
 	token:   string,

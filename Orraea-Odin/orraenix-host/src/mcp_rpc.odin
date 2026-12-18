@@ -107,14 +107,26 @@ mcp_dispatch :: proc(
 	switch method {
 	case "initialize":
 		return fmt.aprintf(
-			`%s"jsonrpc":"2.0","id":%s,"result":%s"protocolVersion":"2024-11-05","capabilities":%s"tools":%s%s%s,"serverInfo":%s"name":"orraenix-host","version":"0.1.0"%s%s%s`,
+			`%s"jsonrpc":"2.0","id":%s,"result":%s"protocolVersion":"2025-11-25","capabilities":%s"tools":%s%s%s,"serverInfo":%s"name":"orraenix-host","version":"0.2.0"%s%s%s`,
 			"{", id_str, "{", "{", "{", "}", "}", "{", "}", "}", "}", allocator = allocator,
 		)
 	case "tools/list":
-		return fmt.aprintf(
-			`%s"jsonrpc":"2.0","id":%s,"result":%s"tools":[%s"name":"recall"%s,%s"name":"foundry_search"%s,%s"name":"foundry_archaeology"%s,%s"name":"memory_publish"%s,%s"name":"graph_impact"%s,%s"name":"workspace_exec"%s,%s"name":"workspace_cancel"%s]%s%s`,
-			"{", id_str, "{", "{", "}", "{", "}", "{", "}", "{", "}", "{", "}", "{", "}", "{", "}", "}", "}", allocator = allocator,
-		)
+		tool_list := `{"tools":[
+			{"name":"recall","description":"Recall authorized scientific memory.","inputSchema":{"type":"object","properties":{"query":{"type":"string","minLength":1,"maxLength":4096},"domain_id":{"type":"string","maxLength":128}},"required":["query"],"additionalProperties":false}},
+			{"name":"foundry_search","description":"Search authorized code symbols and source spans.","inputSchema":{"type":"object","properties":{"query":{"type":"string","minLength":1,"maxLength":4096},"limit":{"type":"integer","minimum":1,"maximum":50}},"required":["query"],"additionalProperties":false}},
+			{"name":"foundry_archaeology","description":"Find symbol history across indexed worktrees.","inputSchema":{"type":"object","properties":{"symbol":{"type":"string","minLength":1,"maxLength":512}},"required":["symbol"],"additionalProperties":false}},
+			{"name":"memory_publish","description":"Publish a proposed scientific note to the authorized domain.","inputSchema":{"type":"object","properties":{"domain_id":{"type":"string","maxLength":128},"local_id":{"type":"string","minLength":1,"maxLength":128},"title":{"type":"string","minLength":1,"maxLength":512},"body":{"type":"string","minLength":1,"maxLength":16384},"idempotency_key":{"type":"string","minLength":1,"maxLength":128}},"required":["local_id","title","body","idempotency_key"],"additionalProperties":false}},
+			{"name":"graph_impact","description":"Return bounded Pharos impact edges for a symbol.","inputSchema":{"type":"object","properties":{"symbol":{"type":"string","minLength":1,"maxLength":512},"limit":{"type":"integer","minimum":1,"maximum":128}},"required":["symbol"],"additionalProperties":false}},
+			{"name":"workspace_exec","description":"Execute one shell command over authenticated SSH from a validated directory beneath /workspace. A systemd user sandbox makes the system read-only, confines persistent writes to /workspace, and uses a private /tmp. Commands are limited to 8192 characters and 120 seconds; output is returned as UTF-8 text.","inputSchema":{"type":"object","properties":{"job_id":{"type":"string","minLength":1,"maxLength":128},"remote_path":{"type":"string","minLength":10,"maxLength":1024,"pattern":"^/workspace(/[A-Za-z0-9_.-]+)*$"},"command":{"type":"string","minLength":1,"maxLength":8192}},"required":["command"],"additionalProperties":false}},
+			{"name":"workspace_cancel","description":"Cancel a workspace job ID before its execution starts.","inputSchema":{"type":"object","properties":{"job_id":{"type":"string","minLength":1,"maxLength":128}},"required":["job_id"],"additionalProperties":false}}
+		]}`
+		sb := strings.builder_make(allocator)
+		strings.write_string(&sb, `{"jsonrpc":"2.0","id":`)
+		strings.write_string(&sb, id_str)
+		strings.write_string(&sb, `,"result":`)
+		strings.write_string(&sb, tool_list)
+		strings.write_byte(&sb, '}')
+		return strings.to_string(sb)
 	case "tools/call":
 		// Fail-closed pre-retrieval authentication on every tool call
 		principal, auth_ok := fsearch.host_token_authenticate(&host.foundry.registry, token)
@@ -126,6 +138,11 @@ mcp_dispatch :: proc(
 		params, p_obj := params_v.(json.Object)
 		if !p_obj do return rpc_err(id_str, -32602, "invalid params", allocator)
 		tname := json_str_field(params, "name")
+		if tname == "workspace_exec" || tname == "workspace_cancel" {
+			if !auth_ok || (principal.role != .Engineer && principal.role != .Owner) || (principal.acl_mask & HOST_ACL_WORKSPACE_EXEC) == 0 {
+				return rpc_err(id_str, -32001, "ACCESS_DENIED", allocator)
+			}
+		}
 		args_v, has_a := params["arguments"]
 		args: json.Object
 		if has_a {
@@ -231,8 +248,10 @@ mcp_dispatch :: proc(
 			rpath := json_str_field(args, "remote_path", "/workspace")
 			cmd := json_str_field(args, "command")
 			sres := ssh_exec_remote(host, job_id, rpath, cmd, context.temp_allocator)
-			payload := fmt.tprintf(`%s"status":%d,"exit_code":%d,"stderr":%q%s`, "{", int(sres.status), sres.exit_code, sres.stderr, "}")
-			return rpc_ok_tool(id_str, payload, sres.status != .Ok, allocator)
+			payload := fmt.tprintf(`%s"status":%d,"exit_code":%d,"stdout":%q,"stderr":%q%s`, "{", int(sres.status), sres.exit_code, sres.stdout, sres.stderr, "}")
+			tool_err := sres.status != .Ok || sres.exit_code != 0
+			ssh_exec_result_destroy(&sres, context.temp_allocator)
+			return rpc_ok_tool(id_str, payload, tool_err, allocator)
 
 		case "workspace_cancel":
 			job_id := json_str_field(args, "job_id", "job-1")
