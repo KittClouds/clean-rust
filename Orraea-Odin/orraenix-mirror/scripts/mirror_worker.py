@@ -38,6 +38,7 @@ PROJECTION_MANIFEST = FOUNDRY_PROJECTION_ROOT / "odin-search-projection-manifest
 MAX_SOURCE_READ = 16_384
 PAGE_SIZE = 128
 BATCH_SIZE = 32
+PROJECTION_REFRESH_SECONDS = 300
 MAX_FRAME = 8 * 1024 * 1024
 PROC_DECL = re.compile(r"^\s*([A-Za-z_]\w*)\s*::\s*proc\b")
 TYPE_DECL = re.compile(r"^\s*([A-Za-z_]\w*)\s*::\s*struct\b")
@@ -573,11 +574,15 @@ def run(args: argparse.Namespace) -> int:
         max_records = args.max_records
         client: NativeMcp | None = None
         failures = 0
+        last_projection_refresh = 0.0
         while True:
             try:
-                projection = refresh_projection()
-                if projection["written"] or projection["removed"]:
-                    logging.info("Odin projection refreshed: %s", json.dumps(projection, separators=(",", ":")))
+                now = time.monotonic()
+                if not state["pending"] or now - last_projection_refresh >= PROJECTION_REFRESH_SECONDS:
+                    projection = refresh_projection()
+                    last_projection_refresh = time.monotonic()
+                    if projection["written"] or projection["removed"]:
+                        logging.info("Odin projection refreshed: %s", json.dumps(projection, separators=(",", ":")))
                 if client is None:
                     client = NativeMcp()
                     failures = 0

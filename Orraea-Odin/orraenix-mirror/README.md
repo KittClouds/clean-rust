@@ -4,7 +4,7 @@ This sidecar copies shared ORRÆNIX R02 Notebook heads and Library research run/
 
 Each source revision is read in bounded 16,384-byte ranges, checked against ORRÆNIX's payload length and SHA-256, imported under a deterministic immutable Odin key, and read back from Odin for byte and digest equality. A replay of the same revision is a no-op. Source lifecycle and owner are retained as origin metadata; mirrored Odin records stay `Proposed`. Restricted/private source revisions are skipped and counted.
 
-The worker polls every five minutes while idle, drains an initial backlog in batches, and reconnects with bounded backoff after a transport failure. State and payloads live under `D:\orraenix-r08-live\odin-library-mirror`, outside the frozen host package and its soak manifest. No host binary, host configuration, or host-state file is modified.
+The worker polls every five minutes while idle, drains an initial backlog in batches, and reconnects with bounded backoff after a transport failure. It refreshes the Odin search projection at startup, when the backlog empties, and at most once per five minutes while draining, so a changing source tree does not trigger a full Foundry refresh for every record batch. State and payloads live under `D:\orraenix-r08-live\odin-library-mirror`, outside the frozen host package and its soak manifest. No host binary, host configuration, or host-state file is modified.
 
 ## Foundry exposure
 
