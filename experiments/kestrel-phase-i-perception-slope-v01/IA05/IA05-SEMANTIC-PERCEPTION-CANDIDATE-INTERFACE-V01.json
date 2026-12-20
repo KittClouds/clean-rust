@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kammi-lab.local/schemas/kestrel/semantic-perception-candidate-v1.json",
+  "title": "KESTREL developmental semantic-perception candidate interface",
+  "description": "Preserves mention-occurrence identity, source coordinates, separate existence and conditional-type scores, admission decisions, and competing hypotheses. Scores are not probabilities unless an explicit calibration record says otherwise.",
+  "type": "object",
+  "required": ["schema_version", "document_id", "text_sha256", "coordinate_system", "occurrences"],
+  "properties": {
+    "schema_version": {"const": "kestrel.semantic-perception-candidate.v1"},
+    "document_id": {"type": "string", "minLength": 1},
+    "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "coordinate_system": {"const": "half_open_utf8_byte_offsets"},
+    "model_and_interface": {
+      "type": "object",
+      "required": ["observer_id", "checkpoint_sha256", "scorer_version"],
+      "properties": {
+        "observer_id": {"type": "string"},
+        "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "scorer_version": {"type": "string"},
+        "feature_cache_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["occurrence_id", "source_span", "existence", "conditional_type", "admission", "competing_hypotheses"],
+        "properties": {
+          "occurrence_id": {"type": "string", "description": "Document-local mention-candidate identity; distinct from any entity identity."},
+          "source_span": {
+            "type": "object",
+            "required": ["start_byte", "end_byte", "text"],
+            "properties": {
+              "start_byte": {"type": "integer", "minimum": 0},
+              "end_byte": {"type": "integer", "minimum": 1},
+              "text": {"type": "string"},
+              "token_start": {"type": ["integer", "null"], "minimum": 0},
+              "token_end_exclusive": {"type": ["integer", "null"], "minimum": 1}
+            },
+            "additionalProperties": false
+          },
+          "existence": {
+            "type": "object",
+            "required": ["raw_score", "score_kind", "calibration_status"],
+            "properties": {
+              "raw_score": {"type": "number"},
+              "score_kind": {"enum": ["logit", "margin", "probability", "other"]},
+              "calibration_status": {"enum": ["calibrated", "uncalibrated", "unknown"]}
+            },
+            "additionalProperties": false
+          },
+          "conditional_type": {
+            "type": "object",
+            "required": ["scores", "selected_type"],
+            "properties": {
+              "scores": {"type": "object", "additionalProperties": {"type": "number"}},
+              "selected_type": {"type": ["string", "null"]},
+              "selected_score": {"type": ["number", "null"]}
+            },
+            "additionalProperties": false
+          },
+          "admission": {
+            "type": "object",
+            "required": ["decision", "rule_id"],
+            "properties": {
+              "decision": {"enum": ["accepted", "rejected", "deferred", "not_evaluated"]},
+              "rule_id": {"type": "string"},
+              "threshold": {"type": ["number", "null"]},
+              "reason_code": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          },
+          "competing_hypotheses": {
+            "type": "object",
+            "properties": {
+              "boundary_alternatives": {"type": "array", "items": {"type": "string"}},
+              "entity_link_alternatives": {"type": "array", "items": {"type": "object"}},
+              "identity_status_alternatives": {"type": "array", "items": {"type": "object"}},
+              "notes": {"type": "array", "items": {"type": "string"}}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

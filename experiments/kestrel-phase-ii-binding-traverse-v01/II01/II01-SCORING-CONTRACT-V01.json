@@ -1,0 +1,83 @@
+{
+  "created_utc": "2026-12-03",
+  "development_only": true,
+  "methods": {
+    "alignment": "Exact half-open source-byte span, unique match only.",
+    "comparators": [
+      "singleton partition",
+      "NFKC casefold collapsed-whitespace exact surface grouping",
+      "same-minus-different logit margin threshold >= 0, 0.5, 1, 2, 4 with transitive union",
+      "complete-link, every cross-pair margin >= 0",
+      "signed agglomerative, highest positive cross-cluster margin sum until nonpositive",
+      "exact additive objective by positive-margin connected components up to 8 mentions; I3 fallback above 8"
+    ],
+    "metrics": [
+      "three-way pair classifier confusion/accuracy/macro-F1",
+      "same-versus-different ordering accuracy",
+      "identity resolved/unresolved status",
+      "partition pairwise precision/recall/F1 and B-cubed",
+      "per-family, per-seed and per-source-root results",
+      "5000 paired source-root bootstrap draws for pairwise F1 differences vs native"
+    ],
+    "native": "Project unchanged native cluster IDs onto exact-aligned gold-resolved occurrences; native unresolved predictions become singletons.",
+    "pair_labels": "Same=1 for two resolved mentions in the same entity cluster; different=0 for distinct resolved clusters; plausible antecedent=2 when one unresolved reference lists the resolved mention cluster; other unresolved/resolved pairs=0; unresolved/unresolved excluded."
+  },
+  "notes": [
+    "DEV labels were repeatedly exposed in R13/IA05 and are developmental evidence only.",
+    "No model parameters or encoder computations are changed.",
+    "All predictions and pair scores were committed and hash-verified before target scoring."
+  ],
+  "output_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\scores\\II01-IDENTITY-ATLAS-V01.json",
+  "parent_execution_contract_sha256": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8",
+  "population": {
+    "documents": 640,
+    "families": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8"
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "source_roots": 160
+  },
+  "prediction_files": [
+    {
+      "bytes": 342170,
+      "name": "seed-101-pairwise.jsonl.gz",
+      "sha256": "f4dc831eb473031dc899afc078b4c8609100b9f08e3dce735c3c9961fd8701b8"
+    },
+    {
+      "bytes": 363873,
+      "name": "seed-202-pairwise.jsonl.gz",
+      "sha256": "a1c225a437d6549fc6618b423863020078822d4fcc130837d39e84468cd3787f"
+    },
+    {
+      "bytes": 329935,
+      "name": "seed-303-pairwise.jsonl.gz",
+      "sha256": "bdfa1aef1e792b5b555cd7b51c3a2287820c9785015c29e28768e90bbd06668f"
+    }
+  ],
+  "prediction_manifest_sha256": "d38051873483e02b32c32eb545714f08ab79d4278e78397d876531b458dfc3d2",
+  "qualification_or_protected_access": false,
+  "schema": "kestrel.ii01.scoring-contract.v1",
+  "scoring_script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\src\\score_identity_atlas.py",
+  "scoring_script_sha256": "68a19f989bfe4bc2640e2054ce739e02907bc4b05bb21b842e5ef640533f8d46",
+  "source_files": {
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\SEMANTIC_OUTPUT_SCHEMA_v06.json": "901ad9a61b41f3fc53bf7bd4ee5a523baf83e390d190bb0b122ef23420a58174",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\input.jsonl": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\source_map.jsonl": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\score_r13_v02.py": "56302e8044c841af46d207437457d778479e72624f067c2b24d323bed47cad64",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\train_r13.py": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19",
+    "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\II01-EXECUTION-CONTRACT-V03.json": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8"
+  },
+  "status": "FROZEN_BEFORE_II01_DEV_TARGET_SCORING",
+  "target_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9"
+}

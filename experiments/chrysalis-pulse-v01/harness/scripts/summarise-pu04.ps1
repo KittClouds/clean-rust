@@ -1,0 +1,105 @@
+# Summarises every measurement run in receipts/raw into one JSON receipt.
+# Reads only the run record and peak files. Writes
+#   ..\PULSE-RESOURCE-BOUNDARY-RECEIPTS-V01.json
+# No source text, no principal identifiers and no machine identifiers are written.
+#
+# Usage (from the harness folder):
+#   powershell -NoProfile -File scripts\summarise-pu04.ps1
+
+$ErrorActionPreference = 'Stop'
+$harness = Resolve-Path (Join-Path $PSScriptRoot '..')
+$campaign = Resolve-Path (Join-Path $harness '..')
+$raw = Join-Path $campaign 'receipts\raw'
+$out = Join-Path $campaign 'PULSE-RESOURCE-BOUNDARY-RECEIPTS-V01.json'
+$stopPeakBytes = 2GB
+
+$runs = @(
+  @{ id = 'pu02-baseline-p0';          label = 'P0 inherited baseline, screening seeds 1-3';            policy = 'P0' },
+  @{ id = 'pu03-screen-p1-p3';         label = 'P1-P3 screening, screening seeds 1-3';                  policy = 'P1-P3' },
+  @{ id = 'pu03-p1-dels015';           label = 'P1 deletes ratio 0.15 sensitivity';                     policy = 'P1' },
+  @{ id = 'pu03-p1-dels045';           label = 'P1 deletes ratio 0.45 sensitivity';                     policy = 'P1' },
+  @{ id = 'pu04-p1-c1024-r12';         label = 'P1 compaction floor 1024, ratio 1:2';                   policy = 'P1' },
+  @{ id = 'pu04-p1-c16384-r12';        label = 'P1 compaction floor 16384, ratio 1:2';                  policy = 'P1' },
+  @{ id = 'pu04-p1-c1024-r34';         label = 'P1 compaction floor 1024, ratio 3:4';                   policy = 'P1' },
+  @{ id = 'pu04-p1-c4096-r34';         label = 'P1 compaction floor 4096, ratio 3:4';                   policy = 'P1' },
+  @{ id = 'pu04-p1-c16384-r34';        label = 'P1 compaction floor 16384, ratio 3:4';                  policy = 'P1' },
+  @{ id = 'pu06-confirm-p0-p3';        label = 'Confirmation seeds 101-103, P0-P3';                     policy = 'P0-P3' },
+  @{ id = 'pu06-confirm-p1-dels015';   label = 'Confirmation seeds 101-103, P1 deletes 0.15 (sensitivity)'; policy = 'P1' }
+)
+
+function Read-Jsonl($path) {
+  if (-not (Test-Path $path)) { return @() }
+  return @(Get-Content $path | Where-Object { $_.Trim() -ne '' } | ForEach-Object { $_ | ConvertFrom-Json })
+}
+
+$summaries = @()
+foreach ($run in $runs) {
+  $recFile = Join-Path $raw ($run.id + '-records.jsonl')
+  $peakFile = Join-Path $raw ($run.id + '-peak.jsonl')
+  if (-not (Test-Path $recFile)) { continue }
+  $recs = Read-Jsonl $recFile
+  $verify = @($recs | Where-Object { $_.pass -eq 'verify' })
+  $timing = @($recs | Where-Object { $_.pass -eq 'timing' })
+  $peaks = Read-Jsonl $peakFile
+
+  $okCount = @($verify | Where-Object { $_.status -eq 'ok' }).Count
+  $faultCount = @($verify | Where-Object { $_.fault -ne 'none' }).Count
+  $failedRebuilds = 0; $rebuilds = 0; $compactions = 0; $copied = 0.0; $reclaimed = 0.0
+  $maxDataCap = 0.0; $maxSpanCap = 0.0; $maxArenaLen = 0.0; $maxSpanCount = 0.0
+  foreach ($v in $verify) {
+    $failedRebuilds += [int]$v.metrics.failed_rebuilds
+    $rebuilds += [int]$v.metrics.num_rebuilds
+    $compactions += [int]$v.pulse.compactions
+    $copied += [double]$v.pulse.compact_bytes_copied
+    $reclaimed += [double]$v.pulse.compact_bytes_reclaimed
+    $maxDataCap = [math]::Max($maxDataCap, [double]$v.stats.arena_data_capacity)
+    $maxSpanCap = [math]::Max($maxSpanCap, [double]$v.stats.arena_span_capacity)
+    $maxArenaLen = [math]::Max($maxArenaLen, [double]$v.stats.arena_len)
+    $maxSpanCount = [math]::Max($maxSpanCount, [double]$v.stats.arena_span_count)
+  }
+  $maxLatencyMs = 0.0
+  foreach ($t in $timing) { $maxLatencyMs = [math]::Max($maxLatencyMs, [double]$t.latency_ns.max / 1e6) }
+  $exitNonZero = @($peaks | Where-Object { $_.exit_code -ne 0 }).Count
+  $maxPeak = 0.0
+  foreach ($p in $peaks) { $maxPeak = [math]::Max($maxPeak, [double]$p.peak_working_set_bytes) }
+
+  $summaries += [ordered]@{
+    run_id                    = $run.id
+    description               = $run.label
+    policy_scope              = $run.policy
+    verify_cells              = $verify.Count
+    verify_ok                 = $okCount
+    verify_fault_not_none     = $faultCount
+    timing_cells              = $timing.Count
+    process_cells            = $peaks.Count
+    nonzero_exit_codes        = $exitNonZero
+    failed_rebuilds           = $failedRebuilds
+    rebuilds                  = $rebuilds
+    compactions               = $compactions
+    compact_bytes_copied      = $copied
+    compact_bytes_reclaimed   = $reclaimed
+    max_arena_len_bytes       = $maxArenaLen
+    max_arena_data_capacity   = $maxDataCap
+    max_span_count            = $maxSpanCount
+    max_span_capacity         = $maxSpanCap
+    max_single_op_latency_ms  = [math]::Round($maxLatencyMs, 1)
+    max_peak_working_set_bytes = $maxPeak
+    peak_below_2_GiB_stop     = ($maxPeak -lt $stopPeakBytes)
+  }
+}
+
+$doc = [ordered]@{
+  schema          = 'pulse-resource-boundary-receipts/v01'
+  campaign        = 'LEXICON-CHRYSALIS-PULSE-V01'
+  status          = 'Generated by harness/scripts/summarise-pu04.ps1 from receipts/raw. Ai-only, exploratory evidence. Not human-adjudicated.'
+  stop_conditions = [ordered]@{
+    peak_working_set_limit_bytes = $stopPeakBytes
+    rule                         = 'Any cell whose peak working set exceeds 2 GiB halts the campaign.'
+    largest_base_keys            = 200000
+    note                         = 'No allocation experiment at 4 GiB or above was run. The largest base is 200,000 keys, and no million-key campaign was run.'
+  }
+  runs = $summaries
+}
+$json = $doc | ConvertTo-Json -Depth 6
+[System.IO.File]::WriteAllText($out, $json, (New-Object System.Text.UTF8Encoding($false)))
+"wrote $out with $($summaries.Count) runs"

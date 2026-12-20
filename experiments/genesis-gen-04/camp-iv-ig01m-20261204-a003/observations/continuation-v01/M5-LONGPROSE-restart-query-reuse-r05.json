@@ -1,0 +1,776 @@
+{
+  "attempt_id": "ig01m-a003-offline-replay-r05",
+  "classification": "developmental_only",
+  "continuation_kind": "append_only_after_operational_flexibility_amendment",
+  "generation_geometry": {
+    "all_block_boundaries_keys_payloads_and_occurrence_bindings_valid": true,
+    "documents": 101,
+    "empty_p2_blocks": 101,
+    "encoded_header_bytes": 91044,
+    "encoded_payload_bytes": 396827,
+    "geometry_sha256": "eaa91712d61905a5611d146fedfe1d68ec8cfa3bf3badd6f933d27a0442418af",
+    "nonempty_p2_blocks": 404,
+    "p2_blocks": 505,
+    "p2_span_headers": 45289,
+    "p2_stream_bytes": 488561,
+    "queries_in_frozen_input": 36
+  },
+  "historical_result_projection_reconciliation": {
+    "p2": {
+      "exact_rows_including_position_work": 36,
+      "mismatches": [],
+      "required_rows": 36,
+      "status": "PASS"
+    },
+    "r0": {
+      "exact_rows": 36,
+      "mismatches": [],
+      "required_rows": 36,
+      "status": "PASS"
+    }
+  },
+  "input_bindings": {
+    "historical_observation_population": 36,
+    "historical_p2_observations_path": "experiments\\genesis-gen-04\\camp-iv-ig01r-ig02a-20261204\\observations\\phase-b\\longprose\\p2\\genesis-camp-iv-ig01r-ig02a-20261204-a001-longprose-p2-LONGPROSE_DEV_V01-IDX-P2.jsonl",
+    "historical_p2_observations_sha256": "8fe05a1c0ca82fdbdb2f078a6047e79be5fd5114e6fb101c43ada159d2f8b0f5",
+    "historical_r0_observations_path": "experiments\\genesis-gen-04\\camp-iv-ig01r-ig02a-20261204\\observations\\phase-b\\longprose\\r0\\genesis-camp-iv-ig01r-ig02a-20261204-a001-longprose-r0-LONGPROSE_DEV_V01-IDX-R0.jsonl",
+    "historical_r0_observations_sha256": "09de77189d3c089ebc630595701961eb2d659270df5de24978388f2643393afe",
+    "queries_bytes": 9213,
+    "queries_path": "experiments\\genesis-gen-04\\gen-engine\\fob-v4\\bench-dev\\LONGPROSE_DEV_V01_SMOKE_QUERIES.json",
+    "queries_sha256": "cfcdd2491f33e6236080a90d9fe4b235b36be9fd82f2c980a03b9d20d708218c",
+    "query_hash_pin_authority": "IG01M-SOURCE-PIN-ERRATUM-V01 corrected_sha256",
+    "sections_bytes": 610125,
+    "sections_path": "experiments\\genesis-gen-04\\gen-engine\\fob-v4\\bench-dev\\LONGPROSE_DEV_V01_SECTIONS.json",
+    "sections_sha256": "4532a494f87fef21a7825fae0bd2ee3534796f3d798325ff350d7dde0c8356cb",
+    "trace_attempt_id": "ig01m-a003-longprose-p2-r02",
+    "trace_completion_record": {
+      "attempt_id": "ig01m-a003-longprose-p2-r02",
+      "observation_count": 36,
+      "observation_sha256": "e264d103ea34bcd6296314eec5bf5f4647149c755a7dab6cb9e490800493d961",
+      "record_type": "complete",
+      "source_sha256": "d70be5908fc110fdcce17e5add6b50f28a7be8dd515269772e375536d146595d",
+      "workload_id": "ig01m-longprose-dev-v01:p2:v3-ab:single-pass"
+    },
+    "trace_path": "D:\\genesis-ig01m-a003-flex-20261204\\output\\LONGPROSE-P2-trace-r02.jsonl",
+    "trace_sha256": "ebe0768b9fdd5d43749422f18d1e46dcfdeba832f0a9a7e5ae2dacfc1e17c3d5",
+    "trace_source_sha256": "d70be5908fc110fdcce17e5add6b50f28a7be8dd515269772e375536d146595d",
+    "trace_workload_id": "ig01m-longprose-dev-v01:p2:v3-ab:single-pass"
+  },
+  "limitations": [
+    "The A003 P1 and P2 SCALE100K record-comparison attempts did not publish complete M4 allocation receipts; current matched P1/P2 memory screening therefore remains unevaluable.",
+    "Restart and cache costs are offline models, not implemented treatments or latency measurements.",
+    "Workspace scratch capacities are recorded, but per-event allocator call counts were not instrumented in M3.",
+    "Historical R0/P2 projection equality is a reproducibility check on exposed developmental material, not independent population evidence."
+  ],
+  "m3_observed_access": {
+    "access_event_count": 3923,
+    "counter_convention": "All observed events have no parent_event; therefore each event's native counters are exclusive and inclusive totals are identical for this trace.",
+    "independent_baseline_replay": {
+      "exactly_reconciled_events": 3923,
+      "first_mismatch_event": null,
+      "method": "Decode every P2 block header once; independently lower-bound each requested term key, reproduce the native early-stop scan and prefix/header/payload byte accounting, and compare per-event outcome and counters.",
+      "required_events": 3923,
+      "status": "PASS"
+    },
+    "native_instrumentation": {
+      "header_visits_per_materialized_span": 80.1840428243691,
+      "max_workspace_scratch_capacity_component_bytes": 384,
+      "per_event_allocator_call_count_recorded": false,
+      "per_query_scratch_capacity_components_recorded": true,
+      "total_header_bytes_inspected": 638414,
+      "total_header_visits": 314562,
+      "total_materialized_occurrences": 21288,
+      "total_materialized_spans": 3923,
+      "total_payload_bytes_accessed": 59560
+    },
+    "operations": {
+      "SelectiveLookup": 3923
+    },
+    "outcomes": {
+      "Hit": 3923
+    },
+    "parented_nested_events": 0,
+    "query_count": 36,
+    "repeated_key_events": 16
+  },
+  "parent_stop_run": "research:run:genesis-gen-04-camp-iv-ig01m:a003-capacity-stop-20261204t131151z-r02:a001",
+  "query_local_reuse_replay": {
+    "baseline_header_visits": 314562,
+    "budget_fallbacks": 0,
+    "exact_semantic_replay_matches": 3923,
+    "expected_semantic_replay_matches": 3923,
+    "model": "per-query contiguous decoded-header prefix cache plus exact key-result index; cache reset after each query; no cross-query state",
+    "modeled_cached_header_entries_created": 5410,
+    "modeled_count_prefix_bytes_not_revisited": 5564,
+    "modeled_exact_key_entries_created": 99,
+    "modeled_header_visits": 136400,
+    "query_local_peak_scratch_bytes": 109567,
+    "query_peak_scratch_bytes": [
+      35520,
+      73988,
+      36000,
+      107557,
+      30933,
+      21452,
+      77942,
+      71362,
+      46560,
+      36693,
+      95826,
+      80887,
+      77520,
+      86366,
+      82907,
+      58826,
+      20361,
+      73908,
+      58988,
+      74228,
+      97316,
+      109567,
+      80666,
+      9188,
+      54790,
+      65138,
+      64539,
+      78097,
+      56584,
+      38132,
+      6753,
+      71251,
+      41134,
+      72015,
+      77944,
+      88651
+    ],
+    "recoverable_share_of_observed_header_visits_percent": 56.6381190353571,
+    "recovered_header_visits": 178162,
+    "repeated_key_cache_hits": 16,
+    "repeated_key_events": 16,
+    "repeated_key_saved_header_visits": 1147,
+    "same_stream_new_key_accesses": 2778,
+    "same_stream_prefix_saved_header_visits": 177015,
+    "serving_data_structure_model": {
+      "allocator_and_hash_table_overhead_measured": false,
+      "decoded_header_entry_bytes": 16,
+      "exact_key_result_entry_bytes": 16,
+      "metadata_widths_are_packed_logical_bytes": true,
+      "payload_materialization": "preserved; cached keys retain immutable-generation offsets and payloads are decoded in original request order",
+      "scratch_budget_bytes": 1048576,
+      "stream_descriptor_bytes": 13
+    },
+    "stream_descriptor_reuses": 2794,
+    "trigger_screen": {
+      "classification": "SUPPORTED_FOR_TREATMENT_PROPOSAL",
+      "preserves_operation_order_outcomes_and_payload_consumption": true,
+      "recoverable_visits_at_least_25_percent": true,
+      "scope": "offline trace replay only; no treatment was implemented or timed",
+      "scratch_at_most_one_mib_per_worker": true
+    }
+  },
+  "restart_replay": [
+    {
+      "baseline_header_visits": 314562,
+      "checkpoint_count": 5836,
+      "complete_restart_state": {
+        "checkpoint_directory_entry_fields": [
+          "key_after:u32",
+          "checkpoint_ordinal:u32"
+        ],
+        "checkpoint_directory_entry_width_bytes": 8,
+        "fields": [
+          "document_id:u32",
+          "namespace_id:u8",
+          "stream_block_end:u32",
+          "span_ordinal:u32",
+          "previous_term_key:u32",
+          "header_start:u32",
+          "payload_start:u32",
+          "payload_end:u32"
+        ],
+        "packed_state_width_bytes": 29,
+        "per_stream_directory_descriptor_width_bytes": 13,
+        "restart_states_valid": true
+      },
+      "directory_comparison_bytes_at_four_bytes_per_key": 79748,
+      "directory_key_comparisons": 19937,
+      "enumeration_events_unchanged": 0,
+      "exact_access_result_matches": 3923,
+      "first_mismatch_event": null,
+      "interval_spans": 8,
+      "modeled_metadata_bytes": {
+        "allocator_and_alignment_overhead_measured": false,
+        "checkpoint_directory_entries": 46688,
+        "restart_states": 169244,
+        "stream_directory_descriptors": 5252,
+        "total": 221184
+      },
+      "nonempty_stream_count": 404,
+      "predicted_reduction_percent": 94.52635728409662,
+      "query_level_header_visits": [
+        {
+          "header_visits": 566,
+          "query_sequence": 0
+        },
+        {
+          "header_visits": 354,
+          "query_sequence": 1
+        },
+        {
+          "header_visits": 187,
+          "query_sequence": 2
+        },
+        {
+          "header_visits": 698,
+          "query_sequence": 3
+        },
+        {
+          "header_visits": 180,
+          "query_sequence": 4
+        },
+        {
+          "header_visits": 140,
+          "query_sequence": 5
+        },
+        {
+          "header_visits": 252,
+          "query_sequence": 6
+        },
+        {
+          "header_visits": 418,
+          "query_sequence": 7
+        },
+        {
+          "header_visits": 394,
+          "query_sequence": 8
+        },
+        {
+          "header_visits": 281,
+          "query_sequence": 9
+        },
+        {
+          "header_visits": 674,
+          "query_sequence": 10
+        },
+        {
+          "header_visits": 435,
+          "query_sequence": 11
+        },
+        {
+          "header_visits": 332,
+          "query_sequence": 12
+        },
+        {
+          "header_visits": 709,
+          "query_sequence": 13
+        },
+        {
+          "header_visits": 535,
+          "query_sequence": 14
+        },
+        {
+          "header_visits": 424,
+          "query_sequence": 15
+        },
+        {
+          "header_visits": 252,
+          "query_sequence": 16
+        },
+        {
+          "header_visits": 483,
+          "query_sequence": 17
+        },
+        {
+          "header_visits": 595,
+          "query_sequence": 18
+        },
+        {
+          "header_visits": 461,
+          "query_sequence": 19
+        },
+        {
+          "header_visits": 618,
+          "query_sequence": 20
+        },
+        {
+          "header_visits": 716,
+          "query_sequence": 21
+        },
+        {
+          "header_visits": 418,
+          "query_sequence": 22
+        },
+        {
+          "header_visits": 51,
+          "query_sequence": 23
+        },
+        {
+          "header_visits": 605,
+          "query_sequence": 24
+        },
+        {
+          "header_visits": 449,
+          "query_sequence": 25
+        },
+        {
+          "header_visits": 402,
+          "query_sequence": 26
+        },
+        {
+          "header_visits": 1331,
+          "query_sequence": 27
+        },
+        {
+          "header_visits": 694,
+          "query_sequence": 28
+        },
+        {
+          "header_visits": 372,
+          "query_sequence": 29
+        },
+        {
+          "header_visits": 41,
+          "query_sequence": 30
+        },
+        {
+          "header_visits": 615,
+          "query_sequence": 31
+        },
+        {
+          "header_visits": 349,
+          "query_sequence": 32
+        },
+        {
+          "header_visits": 235,
+          "query_sequence": 33
+        },
+        {
+          "header_visits": 1489,
+          "query_sequence": 34
+        },
+        {
+          "header_visits": 463,
+          "query_sequence": 35
+        }
+      ],
+      "recovered_header_visits": 297344,
+      "recovered_share_of_observed_header_visits_percent": 94.52635728409662,
+      "required_access_result_matches": 3923,
+      "restart_header_visits": 17218,
+      "trigger_screen": {
+        "classification": "UNEVALUABLE_FROM_AVAILABLE_EVIDENCE",
+        "current_matched_p1_p2_allocator_live_screen_available": false,
+        "predicted_reduction_at_least_50_percent": true,
+        "reason": "The current matched 100K P1/P2 retained-allocation measurements did not publish because the compact-sidecar comparison attempts failed; modeled metadata is reported but cannot replace the required measured memory screen.",
+        "recovered_visits_at_least_25_percent_of_observed": true
+      }
+    },
+    {
+      "baseline_header_visits": 314562,
+      "checkpoint_count": 3025,
+      "complete_restart_state": {
+        "checkpoint_directory_entry_fields": [
+          "key_after:u32",
+          "checkpoint_ordinal:u32"
+        ],
+        "checkpoint_directory_entry_width_bytes": 8,
+        "fields": [
+          "document_id:u32",
+          "namespace_id:u8",
+          "stream_block_end:u32",
+          "span_ordinal:u32",
+          "previous_term_key:u32",
+          "header_start:u32",
+          "payload_start:u32",
+          "payload_end:u32"
+        ],
+        "packed_state_width_bytes": 29,
+        "per_stream_directory_descriptor_width_bytes": 13,
+        "restart_states_valid": true
+      },
+      "directory_comparison_bytes_at_four_bytes_per_key": 65096,
+      "directory_key_comparisons": 16274,
+      "enumeration_events_unchanged": 0,
+      "exact_access_result_matches": 3923,
+      "first_mismatch_event": null,
+      "interval_spans": 16,
+      "modeled_metadata_bytes": {
+        "allocator_and_alignment_overhead_measured": false,
+        "checkpoint_directory_entries": 24200,
+        "restart_states": 87725,
+        "stream_directory_descriptors": 5252,
+        "total": 117177
+      },
+      "nonempty_stream_count": 404,
+      "predicted_reduction_percent": 89.71967370502476,
+      "query_level_header_visits": [
+        {
+          "header_visits": 958,
+          "query_sequence": 0
+        },
+        {
+          "header_visits": 674,
+          "query_sequence": 1
+        },
+        {
+          "header_visits": 267,
+          "query_sequence": 2
+        },
+        {
+          "header_visits": 1378,
+          "query_sequence": 3
+        },
+        {
+          "header_visits": 380,
+          "query_sequence": 4
+        },
+        {
+          "header_visits": 284,
+          "query_sequence": 5
+        },
+        {
+          "header_visits": 476,
+          "query_sequence": 6
+        },
+        {
+          "header_visits": 706,
+          "query_sequence": 7
+        },
+        {
+          "header_visits": 714,
+          "query_sequence": 8
+        },
+        {
+          "header_visits": 497,
+          "query_sequence": 9
+        },
+        {
+          "header_visits": 1242,
+          "query_sequence": 10
+        },
+        {
+          "header_visits": 883,
+          "query_sequence": 11
+        },
+        {
+          "header_visits": 636,
+          "query_sequence": 12
+        },
+        {
+          "header_visits": 1309,
+          "query_sequence": 13
+        },
+        {
+          "header_visits": 991,
+          "query_sequence": 14
+        },
+        {
+          "header_visits": 824,
+          "query_sequence": 15
+        },
+        {
+          "header_visits": 452,
+          "query_sequence": 16
+        },
+        {
+          "header_visits": 891,
+          "query_sequence": 17
+        },
+        {
+          "header_visits": 1115,
+          "query_sequence": 18
+        },
+        {
+          "header_visits": 885,
+          "query_sequence": 19
+        },
+        {
+          "header_visits": 1138,
+          "query_sequence": 20
+        },
+        {
+          "header_visits": 1244,
+          "query_sequence": 21
+        },
+        {
+          "header_visits": 746,
+          "query_sequence": 22
+        },
+        {
+          "header_visits": 67,
+          "query_sequence": 23
+        },
+        {
+          "header_visits": 1197,
+          "query_sequence": 24
+        },
+        {
+          "header_visits": 969,
+          "query_sequence": 25
+        },
+        {
+          "header_visits": 786,
+          "query_sequence": 26
+        },
+        {
+          "header_visits": 2619,
+          "query_sequence": 27
+        },
+        {
+          "header_visits": 1406,
+          "query_sequence": 28
+        },
+        {
+          "header_visits": 604,
+          "query_sequence": 29
+        },
+        {
+          "header_visits": 65,
+          "query_sequence": 30
+        },
+        {
+          "header_visits": 1183,
+          "query_sequence": 31
+        },
+        {
+          "header_visits": 717,
+          "query_sequence": 32
+        },
+        {
+          "header_visits": 403,
+          "query_sequence": 33
+        },
+        {
+          "header_visits": 2737,
+          "query_sequence": 34
+        },
+        {
+          "header_visits": 895,
+          "query_sequence": 35
+        }
+      ],
+      "recovered_header_visits": 282224,
+      "recovered_share_of_observed_header_visits_percent": 89.71967370502476,
+      "required_access_result_matches": 3923,
+      "restart_header_visits": 32338,
+      "trigger_screen": {
+        "classification": "UNEVALUABLE_FROM_AVAILABLE_EVIDENCE",
+        "current_matched_p1_p2_allocator_live_screen_available": false,
+        "predicted_reduction_at_least_50_percent": true,
+        "reason": "The current matched 100K P1/P2 retained-allocation measurements did not publish because the compact-sidecar comparison attempts failed; modeled metadata is reported but cannot replace the required measured memory screen.",
+        "recovered_visits_at_least_25_percent_of_observed": true
+      }
+    },
+    {
+      "baseline_header_visits": 314562,
+      "checkpoint_count": 1639,
+      "complete_restart_state": {
+        "checkpoint_directory_entry_fields": [
+          "key_after:u32",
+          "checkpoint_ordinal:u32"
+        ],
+        "checkpoint_directory_entry_width_bytes": 8,
+        "fields": [
+          "document_id:u32",
+          "namespace_id:u8",
+          "stream_block_end:u32",
+          "span_ordinal:u32",
+          "previous_term_key:u32",
+          "header_start:u32",
+          "payload_start:u32",
+          "payload_end:u32"
+        ],
+        "packed_state_width_bytes": 29,
+        "per_stream_directory_descriptor_width_bytes": 13,
+        "restart_states_valid": true
+      },
+      "directory_comparison_bytes_at_four_bytes_per_key": 51200,
+      "directory_key_comparisons": 12800,
+      "enumeration_events_unchanged": 0,
+      "exact_access_result_matches": 3923,
+      "first_mismatch_event": null,
+      "interval_spans": 32,
+      "modeled_metadata_bytes": {
+        "allocator_and_alignment_overhead_measured": false,
+        "checkpoint_directory_entries": 13112,
+        "restart_states": 47531,
+        "stream_directory_descriptors": 5252,
+        "total": 65895
+      },
+      "nonempty_stream_count": 404,
+      "predicted_reduction_percent": 81.08798901329467,
+      "query_level_header_visits": [
+        {
+          "header_visits": 1454,
+          "query_sequence": 0
+        },
+        {
+          "header_visits": 1186,
+          "query_sequence": 1
+        },
+        {
+          "header_visits": 363,
+          "query_sequence": 2
+        },
+        {
+          "header_visits": 2578,
+          "query_sequence": 3
+        },
+        {
+          "header_visits": 684,
+          "query_sequence": 4
+        },
+        {
+          "header_visits": 476,
+          "query_sequence": 5
+        },
+        {
+          "header_visits": 1020,
+          "query_sequence": 6
+        },
+        {
+          "header_visits": 1362,
+          "query_sequence": 7
+        },
+        {
+          "header_visits": 1354,
+          "query_sequence": 8
+        },
+        {
+          "header_visits": 881,
+          "query_sequence": 9
+        },
+        {
+          "header_visits": 2218,
+          "query_sequence": 10
+        },
+        {
+          "header_visits": 1811,
+          "query_sequence": 11
+        },
+        {
+          "header_visits": 1388,
+          "query_sequence": 12
+        },
+        {
+          "header_visits": 2525,
+          "query_sequence": 13
+        },
+        {
+          "header_visits": 1935,
+          "query_sequence": 14
+        },
+        {
+          "header_visits": 1608,
+          "query_sequence": 15
+        },
+        {
+          "header_visits": 660,
+          "query_sequence": 16
+        },
+        {
+          "header_visits": 1659,
+          "query_sequence": 17
+        },
+        {
+          "header_visits": 1771,
+          "query_sequence": 18
+        },
+        {
+          "header_visits": 1701,
+          "query_sequence": 19
+        },
+        {
+          "header_visits": 2130,
+          "query_sequence": 20
+        },
+        {
+          "header_visits": 2556,
+          "query_sequence": 21
+        },
+        {
+          "header_visits": 1514,
+          "query_sequence": 22
+        },
+        {
+          "header_visits": 179,
+          "query_sequence": 23
+        },
+        {
+          "header_visits": 2093,
+          "query_sequence": 24
+        },
+        {
+          "header_visits": 1625,
+          "query_sequence": 25
+        },
+        {
+          "header_visits": 1266,
+          "query_sequence": 26
+        },
+        {
+          "header_visits": 4859,
+          "query_sequence": 27
+        },
+        {
+          "header_visits": 2542,
+          "query_sequence": 28
+        },
+        {
+          "header_visits": 1036,
+          "query_sequence": 29
+        },
+        {
+          "header_visits": 81,
+          "query_sequence": 30
+        },
+        {
+          "header_visits": 2319,
+          "query_sequence": 31
+        },
+        {
+          "header_visits": 1229,
+          "query_sequence": 32
+        },
+        {
+          "header_visits": 867,
+          "query_sequence": 33
+        },
+        {
+          "header_visits": 5057,
+          "query_sequence": 34
+        },
+        {
+          "header_visits": 1503,
+          "query_sequence": 35
+        }
+      ],
+      "recovered_header_visits": 255072,
+      "recovered_share_of_observed_header_visits_percent": 81.08798901329467,
+      "required_access_result_matches": 3923,
+      "restart_header_visits": 59490,
+      "trigger_screen": {
+        "classification": "UNEVALUABLE_FROM_AVAILABLE_EVIDENCE",
+        "current_matched_p1_p2_allocator_live_screen_available": false,
+        "predicted_reduction_at_least_50_percent": true,
+        "reason": "The current matched 100K P1/P2 retained-allocation measurements did not publish because the compact-sidecar comparison attempts failed; modeled metadata is reported but cannot replace the required measured memory screen.",
+        "recovered_visits_at_least_25_percent_of_observed": true
+      }
+    }
+  ],
+  "schema": "genesis.ig01m.a003.m5-offline-replay/v1",
+  "scientific_authority": "No treatment implementation or promotion authorized by this replay; thresholds only determine whether a bounded treatment proposal is supported.",
+  "source_identity": {
+    "cargo_lock_sha256": "d5b9e16816c2a5949c0e669e78690d950b936d53a6badfc5a7897d00aabd75a0",
+    "cargo_manifest_sha256": "0766ffccbabc14334d138fc859773d6e1db096a4fab101d1403c765a3b1ae539",
+    "compiled_source_file_count": "44",
+    "crate_source_tree_sha256": "411d4f5ed75e4600a685c61330bd17265f641ade3207722cf5edf7a4fc7bfe5a",
+    "features": [
+      "o1_compact",
+      "w1_active",
+      "idx_p2",
+      "ig01m_instrument"
+    ],
+    "profile": "debug"
+  }
+}

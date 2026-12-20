@@ -1,0 +1,39 @@
+{
+  "directive": "DRAGONFLY-I-DW-02-V01",
+  "campaign": "dragonfly-double-wing-v01",
+  "recorded_on": "2026-12-06",
+  "route": {
+    "channel": "local V03 CLI, kammi.exe library register --manifest and library receipt",
+    "identity": "local-owner, authenticated Windows sign-in",
+    "authority": "proposed_research_only",
+    "scopes": ["research:read", "research:write"],
+    "custody_or_phoenix_writes_attempted": false
+  },
+  "retention": "metadata_only",
+  "review": {
+    "kind": "ai_only",
+    "statement": "Exploratory engineering evidence reviewed by one AI reviewer (Claude Code, Opus 5.5). No human adjudication. No independent verification. Owner acceptance is pending."
+  },
+  "evidence_hash_check": {
+    "server_artifact_hashes_checked": 14,
+    "all_match_local_sha256": true,
+    "local_reference": "receipts/dw02/DW02-RELEASE-MANIFEST-V01.sha256"
+  },
+  "terminal_disposition": "DRAGONFLY_DOUBLE_WING_II_TARGET_NOT_MET",
+  "research_identity": "dragonfly-aho-dw-research-v0.3.0",
+  "runs": [
+    {"run": "DW02-C3-W0W2-25K", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-dw02-c3-w0w2-25k:a001", "status": "succeeded", "retry_of": null, "note": "C3 alone; protocol step 1"},
+    {"run": "DW02-C4-W1-25K", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-dw02-c4-w1-25k:a001", "status": "succeeded", "retry_of": null, "note": "C3 plus C4 on W1; protocol step 2"},
+    {"run": "DW02-COMBINED-25K", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-dw02-combined-25k:a001", "status": "succeeded", "retry_of": null, "note": "gate run; W2 1.908 fails the 1.50 limit"},
+    {"run": "DW02-SETUP-BUILD-DIAG", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-dw02-setup-build-diag:a001", "status": "failed", "retry_of": null, "note": "failed setup attempt (wrong feature name), 0.103 s, kept"},
+    {"run": "DW02-DIAG-ACCEL-25K", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-dw02-diag-accel-25k:a001", "status": "succeeded", "retry_of": null, "note": "diagnostic, not a gate; includes the successful build retry log"},
+    {"run": "DW02-DISPOSITION", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-dw02-disposition:a001", "status": "succeeded", "retry_of": null, "note": "report, budget ledger, release manifest, A1 contract; disposition TARGET_NOT_MET"}
+  ],
+  "interrupted_attempts": [],
+  "dw01_records": "unchanged; DW-01's thirteen run identities and two interrupted a001 attempts are preserved as registered",
+  "sidecars": "The CLI wrote *.kammi-request.json next to each manifest. They are not committed.",
+  "logs": {
+    "register": "receipts/dw02/DW02-LIBRARY-REGISTRATION-V01.log",
+    "readback": "receipts/dw02/DW02-LIBRARY-READBACK-V01.log"
+  }
+}

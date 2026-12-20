@@ -1,0 +1,186 @@
+{
+  "cross_dataset_normalized_query_overlaps": {
+    "DEVELOPMENT_vs_HELD_OUT": 0,
+    "DEVELOPMENT_vs_VALIDATION": 0,
+    "VALIDATION_vs_HELD_OUT": 0
+  },
+  "excluded_corpora": {
+    "fiqa": "Prior REDLINE / P1P3E1 probe surface",
+    "nfcorpus": "Reserved/used in QPS V3 August held-out graded suite",
+    "scifact": "Prior REDLINE / P1P3E1 probe surface"
+  },
+  "generated_at_utc": "2026-11-22T12:50:13Z",
+  "partition_rule": {
+    "buckets": {
+      "DEVELOPMENT": "0..59 (60%)",
+      "HELD_OUT": "80..99 (20%, unopened)",
+      "VALIDATION": "60..79 (20%, sealed against tuning)"
+    },
+    "hash": "int.from_bytes(sha256(key)[:8], 'big') % 100",
+    "key": "PHOENIX-CTX-RET-00|Q|<dataset>|<normalized_query_text>",
+    "salt": "PHOENIX-CTX-RET-00"
+  },
+  "schema": "phoenix.contextual_retrieval.partition_manifest/v1",
+  "selected_corpora": {
+    "arguana": {
+      "corpus_path": "D:\\phoenix-evals\\beir\\screen-candidates\\arguana\\corpus.jsonl",
+      "corpus_records": 8674,
+      "corpus_sha256": "0627982cec4ee896df6dc98604ef6b499c83fd87a19eaaeb3f23b88bbef6cbce",
+      "dev_judged_positive_queries": 831,
+      "dev_positive_qrel_pairs": 831,
+      "partition_query_counts": {
+        "DEVELOPMENT": 831,
+        "HELD_OUT": 280,
+        "VALIDATION": 295
+      },
+      "partition_unique_normalized_texts": {
+        "DEVELOPMENT": 764,
+        "HELD_OUT": 259,
+        "VALIDATION": 275
+      },
+      "qrels_files": [
+        {
+          "bytes": 96296,
+          "name": "test.tsv",
+          "path": "D:\\phoenix-evals\\beir\\screen-candidates\\arguana\\qrels\\test.tsv",
+          "sha256": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76"
+        }
+      ],
+      "queries_path": "D:\\phoenix-evals\\beir\\screen-candidates\\arguana\\queries.jsonl",
+      "queries_sha256": "f8b7c903f95d9a2d291de3915a8fac25085e9db679f19f59fea4145bfd1df618",
+      "query_records": 1406,
+      "validation_and_heldout_qrels_inspected": false
+    },
+    "quora": {
+      "corpus_path": "D:\\phoenix-evals\\beir\\screen-candidates\\quora\\corpus.jsonl",
+      "corpus_records": 522931,
+      "corpus_sha256": "e2586c8e2f09c994a03d8e77842072b0f67f6f48403768be745157579d74aae4",
+      "dev_judged_positive_queries": 8884,
+      "dev_positive_qrel_pairs": 13363,
+      "partition_query_counts": {
+        "DEVELOPMENT": 8884,
+        "HELD_OUT": 3057,
+        "VALIDATION": 3059
+      },
+      "partition_unique_normalized_texts": {
+        "DEVELOPMENT": 8883,
+        "HELD_OUT": 3057,
+        "VALIDATION": 3058
+      },
+      "qrels_files": [
+        {
+          "bytes": 124649,
+          "name": "dev.tsv",
+          "path": "D:\\phoenix-evals\\beir\\screen-candidates\\quora\\qrels\\dev.tsv",
+          "sha256": "9a53340e9703f5a529d3d1a0a573387e8255e10d656953d30df03736a859e409"
+        },
+        {
+          "bytes": 255698,
+          "name": "test.tsv",
+          "path": "D:\\phoenix-evals\\beir\\screen-candidates\\quora\\qrels\\test.tsv",
+          "sha256": "3c5b3e6bd9a26ecf67271bf0f856aa87cc4e71fa3665b32cc0ec906d7711fddb"
+        }
+      ],
+      "queries_path": "D:\\phoenix-evals\\beir\\screen-candidates\\quora\\queries.jsonl",
+      "queries_sha256": "760e53709ef5ae73e82a3a651111c49dfb837b3a2f803559b79246b57187a14b",
+      "query_records": 15000,
+      "validation_and_heldout_qrels_inspected": false
+    },
+    "scidocs": {
+      "corpus_path": "D:\\phoenix-evals\\beir\\screen-candidates\\scidocs\\corpus.jsonl",
+      "corpus_records": 25657,
+      "corpus_sha256": "328bb38854179c83ee40d4f49fae2ef7209ede7163785193cbdcd5906b28eecc",
+      "dev_judged_positive_queries": 618,
+      "dev_positive_qrel_pairs": 3041,
+      "partition_query_counts": {
+        "DEVELOPMENT": 618,
+        "HELD_OUT": 191,
+        "VALIDATION": 191
+      },
+      "partition_unique_normalized_texts": {
+        "DEVELOPMENT": 618,
+        "HELD_OUT": 191,
+        "VALIDATION": 191
+      },
+      "qrels_files": [
+        {
+          "bytes": 2543906,
+          "name": "test.tsv",
+          "path": "D:\\phoenix-evals\\beir\\screen-candidates\\scidocs\\qrels\\test.tsv",
+          "sha256": "dcd3d7f77417294bb6f338537f3c28d8a5ea72b30fe6633f407fa85528767e35"
+        }
+      ],
+      "queries_path": "D:\\phoenix-evals\\beir\\screen-candidates\\scidocs\\queries.jsonl",
+      "queries_sha256": "3c85b68419bd579ff52edb58f9e7b32eb3d18bc83435edb71dbb68aaf79531d6",
+      "query_records": 1000,
+      "validation_and_heldout_qrels_inspected": false
+    },
+    "trec-covid": {
+      "corpus_path": "D:\\phoenix-evals\\beir\\screen-candidates\\trec-covid\\corpus.jsonl",
+      "corpus_records": 171332,
+      "corpus_sha256": "aded69896598665082316d00df487d22212cc5a8611db05db34eb40d04ed00d7",
+      "dev_judged_positive_queries": 30,
+      "dev_positive_qrel_pairs": 15760,
+      "partition_query_counts": {
+        "DEVELOPMENT": 30,
+        "HELD_OUT": 11,
+        "VALIDATION": 9
+      },
+      "partition_unique_normalized_texts": {
+        "DEVELOPMENT": 30,
+        "HELD_OUT": 11,
+        "VALIDATION": 9
+      },
+      "qrels_files": [
+        {
+          "bytes": 980831,
+          "name": "test.tsv",
+          "path": "D:\\phoenix-evals\\beir\\screen-candidates\\trec-covid\\qrels\\test.tsv",
+          "sha256": "10669ab7d526cb04f52079139fd88c3d467a0776441b046567f540582798982b"
+        }
+      ],
+      "queries_path": "D:\\phoenix-evals\\beir\\screen-candidates\\trec-covid\\queries.jsonl",
+      "queries_sha256": "78f4b76bfef251a0baf37a6cea5c4ba8376cb4536c34635709aaa4a2783b208c",
+      "query_records": 50,
+      "validation_and_heldout_qrels_inspected": false
+    }
+  },
+  "supervision_assets": {
+    "eligible_dev_training": {
+      "coinco_dev.json.gz": {
+        "bytes": 28733115,
+        "path": "D:\\phoenix-evals\\lexical-transport-seeds-20260928\\swords\\assets\\parsed\\coinco_dev.json.gz",
+        "sha256": "02180be2bf9e3b528682c659c5b410f3baa130dbc19a29be8755a0aae0d9cc5f",
+        "status": "ELIGIBLE_DEV_ONLY"
+      },
+      "swords-v1.1_dev.json.gz": {
+        "bytes": 1475021,
+        "path": "D:\\phoenix-evals\\lexical-transport-seeds-20260928\\swords\\assets\\parsed\\swords-v1.1_dev.json.gz",
+        "sha256": "bc3570786455a05f11fcb4fc7f54e117642d5fb5e98f19355028c5c7ee00c954",
+        "status": "ELIGIBLE_DEV_ONLY"
+      }
+    },
+    "unopened_held_out": {
+      "coinco_test.json.gz": {
+        "exists": true,
+        "path": "D:\\phoenix-evals\\lexical-transport-seeds-20260928\\swords\\assets\\parsed\\coinco_test.json.gz",
+        "status": "UNOPENED_HELD_OUT_DO_NOT_INSPECT"
+      },
+      "swords-v1.1_test-subset.json.gz": {
+        "exists": true,
+        "path": "D:\\phoenix-evals\\lexical-transport-seeds-20260928\\swords\\assets\\parsed\\swords-v1.1_test-subset.json.gz",
+        "status": "UNOPENED_HELD_OUT_DO_NOT_INSPECT"
+      },
+      "swords-v1.1_test-subset_reannotated.json.gz": {
+        "exists": true,
+        "path": "D:\\phoenix-evals\\lexical-transport-seeds-20260928\\swords\\assets\\parsed\\swords-v1.1_test-subset_reannotated.json.gz",
+        "status": "UNOPENED_HELD_OUT_DO_NOT_INSPECT"
+      },
+      "swords-v1.1_test.json.gz": {
+        "exists": true,
+        "path": "D:\\phoenix-evals\\lexical-transport-seeds-20260928\\swords\\assets\\parsed\\swords-v1.1_test.json.gz",
+        "status": "UNOPENED_HELD_OUT_DO_NOT_INSPECT"
+      }
+    }
+  }
+}

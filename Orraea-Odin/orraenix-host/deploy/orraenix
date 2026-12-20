@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+HOST_URL="${ORRAENIX_HOST_URL:-http://10.77.0.1:8787}"
+TOKEN_FILE="${ORRAENIX_TOKEN_FILE:-/workspace/scripts/.host_token}"
+METHOD="${ORRAENIX_METHOD:-GET}"
+PATH_PART="${1:-/health}"
+BODY="${ORRAENIX_BODY:-}"
+
+if [[ ! "$PATH_PART" =~ ^/[A-Za-z0-9._/-]*$ || "$PATH_PART" == *".."* ]]; then
+  printf '%s\n' 'invalid ORRAENIX endpoint path' >&2
+  exit 2
+fi
+if [[ ! -r "$TOKEN_FILE" ]]; then
+  printf '%s\n' 'ORRAENIX runtime token is unavailable' >&2
+  exit 2
+fi
+if [[ "$METHOD" != GET && "$METHOD" != POST ]]; then
+  printf '%s\n' 'supported methods are GET and POST' >&2
+  exit 2
+fi
+
+TOKEN="$(<"$TOKEN_FILE")"
+if [[ ${#TOKEN} -lt 32 ]]; then
+  printf '%s\n' 'ORRAENIX runtime token is invalid' >&2
+  exit 2
+fi
+
+if [[ "$METHOD" == POST ]]; then
+  printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" |
+    curl -fsS --config - --connect-timeout 3 --max-time 130 \
+      --request POST \
+      --header 'Content-Type: application/json' \
+      --header 'Accept: application/json, text/event-stream' \
+      --data-binary "$BODY" \
+      "$HOST_URL$PATH_PART"
+else
+  printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" |
+    curl -fsS --config - --connect-timeout 3 --max-time 130 \
+      "$HOST_URL$PATH_PART"
+fi

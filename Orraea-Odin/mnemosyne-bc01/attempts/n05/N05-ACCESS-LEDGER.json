@@ -1,0 +1,1317 @@
+{
+  "column_class_counts": {
+    "CAUSAL_PRE_EVENT_FEATURE": 85,
+    "CONTEXT_FRAME": 31,
+    "DELAYED_OUTCOME_OR_LABEL": 113,
+    "IDENTIFIERS_AND_PROVENANCE": 210
+  },
+  "column_total": 439,
+  "contract": "NORTHSTAR_N05_ACCESS_LEDGER_V1",
+  "disposition": "PASS_WITH_PRIOR_N0_FILE_LIST_LIMITATION",
+  "holdout_firewall": {
+    "dev_certified_run_directories": 20,
+    "dev_reserved_overlap_count": 0,
+    "enforcement": [
+      "HOLDOUT-AND-SPLIT-MAP.json was written before N05 raw-payload passes.",
+      "run_census.py compares the actual corpus directory-name set with the 20 certified run keys before opening TSVs.",
+      "All census, sentinel, feature-rank, and ATR inputs are validated as descendants of the certified corpus root and members of dev_runs.",
+      "All 200 current payload bindings were re-hashed and matched byte length and SHA-256."
+    ],
+    "prior_n0_disclosure": {
+      "classification_after_authoritative_map": "sampled furnace/corpus directories are among the 20 DEV_CERTIFIED run keys; no reserved holdout directory was in the mapped corpus directory set",
+      "exact_legacy_file_list_preserved": false,
+      "phase13_and_phase13r_payloads_touched": false,
+      "sample_reads_preceded_n05_map": true
+    },
+    "reserved_or_unmapped_payload_files_opened_by_N05": 0,
+    "reserved_ranges": 12
+  },
+  "metadata_reads": [
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "a52bd0779e59acd88408dd10423dbaff80d801ccf6a967c672e34466a2afe274",
+      "source": "C:\\code land\\northstar-singular-authority\\mt5-authority\\phase10_5\\output\\partition_manifest.tsv"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "f4bf840bb9c87a399c3e0dbc2236ea270135559f3d393082f9112bfbe2e32902",
+      "source": "C:\\code land\\northstar-singular-authority\\mt5-authority\\phase10_5\\output\\phase10_5_exit_gate.json"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "0a61aeb2485956bd0e15139b2b5427697d39eb7269ed28f7104ceb1ffdae3a36",
+      "source": "C:\\code land\\northstar-singular-authority\\mt5-authority\\phase10_5\\output\\interface_seal.json"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "b80f5e54e0e360a4be413e10e06a1d4bf1873d53e661756fa938f811909808da",
+      "source": "C:\\code land\\northstar-singular-authority\\mt5-authority\\phase11\\output\\cohort_receipts.json"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "1bb232e1e1794f3b07a864d66187e7d59f3903774049711fbf24f613c225394e",
+      "source": "C:\\code land\\northstar-singular-authority\\mt5-authority\\phase13\\bundle-v4\\bundle.json\\bundle.json"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "df70fa833805a19ff064c14580323b879af5feee7de471f5e693fe633641b1e4",
+      "source": "C:\\code land\\northstar-singular-authority\\mt5-authority\\phase13r\\bundle-v2\\bundle.json"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "0a4b4814ad2d74071aba98d720e1c343226c4b7753ee11d8f4618592c9593f4a",
+      "source": "C:\\code land\\northstar-singular-authority\\docs\\NORTHSTAR_SINGULAR_AUTHORITY.md"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "0275657d4540868bde6fb572fc10258f3dbacf1c0bb10351af6404a4d08bec49",
+      "source": "C:\\code land\\clean-rust\\index-fund-prototype\\research\\auction-parity\\PHASE12_CHECKPOINT.md"
+    },
+    {
+      "mode": "metadata or authority record only",
+      "sha256": "f77a87b3052f347cb75415800069880866a1dffa57d1236af657b41cb1e78de2",
+      "source": "C:\\code land\\clean-rust\\index-fund-prototype\\research\\auction-parity\\proof\\rg2_corpus_parity.json"
+    }
+  ],
+  "scope": "N05 only; source payloads restricted to HOLDOUT-AND-SPLIT-MAP.json dev_runs",
+  "source_passes": [
+    {
+      "files": 200,
+      "pass": "header_schema_inventory",
+      "payload_scope": "allowlisted dev_runs only"
+    },
+    {
+      "bytes": 3914715260,
+      "files": 200,
+      "pass": "streaming census and per-file SHA binding",
+      "payload_scope": "allowlisted dev_runs only"
+    },
+    {
+      "bytes": 3914715260,
+      "files": 200,
+      "pass": "literal EMPTY_VALUE and DBL_MAX token scan",
+      "payload_scope": "allowlisted dev_runs only"
+    },
+    {
+      "files": 20,
+      "pass": "complete-case full-support feature rank",
+      "payload_scope": "allowlisted dev_runs only"
+    },
+    {
+      "node_files": 7,
+      "pass": "ATR serialization-envelope verification",
+      "payload_scope": "US500/DE40 DEV_CERTIFIED only",
+      "run_metadata_files": 7,
+      "runs": 7
+    },
+    {
+      "files": 70,
+      "pass": "A008 selected-slice bindings",
+      "payload_scope": "US500/DE40 DEV_CERTIFIED only"
+    }
+  ],
+  "verified_dev_payload_bindings": [
+    {
+      "bytes": 364559,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "01b22b2c680990c4d48b59f28b703ccd353e2a71bfb69cf56c6ba49852b0da42"
+    },
+    {
+      "bytes": 1080944,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "6ee28a05de28d407b5aa8a615549585de06bb82384f755699a4cb9acb44f0246"
+    },
+    {
+      "bytes": 31276,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "03f612934dcdd06df486843cc4610b327b6ea1a20d9055d9693427fc1d469527"
+    },
+    {
+      "bytes": 1254275,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "52eb8f55b6a2cbb34d4e8044038252d1da0bdd47cae08616f8bbdb54253e0b1a"
+    },
+    {
+      "bytes": 324235,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "2fef9d0b29ad6dc60139c92881f19e200af7370559d946431514f8bdd3541451"
+    },
+    {
+      "bytes": 5735,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "7a9b876c54e05104dcd01f00785d7beaf0b9332d211f9fd51a561f63545a2d0f"
+    },
+    {
+      "bytes": 26573,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "e0896348730e484641098bc444dff9b78ec8bd5923ee65aed021e482d7336513"
+    },
+    {
+      "bytes": 138641,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_v6_events.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "d6748f7eb579dac955fea124b9b72a1b6ed85eb0221118e9dfb540ed149b5970"
+    },
+    {
+      "bytes": 120264965,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_v6_inputs.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "f083e4b45f7c77ac1120704440704c41f75c862f85981ba51c5e3d9f8b4df0cf"
+    },
+    {
+      "bytes": 16021477,
+      "relative_path": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20251215_BAL_A01_v6_nodes.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1765756800_1766181300_3308521111094945957",
+      "sha256": "195d05724a3a072a09a5480d52dfb680fa113dd5dffbd93928f82a975179b9a1"
+    },
+    {
+      "bytes": 322764,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "aa28b638ae3bf540e828971a34c9f762e5e7ac1b14d5b90395c0ee319492be17"
+    },
+    {
+      "bytes": 648842,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "1d0550b8f5c599366b9964e006ad402fbbb772cbb5f8a99d0ae2d4f1a4760b12"
+    },
+    {
+      "bytes": 40095,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "1c0e83748b664e41290a0fe871f99ac9bcac4cb7ca298febbed019ccba4fe3b7"
+    },
+    {
+      "bytes": 1075267,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "307fe6cb6a898f6e3b5bcc2854738e691f1122a83dc77fb84b6dd44807cdefb4"
+    },
+    {
+      "bytes": 279957,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "668717d1073c4fd33fc30f3bcaa672dff4b25c61f959e01402ac7d47692d92ee"
+    },
+    {
+      "bytes": 5737,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "2e45585306eddabd9ce29024ef3413273a27e039575bcaa98ea3ea592d1da589"
+    },
+    {
+      "bytes": 20720,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "f0a4685633bafe816b11978b4158a4d40f0a4efb769ea8cba8cc2129bd7a9700"
+    },
+    {
+      "bytes": 172703,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_v6_events.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "472ae6d4100fb92657841e09fc132fe6ccaea4fe57afcf3769e811219c311b90"
+    },
+    {
+      "bytes": 205958882,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_v6_inputs.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "6c07f8b4b1cf541129b3bb3f9020cc6d01caffef09fc03e75b696caf2ca5dfee"
+    },
+    {
+      "bytes": 27302153,
+      "relative_path": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20260202_ORD_A01_v6_nodes.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1769990400_1770414900_2017222542755637715",
+      "sha256": "f5c4b9f371dc96df1b5922231237bcafe1cc923a906ce703fd44ebe3985a0452"
+    },
+    {
+      "bytes": 193951,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "d1eaca20c042dd39a109b397b7466f40007afcdc08df0920020c7fbbed3b36fd"
+    },
+    {
+      "bytes": 851257,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "a109c7b98c294dab976caa1f286d6e4897a886f0c8d2ac59b1a061f69d6c6c22"
+    },
+    {
+      "bytes": 15467,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "20a23dfa9f84a6564a8812895803be0816ca2ac6bb6455dc32f88db151a3df77"
+    },
+    {
+      "bytes": 656178,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "b9395d7674a3b830c961596901c05e9eedbfc52bdb47c99c1076515a641717c8"
+    },
+    {
+      "bytes": 175198,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "5293bf11c36494310bc15361d0d4295d2ad7397e96b7e4e082d67cab2081b898"
+    },
+    {
+      "bytes": 5737,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "bb6301fbf597284ca70abbceec9da8ff70aa4ca7ffd621c2bee7610669c82938"
+    },
+    {
+      "bytes": 10899,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\auction\\MasterAuction_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "6802ec66426b645b9385655a5cdb740a4b6585da9119fc908ed286f957c5fa22"
+    },
+    {
+      "bytes": 116872,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_v6_events.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "8052ed1f7f7774d311b2efbe6f539a6d06fea4ee2655decc37e5b4ec0c13d64a"
+    },
+    {
+      "bytes": 103631997,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_v6_inputs.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "c2530036b70ecbccd73d6c49b91f4fbec605ceba61e4ca7d53f60a3e6765e620"
+    },
+    {
+      "bytes": 13717158,
+      "relative_path": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041\\raw\\structure\\MasterStructure_DE40_PERIOD_M5_F2_DE40_20260413_XUP_A01_v6_nodes.tsv",
+      "run_key": "RG2_DE40_PERIOD_M5_1776038400_1776462900_3312069574877448041",
+      "sha256": "78fd8ba90f5d68ec067781842b54466d52d86f7d388274797a0ee094932fd9c6"
+    },
+    {
+      "bytes": 449008,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "629e9e31b3e54da068ddf1fffbd4b2befc07be1f5fd7f40d9570d8b3b52a1695"
+    },
+    {
+      "bytes": 1174976,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "b5a2d07159684343cfc9b23e22ad98060fce2342097d44038d007b4149465654"
+    },
+    {
+      "bytes": 35063,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "1a0d3dc025c7e59c298b933137c2f79152010876abc88ad47b0a6e0b40fb778c"
+    },
+    {
+      "bytes": 1590337,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "5c79eadaf302df21cb560f8d896765fd274d78da9bf39c2fb0234cfe25186557"
+    },
+    {
+      "bytes": 394655,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "83b8240bd40eda3b6cc3e979f632ef74834854a250954f4c728f8394cf27e7a1"
+    },
+    {
+      "bytes": 5746,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "6257a51d44d98cb18d362f686003c42f1a1fafed2837a3a14761bd8a94dcc6fb"
+    },
+    {
+      "bytes": 45638,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "a29761e7a28f74a8bfd4771123a64c11986fe01e0ba0bd892518fdadeb64dd43"
+    },
+    {
+      "bytes": 165062,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_v6_events.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "18d9e3a879dc6dc2f20110a9a2e65ec964a6d1659384379abbe69350619016cc"
+    },
+    {
+      "bytes": 47013830,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_v6_inputs.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "6a6c143c4d20e4aa328182cd34e9727307ab69bdef2c56c633fcd9b28d2d77d8"
+    },
+    {
+      "bytes": 6348381,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20251201_BAL_A01_v6_nodes.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1764547200_1764978900_5546118285371728057",
+      "sha256": "21bfc424c461d1f2ecf80231a8af6ed332ab1159408485dad4e66ad91cad5850"
+    },
+    {
+      "bytes": 249677,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "9881dad352974db4daaf345b0617044293f0d10c457beffc606f1aaa7c1b912b"
+    },
+    {
+      "bytes": 536607,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "dc5e14a447778814dc254703cd185457a29dc6dbd138b2d81b0c3c8dc7c47e80"
+    },
+    {
+      "bytes": 31298,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "9da1921e9a8d0570eb2f4c82bed67c35089caa7587a094e9064a906b8d889def"
+    },
+    {
+      "bytes": 853498,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "716153f8a5806a92db22fc9546348b3a9c04ec3e914934e8ac984dc888333429"
+    },
+    {
+      "bytes": 222306,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "bdf98bdd70df46825a9acd4d270b97008ddde8673f5a57dbb26e8d9726814086"
+    },
+    {
+      "bytes": 5744,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "ccf0d39ceb0ee4e311b5681ff7ba0196a93169a9990d021b3ae85788b6bd529c"
+    },
+    {
+      "bytes": 18204,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "040fe11e6b89302b1681b9d6877e56a39c84ac48b506a94158ec82cefc1ebf5e"
+    },
+    {
+      "bytes": 532300,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_v6_events.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "62991520ca5e45173a90190ab15c25ae30f5a5efd3895a597818f8ec999f5286"
+    },
+    {
+      "bytes": 118986299,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_v6_inputs.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "1721ac9333cca3d9a6a36da73090c37ff67b92bf1ec8ac63614c1222d09751d7"
+    },
+    {
+      "bytes": 20465889,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20260302_XDN_A01_v6_nodes.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1772409600_1772841300_6520811157212810975",
+      "sha256": "3a319ba1b6e6a90e7c5316d522318262902b08fad93925e99fd6fd207017c87b"
+    },
+    {
+      "bytes": 140246,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_attempts.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "232a5d1a9ef993e47127fef92efcb1f899da04e0df2b1b9b3cf76a67879e9cc5"
+    },
+    {
+      "bytes": 499700,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_context.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "7fb5bb52a55e09f0faca540e1012c93957ad9cdcec7a0f700943668a0b49aa7b"
+    },
+    {
+      "bytes": 22859,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_episodes.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "950e98b8fe573348625efdb97bed75622feae53ba4bb6632f39baa20f594b7a0"
+    },
+    {
+      "bytes": 461580,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_events.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "f979339a92d4aad8d6434109e1f75d6ce78daece190304c26db68492a0bf2c0a"
+    },
+    {
+      "bytes": 124784,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_features.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "9023f2bbe5150f2662c2b2cea43270653bd9e5c4f89d7840fc874c56f4b362d3"
+    },
+    {
+      "bytes": 5738,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_runs.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "7a996cc1930c32a1d72f4dec2ad7dccadccec94c6d56ca8cecfa750a88704c5c"
+    },
+    {
+      "bytes": 5449,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\auction\\MasterAuction_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_RG2_v7_transits.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "20dbf85c6d808cee430ffb8433c38bd96b8f58537f3f645dc71ed2f1c712b809"
+    },
+    {
+      "bytes": 115354,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_v6_events.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "27c56a666b8fb2c77ef50845e33a0258409f1b1515c00f8bae623f29f18ede3e"
+    },
+    {
+      "bytes": 51208197,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_v6_inputs.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "a54ac1d725796fdb9ca9c91cd71f32a661f824e3f48baadc998019103cb2dab5"
+    },
+    {
+      "bytes": 5143541,
+      "relative_path": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142\\raw\\structure\\MasterStructure_FRA40_PERIOD_M5_F2_FRA40_20260427_EVT_A03_v6_nodes.tsv",
+      "run_key": "RG2_FRA40_PERIOD_M5_1777248000_1777589700_9554760657515700142",
+      "sha256": "ade7e6a3850417867a690a5aa12ad1b0077486528334e76ec090f3edfaa55ddc"
+    },
+    {
+      "bytes": 216703,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "7a71542ed3cd0e7fd51565aa993d005a9d9e5def5c8f60a897d5bd0cf106d8bd"
+    },
+    {
+      "bytes": 499264,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "29664f93ceb4860cac9876cd3e76ca8c8a08c92d73a8209685edd59c2c56fd83"
+    },
+    {
+      "bytes": 24839,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "1879a82cef56a5210e5c8b690f7a23451ed3726c9e9dd035149cbddf4adf04b1"
+    },
+    {
+      "bytes": 741815,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "d3ecd283115a97e8ba0ef41ce0635b84161348ed04ff614d30d82507239cc2b7"
+    },
+    {
+      "bytes": 184712,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "319fc269d9c8290b160b4022df085477b016a063c8ef70cba3f1b49170d9f9d9"
+    },
+    {
+      "bytes": 5736,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "2af352fe232eab0b5642038bf37b6581234c28c4f1693c2c70586d0ceaaccb16"
+    },
+    {
+      "bytes": 18564,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "c3a2b4b2921ed68d3b94f67713928a62f715595d552bd3b211873e5732d64bff"
+    },
+    {
+      "bytes": 1021609,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_v6_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "a78b40b5d001c2794268dff33705d34efd85e341afe1611a597eff7750d4e093"
+    },
+    {
+      "bytes": 72711911,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_v6_inputs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "51133ddde9ead909ce0ad052b73dcdbf06594145f433ed31c089f0122082cd1d"
+    },
+    {
+      "bytes": 10174387,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20251201_LOV_A01_v6_nodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1764547200_1764978900_13582613236484951",
+      "sha256": "db7631146b179389e7a6bf5b14bb78b2a0567c51b9f72b42b84871d68451a704"
+    },
+    {
+      "bytes": 291749,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "30826c674f6366243e8d95a842ce78394fa8b257fc15316a59193cf8c1f3707d"
+    },
+    {
+      "bytes": 957396,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "24e188905ea57d634d7c4123f9f56c5a37189db05fe365decda3673f0327f1a9"
+    },
+    {
+      "bytes": 35543,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "a84c32fad67afd6c0f1eb4d62208b4143d545d59ea513eecd06426c9f5570eb6"
+    },
+    {
+      "bytes": 1004670,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "42eb9a71ff6687d5ae07d7cc3867e99ced138f9c05bdcf124d731f737a480bb0"
+    },
+    {
+      "bytes": 253527,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "1e0a450c4703b21ce2be4014c55ca89c0f73d407f33f42d1cf9b5a8e2d4d21cf"
+    },
+    {
+      "bytes": 5747,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "3c1a016e62bacc36ebe3ab99e05225de854f33992894f7b676986fafe3c2f8b3"
+    },
+    {
+      "bytes": 24115,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "605d3eaac0bf99883ae190be2c07ea2d01f7d36b17db41f6d7684fb2ef3b5979"
+    },
+    {
+      "bytes": 127852,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_v6_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "02cbfe0aed41bf0d45cc070093452b6e6098431018c6a515525ada8716bd06e0"
+    },
+    {
+      "bytes": 37624285,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_v6_inputs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "fcc106358a92474c8560d384d65b623f79b72549fb24a3a26799ec808c9fb786"
+    },
+    {
+      "bytes": 4307235,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20251229_QUT_A01_v6_nodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1766966400_1767398100_17845446579741474672",
+      "sha256": "d114357178a6a83b182c203fbb5c1bd2b10456312a1317d560cd16a377bf5d32"
+    },
+    {
+      "bytes": 220864,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_attempts.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "ccfc6ca5bbfec3f3d84140fb76c283f1210ff7fa46529d99f3b60b1d05abba4e"
+    },
+    {
+      "bytes": 810249,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_context.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "2d4592567630c489850c24dc872c24d32f0b52b199a4eec0c86ad3956edf5ba1"
+    },
+    {
+      "bytes": 27003,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_episodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "7ea7da9b59be9b57d08d0c0a79072a18e5a715927c03b94f848ed4208c81e724"
+    },
+    {
+      "bytes": 740372,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "ac0a050452242ed83e8c44b684c61b9ed14fb30edbb58666b2e10ed87d41892e"
+    },
+    {
+      "bytes": 192338,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_features.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "91b2424d07fb5569ae24d0c4700cc12a1a91f222c5751b8d5067d855844cb69f"
+    },
+    {
+      "bytes": 5742,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_runs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "5c63b163fb22474947b7818125a6f6bd01b44d044268fe98434abc4f45ffb2b9"
+    },
+    {
+      "bytes": 15319,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_RG2_v7_transits.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "afb228ee656e4677546407ddb2b215f3b8b335bb804efbc305f25eebaea98fc1"
+    },
+    {
+      "bytes": 135596,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_v6_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "807f17bec4203f0dc11e1eb31f1fa74aa88e0ac3df0b8dd5b65dc1da6d70de23"
+    },
+    {
+      "bytes": 108700520,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_v6_inputs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "2373868a8739822842da880f4c164409b10ab65ce99ee6b4517e3ee3a7571e20"
+    },
+    {
+      "bytes": 12940448,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20260316_REV_A02_v6_nodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1773619200_1774047300_3195075028303676313",
+      "sha256": "1aa8251bface274d5230cd4773f71cc0a70840d78ed9f791ef913c959a3c7a43"
+    },
+    {
+      "bytes": 314385,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "4b9479d32de90098279b4764981aa9bbe0892c62868462906b1e3d644ab8d5e1"
+    },
+    {
+      "bytes": 863572,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "23bf273df5c3e18442cd292834d1cfa27663ee2da93b8495c01510917863486d"
+    },
+    {
+      "bytes": 33759,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "60ce6a75c9959f14ae42f92636e01161f411c98653774cc69de397373832e967"
+    },
+    {
+      "bytes": 1061014,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "15ba49d7c7c2679b936f66803d00df81695ee4c342348e960869e62af44e650a"
+    },
+    {
+      "bytes": 272296,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "33311e76796a3be7520bcb71195647e091a3eb09cb9fe58e875e3212ad1c2ab6"
+    },
+    {
+      "bytes": 5751,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "2f25ecad75abaf733c6c9613bf48c29c6b9bcc629f794b21ca057358cdf101f3"
+    },
+    {
+      "bytes": 18295,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\auction\\MasterAuction_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "b706846274a1e485dbc82fc35b3e999cd990587796b3d40f3888fe58ed53ad3f"
+    },
+    {
+      "bytes": 192293,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_v6_events.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "d9f6e3cde234277492fef11bbdcd4d18297f4f90991548f6f0269fcdff0eca32"
+    },
+    {
+      "bytes": 189973076,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_v6_inputs.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "36ebc4eac8fa03ca7ae68f93542043400a0611cec988814e564a5bc855170879"
+    },
+    {
+      "bytes": 26024293,
+      "relative_path": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725\\raw\\structure\\MasterStructure_JPN225_PERIOD_M5_F2_JPN225_20260713_XDN_A01_v6_nodes.tsv",
+      "run_key": "RG2_JPN225_PERIOD_M5_1783900800_1784332500_15138704202311374725",
+      "sha256": "45cdb32681dd7ffb2d2b86bb0cd4c19918e852fecbb40ac6670211191d91e903"
+    },
+    {
+      "bytes": 257629,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "a293a0bb0c224dfdb58733bc44cb1dd066bae8e401b0a48a4d9a2c146971a071"
+    },
+    {
+      "bytes": 601701,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "e39bc785aacba2a6a3d1a4545327a90b4ba0414bc2cfb04f81308e686c209a00"
+    },
+    {
+      "bytes": 29645,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "4fa0a2913aeceff526ed3f0eb60f55a5715e69e20ed9917272539a3d1e532172"
+    },
+    {
+      "bytes": 859414,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "9af74fb3c44b57c1a16eb3c83434ef9281388aa9bd4daa37ce1b07471436812b"
+    },
+    {
+      "bytes": 227300,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "11a83f37dd63375f2af0517dd82378dbea8af9a6f09e874672d106819e02be50"
+    },
+    {
+      "bytes": 5741,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "b6708718b2ac96981d6abaa66eb8033f060b6b1a2920fb5c8210209db1ddd87b"
+    },
+    {
+      "bytes": 17096,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "b13bfa8c26019794d748d8f062fe3f940f01f4ddf49dfb67d55b133eaecd36a5"
+    },
+    {
+      "bytes": 162895,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_v6_events.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "cc96e805493c6a430a35be0520266d3b9cce8097e8ffba30ac1569a667ac8d69"
+    },
+    {
+      "bytes": 257121537,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_v6_inputs.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "987a26739a64e7df6c9a8e0686ad4620681705418d378c03dba1b0fe3edbc4bd"
+    },
+    {
+      "bytes": 36308384,
+      "relative_path": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20251215_EVT_A01_v6_nodes.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1765756800_1766184900_14597027152545731016",
+      "sha256": "8edf210f8cb113c2b3aa6401db59a2d0439274cee26cf3fe2025262bf718e8f7"
+    },
+    {
+      "bytes": 197965,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "432910daf7050c91a6fa9e1104d7d08b643e33851b269f75762e03d166c2afe8"
+    },
+    {
+      "bytes": 784547,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "00bb907a3db1a8e5542d88de93baf6bf7ea3156d9b1621e419e47c4ac1f220ec"
+    },
+    {
+      "bytes": 24969,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "92eba408a37aa8f52d6a2c2400db7c30e0dd86a040b7f25e107f5c514c768e18"
+    },
+    {
+      "bytes": 635172,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "b8ec3400884006520167b10f27507b287c5b1d4d6943dc41710192cd716ea0ef"
+    },
+    {
+      "bytes": 179445,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "2fabb43e5c0dbf4843676f7b71beaaf8d1f1d4bc1400f7bcae6589721a1d8667"
+    },
+    {
+      "bytes": 5735,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "5e2f8cf6cd170fd028d76a8c1c144480fb7f19a6855c1f9863351eeb550941df"
+    },
+    {
+      "bytes": 4400,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "d85501daa3f9a297891263f87ed95884e49c305f88e368bb6612fff6a2e3ed8a"
+    },
+    {
+      "bytes": 145834,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_v6_events.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "c978bfa4a2581cd627a2c46885ecdc28b4fcffea9973d8a74891883c21c5b77e"
+    },
+    {
+      "bytes": 153028328,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_v6_inputs.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "be7d1c769276ddfbc9311cac8717e5f9189c65ee3144ae2b03b970f01166d1d6"
+    },
+    {
+      "bytes": 16676999,
+      "relative_path": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20260413_XUP_A01_v6_nodes.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1776038400_1776466500_16278752941905126714",
+      "sha256": "24f24cdaff8c3668df9a38d44baa1cb07011cb759b37c012c7c62f0069075294"
+    },
+    {
+      "bytes": 454541,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "a33ace7a902f901370c4b489a223848b2e8b569c15cddce7f54794a932b3048e"
+    },
+    {
+      "bytes": 992527,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_context.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "75073abc4cd86cfa9bc31fba088a4d0f3f70a150557029cd061c16b6d3c3b503"
+    },
+    {
+      "bytes": 40322,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "de623e63df1f32152d9ece04cd11084d6a2434b647dcda9d12a477741b614a54"
+    },
+    {
+      "bytes": 1570727,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_events.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "b69d484f096707a44a24b782e46db07e2ff534129481a2ac0ceb4b3f4b96f5cf"
+    },
+    {
+      "bytes": 401868,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_features.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "37fd24eb6340485ce44051e32a9343ba75f94b747d671ee6ebfb5bafabd5e880"
+    },
+    {
+      "bytes": 5739,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_runs.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "638c98e9b9256228c303d67ac9c326571624e1a2e54ecebb1e7f3a96900eb352"
+    },
+    {
+      "bytes": 41926,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\auction\\MasterAuction_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_RG2_v7_transits.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "0996a598f61ee2d25c0e6b97be488161c325efc85064b76778cd9c226a3e2b7e"
+    },
+    {
+      "bytes": 186070,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_v6_events.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "a394e0f8370e75321986ae7bff6c8391fa117e96c14aea1b6d5d9561a63e0b7d"
+    },
+    {
+      "bytes": 136734006,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_v6_inputs.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "b6d4f68c73fab109ea528765e8e0c90200798af845a525e2aad2bcab379fb5f6"
+    },
+    {
+      "bytes": 19149849,
+      "relative_path": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748\\raw\\structure\\MasterStructure_US30_PERIOD_M5_F2_US30_20260427_ORD_A02_v6_nodes.tsv",
+      "run_key": "RG2_US30_PERIOD_M5_1777248000_1777676100_6859180431116322748",
+      "sha256": "5483a11931ca6aab121e5009b97ecbf8afeda467c62ebc2ad8f0b820771c3f60"
+    },
+    {
+      "bytes": 375884,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "803588060e099ec5a60a06c610380956f21d1e91e93a6447412eab582132ab2a"
+    },
+    {
+      "bytes": 1125341,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "be9801f666512f5f8de0055ae2ec6c917ea2bf0e3c79b662cb5a9e3f4ec445c1"
+    },
+    {
+      "bytes": 33024,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "440ea975ed336183e86aa06e2f683859e6f0ed50cc0ee615349e06b300a25558"
+    },
+    {
+      "bytes": 1271393,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "9c262254fadf5f6d5108c1c63ada2028d27e0b215578b02c9fce1d42fec5eb79"
+    },
+    {
+      "bytes": 335741,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "da53cce54ed495c495dff5cf7cdf17bc2e38f995b4a07e10292513bffa71a6d6"
+    },
+    {
+      "bytes": 5745,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "81592c5f4bcc545c1f9bff3410ce37082609bb4b6b24d024a9d9da4acb96d079"
+    },
+    {
+      "bytes": 24591,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "1a2d75ba14fb578ca9d1197eaa82baaab91058f244a66152c87bc006ea9851c4"
+    },
+    {
+      "bytes": 136897,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_v6_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "a206f6a21d35ea4d52e380acbc98eb7396065fd725b2d49c88070c3d3dd3f96a"
+    },
+    {
+      "bytes": 117695954,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_v6_inputs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "e0af1bf0fd6903e57adcdbe3e8412952ba5d5a52285d87630c7e159b0b7009d5"
+    },
+    {
+      "bytes": 14504600,
+      "relative_path": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20251201_BAL_A01_v6_nodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1764547200_1764975300_7828061311987021760",
+      "sha256": "a872882570433ac0ee5b4a797858f397e2d72c3744bbfc9cd8a592eb5b24aacc"
+    },
+    {
+      "bytes": 156749,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "d655f897426f32cfc92a84120c9f83b5ac3be42ed47ff8c2526656a477301d3b"
+    },
+    {
+      "bytes": 423518,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "c6d8f89ba4a57993be0acf9e5d96ae38db6abe9eb6f1af2b7c01809c7ddfdd19"
+    },
+    {
+      "bytes": 13815,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "8ccf7f2598d4d5d46a1e3ef8c579e5953fe84a255f43805266d1e9f6510bc12d"
+    },
+    {
+      "bytes": 506614,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "4f5de09d06d16fb589326288efa07a6ff477d1aed6a2805c96d5e7e655532c52"
+    },
+    {
+      "bytes": 142922,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "f9e6bbb56c13271ed5a15bec686a2f764fed51eb8103ca8be05ce5e3fd309c0f"
+    },
+    {
+      "bytes": 5745,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "235c04476218752e24ea87156cd76adc416c6182041a68aa4c7e2b96858b3cbd"
+    },
+    {
+      "bytes": 2563,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "9301983e609684b4fe1460cd684d3766d81da14006503cb260d28b0ec3983d65"
+    },
+    {
+      "bytes": 89421,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_v6_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "7d6b2727a0edf98fc3b91452bfe4498baa95bf0dc4d17f532a22b0ebb3df0212"
+    },
+    {
+      "bytes": 56311591,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_v6_inputs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "1f47650f5c566dced47be174be4ecb68caac120d5c38fa9687ffd1983f0de2de"
+    },
+    {
+      "bytes": 8807156,
+      "relative_path": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20251222_LOV_A01_v6_nodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1766361600_1766789700_6275432351093221649",
+      "sha256": "5b0b3f7a975bab6553ecbeeb42207b21acf54da027c217b0c48af6d7450adc88"
+    },
+    {
+      "bytes": 259518,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "6af7d740d4611bef9e206f06d0102d63787a90c8a4d29b9f81cd9e141a269c55"
+    },
+    {
+      "bytes": 753753,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "42145f6e6205c0aa6585853902983128e14046cc381c22c14615fa50a9e08436"
+    },
+    {
+      "bytes": 34594,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "c6b135e18a28d8c534547ed947e5c7ede1e5c9fbc7cd9a90abb8930307508bcc"
+    },
+    {
+      "bytes": 873823,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "9fc60c446235ef65ed6280fa2ccc4d4297d27092b2e8d1f4d4e60b7318af2d5a"
+    },
+    {
+      "bytes": 227643,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "ceef53a97d9cd7a908859ef21047180c034da99cfdcf6a4daee559a163f82854"
+    },
+    {
+      "bytes": 5745,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "5f31a233202572d09ba7c613d99018936c98b0e9871d87a469d4c34808f584ed"
+    },
+    {
+      "bytes": 19217,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "8d156c5a699216252381f62779abe080e7f43179f02b7fe4b81a52e4756f32ef"
+    },
+    {
+      "bytes": 142934,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_v6_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "051b20bbddf3da9bf6d38b6b2b2716c822355cc1f03e5b6f495fad01a724aa7b"
+    },
+    {
+      "bytes": 155019582,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_v6_inputs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "197d60066ef1f04de8e63191c1faf239b1013316f86cf80e10c6393a0d0ef6c4"
+    },
+    {
+      "bytes": 23053757,
+      "relative_path": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20260309_HIV_A01_v6_nodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1773014400_1773442200_10013978319232738791",
+      "sha256": "2e67b3e2ea610f02f074065b360a34ee6c707cec2c40b286ef6cbd80f0021947"
+    },
+    {
+      "bytes": 384463,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "3e702ec898151fe8c87df73e786f15cc3e71be803700d296f30196d4095d53c1"
+    },
+    {
+      "bytes": 1102806,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "790e2256a002da2c8cb90681bea9bdfa14dcd7eccdb19cbc7b56c266a8baf6dc"
+    },
+    {
+      "bytes": 44869,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "dc381a85993d61cd45e231e54bf23445357d0dcf4b3bc18362307fde15bb120e"
+    },
+    {
+      "bytes": 1327179,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "32c428a71348bdc886c6fa59df69810b73a5b69005d5c4ca8b49007f5b9fd4c8"
+    },
+    {
+      "bytes": 338040,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "3122e55e353e36a154e919231f97255afb4ffb9c07d6a6c1e50f4f89d194a4ce"
+    },
+    {
+      "bytes": 5753,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "f644b297c4d7e7885b42f9d9322207b4a6482afc8a1fe28d0eb10c16e37cc082"
+    },
+    {
+      "bytes": 35159,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\auction\\MasterAuction_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "c232e63c238f91539e6c151c004faae354a80c3b4a84ec076b49e5510bfc9fff"
+    },
+    {
+      "bytes": 168615,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_v6_events.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "a2e5060594b49f117341970f0102697a5e17a5b0818789fa3e054acc0905bc8b"
+    },
+    {
+      "bytes": 178800281,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_v6_inputs.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "b919d341439460231121bea7fa691c3cd2be6ccb20ac46b0f9d8cc07f60315f0"
+    },
+    {
+      "bytes": 23107202,
+      "relative_path": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925\\raw\\structure\\MasterStructure_US500_PERIOD_M5_F2_US500_20260601_XDN_A01_v6_nodes.tsv",
+      "run_key": "RG2_US500_PERIOD_M5_1780272000_1780700100_8888579981882631925",
+      "sha256": "f4caa4a72d1d33c0b069a011885a20a333a26069cafb60be491fa9802b6afc92"
+    },
+    {
+      "bytes": 264826,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "1e2842c1ed3d2dd9a8ec0e8513a16580f115a6c9972cdb2e502d90b59efabc4b"
+    },
+    {
+      "bytes": 968243,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "760a752b3590148f002c2c76baecdbab6a0956d737bcd2c3194c9498f578690c"
+    },
+    {
+      "bytes": 20896,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "f73fc3c4a7ed679f083a64b77fd0ea99c4ea158af3a9a7c468252107adc1c75b"
+    },
+    {
+      "bytes": 906229,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "cdc926a8276f41c971a5b4275acf90dace6cb52efc752433d6f8834a03e8be0e"
+    },
+    {
+      "bytes": 234861,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "f5d936bf54442f6e616b1f131bdb10b4035c9a610fc90fc56f4180594150d06e"
+    },
+    {
+      "bytes": 5743,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "ee8981f3eead01391408e90656a1d9b89b69858ff830f8d24a93f4787d195ec4"
+    },
+    {
+      "bytes": 18266,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "74558e85a4c09d047cfd5c70ef3f947f81160788955be51d2e6bc61633b1e0b2"
+    },
+    {
+      "bytes": 1380698,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_v6_events.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "b1d0d4bc8de6c217f36c1c95eb0f1954f0b1068e391d065af117431c712374dc"
+    },
+    {
+      "bytes": 478976688,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_v6_inputs.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "63fac9c55dfbd2bd00900de0a89af6922305062ec400a15527fa0e0fbb169966"
+    },
+    {
+      "bytes": 53894492,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260105_BAL_A01_v6_nodes.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1767571200_1767999300_9581645730247380597",
+      "sha256": "33fa4ebd7d25bc3577b4e7f5b23d8caf8731345dd85e177e42b81cd0c976dd2f"
+    },
+    {
+      "bytes": 139747,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "5240d4799df84f1bc240620a1f81851fe68c6b3e1e193a32159b5d1b94a869b5"
+    },
+    {
+      "bytes": 297408,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "6c6fdd971678700dc9410ebc9e859c77e3b8734f1d52cccc694cbeadc03fdfe2"
+    },
+    {
+      "bytes": 24576,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "647887bd7434de08b82f13bd709077c70bdc3e2cecbe8d7efe3e6dc7ae920e5c"
+    },
+    {
+      "bytes": 460835,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "a5abf6e480f909b33c0052539251d170368ae899919715031ee5659eccfe5d04"
+    },
+    {
+      "bytes": 126783,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "12237da7d1302c334117e354db57981d40f7e7be5b88ced83f4b366a39905f81"
+    },
+    {
+      "bytes": 5738,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "b1795b1fbceb22626afa4cfe1f597e5280d5c5614ff2916d51e135a8167b0c21"
+    },
+    {
+      "bytes": 6244,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "7162998ad6f2f10695d0dbf69291e96e4d8cb14fce0b5aedb2c89631c68c21c7"
+    },
+    {
+      "bytes": 225165,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_v6_events.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "bcce263e9d2ca2e46e6f1b1ab683cb2125c51eff69f79ee81fd91eb63ec828ab"
+    },
+    {
+      "bytes": 429597762,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_v6_inputs.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "bec489cf362292498fb585c3ab41f1b90d0efef89a68388b008c3f931f737395"
+    },
+    {
+      "bytes": 57494029,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260413_XUP_A01_v6_nodes.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1776038400_1776466500_3632165528533734308",
+      "sha256": "973af5cb218ed0dd0b895a5840e3d52f7ec46fb649b7eae638eebdded50aad62"
+    },
+    {
+      "bytes": 274799,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_attempts.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "4c4c4129eae184e2d02b58e77c622d8b998b5cd3332bed5a4639fe04b00527a7"
+    },
+    {
+      "bytes": 901337,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_context.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "d8b1f1363fb2fac9e2501d4adecaacf4e18491450860a391185fa3a894b3684a"
+    },
+    {
+      "bytes": 30329,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_episodes.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "62b3110d39da4408721b1a63f2aaccd83cec83cc3013a810ae156d33f08cb0c1"
+    },
+    {
+      "bytes": 903333,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_events.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "032dc2db9b09c8fb32ed7e58eefc96ed034ab15012c213ea2ac60940084d3990"
+    },
+    {
+      "bytes": 242335,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_features.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "9c50f58194b105ba3c7a4e18cd335fe815e81945aaefc91771a756c56d7a6c61"
+    },
+    {
+      "bytes": 5753,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_runs.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "5960295594bf1f6bb56d6985c64c8a4b46070066ca140a96f5c38274966b4ec2"
+    },
+    {
+      "bytes": 14817,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\auction\\MasterAuction_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_RG2_v7_transits.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "75e27351461f49e5e78c2a30c4990286f18ff02a3d26c543199e68b301e6fba8"
+    },
+    {
+      "bytes": 139902,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_v6_events.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "5eb7f0c7fb190824e53c947829d61e8ada948814eff5648da7d539bf1853076a"
+    },
+    {
+      "bytes": 396943300,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_v6_inputs.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "76fb895e2e923732731ac332a557aa7baae53c7b8f68b1a3b016da525e53743c"
+    },
+    {
+      "bytes": 51338294,
+      "relative_path": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068\\raw\\structure\\MasterStructure_USTEC_PERIOD_M5_F2_USTEC_20260720_QUT_A01_v6_nodes.tsv",
+      "run_key": "RG2_USTEC_PERIOD_M5_1784505600_1784933700_16636102961176583068",
+      "sha256": "bfb5f6bad2e4e41f80275a30942d60c396df298ed3489e1e9f167721e8de3811"
+    }
+  ],
+  "verified_dev_payload_bytes": 3914715260,
+  "verified_dev_payload_file_count": 200
+}

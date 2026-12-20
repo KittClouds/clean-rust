@@ -1,0 +1,277 @@
+{
+  "campaign": "LG-C01",
+  "commission": "Commission-03",
+  "branch": "C02-00",
+  "attempt": "a006",
+  "status": "PASS",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "timestamp_utc": "2026-12-15T16:15:42Z",
+  "checks": {
+    "d4096_k4_5of5_exact_no_false_switch": true,
+    "d4096_t4_calls_repaired_below_350k": true,
+    "d1024_k8_no_false_dense_switch": true,
+    "d1024_k16_no_false_dense_switch": true,
+    "d256_dense_distinguishable_variants_pass": true,
+    "analytical_lag_spectrum_100k_match": true,
+    "iid_stable_retains_ge_195": true,
+    "stationary_sticky_blocks_false_commit": true,
+    "finite_burst_blocks_false_commit": true,
+    "genuine_world_change_suspends": true
+  },
+  "scintilla_seam_summary": {
+    "checks": {
+      "d4096_k4_5of5_exact_no_false_switch": true,
+      "d4096_t4_calls_repaired_below_350k": true,
+      "d1024_k8_no_false_dense_switch": true,
+      "d1024_k16_no_false_dense_switch": true,
+      "d256_dense_distinguishable_variants_pass": true
+    },
+    "d4096_t4_repaired_calls": 240640,
+    "d4096_k4_calls": [
+      224256,
+      257536,
+      304384,
+      287232,
+      240640
+    ],
+    "d1024_k8_calls": [
+      335360,
+      358400,
+      375296,
+      325632,
+      327168
+    ],
+    "d1024_k16_calls": [
+      649216,
+      611328,
+      698624
+    ],
+    "d256_dense_variants": {
+      "original_fallback": {
+        "exact": 3,
+        "n": 3,
+        "med_calls": 685824
+      },
+      "depth_scaled_occupancy": {
+        "exact": 3,
+        "n": 3,
+        "med_calls": 587008
+      },
+      "cost_aware": {
+        "exact": 3,
+        "n": 3,
+        "med_calls": 529152
+      }
+    }
+  },
+  "lag_triage_summary": {
+    "checks": {
+      "analytical_lag_spectrum_100k_match": true,
+      "iid_stable_retains_ge_195": true,
+      "stationary_sticky_blocks_false_commit": true,
+      "finite_burst_blocks_false_commit": true,
+      "genuine_world_change_suspends": true
+    },
+    "sticky_100k_spectrum": {
+      "spectrum": {
+        "1": 0.051161,
+        "2": 0.092542,
+        "4": 0.153026,
+        "8": 0.217597,
+        "16": 0.25071,
+        "32": 0.258553
+      },
+      "pair_counts": {
+        "1": 99999,
+        "2": 99998,
+        "4": 99996,
+        "8": 99992,
+        "16": 99984,
+        "32": 99968
+      },
+      "q_lag1": 0.051161,
+      "q_mid": 0.217597,
+      "q_far": 0.258553,
+      "lag_rise": 0.207392,
+      "mid_rise": 0.166436,
+      "half_shift_mag": 0.01612,
+      "block_dispersion_ratio": 4.872
+    },
+    "analytical_lag1": 0.051,
+    "analytical_lag32": 0.2548,
+    "histograms": {
+      "1_iid_stable": {
+        "trials": 200,
+        "dispositions": {
+          "RETAIN": 198,
+          "INSTRUMENT_OR_WORLD_UNRESOLVED_CORR_NOISE": 1,
+          "REFINE_CANDIDATE": 1
+        },
+        "proposed_mutations": {
+          "NONE": 199,
+          "REFINE_CANDIDATE": 1
+        },
+        "committed_mutations": {
+          "NONE": 198,
+          "NONE_BLOCKED_BY_CORR_GUARD": 1,
+          "LOCAL_REFINE_PROPOSED": 1
+        }
+      },
+      "2_stationary_sticky_rho80": {
+        "trials": 200,
+        "dispositions": {
+          "INSTRUMENT_OR_WORLD_UNRESOLVED_CORR_NOISE": 200
+        },
+        "proposed_mutations": {
+          "NONE": 199,
+          "REFINE_CANDIDATE": 1
+        },
+        "committed_mutations": {
+          "NONE_BLOCKED_BY_CORR_GUARD": 200
+        }
+      },
+      "3_finite_correlated_burst": {
+        "trials": 200,
+        "dispositions": {
+          "INSTRUMENT_OR_WORLD_UNRESOLVED_CORR_NOISE": 190,
+          "RETAIN": 10
+        },
+        "proposed_mutations": {
+          "NONE": 175,
+          "SWITCH_CANDIDATE:LAW_INV_X0": 1,
+          "REFINE_CANDIDATE": 19,
+          "SUSPEND_CANDIDATE": 5
+        },
+        "committed_mutations": {
+          "NONE_BLOCKED_BY_CORR_GUARD": 190,
+          "NONE": 10
+        }
+      },
+      "4_genuine_world_change_novel": {
+        "trials": 200,
+        "dispositions": {
+          "SUSPEND_CANDIDATE": 200
+        },
+        "proposed_mutations": {
+          "SUSPEND_CANDIDATE": 200
+        },
+        "committed_mutations": {
+          "SUSPEND_OLD_LAW": 200
+        }
+      }
+    }
+  },
+  "resource_ledger": {
+    "envelope": {
+      "max_cpu_core_hours": 0.1,
+      "max_process_rss_gib": 2.0,
+      "min_host_free_ram_gib": 2.5
+    },
+    "total_wall_s": 305.8548,
+    "total_cpu_s": 298.9538,
+    "total_cpu_core_hours": 0.083043,
+    "peak_rss_bytes": 237023232,
+    "peak_rss_gib": 0.2207,
+    "min_host_free_bytes": 6725668864,
+    "min_host_free_gib": 6.2638,
+    "checkpoints": [
+      {
+        "label": "c02_00_launch",
+        "timestamp_utc": "2026-12-15T16:14:20Z",
+        "elapsed_wall_s": 224.0498,
+        "elapsed_cpu_s": 218.1569,
+        "elapsed_cpu_core_hours": 0.060599,
+        "process_rss_gib": 0.0327,
+        "process_peak_rss_gib": 0.0335,
+        "host_avail_ram_gib": 6.4482,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "seam_d4096_parity_k4_eta015",
+        "timestamp_utc": "2026-12-15T16:14:20Z",
+        "elapsed_wall_s": 224.0499,
+        "elapsed_cpu_s": 218.1569,
+        "elapsed_cpu_core_hours": 0.060599,
+        "process_rss_gib": 0.0327,
+        "process_peak_rss_gib": 0.0335,
+        "host_avail_ram_gib": 6.4482,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "seam_d1024_parity_k8_eta015",
+        "timestamp_utc": "2026-12-15T16:14:54Z",
+        "elapsed_wall_s": 258.2013,
+        "elapsed_cpu_s": 251.8756,
+        "elapsed_cpu_core_hours": 0.069965,
+        "process_rss_gib": 0.0357,
+        "process_peak_rss_gib": 0.2207,
+        "host_avail_ram_gib": 6.3841,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "seam_d1024_parity_k16_eta015",
+        "timestamp_utc": "2026-12-15T16:15:05Z",
+        "elapsed_wall_s": 269.7167,
+        "elapsed_cpu_s": 263.2975,
+        "elapsed_cpu_core_hours": 0.073138,
+        "process_rss_gib": 0.0368,
+        "process_peak_rss_gib": 0.2207,
+        "host_avail_ram_gib": 6.2638,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "seam_d64_dense_k38_eta015",
+        "timestamp_utc": "2026-12-15T16:15:19Z",
+        "elapsed_wall_s": 283.7513,
+        "elapsed_cpu_s": 277.0944,
+        "elapsed_cpu_core_hours": 0.076971,
+        "process_rss_gib": 0.0363,
+        "process_peak_rss_gib": 0.2207,
+        "host_avail_ram_gib": 6.3879,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "seam_d256_dense_k153_eta015",
+        "timestamp_utc": "2026-12-15T16:15:26Z",
+        "elapsed_wall_s": 289.9286,
+        "elapsed_cpu_s": 283.1881,
+        "elapsed_cpu_core_hours": 0.078663,
+        "process_rss_gib": 0.0531,
+        "process_peak_rss_gib": 0.2207,
+        "host_avail_ram_gib": 7.1562,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c02_00_after_scintilla_seams",
+        "timestamp_utc": "2026-12-15T16:15:41Z",
+        "elapsed_wall_s": 304.8427,
+        "elapsed_cpu_s": 297.9381,
+        "elapsed_cpu_core_hours": 0.082761,
+        "process_rss_gib": 0.0417,
+        "process_peak_rss_gib": 0.2207,
+        "host_avail_ram_gib": 6.9962,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c02_00_complete",
+        "timestamp_utc": "2026-12-15T16:15:42Z",
+        "elapsed_wall_s": 305.8547,
+        "elapsed_cpu_s": 298.9538,
+        "elapsed_cpu_core_hours": 0.083043,
+        "process_rss_gib": 0.0423,
+        "process_peak_rss_gib": 0.2207,
+        "host_avail_ram_gib": 6.9851,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "schema": "genesis.monolith.cartographer.offline-atlas/v1",
+  "classification": "developmental_offline_preparation",
+  "native_identifier_codec_authorized": false,
+  "ordered_stream": {
+    "path": "D:\\genesis-monolith-nav-scrooge-20261204\\output\\SCALE100K-P2-atlas-reference-r01.json.postings.ig01m.bin",
+    "bytes": 99937567,
+    "sha256": "3272bc94ea2492b811f6f54cf9417d21c5209842f73a4a8ec01463a4f078345e",
+    "source_sha256": "76e1c56f6b0accf7b278b257215d39409f86f8e72e02401dbdeadcc49f8f67ef",
+    "record_count_including_term_descriptors": 5978134,
+    "logical_postings": 5894854,
+    "term_descriptors": 83280,
+    "ordered_record_sha256": "eb0da6ad3aa1aaeadf7e822d88e8b0079756517bbd03fba4d1bdf495da935abe",
+    "existing_distribution_histograms_match": true
+  },
+  "inherited_distribution_artifacts": {
+    "per_term_path": "D:\\genesis-monolith-nav-scrooge-20261204\\output\\POSTING-DISTRIBUTIONS-P2-r01.jsonl",
+    "per_term_bytes": 35762226,
+    "per_term_sha256": "aedbca443ff81f2bb5d5e74c1705ff9bf40a4b67ad7ffdcc732803ec2febef6f",
+    "summary_path": "D:\\genesis-monolith-nav-scrooge-20261204\\output\\POSTING-DISTRIBUTION-SUMMARY-P2-r01.json",
+    "summary_bytes": 3540590,
+    "summary_sha256": "9d9977d2f1c9f99ab7fbe0ee8494934faa2509a2420c0bf03be61a0eb93f5f43",
+    "ordered_stream_reconciliation": "per-term JSONL histograms and aggregate channel histograms matched a streaming parse of every frozen posting record"
+  },
+  "population": {
+    "documents": 100000,
+    "logical_postings": 5894854,
+    "zero_gaps": 58,
+    "duplicate_doc_ids": 0,
+    "nonmonotone_doc_steps": 0,
+    "zero_gap_interpretation": "first document ID is zero under previous-ID initialized to zero; subsequent IDs are strictly increasing",
+    "internal_external_correspondence": {
+      "scope": "SCALE100K seed 102 only",
+      "result": "identity",
+      "basis": "source construction enumerates passages in order with id=i; DenseIndex preserves external_ids in input order and stores posting.doc as the input document ordinal; the ordered sidecar confirms external IDs are in [0,100000) and per-list monotone",
+      "generalization": "not established for arbitrary external IDs or input order",
+      "external_id_mapping_bytes_at_u64": 800000,
+      "posting_internal_ordinal_bytes_at_u32": 23579416
+    }
+  },
+  "aggregate_cost_models": {
+    "raw_u32_identifier_payload_bytes": 23579416,
+    "variable_byte_gap_payload_plus_list_directories_bytes": 9152889,
+    "variable_byte_payload_saving_vs_raw_bytes": 14426527,
+    "per_list_adaptive_min_payload_plus_declared_codec_metadata_bytes": 6905175,
+    "global_dense_bitmap_payload_bytes": 1041000000,
+    "identity_mapping_bytes_separate_from_posting_payload": 800000,
+    "metadata_and_access_limits": "These are exact payload calculations under the stated metadata assumptions, not measured allocations. Elias-Fano figures exclude select acceleration. Bitpack and partitioned-EF figures include 12 bytes per block; VByte includes 8 bytes per list; global EF includes 8 bytes per list; local EF includes 12 bytes per list; local bitmap includes 8 bytes per list. Existing engine term/dictionary/source-map costs are reported separately and are not claimed reclaimed."
+  },
+  "cost_assumptions": {
+    "raw_u32": "four bytes per posting ordinal; direct access",
+    "vbyte_gaps": "unsigned LEB128 over exact nonnegative gaps; 8-byte per-list offset/length directory; sequential decoding from restart only",
+    "block_gap_pack": "fixed posting blocks; width is bit_length(max gap); low-bit packed gaps; 12-byte restart/base/offset/width/count metadata per block",
+    "elias_fano": "exact monotone IDs; low/high bitvectors only plus declared per-list metadata; no select acceleration included",
+    "partitioned_ef": "exact local monotone blocks; local base; low/high bitvectors plus 12-byte block metadata; no select acceleration included",
+    "dense_bitmap": "one bit per position in each list's local doc-ID span plus an 8-byte base/offset; membership and ordered enumeration, not constant-time ordinal select",
+    "singleton": "one u32 ID is the same four-byte payload as raw; any inline encoding must charge equivalent descriptor width and does not imply free storage",
+    "adaptive": "offline lower-envelope selector chooses the smallest modeled candidate independently per term; selector execution, alignment, allocator capacity, construction peak, and select/rank accelerators are not measured"
+  },
+  "channels": [
+    {
+      "channel": 0,
+      "name": "lexical",
+      "posting_count": 5489941,
+      "term_list_count": 51082,
+      "empty_list_count": 0,
+      "singleton_list_count": 26,
+      "distinct_gap_values": 28986,
+      "zero_gap_count": 54,
+      "max_gap": 93718,
+      "gap_entropy_bits_per_value": 8.99470525615523,
+      "term_conditioned_gap_entropy_bits_per_value": 5.308274396784955,
+      "list_length_p50_p95_p99": [
+        24,
+        230,
+        1144
+      ],
+      "list_density_p50_p95_p99": [
+        0.00024,
+        0.0023,
+        0.01144
+      ],
+      "raw_u32_payload_bytes": 21959764,
+      "vbyte_gaps_including_8B_per_list_directory": 8074516,
+      "block_gap_pack_bytes_including_12B_per_block": {
+        "32": 8338085,
+        "64": 7527140,
+        "128": 7200147,
+        "256": 7086458
+      },
+      "elias_fano_global_universe_bytes_including_8B_per_list": 6118627,
+      "elias_fano_local_span_bytes_including_12B_per_list": 6306305,
+      "partitioned_ef_bytes_including_12B_per_block": {
+        "32": 8065627,
+        "64": 7109019,
+        "128": 6669160,
+        "256": 6468308
+      },
+      "local_bitmap_bytes_including_8B_per_list": 581122201,
+      "per_list_adaptive_min_bytes": 6019152,
+      "per_list_adaptive_choice_counts": {
+        "elias_fano_global_universe": 50592,
+        "local_bitmap": 19,
+        "raw_u32": 460,
+        "vbyte_gaps": 11
+      }
+    },
+    {
+      "channel": 1,
+      "name": "alias",
+      "posting_count": 5009,
+      "term_list_count": 4874,
+      "empty_list_count": 0,
+      "singleton_list_count": 4743,
+      "distinct_gap_values": 4933,
+      "zero_gap_count": 0,
+      "max_gap": 99984,
+      "gap_entropy_bits_per_value": 12.251040714798247,
+      "term_conditioned_gap_entropy_bits_per_value": 0.05460366839774943,
+      "list_length_p50_p95_p99": [
+        1,
+        1,
+        2
+      ],
+      "list_density_p50_p95_p99": [
+        1e-05,
+        1e-05,
+        2e-05
+      ],
+      "raw_u32_payload_bytes": 20036,
+      "vbyte_gaps_including_8B_per_list_directory": 53150,
+      "block_gap_pack_bytes_including_12B_per_block": {
+        "32": 70139,
+        "64": 70139,
+        "128": 70139,
+        "256": 70139
+      },
+      "elias_fano_global_universe_bytes_including_8B_per_list": 53884,
+      "elias_fano_local_span_bytes_including_12B_per_list": 63787,
+      "partitioned_ef_bytes_including_12B_per_block": {
+        "32": 63787,
+        "64": 63787,
+        "128": 63787,
+        "256": 63787
+      },
+      "local_bitmap_bytes_including_8B_per_list": 564745,
+      "per_list_adaptive_min_bytes": 20036,
+      "per_list_adaptive_choice_counts": {
+        "raw_u32": 4874
+      }
+    },
+    {
+      "channel": 2,
+      "name": "morph",
+      "posting_count": 0,
+      "term_list_count": 0,
+      "empty_list_count": 0,
+      "singleton_list_count": 0,
+      "distinct_gap_values": 0,
+      "zero_gap_count": 0,
+      "max_gap": 0,
+      "gap_entropy_bits_per_value": 0.0,
+      "term_conditioned_gap_entropy_bits_per_value": 0.0,
+      "list_length_p50_p95_p99": [
+        0,
+        0,
+        0
+      ],
+      "list_density_p50_p95_p99": [
+        0,
+        0,
+        0
+      ],
+      "raw_u32_payload_bytes": 0,
+      "vbyte_gaps_including_8B_per_list_directory": 0,
+      "block_gap_pack_bytes_including_12B_per_block": {
+        "32": 0,
+        "64": 0,
+        "128": 0,
+        "256": 0
+      },
+      "elias_fano_global_universe_bytes_including_8B_per_list": 0,
+      "elias_fano_local_span_bytes_including_12B_per_list": 0,
+      "partitioned_ef_bytes_including_12B_per_block": {
+        "32": 0,
+        "64": 0,
+        "128": 0,
+        "256": 0
+      },
+      "local_bitmap_bytes_including_8B_per_list": 0,
+      "per_list_adaptive_min_bytes": 0,
+      "per_list_adaptive_choice_counts": {}
+    },
+    {
+      "channel": 3,
+      "name": "stem",
+      "posting_count": 389886,
+      "term_list_count": 17576,
+      "empty_list_count": 0,
+      "singleton_list_count": 0,
+      "distinct_gap_values": 23687,
+      "zero_gap_count": 4,
+      "max_gap": 73310,
+      "gap_entropy_bits_per_value": 13.431767220231082,
+      "term_conditioned_gap_entropy_bits_per_value": 4.595724309858357,
+      "list_length_p50_p95_p99": [
+        20,
+        41,
+        49
+      ],
+      "list_density_p50_p95_p99": [
+        0.0002,
+        0.00041,
+        0.00049
+      ],
+      "raw_u32_payload_bytes": 1559544,
+      "vbyte_gaps_including_8B_per_list_directory": 918923,
+      "block_gap_pack_bytes_including_12B_per_block": {
+        "32": 945438,
+        "64": 915240,
+        "128": 915217,
+        "256": 915217
+      },
+      "elias_fano_global_universe_bytes_including_8B_per_list": 825937,
+      "elias_fano_local_span_bytes_including_12B_per_list": 890905,
+      "partitioned_ef_bytes_including_12B_per_block": {
+        "32": 923760,
+        "64": 890927,
+        "128": 890905,
+        "256": 890905
+      },
+      "local_bitmap_bytes_including_8B_per_list": 197512797,
+      "per_list_adaptive_min_bytes": 825915,
+      "per_list_adaptive_choice_counts": {
+        "elias_fano_global_universe": 17562,
+        "raw_u32": 12,
+        "vbyte_gaps": 2
+      }
+    },
+    {
+      "channel": 4,
+      "name": "compound",
+      "posting_count": 10018,
+      "term_list_count": 9748,
+      "empty_list_count": 0,
+      "singleton_list_count": 9486,
+      "distinct_gap_values": 4933,
+      "zero_gap_count": 0,
+      "max_gap": 99984,
+      "gap_entropy_bits_per_value": 12.251040714798247,
+      "term_conditioned_gap_entropy_bits_per_value": 0.05460366839774943,
+      "list_length_p50_p95_p99": [
+        1,
+        1,
+        2
+      ],
+      "list_density_p50_p95_p99": [
+        1e-05,
+        1e-05,
+        2e-05
+      ],
+      "raw_u32_payload_bytes": 40072,
+      "vbyte_gaps_including_8B_per_list_directory": 106300,
+      "block_gap_pack_bytes_including_12B_per_block": {
+        "32": 140278,
+        "64": 140278,
+        "128": 140278,
+        "256": 140278
+      },
+      "elias_fano_global_universe_bytes_including_8B_per_list": 107768,
+      "elias_fano_local_span_bytes_including_12B_per_list": 127574,
+      "partitioned_ef_bytes_including_12B_per_block": {
+        "32": 127574,
+        "64": 127574,
+        "128": 127574,
+        "256": 127574
+      },
+      "local_bitmap_bytes_including_8B_per_list": 1129490,
+      "per_list_adaptive_min_bytes": 40072,
+      "per_list_adaptive_choice_counts": {
+        "raw_u32": 9748
+      }
+    }
+  ],
+  "limitations": [
+    "Only the exposed SCALE100K seed-102 population is analyzed.",
+    "The ordered sidecar stores external IDs, not internal ordinal fields; identity is established for this synthetic input by source construction and runtime mapping, not inferred from the record bytes alone.",
+    "No native document-ID codec was implemented, benchmarked, or authorized.",
+    "Payload models do not establish a complete engine footprint or access-time Pareto frontier."
+  ]
+}

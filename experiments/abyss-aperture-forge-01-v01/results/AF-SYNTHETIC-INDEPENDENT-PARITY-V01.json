@@ -1,0 +1,37 @@
+{
+  "campaign": "abyss-aperture-forge-01-v01",
+  "checks": {
+    "codebook_centroids": 48,
+    "exact_score_interval_containment": 11264,
+    "residual_norm_enclosures": 896,
+    "zero_query_tie_refusals": 1
+  },
+  "elapsed_seconds": 0.5396967998240143,
+  "mismatches": 0,
+  "reference": "independent Python SHA-256/input reader, SplitMix64/Hadamard transform, Lloyd-Max codebook, packed decoder and math.fsum score oracle",
+  "result": "PASS",
+  "schema": "abyss.aperture_forge.synthetic_independent_parity.v1",
+  "splits": [
+    {
+      "dimension": 64,
+      "queries": 8,
+      "rows": 128,
+      "score_interval_checks": 1024,
+      "split": "DEV"
+    },
+    {
+      "dimension": 64,
+      "queries": 8,
+      "rows": 256,
+      "score_interval_checks": 2048,
+      "split": "SELECT"
+    },
+    {
+      "dimension": 64,
+      "queries": 16,
+      "rows": 512,
+      "score_interval_checks": 8192,
+      "split": "STRESS"
+    }
+  ]
+}

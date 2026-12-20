@@ -1,0 +1,15 @@
+PH-06 Reborn Lighthouse Final Qualification & Release Checkpoint
+[note_type=checkpoint | author=antigravity | revision=1 | status=completed_scoped | authority=working_note | tags=ph06, reborn-lighthouse, confluence, pharos, win32-job, qualification]
+
+# PH-06 · The Reborn Lighthouse Qualification Checkpoint (`PHAROS-PH06-REBORN-LIGHTHOUSE-V01`)
+
+- **Disposition:** `PHAROS_PH06_REBORN_LIGHTHOUSE_COMPLETE_SCOPED`
+- **Registered V3 Run Key:** `research:run:pharos-ph06-reborn-lighthouse-v01:ph06-reborn-lighthouse-qual-20261207:a001`
+- **Derived From:** `research:run:pharos-ph05-confluence-v01:ph05-confluence-qual-20261207:a001`
+- **Six Primary Territories Complete:**
+  1. **Source & Binary Freeze:** `54` source files hashed (`PH06-SOURCE-MANIFEST-V01.sha256`), release `ph06-assembly.exe` (`9c4f563cd90397bc...`) + hardened `ph05-numerical-worker.exe` (`b4d8a5e54d7affb8...`), `0` modified files across all protected paths (`rust/`, PH-01..PH-05, `bc1-02`, `bc1-03`, `ii-02d`), and complete 20-gate crosswalk (`PH06-PH05-GATE-CROSSWALK-V01`).
+  2. **Integrity:** Verified live cross-organ pin checks (GENESIS/Universe topology digest, Graph `MaProvider::environment()` topology & authority hashes, First Breath `describe`/`acquire`/`resolve` generation/representation/currentness), fixed `circuit_direct_exact` `PermissionCheckStage` preservation, and enforced final `BeforeReturn` read-set revalidation (`integrity_pin_revalidation.rs`).
+  3. **Worker lifecycle:** Hardened pre-allocation bounded stdin framing (`<= 1 MiB`), verified client+server `FRAME_TOO_LARGE`, stale activation refusal + clean recovery, `AtomicBool` cancellation, child kill + session restart, and `200 ms` bounded `Drop` cleanup (`worker_lifecycle.rs` + `worker-fb` unit test).
+  4. **Quality:** `cross_domain_qualification.rs` passed across 5 domains (`IEEE-802.1Q-2022 §12` / `RFC 9110`, folded maritime aliases, clinical OSA-1 ties, software 2-hop lineage excluding `Contradicts`, NFC accented `"Café Résumé"` UTF-8 slicing, denied & unknown controls); **151 / 151** offline tests pass, `fmt --check = 0`, `clippy -D warnings = 0`.
+  5. **Resources:** Integrated `ph06-assembly.exe` + `ph05-numerical-worker.exe` ran in **1.876 s / 900.0 s** (`0.208%`) under Win32 `JOB_OBJECT_LIMIT_JOB_MEMORY = 268,435,456 B` (`flags = 512`, `assigned = true`, `peak_job = 78,319,616 B`, combined peak WS `17,596,416 B`, `VirtualAlloc 320 MiB` refused with Win32 `1455`).
+  6. **Release:** Deterministic `run_a == run_b` verified bit-for-bit (`PH06-REPRODUCIBILITY-RECEIPT-V01.json`) with consumer guide & explicit supported/unsupported table (`DiscoveryVirusLane::Omitted`).

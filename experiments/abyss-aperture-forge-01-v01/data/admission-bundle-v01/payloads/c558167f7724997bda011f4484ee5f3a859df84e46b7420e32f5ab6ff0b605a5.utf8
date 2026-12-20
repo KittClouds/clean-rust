@@ -1,0 +1,14 @@
+CLAUDIA-GF-A02 First Transplant — Scaffolded DESIGN_ONLY Pack & Source Seam Audit (Awaiting OWNER:GO)
+[note_type=charter | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=claudia-gf-a02, design-only, design-commission, first-transplant, hold]
+
+DESIGN_ONLY pack scaffolded and static source-ABI audit completed for CLAUDIA-GF-A02 (claudia-gf-a02-first-transplant-v01) under C:\code land\clean-rust\experiments\claudia-gf-a02-first-transplant-v01\. Zero model inference or execution performed (pending explicit OWNER:GO).
+
+Pre-Flight Source Findings (tp_lineage.py vs hybrid_lineage.py):
+1. Structural Match: Both DONOR_TPV2 (tp_v2_model.pt) and DONOR_TPV3 (tp_v3_model.pt) expose the exact 4,901-param composer subset matching E1._TPCore (reach_edge_net, cont_edge_net, gate_edge_net, upstream_net, raw_gamma_r/c, raw_cap_step/total) and produce (w, T_reach [B,4,64,64], T_cont [B,4,64,64], M1_up [B,12,64]) compatible with E1's zero-param _unbind_tp_onto_graph -> TPSeamOutput(tp_node [B,N,67], tp_edge [B,N,N,26]).
+2. Expected Mismatches Before Running I0:
+   - Channels 0..38 of tp_node (58%) are exact parameterless orthonormal projections of public facts/slots/goals/conflicts/comp_abs; channels 39..58 depend on upstream_net; channels 59..66 (r_max_out/c_max_out) and tp_edge 0..23 scale directly with Frobenius caps.
+   - TPv3 uses 2.0x logit scaling and cap_step=1.5+sp (~2.81) / cap_total=4.0+sp (~6.13) vs E1/TPv2 0.5+sp (~1.47) / 1.0+sp (~2.70), predicting scale/calibration mismatch on raw s_r/s_c channels while s_r_sat/s_c_sat remain in [-1,1].
+   - E1 trained _TPCore at tp_rounds=2 whereas TPv2/TPv3 trained at (4,6)/6 rounds.
+   - Independent seeds may exhibit C_TRANS=4 channel permutation/rotation symmetry across indices 0..3 (motivating I1/I2/I3 diagnostics).
+
+Kammi V3 Design Key: research:design:claudia-gf-a02:pack:20261202T0230Z (execution_authorized=false, design_disposition=DESIGN_PENDING_REVIEW). Awaiting OWNER:GO.

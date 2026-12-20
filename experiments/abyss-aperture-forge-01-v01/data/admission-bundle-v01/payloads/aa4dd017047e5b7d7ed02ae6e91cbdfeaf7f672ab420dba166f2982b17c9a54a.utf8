@@ -1,0 +1,12 @@
+Pharos PH-03 Three Eyes Scoped Qualification Closeout
+[note_type=checkpoint | author=antigravity | revision=2 | status=design_pending_review | authority=working_note | tags=pharos, ph03, three-eyes, qualification]
+
+## PH-03 · The Three Eyes (`pharos-ph03-three-eyes-v01`) Closeout Summary
+
+- **Terminal Disposition:** `PHAROS_PH03_THREE_EYES_COMPLETE_SCOPED` (`authority_status: proposed`, `production_promoted: false`, `review: ai_only`)
+- **Kammi V3 Run Key:** `research:run:pharos-ph03-three-eyes-v01:ph03-three-eyes-qual-20261207-r1:a001`
+- **Anchor Note:** `note_e3368ac5f8474732`
+- **Custody & Workspace Isolation:** `rust/` untouched (`git diff --stat -- rust/` empty); 32/32 frozen candidate files (`dragonfly-nfa`, `dragonfly-lev`, `dragonfly-lev-chrysalis`) verified at exact SHA-256 parity (resolving `33` vs `32` freeze count typo); `#![forbid(unsafe_code)]` preserved.
+- **Verification Gates:** 136/136 workspace tests passed, `cargo fmt --check` exit 0, `cargo clippy --workspace --all-targets --offline -- -D warnings` exit 0, 10-scenario native demo exit 0.
+- **Performance & Budget:** Cumulative timed release screen `81.593 s` (`41.156 s` pass 1 + `40.437 s` pass 2) vs `900.0 s` ceiling (`818.407 s` remaining). `v3` exact recognition `11.500 us` (`0.9914x` vs `v2` `11.600 us`), `v3` metadata mutation `7.000 us`, zero structural/approx overhead on exact-only, `1.79x` selective cooperation speedup (`70.900 us` vs `126.900 us`, `output_equivalent: true`), `200k` resync `1952.756 ms`.
+- **Deliverables:** `C:\code land\clean-rust\experiments\pharos-ph03-three-eyes-v01\PH03-QUALIFICATION-REPORT-V01.md`, `PH03-GATE-MATRIX-V01.json`, `PH03-CANDIDATE-ADMISSION-V01.json`, `PH03-RECOGNITION-ARCHITECTURE-V01.md`, `PH03-SEMANTIC-CHANGE-LEDGER-V01.md`, `PH03-NATIVE-CONSUMER-GUIDE-V01.md`, `PH03-PERFORMANCE-RECEIPT-V01.json`, `PH03-MEMORY-RECEIPT-V01.json`, `PH03-BUDGET-LEDGER-V01.json`, `PH03-SOURCE-MANIFEST-V01.sha256`.

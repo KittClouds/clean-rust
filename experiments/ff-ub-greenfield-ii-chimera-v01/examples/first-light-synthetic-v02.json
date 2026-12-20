@@ -1,0 +1,19 @@
+{
+  "data_classification": "synthetic engineering smoke; no benchmark or evaluation labels",
+  "query": "Which organization employs Alice?",
+  "start_surface": "Alice",
+  "relation_admission_threshold": 0.5,
+  "no_self_loops": true,
+  "entity_types": ["person", "organization", "location"],
+  "relations": [
+    {"name": "works_for", "head": ["person"], "tail": ["organization"], "unique_head": true},
+    {"name": "located_in", "head": ["organization"], "tail": ["location"]}
+  ],
+  "documents": [
+    {
+      "source_id": "synthetic-doc-002",
+      "revision": "synthetic-fixture-v02",
+      "text": "Alice works for Acme in Paris. Bob joined Acme last year."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+DV-00A.1 V02 Verification & Scientific Closeout (A1_SLOT_ONLY + A1_COMBINED)
+[note_type=decision | author=antigravity | revision=1 | status=proposed | authority=working_note | tags=discovery-virus, dv-00a, dv-00a-1, v02-closeout, provisional-partial-isolation]
+
+Completed DV-00A.1 verification and V02 scientific closeout under prospective DV00A-EXECUTION-CONTRACT-V02 (dv00a.exe SHA-256 8c78035e5bdc7d01fc2c520a0386a0d4a6244f9c77b19f0f233780d0f8b0fcfd, rustc 1.96.0, empty [dependencies]).
+
+Key results and reconciliations against interim review note_da33e61d74414be5:
+1. Timed computation boundary verified: V01 Arm::A1 measured A1_SLOT_ONLY (Vocab::fork + tokenize + CSR variable-slot matching + dedup) and is preserved untouched alongside prior runs (5.17/6.88 ms @ 18:17; 4.41/5.44 ms @ 18:28). V02 adds A1_COMBINED (A0 lexical scan + A1 tokenization/slot matching + reconcile_spans sharing one canonicalize pass): on P64 Shortrun, A1_SLOT_ONLY = 4.32 ms p50 / 5.11 ms p95, and A1_COMBINED = 5.52 ms p50 / 6.54 ms p95 (90 obs/case).
+2. Non-circular G0 verification PASS: 27/27 unit tests, clippy -D warnings clean, OC01-OC10 independent UTF-8 literal byte-span controls 10/10 PASS (exposing & fixing blank-line sentence break dead code in V01), exact hit-by-hit R05 phoenix-alex diff 0 mismatches across 1,364 Shortrun hits and 174 fixture hits (tools/r05-verifier), strengthened NC1-NC3 positive/negative controls PASS (lowercase & OOV slot tokens valid for A1).
+3. Sentence geometry reconciled (2,204 DV-00A V02 vs 2,361 R05): remaining -157 net delta arises from 645 curly-quote dialogue terminals not split by DV-00A ASCII-quote check vs 483 blank-line/heading splits and 5 abbreviation/ellipsis splits; downstream impact on A1 P64 is 0.38% (1,843 vs 1,836 candidates). Sentence policy preserved.
+4. Resource isolation honesty: continuous GetSystemTimes telemetry across 30 child windows measured 28.47%-75.00% host CPU (36.81% median) from active desktop processes, classifying V02 latency as PROVISIONAL_PARTIAL_ISOLATION.
+5. Boundary respected: proposed exploratory evidence only; A2-A6 not started; registered in Kammi V3 under research:run:discovery-virus-dv-00a:dv-00a-v02-closeout:a001 (--retry-of dv-00a-v01-final:a001).

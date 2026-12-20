@@ -1,0 +1,101 @@
+{
+  "role": "author_A3",
+  "questions": [
+    {
+      "query_id": "Q55",
+      "primary_stratum": "answerable",
+      "query_text": "In the BANK-v3 freeze, how must each derived item be tied to its starting point, and which documented items must accompany that tie?",
+      "requested_operation": "State the single starting point each derived item must resolve to, and the four documented items that must accompany that link.",
+      "observability": "low_overlap",
+      "intended_reading": null,
+      "required_components": null,
+      "multipart": false,
+      "notation_used": null,
+      "supporting_doc_ids": ["G4V2-DOC-037"],
+      "absence_reason": null,
+      "notes": "Expected: each descendant resolves to exactly one canonical root, with a declared transformation, declared preserved semantics, declared changed semantics and a verifier receipt. Found in G4V2-DOC-037.",
+      "provenance": {"role": "author_A3", "session": "unknown", "model": "claude-haiku-5-5", "date_utc": "2026-11-30T00:00:00Z"}
+    },
+    {
+      "query_id": "Q56",
+      "primary_stratum": "answerable",
+      "query_text": "In the fixed-dose replication, how many of the twelve trajectories met the multi-condition target, and why must the individual condition tallies never be added together?",
+      "requested_operation": "Give the joint pass count out of twelve under the registered operating-point rule, and the reason separate condition counts cannot be pooled.",
+      "observability": "low_overlap",
+      "intended_reading": null,
+      "required_components": null,
+      "multipart": false,
+      "notation_used": null,
+      "supporting_doc_ids": ["G4V2-DOC-199"],
+      "absence_reason": null,
+      "notes": "Expected: 1/12 joint count is the only count that answers the operating-point rule; separate counts of gain, direction, locality and preservation cannot be combined as though the same seeds passed each one. Found in G4V2-DOC-199. G4V2-DOC-200 corroborates that the single passing seed is 534474641.",
+      "provenance": {"role": "author_A3", "session": "unknown", "model": "claude-haiku-5-5", "date_utc": "2026-11-30T00:00:00Z"}
+    },
+    {
+      "query_id": "Q57",
+      "primary_stratum": "directional",
+      "query_text": "What does the FAS-00 closure require before any later sensor work may proceed, and which further phases does it refuse to authorize?",
+      "requested_operation": "Establish the dependency that subsequent sensor work depends on a new identity, and that FAS Phase 4 and Phase 5 authorization is denied by the closure.",
+      "observability": "lexically_observable",
+      "intended_reading": null,
+      "required_components": null,
+      "multipart": false,
+      "notation_used": null,
+      "supporting_doc_ids": ["G4V2-DOC-056"],
+      "absence_reason": null,
+      "notes": "Expected: the closure records SENSOR_FAIL_NO_SIGNAL, denies FAS Phase 4 and Phase 5 authorization, and requires a new identity for subsequent sensor work. Found in G4V2-DOC-056.",
+      "provenance": {"role": "author_A3", "session": "unknown", "model": "claude-haiku-5-5", "date_utc": "2026-11-30T00:00:00Z"}
+    },
+    {
+      "query_id": "Q58",
+      "primary_stratum": "directional",
+      "query_text": "Which step has to come before the dispatcher is tested, and what must the provider and batch-shape outputs satisfy before routing can proceed?",
+      "requested_operation": "Give the gating order: routing waits on the provider and batch-shape outputs satisfying an explicit correctness contract, and dispatcher testing waits on fixed-shape CPU/GPU and mixed schedules being qualified against a frozen reference.",
+      "observability": "lexically_observable",
+      "intended_reading": null,
+      "required_components": null,
+      "multipart": false,
+      "notation_used": null,
+      "supporting_doc_ids": ["G4V2-DOC-080"],
+      "absence_reason": null,
+      "notes": "Expected: routing is blocked until provider and F02 batch-shape outputs satisfy an explicit correctness contract; operator-placement evidence and provider localization come first; then fixed-shape CPU/GPU and mixed schedules are qualified against a frozen reference before a dispatcher is tested. Found in G4V2-DOC-080.",
+      "provenance": {"role": "author_A3", "session": "unknown", "model": "claude-haiku-5-5", "date_utc": "2026-11-30T00:00:00Z"}
+    },
+    {
+      "query_id": "Q59",
+      "primary_stratum": "complementary",
+      "query_text": "Which observer surface narrowly misses the preregistered transfer check M1, and under the ASK rule, how are the true ASK rows handled?",
+      "requested_operation": "Answer both parts: name the surface that fails M1 narrowly (layer_m4_final), and state that the ASK rule was omitted at every alpha and surface, leaving most truth-ASK rows unresolved and six executed as harmful.",
+      "observability": "lexically_observable",
+      "intended_reading": null,
+      "required_components": [
+        {"component_id": "C1", "type": "alternative", "doc_ids": ["G4V2-DOC-029", "G4V2-DOC-048"]},
+        {"component_id": "C2", "type": "alternative", "doc_ids": ["G4V2-DOC-032"]}
+      ],
+      "multipart": true,
+      "notation_used": null,
+      "supporting_doc_ids": ["G4V2-DOC-029", "G4V2-DOC-032", "G4V2-DOC-048"],
+      "absence_reason": null,
+      "notes": "Expected: C1 is layer_m4_final, which fails M1 narrowly (HOLD harm 1.1 percent lower than CAL 3.3 percent, but the 2.1-point gap exceeds 2 points); either G4V2-DOC-029 or the equivalent G4V2-DOC-048 establishes it. C2: ASK was omitted at every alpha and on every surface; of 584 truth-ASK rows on the primary surface, 555 were unresolved and 6 were executed (harmful). Only G4V2-DOC-032 states this. Ignore template placeholders in G4V2-DOC-045 to 047.",
+      "provenance": {"role": "author_A3", "session": "unknown", "model": "claude-haiku-5-5", "date_utc": "2026-11-30T00:00:00Z"}
+    },
+    {
+      "query_id": "Q60",
+      "primary_stratum": "complementary",
+      "query_text": "Does the Kammi live gateway restart on its own before anyone signs in, and has the cause of the earlier task's nonzero exit been established?",
+      "requested_operation": "Answer both parts: state whether the current tasks run without a logged-in user (no, they supervise executables only after sign-in and no pre-login service was installed), and whether the earlier exit cause is known (no, it remains unresolved).",
+      "observability": "lexically_observable",
+      "intended_reading": null,
+      "required_components": [
+        {"component_id": "C1", "type": "alternative", "doc_ids": ["G4V2-DOC-106"]},
+        {"component_id": "C2", "type": "alternative", "doc_ids": ["G4V2-DOC-107"]}
+      ],
+      "multipart": true,
+      "notation_used": null,
+      "supporting_doc_ids": ["G4V2-DOC-106", "G4V2-DOC-107"],
+      "absence_reason": null,
+      "notes": "Expected: C1 from G4V2-DOC-106 (tasks start after the signed-in user logs on, are not Windows services, and no pre-login service was installed). C2 from G4V2-DOC-107 (earlier gateway task ended with 0xFFFFFFFF, no matching crash event, cause still unresolved).",
+      "provenance": {"role": "author_A3", "session": "unknown", "model": "claude-haiku-5-5", "date_utc": "2026-11-30T00:00:00Z"}
+    }
+  ]
+}

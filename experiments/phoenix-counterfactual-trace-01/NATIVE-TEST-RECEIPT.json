@@ -1,0 +1,99 @@
+{
+  "schema": "PHOENIX_NATIVE_TEST_RECEIPT_V1",
+  "target_dir": "D:/cargo-targets/phoenix-cf-trace-01",
+  "no_repair_policy": true,
+  "default_test_invocation_note": {
+    "command": "cargo test --manifest-path \"c:/code land/clean-rust/rust-native/phoenix/Cargo.toml\" -p phoenix-alex -p phoenix-dynamic-ner -p phoenix-chunker -p phoenix-graph-rebuild --target-dir D:/cargo-targets/phoenix-cf-trace-01",
+    "status": "COMPILE_ERROR_IN_EXAMPLE",
+    "detail": "crates/phoenix-dynamic-ner/examples/pipeline_parity.rs failed compilation (E0433 JinaSemanticLabelRouter requires feature jina-router; E0277 str Sized error)."
+  },
+  "lib_and_tests_invocation": {
+    "command": "cargo test --manifest-path \"c:/code land/clean-rust/rust-native/phoenix/Cargo.toml\" -p phoenix-alex -p phoenix-dynamic-ner -p phoenix-chunker -p phoenix-graph-rebuild --lib --tests --target-dir D:/cargo-targets/phoenix-cf-trace-01",
+    "exit_code": 1,
+    "totals": {
+      "passed": 243,
+      "failed": 1,
+      "ignored": 0
+    },
+    "crates": {
+      "phoenix-alex": {
+        "target": "src/lib.rs",
+        "passed": 15,
+        "failed": 0,
+        "ignored": 0,
+        "duration_seconds": 0.0
+      },
+      "phoenix-chunker": {
+        "target": "src/lib.rs (phoenix_chunker_native)",
+        "passed": 38,
+        "failed": 0,
+        "ignored": 0,
+        "duration_seconds": 0.08
+      },
+      "phoenix-dynamic-ner": {
+        "targets": [
+          {
+            "target": "src/lib.rs",
+            "passed": 108,
+            "failed": 0,
+            "ignored": 0,
+            "duration_seconds": 0.02
+          },
+          {
+            "target": "src/bin/ner_phase_probe.rs",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "duration_seconds": 0.0
+          }
+        ],
+        "passed": 108,
+        "failed": 0,
+        "ignored": 0
+      },
+      "phoenix-graph-rebuild": {
+        "target": "src/lib.rs",
+        "passed": 82,
+        "failed": 1,
+        "ignored": 0,
+        "duration_seconds": 2.76,
+        "failures": [
+          {
+            "test": "memory_governance::tests::shortrun_golden_fixture_matches_rust_governance",
+            "location": "crates/phoenix-graph-rebuild/src/memory_governance_tests.rs:421:5",
+            "observed": {
+              "exact_counts_match": false,
+              "total_delta": -4,
+              "by_action_delta": {
+                "attenuate": -6,
+                "compress": -1,
+                "quarantine": 0,
+                "retain": 3
+              },
+              "by_target_action_delta": {
+                "chunk:attenuate": -6,
+                "chunk:quarantine": 0,
+                "chunk:retain": 2,
+                "episode:compress": -1,
+                "episode:retain": 1
+              },
+              "compress_confidence_matches": false,
+              "golden_sample_ids_seen": 3,
+              "golden_sample_ids_missing": [
+                "memory_governance:episode:compress:episode:shortrun:11",
+                "memory_governance:chunk:quarantine:shortrun:chunk:135",
+                "memory_governance:chunk:attenuate:shortrun:chunk:118"
+              ],
+              "golden_sample_mismatches": [
+                "memory_governance:episode:compress:episode:shortrun:8",
+                "memory_governance:chunk:retain:shortrun:chunk:113",
+                "memory_governance:chunk:retain:shortrun:chunk:210"
+              ],
+              "performance_budget_passed": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

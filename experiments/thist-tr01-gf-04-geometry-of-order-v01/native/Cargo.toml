@@ -1,0 +1,19 @@
+[package]
+name = "thist_gf04"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Isolated Greenfield IV campaign crate. The only path dependency is the preserved GF03 crate (frames,
+# GF02 construction, rooted trees), used unmodified.
+
+[dependencies]
+thist_gf03 = { path = "../../thist-tr01-gf-03-moving-forest-v01/native" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+
+[profile.release]
+debug = false

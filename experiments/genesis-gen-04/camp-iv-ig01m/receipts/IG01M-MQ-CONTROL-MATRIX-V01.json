@@ -1,0 +1,32 @@
+{
+  "schema": "genesis.ig01m.mq-control-matrix/v1",
+  "mode": "synthetic_only",
+  "result": "PASS_FOR_TESTED_CONTROLS",
+  "test_command": "cargo test --no-default-features --features o1_compact,w1_active,idx_p2,ig01m_instrument --lib --test ig01m_allocator --test ig01m_persistence ig01m_ -- --test-threads=1",
+  "source_tree_sha256": "89222368adbd8b5ff1da7dda9ffe0fdb7714a99f685375599fabab51d1d06f73",
+  "controls": [
+    {"area":"Posting census and exact impact bits","test":"ig01m_posting_export_preserves_channels_ids_gaps_df_and_exact_impact_bits","result":"PASS"},
+    {"area":"P2 stream geometry and duplicate-key representation","test":"ig01m_stream_geometry_matches_independent_boundaries_and_preserves_duplicate_keys","result":"PASS"},
+    {"area":"Malformed stream geometry rejection","test":"ig01m_stream_geometry_rejects_an_inconsistent_document_boundary","result":"PASS"},
+    {"area":"Selective access, repeated request, miss, span count, unsupported namespace, full enumeration, and native counter reconciliation","test":"ig01m_request_trace_classifies_access_and_reconciles_native_counters","result":"PASS"},
+    {"area":"Malformed access remains an error rather than a valid miss","test":"ig01m_failed_access_is_recorded_separately_from_a_valid_miss","result":"PASS"},
+    {"area":"Ordered occurrence identity, fields, segments, and multiplicity","test":"ig01m_ordered_occurrence_records_preserve_fields_segments_and_multiplicity","result":"PASS"},
+    {"area":"Restart state, key reconstruction, and complete enumeration","test":"ig01m_restart_replay_requires_key_state_and_preserves_full_enumeration","result":"PASS"},
+    {"area":"Query-local reuse positive and zero-opportunity controls","test":"ig01m_query_local_reuse_replay_has_positive_and_zero_opportunity_controls","result":"PASS"},
+    {"area":"High-level actual retrieval query emits ordered access events that reconcile to counters","test":"ig01m_runtime_query_path_emits_ordered_access_events_and_reconciles","result":"PASS"},
+    {"area":"Counting allocator positive, allocation-free, reallocation, and free controls","test":"ig01m_allocator_positive_reallocation_free_and_allocation_free_controls","result":"PASS"},
+    {"area":"Diagnostic output write, flush, sync, reopen, and exact record readback","test":"ig01m_output_write_flush_reopen_and_exact_record_readback","result":"PASS"},
+    {"area":"Exact source identity accepted and mismatched source identity rejected","test":"ig01m_source_binding_accepts_exact_identity_and_rejects_mismatch","result":"PASS"}
+  ],
+  "not_qualified": [
+    "Real corpus retrieval traces or geometry comparisons",
+    "SCALE100K or LONGPROSE work",
+    "Any developmental query population",
+    "Production allocation or latency behavior",
+    "The separate a002 executable/source lineage"
+  ],
+  "notes": [
+    "The initial compile failure and malformed restart fixture are preserved in the resource ledger and execution receipt.",
+    "Passing synthetic controls qualify the tested instrumentation behaviors only; they do not imply that the measured computational mechanism is effective."
+  ]
+}

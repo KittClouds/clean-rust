@@ -1,0 +1,3 @@
+"""VESPER-LG-v5-contact · Commission 13 (First Contact: ANAMNESIS-00, ECHO-00, PHANTASMA-01, SEMAPHORA-01)."""
+
+EXPERIMENT_VERSION_V5 = "VESPER-LG-v5-contact"

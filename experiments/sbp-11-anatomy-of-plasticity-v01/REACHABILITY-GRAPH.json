@@ -1,0 +1,742 @@
+{
+  "A4_full_graphs": {
+    "positive_only": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "0"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "1"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "2"
+          ]
+        }
+      ],
+      "class_count": 3,
+      "distinguished_pairs": 3,
+      "dual_exact_match": true,
+      "equivalent_pairs": 0,
+      "full_transitions": [
+        {
+          "action": "'INC'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "0"
+        },
+        {
+          "action": "'HOLD'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "0",
+          "output": "'OUT:0'",
+          "state": "0"
+        },
+        {
+          "action": "'INC'",
+          "class_id": 1,
+          "next_class": 2,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "1"
+        },
+        {
+          "action": "'HOLD'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "1"
+        },
+        {
+          "action": "'INC'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "2"
+        },
+        {
+          "action": "'HOLD'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "2"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A4_positive_only",
+      "quotient_violations": 0,
+      "reachable_count": 3,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'HOLD'"
+          ]
+        }
+      ]
+    },
+    "privileged_oracle": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "0"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "1"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "-1"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "2"
+          ]
+        },
+        {
+          "class_id": 4,
+          "states": [
+            "-2"
+          ]
+        }
+      ],
+      "class_count": 5,
+      "distinguished_pairs": 10,
+      "dual_exact_match": true,
+      "equivalent_pairs": 0,
+      "full_transitions": [
+        {
+          "action": "'ORACLE_POS'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "0"
+        },
+        {
+          "action": "'ORACLE_NEG'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "-1",
+          "output": "'OUT:-1'",
+          "state": "0"
+        },
+        {
+          "action": "'ORACLE_POS'",
+          "class_id": 1,
+          "next_class": 3,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "1"
+        },
+        {
+          "action": "'ORACLE_NEG'",
+          "class_id": 1,
+          "next_class": 0,
+          "next_state": "0",
+          "output": "'OUT:0'",
+          "state": "1"
+        },
+        {
+          "action": "'ORACLE_POS'",
+          "class_id": 2,
+          "next_class": 0,
+          "next_state": "0",
+          "output": "'OUT:0'",
+          "state": "-1"
+        },
+        {
+          "action": "'ORACLE_NEG'",
+          "class_id": 2,
+          "next_class": 4,
+          "next_state": "-2",
+          "output": "'OUT:-2'",
+          "state": "-1"
+        },
+        {
+          "action": "'ORACLE_POS'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "2"
+        },
+        {
+          "action": "'ORACLE_NEG'",
+          "class_id": 3,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "2"
+        },
+        {
+          "action": "'ORACLE_POS'",
+          "class_id": 4,
+          "next_class": 2,
+          "next_state": "-1",
+          "output": "'OUT:-1'",
+          "state": "-2"
+        },
+        {
+          "action": "'ORACLE_NEG'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "-2",
+          "output": "'OUT:-2'",
+          "state": "-2"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A4_privileged_oracle",
+      "quotient_violations": 0,
+      "reachable_count": 5,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "witness": [
+            "'ORACLE_NEG'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "witness": [
+            "'ORACLE_POS'"
+          ]
+        }
+      ]
+    },
+    "public_twin_ambig": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "0"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "class_count": 2,
+      "distinguished_pairs": 2,
+      "dual_exact_match": true,
+      "equivalent_pairs": 1,
+      "full_transitions": [
+        {
+          "action": "'OBS_POS'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "0"
+        },
+        {
+          "action": "'OBS_POS'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "1"
+        },
+        {
+          "action": "'OBS_POS'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "2"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A4_public_twin_ambig",
+      "quotient_violations": 0,
+      "reachable_count": 3,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'OBS_POS'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'OBS_POS'"
+          ]
+        }
+      ]
+    },
+    "signed_clipped": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "0"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "1"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "-1"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "2"
+          ]
+        },
+        {
+          "class_id": 4,
+          "states": [
+            "-2"
+          ]
+        }
+      ],
+      "class_count": 5,
+      "distinguished_pairs": 10,
+      "dual_exact_match": true,
+      "equivalent_pairs": 0,
+      "full_transitions": [
+        {
+          "action": "'INC'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "0"
+        },
+        {
+          "action": "'DEC'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "-1",
+          "output": "'OUT:-1'",
+          "state": "0"
+        },
+        {
+          "action": "'INC'",
+          "class_id": 1,
+          "next_class": 3,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "1"
+        },
+        {
+          "action": "'DEC'",
+          "class_id": 1,
+          "next_class": 0,
+          "next_state": "0",
+          "output": "'OUT:0'",
+          "state": "1"
+        },
+        {
+          "action": "'INC'",
+          "class_id": 2,
+          "next_class": 0,
+          "next_state": "0",
+          "output": "'OUT:0'",
+          "state": "-1"
+        },
+        {
+          "action": "'DEC'",
+          "class_id": 2,
+          "next_class": 4,
+          "next_state": "-2",
+          "output": "'OUT:-2'",
+          "state": "-1"
+        },
+        {
+          "action": "'INC'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "2",
+          "output": "'OUT:2'",
+          "state": "2"
+        },
+        {
+          "action": "'DEC'",
+          "class_id": 3,
+          "next_class": 1,
+          "next_state": "1",
+          "output": "'OUT:1'",
+          "state": "2"
+        },
+        {
+          "action": "'INC'",
+          "class_id": 4,
+          "next_class": 2,
+          "next_state": "-1",
+          "output": "'OUT:-1'",
+          "state": "-2"
+        },
+        {
+          "action": "'DEC'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "-2",
+          "output": "'OUT:-2'",
+          "state": "-2"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A4_signed_clipped",
+      "quotient_violations": 0,
+      "reachable_count": 5,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "witness": [
+            "'DEC'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "witness": [
+            "'INC'"
+          ]
+        }
+      ]
+    }
+  },
+  "A4_scalar_reachability": {
+    "positive_only": {
+      "T0": [
+        0
+      ],
+      "T1": [
+        0,
+        1
+      ],
+      "T2": [
+        0,
+        1,
+        2
+      ],
+      "T3": [
+        0,
+        1,
+        2
+      ],
+      "T4": [
+        0,
+        1,
+        2
+      ],
+      "neg2_representable_but_unreachable": true,
+      "reaches_neg2_T2": false,
+      "reaches_pos2_T2": true,
+      "total_reachable": 3
+    },
+    "privileged_oracle": {
+      "T0": [
+        0
+      ],
+      "T1": [
+        -1,
+        1
+      ],
+      "T2": [
+        -2,
+        0,
+        2
+      ],
+      "T3": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "T4": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "neg2_representable_but_unreachable": false,
+      "reaches_neg2_T2": true,
+      "reaches_pos2_T2": true,
+      "total_reachable": 5
+    },
+    "public_twin_ambig": {
+      "T0": [
+        0
+      ],
+      "T1": [
+        1
+      ],
+      "T2": [
+        2
+      ],
+      "T3": [
+        2
+      ],
+      "T4": [
+        2
+      ],
+      "neg2_representable_but_unreachable": true,
+      "reaches_neg2_T2": false,
+      "reaches_pos2_T2": true,
+      "total_reachable": 3
+    },
+    "signed_clipped": {
+      "T0": [
+        0
+      ],
+      "T1": [
+        -1,
+        1
+      ],
+      "T2": [
+        -2,
+        0,
+        2
+      ],
+      "T3": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "T4": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "neg2_representable_but_unreachable": false,
+      "reaches_neg2_T2": true,
+      "reaches_pos2_T2": true,
+      "total_reachable": 5
+    }
+  },
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 7.735,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 30.09,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 30.09
+  }
+}

@@ -1,0 +1,18 @@
+ORBITAL Greenfield I: Embedding Observatory Complete (Proposed DEV)
+[note_type=checkpoint | author=antigravity | revision=1 | status=completed_dev_proposed | authority=working_note | tags=orbital-greenfield-01, hopf-rescue, embedding-observatory, proposed-evidence, negative-results]
+
+Completed standalone DEV campaign orbital-greenfield-01 (git commit 86dd6ffa; H1 untouched; canonical crates untouched) over real EmbeddingGemma-300M Q4 and Jina-v5-Nano Q4F16 vectors.
+
+Key verified results (Kammi V3 run research:orbital-greenfield-01-observatory-run-20261210):
+1. Historical Hopf/Cone Rescue: Reconciled exact cone rejections (7,644/7,680 H0; 10,748/10,752 H0-SCALE; remaining 36/4 height-rejected because empty graph + QueryVector apex yielded hops=u8::MAX>5 -> 0 hits). Stripping duplicate context and namespace bias restores 1.000 sphere parity, and Two-Stage Seeded Cone (Top-8 seeds -> 1-hop AST/V3 traversal) improves H0-SCALE R@10 from 0.5833 -> 0.6181 (Gemma) and 0.5556 -> 0.6597 (Jina).
+2. Six Orbital Mechanisms (540-item / 192-query Observatory):
+   - Local Orbit (rank 6..8, 9.62 us in Rust) preserves entity identity at 0.9688 (eval_entity) & 0.9583 (eval_campaign) in full 108-way retrieval vs global_procrustes 0.3854 / 0.2292.
+   - Multitask compatibility: early/late share one J cleanly (1.0000 at +115.65/-115.01 deg) while incompatible sup/ref drop to 0.5833.
+   - Bargmann B3 Triangulation on Gemma reaches 95.83% sup-vs-ref separation with learned J_sr vs 45.83% scalar cosine, 66.67% real bilinear, and 58.33% canonical J_0.
+   - Dense spectral synchronization cuts corrupted clean phase error 4.05x (Gemma) and 11.33x (Jina) while trees mask errors at consistency=1.000.
+   - Aperture TQ4 M=8 runs in 2.215 ms (Gemma) / 2.458 ms (Jina) over 5,040 spans at 1.000 Top-10 match vs F32 projective (7.083 / 7.109 ms).
+3. Critical Negative Results & Boundaries:
+   - Template overfitting: Local Orbit collapses to 0.0208 on unseen phrasing template t2; joint unseen entity + template collapses ALL learned maps (local_hopf, local_procrustes, global_hopf) to 0.0000.
+   - Model dependence: Jina-v5-Nano compresses roles (cos 0.707-0.800), drops Local Orbit to 0.2188, and flips train_dev B3 polarity to 8.33% held-out accuracy.
+   - Unlearned J_0 projective similarity on H0-SCALE yields zero R@10 gain and -0.0201 MRR@10 regression.
+4. Rust verification: cargo clippy --all-targets -- -D warnings clean; cargo test -p orbital-kernels 5/5 pass.

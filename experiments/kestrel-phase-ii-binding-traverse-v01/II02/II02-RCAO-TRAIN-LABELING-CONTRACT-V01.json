@@ -1,0 +1,39 @@
+{
+  "accepted_scorer": {
+    "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/score_r13_v04_phase0.py",
+    "sha256": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9"
+  },
+  "candidate_prediction_sets": {
+    "train_calibration": {
+      "candidate_rows": 129,
+      "contract_sha256": "b782c2567139d04dce66ab80bc6c560116cf050439e2421cd477316c7d995e93",
+      "documents": 59,
+      "feature_sha256": "246e3bed5ce961e92cbbddb33ad6e4270a341165d19910530447bc97de30c2cf",
+      "manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II02\\rcao_pilot\\attempt-002\\train_calibration\\seed-101\\PREDICTION-MANIFEST.json",
+      "manifest_sha256": "4cf3dd50d54382cdc385332ff135b74558f76e52445b7291e79c7e08a6be0004",
+      "meta_sha256": "1dcd9d51620adb5b04532fa6525cd412cf5bd9fed5800132d166cfcf42334bb5",
+      "prediction_sha256": "beb77ea9af138aa7a63f7909fae5a98e051bdb80d46331adb13083f58259e09b",
+      "target_path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\partitions\\IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION\\train_calibration\\target.jsonl",
+      "target_sha256_expected": "8b32fd3593c59a36900cb41534e5985f2e89f7dd230334f826b3cbe0ae47a3a5"
+    },
+    "train_validation": {
+      "candidate_rows": 141,
+      "contract_sha256": "b782c2567139d04dce66ab80bc6c560116cf050439e2421cd477316c7d995e93",
+      "documents": 59,
+      "feature_sha256": "91ea04dde8eed46d2ae994482da51dbecd91f9a95e7565d6c517bd75a035c312",
+      "manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II02\\rcao_pilot\\attempt-002\\train_validation\\seed-101\\PREDICTION-MANIFEST.json",
+      "manifest_sha256": "e8581eadbc2e8d14ba9df8fdcdd6cd938b20f547d8d23cccd047e5ce7ceda225",
+      "meta_sha256": "5106ea7dfb249a56291d52753826dd87dbb9032431c13aa58a00db32650896eb",
+      "prediction_sha256": "0d988c439143ac69f553caa34f85895410206446c95d2736bfefb851bd9fdf59",
+      "target_path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\partitions\\IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION\\train_validation\\target.jsonl",
+      "target_sha256_expected": "64ce9c8441d855f0d92ca9926086e5fc8d8135dbd5b19ab8402c7154a750b794"
+    }
+  },
+  "dev_boundary": "No DEV target path or hash is present in this label contract; DEV labels remain unopened until RCAO predictions are committed.",
+  "ia03_contract_sha256": "d605d2b533aa4a919abc07e5cc8e995c6a6bb296607d847245085ef28f2fe28a",
+  "label_rule": "Load committed candidate predictions and target annotations by document ID. Candidate binding signature uses the accepted scorer record_base() on the candidate record and each gold record, which canonicalizes cluster membership from exact mention spans and respects role invariance for symmetric/reciprocal records. Eligible candidates must have every participant resolved with a non-null predicted entity cluster. Within each document/signature, sort candidates in committed decoder order and assign positive labels one-to-one up to gold multiplicity; remaining eligible candidates are negative. Unresolved participants are excluded, not negative. Gold records with unresolved participants cannot make a candidate positive. Fields/attributes/evidence are outside the candidate label.",
+  "output": "Per-candidate float feature matrix joined to tri-state labels {valid=1, invalid=0, excluded=null}; root-component weights equalize total weight per component within each class. Calibration threshold selection maximizes exact candidate binding F1 on train_calibration; ties prefer higher precision, then higher threshold. No DEV labels opened here.",
+  "pilot_contract_v4_sha256": "22248308c1d42b698ffd01b625839175cbfe2619d6ab294c050372092d8c0018",
+  "schema": "kestrel.ii02.rcao-train-label-contract.v1",
+  "status": "FROZEN_BEFORE_TRAIN_LABEL_OPEN"
+}

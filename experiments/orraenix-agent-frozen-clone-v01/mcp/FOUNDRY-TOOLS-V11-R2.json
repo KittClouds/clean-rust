@@ -1,0 +1,376 @@
+[
+  {
+    "name": "orraenix_codebase_discover",
+    "description": "Discover authorized Foundry repositories, worktrees, and estate coverage.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_codebase_status",
+    "description": "Inspect Foundry generation, live watcher, semantic 768-dim Jina status, and coverage.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "orraenix_codebase_context",
+    "description": "Return compact authorized architectural file listing within strict byte budget.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_codebase_search",
+    "description": "Search authorized symbols across Chrysalis, Dragonfly, GENESIS BM25F, and First Breath 768-dim E1.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "adaptive",
+            "exact",
+            "fuzzy",
+            "lexical",
+            "semantic",
+            "hybrid"
+          ]
+        },
+        "repository": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_codebase_peek",
+    "description": "Peek compact symbol signatures and metadata under tight token budget.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 16384
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_codebase_read",
+    "description": "Read exact byte-preserving source slices with CRLF/LF fidelity and revision/epoch-bound cursor paging.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "repository",
+        "path"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start_byte": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cursor": {
+          "type": "string"
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 262144
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_implementation_lookup",
+    "description": "Lookup exact or normalized canonical symbol definitions across authorized repos.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "symbol"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_code_references",
+    "description": "Inspect incoming callers and references for a symbol via CSR Pharos adjacency.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "symbol"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_call_graph",
+    "description": "Traverse bounded CSR call-graph neighborhood with pre-traversal authorization.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "symbol"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "outgoing",
+            "incoming",
+            "both"
+          ]
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_call_graph_path",
+    "description": "Find shortest authorized CSR path between two symbols (restricted intermediates blocked).",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "from_symbol",
+        "to_symbol"
+      ],
+      "properties": {
+        "from_symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_code_impact",
+    "description": "Compute reverse dependency impact closure over CSR incoming adjacency.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "symbol"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_code_history",
+    "description": "Inspect retained file revision history under current ACLs.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "repository",
+        "path"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_code_compare",
+    "description": "Compare two files or two retained revisions of the same file.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "left_repository",
+        "left_path"
+      ],
+      "properties": {
+        "left_repository": {
+          "type": "string"
+        },
+        "left_path": {
+          "type": "string"
+        },
+        "left_revision": {
+          "type": "string"
+        },
+        "right_repository": {
+          "type": "string"
+        },
+        "right_path": {
+          "type": "string"
+        },
+        "right_revision": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "orraenix_code_evidence",
+    "description": "Query grounded experiment archaeology with SHA-256 verified provenance tiers.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "topic"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536
+        }
+      }
+    }
+  }
+]

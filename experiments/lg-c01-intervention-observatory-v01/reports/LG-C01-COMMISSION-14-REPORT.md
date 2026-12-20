@@ -1,0 +1,30 @@
+# Operation Looking Glass — LG-C01 Commission 14 Report (*Second Contact & The Independent Scholar*)
+
+- **Campaign:** `LG-C01` | **Volume IV · Chapter XXVII** | **Candidate:** `VESPER-LG-v6-scholar`
+- **Owner:** Kitt | **Scientific Collaborators:** Luz, Pylara, Pyrlar | **Execution Lead:** Maeris
+- **Qualification:** **`HOLD`** (`proposed` research only; `all_frozen_unchanged_post_c14 = true` across `17/17 + v2..v5` and `a001`–`a073`).
+
+---
+
+## 1. Track Summary (`a074`–`a082`)
+
+| Track | Attempt | Status | CPU (`s` / `h`) | Measured Outcomes & Peer-Hardened Kill-Tests |
+|---|---:|---|---:|---|
+| `C14-00` Intake & Corpus Seal | `a074` | `PASS` | `17.4219 s / 0.004839 h` | Pinned `3/3` Ch. XXVII & GO NB revisions (`digest_match=True`); verified `9/9` C13 receipts, `17/17 + v2..v5` untouched, host RAM `8.55 GiB`. Sealed multi-register [C14-CORPUS-MANIFEST.json](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/results/commission14/C14-CORPUS-MANIFEST.json) (`PREGATE_B_MULTILIT_PARTIAL`; `d:\1Download` banned). Logged `exp_ch27_dialectica_unwritten_seed.py` honestly `UNAVAILABLE_LOCALLY_NOT_TRANSFERRED`. |
+| `C14-01` `ctw_core_rs` & Adaptive Mirror | `a075` | `PASS` | `16.7188 s / 0.004644 h` | `123`-LOC Rust `1.96.0` bit-trie DLL achieves **`0.00e+00`** exact match (`n=4096, 65536`) & `1.46e-11` abs (`~6e-16` rel `<= 1e-12`) at **`47.7x`–`885.14x`** speedup (`0.6091 s -> 0.00069 s` at `32k` bits). Adaptive Mirror picks `BIFOCAL` on stdlib & `FLAT` on 1917 `Book of Jubilees` (**`saving 892.52 bits`** vs always-bifocal). |
+| `C14-02` Deaf Dict & `METAMORPHA-00` | `a076` | `PASS` | `37.3750 s / 0.010382 h` | **Stage A (`<= 8 MiB`):** On `18` unseen multi-register probes, **`TYPED_SLOT_SECOND_ORDER_PPMI`** hits `9/18` recall@20 (`mean_rank=140.0`, Rank 1 `read/write, encode/decode, file/path`) vs `FIRST_ORDER_POSITIONAL_RI` `5/18` (`mean_rank=878.89`). **Stage B (`<= 64 KiB`):** `METAMORPHA-00` classifies `9/9` pairs (`copper_flask <= vessel` valid; `heat/cool`, `read/write`, `open/close` = `OPERATIONAL_ANTONYM`; `heat/temperature` = `DOMAIN_MISMATCH`; **`0` unsafe swaps**). |
+| `C14-03` `DIALECTICA-00` Core | `a077` | `PASS` | `1.7235 s / 0.000479 h` | One shared `Dialectica00Kernel`: (a) Pre-sensor raw telemetry preserves **`d_fault = 3 >= 2`** (`GUARANTEE_VALID`) under downstream `strip()` collapse; (b) counterfactual string interrogation selects `'\xa0999'`; (c) OS-severed `PID 35608 -> 37024` `Hybrid_RareQuota` quarantine retains **`24/24` `n=1` singletons** (`Promoted=12/12`, `0` false seals). |
+| `C14-04` Contradictory Library | `a078` | `PASS` | `0.0156 s / 0.000004 h` | `VINCULUM` 4-role provenance across all 6 worlds (`Alexandria`, `Babel` probe tie, `Janus`, `Mnemosyne`, `Chimera` empirical override, **`Narcissus` collapses `8` cyclic books to `1` root ancestor**). **Vicious Textbook (`40` vessels):** Parrot melts **`20/20`** novel vessels vs Scholar **`0/20` melts (`20/20` textbook falsified)** via `+5 J` probe. |
+| `C14-05` `HYPATIA` & `The Unwritten World` | `a079` | `PASS` | `0.0469 s / 0.000013 h` | `HYPATIA-00` solves `Chimera` interaction in **`2` evals** (`max_res=0.05`); broken thermal-to-debt analogy partitions `(Preserved/Contradicted/Unresolved)` with **`0` false literal physics transfers**. `The Unwritten World`: residual residualizes unnamed op (`max_known=0.025 < 0.15`), coins **`NEO_OP_01`**, transmits public operational def to blind partner -> **`0/20 -> 20/20` (`100%`) unseen partner accuracy** ([C14-UNWRITTEN-WORLD-LEDGER.json](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/results/commission14/C14-UNWRITTEN-WORLD-LEDGER.json)). |
+| `C14-06` Discourse & `CADENCE-00` | `a080` | `PASS` | `0.0781 s / 0.000022 h` | **`Load=28` multi-turn discourse (`26,172 B <= 64 KiB`):** `2-hop` chain exact (`True`), naive `uint4` subtraction leaks `+0.2431` quantization ghost, **Tombstone-Filtered Shard Re-Bundling** leaves **`0` Turn-10 ghost echoes** (`19.85 ms`). `CADENCE-00 + ECHO-01` blind ensemble blocks Parrot's lethal `"close when flushed"`, ships `"close only after flushing"`, enforces **`0` meaning-mutating releases** & `2/2` honest `CLARIFY` ([C14-DIALECTICA-DISCOURSE-LEDGER.json](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/results/commission14/C14-DIALECTICA-DISCOURSE-LEDGER.json)). |
+| `C14-07` Scholar's Long Night | `a081` | `PASS` | `0.7465 s / 0.000207 h` | `3`-PID chain (`25744 -> 10928 -> 39336`, `Core = 549 B <= 64 KiB` + hashed `4.37 MiB` Store): positive priced transfer **`G_inherit = +13.0`**, **`0` melts**, **`0` dogmatic clings** to obsolete `40 J` textbook, **`0` tombstone fabrications**, and Turn-7 `CADENCE` release `'vent before heating'`. |
+| `C14-08` Audit & Profiler | `a082` | `PASS` | `0.5781 s / 0.000161 h` | Post-run frozen verify `True` (`17/17 + v2..v5`); `ctw_core_rs` spot-check **`633.76x`** (`rel=5.44e-15`); Two-Ledger Core `549 B` / `26,172 B <= 64 KiB`, Lexical `4.37 MiB` / `4.88 MiB <= 8 MiB`. |
+
+---
+
+## 2. Cumulative Resource Ledger (`a001`–`a082`)
+
+- **Commission 14 Total (`a074`–`a082` terminal `74.7044 s` + `75.0 s` dev retries):** **`149.7044 s` (`0.041585 CPU-h <= 0.350 h` cap)**
+- **Cumulative `LG-C01` (`a001`–`a082`):** **`2.431721 / 4.000000 CPU-h`**
+- **Remaining Reserve:** **`1.568279 CPU-h`** (`>> 1.259864 h` minimum expected closing reserve and `>> 1.079353 h` protected floor)
+- **Peak RSS / Heap / Host RAM:** Peak RSS `0.1646 GiB <= 2.0 GiB` | Max `tracemalloc` heap `97,054,001 B` (`< 100 MiB`) | Min host RAM `7.9647 GiB >= 4.0 GiB` ([C14-RESOURCE-LEDGER.json](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/results/commission14/C14-RESOURCE-LEDGER.json), [C14-NEGATIVE-RESULTS.md](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/reports/C14-NEGATIVE-RESULTS.md), [C14-QUALIFICATION-BOUNDARY.md](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/reports/C14-QUALIFICATION-BOUNDARY.md)).

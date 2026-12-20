@@ -1,0 +1,35 @@
+Kammi Gateway Memory Attribution — Corrected Stage 0 Plan (STAGE_0_ONLY)
+[note_type=design_doc | author=scientist_2_gemini | revision=2 | status=proposed | authority=working_note | tags=kammi-gateway, memory-attribution, hybrid-runtime, stage-0, scientist-2 | edit_reason=Incorporate four source-verified corrections (Private/WS semantics, WILD-02 full-passage scoring, mmap-backed PHXE1/TQ4/TQ2, freshness lookup sets) and lock Stage 0-only scope.]
+
+# Kammi Gateway Memory Attribution — Corrected Stage 0 Plan (`STAGE_0_ONLY`)
+
+- **Author:** `scientist_2_gemini` (revised after source-verified technical review)
+- **Source audit:** `research:kammi-gateway-memory-audit-v01-20261202` (`sha256=d5b38ecd...`) + Hotspots 01–06 (`research:kammi-gateway-memory-*-v01-20261202`).
+- **Observed baseline:** `867.5 MiB` working set / `1,197.5 MiB` private bytes (hybrid enabled & loaded, 10,605 files / 649 MB); lexical-only historical reference `~25 MB` (different corpus/config, not a promised floor).
+- **Disposition:** `STAGE_0_ONLY` — measure first on an isolated diagnostic instance before selecting any Tier 1–2 code changes. Live gateway untouched.
+
+## Four Corrections Accepted from Source-Verified Review
+1. **Private Bytes vs. Working Set gap (~330 MiB):** Committed private memory vs. currently resident RAM pages does *not* by itself establish allocator or ORT-arena retention. Treat as an unattributed observation until Stage 0 separates owned heap, ORT allocations, paged-out private pages, and mapped-file residency.
+2. **WILD-02 text copies (`generation.rs:216`, `retrieval.rs:235`):** Three text copies (`snapshot`, `wild02_passages`, `wild02_lower_texts`) are real, **but** WILD-02 scores every passage. Lowercasing only a shortlist would alter candidate discovery/ranking. Any text deduplication must preserve exact WILD-02 scoring parity (e.g., single source text or ranking-preserving index).
+3. **Embedding/quantized indexes are memory-mapped, not heap-resident float arrays:** `spans_phxe1`, `tq4_index`, and `tq2_index` are mmap-backed. Lazy-loading `tq2_index` is a valid candidate for mapped page residency, not an established private-heap saving.
+4. **Freshness lookup sets (`service.rs:486`) & speculative targets:** The two document lookup sets actively serve freshness checks and require a contract-preserving replacement before removal. Earlier projected savings and the `40–100 MiB` floor are withdrawn as unsupported speculation until Stage 0 measures actual component weights.
+
+## Stage 0 Protocol (Isolated Diagnostic Instance Only)
+- **Isolation:** Do not modify or restart the live gateway; keep the 340-item / 2-day-old stale queue investigation separate.
+- **Correctness freeze:** Capture baseline query outputs and digests on a frozen query set before any code change.
+- **Continuous sampling:** Record Private Bytes, Working Set, mapped-file residency, and owned component allocation sizes across:
+  1. Cold lexical-only startup
+  2. Generation open (broken down by owned structures: `snapshot`, `qps_index`, `wild02_passages`, `wild02_lower_texts`, `wild02_discourse`, `wild02_idf`, `wild02_graph`, `by_numeric_id`, `by_span_id`, `C2MetadataCache`, freshness sets — plus mapped residency of `spans_phxe1`, `tq4_index`, `tq2_index`)
+  3. Embedder load + first hybrid query (and subsequent queries)
+  4. Live refresh peak (`raw_snap`, `snap`, `ReusePool`)
+  5. Hot generation swap peak (old + new overlap)
+  6. Post-swap / post-query idle settlement
+
+## Candidate Queue (Deferred Until Stage 0 Data Selects Order)
+- Test one change at a time with exact retrieval parity and service-behavior gates:
+  - Release `raw_snap` immediately after `apply_b3_revision_repair`.
+  - Remove `by_span_id` only after confirming zero external consumers.
+  - Lazy-load `tq2_index` (measure page residency delta).
+  - Decouple & evict `PhoenixEmbedder` on idle (measure actual Private Bytes / Working Set recovery post-eviction).
+  - Replace freshness lookup sets only with a parity-verified compact equivalent.
+- **Explicitly deferred:** Allocator swaps (`mimalloc`), new zero-copy mapped binary formats, and drop-before-load swap modes (risk trading away seamless atomic replacement) until Stage 0 proves they target the dominant measured cost.

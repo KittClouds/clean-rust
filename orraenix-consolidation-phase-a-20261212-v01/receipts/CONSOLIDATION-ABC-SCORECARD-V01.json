@@ -1,0 +1,126 @@
+{
+  "schema": "orraenix-consolidation/final-scorecard-v1",
+  "captured_utc": "2026-12-13T00:46:30Z",
+  "commission": "OWNER-GO-ORRAENIX-CONSOLIDATION-ABC-V01",
+  "overall_status": "PASS",
+  "live_cutover_performed": false,
+  "live_port_4196_untouched": true,
+  "gates": {
+    "phase_a_gate": "PASS",
+    "phase_b1_allocation": "PASS",
+    "phase_b2_idle_eviction": "PASS",
+    "phase_b3_warm_residency": "PASS",
+    "phase_b4_incremental_snapshot": "PASS",
+    "phase_b5_delta_publication": "PASS",
+    "phase_b6_combined_qualification": "PASS",
+    "phase_c_consolidation_replay": "PASS",
+    "phase_c_rollback_rehearsal": "PASS"
+  },
+  "binaries": {
+    "incumbent_gateway": {
+      "path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\copy\\bin\\gateway.exe",
+      "bytes": 17800192,
+      "sha256": "bd9ee4b6242a317eda86555153f1561dab59046e7de5a64d4166b4b8389452a1"
+    },
+    "candidate_gateway": {
+      "path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\target\\release\\kammi-link-gateway.exe",
+      "bytes": 18564608,
+      "sha256": "f4c3a2cc9a19994636c387dc502acd84160864075a4e4375602d7d301fa3e5bd"
+    },
+    "candidate_hybrid_runtime": {
+      "path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\target\\release\\kammi-hybrid-runtime.exe",
+      "bytes": 10276352,
+      "sha256": "060278fcf511297c18a49a1535b7b636d75d3a351caa30187bd039c9ccb2ac98"
+    }
+  },
+  "scorecard": {
+    "idle_private_mib": {
+      "incumbent": 1116.67,
+      "target": 150.0,
+      "candidate_steady_600s": 33.44,
+      "candidate_sample0_ticker_boundary_600s": 394.79,
+      "candidate_concurrency_evicted": 35.36,
+      "reduction_pct": 97.0,
+      "passed": true
+    },
+    "warm_private_mib": {
+      "incumbent": 1236.03,
+      "target": 750.0,
+      "candidate_v02_max3": 562.96,
+      "candidate_v01_max3": 576.97,
+      "reduction_pct": 54.5,
+      "passed": true
+    },
+    "peak_working_set_mib": {
+      "incumbent_query": 1301.7,
+      "incumbent_pub": 1948.86,
+      "incumbent_open_overlap": 2298.51,
+      "target": 1280.0,
+      "candidate_query": 744.77,
+      "candidate_pub": 542.12,
+      "candidate_concurrent_hotswap": 1190.89,
+      "passed": true
+    },
+    "pub_1span_durable_mb": {
+      "incumbent": 615.95,
+      "target": 10.0,
+      "candidate_max3": 0.0171,
+      "reduction_pct": 99.997,
+      "passed": true
+    },
+    "pub_4span_durable_mb": {
+      "incumbent": 615.95,
+      "target": 10.0,
+      "candidate_max3": 0.031,
+      "reduction_pct": 99.995,
+      "passed": true
+    },
+    "pub_1span_native_build_s": {
+      "incumbent": 39.809,
+      "target": 3.0,
+      "candidate_max3": 1.434,
+      "reduction_pct": 96.4,
+      "passed": true
+    },
+    "pub_4span_native_build_s": {
+      "incumbent": 40.0,
+      "target": 3.0,
+      "candidate_max3": 1.616,
+      "reduction_pct": 96.0,
+      "passed": true
+    },
+    "exact_parity": {
+      "candidate_vs_incumbent_queries": 11,
+      "candidate_vs_incumbent_mismatches": 0,
+      "delta_vs_full_1span_queries": 13,
+      "delta_vs_full_1span_mismatches": 0,
+      "delta_vs_full_4span_queries": 13,
+      "delta_vs_full_4span_mismatches": 0,
+      "security_controls_passed": 3,
+      "passed": true
+    },
+    "warm_responsiveness_v02": {
+      "hybrid_tq4_c1_p95_ms": {"incumbent": 210.58, "candidate": 128.56, "delta_pct": -39.0, "passed": true},
+      "hybrid_tq4_c1_rps": {"incumbent": 6.078, "candidate": 13.883, "delta_pct": 128.4, "passed": true},
+      "hybrid_tq4_c4_p95_ms": {"incumbent": 234.35, "candidate": 245.63, "delta_pct": 4.8, "passed": true},
+      "hybrid_tq4_c4_rps": {"incumbent": 21.21, "candidate": 25.585, "delta_pct": 20.6, "passed": true},
+      "hybrid_exact_c1_p95_ms": {"incumbent": 196.24, "candidate": 109.92, "delta_pct": -44.0, "passed": true},
+      "hybrid_exact_c1_rps": {"incumbent": 6.437, "candidate": 14.194, "delta_pct": 120.5, "passed": true},
+      "hybrid_exact_c4_p95_ms": {"incumbent": 207.6, "candidate": 181.98, "delta_pct": -12.3, "passed": true},
+      "hybrid_exact_c4_rps": {"incumbent": 22.886, "candidate": 27.56, "delta_pct": 20.4, "passed": true}
+    },
+    "rollback_rehearsal": {
+      "total_rollback_seconds": 2.551,
+      "exact_parity_after_rollback": true,
+      "unauthenticated_http_401": true,
+      "passed": true
+    }
+  },
+  "resource_envelope": {
+    "total_experiment_disk_gib": 18.364,
+    "disk_cap_gib": 32.0,
+    "total_log_bytes": 54806,
+    "log_cap_gib": 2.0,
+    "hard_commit_cap_gib": 16.0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "campaign": "pharos-ph04-conservation-of-identity-v01",
+  "document_role": "predecessor_evidence_crosswalk",
+  "predecessor_campaign": "pharos-ph03-three-eyes-v01",
+  "predecessor_disposition": "PHAROS_PH03_THREE_EYES_COMPLETE_SCOPED",
+  "predecessor_lockfile_sha256": "635ccbfa3f060a47cf6eedbdc4267161ac213254b72891d13b6c01017285549b",
+  "predecessor_source_manifest_count": 57,
+  "predecessor_frozen_candidate_files": 32,
+  "required_distinctions_reconciled": [
+    {
+      "distinction": "Result redaction vs pre-acquisition permission enforcement",
+      "ph03_evidence": "AccessPolicy in PH-03 redacted or filtered exact/compound evidence after recognition (control_16_to_20).",
+      "gap_or_scope": "PH-03 did not verify permission enforcement before source enumeration, before reading protected bytes, or isolation of hidden candidates before selection/ranking/budgets.",
+      "ph04_absorption": "Absorbed directly into PH04-G09 and PH04-G10 (pre-read source permission gates, mid-read revocation checks, and permission-qualified selection masks)."
+    },
+    {
+      "distinction": "Historical generation tagging vs external authority currency",
+      "ph03_evidence": "Currentness::{Current, Historical} and Verify/AuthorityCurrency checks separated old snapshots from mirror head.",
+      "gap_or_scope": "Source revision supersession (BC1) and combined 5-dimension currentness (source, identity, recognition, policy, permission) were not tested together against persistent storage.",
+      "ph04_absorption": "Absorbed into PH04-G07 and PH04-G08 (ReadPolicy::{RequireCurrent, AllowHistorical}, fail-closed on unavailable authority)."
+    },
+    {
+      "distinction": "Incremental compositional fingerprints vs durable cryptographic seals",
+      "ph03_evidence": "v2 XOR digest() separated from lazy canonical_seal()/canonical_export_seal() verified in admission.rs.",
+      "gap_or_scope": "Reused directly from PH-03; PH-04 adds explicit DigestAlgorithm separation between Memory Ascent SHA-256 payload digests and BLAKE3 recognition bindings.",
+      "ph04_absorption": "Reused valid PH-03 evidence; SHA-256 vs BLAKE3 distinction verified in PH04-G05."
+    },
+    {
+      "distinction": "Negative mandatory-anchor skip vs positive structural-to-approximate recruitment",
+      "ph03_evidence": "ph03-screen case6 benchmarked negative mandatory-anchor skip (0 regions visited, 1.79x speedup); positive recruitment appeared in three_eyes::control_10_to_15 and demo 5&6.",
+      "gap_or_scope": "PH-03 release benchmark only measured negative skip, not positive recruitment under lifecycle/permission filtering.",
+      "ph04_absorption": "Preserved positive structural-to-approximate capture recruitment control under PH04-G16."
+    },
+    {
+      "distinction": "Peak process memory vs complete retained-generation memory accounting",
+      "ph03_evidence": "ph03-screen reported OS process working set/private bytes plus aho_retained_bytes_25k/200k and structural_packed_bytes.",
+      "gap_or_scope": "Per-organ/cache retained byte estimates across ephemeral reverse caches and BC1 handles are explicitly tracked separately in PH04-G17 without overclaiming full heap profiling.",
+      "ph04_absorption": "Tracked in PH04-PERFORMANCE-RECEIPT-V01.json."
+    }
+  ],
+  "crosswalk_20_to_13": [
+    { "ph03_original_gate": "G00", "responsibility": "Predecessor custody & 32-file SHA-256 parity", "ph03_delivered_gate": "PH03-G00", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G01", "responsibility": "No unsafe code boundary", "ph03_delivered_gate": "PH03-G01", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G02", "responsibility": "PH-02 Speed Lab A2 admission & bulk limits", "ph03_delivered_gate": "PH03-G01", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G03", "responsibility": "Thompson A2 native admission", "ph03_delivered_gate": "PH03-G05", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G04", "responsibility": "Levenshtein / Restricted OSA A2 native admission", "ph03_delivered_gate": "PH03-G06", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G05", "responsibility": "LexicalProfile v1/v2 digest & boundary preservation", "ph03_delivered_gate": "PH03-G04", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G06", "responsibility": "Generalized >4-token surface admission (S-23)", "ph03_delivered_gate": "PH03-G02", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G07", "responsibility": "UnicodeV3 normalization & UTF-8 coordinate mapping", "ph03_delivered_gate": "PH03-G03", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G08", "responsibility": "v3 exact-only zero-regression & zero-tax", "ph03_delivered_gate": "PH03-G04", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G09", "responsibility": "Digest vs cryptographic canonical seal separation", "ph03_delivered_gate": "PH03-G01", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G10", "responsibility": "Lazy shared PreparedTokens & region isolation", "ph03_delivered_gate": "PH03-G05", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G11", "responsibility": "Lazy ApproximateIndex & equal-distance tie preservation", "ph03_delivered_gate": "PH03-G06", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G12", "responsibility": "Exact-guided structural anchor skip & output equivalence", "ph03_delivered_gate": "PH03-G07", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G13", "responsibility": "Structure-guided approximate unmatched capture recruitment", "ph03_delivered_gate": "PH03-G07", "status": "PARTIAL_ABSORBED_IN_PH04_G16" },
+    { "ph03_original_gate": "G14", "responsibility": "Conservative S-14 selection & ambiguity preservation", "ph03_delivered_gate": "PH03-G08", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G15", "responsibility": "Generation currentness & store incarnation separation", "ph03_delivered_gate": "PH03-G09", "status": "EXTENDED_BY_PH04_G07_G08" },
+    { "ph03_original_gate": "G16", "responsibility": "Access policy & evidence redaction", "ph03_delivered_gate": "PH03-G09", "status": "SCOPED_UPGRADED_BY_PH04_G09_G10" },
+    { "ph03_original_gate": "G17", "responsibility": "Domain transfer (narrative & non-narrative)", "ph03_delivered_gate": "PH03-G10", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G18", "responsibility": "200k scale & sub-900s experimental ceiling", "ph03_delivered_gate": "PH03-G11", "status": "REUSED_VERIFIED" },
+    { "ph03_original_gate": "G19", "responsibility": "Bound enforcement, memory reporting & scoped exclusions", "ph03_delivered_gate": "PH03-G12", "status": "EXTENDED_BY_PH04_G17" }
+  ]
+}

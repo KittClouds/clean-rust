@@ -1,0 +1,514 @@
+{
+  "family": "Native reward observation maturity",
+  "question": "A correctly joined commit is still active at its 24-hour cutoff, is retracted one hour later, and the observer wakes two hours after cutoff. What score and observation time does v1 specify, what authority is required, and is the entire reward complete?",
+  "scope": "Phoenix Native Reward Observation and Canonical Reward Producer Integration v1, complementary contracts frozen at the same revision.",
+  "claim_ids": [
+    "r03-c1",
+    "r03-c2"
+  ],
+  "bundles": {
+    "02462d5d90": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "## Future-stability observer The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1723,
+            "byte_end": 2730,
+            "text": "## Future-stability observer The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "### Future stability The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. ## Censorship and materialization Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Native Reward Observation v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1192,
+            "byte_end": 1225,
+            "text": "## Installed dimension producers"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1634,
+            "byte_end": 2542,
+            "text": "### Future stability The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. ## Censorship and materialization Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      }
+    ],
+    "0afb8480b5": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "withdrawn",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Future-stability observer] The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1753,
+            "byte_end": 1833,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1833,
+            "byte_end": 2278,
+            "text": "At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2279,
+            "byte_end": 2459,
+            "text": "```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ```"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 2460,
+            "byte_end": 2551,
+            "text": "The evidence and observation are timestamped at the exact cutoff, not the later wake time."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2551,
+            "byte_end": 2730,
+            "text": "Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Installed dimension producers / Future stability / Censorship and materialization] The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1192,
+            "byte_end": 1225,
+            "text": "## Installed dimension producers"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1850,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1850,
+            "byte_end": 1911,
+            "text": "Durable presence alone is not treated as semantic stability."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1912,
+            "byte_end": 1998,
+            "text": "All other reward dimensions fail closed until their producer contracts are installed."
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2095,
+            "byte_end": 2231,
+            "text": "The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2231,
+            "byte_end": 2280,
+            "text": "It does not modify the original outcome receipt."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2281,
+            "byte_end": 2542,
+            "text": "A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      }
+    ],
+    "12d27676b7": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "withdrawn",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Future-stability observer] The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1753,
+            "byte_end": 1833,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1833,
+            "byte_end": 2278,
+            "text": "At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2279,
+            "byte_end": 2459,
+            "text": "```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ```"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 2460,
+            "byte_end": 2551,
+            "text": "The evidence and observation are timestamped at the exact cutoff, not the later wake time."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2551,
+            "byte_end": 2730,
+            "text": "Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Installed dimension producers / Future stability / Censorship and materialization] The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1192,
+            "byte_end": 1225,
+            "text": "## Installed dimension producers"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1850,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1850,
+            "byte_end": 1911,
+            "text": "Durable presence alone is not treated as semantic stability."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1912,
+            "byte_end": 1998,
+            "text": "All other reward dimensions fail closed until their producer contracts are installed."
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2095,
+            "byte_end": 2231,
+            "text": "The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2231,
+            "byte_end": 2280,
+            "text": "It does not modify the original outcome receipt."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2281,
+            "byte_end": 2542,
+            "text": "A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      }
+    ],
+    "1e49f5e30b": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "withdrawn",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Future-stability observer] The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1753,
+            "byte_end": 1833,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1833,
+            "byte_end": 2278,
+            "text": "At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2279,
+            "byte_end": 2459,
+            "text": "```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ```"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 2460,
+            "byte_end": 2551,
+            "text": "The evidence and observation are timestamped at the exact cutoff, not the later wake time."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2551,
+            "byte_end": 2730,
+            "text": "Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Installed dimension producers / Future stability / Censorship and materialization] The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1192,
+            "byte_end": 1225,
+            "text": "## Installed dimension producers"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1850,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1850,
+            "byte_end": 1911,
+            "text": "Durable presence alone is not treated as semantic stability."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1912,
+            "byte_end": 1998,
+            "text": "All other reward dimensions fail closed until their producer contracts are installed."
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2095,
+            "byte_end": 2231,
+            "text": "The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2231,
+            "byte_end": 2280,
+            "text": "It does not modify the original outcome receipt."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2281,
+            "byte_end": 2542,
+            "text": "A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      }
+    ],
+    "2e07a19a75": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "## Future-stability observer The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1723,
+            "byte_end": 2730,
+            "text": "## Future-stability observer The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "### Future stability The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. ## Censorship and materialization Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1634,
+            "byte_end": 2542,
+            "text": "### Future stability The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed. ## Censorship and materialization Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      }
+    ]
+  }
+}

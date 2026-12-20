@@ -1,0 +1,245 @@
+[
+  [
+    "ad4-ad3-code-rename-sweep-exposed-a001",
+    "completed",
+    "AD-DF-03 code (frozen sidecar/ad3, unchanged), exposed renaming sweep, 200 seeds 9410-9609: seed 9547 differs in the experience arm by one target (10 vs 8 nodes); census 0; unsound 0. Reproduces the F2 mechanism on exposed data at 1 in 200 seeds.",
+    [
+      "receipts4/ad3-code-rename-sweep-exposed-200.json"
+    ]
+  ],
+  [
+    "ad4-f2-diagnosis-exposed-a001",
+    "completed",
+    "Diagnosis of exposed seed 9547 on the AD-DF-03 code: learners diverge at step 2; the improver returns the same function with different operand structure under renaming (LocalSupport.lookup assigns table atoms in sorted-name order); the learned right-hand sides differ; final sizes 10 vs 8. Cause identified on exposed data only.",
+    [
+      "receipts4/f2-diagnosis-exposed-9547.json",
+      "sidecar/ad4/diagnose_f2.py",
+      "sidecar/ad4/trace4.py"
+    ]
+  ],
+  [
+    "ad4-rename-control-exposed-a001",
+    "completed",
+    "AD-DF-04 learner with a canonical renaming boundary, same 200 exposed renaming seeds as ad4-ad3-code-rename-sweep-exposed-a001: 0 size differences in both arms, 0 unsound, 0 mismatches. Invariance holds by construction; the sweep checks that no path leaks names. Upgraded receipt keeps per-target sizes and mismatch traces.",
+    [
+      "receipts4/rename-control-exposed-a001.json",
+      "sidecar/ad4/rename_control4.py",
+      "sidecar/ad4/learner4.py",
+      "sidecar/ad4/canon4.py"
+    ]
+  ],
+  [
+    "ad4-screen-exposed-a001",
+    "completed",
+    "AD-DF-04 exposed screen engineering check, one process per vocabulary (V 4, 10, 12; 2 histories per kind; horizon 480): 12 histories, 0 unsound. Engineering check only, not a result.",
+    [
+      "receipts4/screen4-exposed-a001.json",
+      "receipts4/screen4-exposed-a001.V4.json",
+      "receipts4/screen4-exposed-a001.V10.json",
+      "receipts4/screen4-exposed-a001.V12.json",
+      "sidecar/ad4/screen4.py"
+    ]
+  ],
+  [
+    "ad4-rss-control-exposed-a001",
+    "completed",
+    "Peak working set on the same exposed cell: one interpreter for V 4, 10, 12 gives 174, 265, 355 MB; one process per V gives 169, 172, 180 MB. Accumulation across vocabularies is removed by isolation.",
+    [
+      "receipts4/rss-process-control-exposed.json"
+    ]
+  ],
+  [
+    "ad4-engineering-return-a001",
+    "completed",
+    "AD-DF-04 engineering return for owner review: F2 diagnosis and fix, upgraded receipt, process isolation, local tests (canonical invariance, rule invariance, answerer renaming, stream invariance, trace equivalence). No fresh seed, no predictions frozen, brief M1-M16 not calibrated or frozen, nothing pushed.",
+    [
+      "GR05-AD-DF-04-ENGINEERING-RETURN.md",
+      "sidecar/tests/ad4_tests.py"
+    ]
+  ],
+  [
+    "ad4-m1-preflight-exposed-a001",
+    "failed",
+    "AD-DF-04 M1 preflight on exposed generators (seed 30261; Family U 300, Family C 300, D3 300 for information). G1 and G3 pass 100%. G2 (census7 savings = 0) fails 100% for U (7.0 nodes) and C (5.0). G4 (post-P Local8 unlock > 0) fails 100% for C, since sound Local8 cannot apply the conditional D_cond. Cause: census7 reproduces P as two census laws (De Morgan at root, distributive factoring); sound on all worlds. Fail-closed: no chasm sweep run.",
+    [
+      "receipts4/m1-preflight-exposed-a001.json",
+      "sidecar/ad4/m1_preflight.py",
+      "sidecar/ad4/chasm4.py"
+    ]
+  ],
+  [
+    "ad4-calibration-exposed-a001",
+    "partial",
+    "AD-DF-04 exposed calibration (no fresh seed, no freeze). M11: D_3 exact cover of 5 rectangles, 8/8 detected; D_cond 4-literal probes 16/16; pairwise projections 0. M12 bookkeeping control: 1 to 6 corroborations, 1 root, 5/5 retracted, 0 collateral. M14 static key-tie: structural decoy ties 100%, brief alternative 0% tie (histogram changes). M9 recall 781/781 and router faster than always-on on natural targets, normal forms identical. M2 natural 360/360 sound for census7, exp, exp+inference. Blocked by M1: M3-M8, M13, M15, M16, chasm-tail half of M10.",
+    [
+      "receipts4/calib4-exposed-a001.json",
+      "sidecar/ad4/calib4.py",
+      "sidecar/ad4/chasm4.py",
+      "receipts4/seed-ledger-ad4-cal.json",
+      "receipts4/seed-ledger-ad3.json",
+      "GR05-AD-DF-04-CALIBRATION-RETURN.md"
+    ]
+  ],
+  [
+    "ad4-m1-amended-preflight-exposed-a002",
+    "completed",
+    "AD-DF-04 amended M1 preflight (owner GO after the M1 FAIL review), exposed renamings only, 300 per family, seeds 30271-30273. Family U: T_univ' (P_9 family) G1 300/300, census7 savings 0 300/300, Local8 savings 0 300/300, post-P_9 Local8 unlock 8 (25->17->9) 300/300. T_test: census7 0, Local8 0, P_9 absent from census7 300/300, D_univ removes 14 (23->9) 300/300. P_9 Tier-1: census7-irreducible 300/300, Local8 emits size-5 equivalent 300/300, fresh verified exp learner acquires a sound P_9 law (AC variant of the RHS) 300/300 via Local8 gap; strict joint-canonical form 0/300. Family C excluded. Chasm arms A-E and R0-R4 not built or run; no fresh seed; no freeze.",
+    [
+      "receipts4/m1-amended-preflight-exposed-a002.json",
+      "sidecar/ad4/m1_amended4.py",
+      "sidecar/ad4/chasm4.py",
+      "GR05-AD-DF-04-M1-AMENDED-RETURN.md"
+    ]
+  ],
+  [
+    "ad4-sweep-arms-replay-exposed-a001",
+    "null",
+    "AD-DF-04 exposed sweeps, arms A-E and R0-R4, 20 histories per regime, no fresh seed, no freeze. Family U (learned and literal P_9): 0/19 histories acquire a descendant; A-C = 0 and replay gain over R0 = 0, because D_univ follows from P_9 plus census7 and no Local8 gap remains after P_9. P_9 itself saves 14 nodes on T_test (sham 0). Corrects the amended M1 pass: G4 used the literal P_9 once at the root, not the learned law or the full normaliser. Positive control K (hand-picked, not a campaign family): 17/19 acquire a descendant, A-C = 5.26, replay gain 6.0 at episode 51, forward-only level after the next Tier-2 arrival. R2 0 false wakes and 0 missed; R3 wakes every decoy. 0 unsound.",
+    [
+      "receipts4/sweep4-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-sweep.json",
+      "sidecar/ad4/sweep4.py",
+      "sidecar/ad4/search_control4.py",
+      "sidecar/tests/ad4_sweep_tests.py",
+      "GR05-AD-DF-04-SWEEP-RETURN.md"
+    ]
+  ],
+  [
+    "ad4-family-v-design-preflight-exposed-a001",
+    "completed",
+    "AD-DF-04 Family V design and preflight (exposed seeds 30800, 30801; no fresh seed, no freeze, no sweep). Replaces Family U. 60 distinct shapes per seed pass gates G1-G8 using the learned P_9 and full normaliser, including gap open after P (G5) and descendant not derivable from census7 + P (G6). Learning is not a gate. Outcomes: sound descendant acquired 60/60 and 60/60, 0 with P blocked; in-context T3 saves 5.88 and 6.17 nodes, 0 without descendants; T3 without context helped 0/60 (learned laws are context-bound; the context operand was added after a first 10-shape trial gave 0). Cross-shape transfer: after 10 training shapes 27/38 novel targets helped, one training order. Family is specific to the learned form of P_9.",
+    [
+      "GR05-AD-DF-04-FAMILY-V-DESIGN.md",
+      "receipts4/family-v-preflight-exposed-a001.json",
+      "receipts4/family-v-preflight-exposed-a001.seed30801.json",
+      "receipts4/family-v-transfer-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-family-v.json",
+      "sidecar/ad4/family_v.py",
+      "sidecar/ad4/family_v_transfer.py",
+      "sidecar/tests/ad4_family_v_tests.py"
+    ]
+  ],
+  [
+    "ad4-family-v-sweep-exposed-a001",
+    "completed",
+    "AD-DF-04 Family V sweeps, 30 histories each, exposed seeds, no fresh seed, no freeze; primary endpoint committed beforehand (d415cf0a). Held-out T3, 10 training shapes: A minus C 2.90 nodes (95% 2.39-3.43, 27 histories with P_9 from Tier-1); B and sham acquire no descendant; D keeps 99%. Replay: R2 minus R0 3.13 at episode 51, 0.98 after ten forward arrivals; R2 equals R1 with half the wakes; R3 0.87 below R2. Descendants add 0 on bare targets and 0 on natural targets. 0 unsound. Dependence found: in 2 of 3 histories where background taught P_9 it took the form X&(U&V), which opens no gap, and no descendant was learned; including all 30 histories A minus C is 2.74. Constructed stress family; Family C not tested.",
+    [
+      "GR05-AD-DF-04-FAMILY-V-SWEEP-RETURN.md",
+      "receipts4/family-v-sweep-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-family-v-sweep.json",
+      "sidecar/ad4/family_v_sweep.py",
+      "sidecar/ad4/family_v.py"
+    ]
+  ],
+  [
+    "ad4-ac-rerun-exposed-a001",
+    "null",
+    "AD-DF-04 bracketing-independent learner and rerun of Family V on the same 30+30 histories; exposed seeds, no fresh seed, no freeze. Modulo association P_9 is the census7 law a&(a|b)->a, so it is never acquired (0/30), the barrier disappears (census7 alone shrinks 1200/1200 Tier-2 targets) and arms B-E and R0-R4 cannot be formed. New census7 without learning saves 5.64 nodes on held-out T3 against 4.11 for the earlier arm A at 20 shapes, and 3.43 against 3.12 on natural targets. Experience adds 0.11 (T3) and 0.06 (natural) at 20 shapes; no second-generation law. Reinterprets the Family V sweep: its descendant gain was mostly compensation for a matcher that could not regroup operands. 0 unsound. Does not show that no two-step chasm exists.",
+    [
+      "GR05-AD-DF-04-AC-RERUN-RETURN.md",
+      "receipts4/ac-rerun-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-ac.json",
+      "sidecar/ad4/ac4.py",
+      "sidecar/ad4/ac_sweep4.py",
+      "sidecar/tests/ad4_ac_tests.py"
+    ]
+  ],
+  [
+    "ad4-chasm-search-ac-exposed-a001",
+    "completed",
+    "AD-DF-04 two-step chasm search under the AC matcher (exposed seeds, no fresh seed, no freeze). 69,882 random AC-canonical terms (size 13-24, 6 atoms): census7 reduces 68,189, Local8 over operand regions 193, leaving 1,500 barrier targets. 16 candidate parents, all census7-irreducible and exhaustively sound, drawn from the learner's own verified laws. One two-step hit: a 21-node target reaches 9 nodes via parent a&(b|(c&(a|d)))->a&(b|c), target equal to output on all 1,024 worlds. Rate about 1 in 1,500 barrier targets. Earlier run's 2 hits were a renaming bug (LHS and RHS renamed separately); the corrected receipt replaces it. Narrow candidate set; no descendant or acquisition test yet.",
+    [
+      "GR05-AD-DF-04-CHASM-SEARCH-RETURN.md",
+      "receipts4/chasm-search-ac-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-chasm-search.json",
+      "sidecar/ad4/chasm_search4.py",
+      "sidecar/ad4/exhaustive_check4.py"
+    ]
+  ],
+  [
+    "ad4-natural-rate-exposed-a001",
+    "completed",
+    "AD-DF-04 widened natural-rate probe under the AC matcher (exposed, no fresh seed, no freeze). 6,000 barrier targets from 274,590 random terms. Two-step hits with one added parent: 7 with 16 learned parents, 7 with 34, 8 with 66; rate 0.13% (95% 0.06-0.26%), so still rare. With the whole 66-law library active a gap remains on 1 of 6,000; six of the eight hits are then solved by rewriting alone. All laws and hits checked on all worlds.",
+    [
+      "GR05-AD-DF-04-TWO-PROBE-RETURN.md",
+      "receipts4/natural-rate-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-two-probes.json",
+      "sidecar/ad4/natural_rate4.py"
+    ]
+  ],
+  [
+    "ad4-family-w-preflight-exposed-a001",
+    "completed",
+    "AD-DF-04 Family W (P* -> D*) preflight and acquisition, constructed curriculum, exposed, no sweep arm built. Identities exact. Tier-1 atomic 100/100 acquire P*, varied fillers 134/200. Tier-2 full filler grid: 97/300 pass (64 distinct shapes); failures are fillers census7 or Local8 already shortens. Learner abstracts the 14 to 7 sub-group: D* in 72 of 97, a 16-node special case in 25; nothing without P* or with P* blocked. T_test as specified 100/100, D* saves 11; varied 92/200. Three-task streams give P* 98% and D* 100%. Caveat: two small natural laws compose to D*, and 4 of 30 sweep backgrounds already shorten T_test, so gates must be applied per history.",
+    [
+      "GR05-AD-DF-04-TWO-PROBE-RETURN.md",
+      "receipts4/family-w-preflight-exposed-a001.json",
+      "receipts4/family-w-streams-exposed-a001.json",
+      "receipts4/family-w-confound-exposed-a001.json",
+      "receipts4/seed-ledger-ad4-two-probes.json",
+      "sidecar/ad4/family_w.py",
+      "sidecar/ad4/family_w_streams.py",
+      "sidecar/ad4/family_w_confound.py"
+    ]
+  ],
+  [
+    "ad4-family-w-fork-exposed-a001",
+    "completed",
+    "AD-DF-04 Family W, constructed curriculum, not natural prevalence; exposed, no fresh seed, no freeze. A-E fork, 100 histories (92 clean, 8 contaminated). Clean T_test saving: A 10.70, B 0, C 0, D 10.70, E 0; descendants need the parent to be learned but not to be used; on unseen Tier-2 tasks the orphan scores 0. Post hoc: no contaminated history recovered via L*+M*; B improved only in the 3 histories whose background already held P*, and is 0 there when that copy is barred too. No effect on natural terms. 0 unsound.",
+    [
+      "GR05-AD-DF-04-FAMILY-W-ARMS-RETURN.md",
+      "receipts4/family-w-fork-exposed-a001.json",
+      "receipts4/family-w-posthoc-exposed-a001.json",
+      "sidecar/ad4/arms_w_posthoc.py",
+      "GR05-AD-DF-04-FAMILY-W-PROTOCOL.md",
+      "sidecar/ad4/arms_w.py",
+      "receipts4/seed-ledger-ad4-family-w-arms.json"
+    ]
+  ],
+  [
+    "ad4-family-w-replay-exposed-a001",
+    "completed",
+    "AD-DF-04 Family W, constructed curriculum, not natural prevalence; exposed, no fresh seed, no freeze. R0-R4 replay, 60 histories (54 clean). With 3 witnesses per polarity, Tier-3 saving at episode 51: R0 0.36, R1 14.14, R2 14.14, R3 12.01, R4 12.01. The gain is a head start that vanishes after five new Tier-2 pairs. Exact key misses nothing and saves 8 ms of 95. Folded mirror is worse and rereading does not repair it. 0 unsound.",
+    [
+      "GR05-AD-DF-04-FAMILY-W-ARMS-RETURN.md",
+      "receipts4/family-w-replay-exposed-a001.json",
+      "GR05-AD-DF-04-FAMILY-W-PROTOCOL.md",
+      "sidecar/ad4/arms_w.py",
+      "receipts4/seed-ledger-ad4-family-w-arms.json"
+    ]
+  ],
+  [
+    "ad4-family-w-quota-exposed-a001",
+    "null",
+    "AD-DF-04 Family W, constructed curriculum, not natural prevalence; exposed, no fresh seed, no freeze. Rare quota, 30 histories. Hybrid minus frequency on Tier-3 at budget 4: +0.86 (0.19, 1.65) at 2% prevalence, -1.05 (-2.11, 0.08) at 5%, -1.91 (-2.90, -0.94) at 15%. Not supported as a general policy; nine uncorrected comparisons.",
+    [
+      "GR05-AD-DF-04-FAMILY-W-ARMS-RETURN.md",
+      "receipts4/family-w-quota-exposed-a001.json",
+      "GR05-AD-DF-04-FAMILY-W-PROTOCOL.md",
+      "sidecar/ad4/arms_w.py",
+      "receipts4/seed-ledger-ad4-family-w-arms.json"
+    ]
+  ],
+  [
+    "ad4-family-w-router-exposed-a001",
+    "completed",
+    "AD-DF-04 Family W, constructed curriculum, not natural prevalence; exposed, no fresh seed, no freeze. Router and tail rent, 10 histories. Learned library saves 13.4 to 14.6 nodes on tail tasks where census7+Local8 saves 0, and serves 14 to 26 ms faster per 200 tasks; natural terms -0.03. Bit-plane router: same outputs, 5693/5693 recall, 2-5% faster than the root index at 50 rules, 11-14% at 115.",
+    [
+      "GR05-AD-DF-04-FAMILY-W-ARMS-RETURN.md",
+      "receipts4/family-w-router-exposed-a001.json",
+      "GR05-AD-DF-04-FAMILY-W-PROTOCOL.md",
+      "sidecar/ad4/arms_w.py",
+      "receipts4/seed-ledger-ad4-family-w-arms.json"
+    ]
+  ],
+  [
+    "ad4-closeout-trace-exposed-a001",
+    "completed",
+    "AD-DF-04 closed as exposed development evidence (owner concurrence 2026-12-16; no freeze, no fresh seeds, local only). Post hoc: 15% hybrid trace explains the quota loss (reserved slot ranks by nodes per firing, so a rare D=x|y special case displaces a D*dual; D* laws kept 19 to 16 across ten histories). Carried forward: F2 canonical boundary, subprocess-per-V isolation, effect-based parent gating, exact-key R2 baseline. Retired: M8 (not general), R3 and R4 (kill rule), L*+M* recovery (not observed).",
+    [
+      "GR05-AD-DF-04-CLOSEOUT.md",
+      "receipts4/family-w-quota-trace-15pct-exposed-a001.json",
+      "sidecar/ad4/arms_w_trace.py"
+    ]
+  ]
+]

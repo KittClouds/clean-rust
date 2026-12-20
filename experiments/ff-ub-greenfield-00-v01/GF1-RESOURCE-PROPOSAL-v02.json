@@ -1,0 +1,108 @@
+{
+  "schema": "ff-gf1-resource-proposal-v2",
+  "campaign": "ff-ub-greenfield-00-v01",
+  "stage": "GF1-A",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "classification": "prospective developmental model-facing comparison",
+  "model_contact_now": false,
+  "population_generation_now": false,
+  "fitting": false,
+  "population": {
+    "development_states": 1536,
+    "independent_roots": 3,
+    "states_per_root": 512,
+    "construction_cells": 4,
+    "states_per_cell_per_root": 128,
+    "candidate_occurrences_per_state": 36,
+    "menu_views": [
+      12,
+      24,
+      36
+    ],
+    "rollout_starts": 384,
+    "rollout_starts_per_root": 128,
+    "max_decisions_per_rollout_including_initial": 8,
+    "future_terminal_states_proposal": 3072,
+    "future_terminal_roots": 3,
+    "future_terminal_states_per_root": 1024,
+    "future_terminal_states_per_cell_per_root": 256
+  },
+  "inference_workload_upper_bound": {
+    "rollout_starts_per_root_per_path": 128,
+    "encoder_batch_calls_max": 470016,
+    "total_additional_encoder_bearing_state_visits": 10752,
+    "notes": "Upper bound assumes every candidate is incidence-eligible, all four encoder-bearing paths reach the eight-decision cap, and no exact state cache reuse occurs. Menu-size views reuse precomputed score vectors. Actual calls must be receipted and cannot exceed these caps.",
+    "head_scoring_calls_max": 52224,
+    "encoder_input_rows_max": 1880064,
+    "n_public_u1_alias_control": "one-step only",
+    "initial_feature_rows_max": 331776,
+    "max_decisions_per_rollout_including_initial": 8,
+    "rollout_feature_rows_max": 1548288,
+    "head_rows_per_call": 64,
+    "feature_rows_per_additional_rollout_state_visit": 144,
+    "additional_state_visits_per_path": 2688,
+    "initial_state_visits": 1536,
+    "encoder_sequences_per_batch": 4,
+    "rollout_starts_per_path": 384,
+    "legacy_and_typed_c0_share_one_candidate_trajectory": true,
+    "encoder_bearing_rollout_paths": [
+      "R",
+      "Q",
+      "N_PUBLIC_U0",
+      "GF_C0"
+    ],
+    "feature_rows_initial_per_state": 216,
+    "head_rows_max": 3342336
+  },
+  "feature_cache": {
+    "dimension": 1536,
+    "dtype": "FP32",
+    "bytes_per_value": 4,
+    "maximum_rows": 1880064,
+    "maximum_bytes": 11551113216,
+    "storage_mode": "read-only sealed cache; temporary staging copy permitted"
+  },
+  "resources": {
+    "cpu_threads_max": 2,
+    "cumulative_cpu_seconds_max": 1800,
+    "system_ram_min_bytes": 34359738368,
+    "process_working_set_max_bytes": 17179869184,
+    "gpu_count": 1,
+    "gpu_vram_min_bytes": 17179869184,
+    "process_torch_reserved_peak_max_bytes": 15032385536,
+    "gpu_wall_seconds_max": 28800,
+    "total_stage_wall_seconds_max": 32400,
+    "offline_dependencies_only": true,
+    "dependency_installation": false,
+    "free_disk_bytes_min": 34359738368,
+    "disk_budget": {
+      "rounded_preflight_free_bytes": 34359738368,
+      "unallocated_reserve": 4294967296,
+      "feature_cache": 11551113216,
+      "manifests_predictions_and_receipts_cap": 536870912,
+      "staging_duplicate": 11551113216,
+      "arithmetic_required_bytes": 27934064640
+    },
+    "inference_batch_semantics": "Reuse the native four-sequence Engine.batch grouping, dynamic padding, no truncation, and native FP32 span-mean extraction; bind the exact source/runtime before later authorization.",
+    "gpu_wall_cap_is_estimate": false
+  },
+  "stop_if": [
+    "frozen model, tokenizer, extractor, checkpoint, scaler, runtime, or feature ABI does not fit the verified identity",
+    "native-compatible batch grouping or FP32 feature parity cannot be maintained",
+    "GPU preflight exceeds the declared device or process-reserved ceiling",
+    "disk, RAM, CPU, wall-time, row, or call cap would be exceeded",
+    "any root/split leakage, identity mismatch, witness provenance failure, or unauthorized access occurs"
+  ],
+  "authority": {
+    "current_status": "design only",
+    "required_before_any_population_or_model_contact": "separate applicable OWNER:GO bound to a sealed GF1-A contract",
+    "terminal_access": "not authorized",
+    "gf1_terminal_run": "not authorized",
+    "qualification": "HOLD",
+    "status_note": "V02 corrects prospective accounting only; no execution or model contact occurred."
+  },
+  "supersedes": {
+    "path": "GF1-RESOURCE-PROPOSAL-v01.json",
+    "reason": "v01 rollout accounting included only one encoder-using trajectory; v02 counts R, Q, N-PUBLIC U0 and GF-C0 paths"
+  }
+}

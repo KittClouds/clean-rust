@@ -1,0 +1,66 @@
+{
+  "content_sha256": "1abe6d83de61908154b2b77f5a3594e1c37e1a741e6f26354e35052d3f170eda",
+  "created_ms": 1796278763285,
+  "evidence_sha256": null,
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:run:fpi-00-failure-localization-0b2bil-v01:fpi-00-0b2bi-localize-v01:a001",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "attempt": 1,
+    "campaign": "fpi-00-failure-localization-0b2bil-v01",
+    "config_sha256": {},
+    "finished_ms": null,
+    "provenance": {
+      "authorization": "BOUNDED_ACQUISITION_FAILURE_LOCALIZATION_ONLY",
+      "confirmation_materialized": false,
+      "outcomes": [
+        "Outcome_C_P0",
+        "Outcome_D_P1"
+      ],
+      "produced_by": "antigravity",
+      "qualification": "HOLD",
+      "total_cpu_seconds": 452.547
+    },
+    "retry_of": null,
+    "review": {
+      "kind": "ai_only",
+      "reviewers": [
+        "antigravity"
+      ]
+    },
+    "run_slug": "fpi-00-0b2bi-localize-v01",
+    "schema": "kammi.v3.research-run/1",
+    "source_sha256": {},
+    "started_ms": null,
+    "status": "succeeded",
+    "status_history": [
+      {
+        "at_ms": 1796278763284,
+        "by": "worker-default",
+        "status": "succeeded"
+      }
+    ],
+    "submission": {
+      "request_digest": "e3ccf6832d93a0e89ce4b8d8bd2d69440cce204ca57979a37bc34047ab7ee725",
+      "request_id": "fpi-00-0b2bi-localize-v01-20261203"
+    },
+    "written_by": "worker-default",
+    "written_ms": 1796278763284
+  },
+  "source_uri": null,
+  "summary": "Executed BOUNDED_ACQUISITION_FAILURE_LOCALIZATION_ONLY cleanly in 452.547/1200.0 CPU-s (DEV_CONFIRM unmaterialized). Gate 00 verified all 8 predecessor checkpoints bit-for-bit, zero material implementation defects, and reconciled 645.717s (585.670s measured + 60.0s failure est + 0.047s). Gate 01 verified active label-swap transport (P1 ep8 flips 55.7-69.8% predictions; best_tune s20261204 flips 41.7%; non-vanishing dL/dP=0.006-0.025). Gate 02 proved exact rank-1 expressivity (10,935/10,935 across 135 TRAIN rules x 81 pts, ||P||_F<=2.2361<4.0). Gate 03 Ridge probes on predecessor frozen states stayed at chance (0.302-0.357 coef). Gates 05-07 positive controls cleanly localized the failure: L3 fixed rule 81=1.0000 for BOTH P0 & P1 both seeds; L4 paired switch (r81 vs r83, 50% ceiling) passed in P1 (0.99913/1.00000; CI-B ZeroP drops to 0.4974/0.5043, Outcome D) while P0 failed sequentially (0.66927/0.56250 vs indep 0.9158/0.6675 due to query-step 0.5*M+obs_v erosion, Outcome C). Qualification: HOLD.",
+  "superseded_by": null,
+  "tags": [
+    "research_run",
+    "fpi-00-failure-localization-0b2bil-v01",
+    "fpi-00",
+    "stage-0b2b-il",
+    "failure-localization",
+    "outcome-c",
+    "outcome-d",
+    "hold"
+  ],
+  "title": "FPI-00 Stage 0B.2B-I-L Acquisition Failure Atlas (Outcome C on P0, Outcome D on P1, HOLD)",
+  "updated_ms": 1796278763285
+}

@@ -1,0 +1,35 @@
+{
+  "content_sha256": "5c0ff9b0b6d357f4a97e8a8c71e9f1431c68490dab360d5b70e43ce1273392f4",
+  "created_ms": 1796193934495,
+  "evidence_sha256": "ef39611a2b0ef524b46ead6eb706e22d3c0d10ea62fbec04a0f096f7e0704e65",
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:run:fpi-00-v02:stage0a2_cpu_replay:20261202T0645Z",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "campaign": "fpi-00-frozen-plastic-interface-v02",
+    "cpu_s": 2333.344,
+    "end_host_avail_mib": 13582.62,
+    "inc_peak_rss_mib": 2708.93,
+    "metric_parity_max_diff": 0.0,
+    "originals_preserved": true,
+    "peak_pagefile_mib": 3779.56,
+    "peak_rss_mib": 3185.13,
+    "pre_host_avail_mib": 14915.65,
+    "qualification_status": "HOLD",
+    "wall_s": 1200.98
+  },
+  "source_uri": "C:\\code land\\clean-rust\\experiments\\fpi-00-frozen-plastic-interface-v02\\CPU-REPLAY-VERIFICATION-REPORT.md",
+  "summary": "Re-executed unchanged scripts/fpi_v02_sensor_eval.py (sha256: 94e0088cbe3b...) on clean host (14,915.65 MiB pre-run RAM free, commit 53,323.85/77,709.5 MiB, 42.45% baseline CPU) reusing immutable Stage 0A.2 feature cache while preserving all originals SHA-256 identically. Bit-exact parity verified across all metrics (NC_07 max diff 0.0, NC_06 max diff 0.0, DEV_TUNE 0.0, DEV_SENSOR_TEST 0.0, selection ledger byte-identical). Wall time improved 28% (1,200.98s vs 1,667.13s; 2,333.34s CPU). Incremental peak RSS reached 2,708.93 MiB (3,185.13 MiB peak, 3,779.56 MiB peak pagefile), pinpointing two allocation causes: (1) ~55-65 MiB/surface cumulative probe retention in tune_scores crossing 2,048 MiB at Control_L14F_L14F, and (2) +484 MiB final spike from 7 concurrent arrays in DEV_SENSOR_TEST confirmation.",
+  "superseded_by": null,
+  "tags": [
+    "fpi-00",
+    "fpi-00-v02",
+    "stage-0a2",
+    "cpu-replay",
+    "rss-audit",
+    "reproducibility"
+  ],
+  "title": "FPI-00 Stage 0A.2 Clean-Host CPU Replay & Allocation Bottleneck Audit (Exact 0.0 Parity / HOLD)",
+  "updated_ms": 1796193934495
+}

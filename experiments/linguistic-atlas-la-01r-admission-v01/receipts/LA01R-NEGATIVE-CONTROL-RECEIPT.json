@@ -1,0 +1,148 @@
+{
+  "contract": "la01r.negative-control-and-adapter-validation/v1",
+  "total_controls": 20,
+  "passed_controls": 20,
+  "all_controls_pass": true,
+  "dv_acquisition_v1_records_validated": 8897,
+  "dv_acquisition_v1_observations_validated": 143278,
+  "overlay_drive_d_bytes": 93852981,
+  "stream_stats": {
+    "strict_primary_seed0_s8.jsonl": {
+      "records": 39,
+      "observations": 2928,
+      "unique_docs": 39
+    },
+    "strict_primary_seed0_s32.jsonl": {
+      "records": 149,
+      "observations": 8460,
+      "unique_docs": 149
+    },
+    "strict_primary_seed0_s128.jsonl": {
+      "records": 540,
+      "observations": 14416,
+      "unique_docs": 540
+    },
+    "strict_primary_seed0_s512.jsonl": {
+      "records": 2025,
+      "observations": 31884,
+      "unique_docs": 2025
+    },
+    "strict_primary_acq_stratified_4096.jsonl": {
+      "records": 4096,
+      "observations": 68615,
+      "unique_docs": 4096
+    },
+    "strict_primary_cal_stratified_1024.jsonl": {
+      "records": 1024,
+      "observations": 15421,
+      "unique_docs": 1024
+    },
+    "kb_weak_k1_multiconer_acq_1024.jsonl": {
+      "records": 1024,
+      "observations": 1554,
+      "unique_docs": 1024
+    }
+  },
+  "controls": [
+    {
+      "id": "LA1R-NC01",
+      "description": "V01 canonical corpus & manifests 100% immutable (11 SHA-256 pins verified)",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC02",
+      "description": "LA-01R admission manifest passes DV-00A.3b-L admission_l0.rs gate predicates",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC03",
+      "description": "All 7 dv-acquisition-v1 JSONL streams match exact SHA-256 and contract version",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC04",
+      "description": "Zero UTF-8 byte-boundary errors across all emitted stream observations",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC05",
+      "description": "Zero SHA-256 text mismatches across all emitted stream documents",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC06",
+      "description": "Zero duplicate document_ids inside any emitted stream",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC07",
+      "description": "Zero eval/holdout partitions present in dv-acquisition-v1 acquisition/cal streams",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC08",
+      "description": "Zero M1 / model-generated supervision present anywhere",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC09",
+      "description": "Zero K1 (MultiCoNER v2) contamination in strict primary streams & 5-seed budgets",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC10",
+      "description": "Zero invalid type-without-entity or unmapped-type supervision masks",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC11",
+      "description": "Post-closure residual near-duplicate cross-partition clusters == 0",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC12",
+      "description": "Post-closure residual root_id cross-partition overlaps == 0",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC13",
+      "description": "All 175,791 canonical documents accounted for (strict + K1 + excluded == 175,791)",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC14",
+      "description": "Atlas-B teaching records closed strictly to acquisition (2,538 non-acq + 407 K1 + 44 nd excluded)",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC15",
+      "description": "Atlas-B valid_nested_pair audited for named-in-named (3,315 verified vs 685 non-named)",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC16",
+      "description": "CrossNER:misc reclassified as NATIVE_MISC_CATCHALL_NOT_EPISTEMIC_UNKNOWN (1,441)",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC17",
+      "description": "Common nominals (41,200) & pronouns (16,246) separated from literal UNANNOTATED",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC18",
+      "description": "428 unresolved_mention observations masked under U1",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC19",
+      "description": "Strictly nested S8 \u2282 S32 \u2282 S128 \u2282 S512 verified across all 5 deterministic seeds",
+      "pass": true
+    },
+    {
+      "id": "LA1R-NC20",
+      "description": "Atlas-C exposed eval panels locked EXPOSED_REGRESSION_ONLY_NEVER_TRAIN",
+      "pass": true
+    }
+  ]
+}

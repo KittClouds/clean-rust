@@ -1,0 +1,129 @@
+{
+  "campaign": "sbp-13r-adaptive-potential-probe-v01",
+  "cell_registry": [
+    "relu_sgd",
+    "relu_adam",
+    "tanh_sgd",
+    "tanh_adam",
+    "r5_shared_vs_frozen_trunk"
+  ],
+  "dev_episodes_total": 60,
+  "dev_seeds": [
+    5111,
+    5222,
+    5333
+  ],
+  "env": {
+    "cuda_visible_devices": "-1",
+    "omp_threads": "2",
+    "priority_class": "0x4000"
+  },
+  "eval_families": [
+    {
+      "episodes": 24,
+      "family": "F1",
+      "seed": 47101
+    },
+    {
+      "episodes": 24,
+      "family": "F2",
+      "seed": 48202
+    },
+    {
+      "episodes": 24,
+      "family": "F3",
+      "seed": 49303
+    },
+    {
+      "episodes": 24,
+      "family": "F4",
+      "seed": 50404
+    },
+    {
+      "episodes": 24,
+      "family": "F5",
+      "seed": 51505
+    }
+  ],
+  "freeze_status": "UNEXPOSED_PRE_EVAL",
+  "frozen_at_utc": "2026-12-03T07:34:37Z",
+  "frozen_source_sha256": {
+    "build_sbp13r_deliverables.py": "dfe39225e7301e8de483b4d283c817511dd43db76e02aef9e7f48343b681c957",
+    "r_neural_learner.py": "e4d9340d4c2411a3aa93a01fc18bb242cbe9518f9a97a15011f61c7e41c9a736",
+    "sbp13r_common.py": "2c9124e7d4d0db640c3a9b13d2a2d0053945eeefc6ffcb5b8c765398850e1877",
+    "stage_r0_reconcile.py": "7e011b93823195e5463abaa47b2f03f8f817882f2f3cba477d3bededcfb9947c",
+    "stage_r1_r2_verify_and_freeze.py": "51eed0b1a5e93f4298f4eb0be4cc90140750df94bcdd8fd14adbea7a7f5ce465",
+    "stage_r3_r4_r5_eval.py": "25c42589037c5ea4a01e62fd28fc18ca1962715efaa9f557b33371de03626972"
+  },
+  "qualification": "HOLD",
+  "resource_envelopes": {
+    "cumulative_min": 75,
+    "peak_cap_bytes": 32768,
+    "persist_cap_bytes": 16384
+  },
+  "selected_configs": {
+    "relu_adam": {
+      "age0_mean": 1.214688,
+      "age100_mean": 0.863386,
+      "age500_mean": 0.782522,
+      "blocked": false,
+      "cell": "relu_adam",
+      "eligible": true,
+      "lr": 0.003,
+      "mean_age0_100_mse": 1.039037,
+      "opt": "adam",
+      "phi": "relu",
+      "stability_failures": 0
+    },
+    "relu_sgd": {
+      "age0_mean": 0.668117,
+      "age100_mean": 0.615668,
+      "age500_mean": 0.635897,
+      "blocked": false,
+      "cell": "relu_sgd",
+      "eligible": true,
+      "lr": 0.03,
+      "mean_age0_100_mse": 0.641893,
+      "opt": "sgd",
+      "phi": "relu",
+      "stability_failures": 0
+    },
+    "tanh_adam": {
+      "age0_mean": 0.988699,
+      "age100_mean": 0.673056,
+      "age500_mean": 0.627261,
+      "blocked": false,
+      "cell": "tanh_adam",
+      "eligible": true,
+      "lr": 0.003,
+      "mean_age0_100_mse": 0.830878,
+      "opt": "adam",
+      "phi": "tanh",
+      "stability_failures": 0
+    },
+    "tanh_sgd": {
+      "age0_mean": 0.450965,
+      "age100_mean": 0.408405,
+      "age500_mean": 0.437478,
+      "blocked": false,
+      "cell": "tanh_sgd",
+      "eligible": true,
+      "lr": 0.03,
+      "mean_age0_100_mse": 0.429685,
+      "opt": "sgd",
+      "phi": "tanh",
+      "stability_failures": 0
+    }
+  },
+  "stability_contract": {
+    "max_mse": 10000.0,
+    "max_param_l2": 10000.0,
+    "no_clipping": true,
+    "wd": 0.0
+  },
+  "statistical_contract": {
+    "df": 4,
+    "t_one_sided_95": 2.131847,
+    "t_two_sided_95": 2.776445
+  }
+}

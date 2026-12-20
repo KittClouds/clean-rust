@@ -1,0 +1,129 @@
+{
+  "schema": "kestrel.ia05.execution-contract.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "expedition": "IA05-SEMANTIC-COMPUTATIONAL-ANATOMY-V01",
+  "status": "FROZEN_BEFORE_IA05_ORACLE_SCORING",
+  "freeze_date": "2026-12-03",
+  "developmental_only": true,
+  "authority": {
+    "optimizer_updates": 0,
+    "new_encoder_forwards": 0,
+    "backbone_weight_modification": false,
+    "protected_evaluation_contact": false,
+    "qual_contact": false,
+    "canonical_promotion": false,
+    "production_integration": false,
+    "external_teacher": false,
+    "cross_model_transplantation": false
+  },
+  "substrate": {
+    "model": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "tokenizer_and_runtime": "release-13 original Transformers 5.16.1, FP32 reference cache",
+    "feature_cache": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/features.f32.npy",
+    "feature_cache_bytes": 10344576128,
+    "feature_cache_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "feature_cache_identity_receipt_sha256": "27cf5dfac33c6a29c3be1acb3309eb1a3663f731eaa3d69c5ffd75ec42dd75c1",
+    "encoder_forward_policy": "Read-only frozen cached features only; no UltraBERT forward execution in IA05."
+  },
+  "population": {
+    "primary": {
+      "documents": 640,
+      "source_roots": 160,
+      "families": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"],
+      "distinct_gold_mentions": 3620,
+      "seeds": [101, 202, 303],
+      "unit_note": "The same 640 documents and 3,620 gold mentions are evaluated under each seed; do not sum seed repeats as distinct examples."
+    },
+    "continuity": {
+      "documents": 64,
+      "source_roots": 16,
+      "distinct_gold_mentions": 360,
+      "families": 8,
+      "selection": "Reuse exact Phase 0 family-balanced subset lock; 2 roots per family, 4 documents per root."
+    }
+  },
+  "candidate_systems": {
+    "P2": {
+      "identity": "IA03 factorized observer, frozen per-seed checkpoint",
+      "checkpoints": {
+        "101": {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03/P2-factorized/seed-101/checkpoint.pt", "sha256": "690bb83fbbdc7bcd09aeef0e79ad90d334ee1b405dea21633ec86b4ed6eb248a"},
+        "202": {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03/P2-factorized/seed-202/checkpoint.pt", "sha256": "5260a4119cd0094caad39a8228b4744f026fcb89654b3e3970db9eee67d1101f"},
+        "303": {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03/P2-factorized/seed-303/checkpoint.pt", "sha256": "bb9a437dfa1d563519918f2b20f8cf0eaa6c90dd78e0f7917f81c8fb88216d15"}
+      },
+      "locked_dev_predictions": {
+        "101": "e7b73ec12285fc2cf4299ff636e03fb83fe7f662a9ae33aa84b1fa0b093fe4d9",
+        "202": "4848d8f1f9cf6e39c1dedc0e0e2979e16e364592d89d5070573d4b1f4b38bf2c",
+        "303": "939e25b0f4de87e8cccead6b3e6084d4a1f5c6368c209ad83145343fbdd4da80"
+      }
+    },
+    "IA04_V2": {
+      "identity": "IA04 V2 boundary verifier joined to matched P2 per-seed weights",
+      "verifier_checkpoints": {
+        "101": {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA04/V2/seed-101/verifier.pt", "sha256": "616a289bb80adc4a6906440f5f0bf9e0ee0ecb2abac96ac0f2256e1e16baa9f06"},
+        "202": {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA04/V2/seed-202/verifier.pt", "sha256": "673eab15b0b472d24700f9f21e8bee51b455782832cae6dd25eac0b846df0d67"},
+        "303": {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA04/V2/seed-303/verifier.pt", "sha256": "22637fee9e7015b33453cd5c667d4d489b4491c61f070765c5104a91a7c2af8e"}
+      },
+      "locked_dev_predictions": {
+        "101": "6d4185409de60d496ae3b9f1db81e84cb5dd5a926119b263e14ec5760b20e11b",
+        "202": "f9d4cc386501abea3ee8ac058a5c66e81dc70f4ababd2356036cfb9fe3f88bdc",
+        "303": "3cef8ead11ceb5f52de1014fa6873c0f865d9ceb09da9be4b8cceea1a0262906"
+      }
+    }
+  },
+  "scorer": {
+    "name": "R13 v04 Phase 0 accepted scorer",
+    "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/score_r13_v04_phase0.py",
+    "sha256": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9"
+  },
+  "pinned_sources": [
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/r13_model.py", "sha256": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08"},
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/predict_r13.py", "sha256": "2f203784775b2c40d80c30b4393da8f275fea73b1ce83483ce2c1d151245497d"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/IA03/IA03_EXECUTION_CONTRACT_V01.json", "sha256": "d605d2b533aa4a919abc07e5cc8e995c6a6bb296607d847245085ef28f2fe28a"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/IA04/IA04_BOUNDARY_VERIFIER_CONTRACT_V02.json", "sha256": "348d2a8a2d281d5d2781415b1c13365a788bbbc814f2d38086ab6b4ea614043c"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/IA04/IA04_PRE_FIT_FREEZE_V02.json", "sha256": "c210d2139047452ceb3d0b9253b36f1a4890451990ea834c5b70277f1a003e0c"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/IA03/src/run_ia03_inference.py", "sha256": "9c712248763975c0bff44b0a6d1a828c4b1e3e7b87a414314b804f38ffd7ac60"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/IA04/src/run_ia04_inference_v03.py", "sha256": "98f1bc0bade154d3bd032ac39dbdce42fef87a1dd1987807dcbc8f65126086b9"}
+  ],
+  "interventions": {
+    "D0": "Native locked predictions only; full 640-document panel, all three seeds, P2 and IA04 V2.",
+    "D1": "Gold mention boundaries; native conditional typing and learned identity decisions retained. Bypass mention existence/admission and entity cap only for diagnostic.",
+    "D2": "Gold mention boundaries and types; learned identity decisions retained.",
+    "D3": "Gold mention inventory, types, and resolved entity partition; preserve explicitly unresolved identities and do not invent resolved links. D3U is separately marked if supported.",
+    "D4": "Gold predicate/record anchor only where the implementation offers a faithful unordered participant anchor; otherwise report the interface as compound and do not claim isolated predicate acquisition.",
+    "D5": "Gold participant-role association for compatible anchors; all record attributes, attribution and evidence remain learned.",
+    "D6": "Single-field gold substitutions for polarity, modality, temporal state/scope, attribution, or evidence, with other fields left native; report combined interactions only where separately specified."
+  },
+  "execution_order": ["source_map", "artifact_and_data_identity", "native_parity_64_doc", "instrument_controls", "freeze_scored_predictions", "D0_full_dev", "D1_to_D3_full_dev", "D4_to_D6_64_doc_seed101_first", "resource_and_route_decision"],
+  "matching_and_reporting": {
+    "unit_of_repeated_evaluation": "document nested in source root; retain family and seed strata",
+    "uncertainty": "paired root-cluster resampling where supported; never treat seed-document repeats as independent roots",
+    "all_gold_ceiling": "instrument/scorer control only, no model capability credit",
+    "native_credit": "D0 only",
+    "oracle_credit": "diagnostic accessibility only; every rung reports supplied and withheld information, denominator, false outputs, regressions and unresolved cases",
+    "posthoc_thresholds": "forbidden",
+    "historical_artifacts": "read-only; no overwrite"
+  },
+  "expected_outputs": [
+    "IA05-EXECUTION-CONTRACT-V01.json",
+    "IA05-SOURCE-INTERFACE-MAP.md",
+    "IA05-STORED-CONSUMED-EXPORTED-LEDGER.json",
+    "IA05-NATIVE-PARITY-RECEIPT.json",
+    "IA05-INSTRUMENT-CONTROLS.json",
+    "IA05-ORACLE-INTERVENTION-REGISTRY.json",
+    "IA05-ORACLE-PREDICTION-MANIFEST.json",
+    "IA05-RECORD-SURVIVAL-ATLAS.json",
+    "IA05-BINDING-ANATOMY.md",
+    "IA05-ATTRIBUTION-ANATOMY.md",
+    "IA05-EVIDENCE-RANKING-ATLAS.json",
+    "IA05-CONSUMPTION-CONSISTENCY-REPORT.md",
+    "IA05-RECOVERY-REGRESSION-LEDGER.jsonl",
+    "IA05-RESOURCE-REPORT.json",
+    "IA05-DEVELOPMENTAL-ROUTE-DECISION.md",
+    "IA05-SCIENTIST-HANDOFF.md",
+    "IA05-SHA256-MANIFEST.json"
+  ],
+  "protected_evaluation": "CLOSED",
+  "qualification_status": "developmental diagnostics only; not independent qualification"
+}

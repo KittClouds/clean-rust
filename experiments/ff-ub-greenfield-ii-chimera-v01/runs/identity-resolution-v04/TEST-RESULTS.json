@@ -1,0 +1,53 @@
+{
+  "format": "CHIMERA_IDENTITY_CUE_TEST_RESULTS_V01",
+  "run_id": "chimera-identity-resolution-v04-cue-guard",
+  "classification": "CPU-only hand-authored synthetic implementation checks; qualification HOLD",
+  "status": "PASS_WITH_PRESERVED_TEST_FIXTURE_FAILURE",
+  "checks": [
+    {
+      "name": "python_compile",
+      "status": "PASS"
+    },
+    {
+      "name": "first_light_adapter_self_test",
+      "status": "PASS"
+    },
+    {
+      "name": "existing_identity_stress",
+      "status": "PASS",
+      "cases": 15,
+      "identity_organ": {
+        "selected_correct": 6,
+        "selected_count": 6,
+        "selective_accuracy": 1.0,
+        "coverage_on_unique_cases": 0.75,
+        "selected_wrong": 0,
+        "deferred_on_unique": 2,
+        "deferred_on_unresolved": 7,
+        "mandatory_selection_cases_passed": 15
+      },
+      "public_text_baseline": {
+        "selected_count": 7,
+        "selective_accuracy": 1.0,
+        "selected_wrong": 0,
+        "selected_correct": 7,
+        "deferred_on_unique": 1
+      }
+    },
+    {
+      "name": "predicate_cue_regressions_attempt_01",
+      "status": "FAILED_AND_PRESERVED",
+      "error": "KeyError: missing synthetic expected field in fixture builder input"
+    },
+    {
+      "name": "predicate_cue_regressions_attempt_02",
+      "status": "PASS",
+      "cases": 4
+    }
+  ],
+  "no_model_tokenizer_cuda_contact": true,
+  "nonclaims": [
+    "Synthetic rule tests are not model accuracy or task qualification.",
+    "Raw GFM score fixtures are rankings, not probabilities."
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_LEDGER_V1",
+  "baseline_commit": "5954cb8604af44b94ac88e2e59035679e22ee4b4",
+  "isolated_worktree": "C:\\code land\\clean-rust-remediation-r1",
+  "worktree_branch": "phoenix-cf-remediation-r1",
+  "issues": [
+    {
+      "issue_id": "CF-01",
+      "phase": 1,
+      "priority": "Highest",
+      "responsible_component": "phoenix-types + phoenix-alex + phoenix-dynamic-ner + phoenix-chunker + phoenix-graph-rebuild (compiler + builder)",
+      "intended_invariant": "Source-bound evidence admission: stale, document-mismatched, out-of-bounds, span-mismatched, or unbound sidecars/hyperedges are rejected at the shared admission gate before current fact promotion, without silent clamping.",
+      "affected_contracts": [
+        "phoenix-source-binding/v1",
+        "phoenix-graph-compiler/v1",
+        "SurfaceHit",
+        "LensChunk",
+        "GraphRebuildSnapshot"
+      ],
+      "baseline_fixtures": [
+        "cf01_inbounds_contradicting",
+        "cf01_shortened_oob",
+        "cf01_shortrun_passage",
+        "cf01_fresh_sidecar_pos_ctrl",
+        "cf01_cosmetic_neg_ctrl"
+      ],
+      "fix_identity": "PHASE1-CF01-RECEIPT.json (phoenix-source-binding/v1 shared admission gate across Stages 2, 3, 4a, 4c)",
+      "verification_outcome": "VERIFIED_QUALIFIED (5/5 frozen fixtures semantic pass; 2/2 CF-01 compound fixtures semantic pass; clean-vs-incremental & legacy JSON compat pass; full default cargo test pass)"
+    },
+    {
+      "issue_id": "CF-04",
+      "phase": 2,
+      "priority": "High",
+      "responsible_component": "phoenix-graph-rebuild (builder + semantic) + phoenix-machine",
+      "intended_invariant": "Permutation invariance over semantically unordered candidates; unresolved ambiguity stays explicitly deferred with retained candidates instead of entries.first() selection.",
+      "affected_contracts": [
+        "phoenix-graph-rebuild/v1",
+        "phoenix-document-semantics/v1",
+        "GraphMention"
+      ],
+      "baseline_fixtures": [
+        "cf04_ambiguous_alex",
+        "cf04_conflicting_alex",
+        "cf04_decisive_character_alex",
+        "cf04_decisive_concept_alex",
+        "cf04_shortrun_quicksave_homonym"
+      ],
+      "fix_identity": "PHASE2-CF04-RECEIPT.json (order-invariant identity_disambiguation.rs, deferred_ambiguous in Stage 4a/4b, permutation-invariant machine/overgraph seeds)",
+      "verification_outcome": "VERIFIED_QUALIFIED (5/5 frozen fixtures 100% order-invariant across Stages 4a/4b/4c and semantic pass; 2/2 CF-04 compound fixtures semantic pass; full default cargo test pass)"
+    },
+    {
+      "issue_id": "CF-02A",
+      "phase": 3,
+      "priority": "High",
+      "responsible_component": "phoenix-graph-rebuild (facts.rs + compiler/ids.rs + compiler/relationship.rs)",
+      "intended_invariant": "Directed relation types preserve source -> target through GraphEdge, RelationFact group keys, and ProjectedGraphEdge; endpoint canonical sorting applies to symmetric relations only.",
+      "affected_contracts": [
+        "phoenix-graph-rebuild/v1",
+        "phoenix-graph-compiler/v1"
+      ],
+      "baseline_fixtures": [
+        "cf02_active_approve",
+        "cf02_active_warn",
+        "cf02_active_betray",
+        "cf02_shortrun_role_swap"
+      ],
+      "fix_identity": "PHASE3-CF02-RECEIPT.json (directed GraphEdge/RelationFact/ProjectedGraphEdge endpoints; WARNING_CUES->warns)",
+      "verification_outcome": "VERIFIED_QUALIFIED_WITH_BASE02_LIMIT (4/4 active role-swap frozen fixtures semantic pass; compound pass; 1-chunk semantic shift on un-regenerated sealed shortrun golden)"
+    },
+    {
+      "issue_id": "CF-02B",
+      "phase": 3,
+      "priority": "High",
+      "responsible_component": "phoenix-graph-rebuild (facts.rs) + phoenix-machine (structure_syntax.rs)",
+      "intended_invariant": "Active and passive constructions bind equivalent actor -> recipient roles in Stage 4a/4b/4c; truncated passives without explicit agent remain reviewable rather than inverting roles.",
+      "affected_contracts": [
+        "phoenix-graph-rebuild/v1",
+        "phoenix-document-semantics/v1",
+        "phoenix-graph-compiler/v1"
+      ],
+      "baseline_fixtures": [
+        "cf02_passive_approve",
+        "cf02_passive_warn"
+      ],
+      "fix_identity": "PHASE3-CF02-RECEIPT.json (passive-active role parity in facts.rs & structure_syntax.rs; truncated passive review guard)",
+      "verification_outcome": "VERIFIED_QUALIFIED_WITH_BASE02_LIMIT (2/2 passive frozen fixtures semantic pass; compound pass; 1-chunk semantic shift on un-regenerated sealed shortrun golden)"
+    },
+    {
+      "issue_id": "CF-02C",
+      "phase": 3,
+      "priority": "High",
+      "responsible_component": "phoenix-graph-rebuild (facts.rs + compiler) + phoenix-machine (syntax.rs)",
+      "intended_invariant": "Negated, speculative, and quoted/reported clauses never promote positive RelationshipFacts or GraphEdges; both auxiliary+not+participle and did+not+base forms preserve negative polarity.",
+      "affected_contracts": [
+        "phoenix-graph-rebuild/v1",
+        "phoenix-document-semantics/v1",
+        "phoenix-graph-compiler/v1"
+      ],
+      "baseline_fixtures": [
+        "cf02_negation_flip"
+      ],
+      "fix_identity": "PHASE3-CF02-RECEIPT.json (clause-local negation/speculation/reported-quote guards + post-rustling bare-verb retag)",
+      "verification_outcome": "VERIFIED_QUALIFIED_WITH_BASE02_LIMIT (cf02_negation_flip A/B/C semantic pass; compound pass; 1-chunk semantic shift on un-regenerated sealed shortrun golden)"
+    },
+    {
+      "issue_id": "CF-02D",
+      "phase": 3,
+      "priority": "High",
+      "responsible_component": "phoenix-graph-rebuild (facts.rs::build_causal_edges)",
+      "intended_invariant": "Causal edges respect forward vs backward causal connectives across and within chunks without inferring causality from mere adjacency.",
+      "affected_contracts": [
+        "phoenix-graph-rebuild/v1",
+        "phoenix-graph-compiler/v1"
+      ],
+      "baseline_fixtures": [
+        "cf02_causal_clause_swap"
+      ],
+      "fix_identity": "PHASE3-CF02-RECEIPT.json (intra- and cross-chunk forward/backward causal edge direction in facts.rs)",
+      "verification_outcome": "VERIFIED_QUALIFIED_WITH_BASE02_LIMIT (cf02_causal_clause_swap semantic pass; 1-chunk semantic shift on un-regenerated sealed shortrun golden)"
+    },
+    {
+      "issue_id": "CF-03",
+      "phase": 4,
+      "priority": "Investigate before redesign",
+      "responsible_component": "phoenix-dynamic-ner (router.rs + engine.rs) + downstream interfaces",
+      "intended_invariant": "Establish Stage 2 -> model -> chunker -> graph connectivity first; evaluate bounded routing alternatives at fixed budget only if downstream benefit is demonstrated.",
+      "affected_contracts": [
+        "SurfaceRouter",
+        "MentionPacket",
+        "GraphCompilerInput"
+      ],
+      "baseline_fixtures": [
+        "cf03_controlled_21_known",
+        "cf03_controlled_21_1unknown",
+        "cf03_midrun_21_grounded",
+        "cf03_budget_saturation_21plus_probe"
+      ],
+      "fix_identity": "PHASE4-CF03-RECEIPT.json (observable template repetition damping + Pass 1 uncovered-sentence coverage at matched MAX_MODEL_WINDOWS=20 + honorific period fix in surface_noise)",
+      "verification_outcome": "VERIFIED_QUALIFIED_WITH_LIMITS (3/3 frozen fixtures + cf03_budget_saturation_21plus_probe + midrun 45-sent probe + CF-02xCF-03 compound pass under controlled_injected_model=true at matched budget=20; build_graph_rebuild_snapshot remains disconnected from Stage 2 unless callers promote discovered entities)"
+    },
+    {
+      "issue_id": "BASE-01",
+      "phase": 5,
+      "priority": "Baseline build",
+      "responsible_component": "phoenix-dynamic-ner/examples/pipeline_parity.rs",
+      "intended_invariant": "Default cargo test compiles all workspace examples cleanly without requiring --lib --tests workaround.",
+      "affected_contracts": [
+        "phoenix-dynamic-ner examples"
+      ],
+      "baseline_fixtures": [
+        "NATIVE-TEST-RECEIPT.json default_test_invocation_note"
+      ],
+      "fix_identity": "PHASE5-BASELINE-DRIFT-RECEIPT.json (feature-gated JinaSemanticLabelRouter in phoenix-dynamic-ner/examples/pipeline_parity.rs)",
+      "verification_outcome": "VERIFIED_QUALIFIED (full default cargo test across all 7 crates compiles examples/bins/doc-tests with 0 errors and 0 warnings; --features jina-router check exits 0)"
+    },
+    {
+      "issue_id": "BASE-02",
+      "phase": 5,
+      "priority": "Fixture drift investigation",
+      "responsible_component": "phoenix-graph-rebuild::memory_governance_tests + shortrun golden fixture",
+      "intended_invariant": "Determine root cause of shortrun_golden_fixture_matches_rust_governance failure without silently regenerating sealed golden reference.",
+      "affected_contracts": [
+        "memory-governance-shortrun-golden.json"
+      ],
+      "baseline_fixtures": [
+        "shortrun_golden_fixture_matches_rust_governance"
+      ],
+      "fix_identity": "PHASE5-BASELINE-DRIFT-RECEIPT.json (root-caused LF vs CRLF byte-length drift + post-CF-02 1-chunk semantic shift; sealed golden intentionally NOT modified)",
+      "verification_outcome": "DIAGNOSED_IMMUTABLE_GOLDEN_PRESERVED (primary LF: -4 delta; worktree CRLF: 0 delta pre-CF-02, 1-chunk attenuate=-1/retain=+1 post-CF-02; awaits explicit v2 fixture governance)"
+    }
+  ],
+  "final_disposition": "REMEDIATION_QUALIFIED_WITH_LIMITS"
+}

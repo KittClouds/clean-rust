@@ -1,0 +1,96 @@
+{
+  "schema": "grimoire.gr00.hardening.multicontext-population-manifest.v01",
+  "purpose": "development evidence only; not terminal evidence",
+  "seed": 20261209,
+  "worlds": 128,
+  "contexts_per_world": 4,
+  "ground_atoms_per_context": 32,
+  "strata": [
+    {
+      "name": "sparse",
+      "worlds": [
+        0,
+        31
+      ],
+      "planned_statuses": {
+        "S": 4,
+        "R": 4,
+        "B": 2,
+        "U": 22
+      }
+    },
+    {
+      "name": "contradiction",
+      "worlds": [
+        32,
+        63
+      ],
+      "planned_statuses": {
+        "S": 5,
+        "R": 5,
+        "B": 12,
+        "U": 10
+      }
+    },
+    {
+      "name": "skewed",
+      "worlds": [
+        64,
+        95
+      ],
+      "planned_statuses": {
+        "S": 20,
+        "R": 4,
+        "B": 2,
+        "U": 6
+      }
+    },
+    {
+      "name": "balanced",
+      "worlds": [
+        96,
+        127
+      ],
+      "planned_statuses": {
+        "S": 8,
+        "R": 8,
+        "B": 8,
+        "U": 8
+      }
+    }
+  ],
+  "generator": "scripts/gen_multictx_v04.py",
+  "generator_sha256": "4aaa09ada45e79f7bc9e52c57d9da025e885931ae29eae6adda14fa2efe1e7b4",
+  "fixture": "multictx-v04-population.gr00",
+  "fixture_sha256": "20f83abae23cd97c54101f919a4539ebdc901cdbb8a1c299e5eac7be59a71cf5",
+  "fixture_lines": 40292,
+  "admissions_positive_or_negative": 13568,
+  "replay_attempts": 512,
+  "conflict_attempts": 512,
+  "planned_status_counts_by_stratum": {
+    "sparse": {
+      "U": 2816,
+      "R": 512,
+      "S": 512,
+      "B": 256
+    },
+    "contradiction": {
+      "B": 1536,
+      "U": 1280,
+      "S": 640,
+      "R": 640
+    },
+    "skewed": {
+      "R": 512,
+      "S": 2560,
+      "U": 768,
+      "B": 256
+    },
+    "balanced": {
+      "B": 1024,
+      "R": 1024,
+      "S": 1024,
+      "U": 1024
+    }
+  }
+}

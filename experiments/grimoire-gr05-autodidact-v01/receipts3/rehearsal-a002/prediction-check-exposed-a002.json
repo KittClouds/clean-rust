@@ -1,0 +1,343 @@
+{
+ "passed": 15,
+ "total": 16,
+ "predictions": {
+  "F1 every arm sound": {
+   "pass": true,
+   "detail": {
+    "arms_checked": 156
+   }
+  },
+  "F2 local comparator exact and renaming-invariant": {
+   "pass": true,
+   "detail": {
+    "calibration": {
+     "calibration_V5": [
+      2707,
+      2707
+     ],
+     "calibration_V6": [
+      2616,
+      2616
+     ]
+    },
+    "rename_rows": 3,
+    "size_differences": 0
+   }
+  },
+  "F3 resume equals uninterrupted replay": {
+   "pass": true,
+   "detail": {
+    "resume_tests": 15
+   }
+  },
+  "F4 main-denominator headroom (natural <= 0.05, gap-rich >= 0.04)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": 0.1111,
+    "V4/natural": 0.0319,
+    "V10/gaprich": 0.0583,
+    "V10/natural": 0.0083,
+    "V12/gaprich": 0.1167,
+    "V12/natural": 0.0167
+   }
+  },
+  "F5 resistant advantage over census >= 0.25": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": 2.981,
+    "V4/natural": 0.731,
+    "V10/gaprich": 3.281,
+    "V10/natural": 0.494,
+    "V12/gaprich": 3.269,
+    "V12/natural": 0.944
+   }
+  },
+  "F6 no advantage over equal-budget offline discovery (|main| <= 0.03, resistant lower bound <= 0.25)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": [
+     0.0,
+     [
+      -0.175,
+      -0.175
+     ]
+    ],
+    "V4/natural": [
+     0.0097,
+     [
+      -2.529,
+      2.554
+     ]
+    ],
+    "V10/gaprich": [
+     -0.0028,
+     [
+      -1.549,
+      1.786
+     ]
+    ],
+    "V10/natural": [
+     0.0028,
+     [
+      -0.921,
+      0.508
+     ]
+    ],
+    "V12/gaprich": [
+     0.0,
+     [
+      -0.159,
+      0.159
+     ]
+    ],
+    "V12/natural": [
+     0.0139,
+     [
+      -2.843,
+      3.193
+     ]
+    ]
+   }
+  },
+  "F7 inference-time local improver is at least as good (main <= 0.02, resistant <= 0)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": [
+     0.0083,
+     -0.831
+    ],
+    "V4/natural": [
+     -0.0708,
+     -3.081
+    ],
+    "V10/gaprich": [
+     -0.0056,
+     -0.269
+    ],
+    "V10/natural": [
+     -0.0556,
+     -3.056
+    ],
+    "V12/gaprich": [
+     -0.0083,
+     -0.506
+    ],
+    "V12/natural": [
+     -0.1083,
+     -2.831
+    ]
+   }
+  },
+  "F8 no second-generation acquisition by parent rewrites": {
+   "pass": true,
+   "detail": {
+    "max": 0
+   }
+  },
+  "F9 learned rewrites matter during acquisition under the budget (gap-rich: main >= 0.01, resistant >= 0.5)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": [
+     0.0556,
+     1.619
+    ],
+    "V10/gaprich": [
+     0.0125,
+     1.594
+    ],
+    "V12/gaprich": [
+     0.025,
+     1.219
+    ]
+   }
+  },
+  "F10 diagnostics ordering (no-census worse; whole-pair worse by >= 0.25 resistant; raw-pair not better)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": [
+     3.844,
+     1.137,
+     0.344
+    ],
+    "V4/natural": [
+     0.074,
+     0.606,
+     0.081
+    ],
+    "V10/gaprich": [
+     3.464,
+     0.731,
+     0.263
+    ],
+    "V10/natural": [
+     0.039,
+     0.394,
+     0.181
+    ],
+    "V12/gaprich": [
+     2.393,
+     0.769,
+     0.275
+    ],
+    "V12/natural": [
+     0.147,
+     0.562,
+     0.031
+    ]
+   }
+  },
+  "F11 history-specific capability (D >= 1.0, lower > 0.5) without advantage over generic offline (|mean| <= 0.5, interval contains 0)": {
+   "pass": false,
+   "detail": {
+    "V4": {
+     "D": [
+      2.958,
+      1.582,
+      4.335
+     ],
+     "D_vs_generic": [
+      0.225,
+      -1.999,
+      2.449
+     ]
+    },
+    "V10": {
+     "D": [
+      2.267,
+      0.149,
+      4.384
+     ],
+     "D_vs_generic": [
+      -0.167,
+      -6.52,
+      6.186
+     ]
+    },
+    "V12": {
+     "D": [
+      2.342,
+      -10.47,
+      15.154
+     ],
+     "D_vs_generic": [
+      -0.192,
+      -6.439,
+      6.055
+     ]
+    }
+   }
+  },
+  "F12 natural-history acquisition amortises against inference-time search within 50,000 targets (wall clock)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": null,
+    "V4/natural": 3580,
+    "V10/gaprich": 191455,
+    "V10/natural": 3817,
+    "V12/gaprich": null,
+    "V12/natural": 3544
+   }
+  },
+  "F13 experience does not degrade with horizon (resistant size at 480 <= at 120 in >= 90% of histories)": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": [
+     0.637,
+     1.0
+    ],
+    "V4/natural": [
+     0.544,
+     1.0
+    ],
+    "V10/gaprich": [
+     0.85,
+     1.0
+    ],
+    "V10/natural": [
+     0.344,
+     1.0
+    ],
+    "V12/gaprich": [
+     0.581,
+     1.0
+    ],
+    "V12/natural": [
+     0.712,
+     1.0
+    ]
+   }
+  },
+  "F14 exact overlap <= 0.01 and renaming overlap <= 0.05 (group means)": {
+   "pass": true,
+   "detail": {
+    "exact": 0.0088,
+    "renaming": 0.04
+   }
+  },
+  "F15 within caps (history <= 300 s, peak RSS <= 2 GB)": {
+   "pass": true,
+   "detail": {
+    "max_history_seconds": 30.88,
+    "peak_rss_mb": 354
+   }
+  },
+  "F16 the frozen experience-advantage claim is NOT supported in any group": {
+   "pass": true,
+   "detail": {
+    "V4/gaprich": {
+     "t95_lower_bounds": [
+      0.1111,
+      0.0083,
+      0.0
+     ],
+     "claim": false
+    },
+    "V4/natural": {
+     "t95_lower_bounds": [
+      0.0143,
+      -0.0885,
+      -0.0432
+     ],
+     "claim": false
+    },
+    "V10/gaprich": {
+     "t95_lower_bounds": [
+      0.023,
+      -0.0408,
+      -0.0381
+     ],
+     "claim": false
+    },
+    "V10/natural": {
+     "t95_lower_bounds": [
+      0.0083,
+      -0.0556,
+      -0.0325
+     ],
+     "claim": false
+    },
+    "V12/gaprich": {
+     "t95_lower_bounds": [
+      0.1167,
+      -0.0083,
+      0.0
+     ],
+     "claim": false
+    },
+    "V12/natural": {
+     "t95_lower_bounds": [
+      -0.1951,
+      -0.3201,
+      -0.1979
+     ],
+     "claim": false
+    }
+   }
+  }
+ },
+ "margins": {
+  "main": 0.05,
+  "resistant": 0.25
+ }
+}

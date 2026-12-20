@@ -1,0 +1,2713 @@
+{
+  "admission": {
+    "atr_frame_identity_test": {
+      "DE40_rows": 125091,
+      "US500_rows": 152755,
+      "distance_atr_identity_within_decimal_rounding_envelope": true,
+      "interpretation": "Arithmetic normalization verified; descriptive feature distribution invariance across instruments does not follow.",
+      "receipt": "ATR-FRAME-VERIFICATION.json",
+      "width_atr_identity_within_decimal_rounding_envelope": true
+    },
+    "candidate_pre_event_fields_classified": 85,
+    "pre_event_columns_admitted": 0,
+    "reason": "The actual local pre-Observe seam is visible but its file is untracked and not bound to the pinned OSV1 release/corpus. A008 may use these fields only after an exact producer/source binding plus invocation availability join is supplied. Outcome/event tables are categorically excluded.",
+    "unverified_lookahead_columns_admitted": 0
+  },
+  "classification_note": "Exactly one of the four requested classes is assigned per column. Class is semantics; pre_event_admitted is a separate firewall decision.",
+  "clock": {
+    "closed_bar_local_source": "iTime(symbol, master_timeframe, 1), which identifies the opening time of the last closed bar",
+    "conservative_snapshot_availability_candidate": "max(market_time, frozen_bar_time + 300) when timeframe is M5; only applicable after confirming the linked invocation is the same producer run",
+    "explicit_available_time_column_present": false,
+    "explicit_event_time_column_present": false,
+    "interface_timestamp_storage": "Int64_unix_seconds",
+    "interface_timezone": "MT5_SERVER_not_coerced_to_UTC",
+    "m5_logical_bar_completion": "bar_time + 300 seconds in the MT5 server coordinate; do not convert to UTC without the missing offset/DST map",
+    "market_time_local_source": "SymbolInfoTick(...).time; fallback TimeCurrent()",
+    "timezone_dst": "Not normalized; broker/server offset and historical DST transitions are not carried in the schema, so cross-source UTC conversion is unverified."
+  },
+  "contract": "NORTHSTAR_N05_CAUSAL_AVAILABILITY_CONTRACT_V1",
+  "disposition": "CLASSIFIED_WITH_SOURCE_PIN_LIMIT",
+  "schema_count": 10,
+  "schemas": {
+    "attempts": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episode_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "evidence_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "ordinal",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "is_retest",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "start",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "contact",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "break",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "accepted",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "end",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "direction",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "resolution_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "resolution",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "start_bar",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "contact_bar",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "end_bar",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "approach_start_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "contact_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "frozen_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "frozen_lower",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "frozen_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "frozen_upper",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_width_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "initial_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "approach_efficiency",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "penetration_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "penetration_node",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "inside_updates",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "inside_seconds",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "far_closes",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "max_above_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "max_below_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "rejection_excursion_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "nearest_above_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "nearest_below_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_up_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_down_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "family_mask",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "family_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "member_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "developing_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "frozen_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_revision",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "completion_status_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "completion_status",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "censor_reason_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "censor_reason",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_up_level_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_down_level_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_up_noise_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_down_noise_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "start_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "end_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "end_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "end_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "min_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "max_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_from_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_from_cog_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_width_sigma",
+        "pre_event_admitted": false
+      }
+    ],
+    "context": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episode_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frozen/context frame timestamp; does not itself prove when the linked decision could consume it.",
+        "class": "CONTEXT_FRAME",
+        "column": "frozen_at",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "producer_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "producer",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "producer_instance",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "local_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "family_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "family",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_kind",
+        "pre_event_admitted": false
+      }
+    ],
+    "episodes": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episode_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "start",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "end",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "first_direction",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "attempts",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "breaks",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "reclaims",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "retests",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "next_node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_up_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "corridor_down_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "node_width_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "family_mask",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "family_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "member_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "resolution_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "resolution",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "max_up_excursion_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "max_down_excursion_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "duration_bars",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "duration_seconds",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "completion_status_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "completion_status",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "censor_reason_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "censor_reason",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "regional_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "sigma_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "initial_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "initial_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "terminal_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "terminal_region",
+        "pre_event_admitted": false
+      }
+    ],
+    "events": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "event_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "event_sequence",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episode_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "related_node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "timestamp",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "bar_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "event_type_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "event_type",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "direction",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "penetration_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "bar_sequence",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_event_sequence",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "structure_snapshot_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "regional_basis_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "price_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "median_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "structural_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price_from_median_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price_from_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price_from_cog_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price_from_cog_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "cog_median_gap_sigma",
+        "pre_event_admitted": false
+      }
+    ],
+    "features": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "frozen_bar_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "has_cog",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_velocity_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "has_c3",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "c3_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "c3_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "c3_velocity_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "has_lattice",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "lattice_width_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "has_field",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "field_width_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "has_profile",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "poc_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "vah_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "val_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "poc_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "vah_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "val_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "spread_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "raw_level_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "noise_level_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "active_node_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "sigma_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "basis_changed",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "structure_snapshot_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "regional_basis_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "structure_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "population_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "population_count_delta",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "velocity_elapsed_bars",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "median_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "mean_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "structural_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "reference_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "price_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price_from_median_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price_from_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price_from_cog_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price_from_cog_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "cog_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_median_gap_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_median_gap_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_cog_velocity_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_cog_velocity_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_cog_velocity_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_median_velocity_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_median_velocity_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_median_velocity_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "regional_sigma_log_change_per_bar",
+        "pre_event_admitted": false
+      }
+    ],
+    "inputs": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "snapshot",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "market_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "symbol",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "timeframe",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "cluster_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "producer",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "producer_instance",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "local_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "family",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_kind",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "role",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "lower",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "upper",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "normalized_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "width_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "state",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "developing",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "frozen",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "touches",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "rejections",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "reclaims",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "acceptance_bars",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "mass",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "mass_share",
+        "pre_event_admitted": false
+      }
+    ],
+    "nodes": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "snapshot",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "market_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "symbol",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "timeframe",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "reference_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "evidence_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "existence_state",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "attempt_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "interaction_state",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "revision",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "cluster_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "node_role",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "lower",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "upper",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "width_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "member_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "family_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "family_mask",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "developing_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "frozen_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "oldest_source_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "newest_update_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Frame/time coordinate; availability must be linked to market_time and close boundary.",
+        "class": "CONTEXT_FRAME",
+        "column": "update_us",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "structural_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "median_distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "median_distance_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "cog_distance_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "width_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Candidate snapshot/input emitted at the oracle seam before Auction Observe in the local controller; not admitted until exact producer binding is restored and its invocation availability is joined.",
+        "class": "CAUSAL_PRE_EVENT_FEATURE",
+        "column": "contains_cog",
+        "pre_event_admitted": false
+      }
+    ],
+    "runs": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "record_type_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "record_type",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_status_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_status",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "build_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "controller_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "topology_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "auction_grammar_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "feature_schema_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "producer_bundle_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "preset_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "canonical_instrument",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "data_source_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "data_fingerprint",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_fingerprint_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run/window temporal frame, not a feature.",
+        "class": "CONTEXT_FRAME",
+        "column": "window_start",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run/window temporal frame, not a feature.",
+        "class": "CONTEXT_FRAME",
+        "column": "window_end",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "symbol",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "timeframe",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "digits",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "point",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "tick_size",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "account_server",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "account_company",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "tester",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "visual_mode",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run/window temporal frame, not a feature.",
+        "class": "CONTEXT_FRAME",
+        "column": "start",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run/window temporal frame, not a feature.",
+        "class": "CONTEXT_FRAME",
+        "column": "end",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "terminal_reason",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "config_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "config_text",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "terminal_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "event_sequence",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempts_started",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempts_resolved",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempts_censored",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episodes_started",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episodes_resolved",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episodes_censored",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "transits_started",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "transits_resolved",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "transits_censored",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "events_emitted",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "active_attempts",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "active_episodes",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "active_transits",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "balanced",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "receipt_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "event_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episode_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "context_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "feature_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "transit_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_violations",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "duplicate_primary_keys",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "orphan_foreign_keys",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invalid_required_values",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invalid_completion_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invalid_transit_nodes",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "missing_feature_rows",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "missing_context_attempts",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "enum_codes_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "row_balances_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "relational_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_complete",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_receipt_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "timestamp_encoding",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "timestamp_timezone",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "null_token",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "price_precision_rule",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Run manifest, configuration, contract validation, or aggregate receipt metadata.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "migration_rule",
+        "pre_event_admitted": false
+      }
+    ],
+    "structure_events": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "market_time",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "symbol",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "timeframe",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "event",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "related_node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "evidence_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "previous_state",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "current_state",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "reference_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "lower",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "upper",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "attempt_count",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "revision",
+        "pre_event_admitted": false
+      }
+    ],
+    "transits": [
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "dataset_schema",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_version",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "contract_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "research_generation",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "run_key",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "invocation_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "transit_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "attempt_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "episode_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "destination_node_id",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "direction",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "start",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "end",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "start_bar",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "end_bar",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "end_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "source_lower",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "source_upper",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "destination_lower",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "destination_upper",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "frozen_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "distance_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "path_length",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "path_efficiency",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "max_adverse_atr",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "completion_status_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "completion_status",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "censor_reason_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "censor_reason",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "resolution_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "resolution",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "duration_bars",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Timestamp or frame coordinate attached to an already emitted lifecycle/event record; not a decision-time availability field.",
+        "class": "CONTEXT_FRAME",
+        "column": "duration_seconds",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "regional_basis_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "structure_snapshot_hash",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "regional_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "sigma_valid",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "source_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "source_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "destination_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "destination_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "start_price_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_price_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Stable identity, schema, provenance, enum code, or integrity field; never a pre-event feature.",
+        "class": "IDENTIFIERS_AND_PROVENANCE",
+        "column": "end_price_region_code",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "end_price_region",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_median_price",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_structural_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "start_price_from_median_sigma",
+        "pre_event_admitted": false
+      },
+      {
+        "basis": "Emitted lifecycle, event, movement, censoring, resolution, or outcome table; post-event by table semantics.",
+        "class": "DELAYED_OUTCOME_OR_LABEL",
+        "column": "end_price_from_median_sigma",
+        "pre_event_admitted": false
+      }
+    ]
+  },
+  "source_evidence": {
+    "local_controller_git_status": "untracked in current checkout; not present at the pinned 9ced commit as MasterController.mqh",
+    "local_controller_lines": "245-250 market_time from tick.time or TimeCurrent; 432 last-closed iTime shift 1; 440-447 oracle Write precedes Auction Observe",
+    "local_controller_path": "C:\\code land\\northstar-singular-authority\\mt5-authority\\alpha-master-controller\\mql5\\Include\\AlphaMasterStructure\\MasterController.mqh",
+    "local_controller_sha256": "237ee3d3c8197ee19c9d2f65d746e9b0386030df438d29528ea5aa1935d5e0fd",
+    "normalization_sources": [
+      {
+        "claim": "MST_BuildNodes computes width_atr=width/atr and distance_atr=(price-reference_price)/atr",
+        "git_status": "?? mt5-authority/alpha-master-controller/mql5/Include/AlphaMasterStructure/MasterClusterer.mqh",
+        "line_citation": "284-390",
+        "path": "C:\\code land\\northstar-singular-authority\\mt5-authority\\alpha-master-controller\\mql5\\Include\\AlphaMasterStructure\\MasterClusterer.mqh",
+        "sha256": "b38d75b4d2ab53f1791f07f6a2e7f6b10b5868dc9cb9b4bbc1784acaca5375a4"
+      },
+      {
+        "claim": "serializes price, reference, ATR and bounds to symbol digits; normalized fields to 8 decimals",
+        "git_status": "?? mt5-authority/alpha-master-controller/mql5/Include/AlphaMasterStructure/MasterStructureDatasetRows.mqh",
+        "line_citation": "86-100",
+        "path": "C:\\code land\\northstar-singular-authority\\mt5-authority\\alpha-master-controller\\mql5\\Include\\AlphaMasterStructure\\MasterStructureDatasetRows.mqh",
+        "sha256": "bb5f4bca4f28328ea581559a2d5119b92be58d1d832e8be9646e66e5beb8878f"
+      }
+    ],
+    "phase10_5_type_contract": "phase10_5/output/type_contract.json lines 3-6: on-disk null token \\N; Int64_unix_seconds; MT5_SERVER_not_coerced_to_UTC",
+    "pinned_integration_note": "research/auction-parity/mql5/INTEGRATION.md specifies Write after causal context and before Observe, disabled by default; it is an integration instruction, not evidence the sealed RG2 corpus was produced by that call",
+    "pinned_osv1_commit": "9ced26cb3a7ae6aeefe6c1a2f63a493e28ceca48",
+    "pinned_release_contract": "research/market-objects/contracts/gate16_7_osv1_release.json states external MT5 source capsule absent and cold source regeneration NOT_EVALUABLE"
+  }
+}

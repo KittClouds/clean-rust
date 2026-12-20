@@ -1,0 +1,75 @@
+{
+  "all_pairs_reference_comparison": {
+    "edges_examined": 510708,
+    "mismatches": 0,
+    "pairs_checked": 1424,
+    "schema": "abyss.gf01.reference-receipt.v1",
+    "status": "pass"
+  },
+  "command": "scripts/run-gf01.ps1",
+  "external_rust_dependencies": 0,
+  "fixture_partition_control": "pass: object, source, relation, scope, and generation identities disjoint across populations",
+  "independent_exact_dyadic_check": {
+    "cases": [
+      {
+        "hex_digits": 538,
+        "match": true,
+        "name": "cancellation"
+      },
+      {
+        "hex_digits": 269,
+        "match": true,
+        "name": "subnormal"
+      },
+      {
+        "hex_digits": 1049,
+        "match": true,
+        "name": "maximum_finite_product"
+      },
+      {
+        "hex_digits": 538,
+        "match": true,
+        "name": "signed_mixed"
+      },
+      {
+        "hex_digits": 1,
+        "match": true,
+        "name": "zero"
+      }
+    ],
+    "cases_checked": 5,
+    "mismatches": 0,
+    "oracle": "Python fractions.Fraction.from_float exact rational arithmetic",
+    "scale_exponent": -2148,
+    "schema": "abyss.gf01.independent-dyadic-receipt.v1",
+    "status": "pass"
+  },
+  "locked_offline": true,
+  "qualification": "bounded synthetic implementation evidence only; scientific qualification remains HOLD",
+  "release_runner": "pass",
+  "schema": "abyss.gf01.execution-receipt.v1",
+  "strict_clippy": "pass",
+  "test_targets": {
+    "abyss-contract::unit": {
+      "failed": 0,
+      "passed": 5
+    },
+    "abyss-lab::binary_unit": {
+      "failed": 0,
+      "passed": 0
+    },
+    "abyss-lab::library_unit": {
+      "failed": 0,
+      "passed": 3
+    },
+    "abyss-reference::unit": {
+      "failed": 0,
+      "passed": 14
+    },
+    "doc_tests": {
+      "failed": 0,
+      "passed": 0
+    }
+  },
+  "total_unit_tests_passed": 22
+}

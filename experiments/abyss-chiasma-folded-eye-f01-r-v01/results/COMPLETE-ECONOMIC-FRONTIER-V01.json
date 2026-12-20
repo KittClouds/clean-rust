@@ -1,0 +1,81 @@
+{
+  "campaign": "abyss-chiasma-folded-eye-f01-r-v01",
+  "excluded_costs": [
+    "producer receipt admission",
+    "independent checker runtime",
+    "serialization and hashing",
+    "cold or file-backed reads",
+    "authentication",
+    "evidence delivery",
+    "permission and generation validation",
+    "persistent summary construction and invalidation"
+  ],
+  "interpretation": "These are observed kernel timings and logical operation counts. They do not establish complete acquisition or lifecycle savings.",
+  "measurement_scope": "warm resident Rust kernel; paired, counterbalanced 24 rounds over 48 frozen cases per population",
+  "populations": {
+    "DEV": {
+      "cached_accumulator_bytes": 72,
+      "direct_products_per_update_mean": 14,
+      "direct_update_ns_p50": 300,
+      "direct_update_ns_p95": 1200,
+      "incremental_products_per_update_mean": 9,
+      "incremental_update_ns_p50": 500,
+      "incremental_update_ns_p95": 1000,
+      "initial_exact_acquisition_ns_p50": 300,
+      "observations_per_arm": 1152,
+      "paired_rounds": 24,
+      "relative_p50": 1.6667,
+      "retained_source_bytes_per_row_mean": 112,
+      "rows": 48,
+      "scope": "warm resident Rust kernel only; parsing, producer admission, checker, storage, cold reads, authentication and end-to-end delivery excluded"
+    },
+    "SELECT": {
+      "cached_accumulator_bytes": 72,
+      "direct_products_per_update_mean": 20,
+      "direct_update_ns_p50": 900,
+      "direct_update_ns_p95": 1300,
+      "incremental_products_per_update_mean": 13,
+      "incremental_update_ns_p50": 900,
+      "incremental_update_ns_p95": 1400,
+      "initial_exact_acquisition_ns_p50": 1000,
+      "observations_per_arm": 1152,
+      "paired_rounds": 24,
+      "relative_p50": 1.0,
+      "retained_source_bytes_per_row_mean": 160,
+      "rows": 48,
+      "scope": "warm resident Rust kernel only; parsing, producer admission, checker, storage, cold reads, authentication and end-to-end delivery excluded"
+    },
+    "STRESS": {
+      "cached_accumulator_bytes": 72,
+      "direct_products_per_update_mean": 202,
+      "direct_update_ns_p50": 700,
+      "direct_update_ns_p95": 18600,
+      "incremental_products_per_update_mean": 12,
+      "incremental_update_ns_p50": 600,
+      "incremental_update_ns_p95": 1100,
+      "initial_exact_acquisition_ns_p50": 700,
+      "observations_per_arm": 1152,
+      "paired_rounds": 24,
+      "relative_p50": 0.8571,
+      "retained_source_bytes_per_row_mean": 1620,
+      "rows": 48,
+      "scope": "warm resident Rust kernel only; parsing, producer admission, checker, storage, cold reads, authentication and end-to-end delivery excluded"
+    }
+  },
+  "qualification": "HOLD",
+  "resource_usage": {
+    "ceiling_cpu_seconds": 3600,
+    "ceiling_wall_seconds": 7200,
+    "charged_cpu_seconds_including_opening_debit": 91.171,
+    "charged_wall_seconds_including_opening_debit": 339.913,
+    "g_disposition": "UNAVAILABLE__NO_G_WRITES",
+    "guarded_runs": 29,
+    "max_logical_processors": 2,
+    "max_sampled_process_rss_bytes": 19156992,
+    "remaining_cpu_seconds": 3508.829,
+    "remaining_wall_seconds": 6860.087,
+    "rss_ceiling_bytes": 2147483648,
+    "target_directory": "D:\\abyss-chiasma-folded-eye-f01-r-target"
+  },
+  "schema": "CHIASMA-F01R-COMPLETE-COST-FRONTIER-V01"
+}

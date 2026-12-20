@@ -1,6 +1,7 @@
 [workspace]
 members = [
     "crates/phoenix-api",
+    "crates/phoenix-analysis-bridge",
     "crates/phoenix-alex",
     "crates/phoenix-analytics",
     "crates/phoenix-automata",
@@ -10,11 +11,17 @@ members = [
     "crates/phoenix-event-identity-post",
     "crates/phoenix-chunker",
     "crates/phoenix-dynamic-ner",
+    "crates/phoenix-document-index",
+    "crates/phoenix-discovery-community",
+    "crates/phoenix-discovery-query",
+    "crates/phoenix-discovery-runtime",
+    "crates/phoenix-discovery-view",
     "crates/phoenix-evidence-graph",
     "crates/phoenix-embed",
     "crates/phoenix-er-post",
     "crates/phoenix-graph-post",
     "crates/phoenix-graph-rebuild",
+    "crates/phoenix-graph-research",
     "crates/phoenix-graph",
     "crates/phoenix-graph-kernel",
     "crates/phoenix-hyperbolic",
@@ -25,6 +32,7 @@ members = [
     "crates/phoenix-numerology",
     "crates/phoenix-om",
     "crates/phoenix-proposition",
+    "crates/phoenix-qps-experiment",
     "crates/phoenix-rel-post",
     "crates/phoenix-scope-analysis",
     "crates/phoenix-store-native-core",
@@ -46,6 +54,7 @@ default-members = [
     "crates/phoenix-graph-kernel",
     "crates/phoenix-graph-post",
     "crates/phoenix-graph-rebuild",
+    "crates/phoenix-graph-research",
     "crates/phoenix-hyperbolic",
     "crates/phoenix-ingest-overgraph",
     "crates/phoenix-memory-post",
@@ -66,6 +75,7 @@ license = "MIT"
 authors = ["KittClouds"]
 
 [workspace.dependencies]
+anyhow = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 itoa = "1.0"
@@ -83,6 +93,7 @@ rustling = { version = "0.8.0", default-features = false, features = ["parallel"
 zerocopy = { version = "0.7", features = ["derive"] }
 memchr = "2.7"
 memmap2 = "0.9"
+wide = "0.7.33"
 stop-words = "0.9"
 openrouter-rs = "0.4.7"
 compact_str = { version = "0.8", features = ["serde"] }
@@ -96,6 +107,8 @@ bstr = "1.11"
 arc-swap = "1.7"
 overgraph = "0.4.1"
 bm25_turbo = "0.2.0"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+blake3 = "1.8"
 
 [profile.release]
 opt-level = 3

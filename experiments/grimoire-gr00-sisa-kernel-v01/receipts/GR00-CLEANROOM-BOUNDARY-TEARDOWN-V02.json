@@ -1,0 +1,26 @@
+{
+  "schema": "grimoire.gr00.cleanroom.boundary-teardown.v02",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "reason": "No immediate sandbox execution is required. Owner direction section 6 asks to restore the temporary runtime grants without disturbing unrelated permissions.",
+  "procedure": "scripts/cleanroom-boundary/teardown-boundary.ps1",
+  "actions": [
+    "Removed the AppContainer profile SID's ACEs from the Python runtime directory (recursive), the packet folder (recursive) and the work folder (recursive). Only that SID was targeted, by icacls /remove:g.",
+    "Removed the probe files created by probe-boundary.ps1: the placeholder packet file and the probe target outside the repository.",
+    "Deleted the AppContainer profile GR00CleanroomK0Impl."
+  ],
+  "verification": {
+    "profile_delete_hresult": "0x00000000",
+    "remaining_ace_lines_for_profile_sid": {
+      "python_runtime_directory": 0,
+      "packet_folder": 0,
+      "work_folder": 0
+    }
+  },
+  "left_in_place": [
+    "The work folder and its probe outputs (negprobe.py, negprobe.out) under the sandbox root. They hold no credentials. The folder has no ACE for any AppContainer profile now."
+  ],
+  "not_changed": "No other principal's ACEs were touched. The repository was not modified by teardown. No registry or account changes were made.",
+  "reproduction": "To rebuild the boundary, run probe-boundary.ps1 (it recreates the profile and the scoped grants). Verify with its negative probes. Then run teardown-boundary.ps1 to restore."
+}

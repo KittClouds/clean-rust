@@ -1,0 +1,402 @@
+{
+  "territory": "T3_software_architecture_docs",
+  "written_before": "any native GENESIS run on B1 roots",
+  "needs": [
+    {
+      "need_id": "nodejs-event-loop-N1",
+      "root": "nodejs-event-loop",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "How do setImmediate and setTimeout differ?",
+      "evidence_quotes": [
+        "setImmediate() and setTimeout() are similar, but behave in different"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "In what ways do the two deferred-callback functions in Node.js behave differently?",
+        "Is setImmediate interchangeable with setTimeout, or not?"
+      ]
+    },
+    {
+      "need_id": "nodejs-event-loop-N2",
+      "root": "nodejs-event-loop",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "When does process.nextTick run relative to the event loop?",
+      "evidence_quotes": [
+        "callback after the rest of the user's code and before the event loop"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Where in the sequence is a next-tick callback executed compared with the loop?",
+        "Does a nextTick callback wait for the event loop to continue?"
+      ]
+    },
+    {
+      "need_id": "nodejs-event-loop-N3",
+      "root": "nodejs-event-loop",
+      "partition": "development",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Which event-loop phase runs setTimeout callbacks?",
+      "evidence_quotes": [
+        "timers : this phase executes callbacks scheduled by setTimeout()"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "During which loop stage are timer callbacks invoked?",
+        "What phase of the loop is responsible for scheduled timeouts?"
+      ]
+    },
+    {
+      "need_id": "nodejs-event-loop-N4",
+      "root": "nodejs-event-loop",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What is the default size of the libuv thread pool?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How many worker threads does the libuv pool start by default?",
+        "What is the number of threads in the background pool used by Node?"
+      ]
+    },
+    {
+      "need_id": "go-memory-model-N1",
+      "root": "go-memory-model",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "What guarantee do Go programs get when there are no data races?",
+      "evidence_quotes": [
+        "In the absence of data races, Go programs behave as if all the goroutines"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "If a Go program is free of racy accesses, how must its goroutines appear to run?",
+        "What does the memory model promise for race-free Go code?"
+      ]
+    },
+    {
+      "need_id": "go-memory-model-N2",
+      "root": "go-memory-model",
+      "partition": "development",
+      "category": "identity_ambiguity",
+      "origin": "natural",
+      "need": "Which standard-library packages provide atomic operations?",
+      "evidence_quotes": [
+        "and sync/atomic packages"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Where are the atomic primitives of Go located?",
+        "Which packages offer low-level atomic access in the language runtime library?"
+      ]
+    },
+    {
+      "need_id": "go-memory-model-N3",
+      "root": "go-memory-model",
+      "partition": "development",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "How can goroutines protect shared data from races?",
+      "evidence_quotes": [
+        "protect the data with channel operations or other synchronization primitives"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What mechanisms may be used to guard shared variables against concurrent access?",
+        "Which constructs do programmers use to prevent racy reads and writes?"
+      ]
+    },
+    {
+      "need_id": "go-memory-model-N4",
+      "root": "go-memory-model",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What default GOMAXPROCS value does the memory model specify?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How many operating-system threads does the runtime use by default according to this document?",
+        "Is a default processor count given in the Go memory model?"
+      ]
+    },
+    {
+      "need_id": "sqlite-atomiccommit-N1",
+      "root": "sqlite-atomiccommit",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "What kinds of failures must an atomic commit survive?",
+      "evidence_quotes": [
+        "operating system crash or power failure"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which events may interrupt a commit without corrupting the database?",
+        "Does the commit design tolerate a crash of the operating system?"
+      ]
+    },
+    {
+      "need_id": "sqlite-atomiccommit-N2",
+      "root": "sqlite-atomiccommit",
+      "partition": "development",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "What does SQLite assume about flush and fsync operations?",
+      "evidence_quotes": [
+        "SQLite assumes that the flush or fsync will not return until"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which guarantee does SQLite rely on from the flush primitive?",
+        "What is assumed when a disk sync call returns?"
+      ]
+    },
+    {
+      "need_id": "sqlite-atomiccommit-N3",
+      "root": "sqlite-atomiccommit",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What happens if a power failure interrupts a write?",
+      "evidence_quotes": [
+        "If a power failure occurs in the middle of a"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Describe the consequence of losing power partway through a transaction write.",
+        "How is an interrupted write handled after an outage?"
+      ]
+    },
+    {
+      "need_id": "sqlite-atomiccommit-N4",
+      "root": "sqlite-atomiccommit",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What is the maximum database file size SQLite supports?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How large may a single SQLite database file grow?",
+        "Is there a numeric ceiling on database size stated in this page?"
+      ]
+    },
+    {
+      "need_id": "sqlite-wal-N1",
+      "root": "sqlite-wal",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Do readers block writers in WAL mode?",
+      "evidence_quotes": [
+        "WAL provides more concurrency as readers do not block writers"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Under write-ahead logging, can a reader hold up a writer?",
+        "Is concurrency improved because reads never stall writes?"
+      ]
+    },
+    {
+      "need_id": "sqlite-wal-N2",
+      "root": "sqlite-wal",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What marks a transaction commit in the WAL file?",
+      "evidence_quotes": [
+        "A COMMIT occurs when a special record indicating a commit"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which record in the write-ahead log signals that a transaction is committed?",
+        "How does the log indicate a completed commit?"
+      ]
+    },
+    {
+      "need_id": "sqlite-wal-N3",
+      "root": "sqlite-wal",
+      "partition": "audit",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Which auxiliary files accompany the database in WAL mode?",
+      "evidence_quotes": [
+        "\" -shm \" shared memory file associated with each"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What side files does a WAL-mode database create next to itself?",
+        "Name the extra files used alongside the main database under write-ahead logging."
+      ]
+    },
+    {
+      "need_id": "sqlite-wal-N4",
+      "root": "sqlite-wal",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What is the maximum number of concurrent writers in WAL mode?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How many writers may operate at once under write-ahead logging?",
+        "Does the page specify a cap on simultaneous write transactions?"
+      ]
+    },
+    {
+      "need_id": "redis-persistence-N1",
+      "root": "redis-persistence",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "How does RDB persist data?",
+      "evidence_quotes": [
+        "RDB persistence performs point-in-time snapshots of your dataset at specified"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What does the snapshot-based persistence method do to the dataset?",
+        "Describe how RDB stores the keyspace on disk."
+      ]
+    },
+    {
+      "need_id": "redis-persistence-N2",
+      "root": "redis-persistence",
+      "partition": "audit",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Is RDB a good choice when data loss must be minimized?",
+      "evidence_quotes": [
+        "RDB is NOT good if you need to minimize the chance of data loss"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Should a system that cannot afford to lose writes rely on snapshots alone?",
+        "Does the page recommend snapshot persistence where loss must be minimal?"
+      ]
+    },
+    {
+      "need_id": "redis-persistence-N3",
+      "root": "redis-persistence",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What does the everysec fsync policy do?",
+      "evidence_quotes": [
+        "appendfsync everysec : fsync every second"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which durability setting syncs the append-only file once per second?",
+        "What is the behaviour of the one-second flush option for AOF?"
+      ]
+    },
+    {
+      "need_id": "redis-persistence-N4",
+      "root": "redis-persistence",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What is the default maxmemory eviction policy?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "Which key-eviction strategy applies when memory is full by default?",
+        "Is a default eviction setting described on this page?"
+      ]
+    },
+    {
+      "need_id": "git-gitformat-pack-N1",
+      "root": "git-gitformat-pack",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Over what data is the CRC32 checksum computed?",
+      "evidence_quotes": [
+        "CRC32 checksums are always computed over the entire packed object, including"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What byte range does the CRC32 value in the pack index cover?",
+        "Is the CRC32 taken only over the compressed data or over the whole packed entry?"
+      ]
+    },
+    {
+      "need_id": "git-gitformat-pack-N2",
+      "root": "git-gitformat-pack",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "Which pack index version does Git currently generate?",
+      "evidence_quotes": [
+        "generates version 2 only."
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is the newest index format version written by Git's own tools?",
+        "Which version number of the pack index does the current implementation produce?"
+      ]
+    },
+    {
+      "need_id": "git-gitformat-pack-N3",
+      "root": "git-gitformat-pack",
+      "partition": "audit",
+      "category": "identity_ambiguity",
+      "origin": "natural",
+      "need": "What magic number identifies a reverse index file?",
+      "evidence_quotes": [
+        "A 4-byte magic number 0x52494458 ( RIDX )"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which four-byte signature marks the RIDX format?",
+        "What header value begins a reverse-index file?"
+      ]
+    },
+    {
+      "need_id": "git-gitformat-pack-N4",
+      "root": "git-gitformat-pack",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What compression level should pack writers use?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "Which zlib effort setting is recommended when writing packs?",
+        "Does the format document prescribe a deflate level for object data?"
+      ]
+    }
+  ]
+}

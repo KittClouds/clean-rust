@@ -1,0 +1,53 @@
+{
+  "schema": "abyss.gf04.decoder-residual-atlas.v1",
+  "arbitrary_decoder_identity": "q dot x = q dot (B c) + q dot (x - B c)",
+  "orthogonality_required": false,
+  "interval_method": "outward binary64 product, sum, residual, and score intervals; compare exact score against GF-01 exact dyadic reference",
+  "controls": [
+    {
+      "name": "nonorthogonal scalar B=1/2",
+      "stored_basis": 0.5,
+      "stored_coefficient": 0.5,
+      "source": 1.0,
+      "query": 1.0,
+      "decoder_value": 0.25,
+      "residual": 0.75,
+      "exact_score": 1.0,
+      "interval_contains_exact": true
+    },
+    {
+      "name": "arbitrary two-row nonorthogonal decoder",
+      "stored_basis": [0.5, -1.25],
+      "stored_coefficient": [2.0],
+      "source": [1.0, -2.5],
+      "query": [3.0, 4.0],
+      "exact_score": -7.0,
+      "interval_contains_exact": true
+    },
+    {
+      "name": "orthogonal-shortcut counterexample from amendment",
+      "actual_error": 0.75,
+      "previous_bound": 0.5625,
+      "gram_correction": 0.1875,
+      "previous_bound_falsified": true
+    }
+  ],
+  "edge_controls": ["subnormal", "overflow refusal", "NaN refusal", "cancellation"],
+  "residual_population_atlas": {
+    "families": ["shared_center", "heterogeneous_residual"],
+    "group_sizes": [4, 8, 16],
+    "arms": 24,
+    "median_mean_absolute_residual_shared_center": 1.4004995,
+    "median_mean_absolute_residual_heterogeneous": 5.2514095,
+    "median_factor_to_raw_storage_ratio_both_families": 0.625,
+    "maximum_group8_residual_shared_center": 4,
+    "maximum_group8_residual_heterogeneous": 36,
+    "pairwise_metadata_constructed": false,
+    "exact_topk_mismatches": 0
+  },
+  "limitations": [
+    "finite decoder controls only; no real encoder or upstream projection was exercised",
+    "the source and residual arithmetic contract is the stored binary64 input, not an unobserved upstream mathematical vector",
+    "correlation threshold and full-lifecycle performance advantage remain unresolved"
+  ]
+}

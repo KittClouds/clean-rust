@@ -1,0 +1,25 @@
+DV-00A.3a Closeout Decision: Generalized Accessibility Supported (96.88% 1..=6), Downstream Admission Limited (AR-G4 Fail)
+[note_type=decision | author=antigravity | revision=1 | status=proposed | authority=working_note | tags=discovery-virus, dv-00a-3a, camp-iii-b1, accessibility-ridge, ar-g4-fail, provisional-partial-isolation, handoff]
+
+## Camp III-B.1 Closeout (`DV-00A.3a · The Accessibility Ridge`)
+
+**Run Key:** `research:run:discovery-virus-dv-00a-03a:dv-00a-03a-v01:a001` (`succeeded`, `proposed`, `metadata_only`, `37` verified artifacts)  
+**Parent Run:** `research:run:discovery-virus-dv-00a-02r:dv-00a-02r-v01:a002` (workspace untouched)  
+**Terminal Disposition:** **`GENERALIZED_ACCESSIBILITY_SUPPORTED__DOWNSTREAM_ADMISSION_LIMITED`** (`AR-G0..G3,G5..G9 PASS`; **`AR-G4 FAIL`**)
+
+### Key Measured Outcomes
+1. **Accessibility Breakthrough (`AR-G1 PASS`, `AR-G2 PASS`):**
+   - On prospects-frozen OOD `AR_FRESH` (`960` docs, `960` `1..=6` entities + `80` `>6` entities + `160` non-entities; `0` train/R5 leakage), frozen `P0` accesses `14.58%` (`140/960`). `DV-BF` (`BF5`) reaches `91.67%` (`880/960`); `P4_G1_SHAPE` reaches `88.54%` (`850/960`); complementary **`P6_UNION_B02`** (`BF5 + G1_SHAPE + P0`) reaches **`96.88%`** (`930/960` `1..=6`, **`89.42%`** overall, **`100%`** nested `AR06`, **`81.25%`** lowercase, **`0`** `P0` candidates lost).
+   - On `R5_EXPOSED`, entity-only `P0 = 40.00%` (`128/320`; `192` misses: `112` ABSENT_ANCHOR, `64` START_MISSING, `16` END_MISSING); `P6_UNION` reaches **`100.00%` (`320/320`)**.
+2. **Full-Path Computational Economy (`AR-G6 PASS`, `PROVISIONAL_PARTIAL_ISOLATION`):**
+   - `P6_UNION_B02` on `W1_shortrun` (`159,398 B`, `26,179` toks, `14,172` cands): **`p50 = 42.6601 ms`**, **`p95 = 46.0014 ms`**, `max = 47.4000 ms`, `29,631` allocs (`9.27 MB` transient, `24.72 MB` peak WS), `100%` deterministic across `90/90` randomized runs (`3x5x30` child procs; `33` CPU windows: `26.83%` median, `56.25%` max).
+   - Prefix sums `bf5_prefix_sensing_ms = 6.7135 ms` vs `naive_rescan = 0.2611 ms` (`AR-H09 PARTIALLY_SUPPORTED`); `P6_B03` (`81.47 ms`) and stress suites `W6..W10` (`53.36..130.08 ms`) exceed `50 ms`, quantifying where future `A5` selectivity / fused `psi` applies.
+3. **Factorial & Downstream Gate (`AR-G7 PASS`, `AR-G4 FAIL`):**
+   - Feeding `P6_UNION` into frozen `A3_LOGISTIC` lifts `AR_FRESH` `eF1` `4.3x` (`T00 = 0.1026 -> T01 = 0.4444`; `T11_RAW050 = 0.5053`), keeping `neFA = 0` (`160/160` NEs rejected).
+   - **`AR-G4 FAIL`**: `Split::Calibration` `tau_exist = 0.80` (`T11_CAL`) achieves **`100.00%` precision** (`0` FPs) yet drops **`novel_recall = 18.00%`** (`710` accessible entities rejected; `P(D|A) = 0.2366`), while `P(T|D,A)` collapses to `18.75%–20.42%` (`0%` downstream lowercase/nested recall). Directly motivates **Camp III-B.2 (`DV-00A.3b`)**.
+4. **Preserved Empirical Falsifications:**
+   - **`P4_G2_ASSOCIATION`** (`4.17%`, `43,724 B`, `949` collisions) trails **`G_SHAM`** (`8.33%`) (`AR-H10 FALSIFIED`).
+   - **`P5` boundary repair** recovers `0` exact entities while adding `68` false alts (`AR-H04 NOT_SUPPORTED`).
+   - **`AR09 >6` tokens**: `0/80` recovered by any bounded `1..=6` proposer (`80/80` only by exhaustive `1..=10` diag).
+
+**Build & Verification:** `cargo clippy` (`0` warnings), `cargo test --release` (`34/34` pass), `20/20` negative controls pass (`all_20_pass: true`), `firewall_pass: true`, deterministic BF5 replay match (`81a0ed90...`), graph consistency verified (`consistent: true`). Stopped cleanly before `DV-00A.3b` / `A5`.

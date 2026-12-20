@@ -1,0 +1,19 @@
+# Independently constructed example, not a Kammi development or terminal fixture.
+FIXTURE demo
+ENTITY Alice
+ENTITY Key
+PREDICATE OWNS 1 owner:entity property:entity
+DOMAIN a People entity complete Alice Key
+DOMAIN b People entity complete Alice Key
+PUBLISH
+ASSERT a (rel OWNS@1 (owner (ref Alice)) (property (ref Key)))
+ASK prior a @1 (rel OWNS@1 (owner (ref Alice)) (property (ref Key)))
+ADMIT a pos positive (rel OWNS@1 (owner (ref Alice)) (property (ref Key))) assertion:A1
+ADMIT a neg negative (rel OWNS@1 (owner (ref Alice)) (property (ref Key))) owner:example
+ASK contradiction a @1 (rel OWNS@1 (owner (ref Alice)) (property (ref Key)))
+ASK isolated b @1 (rel OWNS@1 (owner (ref Alice)) (property (ref Key)))
+FIND candidates a @1 (find $x People (rel OWNS@1 (owner $x) (property (ref Key))))
+ASK budget a @1 budget=0 true
+STATE a
+FIXTURE fresh
+ASK fresh q @0 true

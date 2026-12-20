@@ -1,0 +1,80 @@
+{
+  "identity": "SSA-D05-BINDING-LESSON-v01",
+  "status": "FROZEN_DEVELOPMENT_DIAGNOSTIC",
+  "question": "Does balanced active/passive and argument-reversal teaching improve joint typed-role binding on frozen LFM2.5 features, relative to a matched active-only joint-pair readout?",
+  "scope": "Small synthetic TRUSTS-only readout diagnostic. No SSA-02 qualification or protected evaluation material.",
+  "predecessors": {
+    "D02_identity": "SSA-D02-WEIGHING-PROPOSITION-v04",
+    "D04_identity": "SSA-D04-ROLE-ACCESSIBILITY-v03",
+    "D03_final_receipt_sha256": "0228ce95af5dac83d6aa7d820d80ff50b878324b8dca3323241a114a3d144396",
+    "D04_final_receipt_sha256": "5a4f0e901d0b70fb0c673eecf36ff7a31b293d66e1bf1052fc55328f2b480164",
+    "D04_results_sha256": "67967da8897162280e3010cf9662a9df4ed99d6a8c59077b48b6a8b588bdbfb3",
+    "D04_predictions_sha256": "b08a2162a85125f7722587ae429817fef18ab4575310a11258145fb2f32cd44f",
+    "D02_final_receipt_sha256": "e3a6f1c1e5afea84b6abab284abfb2f4a557f254421069b114715a80c11591ee",
+    "D02_frozen_features_sha256": "d885fd61d492123078dce15a537d3f98edffa127e39afb009d5a25b5bd001f5e",
+    "frozen_encoder_revision": "0b649ad0c684378b03d4d8304f7577a662ab89bc",
+    "frozen_encoder_weights_sha256": "e2365f4805d311697d46c9aa326e50862466dab0b62c94b67c22b61aa779e45d"
+  },
+  "training": {
+    "source": "D02 TRAIN_FIT TRUSTS only, excluding D02's preselected TRUSTS template holdout; source examples are selected by executable graph contract: a single TRUSTS content with a root ASSERT operator, operator_time=PRESENT, proposition_time=PRESENT, and no nested operator.",
+    "expected_support": {
+      "broad_D02_eligible_rows_after_template_holdout": 22,
+      "strict_direct_positive_rows": 8,
+      "source_families": 6,
+      "family_disjoint_D02_TRAIN_VAL_TRUSTS_rows": 18,
+      "TRAIN_VAL_source_families": 3
+    },
+    "augmentation": "All training text is generated from the selected D02 TRAIN_FIT relation arguments. Control receives canonical active original and reversed assertions twice each (four presentations per source row). Binding lesson receives canonical active original, active reversed, nominal-passive original ('Trust in B is held by A.'), and nominal-passive reversed; thus both arms have the same four presentations, two labels per direction, optimizer steps, source families, names, and initialization seeds.",
+    "control": "Joint ordered-pair scorer, active-only balanced argument directions; no passive examples.",
+    "binding_lesson": "Same scorer and training budget; balanced active/passive and role-reversal examples.",
+    "seeds": [101, 211],
+    "fixed_random_projection": {
+      "dimension": 128,
+      "context_seed": 140245,
+      "entity_seed": 140261,
+      "feature_order": ["context", "agent", "recipient", "agent_times_recipient", "agent_minus_recipient"],
+      "feature_width": 640
+    },
+    "readout": "One scalar affine score per ordered candidate pair; two-way softmax within each example. Frozen encoder and deterministic projections; only this 641-parameter readout is trained.",
+    "optimizer": "Adam, learning_rate=0.02, weight_decay=0.0001, full-batch over the 32 presentations, 64 maximum epochs, deterministic CPU, checkpoint every 4 epochs.",
+    "checkpoint_selection": "For each arm/seed, select the earliest checkpoint with the best exact ordered-pair accuracy on all 18 family-disjoint D02 TRAIN_VAL TRUSTS content examples. TRAIN_VAL includes varied assertion operators and is used only for this predeclared selection; no D05 panel result is used to select dose, epoch, or procedure.",
+    "matched_budget": "Both arms use identical parameter count, initialization per seed, optimizer, updates, examples per source row, total presentations, projection, and checkpoint schedule. The only planned difference is whether half of the four presentations use the passive construction."
+  },
+  "evaluation_panel": {
+    "kind": "locally authored, deterministic synthetic development panel; semantic frame equivalences are stipulated by this protocol and not independently adjudicated",
+    "relation": "TRUSTS",
+    "construction_families": 4,
+    "fresh_name_pairs": 8,
+    "cells_per_square": 4,
+    "sentences": 128,
+    "commuting_squares": 32,
+    "primary_endpoint": "Complete square exactness: all active/passive by original/reversed cases map to the stipulated ordered TRUSTS arguments.",
+    "secondary_endpoints": ["typed row exactness", "both roles exact", "active/passive equivalence", "role-reversal pair exactness", "per-frame results", "first/last mention controls"],
+    "frames_fixed": [
+      {"family": "entrust_task", "active": "{agent} entrusts the task to {recipient}.", "passive": "The task is entrusted to {recipient} by {agent}."},
+      {"family": "benefit_doubt", "active": "{agent} gives {recipient} the benefit of the doubt.", "passive": "{recipient} is given the benefit of the doubt by {agent}."},
+      {"family": "take_at_word", "active": "{agent} takes {recipient} at their word.", "passive": "{recipient} is taken at their word by {agent}."},
+      {"family": "lean_support", "active": "{agent} leans on {recipient} for support.", "passive": "{recipient} is leaned on for support by {agent}."}
+    ],
+    "names_fixed": [
+      ["Namar", "Virel"], ["Odrin", "Phaela"], ["Quorin", "Rethis"], ["Soryn", "Tavika"],
+      ["Uldren", "Vesk"], ["Wexali", "Yorven"], ["Zandria", "Bront"], ["Clyra", "Dovek"]
+    ],
+    "construction_disjointness": "Exact anonymized panel templates and all names must be disjoint from the complete D02 corpus, D03 panel, and D04 panel. This is a finite synthetic disjointness check, not a claim of broad linguistic novelty.",
+    "input_contract": "Two public agent entities in fixed candidate order; row IDs are opaque and contain no family, direction, or target labels. Targets and square grouping are stored separately."
+  },
+  "controls": {
+    "first_mention": "Assign agent to the first name mentioned and recipient to the second.",
+    "last_mention": "Assign agent to the last name mentioned and recipient to the first.",
+    "original_heads": "R1/R2 remain untouched; no operational promotion is allowed. D04 metrics are historical context only."
+  },
+  "prohibitions": [
+    "No backbone or historical SSA-head updates, no LoRA, new backbone, TP, R-GCN, architecture search, or threshold tuning.",
+    "No D04 cases used for fitting or model/procedure selection.",
+    "No SSA-02 qualification inputs, references, predictions, grants, or evaluators.",
+    "No protected evaluation access.",
+    "No inference-derived labels; training targets come only from D02 TRAIN_FIT executable references; D05 targets are generated from this frozen synthetic panel specification.",
+    "No model predictions may change the panel, targets, scoring, or checkpoint selection rule."
+  ],
+  "interpretation_boundary": "A positive result demonstrates a small readout's transfer on this authored synthetic panel under the stated frozen encoder and teaching contrast; it does not establish natural-language generalization, end-to-end semantic acquisition, or causal use by an existing SSA head. A null result does not establish absence of information from the backbone."
+}

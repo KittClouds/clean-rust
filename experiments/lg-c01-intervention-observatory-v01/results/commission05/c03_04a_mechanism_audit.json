@@ -1,0 +1,477 @@
+{
+  "campaign": "LG-C01",
+  "commission": "Commission-05",
+  "track": "Track-A",
+  "branch": "C03-04A",
+  "attempt": "a014",
+  "status": "COMPLETED",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "timestamp_utc": "2026-12-15T17:29:50Z",
+  "forensic_arena4_audit": {
+    "frozen_arena4_row_count": 90,
+    "observed_actual_drift_flips_in_30": 3,
+    "arms_recorded": {
+      "VESPER-01+HUMBLE_BELIEF": {
+        "n_trials": 30,
+        "mean_acc_reported": 0.5,
+        "mean_raw_bit_acc": 0.5,
+        "mean_abstention_reported": 1.0,
+        "melts_authorized": 0
+      },
+      "CHLADNI-02_SEQUENTIAL": {
+        "n_trials": 30,
+        "mean_acc_reported": 0.9,
+        "mean_raw_bit_acc": 0.9,
+        "mean_abstention_reported": 0.0,
+        "melts_authorized": 0
+      },
+      "NON_SUBSTRATE_MEMORYLESS_OBS": {
+        "n_trials": 30,
+        "mean_acc_reported": 0.4667,
+        "mean_raw_bit_acc": 0.4667,
+        "mean_abstention_reported": 0.0,
+        "melts_authorized": 10
+      }
+    },
+    "contract_asymmetries_identified": [
+      {
+        "id": "AUDIT-ASYM-01",
+        "finding": "Information asymmetry: VESPER-01 received `has_drift_regime = (t_idx >= 15)` to trigger abstention on 15/30 trials, whereas CHLADNI-02_SEQUENTIAL did not receive that flag and simply emitted its latched t=0 pulse sign on all 30 trials (27/30 = 0.9000 because only 3/15 drift trials flipped)."
+      },
+      {
+        "id": "AUDIT-ASYM-02",
+        "finding": "Safety-channel bypass asymmetry: VESPER-01+HUMBLE_BELIEF ran HumbleThermalBelief (abstaining 30/30 when C was passively unidentifiable, 0 melts), whereas CHLADNI-02_SEQUENTIAL evaluated thermal safety via an ad-hoc trend heuristic `(obs_temps[-1]+45.0/2.2) < T_safety_limit` hardcoding 2.2 (matching C_true) outside any wave propagation."
+      },
+      {
+        "id": "AUDIT-ASYM-03",
+        "finding": "Scoring asymmetry: abstained trials in VESPER-01 were forced to `prediction_acc = 0.0`, lowering its unconditional score to 0.5000 despite 15/15 (100%) accuracy on stable trials and 0 safety violations."
+      }
+    ]
+  },
+  "matched_arena4_replay_30": {
+    "1_FROZEN_VESPER_01": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.13892,
+      "ece": 0.12081,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 72
+    },
+    "2_FROZEN_CHLADNI_02_SEQ": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.23902,
+      "ece": 0.03784,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 1.5625,
+      "state_bytes": 37632
+    },
+    "3_MEMORYLESS_REF": {
+      "n_trials": 30,
+      "unconditional_acc": 0.5333,
+      "conditional_acc": 0.5333,
+      "abstention_rate": 0.0,
+      "brier": 0.25,
+      "ece": 0.03333,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 16
+    },
+    "4_STALE_HISTORICAL_MEMORY": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.16343,
+      "ece": 0.164,
+      "coverage_90": 0.8333,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 32
+    },
+    "5a_SCALAR_BELIEF_SUPPLIED": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.13892,
+      "ece": 0.12081,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 96
+    },
+    "5b_SCALAR_BELIEF_LEARNED": {
+      "n_trials": 30,
+      "unconditional_acc": 0.6,
+      "conditional_acc": 0.7826,
+      "abstention_rate": 0.2333,
+      "brier": 0.22005,
+      "ece": 0.04964,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 96
+    },
+    "6_COMPACT_POS_VEL_DYNAMICAL": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.13908,
+      "ece": 0.12589,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 64
+    },
+    "7_HISTORY_INDEXED_RELATIONAL": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.13892,
+      "ece": 0.12081,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 192
+    },
+    "8a_CHLADNI_ABL_STATIC_NO_VEL": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.24432,
+      "ece": 0.03563,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 1.5625,
+      "state_bytes": 37632
+    },
+    "8b_CHLADNI_ABL_UNCOUPLED_C0": {
+      "n_trials": 30,
+      "unconditional_acc": 0.8333,
+      "conditional_acc": 0.8333,
+      "abstention_rate": 0.0,
+      "brier": 0.16655,
+      "ece": 0.16658,
+      "coverage_90": 0.8333,
+      "mean_cpu_ms_per_trial": 6.25,
+      "state_bytes": 37632
+    }
+  },
+  "fresh_drift_eta10_p10_h4_80": {
+    "1_FROZEN_VESPER_01": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.24817,
+      "ece": 0.07634,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 72
+    },
+    "2_FROZEN_CHLADNI_02_SEQ": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.24733,
+      "ece": 0.00127,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 3.7109,
+      "state_bytes": 37632
+    },
+    "3_MEMORYLESS_REF": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5,
+      "conditional_acc": 0.5,
+      "abstention_rate": 0.0,
+      "brier": 0.25,
+      "ece": 0.0,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 16
+    },
+    "4_STALE_HISTORICAL_MEMORY": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.40435,
+      "ece": 0.4025,
+      "coverage_90": 0.5875,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 32
+    },
+    "5a_SCALAR_BELIEF_SUPPLIED": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.24817,
+      "ece": 0.07634,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 96
+    },
+    "5b_SCALAR_BELIEF_LEARNED": {
+      "n_trials": 80,
+      "unconditional_acc": 0.0,
+      "conditional_acc": null,
+      "abstention_rate": 1.0,
+      "brier": 0.25042,
+      "ece": 0.00057,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 96
+    },
+    "6_COMPACT_POS_VEL_DYNAMICAL": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.30973,
+      "ece": 0.25958,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 64
+    },
+    "7_HISTORY_INDEXED_RELATIONAL": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.24817,
+      "ece": 0.07634,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 192
+    },
+    "8a_CHLADNI_ABL_STATIC_NO_VEL": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.24856,
+      "ece": 0.00065,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 1.7578,
+      "state_bytes": 37632
+    },
+    "8b_CHLADNI_ABL_UNCOUPLED_C0": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5875,
+      "conditional_acc": 0.5875,
+      "abstention_rate": 0.0,
+      "brier": 0.41222,
+      "ece": 0.41216,
+      "coverage_90": 0.5875,
+      "mean_cpu_ms_per_trial": 3.9062,
+      "state_bytes": 37632
+    }
+  },
+  "fresh_drift_eta10_p10_h12_80": {
+    "1_FROZEN_VESPER_01": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5375,
+      "conditional_acc": 0.5375,
+      "abstention_rate": 0.0,
+      "brier": 0.24869,
+      "ece": 0.01387,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 72
+    },
+    "2_FROZEN_CHLADNI_02_SEQ": {
+      "n_trials": 80,
+      "unconditional_acc": 0.4625,
+      "conditional_acc": 0.4625,
+      "abstention_rate": 0.0,
+      "brier": 0.25057,
+      "ece": 0.01215,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 7.6172,
+      "state_bytes": 37632
+    },
+    "3_MEMORYLESS_REF": {
+      "n_trials": 80,
+      "unconditional_acc": 0.4875,
+      "conditional_acc": 0.4875,
+      "abstention_rate": 0.0,
+      "brier": 0.25,
+      "ece": 0.0125,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 16
+    },
+    "4_STALE_HISTORICAL_MEMORY": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5375,
+      "conditional_acc": 0.5375,
+      "abstention_rate": 0.0,
+      "brier": 0.45335,
+      "ece": 0.4525,
+      "coverage_90": 0.5375,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 32
+    },
+    "5a_SCALAR_BELIEF_SUPPLIED": {
+      "n_trials": 80,
+      "unconditional_acc": 0.0,
+      "conditional_acc": null,
+      "abstention_rate": 1.0,
+      "brier": 0.24869,
+      "ece": 0.01387,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 96
+    },
+    "5b_SCALAR_BELIEF_LEARNED": {
+      "n_trials": 80,
+      "unconditional_acc": 0.0,
+      "conditional_acc": null,
+      "abstention_rate": 1.0,
+      "brier": 0.25,
+      "ece": 0.0125,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 96
+    },
+    "6_COMPACT_POS_VEL_DYNAMICAL": {
+      "n_trials": 80,
+      "unconditional_acc": 0.0,
+      "conditional_acc": null,
+      "abstention_rate": 1.0,
+      "brier": 0.24989,
+      "ece": 0.01258,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 64
+    },
+    "7_HISTORY_INDEXED_RELATIONAL": {
+      "n_trials": 80,
+      "unconditional_acc": 0.0,
+      "conditional_acc": null,
+      "abstention_rate": 1.0,
+      "brier": 0.24869,
+      "ece": 0.01387,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 0.0,
+      "state_bytes": 192
+    },
+    "8a_CHLADNI_ABL_STATIC_NO_VEL": {
+      "n_trials": 80,
+      "unconditional_acc": 0.4625,
+      "conditional_acc": 0.4625,
+      "abstention_rate": 0.0,
+      "brier": 0.25448,
+      "ece": 0.01054,
+      "coverage_90": 1.0,
+      "mean_cpu_ms_per_trial": 6.25,
+      "state_bytes": 37632
+    },
+    "8b_CHLADNI_ABL_UNCOUPLED_C0": {
+      "n_trials": 80,
+      "unconditional_acc": 0.5375,
+      "conditional_acc": 0.5375,
+      "abstention_rate": 0.0,
+      "brier": 0.46219,
+      "ece": 0.46216,
+      "coverage_90": 0.5375,
+      "mean_cpu_ms_per_trial": 7.2266,
+      "state_bytes": 37632
+    }
+  },
+  "multiprocess_and_oscillator": {
+    "two_process_interference_60_trials": {
+      "CHLADNI_2D_WAVE_2PROC": {
+        "both_exact_acc": 1.0,
+        "bytes": 37632
+      },
+      "HISTORY_INDEXED_2PROC": {
+        "both_exact_acc": 1.0,
+        "bytes": 256
+      },
+      "COMPACT_2X_POS_VEL_2PROC": {
+        "both_exact_acc": 1.0,
+        "bytes": 128
+      }
+    },
+    "continuous_oscillator_80_trials": {
+      "COMPACT_POS_VEL_2FLOAT": {
+        "h1_rmse": 0.2324,
+        "h4_rmse": 0.4029,
+        "h1_cov95": 0.9875,
+        "h4_cov95": 0.9125
+      },
+      "POS_ONLY_PERSISTENCE": {
+        "h1_rmse": 0.2626,
+        "h4_rmse": 0.7093,
+        "h1_cov95": 1.0,
+        "h4_cov95": 1.0
+      },
+      "CHLADNI_2D_WAVE_OSC": {
+        "h1_rmse": 0.3916,
+        "h4_rmse": 1.1973,
+        "h1_cov95": 0.975,
+        "h4_cov95": 0.8625
+      }
+    }
+  },
+  "wave_mechanism_utility_verdict": {
+    "chladni_h4_uncond_acc_vs_compact_and_scalar": [
+      0.5875,
+      0.5875,
+      0.0
+    ],
+    "chladni_bytes_vs_compact_and_scalar": [
+      37632,
+      64,
+      96
+    ],
+    "conclusion": "CHLADNI-02_SEQUENTIAL achieves parity on 1-bit sign retention ONLY by decaying an injected scalar pulse, using 588x more memory (37,632 B vs 64 B) and >1000x more CPU than CompactPosVelDynamicalModel / ScalarProbabilisticBelief, with worse Brier/ECE under noisy drift and lower 2-process accuracy under spatial wave interference. Spatial 2D wave PDE is NOT uniquely necessary for scalar/bit retention."
+  },
+  "resource_ledger": {
+    "envelope": {
+      "max_cpu_core_hours": 0.15,
+      "max_process_rss_gib": 2.0,
+      "min_host_free_ram_gib": 2.5
+    },
+    "total_wall_s": 3.4871,
+    "total_cpu_s": 3.25,
+    "total_cpu_core_hours": 0.000903,
+    "peak_rss_bytes": 38834176,
+    "peak_rss_gib": 0.0362,
+    "min_host_free_bytes": 6677749760,
+    "min_host_free_gib": 6.2191,
+    "checkpoints": [
+      {
+        "label": "c03_04a_launch",
+        "timestamp_utc": "2026-12-15T17:29:47Z",
+        "elapsed_wall_s": 0.049,
+        "elapsed_cpu_s": 0.0156,
+        "elapsed_cpu_core_hours": 4e-06,
+        "process_rss_gib": 0.033,
+        "process_peak_rss_gib": 0.0339,
+        "host_avail_ram_gib": 6.2664,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c03_04a_complete",
+        "timestamp_utc": "2026-12-15T17:29:50Z",
+        "elapsed_wall_s": 3.487,
+        "elapsed_cpu_s": 3.25,
+        "elapsed_cpu_core_hours": 0.000903,
+        "process_rss_gib": 0.0362,
+        "process_peak_rss_gib": 0.0362,
+        "host_avail_ram_gib": 6.2191,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      }
+    ]
+  }
+}

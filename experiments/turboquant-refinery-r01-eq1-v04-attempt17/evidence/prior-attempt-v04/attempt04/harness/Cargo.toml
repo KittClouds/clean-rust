@@ -1,0 +1,40 @@
+[package]
+name = "turboquant-r01-eq1-harness"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[features]
+default = []
+alloc-census = []
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+bytemuck = "1.23"
+phoenix-turboquant = { package = "phoenix-turboquant-reference", path = "../reference/compiled-incumbent" }
+phoenix-turboquant-candidate = { path = "../candidate/phoenix-turboquant-candidate" }
+rayon = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.20"
+
+[[bin]]
+name = "eq1-runner"
+path = "src/bin/eq1-runner.rs"
+
+[[bin]]
+name = "eq1-alloc"
+path = "src/bin/eq1-alloc.rs"
+required-features = ["alloc-census"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 0
+incremental = false
+
+[workspace]

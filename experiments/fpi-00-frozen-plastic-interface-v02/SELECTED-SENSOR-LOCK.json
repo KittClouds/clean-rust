@@ -1,0 +1,62 @@
+{
+  "schema": "kammi.fpi00.selected_sensor_lock.v1",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "stage": "0A.2_FROZEN_OBSERVATION_READINESS",
+  "lock_status": "PROVISIONAL_PARTIAL_LOCK_ROLE_BINDING_UNRESOLVED",
+  "qualification_status": "HOLD",
+  "selected_surface": {
+    "id": "Sensor_L14Q_L15Q",
+    "formula": "[mean(H^{(L14_conv)}_{query_span}) ; mean(H^{(L15_global)}_{query_span})]",
+    "dim": 4096,
+    "hooks": {
+      "L14_conv": "model.layers[13] (1-based 14, conv)",
+      "L15_global": "model.layers[14] (1-based 15, full_attention)"
+    },
+    "exported_dtype": "float32"
+  },
+  "selection_evidence_dev_tune": {
+    "mean_identifiable_lin_ba": 0.8552,
+    "beat_constituents": {
+      "Sensor_L14Q": 0.8220,
+      "Sensor_L15Q": 0.8299
+    },
+    "beat_matched_width_controls": {
+      "Control_L14Q_L14Q": 0.8220,
+      "Control_L15Q_L15Q": 0.8299
+    },
+    "gate_ok": true
+  },
+  "confirmation_once_dev_sensor_test": {
+    "retired_after_single_eval": true,
+    "confirm_gates_ok": false,
+    "passed_axes": {
+      "nc06_query_only_lin_ba": 0.333333,
+      "nc06_query_only_mlp_ba": 0.333333,
+      "observed_presence_lin_ba": 1.0,
+      "observed_value_lin_ba": 0.930556,
+      "observed_value_or_noobs_lin_ba": 0.94375,
+      "relation_role_lin_ba": 1.0,
+      "same_context_lin_ba": 0.7675,
+      "same_entity_lin_ba": 0.6875,
+      "same_address_key_lin_ba": 0.781667
+    },
+    "failed_axis": {
+      "roleswap_binding_lin_ba": 0.5,
+      "ci95": [0.416667, 0.583333],
+      "min_gate": 0.6,
+      "root_cause": "Cross-template zero-shot breakdown on unseen slash-delimited Template 3 (Record {ctx}/{ent}:) when pooling query-span tokens alone."
+    }
+  },
+  "diagnostic_reserve_surfaces": [
+    {
+      "id": "Sensor_M_final",
+      "dim": 2048,
+      "note": "Strongest single surface on literal observed_value (1.0000) and same_entity (0.8183), but blind to syntactic role swaps (0.3542) due to unordered mean pooling."
+    },
+    {
+      "id": "Sensor_L15Q",
+      "dim": 2048,
+      "note": "Sole 2048-dim single surface passing all DEV_TUNE gates (0.8299 mean BA)."
+    }
+  ]
+}

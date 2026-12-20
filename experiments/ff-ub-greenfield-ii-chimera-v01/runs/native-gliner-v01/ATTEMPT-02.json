@@ -1,0 +1,60 @@
+{
+  "run_id": "native-gliner-smoke-attempt-02",
+  "status": "comparison_complete",
+  "authority": "owner-go developmental engineering",
+  "input": {
+    "path": "examples/first-light-native-synthetic-v01.jsonl",
+    "bytes": 136,
+    "sha256": "248f479111a1a7a45b8943b513e4ceaa7f707e71a2adfcf2d84881377e28602e"
+  },
+  "native_model": {
+    "path": "D:\\phoenix-models\\gliner2.5-small-v1-onnx-fast",
+    "model_revision": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+    "manifest_sha256": "7d8472be75f8649288de24b9b22d3f830c180feb8aba031b1d4f9a1fb2022507",
+    "fp32_encoder_sha256": "e49ddc537d7704b89e945a45f59828a6cf6e7219149bdf5cd8fc6d13d9d17505",
+    "tokenizer_sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcbb79c8141804259ae2d6adac"
+  },
+  "onnx_runtime": {
+    "dll_path": "D:\\phoenix-target-overgraph\\forge-enoch-f01-gpu-runtime-20261128\\ort130-gpu-nuget\\extracted\\runtimes\\win-x64\\native\\onnxruntime.dll",
+    "dll_sha256": "ed0de29f6579482eb2d54674a5e51b77761e195a5e0d70dbadc916ab925a9ec1"
+  },
+  "source_identity": {
+    "perception_adapter_sha256": "22d809b978df561e532230aef7ffe91d4957e622f8ebc2c43aba69e8fb5f5f5d",
+    "extract_entities_cli_sha256": "e92b2d2380cbd5373275d06b262ad2195c7d1df8b41401e38cc818b8b1f992f8",
+    "inherited_fast_engine_sha256": "5d054a89ad7d55e9b85321788e518f22a35012adff5bbd23f57c795618cb3fd3",
+    "comparison_script_sha256": "1c2a248f30881b1b101beedd248faabfa5f2fe9a58b488b73dadc7c9d01c0535"
+  },
+  "execution": {
+    "device": "cpu",
+    "precision": "fp32",
+    "batch_size": 1,
+    "threshold": 0.5,
+    "cuda_used": false,
+    "runtime_binding": "ORT_DYLIB_PATH set to the inherited runner's documented pinned runtime",
+    "timings_ms": {
+      "tokenize": 17.8559,
+      "encoder": 41.6515,
+      "head": 13.2124,
+      "decode": 0.2327,
+      "total": 206.5646,
+      "batches_executed": 2,
+      "windows_executed": 2
+    }
+  },
+  "same_input_surface_comparison": {
+    "python_reference": "runs/first-light-smoke-v07/result.json",
+    "python_reference_sha256": "39039883e17765385b4d292d6f4f037127c017e63bc7c3b296b3eedf687169dc",
+    "native_output_sha256": "507c4d64b898d10660bfbd1f0b920ba590e63f5d181d5c115f30da22ca8778df",
+    "comparison_sha256": "261b7eb92b0c78f5a4513cde27c2087e1a4fe43b10afdb0f207c9b200b44f9a5",
+    "document_occurrences": {"native": 5, "jointie": 5, "exact_span_and_type_matches": 5},
+    "query_occurrences": {"native": 1, "jointie": 1, "exact_span_and_type_matches": 1},
+    "jointie_relations_compared": false
+  },
+  "limitations": [
+    "Same-input synthetic implementation comparison only; exact overlap is not correctness evidence.",
+    "Native runner is entity-only; relation output comes from JointIE and was not cross-checked here.",
+    "Observer scores arise from different heads and were not compared.",
+    "Process peak memory was not captured in this run."
+  ],
+  "qualification": "HOLD"
+}

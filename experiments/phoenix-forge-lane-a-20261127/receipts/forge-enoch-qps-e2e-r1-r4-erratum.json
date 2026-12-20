@@ -1,0 +1,24 @@
+{
+  "schema": "phoenix-forge-enoch-qps-e2e-erratum-v1",
+  "status": "INFERENTIAL_RESULTS_SUPERSEDED",
+  "affected_receipts": [
+    "forge-enoch-qps-e2e-r1.json",
+    "forge-enoch-qps-e2e-r2.json",
+    "forge-enoch-qps-e2e-r3.json",
+    "forge-enoch-qps-e2e-r4.json"
+  ],
+  "reason": "The v1 bootstrap implementation selected percentile positions without sorting the resampled medians. Receipts r3 and r4 visibly returned reversed interval bounds. Since the same defect affected every v1 replicate, none of r1-r4 is used as inferential evidence.",
+  "preserved_observations": [
+    "source hash and byte-count checks passed",
+    "stock and isolated-fast index/search signatures matched",
+    "raw paired timings and median speedups remain preserved in the original receipts"
+  ],
+  "corrected_replacement_receipts": [
+    "forge-enoch-qps-e2e-r5.json",
+    "forge-enoch-qps-e2e-r6.json",
+    "forge-enoch-qps-e2e-r7.json",
+    "forge-enoch-qps-e2e-r8.json"
+  ],
+  "source_text_persisted": false,
+  "parsed_data_persisted": false
+}

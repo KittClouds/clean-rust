@@ -1,0 +1,197 @@
+{
+  "matrix_id": "PH05-GATE-MATRIX-V01",
+  "campaign": "pharos-ph05-confluence-v01",
+  "overall_disposition": "PHAROS_PH05_CONFLUENCE_COMPLETE_SCOPED",
+  "gates": [
+    {
+      "gate_id": "PH05-G00",
+      "name": "Pre-Freeze Contract & Component Admission Lock Hashes",
+      "status": "PASS",
+      "evidence": [
+        "PH05-COMPONENT-ADMISSION-V01.json",
+        "PH05-FROZEN-CONTRACT-V01.md",
+        "PH05-EVALUATION-PROTOCOL-V01.md"
+      ],
+      "detail": "Lockfile SHA-256 digests and evaluation fixtures frozen prior to implementation and timed runs."
+    },
+    {
+      "gate_id": "PH05-G01",
+      "name": "Protected Crate & Historical Workspace Non-Mutation",
+      "status": "PASS",
+      "evidence": [
+        "PH05-INTEGRITY-AND-AUTHORITY-RECEIPT-V01.json"
+      ],
+      "detail": "git diff --stat across rust/, pharos-ph01..ph04, memory-ascent-bc1-02, memory-ascent-bc1-03, and memory-ascent-ii-02d returned 0 changed files."
+    },
+    {
+      "gate_id": "PH05-G02",
+      "name": "Isolation Safety & No-Unsafe Workspace Build",
+      "status": "PASS",
+      "evidence": [
+        "workspace/Cargo.toml",
+        "worker-fb/src/main.rs"
+      ],
+      "detail": "#![forbid(unsafe_code)] enabled workspace-wide; First Breath blake3=1.8.2 isolated in companion ph05-numerical-worker.exe; no MCP/RPC servers or schema edits."
+    },
+    {
+      "gate_id": "PH05-G03",
+      "name": "Shared Epistemic Language & Environment Pin Revalidation",
+      "status": "PASS",
+      "evidence": [
+        "PH05-SHARED-EVIDENCE-CONTRACT-V01.md",
+        "workspace/crates/pharos-confluence/src/env.rs"
+      ],
+      "detail": "ConfluenceEnvironment pins BC1 heads, Pharos generation/authority/profile digests, GENESIS spec, Graph digests, Numerical space/generation, and access context without fabricating global locks."
+    },
+    {
+      "gate_id": "PH05-G04",
+      "name": "Permission-Gated Resolution & Exact Coordinate Geometry",
+      "status": "PASS",
+      "evidence": [
+        "workspace/crates/pharos-confluence/src/env.rs",
+        "workspace/crates/pharos-confluence/tests/independent_oracle.rs"
+      ],
+      "detail": "All evidence resolution routes through resolve_verified_interval_authorized; 6x6 interval matrix matches naive_interval_relation with 0 disagreements."
+    },
+    {
+      "gate_id": "PH05-G05",
+      "name": "Direct Exact Path Preservation Without Cross-Organ Tax (H4)",
+      "status": "PASS",
+      "evidence": [
+        "PH05-PERFORMANCE-RECEIPT-V01.json"
+      ],
+      "detail": "Direct RegisteredIdentity call invokes 1 organ (PharosExact), 0 GENESIS/Graph/First Breath/Structural/Approx calls; 106.3 us warm median vs 55.25 us standalone (+51.05 us routing/validation envelope)."
+    },
+    {
+      "gate_id": "PH05-G06",
+      "name": "Six Cooperative Circuits (0-VI) Functional Verification",
+      "status": "PASS",
+      "evidence": [
+        "PH05-COOPERATIVE-CIRCUITS-V01.md",
+        "workspace/crates/pharos-confluence/examples/ph05_confluence_demo.rs"
+      ],
+      "detail": "Circuits 0..VI execute cleanly against live BC1-03, Pharos Three Eyes, GENESIS, Memory Ascent Graph, and First Breath worker; 14/14 demo checks pass."
+    },
+    {
+      "gate_id": "PH05-G07",
+      "name": "All 20 Mandatory Discriminating Controls (H5)",
+      "status": "PASS",
+      "evidence": [
+        "workspace/crates/pharos-confluence/tests/confluence_controls.rs",
+        "PH05-INTEGRITY-AND-AUTHORITY-RECEIPT-V01.json"
+      ],
+      "detail": "All 20 controls (stale pins, denied sources, proposed Contradicts/Supports, dangling fold+withdraw, wrong numerical space, tight step budget, cancellation, previously-empty cache invalidation) pass."
+    },
+    {
+      "gate_id": "PH05-G08",
+      "name": "Batched Multi-Identity Reverse Scan Conservation (H2)",
+      "status": "PASS",
+      "evidence": [
+        "PH05-PERFORMANCE-RECEIPT-V01.json"
+      ],
+      "detail": "8-identity batched reverse completes in 4726.3 us median (63 reads, 5231 B) vs 33463.5 us separate (504 reads, 41848 B): 7.08x faster, 441 source reads saved, 36617 bytes saved."
+    },
+    {
+      "gate_id": "PH05-G09",
+      "name": "Arm A Single-Organ vs Arm D Selective Complementarity (H1, H3)",
+      "status": "PASS",
+      "evidence": [
+        "PH05-COMPARATIVE-RESULTS-V01.json",
+        "workspace/crates/pharos-confluence/tests/comparative_arms.rs"
+      ],
+      "detail": "ArmD_SelectiveTyped achieves 1.00 recall (5/5) and 1.00 precision vs ArmA_Genesis 0.20 (1/5), ArmA_PharosReverse 0.40 (2/5), ArmA_FirstBreath 0.40 (2/5)."
+    },
+    {
+      "gate_id": "PH05-G10",
+      "name": "Strong Equal-Information Arm E & Sham-Hint Ablation (H2, H3)",
+      "status": "PASS_WITH_SCOPE_NOTE",
+      "evidence": [
+        "PH05-COMPARATIVE-RESULTS-V01.json"
+      ],
+      "detail": "EqualInfoUnified (Arm E, 14266.1 us median) and ShamShuffledHints (Arm D-sham, 15113.9 us) both tie ArmD_SelectiveTyped (15105.3 us) at 1.00 recall / 1.00 precision / 71 source reads on full all-obligations requests; savings concentrate in narrow direct bypass (G05) and batched reverse (G08)."
+    },
+    {
+      "gate_id": "PH05-G11",
+      "name": "Cross-Domain Non-Synthetic Excerpt Transfer Bank",
+      "status": "PASS_WITH_SCOPE_NOTE",
+      "evidence": [
+        "workspace/crates/pharos-confluence/tests/comparative_arms.rs"
+      ],
+      "detail": "Verified across narrative character alias logs and IEEE-802.1Q-2022 Annex C regulatory excerpt with verified UTF-8 interval bindings (transfer observation only, no open-web recall claim)."
+    },
+    {
+      "gate_id": "PH05-G12",
+      "name": "Independent Differential Oracle Zero-Disagreement Check",
+      "status": "PASS",
+      "evidence": [
+        "workspace/crates/pharos-confluence/tests/independent_oracle.rs"
+      ],
+      "detail": "0 disagreements across brute-force surface/alias matcher, naive registered BFS (with denied boundary truncation), and CoordinateRelation oracle."
+    },
+    {
+      "gate_id": "PH05-G13",
+      "name": "Ephemeral Occurrence Cache Reuse & Empty-Source Invalidation (H5)",
+      "status": "PASS",
+      "evidence": [
+        "PH05-RESOURCE-RECEIPT-V01.json"
+      ],
+      "detail": "Observed 1 miss -> 1 hit (528 B estimated) on complete authorized population, then invalidate_for_lexical_change() (invalidations=1) cleanly discovered previously-empty doc://delayed-empty after alias commit."
+    },
+    {
+      "gate_id": "PH05-G14",
+      "name": "Bounded OS Process Memory Within 256 MiB Reference Envelope (H6)",
+      "status": "PASS_WITH_SCOPE_NOTE",
+      "evidence": [
+        "PH05-RESOURCE-RECEIPT-V01.json"
+      ],
+      "detail": "Combined peak working set 19,828,736 B (~18.9 MiB: host 11,632,640 B + worker 8,196,096 B) <= 256 MiB gateway Job reference; measured independently of standalone Win32 Job enforcement."
+    },
+    {
+      "gate_id": "PH05-G15",
+      "name": "900.0 s Outer Monotonic Wall-Clock Operational Screen Ceiling",
+      "status": "PASS",
+      "evidence": [
+        "PH05-BUDGET-LEDGER-V01.json"
+      ],
+      "detail": "Full 7-case operational screen completed in 3.608 s out of 900.0 s hard ceiling (0.401% budget utilized)."
+    },
+    {
+      "gate_id": "PH05-G16",
+      "name": "Code Formatting & Strict Clippy Quality Gate",
+      "status": "PASS",
+      "evidence": [
+        "workspace/",
+        "worker-fb/"
+      ],
+      "detail": "cargo fmt --check exit 0; cargo clippy --all-targets --offline -- -D warnings exit 0 across pharos-confluence, pharos-lexicon, dragonfly-nfa, dragonfly-lev, dragonfly-lev-chrysalis, ph05-screen, and worker-fb."
+    },
+    {
+      "gate_id": "PH05-G17",
+      "name": "Full Offline Workspace Regression Suite",
+      "status": "PASS",
+      "evidence": [
+        "workspace/Cargo.toml"
+      ],
+      "detail": "cargo test --workspace --offline passed 147 tests across all workspace test binaries and doc-tests with 0 failures and 0 ignored."
+    },
+    {
+      "gate_id": "PH05-G18",
+      "name": "Discovery Virus Non-Admission Honesty",
+      "status": "PASS",
+      "evidence": [
+        "PH05-RESOURCE-RECEIPT-V01.json"
+      ],
+      "detail": "DiscoveryVirusLane::Omitted recorded explicitly with HOLD rationale rather than shipping an unverified stub."
+    },
+    {
+      "gate_id": "PH05-G19",
+      "name": "Kammi V3 Library, Notebook Cross-Link & Readback Verification",
+      "status": "PASS",
+      "evidence": [
+        "PH05-REGISTRATION-MANIFEST-V01.json",
+        "PH05-SOURCE-MANIFEST-V01.sha256"
+      ],
+      "detail": "Proposed research run, artifacts, lineage, pain signals, and Scientist Notebook note linked to note_4f6e0c16257845e4 and note_4b80857704b04d0d with readback verification."
+    }
+  ]
+}

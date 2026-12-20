@@ -1,0 +1,446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kammi.example/schemas/ff-kestrel-00n/semantic-output-v5.json",
+  "title": "FF-KESTREL-00N Semantic Output Schema v5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "document_utf8_bytes",
+    "annotation_completeness",
+    "coverage_notes",
+    "mentions",
+    "entity_clusters",
+    "unresolved_references",
+    "semantic_records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ff-kestrel-00n.semantic-output.v5",
+      "description": "Version identifier for this semantic output contract."
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_utf8_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "annotation_completeness": {
+      "enum": [
+        "complete_within_ontology",
+        "partial_due_unsupported_content"
+      ]
+    },
+    "coverage_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mention"
+      }
+    },
+    "entity_clusters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity_cluster"
+      }
+    },
+    "unresolved_references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unresolved_reference"
+      }
+    },
+    "semantic_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/semantic_record"
+      }
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_byte",
+        "end_byte",
+        "text"
+      ],
+      "properties": {
+        "start_byte": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_byte": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "mention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mention_id",
+        "span",
+        "mention_kind",
+        "entity_type",
+        "identity_status",
+        "entity_cluster_id"
+      ],
+      "properties": {
+        "mention_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "mention_kind": {
+          "enum": [
+            "proper_name",
+            "nominal",
+            "alias",
+            "pronoun",
+            "unresolved"
+          ],
+          "description": "Referential mention kind. Include appositive noun phrases, aliases, and referential pronouns under Annotation Policy v8; exclude expletives and proposition-only anaphora."
+        },
+        "entity_type": {
+          "enum": [
+            "person",
+            "organization",
+            "place",
+            "object",
+            "animal",
+            "event",
+            "unknown"
+          ],
+          "description": "Text-supported type; `event` includes a particular nominalized event mention, and `unknown` is used only when the mention is referential but its type cannot be determined."
+        },
+        "identity_status": {
+          "enum": [
+            "resolved",
+            "unresolved"
+          ]
+        },
+        "entity_cluster_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Optional prediction confidence; omitted from gold annotations."
+        }
+      }
+    },
+    "entity_cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_cluster_id",
+        "entity_type",
+        "mention_ids"
+      ],
+      "properties": {
+        "entity_cluster_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "enum": [
+            "person",
+            "organization",
+            "place",
+            "object",
+            "animal",
+            "event",
+            "unknown"
+          ]
+        },
+        "mention_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unresolved_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mention_id",
+        "candidate_cluster_ids",
+        "reason",
+        "abstain"
+      ],
+      "properties": {
+        "mention_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_cluster_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "abstain": {
+          "const": true
+        }
+      }
+    },
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "entity_cluster_id",
+        "resolution_status",
+        "candidate_cluster_ids"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_cluster_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolution_status": {
+          "enum": [
+            "resolved",
+            "unresolved"
+          ]
+        },
+        "candidate_cluster_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_kind",
+        "attribution_entity_cluster_id",
+        "attribution_entity_resolution",
+        "candidate_attribution_entity_cluster_ids"
+      ],
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "narrator",
+            "reported",
+            "quoted",
+            "unknown"
+          ]
+        },
+        "attribution_entity_cluster_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Local entity cluster for the explicit attribution source or speaker; it may be a person, organization, or source document."
+        },
+        "attribution_entity_resolution": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "not_applicable"
+          ]
+        },
+        "candidate_attribution_entity_cluster_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "Candidate local clusters for an explicitly identified but unresolved attribution source or speaker."
+        }
+      }
+    },
+    "semantic_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "event_id",
+        "record_kind",
+        "predicate",
+        "participants",
+        "directionality",
+        "polarity",
+        "modality",
+        "attribution",
+        "temporal_state",
+        "temporal_scope",
+        "evidence_alternatives"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_kind": {
+          "enum": [
+            "relationship",
+            "event",
+            "state_claim"
+          ]
+        },
+        "predicate": {
+          "enum": [
+            "inside",
+            "beside",
+            "carry",
+            "meet",
+            "protect",
+            "colleague_of",
+            "communicate",
+            "handover",
+            "send",
+            "sign",
+            "operational",
+            "place_in"
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/participant"
+          }
+        },
+        "directionality": {
+          "enum": [
+            "directed",
+            "symmetric",
+            "reciprocal",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "polarity": {
+          "enum": [
+            "affirmed",
+            "negated",
+            "unknown"
+          ]
+        },
+        "modality": {
+          "enum": [
+            "asserted",
+            "possible",
+            "hypothetical",
+            "uncertain"
+          ]
+        },
+        "attribution": {
+          "$ref": "#/$defs/attribution"
+        },
+        "temporal_state": {
+          "enum": [
+            "current",
+            "past",
+            "future",
+            "superseded",
+            "unknown"
+          ],
+          "description": "Time of the text-stated claim/event, using past/current/future from verbal tense unless explicitly superseded; uncertainty does not erase temporal information."
+        },
+        "temporal_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional text-grounded interval/order cue. Use canonical `earlier` or `later` when only ordering matters; semantically equivalent explicit cues are normalized by the scorer."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Optional prediction confidence; omitted from gold annotations."
+        },
+        "evidence_alternatives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/span"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "record_kind": {
+                "const": "event"
+              }
+            },
+            "required": [
+              "record_kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "event_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "event_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "description": "Document-local, text-grounded extraction schema. See Annotation Policy v8 for appositive mention boundaries, tense semantics, source-document attribution entities, unresolved alternatives, and symmetric relation semantics."
+}

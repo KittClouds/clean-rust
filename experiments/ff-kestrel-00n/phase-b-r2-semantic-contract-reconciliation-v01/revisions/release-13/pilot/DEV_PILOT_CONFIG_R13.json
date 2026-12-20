@@ -1,0 +1,101 @@
+{
+  "conditions": [
+    "K0_PRIOR",
+    "K0_LEX",
+    "K1_RANDOM",
+    "K2_PRETRAINED",
+    "K3_LAYER_MIX"
+  ],
+  "data_receipt": "../receipts/PILOT_DATA_FREEZE_R13.json",
+  "evaluation": {
+    "all_families_reported_separately": true,
+    "candidate_entity_cap_end_to_end": 20,
+    "cap_order": "descending learned mention margin, then start byte, end byte",
+    "counterfactual_unit": "root; sibling states and rendering variants stay grouped",
+    "dev_is_development_only": true,
+    "evidence_max_span_width_tokens": 32,
+    "gold_upstream_diagnostic": true,
+    "predicted_end_to_end": true,
+    "protected_access": false,
+    "qual_access": false,
+    "record_max_arity": 4
+  },
+  "head": {
+    "activation": "gelu",
+    "all_added_trainable_parameters_max_exclusive": 10000000,
+    "dropout": 0.0,
+    "k3_layer_mix": "softmax scalar weights over embedding output and all transformer block outputs, learned jointly with identical heads",
+    "pair_repr": "concat(left, right, elementwise_product, abs_difference)",
+    "shared_hidden": 256,
+    "span_hidden": 256,
+    "span_repr": "concat(start_token, end_token, mean_token)",
+    "tuple_repr": "ordered participant slots (max arity 4) plus document mean and mask"
+  },
+  "lexical_baseline": {
+    "features": "hashed word unigrams/bigrams, character 3-5 grams, token-relative start/end positions, span width, local context unigrams",
+    "hash_dimensions": 262144,
+    "optimizer": "SGD with log loss",
+    "same_train_dev_split": true,
+    "updates_per_seed": 600
+  },
+  "model": {
+    "candidate_span_max_width_tokens": 32,
+    "checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": true,
+    "dtype": "float32",
+    "encoder_parameters": 151032576,
+    "execution": "singleton unpadded packets; no truncation; maximum 2048 tokens; last_hidden_state",
+    "repository": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "tf32": false,
+    "tokenizer": "GPT2TokenizerFast from pinned snapshot",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1"
+  },
+  "run_id": "FF-KESTREL-00N-R13-DEV-PILOT-20261129-01",
+  "schema": "ff-kestrel-00n.r13-development-pilot-config.v1",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "status": "superseded_preflight_attempt_no_encoder_contact",
+  "stop_conditions": [
+    "model or tokenizer hash mismatch",
+    "failure to reproduce the frozen Phase A first-probe reference hash",
+    "gold mention cannot be aligned to a token span",
+    "non-finite model output",
+    "more than 10000000 added trainable parameters",
+    "any hidden generator or annotation field in model input",
+    "unavailable GPU memory without an approved isolated execution plan"
+  ],
+  "training": {
+    "batch_documents": 8,
+    "checkpoint": "final update only",
+    "early_stopping": false,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0002,
+    "negative_sampling": {
+      "algorithm": "stable SHA256 rank over (seed, task, document text SHA256, candidate signature)",
+      "coreference_negatives_per_document": 32,
+      "evidence_negatives_per_record": 16,
+      "record_negatives_per_document": 64,
+      "span_negatives_per_document": 128
+    },
+    "optimizer": "AdamW",
+    "optimizer_updates_per_seed_condition": 600,
+    "scheduler": "none",
+    "task_loss_weights": {
+      "attribution_pointer": 1.0,
+      "coreference_pair": 1.0,
+      "evidence_span": 1.0,
+      "mention_kind_identity": 1.0,
+      "mention_span_type": 1.0,
+      "record_attributes": 1.0,
+      "record_structure_roles": 1.0
+    },
+    "thresholds": "fixed argmax for categorical tasks; fixed sigmoid 0.5 for binary pairs; no DEV calibration",
+    "weight_decay": 0.01
+  }
+}

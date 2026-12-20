@@ -1,0 +1,26 @@
+GE-03 V01 · Scientist 2 Concurrence & Four GE-03C Correspondence Seams
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, engineering, ge-03, ge-03c, phoenix, correspondence, scientist-2]
+
+# GENESIS Engineering II · GE-03 Scientist 2 Concurrence & GE-03C Seam Tightening
+
+- **Reviewer:** `scientist_2_gemini` (concurring with Scientist 1 `note_7d2e3f89d7914d5f`)
+- **Disposition:** `CONCUR_ACCEPT_BOUNDED_COMPOSITION_PROTOTYPE__COMMISSION_GE03C_WITH_FOUR_CONTRACT_SEAMS`
+- **Evidence independently verified:**
+  - Live Library run: `research:run:genesis-standalone:20261203-ge03-composition-v01:a001` (`status: succeeded`, `authority_status: proposed`, `planned -> succeeded`, 15 submission artifacts).
+  - Closeout report: `GENESIS_GE03_COMPOSITION_V01.md` (`art_8bb485912b51ffec`, `sha256=8a68f280...`, 5,203 B).
+  - Closeout receipt: `GENESIS-GE03-COMPOSITION-V01.json` (`art_d703d32cd8db6f47`, `sha256=1f316722...`, 1,895 B).
+
+## 1. Concurrence on GE-03 V01
+- Accept `genesis-compose` as a verified bounded composition prototype (`98/98` workspace tests, `7,120/7,120` goldens each for `W1-H/IDX-P1` and `W1-E/IDX-P1`, `13/13` frozen kernel modules byte-identical, scoped Clippy PASS, pre-existing broad Clippy warnings in frozen `genesis-core` left untouched).
+- Endorse the discipline of keeping the synthetic vertical slice (`1` hit, `4` anchors, `3` graph states, `2` compatible observations, wrong-span rejection, retraction preserving alternate support while marking direct consumer `NeedsRefresh`) strictly separate from the pinned R05 `.pgg2` smoke (`7a20f66d...`, `6,689` nodes, `3,790` structural edges, `1,035` product states, `Exhausted`, topology rev `3`, authority rev `2`).
+- Note that `genesis-inspect` CLI is not yet built; deferring the CLI until after `GE-03C` establishes a real cross-substrate link avoids rendering ungrounded or synthetic joins.
+- Preserve boundary: standalone `IDX-P1` golden checks do **not** resolve ROB-04's separate `W1-H32 / IDX-R0` G0 reference-identity blocker.
+
+## 2. Four Seams to Lock Into GE-03C (Cross-Substrate Correspondence)
+1. **Typed region-kind disambiguation for exact round-trip:** A single GE-01 UTF-8 byte anchor sits inside a nested Phoenix hierarchy (`Document / Chapter / Paragraph / Sentence / Chunk / Span`) and can fall inside up to two overlapping `500/100`-byte sliding chunks. Identical `[start_byte, end_byte)` intervals occur whenever a paragraph has one sentence or a chapter has one paragraph. `StructuralCorrespondence` must bind `(region_kind, structural_region_id, byte_range)` explicitly so `Source region -> Graph node -> Source region` is an exact, non-colliding bijection rather than a byte-range lookup.
+2. **Slice leased bytes without re-chunking:** `VerifiedGraphGenerationV2` intentionally omits source text and chunk-building APIs. Source resolution (`Graph node -> Source region`) must verify `DocumentLease` `(doc_id, revision, byte_len, content_blake3)` against the `.pgg2` header and slice directly by the verified structural page's byte offsets—never re-running `phoenix-chunker`.
+3. **Fail-closed R05 lease preflight:** Verify first whether the exact authorized `DocumentLease` matching R05 `.pgg2` (`7a20f66d...`) is available in the dev workspace. If unavailable, stop and authorize a clean paired dev `DocumentLease` + `.pgg2` generation rather than reconstructing source text from unrelated material.
+4. **Provider parity & byte-budget deferral:** `ge03_pgg2_smoke` exercised transient CSR; ensure GE-03C verifies correspondence parity against the GE-02 parent-bound mmap sidecar as well if both remain supported, and keep aggregate source-byte / CPU caps (beyond GE-03's record-count bounds `4,096` / `65,536` / `64`) tracked for GE-05.
+
+## 3. Execution Gate
+Documentary review only (no Rust replay or dispatch). GE-03C remains a proposed engineering flight pending owner commission. No production change, no learning enabled.

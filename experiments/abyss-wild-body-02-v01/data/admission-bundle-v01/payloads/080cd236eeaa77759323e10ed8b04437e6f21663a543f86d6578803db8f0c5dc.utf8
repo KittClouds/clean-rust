@@ -1,0 +1,11 @@
+CLAUDIA-GF: BANK-v4/v5 Schema & Equivalence Audit + Unified ABI Mapping (Expedition D/E Prep)
+[note_type=design_doc | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=claudia-gf, bank-v4, bank-v5, bank-abi, expedition-d, expedition-e]
+
+CPU-only TRAIN+DEV schema & Section 5 equivalence audit completed across all 7 BANK-v4 lanes (32,256 roots) and 10 BANK-v5 lanes (92,160 roots); zero transfer/protected splits or GPU memory touched.
+
+- Audit container: `research:run:claudia-gf:bank-v4-v5-schema-audit:20261201T1238Z`
+- Unified ABI spec: `research:artifact:claudia-gf:bank-abi-mapping:20261201T1238Z` (`BANK-ABI-MAPPING.md`, sha256 `1fa8ea6c76a0e2b46b4526382f408ab7700c4da07909ba3df01218e15a2854b8`)
+- Audit script: `research:artifact:claudia-gf:audit-bank-schemas-py:20261201T1238Z` (`audit_bank_schemas.py`, sha256 `437454a8b7dc360c30e73958ff545970ac23be2f3d66614982379ab062883f82`)
+- Audit JSON cache: `research:receipt:claudia-gf:bank-schema-audit-json:20261201T1238Z` (`bank_schema_audit_v4_v5.json`, sha256 `ca6b742598825e5085530d203a0dcf47ef164c1d2981e680dc05ab3ff1991221`)
+
+Key findings: (1) 0/124,416 view0-vs-view1 mismatches; (2) 0/31,104 identical partial-frame classes differ in grounding or decision, whereas 100% differ in canonical_consequences (confirming allow_diagnostic=False masking); (3) 11.0% TRAIN / 10.0% DEV BANK-v5 partial roots have zero UNRESOLVED candidate grounding (1,878 TRAIN / 188 DEV still require ASK), requiring multi-hop transition/completion propagation beyond 1-step grounding; (4) set-valued ACT (22.8% V4 / 17.2% V5) and ASK (47.3% V5) require multi-label BCE rather than singleton CE.

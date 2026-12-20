@@ -1,0 +1,124 @@
+{
+  "run_id": "FPI-SEAM-01-ACQ-V01",
+  "train_split": {
+    "DEV_TRAIN_rules": 135,
+    "pool_templates": 4000,
+    "schedules": [
+      "s20261204",
+      "s20261205"
+    ]
+  },
+  "opened_dev_populations": {
+    "Fresh_Canon_Full_108": {
+      "n_episodes": 108,
+      "n_rules": 27,
+      "full_rank_at_step8": true
+    },
+    "Fresh_Coord_G1_108": {
+      "n_episodes": 108,
+      "n_orig_rules": 27,
+      "n_trans_rules": 26
+    },
+    "PartialRank_Stratified_162": {
+      "n_episodes": 162,
+      "ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n_per_rank": 27
+    },
+    "Coupled_Witness_AB_54": {
+      "n_episodes": 54,
+      "types": [
+        "A_w0_plus_w1",
+        "B_w0_plus_b"
+      ]
+    },
+    "Secondary_III_H1_Pop_K": 216,
+    "Secondary_III_H1_Pop_G": 85
+  },
+  "dev_confirm_54_sealed_untouched": true,
+  "vector_oracle_max_err": 2.384185791015625e-07,
+  "preflight_fit_benchmark": {
+    "F16": {
+      "steps_benchmarked": 15,
+      "cpu_15_steps_s": 1.3906,
+      "wall_15_steps_s": 0.6913,
+      "eff_threads_est": 2.011,
+      "proj_2fits_300steps_cpu_s": 55.62
+    },
+    "F0": {
+      "steps_benchmarked": 15,
+      "cpu_15_steps_s": 1.3594,
+      "wall_15_steps_s": 0.7346,
+      "eff_threads_est": 1.851,
+      "proj_2fits_300steps_cpu_s": 54.38
+    },
+    "J16": {
+      "steps_benchmarked": 15,
+      "cpu_15_steps_s": 2.3438,
+      "wall_15_steps_s": 3.8137,
+      "eff_threads_est": 0.615,
+      "proj_2fits_300steps_cpu_s": 93.75
+    },
+    "J0": {
+      "steps_benchmarked": 15,
+      "cpu_15_steps_s": 3.1094,
+      "wall_15_steps_s": 5.347,
+      "eff_threads_est": 0.582,
+      "proj_2fits_300steps_cpu_s": 124.38
+    },
+    "Matched_M11": {
+      "steps_benchmarked": 15,
+      "cpu_15_steps_s": 5.7812,
+      "wall_15_steps_s": 9.9694,
+      "eff_threads_est": 0.58,
+      "proj_2fits_300steps_cpu_s": 231.25
+    }
+  },
+  "projected_10fits_total_cpu_s": 559.38,
+  "feasible_within_1100s_fit_budget_and_1800s_cap": true,
+  "ledger_entry": {
+    "stage": "Gates02_06_PopLock_Census_Preflight",
+    "status": "succeeded",
+    "error": null,
+    "prior_cum_cpu_s": 14.9375,
+    "attempt_cpu_s": 18.0469,
+    "cum_cpu_s": 32.9844,
+    "attempt_wall_s": 24.7437,
+    "eff_threads_est": 0.729,
+    "max_inc_rss_mib": 144.4102,
+    "min_avail_ram_mib": 8288.15,
+    "samples": 68,
+    "threadpools": {
+      "torch_num_threads": 2,
+      "torch_num_interop_threads": 1,
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "BLIS_NUM_THREADS": "2"
+      },
+      "native_dll_pools": {
+        "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+          "scipy_openblas_get_num_threads64_": 2,
+          "openblas_get_num_threads": 2
+        },
+        "cudnn_engines_precompiled64_9.dll": {},
+        "cudnn_engines_runtime_compiled64_9.dll": {},
+        "libiomp5md.dll": {
+          "omp_get_max_threads": 2
+        },
+        "libiompstubs5md.dll": {
+          "omp_get_max_threads": 1
+        }
+      }
+    },
+    "compliant": true
+  }
+}

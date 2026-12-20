@@ -1,0 +1,99 @@
+   Compiling pharos-lexicon v0.1.0 (C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.42s
+     Running unittests src\lib.rs (target\debug\deps\pharos_lexicon-9fa2ef5ed37ff9eb.exe)
+
+running 4 tests
+test identity::tests::control_characters_and_empty_tokens_are_refused ... ok
+test identity::tests::encoding_round_trips_and_is_authority_qualified ... ok
+test profile::tests::key_bytes_cannot_diverge_from_the_qualified_bound ... ok
+test profile::tests::v1_is_valid_and_digest_changes_with_any_policy ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\lexicon.rs (target\debug\deps\lexicon-caed6149f408fd77.exe)
+
+running 21 tests
+test folded_identity_reports_its_live_target ... ok
+test fold_into_a_withdrawn_target_is_dangling_not_live ... ok
+test store_key_limit_refuses_registration_without_partial_state ... ok
+test scope_filter_drops_out_of_scope_matches ... ok
+test rebuilding_unchanged_state_keeps_the_same_publication ... ok
+test governed_conflicting_claim_is_reported_and_not_chosen ... ok
+test revision_gap_is_refused ... ok
+test scope_only_change_is_classified_as_eligibility ... ok
+test five_token_surface_is_refused_by_the_inherited_four_token_rule ... ok
+test failed_change_set_reports_partial_application_and_keeps_revision ... ok
+test authority_advance_without_surface_change_advances_pharos_only ... ok
+test acquisition_reports_the_surface_source ... ok
+test same_local_id_in_two_authorities_stays_two_identities ... ok
+test identical_authority_content_gives_identical_generation_digest ... ok
+test unchanged_upsert_is_redundant ... ok
+test ungoverned_assertion_is_refused_and_reported ... ok
+test surface_over_256_bytes_is_refused_and_reported ... ok
+test withdrawal_removes_recognition_and_is_reported ... ok
+test alias_beyond_the_profile_limit_is_reported_not_discarded ... ok
+test verify_detects_a_store_written_around_the_mirror ... ok
+test incremental_sync_reaches_the_same_generation_as_a_fresh_register ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\recognition.rs (target\debug\deps\recognition-6043912014782ed6.exe)
+
+running 21 tests
+test hyphenated_name_is_recognised_as_one_surface ... ok
+test derived_alias_loses_to_a_canonical_label_and_is_reported ... ok
+test a_contained_literal_inside_a_larger_word_is_boundary_excluded ... ok
+test bound_source_digest_is_verified_before_acquisition ... ok
+test four_token_technical_identifier_is_recognised ... ok
+test acquisition_refuses_when_the_mirror_has_moved_past_the_generation ... ok
+test literal_bound_marks_the_evidence_incomplete_and_never_claims_absence ... ok
+test fold_into_an_absent_target_blocks_selection ... ok
+test five_token_identity_is_refused_and_the_restriction_remains_in_force ... ok
+test folded_identity_reports_its_canonical_target ... ok
+test candidate_bound_stops_expansion_and_reports_it ... ok
+test excluded_longer_candidate_does_not_erase_a_shorter_eligible_one ... ok
+test evidence_from_an_older_generation_stays_reproducible_and_is_not_selectable_now ... ok
+test curly_and_straight_apostrophes_share_one_surface_and_stay_ambiguous ... ok
+test conflicting_governed_claims_block_selection_instead_of_choosing ... ok
+test domain_diverse_entries_are_recognised_with_their_own_scope ... ok
+test oversized_source_is_refused_not_truncated ... ok
+test source_coordinates_map_back_past_multibyte_text ... ok
+test rome_and_new_rome_are_both_acquired_and_leftmost_longest_selects_new_rome ... ok
+test same_local_id_in_two_authorities_is_two_candidates ... ok
+test possessive_is_admitted_under_token_boundary_and_refused_under_strict_word ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\recovery.rs (target\debug\deps\recovery-21e3b464283740fe.exe)
+
+running 12 tests
+test a_generation_published_before_the_failure_stays_immutable ... ok
+test a_quarantined_authority_refuses_replay_of_the_same_change_set ... ok
+test unchanged_snapshot_rebuilds_to_the_same_digest ... ok
+test recognition_relevant_change_recompiles ... ok
+test metadata_only_change_does_not_republish_recognition ... ok
+test partial_application_quarantines_the_authority_and_refuses_publication ... ok
+test scope_only_change_reuses_the_automaton ... ok
+test partial_identity_claim_is_restored_by_resynchronisation ... ok
+test failed_resynchronisation_leaves_lexicon_and_quarantine_unchanged ... ok
+test partial_governance_change_is_restored_by_resynchronisation ... ok
+test withdrawal_followed_by_a_refused_insert_is_recovered_by_resynchronisation ... ok
+test full_resynchronisation_restores_coherence_and_matches_fresh_construction ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\reference.rs (target\debug\deps\reference-182e97504ad5a86b.exe)
+
+running 3 tests
+test the_reference_itself_is_not_vacuous ... ok
+test reference_and_production_disagree_on_nothing_for_scope_exclusion ... ok
+test production_matches_the_independent_reference_on_every_fixture_text ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests pharos_lexicon
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,10 @@
+FIREFLY XVII CA-2R Attempt a002 Completion & Paired Topology Results
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=firefly-xvii, sbp-15, ca-2r, a002, camp-vi, closeout]
+
+FIREFLY XVII CA-2R Attempt a002 (sbp-15-ca02-acquired-geometry-v02, run research:run:sbp-15-ca02-acquired-geometry-v02:firefly17-ca02r-20261203t1504z:a001, retrying halted a001) completed under Qualification: defer_review (ai_only), ALL 8 Acceptance Gates (Gate_R_A..Gate_R_H) PASSED in 118.31s EVAL wall / 88.42s CPU (135.31s combined a001+a002), 119.16 MiB process-tree peak, 0x4000 verified, 0 freeze drift, 0 pycache.
+
+Key findings under restored ADJACENT_FACTOR (P[i]=M[i]@M[i-1]) vs paired CUMULATIVE_PRODUCT (C[i]=M[i]@C[i-1]) on fresh EVAL seeds [107101..111505]:
+1. Adjacent vs Cumulative conditioning separation: at k=100, s=0.001, true adjacent oracle cond(M2)=100.0 yields oracle median relF=0.03584 (L=0.00141), whereas cumulative oracle cond(C2)=30244.0 yields oracle median relF=16.46147. Learned unaudited R2 adjacent L=0.50827 vs oracle 0.00141 cleanly isolates inherited amplification.
+2. Clean acquisition exact (480/480 <= 1e-7 in both topologies); 1st-link agreement max diff 0.00; clean cumulative cancellation 1.46e-12; rank-3 M0 complete + M1 partial (rank=3, 75% subspace dim) verified in-domain <=1e-10 and outside rejected.
+3. Corrected teaching & uncertainty: 816/2880 competent adjacent donor links (H[i-1] vs M[i-1]) produced incompetent recipients; 0 deterministic bound violations and 0 conditional Gaussian violations across 600 nominal chains, though conservative spectral issuance remains 0% for k>=10 without direct audits.
+4. Stateful OS IPC execution (720 trajectories/policy F0..F5, 720 complete-prefix cloned fork groups = 2880 branches, post-commit readonly donor-off): F2_fixed2_weak achieves 98.9% and F4_cond_thresh (thresh=10.0) 81.4% at k=30, s=0.001 vs governed F5 33.3% (CA2-H1..H7 supported, CA2-H8 inconclusive). All 51 artifacts including all 9 source modules and 10 raw ledgers indexed via Library.

@@ -1,0 +1,54 @@
+{
+  "schema": "fob_v4.v4_01b_bound_derivation/v1",
+  "classification": "DESIGN_ONLY (FOB-0D). No bound is implemented or authorized. Every source reference is to the isolated fob-v4 tree, which equals canonical source at FOB-0A (direct_runtime.rs sha256 51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597).",
+  "source_binding": {
+    "pre_structural_key": "direct_runtime.rs lines 1826-1830 (frozen and ACQ tier-1 pool key cs = lexical * C^2); v3_build_pool 2593-2599 (tiered); 2620-2640 (continuous: lexical * (gamma + (1 - gamma) C^2), gamma = 0.25, v3_math.rs 22 and 276-279)",
+    "coherence": "direct_runtime.rs 1972 (f_cov = f_groups / matched_total), 2118-2124 (coh = f_cov * (w_prox prox + w_ord ord + w_phr phr + w_seg seg); best over fields), engine.rs 77-80 (weights 0.35, 0.15, 0.30, 0.20)",
+    "final_score": "direct_runtime.rs 2128: final = (cs * (1 + best_coh)) as f64; metadata multipliers at 2160-2185 only when M06 or stale factors are configured",
+    "query_level_bound_already_present": "direct_runtime.rs lexical_bound (1084) and v3_math coherence_multiplier_bound / adjustment_multiplier_bound feed scratch.v3_diag.score_bound and v3_smax (3504-3506)"
+  },
+  "derivations": [
+    {"id": "D1", "name": "Corpus-derived lexical upper bound",
+     "statement": "For a purely max-pooled group g with items e in E_g: U_g = max_e (q_e * M_e), M_e = max over indexed documents d of impact(e, d). For a purely additive group: U_g = sum_e (q_e * M_e). For mixed or additive-plus-max groups the bound is the source-supported composition, conservatively summing independent nonnegative per-group bounds.",
+     "source": "DensePosting.impact (direct_runtime.rs 102-105), lexical accumulation at 1756-1804 (max over winners, additive fragment path at 1739-1760)",
+     "validity": "Corpus-derived upper bound, not jointly attainable maximum: independent per-term maxima need not occur in one document.",
+     "status": "DERIVED from source; numeric safety in D5 not yet applied; M_e is an index-time statistic that requires a corpus pass (not present in the current index)."},
+    {"id": "D2", "name": "Coherence component ranges",
+     "statement": "prox = 1/(1 + excess/decay) or 1 or 0, so prox in [0, 1]. ord in [0, 1] (ordered fraction) or the M05.2 passive value max(bonus, 1.0, 0.5) when passive is active. phr in {0, 1}. seg_c = max over segments of matched groups / matched_total, in [0, 1]. f_cov = f_groups / matched_total in [0, 1].",
+     "source": "direct_runtime.rs 1972 (f_cov), 1976-2050 (prox), 2052-2068 (ord, M05.2 at 2069-2083), 2085-2096 (phr), 2097-2111 (seg_c); v3_math.rs 286-300 (coherence_multiplier_bound).",
+     "status": "DERIVED. Global maxima: prox 1, ord 1 (passive bonus capped at max(bonus,1.0)), phr 1, seg 1, f_cov 1."},
+    {"id": "D3", "name": "Global structural envelope",
+     "statement": "best_coh <= f_cov * (0.35 + 0.15 + 0.30 + 0.20) <= 1.0. Hence final_sc <= cs * (1 + 1.0) = 2 * cs for every candidate, for the frozen, ACQ and V3 arms without metadata multipliers and without the entropy additive term.",
+     "exclusions": "Entropy additive arms (E3a, E3b, E4) add a term after coherence (direct_runtime 2176-2186): UNSUPPORTED; no envelope is declared for them. Metadata multipliers (M06 hard filter, soft floor 0.05, stale 0.10) only decrease the score and remain covered if the envelope is applied before them; M06 is inactive in R23, S01 and the controls.",
+     "status": "DERIVED. Valid by source inspection. Empirical check (below) finds no violation on 3,301 recorded scored candidates."},
+    {"id": "D4", "name": "Candidate-specific envelope from the pre-structural key",
+     "statement": "U_i = 2 * cs_i is computable before any positional work because cs_i is the pool key. A tighter candidate bound needs f_cov_i and the field components, which requires positional computation; that is the trade the bound search must measure.",
+     "empirical_tightness": {
+       "measurement_source": "fob-v4/verify_obs.json (sink-enabled recorded M1 observations; no new retrieval)",
+       "method": "final / cs on each recorded structurally scored candidate, with cs = lexical * (gamma + (1-gamma) C^2) for V3 arms",
+       "R23_V3-A": {"scored": 590, "median_ratio": 1.3095, "p95_ratio": 1.5925, "max_ratio": 1.7, "violations_of_2cs": 0},
+       "R23_V3-AB": {"scored": 1414, "median_ratio": 1.35, "p95_ratio": 1.67, "max_ratio": 1.7, "violations_of_2cs": 0},
+       "S01_V3-A": {"scored": 399, "median_ratio": 1.4833, "p95_ratio": 1.7, "max_ratio": 1.7, "violations_of_2cs": 0},
+       "S01_V3-AB": {"scored": 880, "median_ratio": 1.53, "p95_ratio": 1.7, "max_ratio": 1.7, "violations_of_2cs": 0},
+       "CONTROLS_V3": {"scored": 9, "median_ratio": 1.6731, "max_ratio": 1.7, "violations_of_2cs": 0}},
+     "interpretation": "The observed maximum ratio is 1.7, not 2. The global envelope is valid but about 15 to 50 percent loose on these populations. A binding tighter bound must therefore use candidate components. The recorded observations contain no coherence values per candidate in the verification record (coh_rows only), so the component ceiling of observed coherence is not established here: UNCOMPUTED."},
+    {"id": "D5", "name": "Numerical safety",
+     "statement": "cs is an f32 value. The engine computes coh in f32 with weights in f32 and then forms cs * (1 + best_coh) in f32 before casting to f64. A real-number inequality is therefore insufficient. A conservative envelope is U_i = cs_i * (2 + eta) * (1 + delta) with eta and delta chosen from the f32 unit roundoff over the operation count (about 2^-23 per operation) plus a fixed absolute floor for cs = 0.",
+     "unsupported_states": "NaN or infinite scores, negative weights (treated as zero by coherence_multiplier_bound), and tie comparisons at equal bound values.",
+     "status": "DESIGN. The numerical constants are not yet fixed; no proof is claimed for the full chain of f32 accumulations (cov_weight, lexical and pool key are accumulated incrementally with subtraction; see V4-02G Q30/DOC-028)."},
+    {"id": "D6", "name": "Competitive termination",
+     "statement": "Evaluate candidates in decreasing U_i order with the exact structural scorer. Maintain the exact top-k frontier under the active score and document-id tie rule. Terminate when the next unevaluated U_i is strictly below the k-th exact score, or equal to it only if the tie cannot improve the selected result under the tie rule. If fewer than k eligible candidates exist, the inventory is fully evaluated.",
+     "worst_case": "Exhaustive evaluation when the envelope is loose; no pruning-rate claim is made.",
+     "status": "DESIGN. The scheduler contract is specified in the engine physics spec; not implemented."},
+    {"id": "D7", "name": "Existing query-level bound",
+     "statement": "The current engine already computes a query-level S_max-style bound (v3_diag.score_bound = lexical_bound * coherence_multiplier_bound * adjustment_multiplier_bound) and bound-violation counters (v3_finish_scoring). This is an existing capability that the candidate bound must reuse, not duplicate.",
+     "status": "VERIFIED in source (direct_runtime 3504-3506; v3_finish_scoring 2691-2750)."}
+  ],
+  "unresolved": [
+    "M_e (corpus max impact per expansion) is not stored; computing it needs a corpus pass and a new index field (index construction change).",
+    "Candidate-specific coherence ceilings require per-candidate positional computation; their cost is unmeasured.",
+    "The f32 error envelope over the full accumulation chain is not proven; D5 constants are not fixed.",
+    "Entropy additive arms have no envelope; metadata multiplier interaction is declared but not exercised in the battery."
+  ],
+  "not_claimed": ["no pruning rate", "no latency reduction", "no bound validity beyond the source-inspected envelope D3", "no retrieval-quality effect"]
+}

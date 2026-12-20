@@ -1,0 +1,16 @@
+FPI-00 Stage 0B — The Plastic Interface DESIGN_ONLY Commission Package
+[note_type=design_doc | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=fpi-00, stage-0b, plastic-interface, design-commission, design-only]
+
+Completed DESIGN_ONLY commission package for FPI-00 Stage 0B — The Plastic Interface (`fpi-00-plastic-interface-0b-v01`, `execution_authorized=false`, `Qualification=HOLD`).
+
+1. Gate 00 Scientific Reconciliation (`STAGE-0B-PREREQUISITE-RECONCILIATION.md`): Reconciled all 9 items against immutable Stage 0A.3-T receipts (SHA-256 anchored):
+   - Reachable states under compute_world_state: 12 generator / 21 local recodings (vs 6,561 combinatorial full lattice).
+   - Strict tie-aware vs forced-choice accuracy: B8 0.82720 / 0.86224 vs B7_GRU_W64 s0 0.82811, s1 0.83047 (+0.000909 non-significant != equivalence; forced-choice favors B8 by +3.18 to +3.41 pp).
+   - ECE tie-aware confound resolved (use ece_10bin_forced + abstention coverage-risk curves).
+   - Exact B6 contract: 6,272 fixed + 219 fast readout = 6,491 total (added Exact_B6_Frozen_Control lr=0 <= 1e-5 parity).
+   - B5_cap32 exact DEV_CONFIRM inf count reconciled as 7,814 / 73,728 (10.598%), fixing earlier narrative mix-up with DEV_TUNE (5,135 / 49,152 = 10.45%).
+   - Cumulative Stage 0A.3-T resource sum reconciled across all 5 phases: 2,018.172 s wall / 1,294.126 s CPU (17.97% of 7,200s budget).
+2. Matched Computational Ladder (`MATCHED-ARCHITECTURE-ROSTER.json`, <= 50k total elements, seeds 20261204/20261205, widths 32 & 64):
+   - Frozen 0A.3-T refs + Exact_B6_Frozen -> R0_Plain_GRU -> R1_Addressable_Fixed_GRU (key-routed T=1) -> CTM_Base_T4 -> CMM_Ctrl_T4 -> CMM_MatchedFixedP_T4 (capacity-matched control) -> PlasticCTM_FastP_T4 (46,429 fixed + 96 M + 512 P = 47,037 total).
+3. Mutable Transformation P_t (`FAST-WEIGHT-UPDATE-SPEC.md` & `MUTABLE-STATE-ABI.json`): Context-routed 2x16x16 bounded normalized delta outer-product updated strictly on due authoritative feedback via opaque source_handle FIFO traces; eta=0 parity <= 1e-5 (`CI-01`); 10 causal interventions `CI-01..CI-10` (`CAUSAL-INTERVENTION-CONTRACT.md`).
+4. Resource Feasibility Flag (`RESOURCE-FEASIBILITY.md`): Full W32/W64 ladder + T_within=4 + CI-01..CI-10 totals ~7,705 s estimated CPU (~7% over 7,200 s initial cap), peak <420 MiB inc RSS. Requests Owner approval of Option A (10,800 CPU-s expansion or Wave-1 W64 scoping) prior to any future OWNER:GO.

@@ -1,0 +1,61 @@
+{
+  "model_name": "Ternary-Bonsai-2.5-27B",
+  "entries": [
+    {
+      "object_class": "weights.vocab.token_embd (265.2 MiB)",
+      "phase": "ModelInit",
+      "default_residency": "VRAM (265.2 MiB static allocation)",
+      "memorphosis_residency": "Host Pinned RAM / Zero-Copy mmap (0 MiB VRAM)",
+      "movement_or_elimination": "Frees 265.2 MiB VRAM (+15,090 Q4_0 KV cells); lookup ships 1-4 rows (1.1-4.5 KiB) H2D in ~35 us"
+    },
+    {
+      "object_class": "weights.mtp.blk64 (228.5 MiB)",
+      "phase": "AutoregressiveDecode",
+      "default_residency": "Skipped if draft_max=0 at boot; otherwise pinned in VRAM",
+      "memorphosis_residency": "VRAM under MTP active; Unloaded / Host-parked when draft_rate < crossover",
+      "movement_or_elimination": "Dynamic residency lease frees 228.5 MiB on low-acceptance or memory-pressure regimes"
+    },
+    {
+      "object_class": "scratch.prism_hadamard.1024 (4.0 MiB + 402 GEMMs/tok)",
+      "phase": "AutoregressiveDecode",
+      "default_residency": "Materialized F32 1024x1024 matrix in VRAM; dense MUL_MAT per layer",
+      "memorphosis_residency": "Eliminated (fused in-register/shared-memory FWHT-1024 butterfly inside Norm/SwiGLU)",
+      "movement_or_elimination": "Zero global matrix reads; replaces 1024^2 FLOPs with 10*1024 butterfly ops + fuses kernel launches"
+    },
+    {
+      "object_class": "state.deltanet.recurrent_s (144 MiB)",
+      "phase": "MtpDraftAndVerify",
+      "default_residency": "Full copy/update in VRAM",
+      "memorphosis_residency": "Immutable S_committed in VRAM + lightweight step deltas / 1-slot staged commit",
+      "movement_or_elimination": "Prevents 4x144 MiB = 576 MiB checkpoint duplication during speculative branching"
+    },
+    {
+      "object_class": "state.deltanet.recurrent_s (144 MiB)",
+      "phase": "SpeculativeRejection",
+      "default_residency": "Overwrite/restore checkpoint",
+      "memorphosis_residency": "Discard uncommitted trajectory buffer (O(1) pointer discard, zero state rollback copy)",
+      "movement_or_elimination": "Guarantees byte-exact S_committed invariance under repeated partial or full rejection"
+    },
+    {
+      "object_class": "state.full_attn.kv_cache",
+      "phase": "ContextGrowth",
+      "default_residency": "All-VRAM (OOMs >32K FP16 / >98K Q4_0) or fixed VMM --kv-vram-cells",
+      "memorphosis_residency": "GpuOnly (<= VRAM cap) -> L3HotPrefixSplit (overflow <= 88 MiB) -> PcieCudaVmmTiered (>88 MiB)",
+      "movement_or_elimination": "Physical machine-atlas driven transition prevents 23.7 GB/s DDR4 CPU regression beyond L3"
+    },
+    {
+      "object_class": "Session State (DeltaNet S + Conv + KV)",
+      "phase": "SessionSuspension",
+      "default_residency": "llama-server /slots/0 serialized NVMe file (1.33 GiB in 23.95 s at 42K)",
+      "memorphosis_residency": "Pinned Host RAM async D2H ring (~897 MiB @ 25.48 GB/s -> ~35 ms)",
+      "movement_or_elimination": "Separates RAM-resident warm parking (~35 ms) from durable NVMe checkpointing (~24 s)"
+    },
+    {
+      "object_class": "Session State (DeltaNet S + Conv + KV)",
+      "phase": "SessionRestoration",
+      "default_residency": "File restore (2.33 s from OS page cache) or re-prefill (39.53 s)",
+      "memorphosis_residency": "Pinned Host RAM H2D async restore (~35 ms) + immediate CUDA Graph resume",
+      "movement_or_elimination": "Restores full 48+16 state with zero recomputation"
+    }
+  ]
+}

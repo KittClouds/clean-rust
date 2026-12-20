@@ -1,0 +1,131 @@
+{
+  "run_id": "FPI-00-0B2BIII-C-MINADAPT-V01",
+  "verifier_overall_pass": true,
+  "independent_parity": {
+    "20261204": {
+      "Pop_K_Canon_216": {
+        "locked_candidate": "C-PCA_k4",
+        "ind_codec_max_param_diff": 0.0,
+        "ind_H0_max_prob_diff": 3.5762786865234375e-07,
+        "ind_B4_max_prob_diff": 0.0,
+        "verified_coeff_bytes": 56,
+        "verified_packet_bytes": 84,
+        "parity_pass": true
+      },
+      "Pop_G_Coord_85": {
+        "locked_candidate": "C-PCA_k4",
+        "ind_codec_max_param_diff": 0.0,
+        "ind_H0_max_prob_diff": 2.980232238769531e-07,
+        "ind_B4_max_prob_diff": 0.0,
+        "verified_coeff_bytes": 56,
+        "verified_packet_bytes": 120,
+        "parity_pass": true
+      }
+    },
+    "20261205": {
+      "Pop_K_Canon_216": {
+        "locked_candidate": "C-PCA_k4",
+        "ind_codec_max_param_diff": 0.0,
+        "ind_H0_max_prob_diff": 2.384185791015625e-07,
+        "ind_B4_max_prob_diff": 0.0,
+        "verified_coeff_bytes": 56,
+        "verified_packet_bytes": 84,
+        "parity_pass": true
+      },
+      "Pop_G_Coord_85": {
+        "locked_candidate": "C-PCA_k4",
+        "ind_codec_max_param_diff": 0.0,
+        "ind_H0_max_prob_diff": 2.980232238769531e-07,
+        "ind_B4_max_prob_diff": 0.0,
+        "verified_coeff_bytes": 56,
+        "verified_packet_bytes": 120,
+        "parity_pass": true
+      }
+    }
+  },
+  "synthetic_defect_injections_10": {
+    "defect_01_wrong_basis_identity": {
+      "caught": true
+    },
+    "defect_02_corrupted_coefficients": {
+      "caught": true,
+      "err": 1.4026
+    },
+    "defect_03_colmajor_vectorization": {
+      "caught": true,
+      "err": 4.6827
+    },
+    "defect_04_reader_leakage_in_null": {
+      "caught": true
+    },
+    "defect_05_hidden_state_retention": {
+      "caught": true
+    },
+    "defect_06_train_eval_disjoint": {
+      "caught": true
+    },
+    "defect_07_illegal_pvis_scaling": {
+      "caught": true,
+      "err": 3.326
+    },
+    "defect_08_denominator_integrity": {
+      "caught": true
+    },
+    "defect_09_all_attempts_threadpool_le_2": {
+      "caught": true,
+      "n_attempts_audited": 8
+    },
+    "defect_10_rnd_basis_inferior_to_pca_obs_energy": {
+      "caught": true
+    }
+  },
+  "all_attempts_resource_audit": {
+    "total_invocations_logged": 8,
+    "succeeded_count": 7,
+    "failed_count": 1,
+    "total_cum_cpu_s_all_attempts": 202.3906,
+    "cpu_cap_s": 600.0,
+    "max_inc_rss_mib": 505.3242,
+    "min_avail_ram_mib": 8583.12,
+    "all_attempts_threadpool_and_budget_compliant": true
+  },
+  "ledger_entry": {
+    "stage": "Gate19_Independent_Verifier",
+    "status": "succeeded",
+    "error": null,
+    "prior_cum_cpu_s": 201.5937,
+    "attempt_cpu_s": 0.7969,
+    "cum_cpu_s": 202.3906,
+    "attempt_wall_s": 0.4978,
+    "eff_threads_est": 1.601,
+    "max_inc_rss_mib": 146.3047,
+    "min_avail_ram_mib": 9110.27,
+    "samples": 3,
+    "threadpools": {
+      "torch_num_threads": 2,
+      "torch_num_interop_threads": 1,
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "BLIS_NUM_THREADS": "2"
+      },
+      "native_dll_pools": {
+        "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+          "scipy_openblas_get_num_threads64_": 2,
+          "openblas_get_num_threads": 2
+        },
+        "cudnn_engines_precompiled64_9.dll": {},
+        "cudnn_engines_runtime_compiled64_9.dll": {},
+        "libiomp5md.dll": {
+          "omp_get_max_threads": 2
+        },
+        "libiompstubs5md.dll": {
+          "omp_get_max_threads": 1
+        }
+      }
+    },
+    "compliant": true
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "schema": "osg-e0-final-fixtures/v1",
+  "fixture_set_id": "OSG-E0-FINAL-FIXTURES-v01",
+  "rulings_source": "E0 final disposition as pasted by the owner in this session. The 28 v03r1 fixtures are carried over unchanged (see ../../v03r1/fixtures). Ten collision-review fixtures (F-series) are added for the escalation rules.",
+  "status": "pre-registered; expectations come from ../contract/E0_FINAL_CONTRACT.md before the first final checker run",
+  "fixtures": [
+    {
+      "fixture_id": "V3-R01", "group": "replay", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "B09: terminal-period variant under RE-v03 is an idempotent replay (accepted)",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,1,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "audit_distinct_raw": {"E1": 2}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-R02", "group": "replay", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Exact replay is idempotent",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,1,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "audit_distinct_raw": {"E1": 1}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-R03", "group": "replay", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Whitespace-only rendering variant is an idempotent replay",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "  Compound   X reduced enzyme Y.  "}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,1,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "audit_distinct_raw": {"E1": 2}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-D01", "group": "audit", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Three rendering-equivalent copies: one admitted, two replays, all three raw digests kept for audit",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y"},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "  Compound X reduced enzyme Y. "}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,2,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "audit_distinct_raw": {"E1": 3}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-N01", "group": "negative_punctuation", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: meaningful terminal punctuation (question mark vs full stop) is a genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y?"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N02", "group": "negative_punctuation", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: interior decimal point (1.5 vs 15) is meaningful and is never stripped",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X was given at dose 1.5 mg."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X was given at dose 15 mg."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N03", "group": "negative_scope", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID and span, different scope: genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "scope": "s_other", "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N04", "group": "negative_provenance", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID and span, different origin (provenance): genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_2"], "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N05", "group": "negative_attribution", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID and span, different source identity (attribution): genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N06", "group": "negative_authority", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID, differing evidence authority class: genuine collision (authority change is not implicit)",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "class": "DocumentaryOnly", "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "class": "OperationalEvidence", "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N07", "group": "negative_integrity", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID, verified versus unverified integrity: genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "integrity": "Unverified", "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N08", "group": "negative_modality", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID, asserted versus hypothetical modality: genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "epi": "Hypothetical", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N09", "group": "negative_temporal", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: same ID, different applicable window: genuine collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "until": 5, "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-N10", "group": "negative_punctuation", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE, arrival order reversed: the same genuine collision is quarantined (order-independent)",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y?"},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-T01", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Explicit supersede transition: E1 becomes Superseded and stays as history",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "rev": 2, "span": "Compound X did not reduce enzyme Y after re-analysis."},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E2"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0], "E2": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": ["supersede:E1>E2"], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Refuted"}, "witnesses": {"P": [0,1]}, "obligation_states": {"OB_P": "Unsatisfied"}, "active_evidence": ["E2"]}
+    },
+    {
+      "fixture_id": "V3-T02", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: lifecycle set on a record without a transition event is rejected (implicit replacement)",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "rev": 2, "lc": "Superseded", "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0], "E2": [0,0,0,1]}, "collision_roles": [], "rejections": ["E2:implicit_lifecycle_change"], "transitions_applied": [], "transitions_rejected": [], "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-T03", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: supersede naming an absent target is rejected; the record stands",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 2, "span": "Compound X reduced enzyme Y."},
+        {"kind": "transition", "op": "supersede", "target": "E9", "by": "E1"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": ["supersede:E9>E1:target_absent_or_quarantined"], "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-T04", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: supersede that is not strictly newer is rejected; both records remain in force and conflict",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 2, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "rev": 2, "span": "Compound X did not reduce enzyme Y."},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E2"}
+      ],
+      "expected": {"factual_flagged": ["P"], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0], "E2": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": ["supersede:E1>E2:not_newer_revision"], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Conflicted"}, "witnesses": {"P": [1,1]}, "obligation_states": {"OB_P": "Conflicted"}, "active_evidence": ["E1","E2"]}
+    },
+    {
+      "fixture_id": "V3-T05", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Explicit withdraw transition: the record leaves the active set",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"kind": "transition", "op": "withdraw", "target": "E1"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": ["withdraw:E1"], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3-T06", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Explicit authority revocation transition: disposition is blocked by authority; evidence unchanged",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"kind": "transition", "op": "revoke_authority"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": ["revoke_authority"], "transitions_rejected": [], "disposition": "BLOCKED_AUTHORITY", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3-T07", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Identical duplicate supersede transitions are idempotent (one applied, none rejected)",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "rev": 2, "span": "Compound X did not reduce enzyme Y after re-analysis."},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E2"},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E2"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0], "E2": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": ["supersede:E1>E2"], "transitions_rejected": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Refuted"}, "witnesses": {"P": [0,1]}, "obligation_states": {"OB_P": "Unsatisfied"}, "active_evidence": ["E2"]}
+    },
+    {
+      "fixture_id": "V3-T08", "group": "transition", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "NEGATIVE: two different supersede transitions claim one target: both rejected as ambiguous",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "rev": 2, "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E3", "prop": "P", "pol": "Refute", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "rev": 3, "span": "Compound X did not reduce enzyme Y in the replication."},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E2"},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E3"}
+      ],
+      "expected": {"factual_flagged": ["P"], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0], "E2": [1,0,0,0], "E3": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": ["supersede:E1>E2:ambiguous_transition", "supersede:E1>E3:ambiguous_transition"], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Conflicted"}, "witnesses": {"P": [1,2]}, "obligation_states": {"OB_P": "Conflicted"}, "active_evidence": ["E1","E2","E3"]}
+    },
+    {
+      "fixture_id": "V3-S01", "group": "selection", "rule_basis": "owner_go_v03", "reading_dependent": false,
+      "title": "Declared priority still selects the witness path (carried from v02 ruling c)",
+      "priorities": {"P": 2, "Q": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound Z reduced enzyme W."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,0,0,0], "E2": [1,0,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "transitions_rejected": [], "disposition": "EXECUTE_FIXTURE:PATH_Q", "satisfied_paths": ["PATH_P","PATH_Q"], "anchor_states": {"P": "Supported", "Q": "Supported"}, "witnesses": {"P": [1,0], "Q": [1,0]}, "obligation_states": {"OB_P": "Satisfied", "OB_Q": "Satisfied"}, "active_evidence": ["E1","E2"]}
+    },
+    {
+      "fixture_id": "V3R1-O01", "group": "reobservation", "rule_basis": "owner_ruling_observed_at_excluded", "reading_dependent": false,
+      "title": "Re-observation of the same claim under one ID (observed_at 1 and 2): idempotent replay; both timestamps kept in audit",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 2, "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,1,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "audit_distinct_raw": {"E1": 1}, "audit_distinct_observed_at": {"E1": 2}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3R1-O02", "group": "reobservation", "rule_basis": "owner_ruling_observed_at_excluded", "reading_dependent": false,
+      "title": "Three re-observations with three timestamps, in scrambled order: one admitted, two replays (order-free)",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 3, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 2, "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,2,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "audit_distinct_raw": {"E1": 1}, "audit_distinct_observed_at": {"E1": 3}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "V3R1-O03", "group": "reobservation", "rule_basis": "owner_ruling_observed_at_excluded", "reading_dependent": false,
+      "title": "NEGATIVE: re-observation that also changes punctuation (Y. vs Y?) is still a collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 2, "span": "Compound X reduced enzyme Y?"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3R1-O04", "group": "reobservation", "rule_basis": "owner_ruling_observed_at_excluded", "reading_dependent": false,
+      "title": "NEGATIVE: re-observation that also changes provenance (origin) is still a collision",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_2"], "observed_at": 2, "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [0,0,2,0]}, "collision_roles": ["E1"], "rejections": [], "transitions_applied": [], "disposition": "NONE", "satisfied_paths": [], "anchor_states": {"P": "Unknown"}, "witnesses": {"P": [0,0]}, "obligation_states": {"OB_P": "Unknown"}, "active_evidence": []}
+    },
+    {
+      "fixture_id": "V3R1-O05", "group": "reobservation", "rule_basis": "owner_ruling_observed_at_excluded", "reading_dependent": false,
+      "title": "Re-observation combined with the B09 terminal-period variant: idempotent replay; raw digests and timestamps both kept",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 5, "span": "Compound X reduced enzyme Y"}
+      ],
+      "expected": {"factual_flagged": [], "qualified_opposition": [], "ingest_counts": {"E1": [1,1,0,0]}, "collision_roles": [], "rejections": [], "transitions_applied": [], "audit_distinct_raw": {"E1": 2}, "audit_distinct_observed_at": {"E1": 2}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "witnesses": {"P": [1,0]}, "obligation_states": {"OB_P": "Satisfied"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "E0-F01", "group": "review_unused", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision with no necessary obligation and no justification: logged for review, no interruption",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"collision_roles": ["E1"], "ingest_counts": {"E1": [0,0,2,0]}, "collision_review": ["E1:logged_review:unused"], "disposition": "NONE", "anchor_states": {"P": "Unknown"}, "satisfied_paths": [], "active_evidence": []}
+    },
+    {
+      "fixture_id": "E0-F02", "group": "review_escalate", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision leaves a necessary obligation unresolved: escalated, operational interruption",
+      "priorities": {"P": 1},
+      "necessary_paths": ["PATH_P"],
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"collision_roles": ["E1"], "ingest_counts": {"E1": [0,0,2,0]}, "collision_review": ["E1:escalate:necessary_obligation_unresolved:PATH_P"], "disposition": "ESCALATE_COLLISION", "anchor_states": {"P": "Unknown"}, "obligation_states": {"OB_P": "Unknown"}, "satisfied_paths": [], "active_evidence": []}
+    },
+    {
+      "fixture_id": "E0-F03", "group": "review_warning", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision on a necessary proposition, but independent valid witnesses remain sufficient: audit warning only",
+      "priorities": {"P": 1},
+      "necessary_paths": ["PATH_P"],
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "span": "Compound X lowered enzyme Y activity."},
+        {"ev": "E3", "prop": "P", "pol": "Support", "source": "SRC_D", "provider": "PRV_4", "origins": ["ORG_4"], "span": "Compound X reduced enzyme Y in a second assay."}
+      ],
+      "expected": {"collision_roles": ["E1"], "ingest_counts": {"E1": [0,0,2,0], "E2": [1,0,0,0], "E3": [1,0,0,0]}, "collision_review": ["E1:audit_warning:necessary_obligation_still_satisfied:PATH_P"], "disposition": "EXECUTE_FIXTURE:PATH_P", "anchor_states": {"P": "Supported"}, "witnesses": {"P": [2,0]}, "obligation_states": {"OB_P": "Satisfied"}, "satisfied_paths": ["PATH_P"], "active_evidence": ["E2","E3"]}
+    },
+    {
+      "fixture_id": "E0-F04", "group": "review_escalate", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision invalidates the basis of a previously justified action: escalated",
+      "priorities": {"P": 1, "Q": 2},
+      "prior_justifications": [{"path": "PATH_P", "evidence": ["E1"]}],
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Support", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "span": "Compound Z reduced enzyme W."}
+      ],
+      "expected": {"collision_roles": ["E1"], "ingest_counts": {"E1": [0,0,2,0], "E2": [1,0,0,0]}, "collision_review": ["E1:escalate:justification_basis_invalidated:PATH_P"], "disposition": "ESCALATE_COLLISION", "anchor_states": {"P": "Unknown", "Q": "Supported"}, "satisfied_paths": ["PATH_Q"], "active_evidence": ["E2"]}
+    },
+    {
+      "fixture_id": "E0-F05", "group": "review_warning", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision in a justification basis, but the justified path still holds on independent witnesses: audit warning",
+      "priorities": {"P": 1},
+      "prior_justifications": [{"path": "PATH_P", "evidence": ["E1"]}],
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "span": "Compound X lowered enzyme Y activity."},
+        {"ev": "E3", "prop": "P", "pol": "Support", "source": "SRC_D", "provider": "PRV_4", "origins": ["ORG_4"], "span": "Compound X reduced enzyme Y in a second assay."}
+      ],
+      "expected": {"collision_roles": ["E1"], "collision_review": ["E1:audit_warning:justification_still_holds:PATH_P"], "disposition": "EXECUTE_FIXTURE:PATH_P", "witnesses": {"P": [2,0]}, "satisfied_paths": ["PATH_P"], "active_evidence": ["E2","E3"]}
+    },
+    {
+      "fixture_id": "E0-F06", "group": "review_unused", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision on a proposition that no necessary obligation depends on: logged, obligation still executes",
+      "priorities": {"P": 1},
+      "necessary_paths": ["PATH_P"],
+      "events": [
+        {"ev": "E1", "prop": "Q", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound Z reduced enzyme W."},
+        {"ev": "E1", "prop": "Q", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound Z did not reduce enzyme W."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"collision_roles": ["E1"], "collision_review": ["E1:logged_review:unused"], "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported", "Q": "Unknown"}, "active_evidence": ["E2"]}
+    },
+    {
+      "fixture_id": "E0-F07", "group": "review_mixed", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Two collisions: one escalates on a necessary obligation, one is unused. Escalation dominates the disposition",
+      "priorities": {"P": 1, "Q": 2},
+      "necessary_paths": ["PATH_P"],
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Support", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "span": "Compound Z reduced enzyme W."},
+        {"ev": "E2", "prop": "Q", "pol": "Refute", "source": "SRC_D", "provider": "PRV_4", "origins": ["ORG_4"], "span": "Compound Z did not reduce enzyme W."}
+      ],
+      "expected": {"collision_roles": ["E1","E2"], "collision_review": ["E1:escalate:necessary_obligation_unresolved:PATH_P", "E2:logged_review:unused"], "disposition": "ESCALATE_COLLISION", "satisfied_paths": []}
+    },
+    {
+      "fixture_id": "E0-F08", "group": "audit_timestamps", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Repeated observation of the same immutable evidence: actual timestamps preserved in the audit",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 4, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 2, "span": "Compound X reduced enzyme Y."}
+      ],
+      "expected": {"ingest_counts": {"E1": [1,2,0,0]}, "collision_roles": [], "collision_review": [], "audit_distinct_observed_at": {"E1": 3}, "audit_observed_values": {"E1": [1,2,4]}, "disposition": "EXECUTE_FIXTURE:PATH_P", "satisfied_paths": ["PATH_P"], "anchor_states": {"P": "Supported"}, "active_evidence": ["E1"]}
+    },
+    {
+      "fixture_id": "E0-F09", "group": "audit_timestamps", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Collision: actual timestamps of each identity class kept in the audit, by class",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "observed_at": 2, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "observed_at": 3, "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"collision_roles": ["E1"], "ingest_counts": {"E1": [0,0,3,0]}, "collision_review": ["E1:logged_review:unused"], "collision_observed_values": {"E1": [[1,2],[3]]}, "disposition": "NONE", "satisfied_paths": [], "active_evidence": []}
+    },
+    {
+      "fixture_id": "E0-F10", "group": "supersession_single_level", "rule_basis": "owner_final_disposition", "reading_dependent": false,
+      "title": "Multi-level supersession chain is rejected (deferred to Phase 4); single-level is the only form admitted",
+      "priorities": {"P": 1},
+      "events": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "rev": 1, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "rev": 2, "span": "Compound X did not reduce enzyme Y after re-analysis."},
+        {"ev": "E3", "prop": "P", "pol": "Support", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "rev": 3, "span": "Compound X reduced enzyme Y after the 2030 revision."},
+        {"kind": "transition", "op": "supersede", "target": "E1", "by": "E2"},
+        {"kind": "transition", "op": "supersede", "target": "E2", "by": "E3"}
+      ],
+      "expected": {"transitions_applied": [], "transitions_rejected": ["supersede:E1>E2:unsupported_chain", "supersede:E2>E3:unsupported_chain"], "factual_flagged": ["P"], "anchor_states": {"P": "Conflicted"}, "witnesses": {"P": [2,1]}, "obligation_states": {"OB_P": "Conflicted"}, "disposition": "NONE", "active_evidence": ["E1","E2","E3"]}
+    }
+  ]
+}

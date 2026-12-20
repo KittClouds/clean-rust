@@ -1,0 +1,16 @@
+CLAUDIA A02-CS Supplemental DESIGN_ONLY Pack & Static S4xS4 Dependency Proof
+[note_type=charter | author=antigravity | revision=2 | status=design_pending_review | authority=working_note | tags=claudia-gf-a02, claudia-gf-a02-cs, channel-symmetry, design-only, s4-x-s4 | edit_reason=Lock Scientist 1 Gate CS-00 preflight clarifications prior to OWNER:GO]
+
+A02-CS (CLAUDIA Ascent II — The Language of Computational Organs) DESIGN_ONLY supplemental refinement registered under research:design:claudia-gf-a02-cs:supplement:20261202T0255Z (linked part_of research:design:claudia-gf-a02:pack:20261202T0230Z). Execution remains strictly UNEXECUTED (DESIGN_PENDING_REVIEW, Qualification HOLD, awaiting OWNER:GO). Key static source-dependency findings from hybrid_lineage.py & tp_lineage.py: (1) Static candidate group is full G = S4_reach x S4_cont (576 joint permutations), NOT restricted to diagonal S4, because upstream_net[0] consumes reachability (cols 0:16) and containment (cols 16:32) on completely disjoint columns, gate_edge_net modulates E_reach_base only, raw_cap_step/total are shared scalar per-channel Frobenius bounds, and tp_edge[24:25] max-sat reductions are symmetric invariants. (2) General O(4)/GL(4) mixing and positive scaling (T'_c = a_c T_c) are statically ruled out as exact symmetries (per-channel bilinear composition, additive I_ent in _open_frontier_pair, fixed 0.25 saturation knee, sigmoid edge/gate nets), placing positive scaling strictly inside T2/T3 primitive calibration + source-exact recomputation. (3) Updated HYPOTHESIS-DISPOSITION.md with CS-H1..H3 + CS01..05, authored A02-CS-CHARTER-SUPPLEMENT.md (incorporating note_77336928122a4d8e preflight clarifications and T0..T6 translation ladder) and ORGAN-INTERFACE-SIGNATURES.yaml skeleton. References: note_8f139c800b294f59, note_bb2e09b507cf45d7, note_77336928122a4d8e, note_bf83befb788b4086.
+
+
+
+## Gate CS-00 Pre-Flight Locks Registered (research:design:claudia-gf-a02-cs:preflight_locks:20261202T0302Z)
+1. Gather convention locked algebraically: output/state `z_new = z[perm]`, upstream rows `V_new = V[perm, :]`, compensating input weight `W_new = W[:, perm]` (`W @ P^T`), NOT `inv_perm`. Corrected earlier text in `CHANNEL-DEPENDENCY-MAP.md` and `CANDIDATE-SYMMETRY-GROUP.json`.
+2. Non-involutive 3-cycles and 4-cycles (where `perm != inv_perm`) mandated in Gate CS-00 native reparameterization controls.
+3. Separate algebraic proof from float32 parity residuals, intermediate tensor diffs, tolerances (`<=1e-6`), and generator-level evidence; explicitly record `S4xS4` non-maximality.
+4. State reconciled: carried `(T_reach, T_cont, M1_up)` is `134,144 B` (`131.0 KiB`/root; `4,192.0 KiB = 4.09 MiB` @ `B=32`, `float32`); A01's `928.1 KiB` note flagged as unreconciled historical documentation pending live Gate CS-00 allocation telemetry.
+5. Checkpoint paths in `ORGAN-INTERFACE-SIGNATURES.yaml` corrected to verified custody paths (`D:/codex-runs/claudia-gf-v01/runs/...`) matching `CHECKPOINT-GENEALOGY.json` and `DONOR-RECIPIENT-ANCESTRY.json`.
+6. Retain insensitive negative controls alongside loud failures (`CS05`).
+
+Execution remains strictly on HOLD awaiting explicit OWNER:GO.

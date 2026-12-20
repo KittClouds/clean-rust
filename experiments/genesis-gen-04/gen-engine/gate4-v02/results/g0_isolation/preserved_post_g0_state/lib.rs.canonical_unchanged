@@ -1,0 +1,30 @@
+//! GEN's standalone execution and observation surface.
+//!
+//! The compatibility core is a byte-preserved snapshot of the qualified GEN-02/03
+//! implementation. The public typed pipeline wraps that core without mutating the
+//! historical research sources.
+
+pub mod acq_v01;
+pub mod direct_runtime;
+pub mod engine;
+pub mod entropy_math;
+pub mod pack_eval;
+pub mod pipeline;
+pub mod profile;
+pub mod semantic_guard;
+pub mod telemetry;
+pub mod v3_math;
+
+pub use acq_v01::{
+    AcqV01Config, CompoundConfig, OovPolicy, StemConfig, StemWinnerPolicy, Tier2Config,
+};
+pub use pack_eval::{AtlasPacket, AtlasQuery, PassageRecord, SemanticFoil, SpanWitness};
+pub use pipeline::{CandidatePoolPolicy, DeliveryBudget, GenEngine, QueryPlan, QueryWorkspace};
+pub use profile::{FrozenProfile, MechanismRepertoire, RepertoireEntry};
+pub use telemetry::{
+    AcqCounters, MechanismId, StageId, StageTelemetry, TelemetryOff, TraceBuffer, TraceEvent,
+};
+pub use v3_math::{
+    MissReason, RelevanceMode, SelectionStep, StopReason, UtilityBreakdown, V3Admission, V3Config,
+    V3Delivery, V3DiagnosticSummary,
+};

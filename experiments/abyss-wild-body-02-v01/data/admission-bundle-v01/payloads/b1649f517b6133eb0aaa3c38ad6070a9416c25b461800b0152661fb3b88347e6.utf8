@@ -1,0 +1,16 @@
+PH-05 Confluence Qualification & H1-H6 Summary Checkpoint
+[note_type=checkpoint | author=antigravity | revision=1 | status=completed_scoped | authority=working_note | tags=ph05, confluence, pharos, qualification, memory-ascent]
+
+# PH-05 Confluence Qualification Checkpoint (`PHAROS-PH05-CONFLUENCE-V01`)
+
+- **Disposition:** `PHAROS_PH05_CONFLUENCE_COMPLETE_SCOPED`
+- **Registered V3 Run Key:** `research:run:pharos-ph05-confluence-v01:ph05-confluence-qual-20261207:a001`
+- **Derived From:** `research:run:pharos-ph04-conservation-of-identity-v01:ph04-conservation-qual-20261207:a001`
+- **Verification:** `cargo fmt --check` = 0, scoped `clippy -D warnings` = 0, `147/147` offline workspace tests passing (`0` failed, `0` ignored), `14/14` demo checks, `20/20` Sec 42 controls, `0`-disagreement differential oracle, `0` protected edits across `rust/`, PH-01..PH-04, `bc1-02`, `bc1-03`, and `ii-02d`.
+- **900.0 s Operational Screen:** `3.608 s / 900.0 s` (`0.401%`).
+  - `ArmD_SelectiveTyped`: `1.00` recall (`5/5`), `1.00` precision vs `ArmA_Genesis` (`0.20`), `ArmA_PharosReverse` (`0.40`), `ArmA_FirstBreath` (`0.40`).
+  - `ArmE_EqualInfoUnified` & `ArmD_ShamShuffledHints` tie `ArmD_SelectiveTyped` (`1.00` recall, `71` source reads) on full compound obligations (honest H2 compound caveat).
+  - Case 1 direct exact fast path: `1` invocation, `0` GENESIS/Graph/First Breath calls, `106.3 us` median vs `55.25 us` standalone.
+  - Case 2 batched 8-ID reverse: `7.08x` speedup (`4726.3 us` vs `33463.5 us`), `441` source reads & `36,617 B` saved.
+  - Case 6 cache invalidation: `1` miss -> `1` hit (`528 B`) -> `invalidate_for_lexical_change()` -> discovered `doc://delayed-empty` cleanly.
+  - OS Peak Working Set: host `11.1 MiB` (`11,632,640 B`) + companion worker `7.8 MiB` (`8,196,096 B`) = `18.9 MiB` (`19,828,736 B`) <= `256 MiB` ref ceiling (`DiscoveryVirusLane::Omitted`).

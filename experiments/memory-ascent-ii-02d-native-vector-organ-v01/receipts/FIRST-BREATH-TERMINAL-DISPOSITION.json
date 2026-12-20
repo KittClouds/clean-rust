@@ -1,0 +1,39 @@
+{
+  "receipt": "FIRST-BREATH-TERMINAL-DISPOSITION",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "directive": "MEMORY-ASCENT-II-02D-V01 · THE FIRST BREATH",
+  "disposition": "FIRST_BREATH_NATIVE_VECTOR_ORGAN_RELEASE_CANDIDATE_SCOPED",
+  "unqualified_release": false,
+  "statement": "A scoped release candidate for the native numerical organ, within the contract stated in FIRST-BREATH-NATIVE-CONTRACT.md and the operating envelope. It is not an unqualified release. Adoption and deployment remain with the owner. No evidence in this package is promoted to owner-accepted or production authority.",
+  "basis": {
+    "gate_matrix": "receipts/FIRST-BREATH-GATE-MATRIX.json",
+    "gate_counts": {"PASS": 6, "PASS_SCOPED": 9, "PARTIAL": 0, "FAIL": 0, "NOT_APPLICABLE": 0},
+    "rerun_after_formatting": "receipts/final-04/FIRST-BREATH-FINAL-04-RERUN-COMPARISON.json: all non-timing fields of the 12 final-02 receipts reproduced by the rebuilt final-04 binaries",
+    "material_unresolved_failures": [],
+    "preserved_conditions_not_material_to_the_release_contract": [
+      "F-01 and R-16: the inherited engine test inherited_allocations overflows the default stack in debug builds (7 of 20 runs failed; RUST_MIN_STACK 16 MiB: 20 of 20; release: 20 of 20). Preserved, not repaired, test file not modified.",
+      "F-08: workspace rust-version lowered from 1.89 to 1.85; no reason is recorded in the setup receipts; owner to confirm.",
+      "R-11: two engine test files present only in the workspace copy with untraceable provenance; owner to decide.",
+      "G2-1: no organ-level test corrupts bytes inside the store and checks activation refusal; the engine-boundary tamper control is in place."
+    ]
+  },
+  "excluded_from_the_claim": [
+    "no MCP build or publication to a gateway (R-15)",
+    "no sibling MCP server accepted for the protected BC1-03 gateway (R-01); owner decision",
+    "no Job-object enforcement of the 256 MiB historical limit (R-02)",
+    "no global exact top-k under refinement (R-05)",
+    "no cross-host restore (R-13)",
+    "no parity claim on any real embedding population (R-14)",
+    "no universal latency, recall or memory claim (R-06, R-09, R-12)",
+    "no QJL claim",
+    "no reopening of the TurboQuant Refinery or Foundry",
+    "no push, deploy or remote publication"
+  ],
+  "owner_decisions_requested": [
+    "R-01: accept the sibling MCP server for FB-G12, or authorize integration inside the protected BC1-03 gateway",
+    "R-02: whether the 256 MiB Job-object limit must be enforced before adoption, and by which mechanism",
+    "F-08: confirm the workspace rust-version change from 1.89 to 1.85",
+    "R-11: decide the provenance of the two engine test files of unknown origin"
+  ],
+  "library_registration": "pending until the registration step records run keys; see the handoff for the keys"
+}

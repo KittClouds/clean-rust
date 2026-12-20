@@ -1,0 +1,190 @@
+{
+  "$id": "kestrel.semantic-perception.candidate-interface.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "candidate_generation": {
+      "properties": {
+        "max_width_tokens": {
+          "const": 32
+        },
+        "policy": {
+          "type": "string"
+        },
+        "tokenizer_hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tokenizer_hash",
+        "max_width_tokens",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "candidates": {
+      "items": {
+        "properties": {
+          "admission": {
+            "properties": {
+              "accepted": {
+                "type": "boolean"
+              },
+              "rule": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "accepted",
+              "rule"
+            ],
+            "type": "object"
+          },
+          "competing_hypotheses": {
+            "description": "Label-blind overlapping or adjacent candidate occurrence IDs.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "conditional_type_prediction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conditional_type_scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "existence_score": {
+            "properties": {
+              "calibrated": {
+                "const": false
+              },
+              "score_type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "value",
+              "score_type",
+              "calibrated"
+            ],
+            "type": "object"
+          },
+          "occurrence_id": {
+            "description": "Document-local candidate occurrence, distinct from entity/event identity.",
+            "type": "string"
+          },
+          "source_span_utf8": {
+            "properties": {
+              "end_byte": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "start_byte": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "start_byte",
+              "end_byte"
+            ],
+            "type": "object"
+          },
+          "surface_text": {
+            "type": "string"
+          },
+          "token_span": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "occurrence_id",
+          "token_span",
+          "source_span_utf8",
+          "surface_text",
+          "existence_score",
+          "conditional_type_scores",
+          "admission",
+          "competing_hypotheses"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "document_id": {
+      "type": "string"
+    },
+    "document_utf8_bytes": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "provenance": {
+      "properties": {
+        "checkpoint_sha256": {
+          "type": "string"
+        },
+        "feature_cache_sha256": {
+          "type": "string"
+        },
+        "scorer_version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "kestrel.semantic-perception.candidate-interface.v1"
+    },
+    "selection": {
+      "properties": {
+        "cap": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "policy": {
+          "type": "string"
+        },
+        "tie_break": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy",
+        "cap",
+        "tie_break"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "document_id",
+    "document_utf8_bytes",
+    "candidate_generation",
+    "candidates",
+    "selection"
+  ],
+  "semantic_constraints": [
+    "UTF-8 source spans use half-open byte offsets.",
+    "Overlapping and nested occurrences remain distinct.",
+    "Raw existence and type scores are not calibrated probabilities.",
+    "Admission is a policy decision, not semantic truth.",
+    "Entity identity cluster IDs are separate from occurrence IDs and source coordinates."
+  ],
+  "title": "KESTREL Developmental Semantic Perception Candidate Interface",
+  "type": "object"
+}

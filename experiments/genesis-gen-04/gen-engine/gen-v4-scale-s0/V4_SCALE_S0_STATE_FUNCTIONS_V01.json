@@ -1,0 +1,668 @@
+{
+ "schema": "genesis_v4_scale_s0.state_functions/v1",
+ "functions": {
+  "<module>": {
+   "writes": [],
+   "reads": [
+    "acq_counters",
+    "by_field",
+    "cov_uniform",
+    "cov_visible",
+    "cov_weight",
+    "doc_final_scores",
+    "doc_prerank",
+    "doc_stamp",
+    "doc_tier",
+    "ent_diag",
+    "ent_e",
+    "ent_lex",
+    "ent_ratio_n",
+    "ent_ratio_sum",
+    "ent_rep",
+    "ent_rpci",
+    "epoch",
+    "fpg",
+    "greedy_ids",
+    "lexical",
+    "mechanism_activity",
+    "menu_cur_g",
+    "menu_ids",
+    "menu_pool_max_g",
+    "menu_remaining",
+    "out_internal_docs",
+    "pack_att_docs",
+    "pack_cur_g",
+    "pack_menu_max_g",
+    "pack_rem_docs",
+    "pack_sel_docs",
+    "packed_ids",
+    "pool_cands",
+    "pool_scored",
+    "pre_cap_candidates",
+    "rev_max",
+    "touched",
+    "v3_byte_budget",
+    "v3_diag",
+    "v3_final_cur",
+    "v3_final_masks",
+    "v3_group_count",
+    "v3_inventory",
+    "v3_item_limit_hit",
+    "v3_nsteps",
+    "v3_rel_denom",
+    "v3_rem_bytes",
+    "v3_rem_tokens",
+    "v3_sel",
+    "v3_smax",
+    "v3_steps",
+    "v3_token_budget",
+    "v3_wg",
+    "winners_kind",
+    "winners_qual",
+    "winners_score"
+   ]
+  },
+  "acq_counters": {
+   "writes": [],
+   "reads": [
+    "acq_counters"
+   ]
+  },
+  "activity_evaluated": {
+   "writes": [],
+   "reads": [
+    "mechanism_activity"
+   ]
+  },
+  "activity_excluded": {
+   "writes": [
+    "mechanism_activity"
+   ],
+   "reads": []
+  },
+  "activity_output_changed": {
+   "writes": [
+    "mechanism_activity"
+   ],
+   "reads": []
+  },
+  "activity_triggered": {
+   "writes": [
+    "mechanism_activity"
+   ],
+   "reads": []
+  },
+  "alloc_snapshot": {
+   "writes": [],
+   "reads": [
+    "by_field",
+    "menu_remaining",
+    "out_internal_docs",
+    "pack_rem_docs",
+    "pack_sel_docs",
+    "pool_cands",
+    "pool_scored",
+    "touched"
+   ]
+  },
+  "bounded_trace_observes_all_three_pipeline_stages_without_changing_output": {
+   "writes": [],
+   "reads": [
+    "menu_ids",
+    "packed_ids"
+   ]
+  },
+  "build_acq_groups": {
+   "writes": [],
+   "reads": [
+    "acq_counters"
+   ]
+  },
+  "capacity_snapshot": {
+   "writes": [],
+   "reads": [
+    "greedy_ids",
+    "menu_ids",
+    "packed_ids"
+   ]
+  },
+  "check_passive": {
+   "writes": [],
+   "reads": [
+    "fpg"
+   ]
+  },
+  "doc_tier": {
+   "writes": [],
+   "reads": [
+    "doc_tier"
+   ]
+  },
+  "doc_winners_scores": {
+   "writes": [],
+   "reads": [
+    "winners_score"
+   ]
+  },
+  "entropy_diagnostics": {
+   "writes": [],
+   "reads": [
+    "ent_diag",
+    "ent_ratio_n",
+    "ent_ratio_sum"
+   ]
+  },
+  "entropy_group_rows": {
+   "writes": [],
+   "reads": [
+    "ent_e",
+    "ent_rep",
+    "ent_rpci",
+    "v3_group_count",
+    "v3_wg"
+   ]
+  },
+  "entropy_pci_coverage": {
+   "writes": [],
+   "reads": [
+    "ent_rpci",
+    "winners_kind",
+    "winners_qual"
+   ]
+  },
+  "entropy_pci_lexical": {
+   "writes": [],
+   "reads": [
+    "winners_kind",
+    "winners_score"
+   ]
+  },
+  "entropy_prepare_query": {
+   "writes": [
+    "ent_diag",
+    "ent_e",
+    "ent_ratio_n",
+    "ent_rep",
+    "ent_rpci",
+    "v3_smax"
+   ],
+   "reads": [
+    "ent_e",
+    "v3_diag"
+   ]
+  },
+  "exact_phrase_slice": {
+   "writes": [],
+   "reads": [
+    "fpg"
+   ]
+  },
+  "extract_menu_evidence": {
+   "writes": [],
+   "reads": [
+    "doc_final_scores",
+    "out_internal_docs",
+    "winners_score"
+   ]
+  },
+  "extract_pool_evidence": {
+   "writes": [],
+   "reads": [
+    "pool_scored",
+    "winners_score"
+   ]
+  },
+  "flush_activity": {
+   "writes": [],
+   "reads": [
+    "mechanism_activity"
+   ]
+  },
+  "greedy_reference_pack": {
+   "writes": [],
+   "reads": [
+    "menu_ids"
+   ]
+  },
+  "ids": {
+   "writes": [],
+   "reads": [
+    "menu_ids"
+   ]
+  },
+  "menu_ids": {
+   "writes": [],
+   "reads": [
+    "menu_ids"
+   ]
+  },
+  "min_df_ratio": {
+   "writes": [],
+   "reads": [
+    "winners_kind"
+   ]
+  },
+  "new": {
+   "writes": [],
+   "reads": [
+    "greedy_ids",
+    "menu_ids",
+    "packed_ids"
+   ]
+  },
+  "new_scratch": {
+   "writes": [
+    "ent_lex"
+   ],
+   "reads": []
+  },
+  "ordered_frac_slice": {
+   "writes": [],
+   "reads": [
+    "fpg"
+   ]
+  },
+  "pack": {
+   "writes": [
+    "greedy_ids",
+    "packed_ids"
+   ],
+   "reads": [
+    "menu_ids",
+    "packed_ids"
+   ]
+  },
+  "pack_direct_into": {
+   "writes": [
+    "pack_att_docs",
+    "pack_cur_g",
+    "pack_menu_max_g",
+    "pack_rem_docs",
+    "pack_sel_docs"
+   ],
+   "reads": [
+    "doc_final_scores",
+    "out_internal_docs",
+    "pack_att_docs",
+    "pack_cur_g",
+    "pack_menu_max_g",
+    "pack_rem_docs",
+    "pack_sel_docs",
+    "winners_score"
+   ]
+  },
+  "packed_ids": {
+   "writes": [],
+   "reads": [
+    "packed_ids"
+   ]
+  },
+  "pool_scored_ids_into": {
+   "writes": [],
+   "reads": [
+    "pool_scored"
+   ]
+  },
+  "pool_scored_slice": {
+   "writes": [],
+   "reads": [
+    "pool_scored"
+   ]
+  },
+  "pre_cap_candidate_count": {
+   "writes": [],
+   "reads": [
+    "pre_cap_candidates"
+   ]
+  },
+  "s0_allocation_report": {
+   "writes": [],
+   "reads": [
+    "by_field",
+    "cov_uniform",
+    "cov_visible",
+    "cov_weight",
+    "doc_final_scores",
+    "doc_prerank",
+    "doc_stamp",
+    "doc_tier",
+    "ent_lex",
+    "fpg",
+    "lexical",
+    "menu_cur_g",
+    "menu_pool_max_g",
+    "menu_remaining",
+    "out_internal_docs",
+    "pack_att_docs",
+    "pack_cur_g",
+    "pack_menu_max_g",
+    "pack_rem_docs",
+    "pack_sel_docs",
+    "pool_cands",
+    "pool_scored",
+    "rev_max",
+    "touched",
+    "v3_inventory",
+    "v3_sel",
+    "winners_kind",
+    "winners_qual",
+    "winners_score"
+   ]
+  },
+  "search_into_impl": {
+   "writes": [
+    "acq_counters",
+    "by_field",
+    "cov_uniform",
+    "cov_visible",
+    "cov_weight",
+    "doc_final_scores",
+    "doc_stamp",
+    "doc_tier",
+    "ent_ratio_n",
+    "ent_ratio_sum",
+    "epoch",
+    "fpg",
+    "lexical",
+    "out_internal_docs",
+    "pool_cands",
+    "pool_scored",
+    "pre_cap_candidates",
+    "rev_max",
+    "touched",
+    "v3_diag",
+    "v3_group_count",
+    "v3_smax",
+    "v3_wg",
+    "winners_kind",
+    "winners_qual",
+    "winners_score"
+   ],
+   "reads": [
+    "acq_counters",
+    "cov_uniform",
+    "cov_weight",
+    "doc_stamp",
+    "doc_tier",
+    "ent_diag",
+    "epoch",
+    "fpg",
+    "lexical",
+    "mechanism_activity",
+    "pool_cands",
+    "pool_scored",
+    "rev_max",
+    "touched",
+    "v3_diag",
+    "v3_wg",
+    "winners_kind",
+    "winners_qual",
+    "winners_score"
+   ]
+  },
+  "select_menu": {
+   "writes": [
+    "menu_ids"
+   ],
+   "reads": [
+    "menu_ids"
+   ]
+  },
+  "select_menu_from_scored": {
+   "writes": [
+    "menu_cur_g",
+    "menu_pool_max_g",
+    "menu_remaining",
+    "out_internal_docs"
+   ],
+   "reads": [
+    "menu_cur_g",
+    "menu_pool_max_g",
+    "menu_remaining",
+    "pool_scored",
+    "winners_score"
+   ]
+  },
+  "select_menu_into": {
+   "writes": [
+    "out_internal_docs"
+   ],
+   "reads": []
+  },
+  "selected_menu": {
+   "writes": [],
+   "reads": [
+    "menu_ids"
+   ]
+  },
+  "telemetry_does_not_change_results_and_delivery_is_grounded": {
+   "writes": [],
+   "reads": [
+    "menu_ids",
+    "packed_ids"
+   ]
+  },
+  "tier2_backfill": {
+   "writes": [
+    "doc_tier",
+    "pool_cands"
+   ],
+   "reads": [
+    "acq_counters",
+    "cov_visible",
+    "cov_weight",
+    "lexical",
+    "pool_cands",
+    "touched",
+    "winners_kind"
+   ]
+  },
+  "touched_coverage_into": {
+   "writes": [],
+   "reads": [
+    "cov_weight",
+    "touched"
+   ]
+  },
+  "v3_build_pool": {
+   "writes": [
+    "doc_prerank",
+    "doc_tier",
+    "ent_lex",
+    "pool_cands",
+    "pre_cap_candidates",
+    "v3_diag",
+    "v3_inventory"
+   ],
+   "reads": [
+    "acq_counters",
+    "cov_visible",
+    "cov_weight",
+    "doc_tier",
+    "lexical",
+    "pool_cands",
+    "touched"
+   ]
+  },
+  "v3_capacity_snapshot": {
+   "writes": [],
+   "reads": [
+    "doc_prerank",
+    "v3_inventory",
+    "v3_sel"
+   ]
+  },
+  "v3_deliver_into": {
+   "writes": [
+    "out_internal_docs",
+    "v3_byte_budget",
+    "v3_diag",
+    "v3_final_cur",
+    "v3_final_masks",
+    "v3_item_limit_hit",
+    "v3_nsteps",
+    "v3_rel_denom",
+    "v3_rem_bytes",
+    "v3_rem_tokens",
+    "v3_sel",
+    "v3_steps",
+    "v3_token_budget"
+   ],
+   "reads": [
+    "doc_final_scores",
+    "out_internal_docs",
+    "v3_diag",
+    "v3_group_count",
+    "v3_nsteps",
+    "v3_sel",
+    "v3_wg",
+    "winners_kind",
+    "winners_qual"
+   ]
+  },
+  "v3_diagnostics": {
+   "writes": [],
+   "reads": [
+    "v3_diag"
+   ]
+  },
+  "v3_explain": {
+   "writes": [],
+   "reads": [
+    "doc_final_scores",
+    "out_internal_docs",
+    "packed_ids",
+    "v3_byte_budget",
+    "v3_final_cur",
+    "v3_final_masks",
+    "v3_group_count",
+    "v3_item_limit_hit",
+    "v3_rel_denom",
+    "v3_rem_bytes",
+    "v3_rem_tokens",
+    "v3_sel",
+    "v3_token_budget",
+    "v3_wg"
+   ]
+  },
+  "v3_finish_scoring": {
+   "writes": [
+    "v3_diag"
+   ],
+   "reads": [
+    "doc_prerank",
+    "ent_lex",
+    "lexical",
+    "pool_scored",
+    "v3_diag"
+   ]
+  },
+  "v3_group_mask": {
+   "writes": [],
+   "reads": [
+    "v3_group_count",
+    "winners_kind",
+    "winners_qual"
+   ]
+  },
+  "v3_inventory_into": {
+   "writes": [],
+   "reads": [
+    "v3_inventory"
+   ]
+  },
+  "v3_score_hat": {
+   "writes": [],
+   "reads": [
+    "doc_final_scores",
+    "v3_smax"
+   ]
+  },
+  "v3_score_hat_for_external": {
+   "writes": [],
+   "reads": [
+    "pool_scored"
+   ]
+  },
+  "v3_selected_into": {
+   "writes": [],
+   "reads": [
+    "v3_sel"
+   ]
+  },
+  "v3_set_coverage": {
+   "writes": [],
+   "reads": [
+    "v3_group_count",
+    "v3_wg",
+    "winners_kind",
+    "winners_qual"
+   ]
+  },
+  "v3_steps": {
+   "writes": [],
+   "reads": [
+    "v3_nsteps",
+    "v3_steps"
+   ]
+  },
+  "with_capacity": {
+   "writes": [],
+   "reads": [
+    "acq_counters",
+    "by_field",
+    "cov_uniform",
+    "cov_visible",
+    "cov_weight",
+    "doc_final_scores",
+    "doc_prerank",
+    "doc_stamp",
+    "doc_tier",
+    "ent_diag",
+    "ent_e",
+    "ent_lex",
+    "ent_ratio_n",
+    "ent_ratio_sum",
+    "ent_rep",
+    "ent_rpci",
+    "epoch",
+    "fpg",
+    "lexical",
+    "mechanism_activity",
+    "menu_cur_g",
+    "menu_pool_max_g",
+    "menu_remaining",
+    "out_internal_docs",
+    "pack_att_docs",
+    "pack_cur_g",
+    "pack_menu_max_g",
+    "pack_rem_docs",
+    "pack_sel_docs",
+    "pool_cands",
+    "pool_scored",
+    "pre_cap_candidates",
+    "rev_max",
+    "touched",
+    "v3_byte_budget",
+    "v3_diag",
+    "v3_final_cur",
+    "v3_final_masks",
+    "v3_group_count",
+    "v3_inventory",
+    "v3_item_limit_hit",
+    "v3_nsteps",
+    "v3_rel_denom",
+    "v3_rem_bytes",
+    "v3_rem_tokens",
+    "v3_sel",
+    "v3_smax",
+    "v3_steps",
+    "v3_token_budget",
+    "v3_wg",
+    "winners_kind",
+    "winners_qual",
+    "winners_score"
+   ]
+  }
+ }
+}

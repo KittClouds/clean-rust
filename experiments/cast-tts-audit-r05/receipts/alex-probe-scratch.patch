@@ -1,0 +1,112 @@
+--- a/crates/phoenix-alex/Cargo.toml
++++ b/crates/phoenix-alex/Cargo.toml
+@@ -1,14 +1,13 @@
+-[package]
+-name = "phoenix-alex"
+-version.workspace = true
+-edition.workspace = true
+-license.workspace = true
+-publish = false
+-
+-[dependencies]
+-aho-corasick.workspace = true
+-blake3.workspace = true
+-phoenix-scene-contract = { path = "../phoenix-scene-contract" }
+-
+-[dev-dependencies]
+-phoenix-workspace = { path = "../phoenix-workspace" }
++[package]
++name = "phoenix-alex"
++version.workspace = true
++edition.workspace = true
++license.workspace = true
++publish = false
++
++[dependencies]
++aho-corasick.workspace = true
++blake3.workspace = true
++phoenix-scene-contract = { path = "../phoenix-scene-contract" }
++
++[dev-dependencies]
+--- a/crates/phoenix-attribution/Cargo.toml
++++ b/crates/phoenix-attribution/Cargo.toml
+@@ -1,14 +1,13 @@
+-[package]
+-name = "phoenix-attribution"
+-version.workspace = true
+-edition.workspace = true
+-license.workspace = true
+-publish = false
+-
+-[dependencies]
+-phoenix-alex = { path = "../phoenix-alex" }
+-phoenix-scene-contract = { path = "../phoenix-scene-contract" }
+-
+-[dev-dependencies]
+-phoenix-workspace = { path = "../phoenix-workspace" }
+-serde_json.workspace = true
++[package]
++name = "phoenix-attribution"
++version.workspace = true
++edition.workspace = true
++license.workspace = true
++publish = false
++
++[dependencies]
++phoenix-alex = { path = "../phoenix-alex" }
++phoenix-scene-contract = { path = "../phoenix-scene-contract" }
++
++[dev-dependencies]
++serde_json.workspace = true
+--- a/crates/phoenix-alex/src/tests.rs
++++ b/crates/phoenix-alex/src/tests.rs
+@@ -138,3 +138,18 @@
+         assert_eq!(&text[hit.start as usize..hit.end as usize], "Renesco");
+     }
+ }
++
++// ---- Probe tests (scratch copy only; not in the R05 source) ----
++
++#[test]
++fn probe_r4_honorific_label_loses_its_short_form() {
++    let lexicon = Lexicon::build(&[entry(1, "Dr. Mercer", &[], EntityKind::Character)]).unwrap();
++    assert_eq!(surfaces(&lexicon, "Dr. Mercer said."), [("Dr. Mercer".into(), Some(1))]);
++    assert_eq!(surfaces(&lexicon, "“Hi,” Mercer said."), Vec::<(String, Option<u64>)>::new());
++}
++
++#[test]
++fn probe_r4_control_plain_label_gets_short_form() {
++    let lexicon = Lexicon::build(&[entry(1, "Ryan Quicksave", &[], EntityKind::Character)]).unwrap();
++    assert_eq!(surfaces(&lexicon, "“Hi,” Ryan said."), [("Ryan".into(), Some(1))]);
++}
+--- a/crates/phoenix-attribution/src/tests.rs
++++ b/crates/phoenix-attribution/src/tests.rs
+@@ -233,3 +233,28 @@
+         [Attribution::Direct(RYAN)]
+     );
+ }
++
++// ---- Probe tests (scratch copy only; not in the R05 source) ----
++// Constructed sentences traced through collect(). Each asserts the behaviour the
++// code is expected to show: a pass confirms the risk in ALEX-R05-WRITEUP.md R2.
++
++#[test]
++fn probe_r2_non_speech_verb_after_quote_binds_direct() {
++    assert_eq!(speakers("“Stop.” Kai began to run."), [Attribution::Direct(KAI)]);
++    assert_eq!(speakers("“Stop.” Kai added a log to the fire."), [Attribution::Direct(KAI)]);
++}
++
++#[test]
++fn probe_r2_control_speech_verb_binds_direct() {
++    assert_eq!(speakers("“Stop.” Kai shouted."), [Attribution::Direct(KAI)]);
++}
++
++#[test]
++fn probe_r2_control_non_speech_verb_is_unresolved() {
++    assert_eq!(speakers("“Stop.” Kai turned away."), [Attribution::Unresolved]);
++}
++
++#[test]
++fn probe_r2_pronoun_with_non_speech_verb_blocks() {
++    assert_eq!(speakers("“Stop.” He began to run."), [Attribution::Unresolved]);
++}

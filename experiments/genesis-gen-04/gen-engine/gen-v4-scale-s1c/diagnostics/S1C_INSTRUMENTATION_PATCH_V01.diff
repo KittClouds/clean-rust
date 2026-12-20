@@ -1,0 +1,394 @@
+Only in gen-engine-scale-s1c/src/bin: s1c_timing.rs
+diff -ru gen-engine-scale-s1b-bound/src/direct_runtime.rs gen-engine-scale-s1c/src/direct_runtime.rs
+--- gen-engine-scale-s1b-bound/src/direct_runtime.rs	2026-12-01 11:50:27.268622600 -0500
++++ gen-engine-scale-s1c/src/direct_runtime.rs	2026-12-01 14:58:11.447858200 -0500
+@@ -247,6 +247,62 @@
+     pub structural_excluded: u64,
+ }
+ 
++/// S1c group classes for traversal decomposition: 0 empty, 1 singleton non-additive,
++/// 2 multi-expansion non-additive, 3 any additive expansion present.
++pub const S1C_CLASSES: usize = 4;
++pub const S1C_CLASS_NAMES: [&str; S1C_CLASSES] =
++    ["empty", "singleton_nonadditive", "multi_expansion_nonadditive", "additive_present"];
++
++/// S1c eligibility and traversal decomposition counters (compile-time feature `s1c_counters` only).
++/// Read by no retrieval logic. Counts are exact; byte fields are logical (layout-derived), not
++/// allocator or cache measurements.
++#[cfg(feature = "s1c_counters")]
++#[derive(Clone, Copy, Debug, Default)]
++pub struct S1cWorkCounters {
++    // ---- eligibility (v3_build_pool) ----
++    pub elig_touched: u64,
++    pub elig_below_floor: u64,
++    pub elig_zero_coverage: u64,
++    pub elig_mindf_calls: u64,
++    pub elig_mindf_slots_examined: u64,
++    pub elig_mindf_nonnone_slots: u64,
++    pub elig_reject_mindf: u64,
++    pub elig_reject_visible: u64,
++    pub elig_tier1: u64,
++    pub elig_tier2: u64,
++    pub elig_eligible_pre_cap: u64,
++    pub elig_acquired_post_cap: u64,
++    pub elig_scored_post_depth: u64,
++    pub elig_inventory_records: u64,
++    pub elig_inventory_bytes_logical: u64,
++    // ---- traversal (group loop), indexed by S1C class ----
++    pub trav_groups: [u64; S1C_CLASSES],
++    pub trav_postings: [u64; S1C_CLASSES],
++    pub trav_first_touch: [u64; S1C_CLASSES],
++    pub trav_initial_assign: [u64; S1C_CLASSES],
++    pub trav_replacements: [u64; S1C_CLASSES],
++    pub trav_rejected_competitors: [u64; S1C_CLASSES],
++    pub trav_literal_first_skips: u64,
++    pub trav_active_width: u64,
++    pub trav_winner_reset_bytes_logical: u64,
++    pub trav_other_reset_bytes_logical: u64,
++}
++
++/// S1c group class of one query group (compile-time features `s1c_timers` / `s1c_counters` only).
++#[cfg(any(feature = "s1c_timers", feature = "s1c_counters"))]
++#[inline]
++fn s1c_group_class(cnt: usize, additive: u16) -> usize {
++    if cnt == 0 {
++        0
++    } else if additive != 0 {
++        3
++    } else if cnt == 1 {
++        1
++    } else {
++        2
++    }
++}
++
+ pub struct DenseScratch {
+     /// S1b stage timers (compile-time feature `s1_timers` only; absent from the C0 build).
+     #[cfg(feature = "s1_timers")]
+@@ -255,6 +311,16 @@
+     pub s1m_t0: Option<std::time::Instant>,
+     #[cfg(feature = "s1_counters")]
+     pub s1w: S1WorkCounters,
++    /// S1c sub-boundaries inside v3_build_pool (feature `s1c_timers` only), nanoseconds since query start.
++    /// 0 entry, 1 after eligibility scan, 2 after pre-scoring sort, 3 after inventory recording,
++    /// 4 after acquisition-cap and depth truncation.
++    #[cfg(feature = "s1c_timers")]
++    pub s1c_m: [u64; 5],
++    /// S1c traversal time per group class (sum of per-group intervals; feature `s1c_timers` only).
++    #[cfg(feature = "s1c_timers")]
++    pub s1c_group_ns: [u64; S1C_CLASSES],
++    #[cfg(feature = "s1c_counters")]
++    pub s1c: S1cWorkCounters,
+     doc_stamp: Vec<u32>,
+     epoch: u32,
+     touched: Vec<u32>,
+@@ -328,6 +394,11 @@
+     pub fn s1_mark_start(&mut self) {
+         self.s1m_t0 = Some(std::time::Instant::now());
+         self.s1m = [0; 8];
++        #[cfg(feature = "s1c_timers")]
++        {
++            self.s1c_m = [0; 5];
++            self.s1c_group_ns = [0; S1C_CLASSES];
++        }
+     }
+ 
+     /// S1b mark at a source boundary (feature-gated). Stores nanoseconds since the query start.
+@@ -338,6 +409,14 @@
+         self.s1m[idx] = t0.elapsed().as_nanos() as u64;
+     }
+ 
++    /// S1c sub-boundary mark inside v3_build_pool (feature-gated). Nanoseconds since the query start.
++    #[cfg(feature = "s1c_timers")]
++    #[inline]
++    pub fn s1c_mark(&mut self, idx: usize) {
++        let t0 = self.s1m_t0.expect("mark start");
++        self.s1c_m[idx] = t0.elapsed().as_nanos() as u64;
++    }
++
+     pub fn with_capacity(n_docs: usize, n_rev_groups: usize) -> Self {
+         Self {
+             #[cfg(feature = "s1_counters")]
+@@ -346,6 +425,12 @@
+             s1m: [0; 8],
+             #[cfg(feature = "s1_timers")]
+             s1m_t0: None,
++            #[cfg(feature = "s1c_timers")]
++            s1c_m: [0; 5],
++            #[cfg(feature = "s1c_timers")]
++            s1c_group_ns: [0; S1C_CLASSES],
++            #[cfg(feature = "s1c_counters")]
++            s1c: S1cWorkCounters::default(),
+             doc_stamp: vec![0; n_docs],
+             epoch: 0,
+             touched: Vec::with_capacity(n_docs.min(512)),
+@@ -2263,6 +2348,10 @@
+ 
+         #[cfg(feature = "s1_timers")]
+         scratch.s1_mark(1);
++        #[cfg(feature = "s1c_counters")]
++        {
++            scratch.s1c.trav_active_width = group_count as u64;
++        }
+         for gi in 0..group_count {
+             let r_norm = g_rnorm[gi];
+             let r_uni = g_runi[gi];
+@@ -2273,6 +2362,15 @@
+                 additive,
+                 cnt,
+             } = g_items[gi];
++            // S1c: coarse group-class boundary (one clock read pair per group, never per posting).
++            #[cfg(feature = "s1c_timers")]
++            let s1c_t_group = std::time::Instant::now();
++            #[cfg(any(feature = "s1c_timers", feature = "s1c_counters"))]
++            let s1c_class = s1c_group_class(cnt, additive);
++            #[cfg(feature = "s1c_counters")]
++            {
++                scratch.s1c.trav_groups[s1c_class] += 1;
++            }
+             #[cfg(feature = "s1_counters")]
+             {
+                 let mut work = 0u64;
+@@ -2295,11 +2393,31 @@
+                     {
+                         scratch.s1w.posting_visits += 1;
+                     }
++                    #[cfg(feature = "s1c_counters")]
++                    {
++                        scratch.s1c.trav_postings[s1c_class] += 1;
++                    }
+                     if scratch.doc_stamp[di] != ep {
+                         #[cfg(feature = "s1_counters")]
+                         {
+                             scratch.s1w.touched_first += 1;
+                         }
++                        // S1c logical reset bytes: winner slots (f32 score, f32 qual, WinnerKind) for
++                        // this query's active width, and the per-document scalar and touched state.
++                        #[cfg(feature = "s1c_counters")]
++                        {
++                            scratch.s1c.trav_first_touch[s1c_class] += 1;
++                            scratch.s1c.trav_winner_reset_bytes_logical += (group_count
++                                * (4 + 4 + std::mem::size_of::<WinnerKind>()))
++                                as u64;
++                            scratch.s1c.trav_other_reset_bytes_logical += (4 // doc_stamp
++                                + 4 // touched
++                                + 4 // lexical
++                                + 4 // cov_weight
++                                + 8 // doc_final_scores
++                                + if acq.is_some() { 8 } else { 0 })
++                                as u64;
++                        }
+                         scratch.doc_stamp[di] = ep;
+                         scratch.touched.push(p.doc);
+                         scratch.lexical[di] = 0.0;
+@@ -2343,6 +2461,10 @@
+                         if acq.is_some() {
+                             match (kinds[k], scratch.winners_kind[slot]) {
+                                 (WinnerKind::Stem(_), WinnerKind::Lit(_)) if literal_first => {
++                                    #[cfg(feature = "s1c_counters")]
++                                    {
++                                        scratch.s1c.trav_literal_first_skips += 1;
++                                    }
+                                     continue;
+                                 }
+                                 (WinnerKind::Stem(_), prev) => {
+@@ -2384,14 +2506,32 @@
+                                 scratch.s1w.max_replacements += 1;
+                             }
+                         }
++                        #[cfg(feature = "s1c_counters")]
++                        {
++                            if matches!(scratch.winners_kind[slot], WinnerKind::None) {
++                                scratch.s1c.trav_initial_assign[s1c_class] += 1;
++                            } else {
++                                scratch.s1c.trav_replacements[s1c_class] += 1;
++                            }
++                        }
+                         scratch.lexical[di] += cand_sc - prev_sc;
+                         scratch.cov_weight[di] += (q - prev_q) * r_norm;
+                         scratch.winners_score[slot] = cand_sc;
+                         scratch.winners_qual[slot] = q;
+                         scratch.winners_kind[slot] = kinds[k];
++                    } else {
++                        // S1c: non-additive visit that does not change the winner (equal or lower impact).
++                        #[cfg(feature = "s1c_counters")]
++                        {
++                            scratch.s1c.trav_rejected_competitors[s1c_class] += 1;
++                        }
+                     }
+                 }
+             }
++            #[cfg(feature = "s1c_timers")]
++            {
++                scratch.s1c_group_ns[s1c_class] += s1c_t_group.elapsed().as_nanos() as u64;
++            }
+         }
+ 
+         #[cfg(feature = "s1_timers")]
+@@ -2944,23 +3084,63 @@
+                 cov.powf(self.cfg.coverage_exponent)
+             }
+         };
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(0);
+         scratch.pool_cands.clear();
+         let (mut e1, mut e2) = (0_u32, 0_u32);
+         for ti in 0..scratch.touched.len() {
+             let doc = scratch.touched[ti];
+             let di = doc as usize;
+             let cov = scratch.cov_weight[di].min(1.0);
++            #[cfg(feature = "s1c_counters")]
++            {
++                scratch.s1c.elig_touched += 1;
++            }
++            // Same tier decision as the S1b expression, split into explicit steps (equivalence
++            // checked by the S1c parity digests): cov >= floor -> tier 0; otherwise tier 1 requires
++            // cov > 0, min-df within theta, and visible coverage at or above the floor.
+             let tier = if cov >= floor {
+                 0_u8
+-            } else if cov > 0.0
+-                && self.min_df_ratio(scratch, di, group_count) <= t2.theta_df
+-                && t2
++            } else {
++                #[cfg(feature = "s1c_counters")]
++                {
++                    scratch.s1c.elig_below_floor += 1;
++                }
++                if !(cov > 0.0) {
++                    #[cfg(feature = "s1c_counters")]
++                    {
++                        scratch.s1c.elig_zero_coverage += 1;
++                    }
++                    continue;
++                }
++                #[cfg(feature = "s1c_counters")]
++                {
++                    let base = di * MAX_GROUPS;
++                    let nonnone = (0..group_count)
++                        .filter(|&g| !matches!(scratch.winners_kind[base + g], WinnerKind::None))
++                        .count() as u64;
++                    scratch.s1c.elig_mindf_calls += 1;
++                    scratch.s1c.elig_mindf_slots_examined += group_count as u64;
++                    scratch.s1c.elig_mindf_nonnone_slots += nonnone;
++                }
++                if !(self.min_df_ratio(scratch, di, group_count) <= t2.theta_df) {
++                    #[cfg(feature = "s1c_counters")]
++                    {
++                        scratch.s1c.elig_reject_mindf += 1;
++                    }
++                    continue;
++                }
++                if !t2
+                     .min_visible_coverage
+                     .is_none_or(|m| scratch.cov_visible[di].min(1.0) >= m)
+-            {
++                {
++                    #[cfg(feature = "s1c_counters")]
++                    {
++                        scratch.s1c.elig_reject_visible += 1;
++                    }
++                    continue;
++                }
+                 1_u8
+-            } else {
+-                continue;
+             };
+             let mut lex = scratch.lexical[di];
+             let mut cov_s = cov;
+@@ -2986,6 +3166,8 @@
+             }
+             scratch.pool_cands.push((score, doc, cov));
+         }
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(1);
+         match v3.admission {
+             V3Admission::Tiered => {
+                 let tiers = &scratch.doc_tier;
+@@ -3000,11 +3182,22 @@
+                 .pool_cands
+                 .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1))),
+         }
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(2);
+         scratch.v3_inventory.clear();
+         for (i, &(_, doc, _)) in scratch.pool_cands.iter().enumerate() {
+             scratch.v3_inventory.push(doc);
+             scratch.doc_prerank[doc as usize] = i.min(u16::MAX as usize) as u16;
+         }
++        #[cfg(feature = "s1c_counters")]
++        {
++            // Full-inventory recording: one u32 document id and one u16 pre-rank per eligible
++            // candidate (logical bytes of the written records).
++            scratch.s1c.elig_inventory_records += scratch.pool_cands.len() as u64;
++            scratch.s1c.elig_inventory_bytes_logical += scratch.pool_cands.len() as u64 * (4 + 2);
++        }
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(3);
+         let legacy_limit = if self.cfg.exhaustive_pool {
+             self.external_ids.len()
+         } else if raw_token_count == 1 {
+@@ -3019,6 +3212,16 @@
+         let admitted = scratch.pool_cands.len();
+         scratch.pool_cands.truncate(v3.structural_depth);
+         let scored = scratch.pool_cands.len();
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(4);
++        #[cfg(feature = "s1c_counters")]
++        {
++            scratch.s1c.elig_tier1 = e1 as u64;
++            scratch.s1c.elig_tier2 = e2 as u64;
++            scratch.s1c.elig_eligible_pre_cap = eligible as u64;
++            scratch.s1c.elig_acquired_post_cap = admitted as u64;
++            scratch.s1c.elig_scored_post_depth = scored as u64;
++        }
+         scratch.acq_counters.tier1_admitted = e1;
+         scratch.acq_counters.tier2_backfilled = e2;
+         let d = &mut scratch.v3_diag;
+diff -ru gen-engine-scale-s1b-bound/src/pipeline.rs gen-engine-scale-s1c/src/pipeline.rs
+--- gen-engine-scale-s1b-bound/src/pipeline.rs	2026-12-01 11:50:14.794538900 -0500
++++ gen-engine-scale-s1c/src/pipeline.rs	2026-12-01 14:56:27.799072000 -0500
+@@ -106,6 +106,25 @@
+         self.scratch.s1m
+     }
+ 
++    /// S1c: eligibility sub-boundaries and per-class traversal time of the last acquisition
++    /// (feature `s1c_timers` only).
++    #[cfg(feature = "s1c_timers")]
++    pub fn s1c_marks(&self) -> ([u64; 5], [u64; 4]) {
++        (self.scratch.s1c_m, self.scratch.s1c_group_ns)
++    }
++
++    /// S1c: reset the decomposition work counters (feature `s1c_counters` only).
++    #[cfg(feature = "s1c_counters")]
++    pub fn s1c_reset(&mut self) {
++        self.scratch.s1c = Default::default();
++    }
++
++    /// S1c: decomposition work counters of the last acquisition (feature `s1c_counters` only).
++    #[cfg(feature = "s1c_counters")]
++    pub fn s1c_counters(&self) -> crate::direct_runtime::S1cWorkCounters {
++        self.scratch.s1c
++    }
++
+     pub fn selected_menu(&self) -> &[u64] {
+         &self.menu_ids
+     }
+--- gen-engine-scale-s1b-bound/Cargo.toml	2026-12-01 11:50:14.796044400 -0500
++++ gen-engine-scale-s1c/Cargo.toml	2026-12-01 14:54:57.706250100 -0500
+@@ -57,6 +57,16 @@
+ name = "gen-flight03"
+ path = "src/bin/gen_flight03.rs"
+ 
++[[bin]]
++name = "s1c_timing"
++path = "src/bin/s1c_timing.rs"
++
+ [features]
++# S1b features (retained; S1b-derived marks and counters).
+ s1_timers = []
+ s1_counters = []
++# S1c: C1 stage-timed build = S1b marks plus v3_build_pool sub-boundaries and group-class timers.
++s1c_timers = ["s1_timers"]
++# S1c: C2 work-counter build = S1b counters plus eligibility and traversal decomposition counters.
++# No wall-clock timers in this build.
++s1c_counters = ["s1_counters"]

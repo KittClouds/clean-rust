@@ -1,0 +1,14 @@
+{
+  "schema": "kestrel.ii02.scoring-preflight-attempt.v1",
+  "attempt": "R01",
+  "status": "FAILED_BEFORE_METRIC_SCORING",
+  "scoring_contract_sha256": "b53dde845a378454f21366fbd68e65e3d7b52fbf830a7edbffaf19e7f239f81e",
+  "scoring_script_sha256": "37a60e77a091866e32cc3b5fbb990e880b8f8d05097f91803061aa1f9cc6e1bb",
+  "failure": "Scoring code expected prediction lock fields at the contract top level, while the frozen V01 scoring contract places them under predictions_locked_before_target_open.",
+  "target_integrity_hash_checked": true,
+  "target_rows_parsed": false,
+  "metric_scorer_called": false,
+  "score_output_created": false,
+  "correction": "Version V02 reads the nested lock fields and verifies all prediction and comparator manifests before hashing and parsing DEV labels.",
+  "disposition": "Preserved as a scoring-preflight failure; no metric result was produced."
+}

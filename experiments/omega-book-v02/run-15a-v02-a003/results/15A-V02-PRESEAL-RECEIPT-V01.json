@@ -1,0 +1,102 @@
+{
+  "campaign": "OMEGA-BOOK-V02",
+  "attempt": "15A-v02-a003",
+  "created_at_utc": "2026-12-16T09:05:55Z",
+  "derived_from_acquisition_attempt": "15A-v02-a002",
+  "status": "HOLD_OVERLAP_REVIEW_REQUIRED",
+  "scientific_qualification": "HOLD",
+  "item_count": 100,
+  "split_counts": {
+    "dev": 57,
+    "confirm": 43
+  },
+  "register_counts": {
+    "contemporary_sentence_fragments": {
+      "dev": 32,
+      "confirm": 30
+    },
+    "encyclopedia_reference": {
+      "dev": 3,
+      "confirm": 3
+    },
+    "historical_literary": {
+      "dev": 1,
+      "confirm": 1
+    },
+    "physical_science": {
+      "dev": 5,
+      "confirm": 0
+    },
+    "technical_procedural": {
+      "dev": 16,
+      "confirm": 9
+    }
+  },
+  "lineage_cross_split_groups": [],
+  "duplicate_document_groups": [],
+  "manifest": {
+    "path": "SOURCE-MANIFEST-V01.json.gz",
+    "bytes": 21381,
+    "sha256": "b03aa82cb8fa5e85798cecd8d3a2a4bff09a4ff32a85b668ad6cb5de4e45be2f",
+    "uncompressed_sha256": "b3799faba999871c4de8eaa2b27a4c20c1e6972582c0c111920d8a42c32c9919"
+  },
+  "lexical_image": {
+    "status": "PASS_DEV_ONLY_8MIB",
+    "implementation": "C14 Vesper LexicalStore8MiB",
+    "implementation_sha256": "97b37682f7d88744ee14d73be52fb14594959357ff92fe97084d375f7e2a98b6",
+    "config": {
+      "max_vocab": 6500,
+      "dim_ri": 128,
+      "top_ppmi_cols": 96,
+      "seed": 26500
+    },
+    "source_documents": 57,
+    "fit_receipt": {
+      "vocab_size": 6500,
+      "train_sentences": 57
+    },
+    "output": {
+      "path": "index/OMEGA-LEXICAL-STORE-V02.json",
+      "bytes_on_disk": 4586677,
+      "ceiling_bytes": 8388608,
+      "sha256": "97c06b6c10cc4c8a0106a1c3ba9349036dffa67f4889fc8ea6e260124e1d429b",
+      "raw_array_nbytes": 3380000
+    },
+    "cpu_seconds": 3.25,
+    "wall_seconds": 3.555618
+  },
+  "overlap": {
+    "status": "COMPUTED_REVIEW_REQUIRED",
+    "algorithm": "Exact document-bounded Unicode NFKC+casefold word 8-grams using [^\\W_]+; each unique token receives an integer ID and each 8-gram is an exact 8xuint32 key.",
+    "unique_cross_split_8grams": 596,
+    "cross_register_counts": [
+      {
+        "dev_register": "physical_science",
+        "confirm_register": "technical_procedural",
+        "shared_unique_8grams": 1
+      },
+      {
+        "dev_register": "technical_procedural",
+        "confirm_register": "technical_procedural",
+        "shared_unique_8grams": 595
+      }
+    ],
+    "lineage_cross_split_groups": [],
+    "source_span_ledger": "results/EXACT-8GRAM-SOURCE-SPAN-LEDGER-V01.jsonl.gz",
+    "ledger_has_source_phrases": false,
+    "cpu_seconds": 3.625,
+    "wall_seconds": 3.666715
+  },
+  "resource": {
+    "cpu_seconds": 7.1875,
+    "wall_seconds": 8.575835,
+    "cpu_cap_seconds": 144.0,
+    "historical_attempt_cpu_seconds": {
+      "15A-v02-a001": 2.234375,
+      "15A-v02-a002": 2.921875
+    },
+    "peak_rss_cap_bytes": 2147483648,
+    "minimum_free_ram_cap_bytes": 4294967296
+  },
+  "script_sha256": "62b95f2d00c060800863a1a22f007b2881d0c2babcce649f155d0f08f78384d7"
+}

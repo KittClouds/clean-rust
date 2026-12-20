@@ -1,0 +1,880 @@
+{
+  "bundled_final_qualification_and_activation_items": [
+    {
+      "description": "After the active 24h Foundry soak (PIDs 9888, 54824, 28040) completes, connect Loom Task 2 and cross-provider handle resolution to the genuine live Foundry R2 host and shared 768-dim GPU Jina encoder (replacing the disposable synthetic fixture used during soak), verifying live generation-pin skew and ACL enforcement.",
+      "id": "FINAL-01",
+      "title": "Live Foundry R2 & GPU Semantic Encoder Integration"
+    },
+    {
+      "description": "Run C:\\code land\\orraenix-loom-v01\\python\\run_unloaded_3x100_bench.py on an unloaded machine (all 4 investigations x 3 independent processes x 100 iterations + 1/4/8 concurrency sweep) measuring p50/p95/p99 latency, wire bytes, error rate, and real working-set RSS across Direct MCP, Native Plan, and Guest JS.",
+      "id": "FINAL-02",
+      "title": "Full Unloaded Release Benchmarks (4x3x100 + 1/4/8 Concurrency Sweep)"
+    },
+    {
+      "description": "Close the bare-Node raw loopback TCP gap recorded in evidence/02/a003/os-canary-evidence.json (via Win32 AppContainer capability-less SID or OS firewall/WFP isolation before allowing remote untrusted code; keep untrusted remote submission disabled until closed), execute external Cloudflare tunnel / live GPU NER compatibility checks if scoped for release, update deployed ADAPTER_SHA256 / tunnel pins cleanly, and run the final staged activation + rollback rehearsal.",
+      "id": "FINAL-03",
+      "title": "OS Network AppContainer Closure, Tunnel/NER Check & Production Cutover/Rollback Rehearsal"
+    }
+  ],
+  "campaign": "orraenix-loom-v01",
+  "cutover_recommendation": "HOLD_ON_SOAK_DEFERRED_GATES",
+  "directories": {
+    "lab_dir_a003": "D:\\loom-v01-lab-a003",
+    "staging_dir_a003": "D:\\loom-v01-staging-a003",
+    "target_dir_a003": "D:\\loom-v01-target-a003",
+    "workspace": "C:\\code land\\orraenix-loom-v01"
+  },
+  "freeze_status": "FROZEN_A003_AWAITING_POST_SOAK_FINAL_CAMPAIGN",
+  "frozen_attempt": "a003",
+  "frozen_utc": "2026-12-14T21:02:22.044662+00:00",
+  "library_registration": {
+    "library_commit_id": "c-lib-af1b5c081d586a246b57e18bbd7b7f111b0b9d6bc44298c60d0404b16f865608",
+    "library_run_local_id": "research:run:orraenix-loom-v01:a003:af1b5c081d586a246b57",
+    "library_run_revision_id": "r-lib-af1b5c081d586a246b57e18bbd7b7f111b0b9d6bc44298c60d0404b16f865608-0",
+    "notebook_local_id": "research-run-orraenix-loom-v01-a003",
+    "notebook_payload_digest": "2aeb49baf90a33a3fc3059e920cf9d1883661887335c8c28f8aa862d4ff762e0",
+    "notebook_revision_id": "r-orraenix-b26c7db0c9390b46b18fb765face4987fa3fe09b01216a5adea924f8589ae8fa",
+    "readback_sha256_verified": true,
+    "records": [
+      {
+        "key": {
+          "domain_id": "library",
+          "local_id": "research:run:orraenix-loom-v01:a003:af1b5c081d586a246b57"
+        },
+        "revision_id": "r-lib-af1b5c081d586a246b57e18bbd7b7f111b0b9d6bc44298c60d0404b16f865608-0"
+      },
+      {
+        "key": {
+          "domain_id": "library",
+          "local_id": "research:artifact:af1b5c081d586a246b57e18bbd7b7f111b0b9d6bc44298c60d0404b16f865608-1"
+        },
+        "revision_id": "r-lib-af1b5c081d586a246b57e18bbd7b7f111b0b9d6bc44298c60d0404b16f865608-1"
+      }
+    ],
+    "verified": true
+  },
+  "owner_directive": {
+    "a004_initiated_today": false,
+    "freeze_candidate": "a003",
+    "new_architecture": false,
+    "new_features": false,
+    "preserved_live_soak_pids": [
+      9888,
+      54824,
+      28040
+    ]
+  },
+  "release_binaries": [
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom00_audit.exe",
+      "bytes": 551936,
+      "name": "loom00_audit.exe",
+      "sha256": "a1e8e161d4e255ee6fb6a0f38799a862e687b400df54382e0206e4f3da21b131"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom01_baseline.exe",
+      "bytes": 489984,
+      "name": "loom01_baseline.exe",
+      "sha256": "b41358c9b8d8abd5d4dd81291822ad54c9147126b8f92d077bd9c2c311e280ac"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom02_canaries.exe",
+      "bytes": 383488,
+      "name": "loom02_canaries.exe",
+      "sha256": "6f90cf3cf4d5bf778ae6eeb023a343ed455e0c96f6932d0f3a6ce6803acacbcd"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom02_eval.exe",
+      "bytes": 630272,
+      "name": "loom02_eval.exe",
+      "sha256": "e289adfb3bfa4f4db157ee9efe43b20193fa0b89f78dc5c165e0e9cb1c59e2cf"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom03_verify.exe",
+      "bytes": 2910208,
+      "name": "loom03_verify.exe",
+      "sha256": "904577c80a038d91708ec48c9359858ce760c1fd2f51bd3410052d5a9eb5e10a"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom05_verify.exe",
+      "bytes": 2967040,
+      "name": "loom05_verify.exe",
+      "sha256": "9ebb49b97d8c3c06dc822e5cf52af7f318ef4241f7e138a2213c8b76a18a17d4"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom06_verify.exe",
+      "bytes": 3048448,
+      "name": "loom06_verify.exe",
+      "sha256": "123bdb0a65b882366cfdd33fcd2738473d90078939b68727370e44048b24dd5d"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom07_verify.exe",
+      "bytes": 2158080,
+      "name": "loom07_verify.exe",
+      "sha256": "925514ef2dd21ae22458c27b13f4aed88db2fe3b6e96a1a8590dfde038189c09"
+    },
+    {
+      "abs_path": "D:\\loom-v01-target-a003\\release\\loom_mcp_server.exe",
+      "bytes": 3214848,
+      "name": "loom_mcp_server.exe",
+      "sha256": "89c6a4434f62b233a7855bbefa7cf154469dd476acd35496d936ad67d7b153c3"
+    }
+  ],
+  "schema_version": "orraenix-loom-freeze-v1",
+  "scientific_qualification": "HOLD",
+  "staging": {
+    "active_junction": "D:\\loom-v01-staging-a003\\active",
+    "active_junction_target": "D:\\loom-v01-staging-a003\\candidate",
+    "excluded": [
+      "__pycache__/*.pyc (Python bytecode caches)",
+      "gemini-stage/state/ (DPAPI signing key material excluded per safety rules)",
+      "gemini-stage/*.sqlite* (mutable test runtime SQLite state)",
+      "active/ (Windows NTFS junction dereferenced via active_junction_target to avoid double-counting candidate/)"
+    ],
+    "files": [
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\candidate\\composed_workbench_loom.py",
+        "bytes": 6900,
+        "path": "candidate/composed_workbench_loom.py",
+        "sha256": "b785b1383beec72f9fc97d768d01534d57409b3a5b607d267246fe8cfb480412"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\candidate\\js\\loom_v8_worker.mjs",
+        "bytes": 6595,
+        "path": "candidate/js/loom_v8_worker.mjs",
+        "sha256": "c8c6aab192f5bb195753c8e8cb3ba1b317cf298bd527656a4319570ad118331a"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\candidate\\loom_mcp_server.exe",
+        "bytes": 3214848,
+        "path": "candidate/loom_mcp_server.exe",
+        "sha256": "89c6a4434f62b233a7855bbefa7cf154469dd476acd35496d936ad67d7b153c3"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\candidate\\package_mode.json",
+        "bytes": 249,
+        "path": "candidate/package_mode.json",
+        "sha256": "b994a2176d5c45520d217c1acb9a14b7c9a9239038997f1317877db02651ccb7"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\candidate\\raw-tool-descriptors.json",
+        "bytes": 195720,
+        "path": "candidate/raw-tool-descriptors.json",
+        "sha256": "d710cccf189f64c6da9eb45f7a2958bac2eaabe6132dbd572df111f9cb4053b1"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\gemini-stage\\composed_workbench_loom.py",
+        "bytes": 6900,
+        "path": "gemini-stage/composed_workbench_loom.py",
+        "sha256": "b785b1383beec72f9fc97d768d01534d57409b3a5b607d267246fe8cfb480412"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\gemini-stage\\gateway.py",
+        "bytes": 25223,
+        "path": "gemini-stage/gateway.py",
+        "sha256": "e1add8081e250617cefee670188b0bda32450983c5c8d533cdcc8f99dcaa39e2"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\gemini-stage\\gemini-agent.json",
+        "bytes": 230,
+        "path": "gemini-stage/gemini-agent.json",
+        "sha256": "b3e94fa9b755e8be5e828e13b0bf1d82b443d6ff996a76c14b7d4af089a87677"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\gemini-stage\\run_staged_gemini_check.py",
+        "bytes": 3975,
+        "path": "gemini-stage/run_staged_gemini_check.py",
+        "sha256": "4aa33ad35bd0d41882acf4edcba85625b5d3b2d3d6ee7b368ea0b6ddcc1012f9"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\launch_active.py",
+        "bytes": 741,
+        "path": "launch_active.py",
+        "sha256": "56014df0a6030114422f0a9995b6fd5b04746fd95a708fc8aae5596a673af355"
+      },
+      {
+        "abs_path": "D:\\loom-v01-staging-a003\\prior\\package_mode.json",
+        "bytes": 171,
+        "path": "prior/package_mode.json",
+        "sha256": "0916e93dfd246ee1c535d8a1918937f2947b7c821800b53cd016d1a2502161d1"
+      }
+    ],
+    "staging_root": "D:\\loom-v01-staging-a003"
+  },
+  "summary_counts": {
+    "release_binary_count": 9,
+    "release_binary_total_bytes": 16354304,
+    "staging_file_count": 11,
+    "staging_total_bytes": 3461552,
+    "workspace_file_count": 111,
+    "workspace_total_bytes": 999034
+  },
+  "workspace_files": [
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\.cargo\\config.toml",
+      "bytes": 79,
+      "path": ".cargo/config.toml",
+      "sha256": "92c50574df263e4342ddce2ad4817cc99245c97cdaac005b777fbbda0f834d01"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\Cargo.lock",
+      "bytes": 13466,
+      "path": "Cargo.lock",
+      "sha256": "a2c369b6a17e94dde5e278cbf978b6befcab56ae514d3210a84691d7da361302"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\Cargo.toml",
+      "bytes": 668,
+      "path": "Cargo.toml",
+      "sha256": "bc4ad96799a57f9ad44bb1dbabe05260ba3067d13b903ef61652ac1e81a4ae38"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\DECISION.md",
+      "bytes": 6560,
+      "path": "DECISION.md",
+      "sha256": "daa71867ab1bd51f9a6c101ef68d5a6c85ad9ebd4e075404972faf984f10c10b"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\Cargo.toml",
+      "bytes": 333,
+      "path": "crates/loom-broker/Cargo.toml",
+      "sha256": "6ec57b19ef2363ca16395c7445a632530ec82c8c125c9cf79dd8aa5770d21124"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\actor.rs",
+      "bytes": 3282,
+      "path": "crates/loom-broker/src/actor.rs",
+      "sha256": "c7d065286cdb8e355f1048f63430b2ce3f1901219248ac057ac65558ee43e86d"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\backends.rs",
+      "bytes": 26232,
+      "path": "crates/loom-broker/src/backends.rs",
+      "sha256": "cdc89474135f0f2bab55385bb1f5a93fdff4e20f5b967266fce545b55cd4c2a7"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\budget.rs",
+      "bytes": 6304,
+      "path": "crates/loom-broker/src/budget.rs",
+      "sha256": "aecb56655aa7dc26c2b549f2ef74028c64abb822e6cbca40a8a9738d713709ac"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\handles.rs",
+      "bytes": 8677,
+      "path": "crates/loom-broker/src/handles.rs",
+      "sha256": "714bf66e6a9552a573cdd0441b94979529098ca2381e21fa967d8286947febdb"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\investigations.rs",
+      "bytes": 9345,
+      "path": "crates/loom-broker/src/investigations.rs",
+      "sha256": "53e1244ccdf7bfece1b6e3e9c6f34ca76033453d432376fb02de216d64e8ef31"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\lib.rs",
+      "bytes": 34377,
+      "path": "crates/loom-broker/src/lib.rs",
+      "sha256": "ac454b56373952e510cabcdd3273144336eb8fde32dc7d670cc7ad1d9a5d0bea"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\mcp.rs",
+      "bytes": 14200,
+      "path": "crates/loom-broker/src/mcp.rs",
+      "sha256": "808ee1961dfa1111e1569c49c9fe44990fc85f466843e477fb2a8a66c1a8d9a1"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-broker\\src\\proposals.rs",
+      "bytes": 5506,
+      "path": "crates/loom-broker/src/proposals.rs",
+      "sha256": "f330939acb6a12c29b14c71cdd7a3c05be57be5965500d24cb61a0a3a0569d9a"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-contracts\\Cargo.toml",
+      "bytes": 244,
+      "path": "crates/loom-contracts/Cargo.toml",
+      "sha256": "80b4d37ae5332c0c3188f5d038649c90fce6444a4dafc346151627895780c3b3"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-contracts\\src\\bin\\loom00_audit.rs",
+      "bytes": 11905,
+      "path": "crates/loom-contracts/src/bin/loom00_audit.rs",
+      "sha256": "91aa006e3698fea09a1798c96c4a9037291f02f7a30bfee0f05bdd4dd06dab69"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-contracts\\src\\lib.rs",
+      "bytes": 31285,
+      "path": "crates/loom-contracts/src/lib.rs",
+      "sha256": "cd88298d4383b9baa5b7ece23646c0c4d0de7259cc6902a7208fbf35e6f293b1"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\Cargo.toml",
+      "bytes": 339,
+      "path": "crates/loom-harness/Cargo.toml",
+      "sha256": "e2baae883fe1240cdf9089566edd3029bdf6747f57e587d956e4e6206cb34cc8"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom01_baseline.rs",
+      "bytes": 3951,
+      "path": "crates/loom-harness/src/bin/loom01_baseline.rs",
+      "sha256": "57e83b0188c86cef47ae8df73efd06f5f3df5927be820125acf80b34c4de9b38"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom02_canaries.rs",
+      "bytes": 10559,
+      "path": "crates/loom-harness/src/bin/loom02_canaries.rs",
+      "sha256": "69957bf90907d7a9f2af67debd4c2aacc1211c2738119ebe4f12f8c96b526022"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom02_eval.rs",
+      "bytes": 14922,
+      "path": "crates/loom-harness/src/bin/loom02_eval.rs",
+      "sha256": "0fea5afbe9e8f2a668534c2b3df5cd4021c0a0a6ad8157f2580c8842e54ff2fb"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom03_verify.rs",
+      "bytes": 11079,
+      "path": "crates/loom-harness/src/bin/loom03_verify.rs",
+      "sha256": "240fd4d9403d829f2f265701501cf393d341d7635ed47cddcef82edec6a4631f"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom05_verify.rs",
+      "bytes": 13222,
+      "path": "crates/loom-harness/src/bin/loom05_verify.rs",
+      "sha256": "e66d41e160c5c09e88ad7d3d4165e6373513f0242f267fe3170bfc28aa57ffa6"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom06_verify.rs",
+      "bytes": 12482,
+      "path": "crates/loom-harness/src/bin/loom06_verify.rs",
+      "sha256": "08795de9e769635cf7a7c044e13614343cfc182b031c581219309d39cd426359"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom07_verify.rs",
+      "bytes": 5218,
+      "path": "crates/loom-harness/src/bin/loom07_verify.rs",
+      "sha256": "752188d99fe270df0570f4c75e112a6c2d2ea3d58b190d1932c1ead3e9f31b9a"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\bin\\loom_mcp_server.rs",
+      "bytes": 12221,
+      "path": "crates/loom-harness/src/bin/loom_mcp_server.rs",
+      "sha256": "2d987cb64d5dedddcc5d859cf65b53e6127e509c7481d60d76ed96727fbaad0c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\lib.rs",
+      "bytes": 1990,
+      "path": "crates/loom-harness/src/lib.rs",
+      "sha256": "b03d6cf62562c7b7cc6c7d9f87a1be81e176fbe102980463c7b72494be96019c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-harness\\src\\parity.rs",
+      "bytes": 7133,
+      "path": "crates/loom-harness/src/parity.rs",
+      "sha256": "4c902fc18f4709b08bfccb565e4551cda667507021693a6ffb30647d54179189"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-sandbox\\Cargo.toml",
+      "bytes": 228,
+      "path": "crates/loom-sandbox/Cargo.toml",
+      "sha256": "83e812ca44b3eb81ffa427a44af3e5a66274a018c52a01bce78fa95d4082ad97"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-sandbox\\js\\loom_v8_worker.mjs",
+      "bytes": 6595,
+      "path": "crates/loom-sandbox/js/loom_v8_worker.mjs",
+      "sha256": "c8c6aab192f5bb195753c8e8cb3ba1b317cf298bd527656a4319570ad118331a"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-sandbox\\src\\job_object.rs",
+      "bytes": 21503,
+      "path": "crates/loom-sandbox/src/job_object.rs",
+      "sha256": "8d6dc8a1d41229a3505e31d2632fa9a634d03d6ad5071d88c2c245bf1cd019dc"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-sandbox\\src\\lib.rs",
+      "bytes": 3470,
+      "path": "crates/loom-sandbox/src/lib.rs",
+      "sha256": "54eaf95d33598e259ab47b2fbb0ba15a6f1d7d1e3014396a591c6485cc738688"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-sandbox\\src\\native_plan.rs",
+      "bytes": 4997,
+      "path": "crates/loom-sandbox/src/native_plan.rs",
+      "sha256": "756f81d28999d2fdd4c9e6036dd378365e0a026d46ab847cf0a75c98a603e545"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\crates\\loom-sandbox\\src\\v8_worker.rs",
+      "bytes": 18048,
+      "path": "crates/loom-sandbox/src/v8_worker.rs",
+      "sha256": "d7c2c4937be9ba62f33f3151a5388dbefb2b6c6df98d920a578a9b0b43f9209d"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\contract-matrix.json",
+      "bytes": 205425,
+      "path": "evidence/00/a001/contract-matrix.json",
+      "sha256": "2774c1570654d733fca46ac8c73e8474c21c92ec9c0f3436f16c1627b9cf585a"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\live-catalog-probes.json",
+      "bytes": 15435,
+      "path": "evidence/00/a001/live-catalog-probes.json",
+      "sha256": "fc6591080b5fea27ea49f8b16821048a2901343ef406bfb298b01975b3050afa"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\negative-controls.json",
+      "bytes": 946,
+      "path": "evidence/00/a001/negative-controls.json",
+      "sha256": "42d0d49cfc4f3610d1b95ea985281567074a26a14981550f9b9329409456885e"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\raw-tool-descriptors.json",
+      "bytes": 195720,
+      "path": "evidence/00/a001/raw-tool-descriptors.json",
+      "sha256": "d710cccf189f64c6da9eb45f7a2958bac2eaabe6132dbd572df111f9cb4053b1"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\receipt.json",
+      "bytes": 1559,
+      "path": "evidence/00/a001/receipt.json",
+      "sha256": "029d6283e2d0885499743e008f905dc72992a9ae4730b935107f589c99d58d05"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\source-and-deployed-digests.json",
+      "bytes": 6203,
+      "path": "evidence/00/a001/source-and-deployed-digests.json",
+      "sha256": "c0accf824a131369af02b98ea1135cb0d154194fc11b40082f303c33b9e550a0"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\00\\a001\\wrapper-architecture.md",
+      "bytes": 3421,
+      "path": "evidence/00/a001/wrapper-architecture.md",
+      "sha256": "acffbabfa5dbe483ac07caf0f8a43006f84a33ca5700fc7186bcb56eccd12d33"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\01\\a001\\answer-keys.json",
+      "bytes": 6196,
+      "path": "evidence/01/a001/answer-keys.json",
+      "sha256": "b50709b77e29655f9b5dfc43b27f8ed84ee0ac9982203e1bd4ecfa600e0c5117"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\01\\a001\\baselines.json",
+      "bytes": 408,
+      "path": "evidence/01/a001/baselines.json",
+      "sha256": "8d2a4f5a9bf1a02ad99804bfd2867149617fcda8eebdb7bed548fc6b2aaeaf97"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\01\\a001\\corpus-manifest.json",
+      "bytes": 990,
+      "path": "evidence/01/a001/corpus-manifest.json",
+      "sha256": "bfa4a32beee7ab02cb856fbf3cc9bfc09891e68c33ca450fc9caa33a8012cc44"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\01\\a001\\parity-checks.json",
+      "bytes": 2334,
+      "path": "evidence/01/a001/parity-checks.json",
+      "sha256": "f5df5bac8c05e40d8e3fdd1a794a6e5b57949403f2362db54b0ea31261b48bc2"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\01\\a001\\receipt.json",
+      "bytes": 947,
+      "path": "evidence/01/a001/receipt.json",
+      "sha256": "7ae91253580e77499115824128504a4e359a1e460603f2a27840843546d62efd"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\02\\a001\\decision-table.json",
+      "bytes": 2782,
+      "path": "evidence/02/a001/decision-table.json",
+      "sha256": "7360bee3da4648bbc6d885a276dd2176d79d7955e238a94fbe6b835b8940afd9"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\02\\a001\\receipt.json",
+      "bytes": 270,
+      "path": "evidence/02/a001/receipt.json",
+      "sha256": "fcd2e372307c5bd2c33c01e762f3f0fc7d16e20459d4be48906825ddadb43839"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\02\\a002\\decision-table.json",
+      "bytes": 3039,
+      "path": "evidence/02/a002/decision-table.json",
+      "sha256": "d055abc7169ac6fee6537104e68814dc8a9c19802db2493ecf64b644648a4b99"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\02\\a002\\receipt.json",
+      "bytes": 321,
+      "path": "evidence/02/a002/receipt.json",
+      "sha256": "eb9a475ba3a762ab435edb2fa98f4501496159cd1d5b14ac81613a7f8f17c3d8"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\02\\a003\\os-canary-evidence.json",
+      "bytes": 2172,
+      "path": "evidence/02/a003/os-canary-evidence.json",
+      "sha256": "cb069dc71468bbfe2eaa93eb840cfeb3c1dfa5b4dc0919648b93df384bc21e28"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\02\\a003\\receipt.json",
+      "bytes": 274,
+      "path": "evidence/02/a003/receipt.json",
+      "sha256": "1893bb08ad01d6e36a3e06c2e75d965f347c93393b1d76c6d4d06edb13e696eb"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\03\\a001\\broker-verification.json",
+      "bytes": 1145,
+      "path": "evidence/03/a001/broker-verification.json",
+      "sha256": "90bc3f1bab91dc8f947d3bf9ec160b81615632ba978d8834c97df4d4bb7b791c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\03\\a001\\receipt.json",
+      "bytes": 233,
+      "path": "evidence/03/a001/receipt.json",
+      "sha256": "3a8436e765e9d1af922c48d9c78fcdc236323bb4714e657792fb7c818af8c720"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\03\\a002\\broker-verification.json",
+      "bytes": 1195,
+      "path": "evidence/03/a002/broker-verification.json",
+      "sha256": "713b143931ee96a406e4a23de71251b56213c606f180e323da70acbd8623f438"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\03\\a002\\receipt.json",
+      "bytes": 233,
+      "path": "evidence/03/a002/receipt.json",
+      "sha256": "62ea61e130a77ddf2942f4236fea60038f4c49988c72e30dd24e37e665149abc"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\03\\a003\\broker-and-cancel-a003.json",
+      "bytes": 857,
+      "path": "evidence/03/a003/broker-and-cancel-a003.json",
+      "sha256": "fcd5893ded2bc1169891406b7884a0a7d7c772919aa42270ec28bf845033492e"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\03\\a003\\receipt.json",
+      "bytes": 245,
+      "path": "evidence/03/a003/receipt.json",
+      "sha256": "7dc077202595abe6ab988b954253e2c8c7c91703786ed40e7c2841559d1a4bf5"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\04\\a001\\loom04-verification.json",
+      "bytes": 792,
+      "path": "evidence/04/a001/loom04-verification.json",
+      "sha256": "779bb0ebf462993dc3caefebe87cf8b38448e097b92445cbd5ecefcf8fb2ba35"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\04\\a001\\receipt.json",
+      "bytes": 242,
+      "path": "evidence/04/a001/receipt.json",
+      "sha256": "1e6d703426d82f9485b6ea4cd5c4a9ee5346a72e9bdb18851b910171d6a78d1c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\04\\a002\\loom04-verification.json",
+      "bytes": 1026,
+      "path": "evidence/04/a002/loom04-verification.json",
+      "sha256": "618529705fe6d902bbd959a636ab11dfb94d28b5b15f08c3adde2e639cd5ae34"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\04\\a002\\receipt.json",
+      "bytes": 242,
+      "path": "evidence/04/a002/receipt.json",
+      "sha256": "d969f54184b02c79c23e1c1539f71d522d11112a292e307053d1fb56aa28a9d0"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\04\\a003\\authentic-adapters-a003.json",
+      "bytes": 1111,
+      "path": "evidence/04/a003/authentic-adapters-a003.json",
+      "sha256": "052a4afa47a094206698ad91a617e45d41fddb1dfcb5c3fc039cce25b080c3eb"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\04\\a003\\receipt.json",
+      "bytes": 247,
+      "path": "evidence/04/a003/receipt.json",
+      "sha256": "408f3727fd7e9312130c6763d59fe84526e6ec07f2c75a74ea04f7a4ad05ae29"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\05\\a001\\loom05-verification.json",
+      "bytes": 964,
+      "path": "evidence/05/a001/loom05-verification.json",
+      "sha256": "bcd02c6fea3cededa9b463070e0a29408d5fe2b60dc10f7ac30f3eed26f01bfc"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\05\\a001\\receipt.json",
+      "bytes": 232,
+      "path": "evidence/05/a001/receipt.json",
+      "sha256": "9d20129e61802164326dd4a0fefb7cfae968a2660286033186e7826541fb3c5c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\05\\a002\\loom05-verification.json",
+      "bytes": 1007,
+      "path": "evidence/05/a002/loom05-verification.json",
+      "sha256": "245315c484538f542016bd6f185312c9168efd5fa894878311cbcce3342903e8"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\05\\a002\\receipt.json",
+      "bytes": 233,
+      "path": "evidence/05/a002/receipt.json",
+      "sha256": "5125db3813c40d39a1a987e1b575bdccd06647069d4807d8a3bf9d027ff2845b"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\05\\a003\\bench-selftest-a003.json",
+      "bytes": 1481,
+      "path": "evidence/05/a003/bench-selftest-a003.json",
+      "sha256": "2c4714df9eb9417e90918cdbfc44466f3e4bf55dac84fc916d69971b952e3fd7"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\05\\a003\\receipt.json",
+      "bytes": 274,
+      "path": "evidence/05/a003/receipt.json",
+      "sha256": "03735af79357e29651a1e87e06a634a025ae17cb6c9b5a0b0df4ac21e601438d"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\06\\a001\\loom06-verification.json",
+      "bytes": 630,
+      "path": "evidence/06/a001/loom06-verification.json",
+      "sha256": "f246f58ed71f451d8808cfdbd1fbc3301ebf0b52e63d18065e4eccb1f91515e4"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\06\\a001\\receipt.json",
+      "bytes": 232,
+      "path": "evidence/06/a001/receipt.json",
+      "sha256": "ac637d425163c241e9f71021f7da008e3b3d9ab2c392b7ce7254877e563b053f"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\06\\a002\\loom06-verification.json",
+      "bytes": 674,
+      "path": "evidence/06/a002/loom06-verification.json",
+      "sha256": "0129884b96c8c1f7ce7d9baa5117f666233e0ba36449e5995eeea75e62fc8e01"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\06\\a002\\receipt.json",
+      "bytes": 232,
+      "path": "evidence/06/a002/receipt.json",
+      "sha256": "70e5580a5539afb1c331dc490a208cbb13c06ce2b1e6c22e1d4e7939d20fa2dc"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a001\\governed-proposals.json",
+      "bytes": 991,
+      "path": "evidence/07/a001/governed-proposals.json",
+      "sha256": "38505d35a719b8e1da7c1e24c3c014552bbc3fbefd971f5b1cabcb5ce9e2b0a2"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a001\\library-registration-receipt.json",
+      "bytes": 4229,
+      "path": "evidence/07/a001/library-registration-receipt.json",
+      "sha256": "2b2241e71f95df34a5bcec8aa2304d5ce716b4b71d792cd3a2b7f02f0511e23d"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a001\\receipt.json",
+      "bytes": 415,
+      "path": "evidence/07/a001/receipt.json",
+      "sha256": "5aff90d2607981164fc6b7b4de8db1eb5e471b8bee849512faca5b878ce3a84c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a001\\rollback-transcript.json",
+      "bytes": 1601,
+      "path": "evidence/07/a001/rollback-transcript.json",
+      "sha256": "42e9828e1795aa04f787d9ff9ef1168b44d8e5eb7ec8fc8ce28973afb603f1ff"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a002\\governed-proposals.json",
+      "bytes": 991,
+      "path": "evidence/07/a002/governed-proposals.json",
+      "sha256": "38505d35a719b8e1da7c1e24c3c014552bbc3fbefd971f5b1cabcb5ce9e2b0a2"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a002\\library-registration-receipt.json",
+      "bytes": 4229,
+      "path": "evidence/07/a002/library-registration-receipt.json",
+      "sha256": "c21546fb5b9abb30e6526b6bb64077ec016bcbc155faf227a7ce7c350a149f29"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a002\\outbox-recovery-verification.json",
+      "bytes": 447,
+      "path": "evidence/07/a002/outbox-recovery-verification.json",
+      "sha256": "91f81c74efe998a341e2fc61882794050c61b1b8e74aa075a02359ba2023bdec"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a002\\receipt.json",
+      "bytes": 572,
+      "path": "evidence/07/a002/receipt.json",
+      "sha256": "5d450723c9fe147052e66a6ca33c52ee4b82a83b7afe683fe99e0b9729daefe8"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a002\\rollback-transcript.json",
+      "bytes": 1075,
+      "path": "evidence/07/a002/rollback-transcript.json",
+      "sha256": "14c000459af53b8804dcef21b01591c53cd375c39817608275e9ed9111b635ba"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a003\\catalog-diff.json",
+      "bytes": 998,
+      "path": "evidence/07/a003/catalog-diff.json",
+      "sha256": "0a94709918ba0ca0d98ba9444440582be93c9c3637067df310a8ac76946a0850"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a003\\library-registration-receipt.json",
+      "bytes": 4229,
+      "path": "evidence/07/a003/library-registration-receipt.json",
+      "sha256": "bb469428f577a79956cc499e01627251cce1b557b99c3356ecc7187f72d03399"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a003\\outbox-a003.json",
+      "bytes": 1420,
+      "path": "evidence/07/a003/outbox-a003.json",
+      "sha256": "b81685c1d5fe30736139afede3db43219d98a545ffe6ec3459177bc643b65248"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a003\\receipt.json",
+      "bytes": 553,
+      "path": "evidence/07/a003/receipt.json",
+      "sha256": "c36310a5dc9b321a91e6692db871cbde9c42c5ae6c4707499e4ea74706c42750"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\07\\a003\\rollback-composed-a003.json",
+      "bytes": 1035,
+      "path": "evidence/07/a003/rollback-composed-a003.json",
+      "sha256": "52c961a28e13fef1de37ec8bd1a3644522582be36d6cb9b9fdafec118a3fd70f"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\evidence\\LEDGER.json",
+      "bytes": 2282,
+      "path": "evidence/LEDGER.json",
+      "sha256": "ea3f3012cbda70c717e6805761577a61a7d90390f9dd04b9889e14db75f60889"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\build_loom01_corpus.py",
+      "bytes": 14572,
+      "path": "python/build_loom01_corpus.py",
+      "sha256": "0075ba522287f185bfe8c0696de1cedc135483083d67e9c62ad8d0d2fc88e8c7"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\composed_workbench_loom.py",
+      "bytes": 6900,
+      "path": "python/composed_workbench_loom.py",
+      "sha256": "b785b1383beec72f9fc97d768d01534d57409b3a5b607d267246fe8cfb480412"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\inspect_fixture.py",
+      "bytes": 1471,
+      "path": "python/inspect_fixture.py",
+      "sha256": "9f8a59e75b8c6d0e806962bbb47c0f13a980c3d88beb805599ac01d1f304baaa"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\loom_adapters.py",
+      "bytes": 5746,
+      "path": "python/loom_adapters.py",
+      "sha256": "83b3f3d2d8f4658f315714f067d157b1e75274e6c24e926b8843fd920b591975"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\register_loom_library.py",
+      "bytes": 8009,
+      "path": "python/register_loom_library.py",
+      "sha256": "3a74035c6b72467a9afaa499ce00ce255e7af73b12c1a976e2ad38a25dc73d74"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\run_loom01_baselines.py",
+      "bytes": 13838,
+      "path": "python/run_loom01_baselines.py",
+      "sha256": "2181fedd10c9b2dc1d07c77dec130a922b40c26a35726f3aaeca1c48edc9cc03"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\run_unloaded_3x100_bench.py",
+      "bytes": 13805,
+      "path": "python/run_unloaded_3x100_bench.py",
+      "sha256": "f8641a60ab9ae84e88b80bd810b734ea51447a58ab0a478b7ef6aeb79bd7f685"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_a003_adapters.py",
+      "bytes": 16512,
+      "path": "python/verify_a003_adapters.py",
+      "sha256": "27737473b8404b853b27ff89ed232c52fc7615534c07172e17fcf44be5755439"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_a003_cancel_and_delivery.py",
+      "bytes": 18122,
+      "path": "python/verify_a003_cancel_and_delivery.py",
+      "sha256": "112beb7041c04d5037e459993127a66b8cd4ebaaf50204664c678c9f2210549a"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_a003_outbox.py",
+      "bytes": 8193,
+      "path": "python/verify_a003_outbox.py",
+      "sha256": "f1de692f1949c4eda1a2d7fee485d3df087cb802af4d62c274e10a2c1126d66c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_a003_staging_composed.py",
+      "bytes": 11593,
+      "path": "python/verify_a003_staging_composed.py",
+      "sha256": "171971fbe9ed1f7e2487909237d373c10fcb62dda9c4b01494172ef4209241fe"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_gemini_real.py",
+      "bytes": 4662,
+      "path": "python/verify_gemini_real.py",
+      "sha256": "89086dcf5089b9a1db82005a87d8f15f6ecbbdc8e0a82a632c18b4dcb45709f2"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_loom04.py",
+      "bytes": 10030,
+      "path": "python/verify_loom04.py",
+      "sha256": "0f10c15f406da7ca988944df65244e0f319d7eff51ca595b37933e370cd5a40f"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\python\\verify_loom07_staging.py",
+      "bytes": 15720,
+      "path": "python/verify_loom07_staging.py",
+      "sha256": "d7b3d91cfcce7cb96ee512667dccffe6d70f0bc6b93c7bf75e8d23b3bc5ca769"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\run_all.ps1",
+      "bytes": 1175,
+      "path": "run_all.ps1",
+      "sha256": "eb8a30d9839b426b11db46871133e74e457573575beeeccdf4aaf41bb9bf87a7"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\examples\\safe_integers_and_utf8.js",
+      "bytes": 661,
+      "path": "sdk/examples/safe_integers_and_utf8.js",
+      "sha256": "3fe7713cbed11c7a3d0ca3d1507fd0243a3eb0ce8ec66a45376ee197572eaef1"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\examples\\task1_library_to_notebook.js",
+      "bytes": 1354,
+      "path": "sdk/examples/task1_library_to_notebook.js",
+      "sha256": "bb42cf0a53f94f43a73703a6eff9c7d04c8a7435834192366587e899e501708b"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\examples\\task2_foundry_disposable.js",
+      "bytes": 968,
+      "path": "sdk/examples/task2_foundry_disposable.js",
+      "sha256": "31d68f099a0a72fbd8b3a7951f1e309bbb0ea6b79e2149c129a0492a55f878b5"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\examples\\task3_foxglove_skew.js",
+      "bytes": 365,
+      "path": "sdk/examples/task3_foxglove_skew.js",
+      "sha256": "156ce950799c8a10ff943f6cbf0a3a3786da98fd97c104b053c239a1e1d95d9c"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\examples\\task4_liber_evidence.js",
+      "bytes": 901,
+      "path": "sdk/examples/task4_liber_evidence.js",
+      "sha256": "99f85e390da7146ab142ce9b5617d449afde81c0487ad5c85fa570e2dd19aa8d"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\orraenix-loom-foundry-conditional.d.ts",
+      "bytes": 13522,
+      "path": "sdk/orraenix-loom-foundry-conditional.d.ts",
+      "sha256": "9852ad89079cd57b5b1a203b2643ee59a337f48854879ae337a3ac3c4e54f95d"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\orraenix-loom-gemini.d.ts",
+      "bytes": 10271,
+      "path": "sdk/orraenix-loom-gemini.d.ts",
+      "sha256": "f5a8b1c3b9ae037ec7b709be67e51bf7b8a9cb57ff340ee34a9917d1f4066cfc"
+    },
+    {
+      "abs_path": "C:\\code land\\orraenix-loom-v01\\sdk\\orraenix-loom.d.ts",
+      "bytes": 13188,
+      "path": "sdk/orraenix-loom.d.ts",
+      "sha256": "f2de3e54d6436c730b7ee6fd4bf13b04ccb00747ffa77348d96af8dc62a87e9b"
+    }
+  ]
+}

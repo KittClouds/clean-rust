@@ -1,0 +1,13 @@
+FPI-00 Stage 0A.2 Clean-Host CPU Replay & Allocation Bottleneck Verification
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, fpi-00-v02, stage-0a2, cpu-replay, qualification-hold]
+
+## FPI-00 Stage 0A.2 Clean-Host CPU Replay Verification (`0.0` Diff / Exact Reproducibility)
+
+- **Replay Run Record:** `research:run:fpi-00-v02:stage0a2_cpu_replay:20261202T0645Z` (`authority_status: proposed`, `Qualification: HOLD`)
+- **Report:** [CPU-REPLAY-VERIFICATION-REPORT.md](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v02/CPU-REPLAY-VERIFICATION-REPORT.md)
+- **Side-by-Side Summary (`Original` vs `Clean-Host Replay`):**
+  - Pre/End Host RAM Free: `~4,468 MiB (end)` → **`14,915.65 → 13,582.62 MiB`** (`commit: 53,323.85 → 56,033.41 / 77,709.5 MiB`, pre-CPU load `42.45%`)
+  - Wall / CPU Time: `1,667.129 s / 2,511.891 s` → **`1,200.980 s / 2,333.344 s`** (`28%` faster wall on uncontended host)
+  - Peak RSS / Inc Peak RSS: `3,151.01 / 2,673.19 MiB` → **`3,185.13 / 2,708.93 MiB`** (`peak_private = 3,088.11 MiB` pre-confirm, `PeakPagefile = 3,779.56 MiB`)
+  - Metric Parity: **`0.0` max diff** across `NC_07`, `NC_06`, `DEV_TUNE`, `DEV_SENSOR_TEST`, and **bit-identical `SENSOR-TRAINING-AND-SELECTION-LEDGER.jsonl`**, with original artifacts SHA-256 preserved.
+- **Bottleneck Pinpointed:** `2048`-dim singles peaked at `1,281.84 MiB` inc RSS; `tune_scores` retained all `16 × 12` `lin_probe` + `mlp_probe` objects across surfaces (`~+55–65 MiB` per `4096`-dim surface), crossing `2,048 MiB` at `END_Control_L14F_L14F` (`2,071.74 MiB`), followed by a `+484 MiB` spike during `DEV_SENSOR_TEST` when 7 `(N, 4096)` arrays lived concurrently before dropping back to `850.42 MiB` inc RSS at exit.

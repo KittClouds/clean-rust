@@ -1,0 +1,45 @@
+{
+  "schema": "genesis_w1.closure_verification/v1",
+  "status": "CLOSURE_PASS; DECODE_DEFECTS_DETECTED; CONTRACT_CLARIFIED_NOT_REDEFINED; NO_PROMOTION",
+  "contract": {
+    "callers_of_doc_winners_scores": ["ScoredCandidates::pool_features_into (pipeline.rs), passing the query's own group_count"],
+    "public_reachability": "DenseIndex is pub in direct_runtime, but GenEngine.index is private; outside code reaches the accessor only through pool_features_into",
+    "legitimate_request_untouched_rows": {"width": 5, "legit_len": 5, "doc_1_identical_to_oversized_prefix": true, "last_row_len_doc39": 5},
+    "oversized_request": {"fixed_width_o1_returns": 32, "w1_h_returns": 5, "contrast_test": "o1_contract_contrast (fixed width) passes; w1_contract_tests (active width) passes"},
+    "observations_after_refused_queries": {"refused": ["empty query", "33-token query"], "widths_checked": [16, 3], "equal_to_fresh_workspace": true}
+  },
+  "width_boundaries_digest_parity": {
+    "fields_per_run_per_build": 4200,
+    "runs": {
+      "A_1_32_1_8_16_8_31_32_16_last_doc_refused": {"widths_present": [1, 8, 16, 31, 32], "h_mismatches": 0, "e_mismatches": 0, "zero_candidate_rows": 133},
+      "B_16_31_32_1_random_docs_refused": {"widths_present": [1, 16, 31, 32], "h_mismatches": 0, "e_mismatches": 0, "zero_candidate_rows": 135},
+      "C_default_cycle_refused": {"widths_present": [1, 2, 3, 4, 5, 6, 7, 8], "h_mismatches": 0, "e_mismatches": 0, "zero_candidate_rows": 133}
+    },
+    "unit_last_doc_last_group_addressing": {"widths": [1, 32, 1, 8, 16, 8, 31, 32, 16, 1], "result": "pass"},
+    "epoch_reuse": "every run reuses one workspace across 600 queries (epoch stamps advance per query); no epoch wrap is reachable at this scale"
+  },
+  "decode_sensitivity": {
+    "defect_remainder_group_recovery": {"A_mismatched_fields": 1506, "C_mismatched_fields": 1946, "fixed_width_8_mismatched_fields_of_1400": 934},
+    "defect_off_by_one_group": {"A_mismatched_fields": 1909, "C_mismatched_fields": 1721},
+    "queries_with_mismatch_A": {"remainder": 410, "off_by_one": 520, "of": 600}
+  },
+  "retained_capacity_lifecycle_8_docs": {
+    "h_retained_fallback_score_capacity_elements": 256,
+    "h_retained_fallback_score_capacity_bytes": 1024,
+    "h_residual_over_first_compact_state_bytes": 1000,
+    "h_residual_decomposition": {"score_bytes": 992, "ordinal_bytes": 8},
+    "e_residual_over_first_compact_state_bytes": 40,
+    "e_residual_decomposition": "first compact query is width 1 (score 8 elements, ordinal 8 bytes = 40 B); compact query after fallback is width 2 (score 16 elements, ordinal 16 bytes = 80 B); difference 40 B = 8 documents x 1 extra group x 5 bytes. No retained fallback allocation: E score capacity after reclaim is 16 elements, the compact width-2 size."
+  },
+  "tiered_admission_parity": {"populations": ["10K moderate", "10K ubiquitous", "10K mixed", "10K rare"], "fields_per_build": 28000, "h_mismatches": 0, "e_mismatches": 0},
+  "feature_and_developmental_suites": {
+    "default": "67 passed, 0 failed",
+    "o1_compact": "73 passed, 0 failed",
+    "w1_active": "70 passed, 0 failed",
+    "w1_e": "70 passed, 0 failed",
+    "w1_shadow": "73 passed, 0 failed",
+    "note": "suites include tests/ (historical_parity, acq_v01_gates, entropy_gates, v3_math_gates, v401b_controls) and the in-crate unit tests; the fixed-width O1 layout tests run on fixed-width builds only, and width-aware W1 representation tests run on active-width builds"
+  },
+  "preserved_results": "W1 H/E resource and timing results are unchanged by this closure; no timing or memory measurement was repeated",
+  "canonical_identity": "25 of 25 pre-run manifest; no canonical file edited"
+}

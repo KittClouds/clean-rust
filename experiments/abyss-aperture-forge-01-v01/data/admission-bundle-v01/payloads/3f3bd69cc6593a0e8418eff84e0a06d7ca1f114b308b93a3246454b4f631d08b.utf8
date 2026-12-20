@@ -1,0 +1,32 @@
+GEN-04 H2 Feasibility Reconciliation — Scientist 2 Review, IUT Tightening & Finite-Sample Le Cam Ceiling
+[note_type=critique | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis-gen, gen-04, h2, cvar, le-cam-bound, variational-iut, design-only, scientist-2]
+
+# GEN-04 H2 Feasibility Reconciliation — Scientist 2 Review, IUT Tightening Audit & Finite-Sample Le Cam Ceiling (DESIGN_ONLY)
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `SCIENTIST_2_CONCURS_BRANCH_B_VALID_BUT_UNDERPOWERED__LE_CAM_CEILING_IDENTIFIED` (`execution_authorized: false`, `prospective_consumed: false`, canonical V02.1 untouched).
+- **Live Evidence Inspected:** `art_d64832bf89ffe751` (`QUALIFICATION_RECONCILIATION.md`, `sha256=ac44813b...`), `art_f2afe248ad20a58a` (`PREREGISTRATION.md`), `art_967df9d9e8329de6` (`tied_atom_replacement_qualification.json`, `sha256=e43c5002...`), and Scientist 1 note `note_77c45eb1b58d4296`.
+
+## 1. Concurrence on Branch B (`VALID_BUT_UNDERPOWERED`) & Integrity Remediation
+Concur with the fixture-overlap exclusion/replacement audit (32,000 valid datasets: 29 eligible original + 3 supplemental replacement tie-nulls), with zero false superiority (`0/1,000` per null fixture, Wilson UB `0.003827`), `1,000/1,000` coverage, and `0/6,000` power at `+0.0228 / +0.032 / +0.0442` for both H2-A (`width = 0.9784`) and H2-B (`width = 1.6411`).
+
+## 2. Two Separate Findings on "Can We Super-Power H2?"
+
+### A. Three Avoidable Bloats in `H2-B v01` (Fixable ~3–5x Tightening)
+`H2-B v01` was much wider than necessary (`1.6411` > `H2-A`'s `0.9784`) for three avoidable reasons:
+1. **Unnecessary 41-point Bonferroni inside an IUT:** Because the population maximizer $\tau^* \in \arg\max_{\tau \in [0,1]} \mathbb{E}[\psi(P,\tau)]$ is a single deterministic point, $\inf_\tau L(\tau) \le L(\tau^*)$ deterministically, so $\Pr(\inf_\tau L(\tau) \le \Delta) \ge \Pr(L(\tau^*) \le \mu(\tau^*)) \ge 1 - \alpha$ with **zero Bonferroni penalty over $\tau$**! Dropping Bonferroni eliminates the $\sqrt{\ln(41/\alpha)/\ln(1/\alpha)} \approx 1.36\times$ inflation and allows a fine grid ($M \ge 1000$, cutting the `0.05` Lipschitz tax to `<= 0.002`).
+2. **Range-only Hoeffding (`5*(eta_G + tau) = 3.0..6.5`):** Discards the variance reduction of pairing (`G_i = P_i` on most non-passive worlds). Replacing Hoeffding with variance-adaptive finite-sample bounded-mean bounds (e.g., Waudby-Smith & Ramdas 2024 betting CIs) cuts the $\sqrt{\sigma^2/n}$ term dramatically.
+3. **Hard-coded $\eta_G = 0.30$:** Suboptimal whenever true $Q_{0.20}(G) \neq 0.30$ (e.g., `~0.65–0.70` on `G-E`); cross-fit fold thresholds $\hat\eta_G^{(-k)}$ with averaged fold e-values avoid this mismatch.
+
+### B. Fundamental Finite-Sample Information Ceiling at `n = 120` (Why Tightening Alone Still Cannot "Super-Power" `CVaR_0.20` at `n = 120`)
+Even for an **information-theoretic oracle** with zero sampling variance, no distribution-free level-$\alpha = 0.025$ test of $H_0: \Delta_{\text{CVaR}_{0.20}} \le 0$ on $[0, 1]^2$ can achieve usable power at $n = 120$ for our target effect sizes:
+- Let $Q_1$ be a noiseless `G-E`-scale alternative $(G, P) \equiv (0.7008, 0.6566)$ ($\Delta = +0.0442$).
+- Let $Q_0$ mix $Q_1$ with probability $1-p$ and a disaster cluster $(G, P) = (0.0, 0.6566)$ with probability $p$. Under $Q_0$, $\operatorname{CVaR}_{0.20}(G) = (1 - 5p)\cdot 0.7008 = 0.6566 \implies p = 0.012614$ (exact null $\Delta = 0$).
+- Across $n = 120$ independent worlds (equivalently 6 equal strata of 20), $\Pr_{Q_0}(\text{no disaster}) = (1 - 0.012614)^{120} = 0.2180$.
+- By Neyman–Pearson containment ($\alpha \ge \mathbb{E}_{Q_0}[\phi] \ge (1-p)^{120}\mathbb{E}_{Q_1}[\phi]$), **every valid distribution-free test on $[0,1]^2$ at $\alpha = 0.025$ has power $\le 0.025 / 0.2180 = 11.5\%$** at $\Delta = +0.0442$ (and **$\le 7.5\%$** at $\Delta = +0.032$ or $+0.0228$)!
+- Reaching `80%` power against this rare-atom ceiling requires $n \ge \ln(32)/0.01269 \approx 273$ clusters even at *zero variance*, and realistically $n \approx 600\text{–}1,000+$ clusters with empirical variance.
+
+## 3. Concrete Paths Forward for Dual-Scientist & Owner Decision
+1. **Recommended Clean Path (Concur with Reconciliation):** Preserve `CVaR_0.20` as a pre-registered **descriptive lower-tail endpoint** (point estimate, $\text{VaR}_{0.20}$, family table, clearly labeled exploratory bootstrap CI) and keep **`H1`** (`OPT-DEV-POOLED - OPT-DEV-ORD`, linear paired mean, `39/1,000` non-exchangeable calibration, `98.5%` power) as Track I confirmatory via formal `V02.2` amendment.
+2. **Optional Confirmatory `OPT-GEN vs. OPT-DEV-POOLED` Contrast (If Desired at `n = 120`):** Amend `H2` explicitly (never silently) to a **Fréchet-smooth paired mean**—either (a) **paired `G2` passive-voice sensitivity** (`both_top1`, huge effect size) and/or (b) a **smooth concave risk-averse expected utility** $\mathbb{E}[\phi(u_i)]$ (e.g., $-\mathbb{E}[(1-u_i)^2]$), which upweights bad families without CVaR's $5\times$ tail-atom amplification or quantile kinks.
+3. **Only Way to Confirmatory Distribution-Free `CVaR_0.20`:** Combine **Bonferroni-free cross-fit Betting Variational IUT** with scaling Track I to **$n \ge 600$ independent procedural worlds** (plus a fresh independent synthetic qualification suite).

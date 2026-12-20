@@ -1,0 +1,12 @@
+{
+  "attempt_id": "A0-package-import-blocked-20261212-01",
+  "kind": "harness_preflight_failure",
+  "status": "FAILED_BEFORE_MODEL_EXECUTION",
+  "source": "CMM repository models.cells.cmm import at pinned commit 2bdb6a4d9720aa5014cdb13fc9edcea701952fc7",
+  "environment": "cmm-cpu; Python 3.13.15; Torch 2.6.0+cpu; NumPy 2.4.4",
+  "error": "ModuleNotFoundError: No module named 'omegaconf'",
+  "cause": "Importing the upstream models package initializer eagerly imports unrelated model families; the minimal cell-only environment omitted project-level packages.",
+  "model_code_executed": false,
+  "scientific_interpretation": "None. This is an environment/import-harness failure, not evidence about CMM or any hypothesis.",
+  "repair": "Use an isolated namespace import of the exact pinned cell modules, avoiding the unrelated package-wide initializer; no upstream source files are changed."
+}

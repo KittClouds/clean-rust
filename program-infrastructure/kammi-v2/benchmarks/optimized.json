@@ -1,0 +1,185 @@
+{
+  "crash_recovery_under_load": {
+    "duplicate_commits_reconciled": 20,
+    "interrupted_runs": 20,
+    "library_commits_final": 40,
+    "recovery_p50_us": 21557,
+    "recovery_p95_us": 25748,
+    "recovery_p99_us": 26497,
+    "total_recovery_wall_ms": 432.28
+  },
+  "dag_shapes": {
+    "dependency_heavy_chain_20": {
+      "iterations": 20,
+      "p50_us": 48742,
+      "p95_us": 52543,
+      "p99_us": 65669,
+      "sqlite_avg_tx_us": 1051.15,
+      "sqlite_total_tx": 860,
+      "tasks_per_run": 20,
+      "tasks_per_sec": 414.69,
+      "wall_ms": 964.57
+    },
+    "highly_parallel_fanout_32": {
+      "iterations": 20,
+      "p50_us": 75882,
+      "p95_us": 79361,
+      "p99_us": 82608,
+      "sqlite_avg_tx_us": 6912.08,
+      "sqlite_total_tx": 1420,
+      "tasks_per_run": 34,
+      "tasks_per_sec": 452.78,
+      "wall_ms": 1501.85
+    }
+  },
+  "http_library_over_tcp": {
+    "duplicate_commits_reconciled": 0,
+    "e2e_p50_us": 38366,
+    "e2e_p95_us": 40751,
+    "http_req_p50_us": 457,
+    "http_req_p95_us": 561,
+    "http_req_p99_us": 663,
+    "http_total_requests": 700,
+    "journal_events": 40,
+    "runs": 20,
+    "wall_ms": 759.38
+  },
+  "label": "optimized_phase_d",
+  "large_history_and_microbench": {
+    "claim_p50_us": 939,
+    "claim_p95_us": 1287,
+    "claim_p99_us": 1932,
+    "complete_tx_p50_us": 1066,
+    "complete_tx_p95_us": 1385,
+    "complete_tx_p99_us": 2028,
+    "list_events_under_history_p50_us": 34,
+    "list_events_under_history_p95_us": 42,
+    "list_events_under_history_p99_us": 51,
+    "list_tasks_under_history_p50_us": 42,
+    "list_tasks_under_history_p95_us": 53,
+    "list_tasks_under_history_p99_us": 67,
+    "total_run_event_rows": 5200
+  },
+  "scale_sweep": {
+    "1000_runs": {
+      "e2e_p50_us": 20703,
+      "e2e_p95_us": 25129,
+      "e2e_p99_us": 27436,
+      "runs": 1000,
+      "runs_per_sec": 47.54,
+      "sqlite_avg_tx_us": 1487.67,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 19000,
+      "tasks_per_sec": 332.79,
+      "total_tasks": 7000,
+      "wall_ms": 21034.23
+    },
+    "100_runs": {
+      "e2e_p50_us": 19931,
+      "e2e_p95_us": 23855,
+      "e2e_p99_us": 26370,
+      "runs": 100,
+      "runs_per_sec": 49.98,
+      "sqlite_avg_tx_us": 1431.08,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 1900,
+      "tasks_per_sec": 349.84,
+      "total_tasks": 700,
+      "wall_ms": 2000.93
+    },
+    "10_runs": {
+      "e2e_p50_us": 20324,
+      "e2e_p95_us": 21889,
+      "e2e_p99_us": 21889,
+      "runs": 10,
+      "runs_per_sec": 48.81,
+      "sqlite_avg_tx_us": 1493.71,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 190,
+      "tasks_per_sec": 341.66,
+      "total_tasks": 70,
+      "wall_ms": 204.88
+    },
+    "1_runs": {
+      "e2e_p50_us": 21864,
+      "e2e_p95_us": 21864,
+      "e2e_p99_us": 21864,
+      "runs": 1,
+      "runs_per_sec": 45.72,
+      "sqlite_avg_tx_us": 1481.16,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 19,
+      "tasks_per_sec": 320.05,
+      "total_tasks": 7,
+      "wall_ms": 21.87
+    }
+  },
+  "subprocess_evaluator_cold_vs_warm": {
+    "cold_qualification_ms": 218.73,
+    "cold_render_p50_us": 6444,
+    "cold_render_p95_us": 7311,
+    "warm_qualification_ms": 9.0,
+    "warm_render_p50_us": 44,
+    "warm_render_p95_us": 67,
+    "warm_render_p99_us": 104
+  },
+  "total_benchmark_wall_ms": 39341.66,
+  "worker_concurrency_sweep": {
+    "16_workers": {
+      "e2e_p50_us": 22235,
+      "e2e_p95_us": 1817166,
+      "e2e_p99_us": 2982860,
+      "runs_per_sec": 39.5,
+      "sqlite_avg_tx_us": 12560.91,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 3040,
+      "tasks_per_sec": 276.53,
+      "total_runs": 160,
+      "total_tasks": 1120,
+      "wall_ms": 4050.22,
+      "workers": 16
+    },
+    "1_workers": {
+      "e2e_p50_us": 23071,
+      "e2e_p95_us": 25170,
+      "e2e_p99_us": 25170,
+      "runs_per_sec": 40.99,
+      "sqlite_avg_tx_us": 1640.76,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 190,
+      "tasks_per_sec": 286.94,
+      "total_runs": 10,
+      "total_tasks": 70,
+      "wall_ms": 243.95,
+      "workers": 1
+    },
+    "4_workers": {
+      "e2e_p50_us": 21388,
+      "e2e_p95_us": 292683,
+      "e2e_p99_us": 778459,
+      "runs_per_sec": 40.62,
+      "sqlite_avg_tx_us": 3591.92,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 760,
+      "tasks_per_sec": 284.35,
+      "total_runs": 40,
+      "total_tasks": 280,
+      "wall_ms": 984.69,
+      "workers": 4
+    },
+    "8_workers": {
+      "e2e_p50_us": 22070,
+      "e2e_p95_us": 779560,
+      "e2e_p99_us": 1619356,
+      "runs_per_sec": 37.13,
+      "sqlite_avg_tx_us": 7514.04,
+      "sqlite_busy_retries": 0,
+      "sqlite_total_tx": 1520,
+      "tasks_per_sec": 259.91,
+      "total_runs": 80,
+      "total_tasks": 560,
+      "wall_ms": 2154.59,
+      "workers": 8
+    }
+  }
+}

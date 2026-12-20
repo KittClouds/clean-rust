@@ -1,0 +1,54 @@
+{
+  "schema": "kammi.fpi00.0b1.fast_weight_mathematical_locks.v2",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "amendment_review_ref": "note_efcbc5173d9243a9",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "coordinate_contract": {
+    "unified_operand_symbol": "z",
+    "read_equals_write_coordinate": true,
+    "operand_dim": 16,
+    "source_tick_selection": "final_within_event_tick_tau_equal_T_within",
+    "normalization": "z = z_raw / max(||z_raw||_2, z_min_raw); smooth floor + unit/bounded norm ||z||_2 in [0.25, 1.0]",
+    "oblique_updates_forbidden_in_base_delta_rule": true
+  },
+  "update_equations": {
+    "target_block_selection": "c = local_ctx_src in {0, 1}; non-updated block (1 - c) undergoes ZERO operation (no decay, no clip)",
+    "no_mutation_bypass_CI01_CI02": "If eta_0 == 0 or frozen_P: skip Step 1 (decay), Step 2 (delta), Step 3 (clip) completely -> P_{t+1} === P_t bitwise",
+    "step_1_pre_decay": "Q_c = (1.0 - lambda_P) * P_{t,c}, lambda_P = 0.02",
+    "step_2_normalized_delta": "R_c = Q_c + alpha_t * outer(e_post - matmul(Q_c, z_src), z_src) / (max(||z_src||_2^2, z_min^2) + eps)",
+    "step_3_frobenius_clip": "P_{t+1,c} = R_c / max(1.0, ||R_c||_F / P_max), P_max = 4.0",
+    "error_projection": "e_post = clip_norm(2.0 * tanh(W_e @ (onehot(y_true) - p_src)), max_norm=4.0), W_e in R^{16 x 3}",
+    "plasticity_gate": "g_upd = sigmoid(w_g @ [|delta_err| (3), conf_src (1), obs_match_src (1)]) in (0, 1), alpha_t = eta_0 * g_upd, eta_0 in (0, 0.5]",
+    "unused_gamma_c_removed": true,
+    "h_fb_dimension_mismatch_removed": true,
+    "telemetry_logged": ["clip_frequency", "realized_delta_P_frobenius_norm", "mean_z_norm", "mean_e_post_norm", "protected_ctx1_logit_kl_and_tv"]
+  },
+  "learning_to_learn_autograd": {
+    "train_unroll": "Differentiable 64-step episode unroll (out-of-place tensor ops; ZERO in-place mutation of P_t)",
+    "gradients_verified_nonzero_in_pilot": ["W_e", "w_g", "Proj_z", "GRU_obs", "OutHead"],
+    "truncation": "None across 64-step episodes (T_bptt = 64)",
+    "grad_clip_norm": 2.0,
+    "optimizer": "AdamW(lr=3e-3, weight_decay=1e-4)",
+    "eval_freeze": "NC_07 SHA-256 immutable verification before & after DEV_TUNE and DEV_CONFIRM"
+  },
+  "abi_eight_category_byte_ledger_per_world": {
+    "1_fixed_slow_params": {"W32_bytes": 64900, "W64_bytes": 173828, "note": "16,225 floats (W32) / 43,457 floats (W64) float32"},
+    "2_mutable_P": {"elements": 512, "bytes": 2048, "note": "float32[2, 16, 16]"},
+    "3_retained_M_payload_and_meta": {"payload_floats": 64, "payload_bytes": 256, "meta_floats": 32, "meta_bytes": 128, "total_bytes": 384},
+    "4_controller_state_h": {"W32_bytes": 128, "W64_bytes": 256},
+    "5_feedback_trace_fifo": {"per_entry_raw_bytes": 146, "padded_bytes": 160, "live_delayed8_max_entries": 9, "live_bytes": 1440, "reserved_64_cap_bytes": 10240},
+    "6_identity_dicts_and_handles": {"max_entries": 64, "est_bytes": 1024, "contents": "ctx_to_id (<=2), ent_to_id (<=2), opaque_handles"},
+    "7_training_autograd_and_optimizer_W64": {"adamw_moments_bytes": 347656, "bptt_batch32_graph_mib_est": 28.0},
+    "8_transient_step_scratch_bytes": 8192
+  },
+  "state_cardinality_and_metric_reconciliation": {
+    "theoretical_ternary_8key_lattice": 6561,
+    "reachable_generator_states": {"GLOBAL_RULE": 3, "CONTEXT_BOUND": 9, "total_distinct_tuples": 12},
+    "reachable_local_recoded_8tuples": 21,
+    "a0_uniform_confirm_raw_inf_rate": "547 / 73728 = 0.00742 (hard [1,0,0] false MATCH errors ONLY; non-match [1/3,1/3,1/3] yields finite ln(3))",
+    "b5_cap32_confirm_raw_inf_rate": "7814 / 73728 = 0.10598 (reconciled vs DEV_TUNE 5135 / 49152 = 0.10447)",
+    "solver_framing": "PublicHistorySolver_Diag (960 hypotheses) is a stronger-prior diagnostic reference, NOT a universal epistemic bound"
+  }
+}

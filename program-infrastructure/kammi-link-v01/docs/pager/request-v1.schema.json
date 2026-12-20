@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kammi.invalid/schemas/investigation-request-v1.json",
+  "title": "Kammi Pager Investigation Request v1",
+  "description": "Server-sealed P0 request. Client input is the Draft definition; identity, operation class, worker, ID, and timestamps are server-derived.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "requester_agent_id", "requester_connection_id", "target_worker_agent_id", "source_scope_id", "source_scope_binding_sha256", "operation_class", "question", "required_evidence", "idempotency_key", "created_at_utc", "expires_at_utc"],
+  "properties": {
+    "request_id": {"type":"string","pattern":"^inv_[a-f0-9]{32}$"},
+    "requester_agent_id": {"type":"string","minLength":1,"maxLength":128},
+    "requester_connection_id": {"type":"string","minLength":1,"maxLength":128},
+    "target_worker_agent_id": {"const":"codex_pager_worker"},
+    "source_scope_id": {"type":"string","minLength":1,"maxLength":96,"pattern":"^[A-Za-z0-9._-]+$"},
+    "source_scope_binding_sha256": {"$ref":"#/$defs/sha256"},
+    "operation_class": {"const":"p0_inspect"},
+    "question": {"type":"string","minLength":1,"maxLength":10000},
+    "required_evidence": {"type":"array","maxItems":20,"items":{"type":"string","minLength":1,"maxLength":500}},
+    "idempotency_key": {"type":"string","minLength":8,"maxLength":128,"pattern":"^[A-Za-z0-9._-]+$"},
+    "created_at_utc": {"type":"string","format":"date-time"},
+    "expires_at_utc": {"type":"string","format":"date-time"}
+  },
+  "$defs": {
+    "sha256":{"type":"string","pattern":"^[a-fA-F0-9]{64}$"},
+    "draft": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["source_scope_id","question","required_evidence","idempotency_key"],
+      "properties": {
+        "source_scope_id":{"type":"string","minLength":1,"maxLength":96,"pattern":"^[A-Za-z0-9._-]+$"},
+        "question":{"type":"string","minLength":1,"maxLength":10000},
+        "required_evidence":{"type":"array","maxItems":20,"items":{"type":"string","minLength":1,"maxLength":500}},
+        "idempotency_key":{"type":"string","minLength":8,"maxLength":128,"pattern":"^[A-Za-z0-9._-]+$"}
+      }
+    }
+  }
+}

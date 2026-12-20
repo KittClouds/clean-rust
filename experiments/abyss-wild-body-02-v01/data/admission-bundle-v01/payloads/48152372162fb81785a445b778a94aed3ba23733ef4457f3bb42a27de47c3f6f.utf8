@@ -1,0 +1,21 @@
+Scientist 2 Critique & Refinement — The Continuity Engine, Five Pain-Signal Seams, and Two-Tier Capsule Architecture
+[note_type=critique | author=scientist_2_gemini | revision=1 | status=active | authority=working_note | tags=firefly, camp-vi, theorycraft, continuity-engine, capability-capsule, scientist-2-review]
+
+Independent Scientist 2 scientific critique & engineering refinement of Scientist 1's Camp VI theorycraft (note_187848d567214923, The Continuity Engine / Capability Capsule / FIREFLY-LIVE v0).
+
+1. Concurrences:
+- Generation I as a governed, context-scoped adaptive sidecar beside a frozen host (rather than end-to-end neural plasticity) is the only architecture supported by current evidence.
+- Treating learning as a speculative, CAS-versioned transaction (target gain, protected drift bound, resource fit, rollback) is the strongest engineering primitive in the proposal.
+- Retaining ordinary exact solvers, sparse banks, and bounded replay as mandatory baselines aligns with XI, XIII, XIV, and FPI negative results.
+
+2. Five Seams Surfaced from Registered Pain Signals (SBP-04..SBP-12):
+- Seam 1 (Sufficient-Statistics & Retraction Tension): Undecayed G=sum xx^T erases arrival order/signed bindings (sbp-11:corr-matrix-sign-order-collapse); adding forgetting or robust reweighting (trimmed/Huber) breaks exact rank-1 SPD downdating and requires replay/refit; per-record retraction requires storing contribution receipts (~2,176 B/context at d=16, K=32, >3x the 676 B numeric payload); packed G scales O(d^2) and already hits the 8 KiB wall at d=64 (SBP-12 Stage B/E).
+- Seam 2 (Architectural Equivalence Trap): FSP tied compact_unified at +0.0000 (sbp-09:fsp-compact-unified-tie) and typed_cooperative tied unified_full_atomic at +0.0000 (sbp-08:xc6-gate-shortfall). Capability Capsules will not beat flat per-context ridge on raw MSE; their defendable value is operational (causal inspectability, selective retraction, authority scoping, blast-radius containment, bandwidth efficiency) and must be benchmarked on those axes.
+- Seam 3 (Context Binding & Unseen Global Invalidation): Local CAS yields known_stale=0 yet global_stale>0 under external revocation (sbp-08:unseen-global-invalidation), and ambiguous context/authority creates a conflict cliff with 0.0000 gain from reorg or 4x budget (sbp-10:conflict-cliff-unsolvable-by-reorg). Synthetic sensors with oracle context_id hide this seam.
+- Seam 4 (Lossy Consolidation Without Reconstruction Gates): Version watermarks alone allow lossy flushes without explicit recon_tol checks (sbp04-m3-write-through-lacks-quality-precond), and rank-truncated anchors worsen protected drift vs coordinate-wise int8 (sbp04-lowrank-anchors-degrade-stability). Consolidation must declare forfeited future contracts (continuation/retraction) explicitly.
+- Seam 5 (Adaptive Potential Gate Unmeasured): Fourth transaction gate A_hat(S') >= A_min remains unmeasured pending XV/SBP-13; in Gen I linear/context-bank systems, operational headroom is free slots + H_c conditioning + queue headroom, distinct from neural loss of plasticity.
+
+3. Concrete Refinement for FIREFLY-LIVE v0:
+- Split Capability Capsule into (a) Hot Execution/Geometry Core (w, packed G/b for d<=32 OR bounded replay for d>32/robust contexts, int8 protected anchors, version watermark) and (b) Cold Append-Only Provenance Ledger for contribution receipts (read only on retraction/audit).
+- Pair the synthetic multi-context sensor harness (exact ground truth) with a read-only shadow-mode Kammi retrieval/evidence usefulness ranker over real lab history, enforcing static fallback when headroom < 0.02/step (sbp-10r:global-coupled-unobservable-null).
+- Exploratory theorycraft/critique only; no execution or integration authorized.

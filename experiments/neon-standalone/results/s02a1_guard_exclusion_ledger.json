@@ -1,0 +1,1207 @@
+{
+  "schema": "neon.standalone.s02a1_guard_exclusion_ledger.v1",
+  "instrument": "s01_exhaustive_150x40",
+  "frozen_s01_guard": "StrictRevB + OrigCovMode::RewriteCredit",
+  "summary": {
+    "total_a123_not_in_l0_candidates": 491,
+    "rejected_total": 483,
+    "rejected_by_prot_id": 405,
+    "rejected_by_orig_cov_only": 78,
+    "rejected_relevant_total": 24,
+    "rejected_relevant_by_prot_id_only": 0,
+    "rejected_relevant_by_orig_cov_only": 6,
+    "rejected_relevant_by_both": 18,
+    "rejected_irrelevant_total": 459,
+    "rejected_irrelevant_by_prot_id_only": 1,
+    "rejected_irrelevant_by_orig_cov_only": 72,
+    "rejected_irrelevant_by_both": 386,
+    "rejected_distractors_by_tag": {
+      "modality_difference": 1,
+      "role_reversal": 1,
+      "scope_difference": 6,
+      "unrelated": 451
+    },
+    "rejected_relevant_by_mechanism": {
+      "Exact compound mismatch": 6,
+      "Identifier mismatch": 11,
+      "Numeric mismatch": 1,
+      "OrigCov threshold": 6
+    },
+    "rejected_relevant_by_stratum": {
+      "complementary_evidence": 1,
+      "high_overlap_distractor": 1,
+      "identifier_cross_notation": 8,
+      "low_zero_lexical_overlap": 3,
+      "ordinary_lexical": 6,
+      "reversed_relational_role": 5
+    },
+    "rejected_relevant_by_source_type": {
+      "controlled_contrast_fixture": 11,
+      "opened_workspace_excerpt": 13
+    },
+    "rejected_relevant_by_grade": {
+      "1": 18,
+      "2": 4,
+      "3": 2
+    }
+  },
+  "affected_queries": [
+    "Q01",
+    "Q06",
+    "Q13",
+    "Q18",
+    "Q20",
+    "Q29",
+    "Q30",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q36",
+    "Q39"
+  ],
+  "excluded_relevant_hits": [
+    {
+      "query_id": "Q01",
+      "primary_stratum": "low_zero_lexical_overlap",
+      "requested_operation": "fact_lookup",
+      "query_text": "How do we detach the gradient along a network branch to protect pretrained weights?",
+      "alt_queries": [
+        "detach gradient along network branch weights",
+        "gradient along branch weights"
+      ],
+      "doc_id": "DOC-081",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 3,
+      "relation_tag": "equivalence",
+      "doc_title": "Training Graph Control Note",
+      "doc_text_snippet": "Halting reverse-mode automatic differentiation along the residual adapter path prevents upstream weight drift without mutating backbone activations.",
+      "in_l0": false,
+      "a123_rank_1based": 1,
+      "a123_score": 0.66289485,
+      "passes_prot_id_strict": true,
+      "passes_prot_id_bio_scoped": true,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "orig_cov_only",
+      "orig_tokens_count": 14,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "the",
+        "along"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [],
+      "missing_compound_spans": [],
+      "mechanism_category": "OrigCov threshold",
+      "mechanism_notes": "Passed ProtId strict; failed OrigCov RewriteCredit (2/14 verbatim orig matched, min_req=3, alt_new_matched=[])"
+    },
+    {
+      "query_id": "Q01",
+      "primary_stratum": "low_zero_lexical_overlap",
+      "requested_operation": "fact_lookup",
+      "query_text": "How do we detach the gradient along a network branch to protect pretrained weights?",
+      "alt_queries": [
+        "detach gradient along network branch weights",
+        "gradient along branch weights"
+      ],
+      "doc_id": "DOC-084",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "Backbone Parameter Lock Spec",
+      "doc_text_snippet": "No stochastic optimizer steps or gradient weight adjustments are allowed inside the 150M encoder trunk during supervised head fitting.",
+      "in_l0": false,
+      "a123_rank_1based": 2,
+      "a123_score": 0.58297276,
+      "passes_prot_id_strict": true,
+      "passes_prot_id_bio_scoped": true,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "orig_cov_only",
+      "orig_tokens_count": 14,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "the",
+        "gradient"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [],
+      "missing_compound_spans": [],
+      "mechanism_category": "OrigCov threshold",
+      "mechanism_notes": "Passed ProtId strict; failed OrigCov RewriteCredit (2/14 verbatim orig matched, min_req=3, alt_new_matched=[])"
+    },
+    {
+      "query_id": "Q06",
+      "primary_stratum": "low_zero_lexical_overlap",
+      "requested_operation": "metric_distinction",
+      "query_text": "Can parallel speed climb while single-request worst-case wait time stays high?",
+      "alt_queries": [
+        "parallel speed climb case time high",
+        "parallel speed time high"
+      ],
+      "doc_id": "DOC-089",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 3,
+      "relation_tag": "equivalence",
+      "doc_title": "Systems Telemetry Measurement",
+      "doc_text_snippet": "Parallel throughput increased under 8-thread pooling even while tail response delay for individual cold requests remained elevated due to OS page faults.",
+      "in_l0": false,
+      "a123_rank_1based": 2,
+      "a123_score": 0.6279066,
+      "passes_prot_id_strict": true,
+      "passes_prot_id_bio_scoped": true,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "orig_cov_only",
+      "orig_tokens_count": 13,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "parallel",
+        "while"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [],
+      "missing_compound_spans": [],
+      "mechanism_category": "OrigCov threshold",
+      "mechanism_notes": "Passed ProtId strict; failed OrigCov RewriteCredit (2/13 verbatim orig matched, min_req=3, alt_new_matched=[])"
+    },
+    {
+      "query_id": "Q13",
+      "primary_stratum": "high_overlap_distractor",
+      "requested_operation": "mechanism_lookup",
+      "query_text": "How many net @10 hits did decoupled RevC gain vs the Iteration 1 +3 inline ceiling?",
+      "alt_queries": [
+        "many 10 decoupled ceiling 1 3",
+        "many 10 1 3"
+      ],
+      "doc_id": "DOC-107",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "BEIR Quora Aggregate Reflection",
+      "doc_text_snippet": "Duplicate-question retrieval on Quora accounted for 98.71% of net @10 gains under RevC, masking zero improvement on ArguAna.",
+      "in_l0": false,
+      "a123_rank_1based": 43,
+      "a123_score": 0.18503238,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 16,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 3,
+      "verbatim_orig_tokens_matched": [
+        "net",
+        "10",
+        "revc"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "1",
+          "token_kind": "bare_numeric",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": true
+        },
+        {
+          "token": "3",
+          "token_kind": "bare_numeric",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Numeric mismatch",
+      "mechanism_notes": "Missing bare numeric token(s) [\"1\", \"3\"]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q18",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Does Trigger T4 gate whether A123 alternates execute, or does A123 run first to gate T4?",
+      "alt_queries": [
+        "t4 gate whether a123 alternates run",
+        "t4 gate whether a123"
+      ],
+      "doc_id": "DOC-121",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "scope_difference",
+      "doc_title": "Merge Guard Pipeline Sequence",
+      "doc_text_snippet": "Stage 3 FastQueryGuardPlan filters already-scored A123 alternate hits after QpsIndex retrieval and before bounded lazy M1 merge.",
+      "in_l0": false,
+      "a123_rank_1based": 5,
+      "a123_score": 0.50498205,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 16,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "a123",
+        "a123"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "t4",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"t4\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q18",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Does Trigger T4 gate whether A123 alternates execute, or does A123 run first to gate T4?",
+      "alt_queries": [
+        "t4 gate whether a123 alternates run",
+        "t4 gate whether a123"
+      ],
+      "doc_id": "DOC-128",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "Canary User-Visible Behavior Contrast",
+      "doc_text_snippet": "Under live opt-in user activation, RevC alters ContextItem ranks beyond top-8 whenever T4 triggers, modifying user-visible ordering.",
+      "in_l0": false,
+      "a123_rank_1based": 10,
+      "a123_score": 0.42214766,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 16,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "t4",
+        "t4"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "a123",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"a123\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q18",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Does Trigger T4 gate whether A123 alternates execute, or does A123 run first to gate T4?",
+      "alt_queries": [
+        "t4 gate whether a123 alternates run",
+        "t4 gate whether a123"
+      ],
+      "doc_id": "DOC-045",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "GATE_A_AND_B_COMPLETION_AMENDMENT_REPORT.md",
+      "doc_text_snippet": "### 3. Independent Unblinded Outcomes by Cutoff & Prevalence Over All `200` Queries Output artifact: [gate_b_independent_unblinded_report.json](file:///c:/code%20land/clean-rust/ex",
+      "in_l0": false,
+      "a123_rank_1based": 15,
+      "a123_score": 0.25026688,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 16,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 3,
+      "verbatim_orig_tokens_matched": [
+        "trigger",
+        "t4",
+        "t4"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "a123",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"a123\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q18",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Does Trigger T4 gate whether A123 alternates execute, or does A123 run first to gate T4?",
+      "alt_queries": [
+        "t4 gate whether a123 alternates run",
+        "t4 gate whether a123"
+      ],
+      "doc_id": "DOC-050",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "PRE_CANARY_GATE_RECEIPT_v1_4.md",
+      "doc_text_snippet": "- **Organic Corpus & Traffic:** `200` ingested coordinator rows (`180` chunked workspace slices from `140` scanned repository files + `20` committed conversation turns) and `1,500`",
+      "in_l0": false,
+      "a123_rank_1based": 17,
+      "a123_score": 0.23225461,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 16,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 3,
+      "verbatim_orig_tokens_matched": [
+        "trigger",
+        "t4",
+        "t4"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "a123",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"a123\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q20",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "At what pipeline stage does FastQueryGuardPlan filter A123 candidates relative to M1 merge?",
+      "alt_queries": [
+        "stage fastqueryguardplan filter a123 relative m1",
+        "fastqueryguardplan a123 relative m1"
+      ],
+      "doc_id": "DOC-029",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "scope_difference",
+      "doc_title": "ITERATION_3_DEV_REPORT.md",
+      "doc_text_snippet": "3. **Priority 3 — Independent Sealed 48-Case Phoenix Safety Suite (One-Shot Post-Freeze Evaluation):** - **Direct Guard Parity (`FastQueryGuardPlan` vs Naive `RevB-Strict`):** **`4",
+      "in_l0": false,
+      "a123_rank_1based": 6,
+      "a123_score": 0.33534133,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 13,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "fastqueryguardplan",
+        "to"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "a123",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "m1",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"a123\", \"alphanumeric_code_or_version\"), (\"m1\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q29",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "version_lookup",
+      "query_text": "Which crate implements positional BM25F version V2-01 in commit 5954cb86?",
+      "alt_queries": [
+        "crate positional bm25f v2 01 5954cb86",
+        "bm25f v2 01 5954cb86"
+      ],
+      "doc_id": "DOC-021",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 2,
+      "relation_tag": "alias",
+      "doc_title": "FROZEN_CANDIDATE_DEV_REPORT.md",
+      "doc_text_snippet": "# Phoenix / QPS Iteration 2 — Frozen Candidate Manifest & Guarded DEVELOPMENT Report **Freeze Status:** `FROZEN_FOR_PRE_VALIDATION_REVIEW_VALIDATION_UNOPENED` **Boundaries Verified",
+      "in_l0": false,
+      "a123_rank_1based": 5,
+      "a123_score": 1.4007629,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 11,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "v2",
+        "01"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "bm25f",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "5954cb86",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"bm25f\", \"alphanumeric_code_or_version\"), (\"5954cb86\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q29",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "version_lookup",
+      "query_text": "Which crate implements positional BM25F version V2-01 in commit 5954cb86?",
+      "alt_queries": [
+        "crate positional bm25f v2 01 5954cb86",
+        "bm25f v2 01 5954cb86"
+      ],
+      "doc_id": "DOC-026",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "alias",
+      "doc_title": "ITERATION_3_DEV_REPORT.md",
+      "doc_text_snippet": "# Phoenix Contextual Retrieval — Iteration 3 (`phoenix-contextual-retrieval-03`) DEVELOPMENT Report **Status:** DEVELOPMENT complete; Iteration 3 candidate frozen (`It3_FastLazy_St",
+      "in_l0": false,
+      "a123_rank_1based": 6,
+      "a123_score": 1.381539,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 11,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "v2",
+        "01"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "bm25f",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "5954cb86",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"bm25f\", \"alphanumeric_code_or_version\"), (\"5954cb86\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q29",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "version_lookup",
+      "query_text": "Which crate implements positional BM25F version V2-01 in commit 5954cb86?",
+      "alt_queries": [
+        "crate positional bm25f v2 01 5954cb86",
+        "bm25f v2 01 5954cb86"
+      ],
+      "doc_id": "DOC-031",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "alias",
+      "doc_title": "ITERATION_3_CLAIM_BOUNDARY_AUDIT.md",
+      "doc_text_snippet": "**Status:** Read-only post-freeze audit. **No further optimization performed.** **Frozen Candidate Preserved:** `It3_FastLazy_StrictRevB_PortableCovOrMargin` (`IT3_CANDIDATE_MANIFE",
+      "in_l0": false,
+      "a123_rank_1based": 7,
+      "a123_score": 1.381539,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 11,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "v2",
+        "01"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "bm25f",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "5954cb86",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"bm25f\", \"alphanumeric_code_or_version\"), (\"5954cb86\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q29",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "version_lookup",
+      "query_text": "Which crate implements positional BM25F version V2-01 in commit 5954cb86?",
+      "alt_queries": [
+        "crate positional bm25f v2 01 5954cb86",
+        "bm25f v2 01 5954cb86"
+      ],
+      "doc_id": "DOC-001",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "alias",
+      "doc_title": "COMPARISON_READINESS_RECORD.md",
+      "doc_text_snippet": "# Phoenix Contextual Retrieval & Frozen Intelligence — Comparison Readiness Record (Iteration 0) **Program:** Phoenix Search and Evidence Engine (Engineering Plan v0.1, Sections 7–",
+      "in_l0": false,
+      "a123_rank_1based": 8,
+      "a123_score": 1.3628354,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 11,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "v2",
+        "01"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "bm25f",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "5954cb86",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"bm25f\", \"alphanumeric_code_or_version\"), (\"5954cb86\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q29",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "version_lookup",
+      "query_text": "Which crate implements positional BM25F version V2-01 in commit 5954cb86?",
+      "alt_queries": [
+        "crate positional bm25f v2 01 5954cb86",
+        "bm25f v2 01 5954cb86"
+      ],
+      "doc_id": "DOC-016",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "alias",
+      "doc_title": "ITERATION_2_ALTERNATE_QUERY_REPORT.md",
+      "doc_text_snippet": "**Engineer:** Neon · QPS Source Discovery **Scope:** Strictly `DEVELOPMENT` partition (`10,363` BEIR DEV queries across `arguana`, `quora`, `trec-covid`, `scidocs` + `36` Phoenix D",
+      "in_l0": false,
+      "a123_rank_1based": 11,
+      "a123_score": 1.3182201,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 11,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "v2",
+        "01"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "bm25f",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "5954cb86",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"bm25f\", \"alphanumeric_code_or_version\"), (\"5954cb86\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q29",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "version_lookup",
+      "query_text": "Which crate implements positional BM25F version V2-01 in commit 5954cb86?",
+      "alt_queries": [
+        "crate positional bm25f v2 01 5954cb86",
+        "bm25f v2 01 5954cb86"
+      ],
+      "doc_id": "DOC-022",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 2,
+      "relation_tag": "alias",
+      "doc_title": "FROZEN_CANDIDATE_DEV_REPORT.md",
+      "doc_text_snippet": "- **Incumbent Search Kernel:** Unmodified QPS V2.01 (`phoenix-lexical-qps`, `MAXIMUM_QUERY_GROUPS = 128`, `TOP_K = 100`). - **Rust Alternate-Query Generator:** `A123_Combined_CPU` ",
+      "in_l0": false,
+      "a123_rank_1based": 12,
+      "a123_score": 1.3182201,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 11,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "v2",
+        "01"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "bm25f",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "5954cb86",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [],
+      "mechanism_category": "Identifier mismatch",
+      "mechanism_notes": "Missing protected identifier token(s) [(\"bm25f\", \"alphanumeric_code_or_version\"), (\"5954cb86\", \"alphanumeric_code_or_version\")]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q30",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "spec_lookup",
+      "query_text": "Explain the protected top-eight locking window k_lock=8 and 0.50 scaling rule.",
+      "alt_queries": [
+        "locking window k_lock 50 8 0",
+        "k_lock 50 8 0"
+      ],
+      "doc_id": "DOC-128",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "Canary User-Visible Behavior Contrast",
+      "doc_text_snippet": "Under live opt-in user activation, RevC alters ContextItem ranks beyond top-8 whenever T4 triggers, modifying user-visible ordering.",
+      "in_l0": false,
+      "a123_rank_1based": 21,
+      "a123_score": 0.27407005,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 14,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "top",
+        "8"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "k_lock",
+          "token_kind": "underscore_identifier",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "0",
+          "token_kind": "bare_numeric",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "50",
+          "token_kind": "bare_numeric",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [
+        "0.50"
+      ],
+      "mechanism_category": "Exact compound mismatch",
+      "mechanism_notes": "Missing protected compound span(s) [\"0.50\"]; missing tokens [\"k_lock\", \"0\", \"50\"]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q32",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "flag_lookup",
+      "query_text": "How does passing --coverage-floor 0.20 interact with lexical query group scoring?",
+      "alt_queries": [
+        "passing coverage floor 20 scoring 0",
+        "passing floor 20 0"
+      ],
+      "doc_id": "DOC-102",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "Iteration 1 Inline QueryGroup Log",
+      "doc_text_snippet": "Inline QueryGroup synonym injection merged target tokens at weight 0.50 directly inside QpsBuilder coverage calculations, hitting a +3 net ceiling.",
+      "in_l0": false,
+      "a123_rank_1based": 8,
+      "a123_score": 0.9434208,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 13,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "coverage",
+        "0"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "floor",
+          "token_kind": "compound_alpha_segment",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "20",
+          "token_kind": "bare_numeric",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [
+        "coverage-floor",
+        "0.20"
+      ],
+      "mechanism_category": "Exact compound mismatch",
+      "mechanism_notes": "Missing protected compound span(s) [\"coverage-floor\", \"0.20\"]; missing tokens [\"floor\", \"20\"]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q33",
+      "primary_stratum": "ordinary_lexical",
+      "requested_operation": "mechanism_lookup",
+      "query_text": "How does QPS positional lexical scoring weight exact phrase matches and locality?",
+      "alt_queries": [
+        "positional scoring weight phrase matches locality",
+        "positional scoring phrase matches"
+      ],
+      "doc_id": "DOC-142",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "CLI Flag Compatibility Note",
+      "doc_text_snippet": "Passing --coverage-floor with value 0.20 reproduces the quadratic posting group penalty inside search scoring paths.",
+      "in_l0": false,
+      "a123_rank_1based": 3,
+      "a123_score": 0.48150408,
+      "passes_prot_id_strict": true,
+      "passes_prot_id_bio_scoped": true,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "orig_cov_only",
+      "orig_tokens_count": 12,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 1,
+      "verbatim_orig_tokens_matched": [
+        "scoring"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [],
+      "missing_compound_spans": [],
+      "mechanism_category": "OrigCov threshold",
+      "mechanism_notes": "Passed ProtId strict; failed OrigCov RewriteCredit (1/12 verbatim orig matched, min_req=3, alt_new_matched=[])"
+    },
+    {
+      "query_id": "Q34",
+      "primary_stratum": "ordinary_lexical",
+      "requested_operation": "benchmark_lookup",
+      "query_text": "What hybrid verified action accuracy and CPU latency did fabrique-runtime-00 achieve for FF-LFM3-09?",
+      "alt_queries": [
+        "action accuracy 00 ff lfm3 09",
+        "00 ff lfm3 09"
+      ],
+      "doc_id": "DOC-064",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "README.md",
+      "doc_text_snippet": "# Verify cross-language compiler & readout parity (22,320 questions + 138 F000 episodes) python experiments\\fabrique-runtime-00\\verify_twins.py python -m unittest discover -s exper",
+      "in_l0": false,
+      "a123_rank_1based": 8,
+      "a123_score": 0.4592687,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 17,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 3,
+      "verbatim_orig_tokens_matched": [
+        "fabrique",
+        "runtime",
+        "00"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "ff",
+          "token_kind": "compound_alpha_segment",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "lfm3",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "09",
+          "token_kind": "bare_numeric",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": true
+        }
+      ],
+      "missing_compound_spans": [
+        "FF-LFM3-09"
+      ],
+      "mechanism_category": "Exact compound mismatch",
+      "mechanism_notes": "Missing protected compound span(s) [\"FF-LFM3-09\"]; missing tokens [\"ff\", \"lfm3\", \"09\"]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q34",
+      "primary_stratum": "ordinary_lexical",
+      "requested_operation": "benchmark_lookup",
+      "query_text": "What hybrid verified action accuracy and CPU latency did fabrique-runtime-00 achieve for FF-LFM3-09?",
+      "alt_queries": [
+        "action accuracy 00 ff lfm3 09",
+        "00 ff lfm3 09"
+      ],
+      "doc_id": "DOC-139",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "LFM3 Artifact Cross-Reference",
+      "doc_text_snippet": "Frozen FBRT00W1 dual-depth binary (73 tensors, weights SHA 4fbaba81...) encodes layers L14_conv and L15_global from checkpoint ff_lfm3_09.",
+      "in_l0": false,
+      "a123_rank_1based": 10,
+      "a123_score": 0.40547794,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 17,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "and",
+        "lfm3"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "fabrique",
+          "token_kind": "compound_alpha_segment",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "runtime",
+          "token_kind": "compound_alpha_segment",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "00",
+          "token_kind": "bare_numeric",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": true
+        }
+      ],
+      "missing_compound_spans": [
+        "fabrique-runtime-00"
+      ],
+      "mechanism_category": "Exact compound mismatch",
+      "mechanism_notes": "Missing protected compound span(s) [\"fabrique-runtime-00\"]; missing tokens [\"fabrique\", \"runtime\", \"00\"]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q34",
+      "primary_stratum": "ordinary_lexical",
+      "requested_operation": "benchmark_lookup",
+      "query_text": "What hybrid verified action accuracy and CPU latency did fabrique-runtime-00 achieve for FF-LFM3-09?",
+      "alt_queries": [
+        "action accuracy 00 ff lfm3 09",
+        "00 ff lfm3 09"
+      ],
+      "doc_id": "DOC-065",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 2,
+      "relation_tag": "support",
+      "doc_title": "README.md",
+      "doc_text_snippet": "From [`artifacts/twin_parity_report.json`](file:///c:/code%20land/clean-rust/experiments/fabrique-runtime-00/artifacts/twin_parity_report.json): * **Compiler Parity across ALL `22,",
+      "in_l0": false,
+      "a123_rank_1based": 23,
+      "a123_score": 0.26398793,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 17,
+      "min_required_orig_groups": 4,
+      "verbatim_orig_matched": 3,
+      "verbatim_orig_tokens_matched": [
+        "fabrique",
+        "runtime",
+        "00"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "ff",
+          "token_kind": "compound_alpha_segment",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": true
+        },
+        {
+          "token": "lfm3",
+          "token_kind": "alphanumeric_code_or_version",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [
+        "FF-LFM3-09"
+      ],
+      "mechanism_category": "Exact compound mismatch",
+      "mechanism_notes": "Missing protected compound span(s) [\"FF-LFM3-09\"]; missing tokens [\"ff\", \"lfm3\"]; OrigCov pass=false"
+    },
+    {
+      "query_id": "Q36",
+      "primary_stratum": "ordinary_lexical",
+      "requested_operation": "resource_lookup",
+      "query_text": "How much RAM overhead does FastDocGuardIndex add relative to raw document text?",
+      "alt_queries": [
+        "much ram fastdocguardindex relative raw text",
+        "fastdocguardindex relative raw text"
+      ],
+      "doc_id": "DOC-027",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "ITERATION_3_DEV_REPORT.md",
+      "doc_text_snippet": "Iteration 3 addressed the three post-validation engineering priorities on `DEVELOPMENT` while preserving validated Iteration 2 `RevB-Strict` (`RevB_Strict_OrigCov_RewriteCredit`) a",
+      "in_l0": false,
+      "a123_rank_1based": 5,
+      "a123_score": 0.49921232,
+      "passes_prot_id_strict": true,
+      "passes_prot_id_bio_scoped": true,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "orig_cov_only",
+      "orig_tokens_count": 12,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "fastdocguardindex",
+        "document"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [],
+      "missing_compound_spans": [],
+      "mechanism_category": "OrigCov threshold",
+      "mechanism_notes": "Passed ProtId strict; failed OrigCov RewriteCredit (2/12 verbatim orig matched, min_req=3, alt_new_matched=[])"
+    },
+    {
+      "query_id": "Q36",
+      "primary_stratum": "ordinary_lexical",
+      "requested_operation": "resource_lookup",
+      "query_text": "How much RAM overhead does FastDocGuardIndex add relative to raw document text?",
+      "alt_queries": [
+        "much ram fastdocguardindex relative raw text",
+        "fastdocguardindex relative raw text"
+      ],
+      "doc_id": "DOC-030",
+      "source_type": "opened_workspace_excerpt",
+      "grade": 2,
+      "relation_tag": "support",
+      "doc_title": "ITERATION_3_DEV_REPORT.md",
+      "doc_text_snippet": "1. **`FastDocGuardIndex` (built once at index time alongside `QpsIndex`):** - Stores two compact sorted, deduplicated `u32` `TermId` CSR arrays per document: - `exact_terms`: QPS-t",
+      "in_l0": false,
+      "a123_rank_1based": 6,
+      "a123_score": 0.33114254,
+      "passes_prot_id_strict": true,
+      "passes_prot_id_bio_scoped": true,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "orig_cov_only",
+      "orig_tokens_count": 12,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 2,
+      "verbatim_orig_tokens_matched": [
+        "fastdocguardindex",
+        "document"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [],
+      "missing_compound_spans": [],
+      "mechanism_category": "OrigCov threshold",
+      "mechanism_notes": "Passed ProtId strict; failed OrigCov RewriteCredit (2/12 verbatim orig matched, min_req=3, alt_new_matched=[])"
+    },
+    {
+      "query_id": "Q39",
+      "primary_stratum": "complementary_evidence",
+      "requested_operation": "multi_evidence_synthesis",
+      "query_text": "What two mechanisms caused Iteration 1 inline gating to fail despite 0.8194 SWORDS AUC?",
+      "alt_queries": [
+        "caused fail despite 8194 1 0",
+        "caused 8194 1 0"
+      ],
+      "doc_id": "DOC-142",
+      "source_type": "controlled_contrast_fixture",
+      "grade": 1,
+      "relation_tag": "support",
+      "doc_title": "CLI Flag Compatibility Note",
+      "doc_text_snippet": "Passing --coverage-floor with value 0.20 reproduces the quadratic posting group penalty inside search scoring paths.",
+      "in_l0": false,
+      "a123_rank_1based": 40,
+      "a123_score": 0.17436711,
+      "passes_prot_id_strict": false,
+      "passes_prot_id_bio_scoped": false,
+      "passes_orig_cov_rewrite_credit": false,
+      "passes_orig_cov_blanket": false,
+      "exclusion_gate": "both_prot_id_and_orig_cov",
+      "orig_tokens_count": 15,
+      "min_required_orig_groups": 3,
+      "verbatim_orig_matched": 1,
+      "verbatim_orig_tokens_matched": [
+        "0"
+      ],
+      "alt_new_tokens_matched": [],
+      "missing_non_bio_protected_tokens": [
+        {
+          "token": "1",
+          "token_kind": "bare_numeric",
+          "in_compound_span": false,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        },
+        {
+          "token": "8194",
+          "token_kind": "bare_numeric",
+          "in_compound_span": true,
+          "matched_by_morph_stem_in_doc": false,
+          "matched_by_substring_in_doc": false
+        }
+      ],
+      "missing_compound_spans": [
+        "0.8194"
+      ],
+      "mechanism_category": "Exact compound mismatch",
+      "mechanism_notes": "Missing protected compound span(s) [\"0.8194\"]; missing tokens [\"1\", \"8194\"]; OrigCov pass=false"
+    }
+  ]
+}

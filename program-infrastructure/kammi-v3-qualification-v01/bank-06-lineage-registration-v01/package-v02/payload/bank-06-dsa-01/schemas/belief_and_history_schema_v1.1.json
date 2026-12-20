@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BANK-06 Analytical Belief & Evaluator Uncertainty Target Schema v1.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evaluator_reference_only",
+    "posterior_spec_profile",
+    "registered_latent_variables_Z",
+    "entropy_unit",
+    "credal_width_unit",
+    "H_post_disposition",
+    "H_post_defeater",
+    "W_credal_provider_max"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "bank06.belief_and_uncertainty_targets.v1.1" },
+    "evaluator_reference_only": { "const": true },
+    "posterior_spec_profile": { "enum": ["E_PubBayes_TrainSpec", "E_PubBayes_ShiftAware"] },
+    "registered_latent_variables_Z": {
+      "type": "array",
+      "const": ["D_star", "DefeaterPresent", "IdentityMatch", "TemporalState"]
+    },
+    "entropy_unit": { "const": "nats" },
+    "credal_width_unit": { "const": "dimensionless_probability_interval_width_0_to_1" },
+    "H_post_disposition": { "type": "number", "minimum": 0.0, "maximum": 1.3863 },
+    "H_post_defeater": { "type": "number", "minimum": 0.0, "maximum": 0.6932 },
+    "W_credal_provider_max": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "delta_H_realized_disposition": { "type": "number" },
+    "expected_information_gain_EIG": { "type": "number", "minimum": 0.0 },
+    "decision_value_of_information_VOI": { "type": "number" },
+    "admissible_twin_equivalence_class": { "enum": ["none", "twin_A_byte_identical", "twin_B_surface_distinct"] }
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "dragonfly-lev-chrysalis"
+description = "Dragonfly III: approximate dictionary over Chrysalis (incremental-fst) with budgeted edit-automaton traversal and explicit completion status."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+dragonfly-lev = { path = "../dragonfly-lev", version = "0.1.0" }
+# Chrysalis is consumed exactly as qualified: default features only, no mmap, no pulse.
+incremental-fst = { path = "../../../incremental-fst", version = "0.1.0" }

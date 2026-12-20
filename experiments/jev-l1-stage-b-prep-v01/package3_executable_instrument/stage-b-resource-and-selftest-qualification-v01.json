@@ -1,0 +1,71 @@
+{
+  "schema": "jev-l1-stage-b-resource-and-selftest-qualification-v02",
+  "status": "STAGE_B_INSTRUMENT_V02_SELFTEST_PASS",
+  "real_checkpoints_or_populations_accessed": false,
+  "runtime_and_gpu": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "device_tested": "cuda",
+    "allow_tf32_matmul": false,
+    "cudnn_benchmark": false,
+    "gpu_telemetry": {
+      "gpu_name": "NVIDIA GeForce RTX 3080",
+      "driver_version": "610.88",
+      "vram_total_mib": 12288.0,
+      "vram_free_mib": 6414.0,
+      "vram_used_mib": 5678.0,
+      "required_free_vram_mib": 8704.0,
+      "deficit_mib": 2290.0,
+      "meets_8704_mib_admission_floor_now": false
+    },
+    "disk_d_free_gib": 539.4,
+    "meets_10_gib_scratch_cap": true,
+    "unrelated_gpu_workloads_terminated": false
+  },
+  "selftest_results": {
+    "synthetic_vectors_executed": 320,
+    "elapsed_ms": 16594.35,
+    "cross_branch_join_verified": true,
+    "join_table_sha256": "afae68a009bd82fa45c24ddd2adbfc8dc33b5c897eab3aff01071a88c94d637a",
+    "parity_and_midpoint": {
+      "max_parity_abs_1x": 0.0,
+      "max_parity_abs_half": 0.0,
+      "max_raw_midpoint_abs_1x": 1.1175870895385742e-08,
+      "max_raw_midpoint_abs_half": 1.1175870895385742e-08
+    },
+    "max_cell_contrast_identity_residual": 1.6763806343078613e-08,
+    "max_history_contrast_identity_residual": 4.3772161034683066e-09,
+    "independent_replay": {
+      "status": "STAGE_B_INDEPENDENT_REPLAY_PASS",
+      "histories_replayed": 2,
+      "neighborhoods_replayed": 5,
+      "join_table_sha256": "afae68a009bd82fa45c24ddd2adbfc8dc33b5c897eab3aff01071a88c94d637a",
+      "target_join_sha256": "910ef7f8b0b5692e684085bac86dfe4584fb3d438707921ff4e911735085a833",
+      "max_abs_diff": 0.0,
+      "max_contrast_identity_residual": 4.3772161034683066e-09
+    },
+    "negative_checks": {
+      "self_compared_join_keys_rejected": true,
+      "cross_branch_candidate_swap_rejected": true,
+      "cross_branch_feature_drift_rejected": true,
+      "early_target_in_fit_metadata_rejected": true,
+      "preseal_substitution_for_targets_rejected": true,
+      "tampered_join_keys_rejected": true,
+      "permuted_activations_marked_UNALIGNED": true,
+      "adjudication_duplicate_blind_id_rejected": true,
+      "adjudication_altered_surface_text_rejected": true,
+      "adjudication_duplicate_json_key_rejected": true
+    }
+  },
+  "v02_fixture_vector_ledger": {
+    "prior_cumulative_vectors_spent": 428,
+    "stage_b_v02_selftest_vectors_spent": 320,
+    "cumulative_fixture_vectors_spent": 748,
+    "v02_fixture_allowance_cap": 4096,
+    "remaining_fixture_reserve": 3348,
+    "stage_b_development_planned_vectors": 1310720,
+    "held_out_128_reserved_vectors": 2621440,
+    "all_in_v02_ceiling": 3936256
+  }
+}

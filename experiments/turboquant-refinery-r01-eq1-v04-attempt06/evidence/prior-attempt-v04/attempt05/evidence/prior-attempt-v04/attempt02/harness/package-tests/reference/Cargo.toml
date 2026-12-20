@@ -1,0 +1,25 @@
+[package]
+name = "tq-eq1-reference-package-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+phoenix_turboquant = { package = "phoenix-turboquant-reference", path = "../../../reference/compiled-incumbent" }
+
+[dev-dependencies]
+rayon = "1.11"
+tempfile = "3.20"
+
+[lib]
+path = "lib.rs"
+
+[[test]]
+name = "contracts"
+path = "../../../reference/compiled-incumbent/tests/contracts.rs"
+
+[[test]]
+name = "allocations"
+path = "../../../reference/compiled-incumbent/tests/allocations.rs"
+
+[workspace]

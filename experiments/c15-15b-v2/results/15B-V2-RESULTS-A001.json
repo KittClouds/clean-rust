@@ -1,0 +1,380 @@
+{
+ "schema": "C15-15B-V2-RESULTS-v1",
+ "attempt": "15B-v2-a001",
+ "scientific_qualification": "HOLD",
+ "stages": {
+  "upos_perceptron_fit": {
+   "cpu_s": 40.12,
+   "epochs": 3,
+   "tagdict_size": 1430
+  },
+  "fit": {
+   "status": "partial_guard",
+   "epochs_completed": 6,
+   "per_epoch": [
+    {
+     "epoch": 1,
+     "explore_pct": 0,
+     "transition_mistakes": 57518,
+     "cpu_s": 18.94
+    },
+    {
+     "epoch": 2,
+     "explore_pct": 0,
+     "transition_mistakes": 36987,
+     "cpu_s": 21.05
+    },
+    {
+     "epoch": 3,
+     "explore_pct": 50,
+     "transition_mistakes": 62665,
+     "cpu_s": 21.23
+    },
+    {
+     "epoch": 4,
+     "explore_pct": 50,
+     "transition_mistakes": 53933,
+     "cpu_s": 19.14
+    },
+    {
+     "epoch": 5,
+     "explore_pct": 50,
+     "transition_mistakes": 46865,
+     "cpu_s": 22.53
+    },
+    {
+     "epoch": 6,
+     "explore_pct": 50,
+     "transition_mistakes": 41504,
+     "cpu_s": 22.34
+    },
+    {
+     "abort": "training CPU guard reached",
+     "epochs_completed": 6
+    }
+   ],
+   "avg_nonzero_trans": 2839314,
+   "avg_nonzero_rel": 1243511,
+   "used_slots_trans": 2839452,
+   "used_slots_rel": 1243518,
+   "peak_working_set_bytes": 807030784,
+   "cpu_at_end_s": 167.61
+  },
+  "gold_tree_membrane": {
+   "dev": {
+    "ewt": {
+     "sentences": 2001,
+     "tokens": 25148,
+     "complete_parse": {
+      "successes": 2001,
+      "n": 2001,
+      "rate": 1.0,
+      "clopper_pearson_95": [
+       0.99816,
+       1.0
+      ],
+      "zero_failure_3_over_n": 0.0014992503748125937
+     },
+     "BEAM_COVERAGE_INCOMPLETE": 0,
+     "UAS": 0.77648,
+     "LAS": 0.75767,
+     "robust_arc_rate": 0.68292,
+     "robust_arc_precision_LAS": 0.80476,
+     "robust_arc_false_certified": 3353,
+     "parse_cpu_s": 5.52
+    },
+    "gum": {
+     "sentences": 1575,
+     "tokens": 28119,
+     "complete_parse": {
+      "successes": 1575,
+      "n": 1575,
+      "rate": 1.0,
+      "clopper_pearson_95": [
+       0.99766,
+       1.0
+      ],
+      "zero_failure_3_over_n": 0.0019047619047619048
+     },
+     "BEAM_COVERAGE_INCOMPLETE": 0,
+     "UAS": 0.75024,
+     "LAS": 0.73214,
+     "robust_arc_rate": 0.75842,
+     "robust_arc_precision_LAS": 0.7722,
+     "robust_arc_false_certified": 4858,
+     "parse_cpu_s": 7.14
+    }
+   },
+   "test": {
+    "ewt": {
+     "sentences": 2077,
+     "tokens": 25094,
+     "complete_parse": {
+      "successes": 2077,
+      "n": 2077,
+      "rate": 1.0,
+      "clopper_pearson_95": [
+       0.99823,
+       1.0
+      ],
+      "zero_failure_3_over_n": 0.0014443909484833895
+     },
+     "BEAM_COVERAGE_INCOMPLETE": 0,
+     "UAS": 0.77505,
+     "LAS": 0.7552,
+     "robust_arc_rate": 0.67486,
+     "robust_arc_precision_LAS": 0.80213,
+     "robust_arc_false_certified": 3351,
+     "parse_cpu_s": 5.81
+    },
+    "gum": {
+     "sentences": 1464,
+     "tokens": 28397,
+     "complete_parse": {
+      "successes": 1464,
+      "n": 1464,
+      "rate": 1.0,
+      "clopper_pearson_95": [
+       0.99748,
+       1.0
+      ],
+      "zero_failure_3_over_n": 0.0020491803278688526
+     },
+     "BEAM_COVERAGE_INCOMPLETE": 0,
+     "UAS": 0.74758,
+     "LAS": 0.73131,
+     "robust_arc_rate": 0.77107,
+     "robust_arc_precision_LAS": 0.77311,
+     "robust_arc_false_certified": 4968,
+     "parse_cpu_s": 6.55
+    }
+   }
+  },
+  "raw_text_end_to_end_dev": {
+   "ewt": {
+    "sentences_with_text": 2001,
+    "tokenization_exact_aligned": {
+     "successes": 1641,
+     "n": 2001,
+     "rate": 0.8200899550224887,
+     "clopper_pearson_95": [
+      0.80255,
+      0.83669
+     ],
+     "zero_failure_3_over_n": null
+    },
+    "UPOS_accuracy_aligned": 0.93373,
+    "UAS_aligned_subset": 0.75508,
+    "LAS_aligned_subset": 0.71647,
+    "UAS_conservative_whole_dev_lower_bound": 0.58943,
+    "LAS_conservative_whole_dev_lower_bound": 0.55929,
+    "robust_arcs_aligned": 13158,
+    "robust_arc_precision_LAS": 0.76668
+   },
+   "gum": {
+    "sentences_with_text": 1575,
+    "tokenization_exact_aligned": {
+     "successes": 1437,
+     "n": 1575,
+     "rate": 0.9123809523809524,
+     "clopper_pearson_95": [
+      0.89732,
+      0.92588
+     ],
+     "zero_failure_3_over_n": null
+    },
+    "UPOS_accuracy_aligned": 0.94223,
+    "UAS_aligned_subset": 0.73174,
+    "LAS_aligned_subset": 0.69782,
+    "UAS_conservative_whole_dev_lower_bound": 0.63967,
+    "LAS_conservative_whole_dev_lower_bound": 0.61001,
+    "robust_arcs_aligned": 18427,
+    "robust_arc_precision_LAS": 0.73826
+   }
+  },
+  "FraCaS_natlog": {
+   "items": 184,
+   "coverage": {
+    "successes": 29,
+    "n": 184,
+    "rate": 0.15760869565217392,
+    "clopper_pearson_95": [
+     0.10817,
+     0.21845
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "accuracy_given_decision": {
+    "successes": 22,
+    "n": 29,
+    "rate": 0.7586206896551724,
+    "clopper_pearson_95": [
+     0.5646,
+     0.89702
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "value_counts": {
+    "?|NO_RULE": 137,
+    "↓|mod_del_down": 3,
+    "↑|mod_del_up": 20,
+    "↓|mod_ins_up": 6,
+    "?|MIXED_OR_NONMONO_DEL": 3,
+    "?|MIXED_OR_NONMONO_INS": 4,
+    "?|NO_LEX_ORDER": 11
+   },
+   "entailment_calls": 20,
+   "entailment_calls_wrong": 5,
+   "entailment_precision": {
+    "successes": 15,
+    "n": 20,
+    "rate": 0.75,
+    "clopper_pearson_95": [
+     0.50895,
+     0.91343
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "population": "184 single-premise FraCaS items (yes/unknown/no); 162 multi-premise/undef excluded",
+   "wordnet_note": "Full WordNet unavailable locally (nltk/wn not installed); built-in general taxonomy only"
+  },
+  "MED_natlog_1200_paired": {
+   "items": 1200,
+   "coverage": {
+    "successes": 574,
+    "n": 1200,
+    "rate": 0.47833333333333333,
+    "clopper_pearson_95": [
+     0.44974,
+     0.50704
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "accuracy_given_decision": {
+    "successes": 437,
+    "n": 574,
+    "rate": 0.7613240418118467,
+    "clopper_pearson_95": [
+     0.72429,
+     0.79565
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "value_counts": {
+    "↑|mod_ins_down": 208,
+    "?|NO_RULE": 390,
+    "↓|mod_ins_up": 137,
+    "?|MIXED_OR_NONMONO_INS": 8,
+    "?|MIXED_OR_NONMONO_DEL": 1,
+    "↑|mod_del_up": 89,
+    "↓|mod_del_down": 137,
+    "?|NO_LEX_ORDER": 227,
+    "↑|lex_hypo_down": 1,
+    "=|identity": 1,
+    "↓|lex_hyper_down": 1
+   },
+   "entailment_calls": 299,
+   "entailment_calls_wrong": 50,
+   "entailment_precision": {
+    "successes": 249,
+    "n": 299,
+    "rate": 0.8327759197324415,
+    "clopper_pearson_95": [
+     0.78555,
+     0.87326
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "by_monotone_genre": {
+    "downward": {
+     "items": 742,
+     "decided": 432,
+     "correct": 322
+    },
+    "upward": {
+     "items": 396,
+     "decided": 134,
+     "correct": 113
+    },
+    "non_monotone": {
+     "items": 62,
+     "decided": 8,
+     "correct": 2
+    }
+   },
+   "wordnet_note": "Full WordNet unavailable locally (nltk/wn not installed); built-in general taxonomy only"
+  },
+  "WSC273_set_valued_sieve": {
+   "items": 273,
+   "candidate_set_size_counts": {
+    "2": 263,
+    "1": 10
+   },
+   "decisive": {
+    "successes": 10,
+    "n": 273,
+    "rate": 0.03663003663003663,
+    "clopper_pearson_95": [
+     0.0177,
+     0.06633
+    ],
+    "zero_failure_3_over_n": null
+   },
+   "accuracy_given_decisive": {
+    "successes": 5,
+    "n": 10,
+    "rate": 0.5,
+    "clopper_pearson_95": [
+     0.18709,
+     0.81291
+    ],
+    "zero_failure_3_over_n": null
+   }
+  },
+  "SyntaxGym_Marvin_parse_coverage": {
+   "SyntaxGym": {
+    "sentences": 3304,
+    "complete": {
+     "successes": 3304,
+     "n": 3304,
+     "rate": 1.0,
+     "clopper_pearson_95": [
+      0.99888,
+      1.0
+     ],
+     "zero_failure_3_over_n": 0.0009079903147699758
+    },
+    "BEAM_COVERAGE_INCOMPLETE": 0,
+    "mean_margin": 88.364
+   },
+   "MarvinLinzen": {
+    "sentences": 3000,
+    "complete": {
+     "successes": 3000,
+     "n": 3000,
+     "rate": 1.0,
+     "clopper_pearson_95": [
+      0.99877,
+      1.0
+     ],
+     "zero_failure_3_over_n": 0.001
+    },
+    "BEAM_COVERAGE_INCOMPLETE": 0,
+    "mean_margin": 36.158
+   },
+   "status": "coverage/margins only; no official LM-surprisal accuracy claimed"
+  },
+  "Luz_10_seam_gauntlet": {
+   "status": "UNAVAILABLE_LOCALLY_NOT_TRANSFERRED",
+   "note": "not staged locally; no narrative substitute used"
+  }
+ },
+ "resource": {
+  "process_cpu_seconds": 252.25,
+  "wall_seconds": 261.87,
+  "peak_working_set_bytes": 980979712,
+  "free_ram_bytes_end": 14267502592,
+  "cpu_guard_seconds": 230.0
+ },
+ "status": "completed_with_guard_skips"
+}

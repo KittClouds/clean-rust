@@ -1,0 +1,113 @@
+{
+ "schema": "ae04.independent_verification/1",
+ "verdict": "PASS",
+ "clean_checks": [
+  {
+   "check": "witness manifest reports no mismatch",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "A2 enumerator optimum equals recorded value 1",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "check": "A2 enumerator fixed optimum equals recorded 1",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "check": "A4 enumerator fixed=3/4 and adaptive=1 (feedback gap 1/4)",
+   "pass": true,
+   "detail": "(Fraction(3, 4), Fraction(1, 1))"
+  },
+  {
+   "check": "A3 entropy 1.405639 bits closed form",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "G3 position code n=5 q=3: adaptive equals fixed equals 1",
+   "pass": true,
+   "detail": "(Fraction(1, 1), Fraction(1, 1))"
+  },
+  {
+   "check": "stop-myopia J* (cheap cost) equals recorded value by enumeration",
+   "pass": true,
+   "detail": "1/10"
+  },
+  {
+   "check": "atlas spot check: first three dev T1 budget-2 adaptive optima match enumerator",
+   "pass": true,
+   "detail": "3"
+  },
+  {
+   "check": "compilation: P2 belief-state mismatches zero",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "provenance S3 dependence equals 9/10 by independent closed form",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance S2 capture equals 6561/6562 by independent closed form",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "clean_recomputation_pass": true,
+ "injected_defects": [
+  {
+   "defect": "A2 greedy value altered to 0.8",
+   "detected": true
+  },
+  {
+   "defect": "atlas feedback value altered in one instance",
+   "detected": true
+  },
+  {
+   "defect": "compiled table reports mismatch hidden",
+   "detected": true
+  },
+  {
+   "defect": "provenance S3 dependence set to naive value",
+   "detected": true
+  },
+  {
+   "defect": "zero-value adaptive gap altered",
+   "detected": true
+  },
+  {
+   "defect": "stop-myopia optimum altered",
+   "detected": true
+  },
+  {
+   "defect": "fixed-design optimum for A4 altered to 1",
+   "detected": true
+  },
+  {
+   "defect": "greedy first action reversed",
+   "detected": true
+  },
+  {
+   "defect": "retraction incremental sign flipped",
+   "detected": true
+  },
+  {
+   "defect": "negative-control losses sign-flipped",
+   "detected": true
+  }
+ ],
+ "all_defects_detected": true,
+ "independence": {
+  "numerical_reference": "verifier/enumerator.py explicit policy enumeration (no DP, no memo)",
+  "cost_evaluator": "verifier/verify_ae04.py cost_policy_value (separate code)",
+  "implementation": "same author (single AI agent)",
+  "process": "separate verifier process",
+  "scientific_reviewer": "none",
+  "confirmation_custodian": "none"
+ }
+}

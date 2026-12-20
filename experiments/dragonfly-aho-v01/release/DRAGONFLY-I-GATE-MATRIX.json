@@ -1,0 +1,173 @@
+{
+  "schema": "dragonfly-i-gate-matrix/v01",
+  "campaign": "dragonfly-aho-v01",
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "phase": "DA-06",
+  "date": "2026-12-06",
+  "vocabulary": ["PASS", "PASS_SCOPED", "FAIL", "PARTIAL", "NOT_APPLICABLE", "NOT_EXECUTED"],
+  "expected_disposition": "DRAGONFLY_I_PRODUCTION_QUALIFIED_SCOPED",
+  "disposition_condition": "Every required responsibility inside the declared scope is demonstrated. The scope and the excluded capabilities are stated in rust/dragonfly/DRAGONFLY-PRODUCTION-CONTRACT.md. The owner's decisions are recorded in reports/DRAGONFLY-OWNER-ACCEPTANCE-DA06-V01.md.",
+  "gates": [
+    {
+      "id": "DA-G00",
+      "responsibility": "Protected inheritance and source identity",
+      "status": "PASS",
+      "basis": "git status shows no tracked modifications under rust/incremental-fst, rust/phoenix, rust-native, experiments/chrysalis-first-flight-v01 or experiments/chrysalis-pulse-v01. The R05 Phoenix checkout was read by path and not modified.",
+      "evidence": ["reports/DA06-R05-COMPATIBILITY-V01.md §2"]
+    },
+    {
+      "id": "DA-G01",
+      "responsibility": "Independent implementation provenance",
+      "status": "PASS_SCOPED",
+      "basis": "The provenance record exists. The implementing operator had exposure to upstream Aho, Corasick and Daachorse behaviour, and that exposure is disclosed. Oracle and parity receipts were produced independently of the kernel code (DA-01).",
+      "evidence": ["reports/DRAGONFLY-SKELETON-REPORT-V01.md", "receipts/DRAGONFLY-ORACLE-VERIFICATION-RECEIPTS-V01.json"],
+      "scope": "Exposure to upstream behaviour is disclosed, not eliminated."
+    },
+    {
+      "id": "DA-G02",
+      "responsibility": "Public recognition contract",
+      "status": "PASS",
+      "basis": "Typed errors (BuildError, ScanError, StoreError, BuildFailure, PublishDecision), explicit completion (Completion, StopReason) and a documented public API. The contract is frozen in the production contract.",
+      "evidence": ["rust/dragonfly/DRAGONFLY-PRODUCTION-CONTRACT.md", "rust/dragonfly/DRAGONFLY-PRODUCTION-GUIDE.md"]
+    },
+    {
+      "id": "DA-G03",
+      "responsibility": "Independent oracle validity",
+      "status": "PASS",
+      "basis": "The oracle was verified in DA-01 on 21 fixtures, and its sensitivity controls detect injected faults.",
+      "evidence": ["receipts/DRAGONFLY-ORACLE-VERIFICATION-RECEIPTS-V01.json", "receipts/DRAGONFLY-ORACLE-SENSITIVITY-V01.json"]
+    },
+    {
+      "id": "DA-G04",
+      "responsibility": "Construction invariants",
+      "status": "PASS",
+      "basis": "10,040 automata checked with 0 failures (DA-02). Construction invariant receipt passes. Kernel unit tests in the DA-06 suite pass.",
+      "evidence": ["receipts/DRAGONFLY-CONSTRUCTION-INVARIANTS-V01.json", "receipts/DRAGONFLY-SEMANTIC-PARITY-RECEIPTS-V01.json"]
+    },
+    {
+      "id": "DA-G05",
+      "responsibility": "Literal occurrence correctness",
+      "status": "PASS",
+      "basis": "Overlapping parity: 0 mismatches (DA-02). DA-03 treatment parity: 476 fixture checks and 120,000 seeded checks with 0 mismatches. The DA-06 shipping benchmark records engine agreement on all four workloads (all_engines_agree true).",
+      "evidence": ["receipts/DRAGONFLY-DA03-TREATMENT-PARITY-V01.json", "benchmarks/DA06-SHIPPING-KERNEL-25000-V01.json"]
+    },
+    {
+      "id": "DA-G06",
+      "responsibility": "Alex-compatible arbitration",
+      "status": "PASS_SCOPED",
+      "basis": "Leftmost-longest parity with the oracle and Daachorse 0.4.1: 0 mismatches. The consumer Alex contract is reproduced. The R05 Phoenix Alex lineage is a distinct lineage. Its divergences are documented as classes D1 to D8 (whole-word boundaries, typographic folding, authority ordering, admission limits, derived-surface rules, identifier type, stop words, capital rule). The bounded R05 check found 568 common explicit identifiers, 590 resolution differences and 36 spans that R05 rejects for whole-word reasons.",
+      "evidence": ["reports/DA06-R05-COMPATIBILITY-V01.md", "receipts/DA06-R05-COMPAT-RESULT-V01.json"],
+      "scope": "A consumer that needs R05 behaviour must apply the boundary, capital and authority rules after the scan (R-DA06-R05-01, owner decision). No drop-in replacement claim is made."
+    },
+    {
+      "id": "DA-G07",
+      "responsibility": "Byte offsets and stable identifiers",
+      "status": "PASS_SCOPED",
+      "basis": "Kernel byte offsets verified (DA-02 and DA-03 parity). Surface identifiers and source-offset mapping verified in DA-04. Owner decision D-01 (Option A): a surface identifier is stable while its surface is referenced, retired identifiers are not recycled within a store lifetime, and identifiers are not durable across stores.",
+      "evidence": ["reports/DRAGONFLY-OWNER-ACCEPTANCE-DA06-V01.md §3", "experiments/dragonfly-aho-v01/contracts/DRAGONFLY-CHRYSALIS-INTEGRATION-CONTRACT-V01.md §9"],
+      "scope": "Identifiers are store-scoped (D-01)."
+    },
+    {
+      "id": "DA-G08",
+      "responsibility": "Resource and arithmetic safety",
+      "status": "PASS",
+      "basis": "Typed refusals are tested for the kernel (empty, duplicate, reserved and oversized patterns; depth cap; input limit; budget and cancellation), Alex admission and plan refusals, and the Chrysalis store and build limits (eight tests in resource_refusal.rs). The KeyLimit refusal at 200,000 keys was observed after renewals. T-BUILD and T-MEM were measured at 200,000 surfaces. Production crates declare forbid(unsafe_code).",
+      "evidence": ["receipts/DA06-LIFECYCLE-200000-V01.json", "rust/dragonfly/crates/dragonfly-chrysalis/tests/resource_refusal.rs"]
+    },
+    {
+      "id": "DA-G09",
+      "responsibility": "Representation selection",
+      "status": "PASS",
+      "basis": "R2 selected on measured evidence against R0 (generic sparse), R1 (packed CSR) and the rejected depth-three dense variant (N-07). The terminal array was removed (N-05). Owner decision: R2 retained, no R3.",
+      "evidence": ["reports/DRAGONFLY-TREATMENT-SELECTION-V01.md", "reports/DRAGONFLY-NEGATIVE-DATA-LEDGER-V01.md"]
+    },
+    {
+      "id": "DA-G10",
+      "responsibility": "Absolute operational performance",
+      "status": "PARTIAL",
+      "basis": "T-BUILD PASS (0.663 s). T-MEM PASS (1.882×). T-ALLOC PASS (0). T-LIFE PASS (1.020 s initial, 1.104 s renewal). T-SCAN: W0 leftmost 1.645× PASS; W2 leftmost 3.105× misses the 2.0× bound.",
+      "evidence": ["benchmarks/DA06-SHIPPING-KERNEL-200000-V01.json", "benchmarks/DA06-SHIPPING-KERNEL-25000-V01.json", "benchmarks/DA06-LIFECYCLE-200000-V01.json"],
+      "note": "The owner accepted the W2 miss as a scoped limitation (R-01). It is not relabelled PASS. The frozen target is unchanged."
+    },
+    {
+      "id": "DA-G11",
+      "responsibility": "Competitive comparison integrity",
+      "status": "PASS",
+      "basis": "Matched semantics. Daachorse 0.4.1 is the pinned reference and Daachorse 5.1.0 an additional reference. Engine agreement is checked by digest on every scan. Negative results are kept (N-01 to N-13), including the workloads where Daachorse is faster. No claim of universal superiority is made.",
+      "evidence": ["reports/DRAGONFLY-NEGATIVE-DATA-LEDGER-V01.md", "reports/DRAGONFLY-SCAN-FRONTIER-V01.md"]
+    },
+    {
+      "id": "DA-G12",
+      "responsibility": "Chrysalis logical integration",
+      "status": "PASS",
+      "basis": "The scan API takes an automaton and an inventory only. Chrysalis is consulted at snapshot and build time, never during a scan. Authority split: Chrysalis for normalized membership and surface identifiers, catalog for references, entries and scopes (D-04). The integrated consumer example matches its transcript.",
+      "evidence": ["rust/dragonfly/crates/dragonfly-chrysalis/examples/integrated_consumer.rs", "rust/dragonfly/crates/dragonfly-chrysalis/tests/consumer_transcript.rs"]
+    },
+    {
+      "id": "DA-G13",
+      "responsibility": "Coherent generation publication",
+      "status": "PASS",
+      "basis": "Publisher decisions (Published, Redundant, Stale, ExpectationMismatch, Invalid) are tested. Currency separates lexical revision from recognition inventory (Currency, GenerationStatus). Each published generation is cross-checked against its ledger record. The sustained run settled to Current and equal to the from-scratch derivation.",
+      "evidence": ["rust/dragonfly/crates/dragonfly-chrysalis/tests/publication.rs", "rust/dragonfly/crates/dragonfly-chrysalis/tests/lexical_consistency.rs", "receipts/DA06-SUSTAINED-200000-V01.json"]
+    },
+    {
+      "id": "DA-G14",
+      "responsibility": "Recognition-relevant reuse",
+      "status": "PASS_SCOPED",
+      "basis": "0 recompilations for unchanged snapshots, metadata-only changes, redundant mutations and cancelled pairs (asserted over 82 builds in the harness and in 13 renewal tests). Digest share of the renewal build: ratio of medians 4.59% (four post-change runs; range 4.44 to 4.92%). Per-round maximum 5.53%. Digests are skipped on every fast path.",
+      "evidence": ["receipts/DA06-ACCOUNTING-200K-V01.json", "receipts/DRAGONFLY-RECOGNITION-REUSE-RECEIPTS-V01.json"],
+      "scope": "The reading of the 5% bound is open for the owner (R-DA04-03). Reported on the ratio-of-medians reading and with the per-round maximum."
+    },
+    {
+      "id": "DA-G15",
+      "responsibility": "Failure and recovery",
+      "status": "PASS_SCOPED",
+      "basis": "Typed failure and rollback are tested for a cancelled mutation, a failed bulk finish (the batch stays committed and visible), a poisoned store, a failed automaton construction (the serving generation is kept), a tampered inventory, a foreign automaton, out-of-order completion, and stale and redundant candidates.",
+      "evidence": ["rust/dragonfly/crates/dragonfly-chrysalis/tests/cancelled_mutation.rs", "rust/dragonfly/crates/dragonfly-chrysalis/tests/bulk_finish_failure.rs", "rust/dragonfly/crates/dragonfly-chrysalis/tests/publication.rs"],
+      "scope": "In-process failures are injected. A process kill during publication was not injected (R-DA04-06, recorded)."
+    },
+    {
+      "id": "DA-G16",
+      "responsibility": "Concurrent scanning and publication",
+      "status": "PASS",
+      "basis": "60.03 s with 8 readers, 1 writer and 1 publisher. 0 panics. 1,173,269 mutations, 23,937 published generations, 5,631,958 reader scans, each cross-checked twice.",
+      "evidence": ["receipts/DA06-CONCURRENCY-60S-V01.log.txt"]
+    },
+    {
+      "id": "DA-G17",
+      "responsibility": "Sustained-operation stability",
+      "status": "PASS",
+      "basis": "1,132.1 s with 8 readers, 1 writer and 1 publisher. 0 panics. 0 stalled windows. At most 2 live generations (bound 10). Growth ratios: heap 0.994, private memory 1.001, working set 0.997 (bound 1.10). Final currency Current, equal to the from-scratch derivation.",
+      "evidence": ["receipts/DA06-SUSTAINED-200000-V01.json", "release/DRAGONFLY-I-PERFORMANCE-ATLAS.md §6.1"]
+    },
+    {
+      "id": "DA-G18",
+      "responsibility": "Optional retained treatment verification",
+      "status": "NOT_APPLICABLE",
+      "basis": "No optional treatment is retained. R3 is not admitted (owner decision). No prefilter is built (deferred by owner decision). Base-relative recognition is not required (DELTA_NOT_REQUIRED)."
+    },
+    {
+      "id": "DA-G19",
+      "responsibility": "Reproducibility and software integrity",
+      "status": "NOT_EXECUTED",
+      "basis": "Attempt 01 of the clean-checkout reproduction on f4b3574c failed on line endings and was fixed by rust/dragonfly/.gitattributes. Clean-checkout reproduction (git archive of rust/dragonfly and rust/incremental-fst, then cargo test --workspace --locked in a separate target directory) is the final step of the release. Locked dependency tree and advisory audit passed (DA06-CARGO-TREE-LOCKED-FINAL-V01.txt, DA06-CARGO-AUDIT-FINAL-V01.log.txt).",
+      "evidence": ["receipts/DA06-FINAL-TEST-DEBUG-V01.log.txt", "receipts/DA06-FINAL-TEST-RELEASE-V01.log.txt", "receipts/DA06-FINAL-CLIPPY-V01.log.txt", "receipts/DA06-FINAL-FMT-V01.log.txt", "receipts/DA06-CARGO-TREE-LOCKED-FINAL-V01.txt", "receipts/DA06-CARGO-AUDIT-FINAL-V01.log.txt"],
+      "update_rule": "The final value is recorded in DRAGONFLY-I-RELEASE-MANIFEST.json after the tag exists. This committed matrix shows NOT_EXECUTED because it was committed before the clean-checkout run. The final value is PASS only if that run exits 0."
+    },
+    {
+      "id": "DA-G20",
+      "responsibility": "Consumer readiness",
+      "status": "PASS_SCOPED",
+      "basis": "The standalone and Chrysalis-integrated examples match their transcripts (T-CONSUMER). The production guide gives build, consumption and clean-checkout instructions. Consumption is by path dependency from the release tag.",
+      "evidence": ["rust/dragonfly/DRAGONFLY-PRODUCTION-GUIDE.md", "rust/dragonfly/crates/dragonfly-aho/examples/standalone_consumer.rs"],
+      "scope": "No R05-compatible adapter is built. Consumer-side filters are required for R05 behaviour (R-DA06-R05-01, owner decision). Batch mutation is recommended (D-02)."
+    },
+    {
+      "id": "DA-G21",
+      "responsibility": "Release packaging and identity",
+      "status": "NOT_EXECUTED",
+      "basis": "Pending at this point of the record. The local release commit, tag dragonfly-i-v0.1.0, source and package hashes, and the release manifest are written in the release steps.",
+      "update_rule": "The final value is recorded in DRAGONFLY-I-RELEASE-MANIFEST.json after the commit and tag exist, and it is PASS only if the manifest's package hashes verify. This committed matrix shows NOT_EXECUTED for the same reason as DA-G19."
+    }
+  ]
+}

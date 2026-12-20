@@ -1,0 +1,60 @@
+{
+  "schema": "kammi.fpi00.0b.fresh_population_design.v1",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "interface_id": "E2-T_TYPED_PUBLIC_OBSERVATION",
+  "retired_exposed_populations": {
+    "v02_v03_v04_ff09_words": "permanently_excluded",
+    "stage_0a3t_clusters": {
+      "clusters": 32,
+      "fresh_words": 128,
+      "status": "EXPOSED_HISTORICAL_EVIDENCE_NEVER_REUSED_IN_0B"
+    }
+  },
+  "fresh_stage_0b_g4_population": {
+    "DEV_TRAIN": {"clusters": 12, "worlds_per_cluster": 96, "worlds": 1152, "events": 73728, "salt": "fpi0b_train_v01"},
+    "DEV_TUNE": {"clusters": 8, "worlds_per_cluster": 96, "worlds": 768, "events": 49152, "salt": "fpi0b_tune_v01"},
+    "DEV_CONFIRM": {"clusters": 12, "worlds_per_cluster": 96, "worlds": 1152, "events": 73728, "salt": "fpi0b_confirm_v01"},
+    "pilot_subset": {"clusters": 4, "source": "DEV_TRAIN[0:4]", "worlds": 384, "events": 24576},
+    "lexicon_policy": "128 new synthetic codewords verified 0 intersection against prior v02/v03/v04/FF09 + all 128 Stage 0A.3-T tokens AND dynamic key-recoding tests",
+    "bootstrap_inference": {
+      "independent_unit": "disjoint_world_cluster",
+      "confirm_clusters_N": 12,
+      "resamples_B": 1000,
+      "seed_reporting": "Mandatory separate estimates for seed_20261204 and seed_20261205 (never pooled to double N)"
+    }
+  },
+  "diagnostic_factorial_slices_separate_from_confirm": {
+    "schedule_shift_suite": {
+      "split_offsets": [0, 8, 24],
+      "correspondence_fixed": "G4_2_3_3",
+      "clusters": 4,
+      "worlds_per_offset": 384,
+      "purpose": "CI-08 isolate split_offset shift without correspondence confound"
+    },
+    "correspondence_shift_suite": {
+      "modes": ["MATCH_ONLY_CORR", "G4_2_3_3"],
+      "split_offset_fixed": 16,
+      "clusters": 4,
+      "worlds": 384,
+      "purpose": "CI-08 isolate correspondence shift at fixed clock"
+    },
+    "paired_delayed_delivery_fork_bank": {
+      "worlds": 384,
+      "branches": ["genuine_delivery", "withhold", "sham_delivery"],
+      "probe_horizon": "8 steps post-due_step",
+      "purpose": "CI-07 causal delayed-feedback delivery test"
+    },
+    "matched_first_vs_return_twin_bank": {
+      "paired_worlds": 384,
+      "purpose": "CI-10 matched state-exposure first vs return comparison"
+    }
+  },
+  "reserved_for_stage_0b2_not_in_0b1": [
+    "independently_sampled_novel_rules_f_omega",
+    "disjoint_support_query_rule_transfer",
+    "cross_world_P_transplant"
+  ]
+}

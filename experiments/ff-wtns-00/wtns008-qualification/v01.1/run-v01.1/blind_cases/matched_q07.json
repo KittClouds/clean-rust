@@ -1,0 +1,894 @@
+{
+  "slice": "matched",
+  "case_id": "q07",
+  "family": "turbovec serialization format validation limits and mask invalidation hazards",
+  "question": "Why does any mutation invalidate a TurboQuantIndex search mask even when length stays unchanged, and what are the measured limits of .tv/.tvim load validation against post-write bit flips?",
+  "scope": "Paired README.md and docs/api.md in turbovec-review-20260810.",
+  "claim_ids": [
+    "q07-c1",
+    "q07-c2",
+    "q07-c3"
+  ],
+  "bundles": {
+    "bnd_2bb6ef0099": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: `TurboQuantIndex`] ```python from turbovec import TurboQuantIndex idx = TurboQuantIndex(dim=1536, bit_width=4) idx.add(vectors) # np.ndarray of shape (n, dim), float32 scores, indices = idx.search(queries, k=10) idx.swap_remove(5) # O(1); the previously-last vector moves into slot 5 idx.write(\"index.tv\") # .tv format loaded = TurboQuantIndex.load(\"index.tv\") ``` `dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors: ```python idx = TurboQuantIndex(bit_width=4) # dim inferred on first add idx.add(vectors) # locks dim to vectors.shape[1] ``` Before the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results. Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged. (On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "preserve domain / workload scope boundary"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 620,
+            "byte_end": 642,
+            "text": "## `TurboQuantIndex`"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 863,
+            "byte_end": 1286,
+            "text": "```python from turbovec import TurboQuantIndex idx = TurboQuantIndex(dim=1536, bit_width=4) idx.add(vectors) # np.ndarray of shape (n, dim), float32 scores, indices = idx.search(queries, k=10) idx.swap_remove(5) # O(1); the previously-last vector moves into slot 5 idx.write(\"index.tv\") # .tv format loaded = TurboQuantIndex.load(\"index.tv\") ```"
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 1288,
+            "byte_end": 1393,
+            "text": "`dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1395,
+            "byte_end": 1554,
+            "text": "```python idx = TurboQuantIndex(bit_width=4) # dim inferred on first add idx.add(vectors) # locks dim to vectors.shape[1] ```"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1556,
+            "byte_end": 1656,
+            "text": "Before the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1802,
+            "text": "Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1802,
+            "byte_end": 2054,
+            "text": "(On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Save & Load] Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs. TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only. On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 13874,
+            "byte_end": 13890,
+            "text": "## Save & Load"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13892,
+            "byte_end": 13964,
+            "text": "Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13964,
+            "byte_end": 14747,
+            "text": "TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 14747,
+            "byte_end": 15222,
+            "text": "On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: A mask is invalidated by any mutation, not just a length-changing one] A mask names slots, and [`swap_remove`](#swap_remove-semantics) renumbers slots — so **any** mutation invalidates a mask, including one that leaves `len(idx)` unchanged. Rebuild the mask after every mutation. The length check is not what protects you. It catches only a size difference (`ValueError: mask length 100 does not match index size 99`); a `swap_remove(i)` + `add(...)` pair restores the original length while leaving a *different* vector in slot `i`, so a mask built before that pair passes validation and then silently selects a different set of vectors than you intended. Nothing outside the index leaks and no error is raised — the selected set is simply the wrong one.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 16076,
+            "byte_end": 16151,
+            "text": "### A mask is invalidated by any mutation, not just a length-changing one"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 16153,
+            "byte_end": 16410,
+            "text": "A mask names slots, and [`swap_remove`](#swap_remove-semantics) renumbers slots — so **any** mutation invalidates a mask, including one that leaves `len(idx)` unchanged. Rebuild the mask after every mutation. The length check is not what protects you."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 16410,
+            "byte_end": 16743,
+            "text": "It catches only a size difference (`ValueError: mask length 100 does not match index size 99`); a `swap_remove(i)` + `add(...)` pair restores the original length while leaving a *different* vector in slot `i`, so a mask built before that pair passes validation and then silently selects a different set of vectors than you intended."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 16743,
+            "byte_end": 16845,
+            "text": "Nothing outside the index leaks and no error is raised — the selected set is simply the wrong one."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: Versioning and limits] What that validation does **not** give you is integrity checking of the payload. Neither format checksums its stored codes, and the value-level checks only reject values that leave the valid range — a flipped mantissa bit in a scale is still a finite positive float, and a flipped code byte is indistinguishable from a legitimate one. Damage arriving from outside the writer (a failing disk, a truncated copy, a bad transfer) therefore loads clean and changes search results silently. Measured by flipping every one of the 32,912 bits of a 4114-byte `.tv` file in turn and loading each result: **1460 flips (4%) are rejected and 31,452 (96%) load and return a different index.** By section, rejections are 144 of 144 header bits, 988 of 992 codebook bits, 169 of 3072 scale bits, 159 of 4128 calibration-trailer bits, and **0 of 24,576 code bits**. The scale and trailer figures are the value-level checks doing exactly what they claim and no more: a flip that drives a float non-finite, negative, or out of support is caught, and every mantissa flip is not. The codes carry no validation of any kind, which is why that column is zero and why it is also the largest section. This is a deliberate scope choice, not an oversight. A save is atomic and a crash mid-write leaves the previous file intact, so the writer cannot leave a torn index behind; what is out of scope is damage that arrives afterwards. If you need to detect that, checksum the file yourself or store it on a filesystem that does.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "preserve domain / workload scope boundary"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 28205,
+            "byte_end": 28232,
+            "text": "### Versioning and limits"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 28948,
+            "byte_end": 29029,
+            "text": "What that validation does **not** give you is integrity checking of the payload."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 29029,
+            "byte_end": 29285,
+            "text": "Neither format checksums its stored codes, and the value-level checks only reject values that leave the valid range — a flipped mantissa bit in a scale is still a finite positive float, and a flipped code byte is indistinguishable from a legitimate one."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 29285,
+            "byte_end": 29436,
+            "text": "Damage arriving from outside the writer (a failing disk, a truncated copy, a bad transfer) therefore loads clean and changes search results silently."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 29438,
+            "byte_end": 29802,
+            "text": "Measured by flipping every one of the 32,912 bits of a 4114-byte `.tv` file in turn and loading each result: **1460 flips (4%) are rejected and 31,452 (96%) load and return a different index.** By section, rejections are 144 of 144 header bits, 988 of 992 codebook bits, 169 of 3072 scale bits, 159 of 4128 calibration-trailer bits, and **0 of 24,576 code bits**."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 29802,
+            "byte_end": 30129,
+            "text": "The scale and trailer figures are the value-level checks doing exactly what they claim and no more: a flip that drives a float non-finite, negative, or out of support is caught, and every mantissa flip is not. The codes carry no validation of any kind, which is why that column is zero and why it is also the largest section."
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 30131,
+            "byte_end": 30184,
+            "text": "This is a deliberate scope choice, not an oversight."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 30184,
+            "byte_end": 30360,
+            "text": "A save is atomic and a crash mid-write leaves the previous file intact, so the writer cannot leave a torn index behind; what is out of scope is damage that arrives afterwards."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 30360,
+            "byte_end": 30455,
+            "text": "If you need to detect that, checksum the file yourself or store it on a filesystem that does."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before] - **Online ingest.** Add vectors, they're indexed — no train step, no parameter tuning, no rebuilds as the corpus grows. - **Fast SIMD search.** Hand-written kernels — NEON SDOT/SMMLA on ARM, AVX-512 VNNI and `vpermb` on x86, with AVX2 and scalar fallbacks — beat FAISS IndexPQFastScan in every measured config, averaging 3.4× at 4-bit and 23% at 2-bit across the eight cells of each width, on both architectures. - **Incremental saves.** `sync(path)` persists just what changed since the last sync — one fsync per call, crash-safe at any byte, and a removal or a small append costs milliseconds however large the index. `write`/`load` stay for whole-file snapshots. - **Filter at search time.** Pass an id allowlist (or a slot bitmask) to `search()` and the kernel honours it directly. You always get up to `k` results from the allowed set — no over-fetching, no recall hit on selective filters. - **Pure local.** No managed service, no data leaving your machine or VPC. Pair with any open-source embedding model for a fully air-gapped RAG stack.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1164,
+            "byte_end": 1587,
+            "text": "- **Online ingest.** Add vectors, they're indexed — no train step, no parameter tuning, no rebuilds as the corpus grows. - **Fast SIMD search.** Hand-written kernels — NEON SDOT/SMMLA on ARM, AVX-512 VNNI and `vpermb` on x86, with AVX2 and scalar fallbacks — beat FAISS IndexPQFastScan in every measured config, averaging 3.4× at 4-bit and 23% at 2-bit across the eight cells of each width, on both architectures."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1587,
+            "byte_end": 1796,
+            "text": "- **Incremental saves.** `sync(path)` persists just what changed since the last sync — one fsync per call, crash-safe at any byte, and a removal or a small append costs milliseconds however large the index."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1796,
+            "byte_end": 2228,
+            "text": "`write`/`load` stay for whole-file snapshots. - **Filter at search time.** Pass an id allowlist (or a slot bitmask) to `search()` and the kernel honours it directly. You always get up to `k` results from the allowed set — no over-fetching, no recall hit on selective filters. - **Pure local.** No managed service, no data leaving your machine or VPC. Pair with any open-source embedding model for a fully air-gapped RAG stack."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: How it works] Encoding cost: one extra `d`-dimensional dot product per vector to compute `⟨u, x̂⟩`. On 1M vectors at d=1536 this is sub-second of additional encode time — a one-shot price paid at ingest, not at query. **Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput. The Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 17833,
+            "byte_end": 17850,
+            "text": "## How it works"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 20992,
+            "byte_end": 21083,
+            "text": "Encoding cost: one extra `d`-dimensional dot product per vector to compute `⟨u, x̂⟩`."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 21083,
+            "byte_end": 21835,
+            "text": "On 1M vectors at d=1536 this is sub-second of additional encode time — a one-shot price paid at ingest, not at query. **Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput. The Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Rust] ```bash cargo add turbovec ``` ```rust use turbovec::TurboQuantIndex; let mut index = TurboQuantIndex::new(1536, 4).unwrap(); index.add(&vectors); let results = index.search(&queries, 10); index.write(\"index.tv\").unwrap(); let loaded = TurboQuantIndex::load(\"index.tv\").unwrap(); ``` For stable external ids that survive deletes: ```rust use turbovec::IdMapIndex; let mut index = IdMapIndex::new(1536, 4).unwrap(); index.add_with_ids(&vectors, &[1001, 1002, 1003]).unwrap(); let (scores, ids) = index.search(&queries, 10); index.remove(1002); index.write(\"index.tvim\").unwrap(); let loaded = IdMapIndex::load(\"index.tvim\").unwrap(); ```",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5771,
+            "byte_end": 5780,
+            "text": "## Rust"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5782,
+            "byte_end": 6081,
+            "text": "```bash cargo add turbovec ``` ```rust use turbovec::TurboQuantIndex; let mut index = TurboQuantIndex::new(1536, 4).unwrap(); index.add(&vectors); let results = index.search(&queries, 10); index.write(\"index.tv\").unwrap(); let loaded = TurboQuantIndex::load(\"index.tv\").unwrap(); ```"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6083,
+            "byte_end": 6130,
+            "text": "For stable external ids that survive deletes:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6132,
+            "byte_end": 6450,
+            "text": "```rust use turbovec::IdMapIndex; let mut index = IdMapIndex::new(1536, 4).unwrap(); index.add_with_ids(&vectors, &[1001, 1002, 1003]).unwrap(); let (scores, ids) = index.search(&queries, 10); index.remove(1002); index.write(\"index.tvim\").unwrap(); let loaded = IdMapIndex::load(\"index.tvim\").unwrap(); ```"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: `TurboQuantIndex` / `swap_remove` semantics] Use [`IdMapIndex`](#idmapindex) if external references have to stay stable across deletes. Search masks are external references too — see [A mask is invalidated by any mutation](#a-mask-is-invalidated-by-any-mutation-not-just-a-length-changing-one).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 620,
+            "byte_end": 642,
+            "text": "## `TurboQuantIndex`"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5548,
+            "byte_end": 5577,
+            "text": "### `swap_remove` semantics"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5975,
+            "byte_end": 6228,
+            "text": "Use [`IdMapIndex`](#idmapindex) if external references have to stay stable across deletes. Search masks are external references too — see [A mask is invalidated by any mutation](#a-mask-is-invalidated-by-any-mutation-not-just-a-length-changing-one)."
+          }
+        ]
+      }
+    ],
+    "bnd_80b00e2f9f": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "What that validation does **not** give you is integrity checking of the payload. Neither format checksums its stored codes, and the value-level checks only reject values that leave the valid range — a flipped mantissa bit in a scale is still a finite positive float, and a flipped code byte is indistinguishable from a legitimate one. Damage arriving from outside the writer (a failing disk, a truncated copy, a bad transfer) therefore loads clean and changes search results silently. Measured by flipping every one of the 32,912 bits of a 4114-byte `.tv` file in turn and loading each result: **1460 flips (4%) are rejected and 31,452 (96%) load and return a different index.** By section, rejections are 144 of 144 header bits, 988 of 992 codebook bits, 169 of 3072 scale bits, 159 of 4128 calibration-trailer bits, and **0 of 24,576 code bits**. The scale and trailer figures are the value-level checks doing exactly what they claim and no more: a flip that drives a float non-finite, negative, or out of support is caught, and every mantissa flip is not. The codes carry no validation of any kind, which is why that column is zero and why it is also the largest section.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 28948,
+            "byte_end": 30129,
+            "text": "What that validation does **not** give you is integrity checking of the payload. Neither format checksums its stored codes, and the value-level checks only reject values that leave the valid range — a flipped mantissa bit in a scale is still a finite positive float, and a flipped code byte is indistinguishable from a legitimate one. Damage arriving from outside the writer (a failing disk, a truncated copy, a bad transfer) therefore loads clean and changes search results silently. Measured by flipping every one of the 32,912 bits of a 4114-byte `.tv` file in turn and loading each result: **1460 flips (4%) are rejected and 31,452 (96%) load and return a different index.** By section, rejections are 144 of 144 header bits, 988 of 992 codebook bits, 169 of 3072 scale bits, 159 of 4128 calibration-trailer bits, and **0 of 24,576 code bits**. The scale and trailer figures are the value-level checks doing exactly what they claim and no more: a flip that drives a float non-finite, negative, or out of support is caught, and every mantissa flip is not. The codes carry no validation of any kind, which is why that column is zero and why it is also the largest section."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "historical",
+        "polarity": "unresolved",
+        "extended_polarity": "unresolved",
+        "statement_polarity": "unresolved",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "```python from turbovec import TurboQuantIndex idx = TurboQuantIndex(dim=1536, bit_width=4) idx.add(vectors) # np.ndarray of shape (n, dim), float32 scores, indices = idx.search(queries, k=10) idx.swap_remove(5) # O(1); the previously-last vector moves into slot 5 idx.write(\"index.tv\") # .tv format loaded = TurboQuantIndex.load(\"index.tv\") ``` `dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors: ```python idx = TurboQuantIndex(bit_width=4) # dim inferred on first add idx.add(vectors) # locks dim to vectors.shape[1] ``` Before the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results. Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged. (On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 863,
+            "byte_end": 2054,
+            "text": "```python from turbovec import TurboQuantIndex idx = TurboQuantIndex(dim=1536, bit_width=4) idx.add(vectors) # np.ndarray of shape (n, dim), float32 scores, indices = idx.search(queries, k=10) idx.swap_remove(5) # O(1); the previously-last vector moves into slot 5 idx.write(\"index.tv\") # .tv format loaded = TurboQuantIndex.load(\"index.tv\") ``` `dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors: ```python idx = TurboQuantIndex(bit_width=4) # dim inferred on first add idx.add(vectors) # locks dim to vectors.shape[1] ``` Before the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results. Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged. (On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs. TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only. On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 13892,
+            "byte_end": 15222,
+            "text": "Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs. TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only. On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Use [`IdMapIndex`](#idmapindex) if external references have to stay stable across deletes. Search masks are external references too — see [A mask is invalidated by any mutation](#a-mask-is-invalidated-by-any-mutation-not-just-a-length-changing-one).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 5975,
+            "byte_end": 6228,
+            "text": "Use [`IdMapIndex`](#idmapindex) if external references have to stay stable across deletes. Search masks are external references too — see [A mask is invalidated by any mutation](#a-mask-is-invalidated-by-any-mutation-not-just-a-length-changing-one)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "A mask names slots, and [`swap_remove`](#swap_remove-semantics) renumbers slots — so **any** mutation invalidates a mask, including one that leaves `len(idx)` unchanged. Rebuild the mask after every mutation.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 16153,
+            "byte_end": 16365,
+            "text": "A mask names slots, and [`swap_remove`](#swap_remove-semantics) renumbers slots — so **any** mutation invalidates a mask, including one that leaves `len(idx)` unchanged. Rebuild the mask after every mutation."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "- **Online ingest.** Add vectors, they're indexed — no train step, no parameter tuning, no rebuilds as the corpus grows. - **Fast SIMD search.** Hand-written kernels — NEON SDOT/SMMLA on ARM, AVX-512 VNNI and `vpermb` on x86, with AVX2 and scalar fallbacks — beat FAISS IndexPQFastScan in every measured config, averaging 3.4× at 4-bit and 23% at 2-bit across the eight cells of each width, on both architectures. - **Incremental saves.** `sync(path)` persists just what changed since the last sync — one fsync per call, crash-safe at any byte, and a removal or a small append costs milliseconds however large the index. `write`/`load` stay for whole-file snapshots. - **Filter at search time.** Pass an id allowlist (or a slot bitmask) to `search()` and the kernel honours it directly. You always get up to `k` results from the allowed set — no over-fetching, no recall hit on selective filters. - **Pure local.** No managed service, no data leaving your machine or VPC. Pair with any open-source embedding model for a fully air-gapped RAG stack.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1164,
+            "byte_end": 2228,
+            "text": "- **Online ingest.** Add vectors, they're indexed — no train step, no parameter tuning, no rebuilds as the corpus grows. - **Fast SIMD search.** Hand-written kernels — NEON SDOT/SMMLA on ARM, AVX-512 VNNI and `vpermb` on x86, with AVX2 and scalar fallbacks — beat FAISS IndexPQFastScan in every measured config, averaging 3.4× at 4-bit and 23% at 2-bit across the eight cells of each width, on both architectures. - **Incremental saves.** `sync(path)` persists just what changed since the last sync — one fsync per call, crash-safe at any byte, and a removal or a small append costs milliseconds however large the index. `write`/`load` stay for whole-file snapshots. - **Filter at search time.** Pass an id allowlist (or a slot bitmask) to `search()` and the kernel honours it directly. You always get up to `k` results from the allowed set — no over-fetching, no recall hit on selective filters. - **Pure local.** No managed service, no data leaving your machine or VPC. Pair with any open-source embedding model for a fully air-gapped RAG stack."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "The output length is `min(k, n_allowed)`, where `n_allowed` counts *distinct* allowed vectors — when fewer vectors are allowed than `k` you get exactly that many results rather than padded fallbacks.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 4440,
+            "byte_end": 4643,
+            "text": "The output length is `min(k, n_allowed)`, where `n_allowed` counts *distinct* allowed vectors — when fewer vectors are allowed than `k` you get exactly that many results rather than padded fallbacks."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "**Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput. The Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 21206,
+            "byte_end": 21835,
+            "text": "**Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput. The Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself."
+          }
+        ]
+      }
+    ],
+    "bnd_96607dd0a6": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: `TurboQuantIndex`] ```python from turbovec import TurboQuantIndex idx = TurboQuantIndex(dim=1536, bit_width=4) idx.add(vectors) # np.ndarray of shape (n, dim), float32 scores, indices = idx.search(queries, k=10) idx.swap_remove(5) # O(1); the previously-last vector moves into slot 5 idx.write(\"index.tv\") # .tv format loaded = TurboQuantIndex.load(\"index.tv\") ``` `dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors: ```python idx = TurboQuantIndex(bit_width=4) # dim inferred on first add idx.add(vectors) # locks dim to vectors.shape[1] ``` Before the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results. Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged. (On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "preserve domain / workload scope boundary"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 620,
+            "byte_end": 642,
+            "text": "## `TurboQuantIndex`"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 863,
+            "byte_end": 1286,
+            "text": "```python from turbovec import TurboQuantIndex idx = TurboQuantIndex(dim=1536, bit_width=4) idx.add(vectors) # np.ndarray of shape (n, dim), float32 scores, indices = idx.search(queries, k=10) idx.swap_remove(5) # O(1); the previously-last vector moves into slot 5 idx.write(\"index.tv\") # .tv format loaded = TurboQuantIndex.load(\"index.tv\") ```"
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 1288,
+            "byte_end": 1393,
+            "text": "`dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1395,
+            "byte_end": 1656,
+            "text": "```python idx = TurboQuantIndex(bit_width=4) # dim inferred on first add idx.add(vectors) # locks dim to vectors.shape[1] ``` Before the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1802,
+            "text": "Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1802,
+            "byte_end": 2054,
+            "text": "(On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: Save & Load] Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs. TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only. On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 13874,
+            "byte_end": 13890,
+            "text": "## Save & Load"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13892,
+            "byte_end": 13964,
+            "text": "Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13964,
+            "byte_end": 14747,
+            "text": "TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 14747,
+            "byte_end": 15222,
+            "text": "On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: Versioning and limits] What that validation does **not** give you is integrity checking of the payload. Neither format checksums its stored codes, and the value-level checks only reject values that leave the valid range — a flipped mantissa bit in a scale is still a finite positive float, and a flipped code byte is indistinguishable from a legitimate one. Damage arriving from outside the writer (a failing disk, a truncated copy, a bad transfer) therefore loads clean and changes search results silently. Measured by flipping every one of the 32,912 bits of a 4114-byte `.tv` file in turn and loading each result: **1460 flips (4%) are rejected and 31,452 (96%) load and return a different index.** By section, rejections are 144 of 144 header bits, 988 of 992 codebook bits, 169 of 3072 scale bits, 159 of 4128 calibration-trailer bits, and **0 of 24,576 code bits**. The scale and trailer figures are the value-level checks doing exactly what they claim and no more: a flip that drives a float non-finite, negative, or out of support is caught, and every mantissa flip is not. The codes carry no validation of any kind, which is why that column is zero and why it is also the largest section.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 28205,
+            "byte_end": 28232,
+            "text": "### Versioning and limits"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 28948,
+            "byte_end": 29029,
+            "text": "What that validation does **not** give you is integrity checking of the payload."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 29029,
+            "byte_end": 29285,
+            "text": "Neither format checksums its stored codes, and the value-level checks only reject values that leave the valid range — a flipped mantissa bit in a scale is still a finite positive float, and a flipped code byte is indistinguishable from a legitimate one."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 29285,
+            "byte_end": 29436,
+            "text": "Damage arriving from outside the writer (a failing disk, a truncated copy, a bad transfer) therefore loads clean and changes search results silently."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 29438,
+            "byte_end": 29802,
+            "text": "Measured by flipping every one of the 32,912 bits of a 4114-byte `.tv` file in turn and loading each result: **1460 flips (4%) are rejected and 31,452 (96%) load and return a different index.** By section, rejections are 144 of 144 header bits, 988 of 992 codebook bits, 169 of 3072 scale bits, 159 of 4128 calibration-trailer bits, and **0 of 24,576 code bits**."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 29802,
+            "byte_end": 30129,
+            "text": "The scale and trailer figures are the value-level checks doing exactly what they claim and no more: a flip that drives a float non-finite, negative, or out of support is caught, and every mantissa flip is not. The codes carry no validation of any kind, which is why that column is zero and why it is also the largest section."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: A mask is invalidated by any mutation, not just a length-changing one] A mask names slots, and [`swap_remove`](#swap_remove-semantics) renumbers slots — so **any** mutation invalidates a mask, including one that leaves `len(idx)` unchanged. Rebuild the mask after every mutation.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 16076,
+            "byte_end": 16151,
+            "text": "### A mask is invalidated by any mutation, not just a length-changing one"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 16153,
+            "byte_end": 16365,
+            "text": "A mask names slots, and [`swap_remove`](#swap_remove-semantics) renumbers slots — so **any** mutation invalidates a mask, including one that leaves `len(idx)` unchanged. Rebuild the mask after every mutation."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before] - **Online ingest.** Add vectors, they're indexed — no train step, no parameter tuning, no rebuilds as the corpus grows. - **Fast SIMD search.** Hand-written kernels — NEON SDOT/SMMLA on ARM, AVX-512 VNNI and `vpermb` on x86, with AVX2 and scalar fallbacks — beat FAISS IndexPQFastScan in every measured config, averaging 3.4× at 4-bit and 23% at 2-bit across the eight cells of each width, on both architectures. - **Incremental saves.** `sync(path)` persists just what changed since the last sync — one fsync per call, crash-safe at any byte, and a removal or a small append costs milliseconds however large the index. `write`/`load` stay for whole-file snapshots. - **Filter at search time.** Pass an id allowlist (or a slot bitmask) to `search()` and the kernel honours it directly. You always get up to `k` results from the allowed set — no over-fetching, no recall hit on selective filters. - **Pure local.** No managed service, no data leaving your machine or VPC. Pair with any open-source embedding model for a fully air-gapped RAG stack.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1164,
+            "byte_end": 1587,
+            "text": "- **Online ingest.** Add vectors, they're indexed — no train step, no parameter tuning, no rebuilds as the corpus grows. - **Fast SIMD search.** Hand-written kernels — NEON SDOT/SMMLA on ARM, AVX-512 VNNI and `vpermb` on x86, with AVX2 and scalar fallbacks — beat FAISS IndexPQFastScan in every measured config, averaging 3.4× at 4-bit and 23% at 2-bit across the eight cells of each width, on both architectures."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1587,
+            "byte_end": 1796,
+            "text": "- **Incremental saves.** `sync(path)` persists just what changed since the last sync — one fsync per call, crash-safe at any byte, and a removal or a small append costs milliseconds however large the index."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1796,
+            "byte_end": 2228,
+            "text": "`write`/`load` stay for whole-file snapshots. - **Filter at search time.** Pass an id allowlist (or a slot bitmask) to `search()` and the kernel honours it directly. You always get up to `k` results from the allowed set — no over-fetching, no recall hit on selective filters. - **Pure local.** No managed service, no data leaving your machine or VPC. Pair with any open-source embedding model for a fully air-gapped RAG stack."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: Incremental saves — `sync()`] `write(path)` rewrites the whole file. `sync(path)` writes only what changed since the last sync to the same path, in a second container format (`.tv` / `.tvim` magic `TV7\\0`) built for repeated small commits: ```python idx.sync(\"index.tv\") # first sync to a fresh path: writes the whole container idx.add(more_vectors) idx.swap_remove(3) idx.sync(\"index.tv\") # writes the delta and commits reloaded = TurboQuantIndex.load(\"index.tv\") # load() recognises both formats ``` A loaded index stays bound to the path it came from, so it keeps syncing forward incrementally rather than rewriting.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 25181,
+            "byte_end": 25217,
+            "text": "### Incremental saves — `sync()`"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 25219,
+            "byte_end": 25258,
+            "text": "`write(path)` rewrites the whole file."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 25258,
+            "byte_end": 25430,
+            "text": "`sync(path)` writes only what changed since the last sync to the same path, in a second container format (`.tv` / `.tvim` magic `TV7\\0`) built for repeated small commits:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 25432,
+            "byte_end": 25832,
+            "text": "```python idx.sync(\"index.tv\") # first sync to a fresh path: writes the whole container idx.add(more_vectors) idx.swap_remove(3) idx.sync(\"index.tv\") # writes the delta and commits reloaded = TurboQuantIndex.load(\"index.tv\") # load() recognises both formats ``` A loaded index stays bound to the path it came from, so it keeps syncing forward incrementally rather than rewriting."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: How it works] **Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput. The Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 17833,
+            "byte_end": 17850,
+            "text": "## How it works"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 21206,
+            "byte_end": 21835,
+            "text": "**Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput. The Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: Python] ```python import numpy as np from turbovec import IdMapIndex index = IdMapIndex(dim=1536, bit_width=4) index.add_with_ids(vectors, np.array([1001, 1002, 1003], dtype=np.uint64)) scores, ids = index.search(query, k=10) # ids are your uint64 external ids index.remove(1002) # O(1) by id index.write(\"my_index.tvim\") loaded = IdMapIndex.load(\"my_index.tvim\") index.sync(\"my_index.tvim\") # durable incremental save, ids included ```",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2320,
+            "byte_end": 2331,
+            "text": "## Python"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2978,
+            "byte_end": 3454,
+            "text": "```python import numpy as np from turbovec import IdMapIndex index = IdMapIndex(dim=1536, bit_width=4) index.add_with_ids(vectors, np.array([1001, 1002, 1003], dtype=np.uint64)) scores, ids = index.search(query, k=10) # ids are your uint64 external ids index.remove(1002) # O(1) by id index.write(\"my_index.tvim\") loaded = IdMapIndex.load(\"my_index.tvim\") index.sync(\"my_index.tvim\") # durable incremental save, ids included ```"
+          }
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "reg_32f1d3a10557b2": {
+      "side": "before",
+      "heading": "",
+      "text": "---\r\n"
+    },
+    "reg_62008f2b031c4e": {
+      "side": "before",
+      "heading": "How it works",
+      "text": "**Search.** Instead of decompressing every database vector, we rotate the query once into the same domain and score directly against the codebook values. The scoring kernel uses SIMD intrinsics (NEON on ARM; AVX-512BW on modern x86, falling back to AVX2, then to a scalar path on pre-AVX2 CPUs) with nibble-split lookup tables for maximum throughput.\r\n\r\nThe Lloyd-Max codebook achieves distortion within a factor of 2.7x of the information-theoretic lower bound (Shannon's distortion-rate limit); the length-renormalization step removes the residual bias the Lloyd-Max codebook introduces on the inner-product estimator itself.\r\n"
+    },
+    "reg_88aa9744671d65": {
+      "side": "before",
+      "heading": "Running benchmarks",
+      "text": "Each benchmark is a self-contained script in `benchmarks/suite/`. Run any one individually:\r\n"
+    },
+    "reg_ada99704de0012": {
+      "side": "after",
+      "heading": "API Reference / `TurboQuantIndex`",
+      "text": "```python\r\nfrom turbovec import TurboQuantIndex\r\n\r\nidx = TurboQuantIndex(dim=1536, bit_width=4)\r\nidx.add(vectors)                        # np.ndarray of shape (n, dim), float32\r\nscores, indices = idx.search(queries, k=10)\r\n\r\nidx.swap_remove(5)                      # O(1); the previously-last vector moves into slot 5\r\n\r\nidx.write(\"index.tv\")                   # .tv format\r\nloaded = TurboQuantIndex.load(\"index.tv\")\r\n```\r\n\r\n`dim` is optional. Omit it to let the index pick up the dimensionality from the first batch of vectors:\r\n\r\n```python\r\nidx = TurboQuantIndex(bit_width=4)      # dim inferred on first add\r\nidx.add(vectors)                         # locks dim to vectors.shape[1]\r\n```\r\n\r\nBefore the first add, `idx.dim` is `None`, `len(idx)` is `0`, and `search()` returns empty results. Adding a zero-row batch is a no-op: `dim` is still checked against the batch, but a lazy index stays lazy and its serialized bytes are unchanged. (On the Rust API, `dim_opt()` is the equivalent of `idx.dim` and returns `Option<usize>`; `dim()` is deprecated — it returns `usize` with `0` for a lazy index, which is unsafe to do arithmetic with, so use `dim_opt()` on any path that can see one.)\r\n"
+    },
+    "reg_f45480d8d5bfdf": {
+      "side": "before",
+      "heading": "Save & Load",
+      "text": "Same corpus as the search cells: 100K OpenAI vectors, median of 5 runs. TurboQuant serializes to a single `.tv` file with an fsync + atomic rename; FAISS is `write_index` / `read_index` on the precision-matched `IndexPQFastScan` (sub-quantizer count matched to TurboQuant's bit rate, as in the search cells). **Save (warm)** is a write after a search has run, so the blocked layout cache is populated. **Load → first search** opens a fresh index and times the first query — separating bare deserialization (the page cache is warm throughout, so this is layout work, not cold-storage I/O) from the first-query cost. **Round-trip** chains the checkpoint/resume cycle an embedding store actually pays — mutate 1K vectors → save → reopen → serve the first query; FAISS has no measured equivalent for this path, so it is shown for TurboQuant only. On the smaller payloads the round-trip can come in *below* the isolated post-mutation (\"dirty\") write: the two are timed in separate suite steps, and at small file sizes the standalone `fsync` in the dirty-write step dominates and inflates it — a measurement artifact of the harness, not a repack win in the combined path. Single-threaded cells pin `RAYON_NUM_THREADS=1`. Scripts: [`benchmarks/suite/`](https://github.com/RyanCodrai/turbovec/tree/main/benchmarks/suite/).\r\n"
+    },
+    "reg_fa5084ff1d92fc": {
+      "side": "after",
+      "heading": "API Reference / Filtering / A mask is invalidated by any mutation, not just a length-changing one",
+      "text": "---\r\n"
+    }
+  }
+}

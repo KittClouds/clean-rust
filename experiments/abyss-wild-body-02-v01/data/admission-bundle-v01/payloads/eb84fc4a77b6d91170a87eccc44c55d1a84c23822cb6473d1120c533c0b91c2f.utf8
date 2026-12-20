@@ -1,0 +1,34 @@
+{
+  "content_sha256": "6425c76d4ade201db1b5db37dd566e7e45e6a32222d75f2bcda067756cbeda84",
+  "created_ms": 1796941589029,
+  "evidence_sha256": null,
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:orbital-greenfield-02-closing-audit-20261210",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "campaign": "orbital-greenfield-02",
+    "clippy_clean": true,
+    "execution_disposition": "PASS_WITH_MIXED_AND_NEGATIVE_FINDINGS",
+    "git_commit": "04f51a55",
+    "kernel_tests_passed": "5/5",
+    "models": [
+      "gemma300_q4",
+      "jina_v5_nano_q4f16"
+    ],
+    "predecessor_commit": "a836a83c",
+    "written_by": "worker-default",
+    "written_ms": 1796941589029
+  },
+  "source_uri": null,
+  "summary": "Closing precision audit on orbital-greenfield-02 (commit 04f51a55, DEV only). 1) Stream A cold-scan audit: solver-only precomputed-ab greedy (1.52/1.59ms) turns into 23.62/23.00ms under cold F32 directional scans (3.1x slower than exhaustive FP32 7.33/7.45ms), whereas cold TQ4-backed greedy (polygon_greedy_tq4_cold_empirical) runs in 2.00/1.87ms (0.9875/0.9917 R@10, 45.5/43.8 refined, 3.65x-3.98x faster than exhaustive FP32). 2) Stream C two-band (lambda_par, lambda_perp)=(2.0..2.5, 0.4..0.5) lifts unexcluded Gemma full_hit1 from 0.025->0.713 (eval_entity), 0.063->0.813 (eval_campaign), 0.000->0.475 (eval_final_reserved), vs (1.0,0.0) wrong_entity=0.88-0.91. 3) Stream D ast_sibling+v3 discrete filtering cuts H0-SCALE fan-out 3.8x-4.7x (22.6->6.0 Gemma, 26.2->5.6 Jina), keeping 0.6250 Jina R@10 and lifting Gemma MRR 0.572->0.6045.",
+  "superseded_by": null,
+  "tags": [
+    "orbital-greenfield-02",
+    "closing-audit",
+    "proposed-evidence",
+    "dev-only"
+  ],
+  "title": "ORBITAL Greenfield II Closing Audit (Cold Scan vs Precomputed, Two-Band Lambda, ast_sibling)",
+  "updated_ms": 1796941589029
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "genesis.graph-parity-followup/1",
+  "run_id": "genesis-standalone-ge02-parity-expansion-r02",
+  "recorded_utc": "2026-12-04T01:58:58Z",
+  "status": "succeeded",
+  "follow_up_to": "research:run:genesis-standalone:20261204-ge01-ge02-ge04-r01:a001",
+  "fixture": {
+    "path": "C:\\phoenix-data\\phoenix-library-shell-integrated-20261203-r05\\graph-authority-v2\\generations\\0000000000000007-r1-rr2-g2-3b481353738b15c8-a1-n2-entity-v2.pgg2",
+    "sha256": "7a20f66d38de186dd37a9a2e210428189d71e2cbf207069d9495ec8b9a3d6b6b",
+    "generation_hash": "b36c5c8c4d393a9b3302961f9366a51f0916ef2646d977b77916d47af999dde5",
+    "node_mapping_sha256": "82290f09a2bcbfe868102f2876153266861c75f4166ca18ff899c1d2d16d32a0",
+    "review_authority_blake3": "f5ea5fd17ee96822e203e7575021a1e12377e7430f534b8b76c084db29e09dce",
+    "bytes": 642880,
+    "nodes": 6689,
+    "structural_edges": 3790
+  },
+  "representations": [
+    "canonical global edge-list scan",
+    "transient CSR",
+    "bound immutable mmap CSR sidecar"
+  ],
+  "traversal_parity": {
+    "compared_fields": [
+      "status",
+      "edges_examined",
+      "product_states_discovered",
+      "ordered_visit_digest"
+    ],
+    "multi_start_distinct_source_nodes": 947,
+    "initial_automaton_states": 4,
+    "multi_start_count": 3788,
+    "cases": [
+      { "edge_budget": 1, "edges_examined": 1, "states_discovered": 3789, "status": "Incomplete(EdgeBudget)", "parity": "exact" },
+      { "edge_budget": 37, "edges_examined": 37, "states_discovered": 3825, "status": "Incomplete(EdgeBudget)", "parity": "exact" },
+      { "edge_budget": 379, "edges_examined": 379, "states_discovered": 4167, "status": "Incomplete(EdgeBudget)", "parity": "exact" },
+      { "edge_budget": 1895, "edges_examined": 1895, "states_discovered": 5391, "status": "Incomplete(EdgeBudget)", "parity": "exact" },
+      { "edge_budget": 7580, "edges_examined": 7580, "states_discovered": 9528, "status": "Incomplete(EdgeBudget)", "parity": "exact" },
+      { "edge_budget": 15000, "edges_examined": 15000, "states_discovered": 15135, "status": "Incomplete(EdgeBudget)", "parity": "exact" }
+    ],
+    "multi_start_full": {
+      "edge_budget": 20000,
+      "edges_examined": 15160,
+      "states_discovered": 15164,
+      "status": "Exhausted",
+      "parity": "exact"
+    },
+    "single_root_full": {
+      "edges_examined": 3790,
+      "states_discovered": 3791,
+      "status": "Exhausted",
+      "parity": "exact"
+    },
+    "frontier_cutoff": {
+      "edges_examined": 5,
+      "states_discovered": 4,
+      "status": "Incomplete(FrontierBudget)",
+      "parity": "exact"
+    }
+  },
+  "independent_structural_page_decode": {
+    "status": "exact_edge_list_agreement",
+    "method": "manual fixed-offset little-endian decode of the raw StructuralEdges page; independently checks whole-file SHA-256, fixed header fields, page descriptor, payload bounds, record width, and payload BLAKE3; compares sorted decoded edges to the Phoenix typed-page decoder",
+    "structural_page_blake3": "c6c92ae77c24a21b801d21f7a5c038caaa0b721a25bdd67e2ca312c8a2844522",
+    "unit_tests": 2,
+    "scope_limit": "Independent implementation of one page against the same frozen v2 wire contract; not an independent source of truth, full 28-page validation, or semantic correctness evaluation."
+  },
+  "release_measurement": {
+    "method": "5 warmups, 75 alternating rounds, median full single-root traversal",
+    "global_scan_us": 6281,
+    "transient_csr_us": 1344,
+    "mmap_sidecar_us": 1631,
+    "interpretation": "One fixture and one run; directional only."
+  },
+  "verification": {
+    "workspace_tests_passed": 95,
+    "workspace_tests_failed": 0,
+    "frozen_source_modules_byte_identical": "13/13",
+    "w1h_idxp1_checked": 7120,
+    "w1h_idxp1_mismatches": 0,
+    "w1e_idxp1_checked": 7120,
+    "w1e_idxp1_mismatches": 0,
+    "scoped_clippy_warnings_denied": "passed"
+  },
+  "retention": {
+    "class": "metadata_only",
+    "pgg2_payload_retained_or_uploaded": false,
+    "generated_sidecar_retained": false,
+    "sidecar_bytes": 183040,
+    "sidecar_sha256": "c6cfaee957f4a29179b9d4c3f577d85ee83889ddbb0c1c3ae67daf0011fe23e3"
+  },
+  "boundaries": [
+    "No production path was changed or promoted.",
+    "Global scan and CSR share the validated edge set; representation parity is not independent validation of the Phoenix decoder.",
+    "The new raw decoder cross-check covers only StructuralEdges and shares the published v2 format contract.",
+    "No semantic truth, completeness, or authority claim is made."
+  ]
+}

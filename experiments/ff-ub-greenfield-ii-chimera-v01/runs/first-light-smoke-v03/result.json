@@ -1,0 +1,189 @@
+{
+  "format": "CHIMERA_FIRST_LIGHT_V01",
+  "status": "NO_ADMITTED_GRAPH_TOPOLOGY",
+  "classification": "synthetic engineering smoke; extractor diagnostic only",
+  "qualification": "HOLD",
+  "query": "Which organization employs Alice?",
+  "identity": {
+    "gliner_model": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+    "device": "cpu",
+    "model_artifacts": {
+      "gliner": {
+        "config": {
+          "path": "D:\\phoenix-models\\gliner2.5-small-v1-source\\config.json",
+          "bytes": 4104,
+          "sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97"
+        },
+        "weights": {
+          "path": "D:\\phoenix-models\\gliner2.5-small-v1-source\\model.safetensors",
+          "bytes": 295567700,
+          "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+        }
+      },
+      "qwen": {
+        "config": {
+          "path": "D:\\phoenix-models\\chimera\\qwen-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3\\config.json",
+          "bytes": 727,
+          "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9"
+        },
+        "weights": {
+          "path": "D:\\phoenix-models\\chimera\\qwen-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3\\model.safetensors",
+          "bytes": 1191586416,
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+        },
+        "tokenizer": {
+          "path": "D:\\phoenix-models\\chimera\\qwen-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3\\tokenizer.json",
+          "bytes": 11423705,
+          "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+        }
+      },
+      "greasoner": {
+        "config": {
+          "path": "D:\\phoenix-models\\chimera\\greasoner-a3a4ed2c62281e1c3e0551bd42f2072d9204674f\\config.json",
+          "bytes": 1294,
+          "sha256": "75d14b97d6a077ebc17b09a21170a3ad9272251db59f7ac8cc853165efb2efd5"
+        },
+        "weights": {
+          "path": "D:\\phoenix-models\\chimera\\greasoner-a3a4ed2c62281e1c3e0551bd42f2072d9204674f\\model.pth",
+          "bytes": 138583777,
+          "sha256": "2f2a1a2d2f5725133428941b785f3898255666b06041b58420f75e60599d387d"
+        }
+      }
+    }
+  },
+  "jointie_document_outputs": [
+    {
+      "source_id": "synthetic-doc-001",
+      "revision": "synthetic-fixture-v01",
+      "text": "Alice works for Acme. Acme is located in Paris.",
+      "result": {
+        "entities": [
+          {
+            "id": "e1",
+            "type": "person",
+            "text": "Alice",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.9995377477380142
+          },
+          {
+            "id": "e2",
+            "type": "organization",
+            "text": "Acme",
+            "start": 16,
+            "end": 20,
+            "confidence": 0.9995446843119457
+          },
+          {
+            "id": "e3",
+            "type": "organization",
+            "text": "Acme",
+            "start": 22,
+            "end": 26,
+            "confidence": 0.9997972967676932
+          },
+          {
+            "id": "e4",
+            "type": "location",
+            "text": "Paris",
+            "start": 41,
+            "end": 46,
+            "confidence": 0.9981686415353636
+          }
+        ],
+        "relations": [],
+        "feasible": true
+      }
+    }
+  ],
+  "query_entities": [
+    {
+      "label": "person",
+      "text": "Alice",
+      "confidence": 0.9677509069442749,
+      "start": 27,
+      "end": 32
+    }
+  ],
+  "graph_candidates": {
+    "nodes": [
+      {
+        "canonical_id": "e:2d72592cae92814141e6f7314fd84b610529e0f331dd2107f0fe1eadfdd46d68",
+        "name": "Alice",
+        "entity_type": "person",
+        "description": null,
+        "embedding_text": "name: Alice\ntype: person",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 0,
+          "end": 5
+        },
+        "joint_entity_id": "e1",
+        "joint_score": 0.9995377477380142
+      },
+      {
+        "canonical_id": "e:941fce5e186d4ad6e707b441217e686d9bfed7c91e545fc6dd848d2ad7d9aaef",
+        "name": "Paris",
+        "entity_type": "location",
+        "description": null,
+        "embedding_text": "name: Paris\ntype: location",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 41,
+          "end": 46
+        },
+        "joint_entity_id": "e4",
+        "joint_score": 0.9981686415353636
+      },
+      {
+        "canonical_id": "e:b582fe992987809d317efdb4f5e87c667c173b2b75c8b287207bf7eec61c94e8",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 22,
+          "end": 26
+        },
+        "joint_entity_id": "e3",
+        "joint_score": 0.9997972967676932
+      },
+      {
+        "canonical_id": "e:e236e04c3604e545865aefc22e47b8b7c7e72038f6fb97704ca74333f2299900",
+        "name": "Acme",
+        "entity_type": "organization",
+        "description": null,
+        "embedding_text": "name: Acme\ntype: organization",
+        "source": {
+          "source_id": "synthetic-doc-001",
+          "revision": "synthetic-fixture-v01"
+        },
+        "span_bytes": {
+          "start": 16,
+          "end": 20
+        },
+        "joint_entity_id": "e2",
+        "joint_score": 0.9995446843119457
+      }
+    ],
+    "relations": [],
+    "edges": [],
+    "claims": []
+  },
+  "jointie_stage_receipt": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\first-light-smoke-v03\\result.jointie-stage.json",
+  "qwen_loaded": false,
+  "greasoner_loaded": false,
+  "reason": "no nodes or no admitted relation predicates were available for graph reasoning",
+  "claims_are_truth": false,
+  "scores_are_calibrated": false
+}

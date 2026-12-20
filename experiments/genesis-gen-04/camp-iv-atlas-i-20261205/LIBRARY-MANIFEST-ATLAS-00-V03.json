@@ -1,0 +1,41 @@
+{
+  "campaign": "genesis-camp-iv-atlas-i",
+  "run_slug": "atlas-00-supervisor-v2-requal-v03-20261206",
+  "title": "ATLAS-00 V03: supervisor v2 defect repairs, 25/25 synthetic requalification, source-tree manifest; NOT PASSED; 100K bridge not admitted",
+  "summary": "Run status 'succeeded' records completed evidence capture only; the ATLAS-00 STAGE RESULT IS NOT PASSED and the 100K bridge is NOT admitted. Supervisor v2 repairs three v1 defects: nested or overlapping accounting roots (refused or deduplicated), write-then-delete between samples (separate monotonic job write counter, optional per-invocation limit; retained output remains a sampled safeguard), and crash without a ledger entry (start receipt before launch, reconciliation of orphans charged as upper bounds, lock file). Synthetic requalification 25/25: the original twelve controls plus targeted controls T11-T17; two harness corrections were made and disclosed in the status note. Deterministic ATLAS-TREE-V1 source manifest computed from bytes (64 files); the new digest identifies the current ATLAS source and is not evidence for historical constants 5040e206 and b7011582, which remain unresolved. Not done: independent review of v2 (pending, not performed), external-identity and channel-boundary exactness tests, CV0/CV3 runs under v2, independent logical reference comparison, host reconfirmation. Synthetic evidence only; NOT a scientific result. Proposed authority only; metadata-only retention; AI-only review.",
+  "status": "succeeded",
+  "source_sha256": {
+    "supervisor_v2": "0dea96db97f50272491b4ef04049623916157b105912c5ef50edb39ef582692f",
+    "supervisor_v1_archive": "a863270a34f22fd2c57552fcb0d8ef631c05c9006ba84468fff4e399adcaa9aa",
+    "qualification_harness_v2": "46ee13abdddcf8df3d6422e6466a74476f058398f5986c6114e720d1af6cb592",
+    "synthetic_child": "9ead8f405d516f0d8ae774fd67edfe7187209fbed1e95990c90f27d780fd2419",
+    "source_manifest_script": "bca2a85aef33ae4e0cc54fc9aaa3c104cc14756399890d457abecbd4d96f2cc1",
+    "atlas_source_tree_digest_atlas_tree_v1": "a5a746be55bd7fe17d65db380483b115b6d4ca24c18bbd268ddb600d79cd6e34"
+  },
+  "config_sha256": {
+    "status_v03": "febdb6989f91630e99b4ce628231605752a3e697c2f82c9f6101d007df64f1a5"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code under owner directive MONOLITH-IV-ATLAS-I-V01 (ATLAS-00 V03, partial)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["MONOLITH", "Camp IV", "ATLAS-I", "ATLAS-00", "V03", "supervisor-v2", "instrument", "not-passed", "partial", "proposed-evidence", "metadata-only"],
+  "artifacts": [
+    {"path": "scripts/atlas_supervisor.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "ATLAS-I supervisor v2 (not independently reviewed)"},
+    {"path": "scripts/archive/atlas_supervisor_v1.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "ATLAS-I supervisor v1 (preserved, superseded)"},
+    {"path": "qualification/qualify_atlas_supervisor_v2.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "ATLAS-00 V03 synthetic supervisor qualification harness"},
+    {"path": "qualification/synthetic_child.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "Synthetic child used by supervisor qualification"},
+    {"path": "receipts/ATLAS-00-SUPERVISOR-QUALIFICATION-V02.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Supervisor v2 qualification receipt, 25/25 synthetic"},
+    {"path": "scripts/atlas_source_manifest.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "ATLAS-TREE-V1 source manifest builder"},
+    {"path": "receipts/ATLAS-SOURCE-TREE-MANIFEST-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "ATLAS source tree manifest (64 files, digest a5a746be)"},
+    {"path": "receipts/ATLAS-SOURCE-TREE-PREDECESSOR-COMPARE-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Per-file predecessor comparison (historical 5040e206 and b7011582 unresolved)"},
+    {"path": "ATLAS-00-STATUS-V03.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "ATLAS-00 status V03: NOT PASSED; bridge not admitted"}
+  ]
+}

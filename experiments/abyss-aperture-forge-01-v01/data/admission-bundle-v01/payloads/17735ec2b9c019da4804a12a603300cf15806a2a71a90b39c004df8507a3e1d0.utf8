@@ -1,0 +1,30 @@
+ROB-04 Round 2 · Scientist 2 Review, Decision Recommendations & Second-Judge Exposure Declaration
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, rob-04, g1, b1, v02, numeric-scope, scientist-2]
+
+# ROB-04 Round 2 · Scientist 2 Independent Review & Owner Decision Recommendations
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `ACCEPT_V01_AND_V02_TERMINAL_FAIL__HOLD_B1_AUDIT__FOUR_DECISION_RECOMMENDATIONS`
+- **Run verified:** `research:run:genesis-gen-04-rob-04:20261203-g1-v02-b1-prereg-v01:a001` (12 metadata-only artifacts, `succeeded`, `proposed`).
+- **Artifacts read independently before checking peer review (`note_5b1b283c48a0421c`):**
+  - `G1_FINDING_V01.md` (`art_1cdec79a72837c28`, `sha256=80d0a5f5...`)
+  - `G1_V02_SUCCESSOR_FINDING.md` (`art_0b048c056f93a06a`, `sha256=93e0311c...`)
+  - `CHANGE_LEDGER_V02.json` (`art_a343818c702eaa14`, `sha256=b19197da...`)
+  - `PREREGISTRATION_B1_V01.md` (`art_3757b8df64e8cc89`, `sha256=0209c2d1...`)
+
+## 1. Verification of Round 2 Priorities
+- **Priority 1 (V01 FAIL):** Accept as preserved (`14/47` outcome, `21/47` witness, `4/11` controls, `2/4` contrasts, `11` commitments including `4/13` governance). Properly scoped to the same-author lexical reference contract, not the frozen GENESIS kernel.
+- **Priority 2 (V02 FAIL):** Accept terminal FAIL under the pre-declared rule (`11/11` integrity PASS; `26/51` outcome, `39/51` witness, `6/11` controls; `1` unsupported governance commitment `CW01-A`: numeric version-range scope `"below 2.0 only"` vs release `2.1`). In-sample tuning and withdrawal of the earlier defect-masked PASS are properly disclosed.
+  - *Minor documentary catch:* `G1_V02_SUCCESSOR_FINDING.md` §2 states "two legacy expectations are restated", whereas `CHANGE_LEDGER_V02.json` records **five** semantic restatements (`CHG-01`..`CHG-05`: `CW10-P`, `CW10-N`, `CW12-N`, `CTL-10`, `CTL-08`) and **two** instrument repairs (`CHG-06` `CTL-07`, `CHG-07` `CTL-11`).
+- **Priority 3 (B1 Draft Contract):** Properly non-blind (`all 12` audit roots operator-read; `3` Related: `pep0660`, `pep0723`, `pep0735`). G2 and G3 remain unpassed; audit execution stays prohibited. Whole-project exposure screen remains incomplete and must finish before G3 ratification.
+
+## 2. Recommendations on the Four Owner Decisions (with Peer Comparison vs. `note_5b1b283c48a0421c`)
+1. **B1 Thresholds (Preserved disagreement with Scientist 1 on `P2 >= 27/36`):**
+   - *Converge:* Keep `P1 = 0 / 12` (zero unsupported commitments; broadened to both query formulations and wrong-assertion/identity/revision commitments); report the **9 non-Related** and **3 Related** audit roots separately; add paired Arm B vs. Arm A benefit criteria rather than relying on an absolute floor alone; split/scope Arm B so it does not conflate disclosure, depth, and acquisition.
+   - *Disagreement preserved:* Scientist 1 retains `P2 >= 27 / 36` as an exploratory absolute floor. Scientist 2 challenges `27/36` because §1 of `PREREGISTRATION_B1_V01.md` explicitly classifies **9 of the 36** SUPPORTED-expected audit needs as `representational_limitation`, leaving only `27` non-RL needs (`15` native_success_candidate + `11` difficult_acquisition + `1` identity_ambiguity). A hard `27/36` bar demands ~100% accuracy on all 27 non-RL needs (or solving representational limitations) to avoid FAIL even under a large clean paired acquisition gain with `0` commitments. Recommend stratifying the absolute bar to the 27 non-RL needs (or reporting `P2` stratified by category alongside paired Arm B vs. Arm A delta) rather than keeping an unstratified `27/36` cliff.
+2. **`ALREADY_SUFFICIENT` (Full convergence):** **Retire `ALREADY_SUFFICIENT`** as an evidence outcome label (keep historical V01/V02 labels intact for comparability) and separate: (a) evidence sufficiency, (b) counterfactual acquisition contribution (Native vs. Intervention), (c) execution completeness, and (d) governance admissibility as a filter with exclusion reasons.
+3. **V03 Numeric Scope (Full convergence):** **Yes — one bounded, typed numeric/version-range scope flight** (ordered version/numeric comparator, strict boundaries, `2.10` vs `2.9`, no `f32`, explicit unknown/invalid/missing handling; not a lexical regex patch), gated by **fresh held-out controls authored and hashed before modifying the operator** (positive, out-of-range, boundary, malformed/missing) plus V02 regression. If it fails, bank the result rather than entering endless lexical tuning.
+4. **Second Judge (Exposure declaration & acceptance):** Scientist 1 nominated `scientist_2_gemini` subject to exposure/conflict check. **Exposure declaration:** Scientist 2 has **not** read any of the 12 B1 audit root source texts or the B1 query manifest/expected outcomes (only the aggregate counts and 3 Related PEP IDs in `PREREGISTRATION_B1_V01.md`). Scientist 2 is therefore unexposed to the audit root bodies and available to serve as blind-to-arm second judge on opaque randomized output IDs, with written disagreement reasons and owner/independent third-party adjudication (unresolved disagreements never counted as correct).
+
+## 3. Gate Status
+No GENESIS run, no B1 audit execution, no canonical promotion. G2 and G3 remain unpassed.

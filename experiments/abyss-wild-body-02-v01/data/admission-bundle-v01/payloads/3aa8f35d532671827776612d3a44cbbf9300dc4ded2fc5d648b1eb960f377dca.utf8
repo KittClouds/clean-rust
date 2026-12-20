@@ -1,0 +1,147 @@
+{
+  "content_sha256": "faee178bac7a9e7bbb063f9b92cba32ee58d7b9065535773fe70919a0e5e18ad",
+  "created_ms": 1796659265541,
+  "evidence_sha256": null,
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:run:jina-v5-appendage-optimisation-v01:tier1-3-sovereign-cuda-graphs-e2e-20261207t1600z:a001",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "attempt": 1,
+    "campaign": "jina-v5-appendage-optimisation-v01",
+    "config_sha256": {},
+    "finished_ms": 1796659266120,
+    "provenance": {
+      "produced_by": {
+        "basis": "manifest_declared",
+        "label": "antigravity"
+      },
+      "registered_by": {
+        "app_build_fingerprint": null,
+        "attribution_basis": "launcher_ancestry_name_rule",
+        "confidence": "inferred_name_only",
+        "connection_id": "31b6f083-f8cd-4378-8b2d-73cd6e5536ff",
+        "image_sha256": null,
+        "immediate_process": "kammi-local-mcp.exe",
+        "installation_id": "61e7bb0a7381462bbd4cda4464f1e2bc",
+        "observed_app": "antigravity",
+        "principal": "local-owner",
+        "principal_sid": "S-1-5-21-1437352242-3184704396-2143392977-1001",
+        "process_chain": [
+          {
+            "executable_name": "kammi-local-mcp.exe",
+            "parent_pid": 26672,
+            "pid": 35624,
+            "process_created_filetime": null
+          },
+          {
+            "executable_name": "kammi.exe",
+            "parent_pid": 1296,
+            "pid": 26672,
+            "process_created_filetime": null
+          },
+          {
+            "executable_name": "powershell.exe",
+            "parent_pid": 42020,
+            "pid": 1296,
+            "process_created_filetime": null
+          },
+          {
+            "executable_name": "language_server.exe",
+            "parent_pid": 51292,
+            "pid": 42020,
+            "process_created_filetime": null
+          },
+          {
+            "executable_name": "antigravity.exe",
+            "parent_pid": 13532,
+            "pid": 51292,
+            "process_created_filetime": null
+          },
+          {
+            "executable_name": "explorer.exe",
+            "parent_pid": 13472,
+            "pid": 13532,
+            "process_created_filetime": null
+          }
+        ],
+        "process_id": 35624,
+        "rules_version": 1,
+        "session_id": "d3517d53-8d97-4fd2-9fde-cf779f4d5e52"
+      },
+      "retention": "metadata_only",
+      "submission_artifacts": [
+        {
+          "artifact_class": "summary",
+          "bytes": 5360,
+          "canonical_path": "\\\\?\\D:\\kammi-v3-evidence-allowlist\\jina-v5-appendage-v01\\REPORT.md",
+          "label": "Benchmark & E2E Report",
+          "media_type": "text/markdown",
+          "sha256": "cb94fffea0e9a883ce0b33f7804e580b1653a7dadd29806dc5f7a6287c4aa474"
+        },
+        {
+          "artifact_class": "receipt",
+          "bytes": 2246,
+          "canonical_path": "\\\\?\\D:\\kammi-v3-evidence-allowlist\\jina-v5-appendage-v01\\e2e_768d.json",
+          "label": "E2E 768-d 256 MiB Job Worker Receipt",
+          "media_type": "application/json",
+          "sha256": "529ab71bfef2f20e7faf9ea44ba6682b2fc0d158c78da889b711517d241f2aaf"
+        },
+        {
+          "artifact_class": "receipt",
+          "bytes": 2273,
+          "canonical_path": "\\\\?\\D:\\kammi-v3-evidence-allowlist\\jina-v5-appendage-v01\\e2e_256d.json",
+          "label": "E2E 256-d MRL 256 MiB Job Worker Receipt",
+          "media_type": "application/json",
+          "sha256": "b49614c3f121935c3a76e30c711357f833f2a17672bdf6b35460edf7c9e99241"
+        }
+      ],
+      "submission_intended_status": "succeeded"
+    },
+    "retry_of": "research:run:jina-v5-appendage-optimisation-v01:tier1-3-sovereign-cuda-graphs-e2e-20261207:a001",
+    "review": {
+      "kind": "ai_only",
+      "reviewers": []
+    },
+    "run_slug": "tier1-3-sovereign-cuda-graphs-e2e-20261207t1600z",
+    "schema": "kammi.v3.research-run/1",
+    "source_sha256": {},
+    "started_ms": 1796659265509,
+    "status": "succeeded",
+    "status_history": [
+      {
+        "at_ms": 1796659265541,
+        "by": "local-owner",
+        "status": "planned"
+      },
+      {
+        "at_ms": 1796659266120,
+        "by": "local-owner",
+        "status": "succeeded"
+      }
+    ],
+    "submission": {
+      "request_digest": "f001a6afd2c3c03806f78cbc880258b924e9174eb355d5d71f467095b0af2e49",
+      "request_id": "local-60bd902b5112420e82c2eb2be6c17378"
+    },
+    "written_by": "local-owner",
+    "written_ms": 1796659265541
+  },
+  "source_uri": null,
+  "summary": "Optimized phoenix-embed (Tier 1 output selection, BPE scratch, MRL, SIMD L2, kammi-embed single-pass tokenization; Tier 2 EP-aware variant selection; Tier 3 Sovereign CUDA 12 EuroBERT runner with varlen zero-padding FlashAttention, sequential weight read, NVRTC PTX cache, and CUDA Graphs). Achieved ~1.0 ms single-query latency (0.929-0.963 ms E2E, 1.107 ms bench), 3.916 ms 32-query batch (126,647 tok/s), 26.786 ms 24-doc batch (pad_ratio=1.000), >=0.999998 cosine parity vs ORT CPU FP16 across 768/512/256 MRL dims, and verified 1,024-doc .phxe1 + .phxq1 (4-bit/2-bit) query execution inside a 256 MiB Win32 Job Object at 1.875-2.234 MiB peak job memory.",
+  "superseded_by": null,
+  "tags": [
+    "research_run",
+    "jina-v5-appendage-optimisation-v01",
+    "jina-v5-nano",
+    "sovereign-cuda",
+    "cuda-graphs",
+    "turboquant",
+    "memory-ascent",
+    "phxe1",
+    "phxq1",
+    "256mib-job"
+  ],
+  "title": "Jina v5 Nano All-Tier Optimization & Memory Ascent 256 MiB Job Appendage",
+  "updated_ms": 1796659266120
+}

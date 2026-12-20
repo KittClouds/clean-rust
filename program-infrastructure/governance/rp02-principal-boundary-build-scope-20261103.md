@@ -1,0 +1,27 @@
+# RP02 v2 isolated implementation and build scope
+
+**November 3, 2026 · Requested scope `RP02_V2_SYNTHETIC_SOURCE_AND_BUILD_V1`**
+
+Decision requested from Chief for the source and build work below. Current disposition is `STOP_PENDING_EXACT_AUTHORIZATION_AND_PRINCIPAL_BINDING`. The accepted [v2 contract](rp02-principal-boundary-contract-v2-20261103.md) has SHA-256 `4859b45568dc9eb373d3297e33ff1553d2062b90411cfddd32d80b2b6e932b3e`. The accepted [intake](rp02-principal-boundary-synthetic-intake-20261103.md) has SHA-256 `fd00f4c27d2869f214d85127f1acb76f39818696de25a96e459fe4cb50e7d024`.
+
+## Source and build boundaries
+
+| Binding | Requested scope |
+|---|---|
+| Owner | Chief owns RP02 engineering, Windows isolation and security qualification. Fabrique owns separately authorized scientific work outside RP02 restricted access. |
+| Baseline | Git commit `5954cb8604af44b94ac88e2e59035679e22ee4b4`, limited to `program-infrastructure/kammi-ledger-rs/Cargo.toml`, `Cargo.lock` and tracked `crates/` at that commit. Preflight enumerated 110 paths. The crates subtree is `131ff72c8ef3e9effbe4bc13c85784642e43d168`. Export the exact tracked bytes and bind path membership and SHA-256 before editing. |
+| Source destination | Create-only `C:\code land\clean-rust\program-infrastructure\kammi-ledger-rs\engineering\rp02-principal-boundary-synth-20261103`. Place the copied Library workspace, broker, client and synthetic harness here. |
+| Build destination | Create-only `D:\codex-runs\rp02-principal-boundary-synth-20261103-target`. Keep the Cargo cache and build logs under separate slots within this root. Use `x86_64-pc-windows-msvc` and the observed Rust/Cargo 1.96.0 toolchain. Bind the exact compiler, linker, SDK, native inputs and invocation before build. |
+| Dependency staging | Pin `rustls = 0.23.46` with a reviewed crypto provider and TLS 1.3 only. The local cache tops out at 0.23.42, which falls in the affected range of the TLS 1.3 handshake advisory. Stage the patched candidate and only missing packages in its reviewed locked dependency graph from the official registry, with registry checksums verified and archives retained. Stop on a missing or unapproved input. Compile offline from the resulting lock and verified cache. [Rustls advisory](https://github.com/rustls/rustls/security/advisories/GHSA-2mjx-qc3c-rqvc) · [Rustls 0.23.46 release](https://github.com/rustls/rustls/releases/tag/v/0.23.46) |
+| Build operations | Source edits, dependency resolution and staging within the above paths, compile and link the isolated candidate, and compile test targets without running them. Include dependency build scripts in the reviewed closure and bound build access to the staged inputs. Preserve build refusals and diagnostics. |
+
+The source and target destinations were absent during preflight. The grant under consideration covers source and build work only. Host accounts, services, security policy, live Library custody, test execution, and access to restricted material require distinct authority. Actual deployment SIDs, ACLs, runtime observations and audit grants are later bindings.
+
+## Required outputs
+
+1. **Library authority changes.** Add commit, read admission and ordered revocation to the isolated writer, including durable replay and independent verification. Validate live authority before returning any prior receipt. Bind actor, broker delegation, grant, fence and exact resource to each decision. Preserve the original publication event after revocation. Reuse the existing guarded append path where it preserves these semantics.
+2. **Broker and client.** Implement the two v2 IPC operations, pinned TLS handshake, Windows caller binding, private staging, verified placement and immutable read snapshots. Use only synthetic fixture inputs and nonproduction key formats. Prepare service and account configuration as a reviewable deployment manifest for the later authorized provisioning phase.
+3. **Build closure.** Return the baseline and final source inventories, lock and package checksums, toolchain and native inputs, compiler and linker arguments, build log and executable hashes. The proposed deployment manifest binds installed paths, service and worker identity slots, pipe and Library endpoint, trust-key custody, fixture inventory, resource ceilings and expected outputs. Record which runtime identities require a later live observation. An unbound dependency or mismatched byte identity stops the build.
+4. **Audit harness.** Supply the six v2 gates as runnable cases with synthetic fixtures, positive controls, expected outcomes and bounded receipts. In particular, force both orderings of revocation and fence changes against publication and read admission. Include expired and revoked identical replay, changed replay and unchanged historical event checks. Probe mixed caller identities across fragments and reused connections, and exact-path reads and substitution throughout publication. Bind the worker, broker and restricted helper separately for their network assertions. Preserve `10107` as `PROBE_UNAVAILABLE`. Compile the harness under this scope. Its execution requires a separate grant bound to the actual deployment.
+
+Return one build and readiness disposition against this scope. Chief can then review the resulting closure and decide whether to authorize provisioning. RP02 remains paused, with historical collection, semantic comparison and E4-01 closed.

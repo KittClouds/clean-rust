@@ -1,0 +1,23 @@
+{
+  "schema": "kestrel.ia05.oracle-intervention-lock.v1",
+  "status": "FROZEN_BEFORE_ORACLE_PREDICTION_GENERATION",
+  "freeze_date": "2026-12-03",
+  "execution_contract_sha256": "9553675694d40c3d7457ff364e6e6e89dc738eddc1ae253815a3652e4951e6f2",
+  "implementation": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/IA05/src/generate_d1_d3.py",
+    "sha256": "be0342e3a259bf6deee2b850f5e1bf92d57a6d79aba0b2de4d053ae8a3150554"
+  },
+  "population": {"documents_per_seed": 640, "distinct_source_roots": 160, "seeds": [101, 202, 303]},
+  "method": {
+    "systems": "Use P2 checkpoint for D1-D3; IA04 V2 downstream parameters are byte-identical to matched P2 and its only additional module is the bypassed mention boundary verifier. Verify shared weights before generation for every seed.",
+    "D1": "All gold mention boundaries; entity type, mention kind, mention identity and coreference remain learned. Existence decision and entity cap are bypassed.",
+    "D2": "All gold mention boundaries/types; mention kind, mention identity and coreference remain learned. Existence decision and entity cap are bypassed.",
+    "D3": "Gold mention inventory and types; gold resolved-entity partition and explicit unresolved status. Unresolved candidate sets are recomputed from learned pair logits; no gold predicate, relation/event role, attribute, attribution or evidence is used.",
+    "D3U": "Same as D3, with gold unresolved candidate sets supplied as a separate identity-addressing intervention.",
+    "record_decoder": "Original frozen decode_records implementation; only upstream mentions/nodes differ by rung.",
+    "scoring": "Not performed during generation. Commit and hash every rung/seed prediction before loading semantic record targets for metric scoring."
+  },
+  "target_fields_allowed": ["mentions.span", "mentions.entity_type (D2/D3/D3U)", "mentions.entity_cluster_id (D3/D3U)", "entity_clusters (D3/D3U)", "unresolved_references.candidate_cluster_ids (D3U)"],
+  "target_fields_forbidden_as_model_input": ["semantic_records", "predicate labels", "role labels", "record attributes", "attribution labels", "evidence labels"],
+  "resource_boundary": {"encoder_forwards": 0, "optimizer_updates": 0, "backbone_updates": 0}
+}

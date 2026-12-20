@@ -1,0 +1,22 @@
+{
+  "schema": "kestrel.ii02.scoring-attempt-receipt.v1",
+  "attempt": "II02-ROLE-VIEW-SCORING-ATTEMPT-V01",
+  "status": "FAILED_IN_SCORER_IMPLEMENTATION",
+  "date": "2026-12-03",
+  "contract_path": "experiments/kestrel-phase-ii-binding-traverse-v01/II02/II02-RECORD-CONDITIONED-VIEWS-CONTRACT-V01.json",
+  "contract_sha256": "9f6a42fad9008969fb36ca1879344efb45449d3a03e173cbd0a8365af9b59812",
+  "scoring_script_path": "experiments/kestrel-phase-ii-binding-traverse-v01/II02/src/score_record_conditioned_views_v01.py",
+  "scoring_script_sha256": "5c5850b28fa53af43977da2d7dab4706cad743cc598f9059f3f6c3a545ebdf0a",
+  "prediction_manifest_path": "D:/kestrel-heavy/kestrel-phase-ii-binding-traverse-v01/runs/II02/role_views/attempt-001/II02-ROLE-VIEW-PREDICTION-MANIFEST.json",
+  "prediction_manifest_sha256": "1f36679629cb5bb251fabf5e9f9548071b1dbc5bcec88c8e9b936528b6f492e4",
+  "failure": {
+    "stage": "role accuracy aggregation after the first document metric and record match were computed in memory",
+    "exception": "AttributeError: 'function' object has no attribute 'participant_sig'",
+    "cause": "The role-counter helper referenced the scorer-loader function instead of the imported scorer module.",
+    "score_output_written": false,
+    "prediction_outputs_modified": false
+  },
+  "label_exposure": "DEV target records were opened only after prediction manifest validation and were read by the scoring process; no complete score artifact was committed. This remains developmentally exposed evaluation, not independent qualification.",
+  "scientific_predictions_preserved": true,
+  "repair_scope": "Version the scorer implementation and scoring contract only; keep predictions, candidate views, metric definitions and population unchanged."
+}

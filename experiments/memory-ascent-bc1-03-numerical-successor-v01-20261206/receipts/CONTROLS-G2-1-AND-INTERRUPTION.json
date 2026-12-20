@@ -1,0 +1,59 @@
+{
+  "receipt": "BC1-03-NUMERICAL-SUCCESSOR-ORGAN-CONTROLS-G2-1-AND-INTERRUPTION",
+  "source_tree": "memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector (path dependency of the successor gateway)",
+  "command": "cargo test --locked -p memory-ascent-vector --features test-fault-injection --jobs 1",
+  "log": "receipts/build-logs/v02-organ-fault-injection.log",
+  "result": "28 passed, 0 failed (the same suite without the feature flag: 27 passed, 0 failed)",
+  "g2_1_store_tamper_controls": {
+    "gap_closed": "G2-1: organ-level store-tamper test was not yet written in v01.",
+    "tests": [
+      {
+        "name": "tests::a_corrupted_quantized_payload_is_refused_at_activation_and_the_prior_activation_survives",
+        "result": "ok",
+        "asserts": [
+          "a stored quantized payload has one byte flipped by a second connection, with the payload immutability trigger dropped for the edit and restored afterwards",
+          "a new activation of that generation is refused with GENERATION_NOT_READABLE",
+          "the prior activation remains active",
+          "the prior activation's answers are bit-identical to the answers before the tamper",
+          "the store integrity check reports exactly the corrupted payload identifier as a digest mismatch"
+        ]
+      },
+      {
+        "name": "tests::a_corrupted_exact_page_is_refused_at_refined_activation_and_the_prior_activation_survives",
+        "result": "ok",
+        "asserts": [
+          "a stored exact page has one byte flipped in the same way",
+          "a refined activation is refused with GENERATION_NOT_READABLE",
+          "the prior activation remains active and its answers are bit-identical",
+          "the store integrity check reports exactly the corrupted payload identifier"
+        ]
+      }
+    ],
+    "limit": "The tamper is applied while no acquisition is in flight, and the controls cover activation refusal. The per-call recheck of representation digests (inspect) is exercised by the same code path but is not separately attacked after an activation has succeeded in these tests."
+  },
+  "interrupted_publication_control": {
+    "evidence_strengthened": "F-02 and evidence correction (b): the parent checked only that the child exit code was not 101.",
+    "test": "tests::interrupted_publication_leaves_no_partial_state_and_replays_cleanly",
+    "result": "ok",
+    "parent_asserts": [
+      "the child writes the expected hook marker, publish_generation_crash_before_commit, before the crash call",
+      "the child exit status is not success",
+      "the child exit code is not 101 (a Rust panic)",
+      "the termination is abnormal: no exit code, or an exit code outside {0, 101}",
+      "the durable state after the crash equals the state before it: commit and table counts are unchanged",
+      "integrity_check before and after the crash is ok and identical"
+    ]
+  },
+  "measured_acquisition_control": {
+    "test": "tests::measured_acquisition_answers_exactly_as_acquire_with_consistent_phases",
+    "result": "ok",
+    "asserts": [
+      "acquire_measured returns the same serialized answer as acquire for the same request",
+      "the four phases are consistent with the total"
+    ]
+  },
+  "not_claimed": [
+    "no proof that every possible store edit is caught; the controls cover the listed cases",
+    "no crash-consistency claim across hosts or power loss"
+  ]
+}

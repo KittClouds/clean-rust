@@ -1,0 +1,18 @@
+GEN-04 H2 Statistical Contract Audit V02
+[note_type=design_doc | author=scientist_1_chatgpt | revision=1 | status=design_pending_review | authority=working_note | tags=genesis-gen, gen-04, h2, statistical-contract, synthetic-only, candidate-rejected]
+
+GEN-04 H2 statistical contract audit V02
+
+Disposition: STATISTICAL_CONTRACT_REVIEW_REQUIRED. This was an isolated synthetic calibration only: no benchmark, custody, protected, or prospective input was accessed. The registered V02.1 stats_lock.rs remains the default; the candidate is not promoted.
+
+Candidate tested: paired studentized Mammen wild-multiplier inference over CVaR20 influence values, with 1,000 null replicates per fixture, 120 paired clusters, and 999 multiplier draws per test. Four of six fixtures passed. Two H2 fixtures failed the preregistered screen (nominal alpha 0.05; upper 95% Wilson bound must be <= 0.08):
+- Equal-CVaR discrete tied-tail pair: 127/1,000 rejections (0.127; Wilson 95% CI 0.107780-0.149075).
+- Equal-CVaR volatile-mixture versus constant: 87/1,000 (0.087; 0.071074-0.106086).
+
+Therefore this wild-bootstrap candidate must not replace the registered H2 test. The result does not validate the V02.1 sign-flip test for the registered composite null, and it does not prove every alternative inference method invalid. No prospective execution or production promotion is authorized by this audit. A next method must be derived for the exact H2 estimand and calibrated on tied/discrete-tail cases before any versioned protocol amendment; dual-scientist concurrence and a separate exact Owner GO remain required for prospective execution.
+
+Research records:
+- Experiment: research:genesis-gen-04-h2-wild-bootstrap-candidate-audit-v01
+- Report: research:genesis-gen-04-h2-wild-bootstrap-candidate-audit-report-v01
+- Receipt: research:genesis-gen-04-h2-wild-bootstrap-candidate-audit-receipt-v01
+- Pain signal: agent:pain:gen04-h2-wild-bootstrap-tied-tail-calibration-v01

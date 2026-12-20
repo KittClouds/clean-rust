@@ -1,0 +1,195 @@
+{
+ "receipt": "ROB04_RG01_CENSUS_READINESS_V02",
+ "date": "2026-12-03",
+ "status": "PREPARATION COMPLETE FOR INSTRUMENTS AND PACKETS. Census execution HOLD. Zero census queries executed. Pass A, B and C not run.",
+ "supersedes": "ROB04_RG01_CENSUS_READINESS_V01 (preflight only)",
+ "reference": {
+  "reference_id": "ROB04-NATIVE-W1H32-R0-RG01",
+  "rebuilt_gen_golden_sha256": "13a09b2219417d2ef1dc976611ad47cca831f51cd98f9c32b6a306aecac33647",
+  "golden_recheck_2026_12_03": {
+   "checked": 7120,
+   "mismatches": 0
+  },
+  "parent_source_manifest": {
+   "pre_build": "match 42/42",
+   "post_census_build": "match 42/42",
+   "pre_and_final_identical": true
+  }
+ },
+ "v02_packet": {
+  "scope": "development partition only; 12 roots; 48 needs; 96 formulations",
+  "segmentation": "fixed QPS-token windows 256/256, zero overlap, remainder retained",
+  "windows_total": 430,
+  "token_checks": {
+   "tokens_checked": 109039,
+   "mirror_matches_tokenize_qps_exact": true
+  },
+  "coverage_contiguous": true,
+  "reconstruction_exact": true,
+  "max_token_bytes": 67,
+  "windows_exceeding_32768_byte_budget": 0,
+  "per_root": [
+   {
+    "root_id": "arxiv-2309.00267",
+    "source_tokens": 16640,
+    "windows": 65,
+    "remainder_tokens": 256,
+    "bytes_min": 1268,
+    "bytes_max": 1913
+   },
+   {
+    "root_id": "arxiv-2310.11511",
+    "source_tokens": 33743,
+    "windows": 132,
+    "remainder_tokens": 207,
+    "bytes_min": 1074,
+    "bytes_max": 1932
+   },
+   {
+    "root_id": "arxiv-2401.04088",
+    "source_tokens": 5630,
+    "windows": 22,
+    "remainder_tokens": 254,
+    "bytes_min": 1165,
+    "bytes_max": 1825
+   },
+   {
+    "root_id": "go-memory-model",
+    "source_tokens": 4069,
+    "windows": 16,
+    "remainder_tokens": 229,
+    "bytes_min": 1361,
+    "bytes_max": 1683
+   },
+   {
+    "root_id": "nodejs-event-loop",
+    "source_tokens": 3478,
+    "windows": 14,
+    "remainder_tokens": 150,
+    "bytes_min": 1027,
+    "bytes_max": 3011
+   },
+   {
+    "root_id": "pep0582",
+    "source_tokens": 2537,
+    "windows": 10,
+    "remainder_tokens": 233,
+    "bytes_min": 1484,
+    "bytes_max": 1774
+   },
+   {
+    "root_id": "pep0665",
+    "source_tokens": 5962,
+    "windows": 24,
+    "remainder_tokens": 74,
+    "bytes_min": 453,
+    "bytes_max": 2494
+   },
+   {
+    "root_id": "pep0751",
+    "source_tokens": 9254,
+    "windows": 37,
+    "remainder_tokens": 38,
+    "bytes_min": 237,
+    "bytes_max": 2514
+   },
+   {
+    "root_id": "rfc4648",
+    "source_tokens": 4802,
+    "windows": 19,
+    "remainder_tokens": 194,
+    "bytes_min": 1129,
+    "bytes_max": 2162
+   },
+   {
+    "root_id": "rfc7519",
+    "source_tokens": 8647,
+    "windows": 34,
+    "remainder_tokens": 199,
+    "bytes_min": 1343,
+    "bytes_max": 2422
+   },
+   {
+    "root_id": "rfc8259",
+    "source_tokens": 3600,
+    "windows": 15,
+    "remainder_tokens": 16,
+    "bytes_min": 105,
+    "bytes_max": 2479
+   },
+   {
+    "root_id": "sqlite-atomiccommit",
+    "source_tokens": 10677,
+    "windows": 42,
+    "remainder_tokens": 181,
+    "bytes_min": 1035,
+    "bytes_max": 1601
+   }
+  ],
+  "evidence": {
+   "quotes": 39,
+   "located": 39,
+   "single_window": 36,
+   "multi_window_recorded": 3
+  },
+  "identities": {
+   "census_runtime_dev_v02_sha256": "7c8b870a44f16ea0eb92cb56d2d4ef479480cf20c764d94d64a5d4169a44b58d",
+   "census_evaluator_dev_v02_sha256": "c43d65243fcf9037990519c4d94e5c4cf1bd1bd2d7e742251bc0445f3a07bcd9",
+   "packet_manifest_dev_v02_sha256": "5a1abf7bf6add4671c0145bec72dea4ce9ec46275ec164c1d0b5d7e4bf913bd2"
+  },
+  "v01_preserved_unchanged": {
+   "runtime_matches_v01_record": true,
+   "evaluator_matches_v01_record": true
+  },
+  "obligations_vs_v01": "0 field differences across 48 needs",
+  "audit_material": "not read or written"
+ },
+ "native_configuration": {
+  "status": "BOUND to existing API (no blocker)",
+  "bindings": "build_v3(passages, true, V3Config::v3_ab()); AcqV01Config::gen_acq_v02(); ExactLimit(150); menu_depth 24; DeliveryBudget{items 24, bytes 32768, tokens Some(1500)}; structural depth 24; IDX-R0 NestedIdx",
+  "raw_query_token_refusal_32": "engine boundary (QueryTooLarge); not a parameter; bound by existing behaviour; not exercised (no queries run)",
+  "not_used": "FrozenProfile::Gen-only arm (rejected as native reference)"
+ },
+ "executables": {
+  "census_w1h32_preflight_sha256": "7394ee3f547102a3ca2b0641e38e00c1129906b30bb1ee17fe741a5e30bccd1f",
+  "census_packet_v02_sha256": "b004bb01733cc9254a1a094364bd842a30f3df3924dab93ffdf4e39273baa421",
+  "census_run_sha256": "e08af4d61aef274091a3c5c49e53505259dafd3b00d80323145add19494c2ba9",
+  "build": "cargo build --release --offline --locked; rustc/cargo 1.96.0"
+ },
+ "lockfile": {
+  "census_Cargo_lock_sha256": "0666e2a116b7b8b6d7e554ad76c5410d02b1f7e172dc6ef1d96e7cb2a9e6326c",
+  "parent_Cargo_lock_unchanged": true
+ },
+ "instrumentation": {
+  "counting_allocator": "WRITTEN in census_run.rs; constant overhead in all passes; overhead not separately measurable (disclosed)",
+  "monotonic_timers": "WRITTEN (Instant per query, per build, per pass)",
+  "stage_observation_runner": "WRITTEN (Pass C only)",
+  "memory": "private/resident UNAVAILABLE",
+  "instrumentation_source_sha256": "035d2c865bba386450b0186453ea76cd960bce4fc58b490b3c76ad7da61de015",
+  "stage_runner_sha256": "035d2c865bba386450b0186453ea76cd960bce4fc58b490b3c76ad7da61de015",
+  "parity_contract_sha256": "7fdf86d6a0d629bc6b526508cd6d1f860831502aba4193acacddc3e3e4872fbc",
+  "not_executed": true
+ },
+ "evaluator": {
+  "contract_sha256": "b2fb64446a1b7e9de7f9b50d639c9a5ae7d7a28d17b2b6cb71c0ff2698c037b1",
+  "status": "PREPARED, NOT FROZEN FOR INDEPENDENT ASSESSMENT",
+  "independence": "NOT SATISFIED. No independent developmental assessor. Operator authors not admissible. Second judge not operational.",
+  "obligation_definitions_q1_q2": "to be cited from ADJUDICATION_PROTOCOL_V01 before stage-7 scoring (not verified here)"
+ },
+ "remaining_execution_blockers": [
+  "Independent developmental evaluator not identified (Phase I independence unsatisfied); stage-7 scoring cannot run",
+  "Obligation definitions q1 and q2 to be cited before scoring",
+  "Census runner has never been exercised (zero queries by authorisation); first execution is its first test",
+  "Allocator overhead not separately measurable; private/resident memory unavailable",
+  "Second judge owner files and checks still missing (separate B1 track)",
+  "Separate owner authorisation required before any Pass A, B or C"
+ ],
+ "not_claimed": [
+  "G1, G2 or G3 status",
+  "any census result",
+  "B1 audit",
+  "V04",
+  "protected evaluation",
+  "canonical or production change"
+ ]
+}

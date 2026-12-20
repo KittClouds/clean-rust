@@ -1,0 +1,98 @@
+{
+  "schema": "genesis.gen_v3_math.lock/v1",
+  "campaign": "GEN Engineering Flight 02 / GEN-V3-MATH-00 / The Three Laws of Computational Retrieval",
+  "authorization": "OWNER:GO (supplied in session); Scientist 1 final specification incorporating Scientist 2 review",
+  "recorded_utc_date": "2026-11-30",
+  "status": "LOCKED_BEFORE_COMPARATIVE_MEASUREMENT",
+  "exposure": "NEON S01 authorized as previously exposed developmental material; Gate 4 untouched (no excerpt read, no questions, no execution)",
+  "preservation_evidence": {
+    "golden_outputs": "results/GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json recorded before V3 code; 7,120 per-query digests (GEN, v01, v01.1, v02, v02+META x S01/V02/G-E/UNOBS) verified 0 mismatches after integration",
+    "historical_parity": "7,200/7,200"
+  },
+  "arms": {
+    "GEN-ACQ v02": "native (unchanged): v02 pool = all Tier-1 up to K_A + Tier-2 backfill bounded by max(0, min(10,K_target)-K1); coherence over the whole pool; tier-first rank key; original delivery",
+    "V3-0": {
+      "admission": "tiered (tier, L*C^2)",
+      "K_R": 10,
+      "delivery": "original"
+    },
+    "V3-A": {
+      "admission": "continuous gamma=0.25",
+      "K_R": 10,
+      "delivery": "original"
+    },
+    "V3-B": {
+      "admission": "tiered",
+      "K_R": 24,
+      "delivery": "original"
+    },
+    "V3-AB": {
+      "admission": "continuous gamma=0.25",
+      "K_R": 24,
+      "delivery": "original"
+    },
+    "V3-AB-Ratio": {
+      "admission": "continuous",
+      "K_R": 24,
+      "delivery": "ratio: keep rank1 iff S_hat>=0.08; stop at first S_hat(d_i)/S_hat(d_1)<0.35; invalid/zero denominator -> empty"
+    },
+    "V3-ABC": {
+      "admission": "continuous",
+      "K_R": 24,
+      "delivery": "greedy marginal utility a=0.60 b=0.40 c=0.25 eta=0.10 tau_stop=0.12"
+    },
+    "references": [
+      "SQLite FTS5",
+      "Canonical QPS V2.01",
+      "GEN (frozen)"
+    ]
+  },
+  "common_lexical_machinery": "GEN-ACQ v02: VisibleOnly coverage, whole-identifier transport (COMPOUND_V02), M04.2b symmetric inflection, identifier protections, separate U_OOV",
+  "eligibility_contract": "common eligible inventory = {C_vis >= 0.20} UNION {0 < C_vis < 0.20 AND min_g df(e*_g)/N <= 0.25 AND C_vis >= 0.08}; rarity not imposed on Tier-1; provenance tier kept; zero-visible / zero-evidence -> no candidates; no Tier-2 slot bound inside the inventory",
+  "capacities": {
+    "K_A": "historical pool cap of the instrument (S01 ExactLimit(150); GEN-00/04 LegacyForMenuDepth(primary_depth) keyed on raw token count)",
+    "K_R": "10 or 24 (candidates entering positional coherence incl. M05.2)",
+    "K_D": "menu depth and item/byte/token budgets of the instrument"
+  },
+  "bounded_scores": {
+    "lexical": "B(q) = (k1+1) * sum_{g in V} max(max_{non-additive e} q_e IDF(e), sum_{additive e} q_e IDF(e)); IDF(e)=ln(1+(N-df_e+0.5)/(df_e+0.5)) with the channel df used at build; posting impact = IDF*(k1+1)*wtf/(k1+wtf)*damp with wtf/(k1+wtf)<1 and damp<=1 (direct_runtime::build_postings)",
+    "full": "S_max(q) = B(q) * (1 + w_prox + w_ord*max(1, M05.2 bonus, 0.5) + w_phr + w_seg) * max(1, stale factor); admission factor (C^p or gamma+(1-gamma)C^2) <= 1; coherence term f_cov*(...) per direct_runtime::search_into_impl positional loop; M06 soft/stale factors <= 1; hard filters remove",
+    "tolerance": "raw ratios checked before clamping; violation if non-finite, < 0 or > 1 + 1e-5",
+    "interpretation": "bounded mathematical scores, not calibrated probabilities"
+  },
+  "law_iii": {
+    "coverage": "F(A)=sum_{g in V} w_g max_{d in A} q*_g(d)/sum w_g, w_g = VisibleOnly weights; F(empty)=0",
+    "redundancy": "max over selected s of weighted Jaccard of matched-group sets (w_g weights); 0 for empty set or zero-weight union",
+    "cost": "(text+attachment bytes)/byte_budget, averaged with tokens/token_budget only when a token budget exists",
+    "feasibility": "text+attachment must fit remaining bytes and tokens; infeasible skipped; selection reserves text+attachment so the packer cannot silently drop it",
+    "ties": "utility, then S_hat, then lower external id",
+    "stop": "max feasible utility < tau_stop, no feasible candidate, item budget, or menu exhausted; no replenishment",
+    "packing": "unchanged pack_direct_into over the selected set"
+  },
+  "excluded": [
+    "neural inference",
+    "external retrieval",
+    "character n-grams",
+    "LLM augmentation",
+    "fitted probability models",
+    "EVT/GPD"
+  ],
+  "source_sha256_at_lock": {
+    "src/v3_math.rs": "98f80d8278d062d0abd09613eb8957fcbb2668e934853ed59e403c2a2b06715c",
+    "src/acq_v01.rs": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+    "src/direct_runtime.rs": "5f3d04cf8941d4e1368b0cf3a690b432e213d2f80dace0987fb25b87527e26fd",
+    "src/engine.rs": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "src/pack_eval.rs": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "src/pipeline.rs": "580a453ebdb6ce21fa01f598783447bf6635ee0ffb34ef4b58c86b93559cc405",
+    "src/telemetry.rs": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1",
+    "src/lib.rs": "c4bf616c5e1e500f02154344d4b047b8278484ebf84882cb10c509be7b1e600c",
+    "src/profile.rs": "79b980ff165396d0c3beef02617f588b917ba200135fcb8b74bae7b78d39892a",
+    "src/bin/gen_acq_v01_bench.rs": "3145e4b74701b3578e9ccff609f95abe30adb20a6bfdc27cea516e5dad57dc33",
+    "src/bin/gen_golden.rs": "51a87cd5ea8ed9388b4fb1e8c45a3be577fd9aee8b21843cd05fa18664707290",
+    "tests/v3_math_gates.rs": "af412b7efd4280e11bb827f427092ddde6b8d39bb93915413db5b7c96f7a57a8",
+    "tests/acq_v01_gates.rs": "f4acf28385df831d16d02875a3a7843ac04653d10a2f98deb359f7fd532692e2",
+    "tests/historical_parity.rs": "bf113befb7a33aa26cb6955b575982714c1b055213635914ed7b35ea8461cdfe",
+    "results/GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json": "cc9613ee9ab3143bb39fc6c17d3c0d40bd2ad8170cd0fcb7ef779562719c4e8f",
+    "Cargo.toml": "377d21d43bceb80a47d4b22dee512b6a4bd6e5a465abeb8e34df454b17ede3b2"
+  }
+}

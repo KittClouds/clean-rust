@@ -1,0 +1,19 @@
+{
+  "schema": "phoenix.library-shell-parity.attempt/v1",
+  "attempt": "r03",
+  "status": "failed",
+  "source_commit": "d15fecef36341866f75f70b76340ec0c68391741",
+  "binary_sha256": "55652898c9e33ac8365bfbe8976ac5d87a739e2ee6dc1fd54c537261567f6a70",
+  "passed": [
+    "strict full scene reopen",
+    "live QPS in Phoenix",
+    "Library Research Graph and Story Atlas switch",
+    "one or more nonzero unmuted Windows audio samples during Quicksave",
+    "graph glow on changing Quicksave passages",
+    "paused forward seek"
+  ],
+  "failure": "Selecting a recorded voice on a short note after seeking past its length in another note failed with unknown segment.",
+  "cause": "Voice handoff reused the previous note passage number from stale presentation status.",
+  "correction": "Bind the handoff to saved document ID, revision, content hash and plan mode.",
+  "retention": "metadata_only"
+}

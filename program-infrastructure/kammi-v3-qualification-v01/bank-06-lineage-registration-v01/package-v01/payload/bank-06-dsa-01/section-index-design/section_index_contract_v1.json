@@ -1,0 +1,36 @@
+{
+  "schema": "eng_idx_01.section_index_contract.v1",
+  "study_id": "ENG-IDX-01",
+  "governance": "STANDALONE_ENGINEERING_DESIGN_ONLY__NO_EXECUTION__NO_LIVE_INTEGRATION",
+  "zero_mutation_targets": [
+    "phoenix-native/",
+    "experiments/neon-standalone/",
+    "experiments/bonsai-05-osg/experiments/osg-03-g9/",
+    "D:/wtns008/"
+  ],
+  "reused_primitives_read_only_survey": {
+    "structural_publication": "phoenix-document-producer (Blake3 content_hash, source_len parity, immutable pages, atomic temp write)",
+    "lexical_postings": "phoenix-lexical-qps (BM25F multi-field postings, v3_exact_identifier_fields bitmask, SIMD/sparse selection; requires sidecar SectionSpanTable for UTF-8 byte offsets)",
+    "lightweight_baseline_only": "neon_lexical_substrate (short-doc cue baseline only)"
+  },
+  "required_channels": [
+    "positive_evidence_bm25f",
+    "structural_and_opposition_cue_manifest",
+    "semantic_relationship_and_alias_binding"
+  ],
+  "mandatory_invariants": [
+    "exact_source_and_revision_identity_key",
+    "strict_utf8_byte_offset_materialization_verified_by_blake3",
+    "atomic_snapshot_publication_and_stale_revision_rejection",
+    "explicit_coverage_receipt_never_claiming_defeater_exhaustion",
+    "bounded_long_doc_memory_cap_32_mib"
+  ],
+  "comparators": [
+    "direct_linear_scan",
+    "transient_per_query_index",
+    "persistent_content_addressed_section_index"
+  ],
+  "profiling_prerequisites": [
+    "Profile menu_v07 (incumbent_mod.blocks vs generate_windows vs select_v07) across 2KB..320KB before asserting asymptotic complexity class."
+  ]
+}

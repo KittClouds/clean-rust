@@ -1,0 +1,78 @@
+{
+  "schema": "orraenix-consolidation/query-workload-v2",
+  "status": "ACTIVE_PHASE_A_BASELINE_WORKLOAD",
+  "notes": "Exercises every MCP hybrid backend mode supported by library_search_hybrid_exp (tq4+revised, exact+revised, tq4+ordinary, exact+ordinary), verifies silent fallback of unknown backend strings, no-hit queries, auth denials, and fail-closed artifact revocation. Single-channel QPS / Exact-Vector / WILD-02 parity is verified directly via native kammi-hybrid-runtime parity probe.",
+  "modes": [
+    {
+      "id": "hybrid_tq4_revised",
+      "tool": "library_search_hybrid_exp",
+      "backend": "hybrid_rrf_3way_tq4_rerank64",
+      "expected_actual_backend": "hybrid_rrf_3way_tq4_rerank64",
+      "packing_mode": "revised",
+      "fallback_fts5": false,
+      "limit": 10,
+      "queries": [
+        {"id": "hyb-fob01-pkg04", "query": "What computational bottlenecks did FOB-01 Package 04 resolve?"},
+        {"id": "hyb-wild02-graph", "query": "How does WILD-02 typed proof graph handle cross namespace and domain mismatch edges?"},
+        {"id": "hyb-turboquant-parity", "query": "What quantization error and rerank shortlist size does TurboQuant 4-bit use?"},
+        {"id": "hyb-revocation-failclosed", "query": "How does fail-closed revocation policy revalidation work during hybrid retrieval?"},
+        {"id": "hyb-conflict-rollback", "query": "conflict contradiction rollback replace previous generation"},
+        {"id": "hyb-nohit-sentinel", "query": "zzqxqv_unmatched_nonexistent_token_9876543210_xyz"}
+      ]
+    },
+    {
+      "id": "hybrid_exact_revised",
+      "tool": "library_search_hybrid_exp",
+      "backend": "hybrid_rrf_3way_exact",
+      "expected_actual_backend": "hybrid_rrf_3way_exact",
+      "packing_mode": "revised",
+      "fallback_fts5": false,
+      "limit": 10,
+      "queries": [
+        {"id": "hybex-fob01-pkg04", "query": "What computational bottlenecks did FOB-01 Package 04 resolve?"},
+        {"id": "hybex-revocation-failclosed", "query": "fail-closed revocation policy enforcement during read"}
+      ]
+    },
+    {
+      "id": "hybrid_tq4_ordinary",
+      "tool": "library_search_hybrid_exp",
+      "backend": "hybrid_rrf_3way_tq4_rerank64_ordpack",
+      "expected_actual_backend": "hybrid_rrf_3way_tq4_rerank64",
+      "packing_mode": "ordinary",
+      "fallback_fts5": false,
+      "limit": 10,
+      "queries": [
+        {"id": "hybord-fob01-pkg04", "query": "What computational bottlenecks did FOB-01 Package 04 resolve?"}
+      ]
+    },
+    {
+      "id": "hybrid_exact_ordinary",
+      "tool": "library_search_hybrid_exp",
+      "backend": "hybrid_rrf_3way_exact_ordpack",
+      "expected_actual_backend": "hybrid_rrf_3way_exact",
+      "packing_mode": "ordinary",
+      "fallback_fts5": false,
+      "limit": 10,
+      "queries": [
+        {"id": "hybexord-fob01-pkg04", "query": "What computational bottlenecks did FOB-01 Package 04 resolve?"}
+      ]
+    },
+    {
+      "id": "hybrid_unknown_backend_default",
+      "tool": "library_search_hybrid_exp",
+      "backend": "qps_l0",
+      "expected_actual_backend": "hybrid_rrf_3way_tq4_rerank64",
+      "packing_mode": "revised",
+      "fallback_fts5": false,
+      "limit": 10,
+      "queries": [
+        {"id": "unk-default-check", "query": "What computational bottlenecks did FOB-01 Package 04 resolve?"}
+      ]
+    }
+  ],
+  "security_controls": [
+    {"id": "auth-missing-bearer", "expected_http_status": 401},
+    {"id": "auth-invalid-bearer", "expected_http_status": 401},
+    {"id": "revoked-artifact-redacted", "expected_redacted_gte": 1}
+  ]
+}

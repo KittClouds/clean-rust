@@ -1,0 +1,148 @@
+{
+  "development_only": true,
+  "parent_contract_sha256": "9553675694d40c3d7457ff364e6e6e89dc738eddc1ae253815a3652e4951e6f2",
+  "population_units": {
+    "continuity_documents": 64,
+    "continuity_gold_mentions": 360,
+    "continuity_gold_records": 120,
+    "continuity_roots": 16,
+    "distinct_gold_mentions": 3620,
+    "families": 8,
+    "full_dev_documents": 640,
+    "gold_records_per_seed": 1200,
+    "model_seeds": [
+      101,
+      202,
+      303
+    ],
+    "source_roots": 160
+  },
+  "rungs": [
+    {
+      "gold_upstream_supplied": [],
+      "id": "D0",
+      "name": "native",
+      "native_end_to_end_credit": true,
+      "population": "640 DEV documents; P2 and IA04 V2; three matched seeds"
+    },
+    {
+      "gold_upstream_supplied": [
+        "mention boundaries"
+      ],
+      "id": "D1",
+      "name": "gold boundaries",
+      "population": "640 DEV documents; P2 parent; three seeds",
+      "retained_learned": [
+        "typing",
+        "identity",
+        "predicate",
+        "roles",
+        "fields",
+        "attribution",
+        "evidence"
+      ]
+    },
+    {
+      "gold_upstream_supplied": [
+        "mention boundaries",
+        "entity types"
+      ],
+      "id": "D2",
+      "name": "gold typed mentions",
+      "population": "640 DEV documents; P2 parent; three seeds",
+      "retained_learned": [
+        "identity",
+        "predicate",
+        "roles",
+        "fields",
+        "attribution",
+        "evidence"
+      ]
+    },
+    {
+      "gold_upstream_supplied": [
+        "mention boundaries",
+        "entity types",
+        "resolved entity partition"
+      ],
+      "id": "D3",
+      "name": "gold resolved entity partition",
+      "population": "640 DEV documents; P2 parent; three seeds",
+      "retained_learned": [
+        "unresolved-reference decision",
+        "predicate",
+        "roles",
+        "fields",
+        "attribution",
+        "evidence"
+      ]
+    },
+    {
+      "gold_upstream_supplied": [
+        "D3 inputs",
+        "candidate clusters for unresolved references"
+      ],
+      "id": "D3U",
+      "name": "gold unresolved candidate sets",
+      "population": "640 DEV documents; P2 parent; three seeds",
+      "retained_learned": [
+        "predicate",
+        "roles",
+        "fields",
+        "attribution",
+        "evidence"
+      ]
+    },
+    {
+      "compound_oracle": true,
+      "forced_below_native_threshold": 43,
+      "gold_upstream_supplied": [
+        "unordered resolved participant-node set",
+        "predicate/record anchor"
+      ],
+      "id": "D4",
+      "name": "gold unordered record anchor",
+      "population": "64 documents; 16 continuity roots; seed 101",
+      "retained_learned": [
+        "record kind",
+        "multiplicity where not forced",
+        "roles",
+        "fields",
+        "attribution",
+        "evidence"
+      ],
+      "unmapped_unresolved": 4
+    },
+    {
+      "gold_upstream_supplied": [
+        "compatible record-anchor roles"
+      ],
+      "id": "D5",
+      "name": "gold roles",
+      "one_to_one_matching": true,
+      "population": "same 64-document continuity subset; seed 101"
+    },
+    {
+      "cumulative_base": "D4 anchors plus D5 roles; record-F1 change is not attributable to the single field alone",
+      "gold_upstream_supplied": [
+        "one of polarity, modality, temporal state, temporal scope, attribution, evidence on D5"
+      ],
+      "id": "D6",
+      "name": "single-field substitution variants",
+      "one_to_one_matching": true,
+      "population": "same 64-document continuity subset; seed 101"
+    },
+    {
+      "candidate_rows": 184769,
+      "gold_evidence_coordinates_used_for_scoring": false,
+      "gold_upstream_supplied": [
+        "unordered D4 record anchor and predicate/slot alignment"
+      ],
+      "id": "E-RANK",
+      "name": "conditional evidence candidate ranking",
+      "population": "64 documents; 16 roots; seed 101"
+    }
+  ],
+  "schema": "kestrel.ia05.oracle-intervention-registry.v1",
+  "scoring_boundary": "All oracle rungs are diagnostic; only D0 is native capability evidence. No qualification or deployment authority is conferred."
+}

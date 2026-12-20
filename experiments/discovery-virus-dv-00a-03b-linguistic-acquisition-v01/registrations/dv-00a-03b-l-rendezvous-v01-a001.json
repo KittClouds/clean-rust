@@ -1,0 +1,167 @@
+{
+  "campaign": "discovery-virus-dv-00a-03b-linguistic-acquisition",
+  "run_slug": "dv-00a-03b-l-rendezvous-v01",
+  "title": "Discovery Virus V \u2014 Camp III-B.2 (DV-00A.3b-L \u00b7 Rendezvous Continuation Stages L1-L11 over LA-01R V01.1)",
+  "summary": "Executed full DV-00A.3b-L Stages L1-L11 over admitted Linguistic Atlas LA-01R V01.1 on Drive D: (zero bulk corpus duplication onto Drive C:, eval-only loader fail-closed verified, masked perturbation invariance max_w_diff=0.0, 41/41 tests, Clippy 0 warnings, 30/30 RV-NC controls PASS, bit-identical replay). Terminal disposition: LINGUISTIC_ACQUISITION_LIMITED__SUPERVISION_OR_REPRESENTATION_RESIDUALS (Qualification: HOLD; 11/14 gates PASS; RV-G4, RV-G7, RV-G11 FAIL). Key findings: (L1) Frozen P6_UNION_B02 achieves 83.71% (4,337/5,181; 88.20% of 1..=6 representable) vs frozen P0 7.03% (+76.68 pp), with lowercase cliff at 19.39%-20.00%; (L2-L3) Matched S32 2x2 factorial shows significant data (+0.1084 eF1) and mechanism (+0.1510 eF1) gains, L11 beats L01 (+0.0342 eF1, jF1 0.1669 vs 0.1667 RV-G5 PASS, 3.3x lower ECE), and quarantined K1 weak lane collapses (eF1=0.1796, AP=0.1173); (L4-L5) 5-seed strict-seed scales monotonically S8=0.3333 -> S32=0.3735 -> S128=0.3958 -> S512=0.4261\u00b10.0032 eF1 (jF1=0.2731, novel_R=0.5010, 706.5 KiB), beating 4096 full-doc (eF1=0.3507, oracle_type=70.99%) due to pos:neg prior balance; BC3 modifies 1,607 natural spans (+5.63 pp P, +0.66 pp eF1); (L6-L9) Unfamiliar G11 retains 34.47% exact recall, LOSO transfers zero-shot across 5 sources, explicit 6th-channel U4 ontology head doubles OOO AP to 0.6076 vs 0.2607 U0 at 177.6 KiB, and mixed DEV+Natural restores DEV_ORIGINAL from 0.0805 to 0.8350 (<0.9605 RV-G7); (L10-L11) 11-component functional state=1,507,608 B (1.44 MiB), W1_shortrun K3 p50=66.07ms/p95=74.91ms (PROVISIONAL_PARTIAL_ISOLATION, 28.12% CPU), and scoring consumes 58.2%-82.2% of runtime with 61.1%-93.6% candidates rejected.",
+  "status": "succeeded",
+  "config_sha256": {
+    "la01r_admission_overlay": "a7043827d4ac3708f53c0e33d316e85cfef96483fcddb8770e336ef8e3b172c1",
+    "consumer_view_manifest": "ef28e639367424495eaff87954e48d22878443388a0880c47bd20d0d20140bb0",
+    "src_tree": "77bbf6d85d935f8cd6b04c74228da93dda70d0f077b03d309db60bb78c06d849",
+    "cargo_toml": "313e6ffbcf75ba631d4daeeafb69c6695386e1f44422515831df2a46d2eba641"
+  },
+  "source_sha256": {
+    "measured_executable": "e9b14bf08a6fdc96eda0d2d70b0552fa74c99c640bfb1d99f1570ddd4d93777d"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Antigravity",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Antigravity"
+    ]
+  },
+  "tags": [
+    "discovery-virus",
+    "dv-00a-3b-l",
+    "rendezvous-continuation",
+    "la-01r-v01-1",
+    "linguistic-acquisition-limited",
+    "qualification-hold",
+    "proposed",
+    "exploratory"
+  ],
+  "artifacts": [
+    {
+      "path": "../CONSUMER-PREFLIGHT-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Rust bounded consumer preflight verifying LA-01R overlay, 7 Drive D stream SHA-256s, eval-only rejection, and masked perturbation invariance (max_w_diff=0.0)"
+    },
+    {
+      "path": "../GATE-DISPOSITION-V2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "DV-00A.3b-L Stage L1-L11 gate disposition (11/14 PASS; RV-G4/G7/G11 FAIL; terminal LINGUISTIC_ACQUISITION_LIMITED)"
+    },
+    {
+      "path": "../HYPOTHESIS-DISPOSITION-V2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Dynamic adjudication of hypotheses RV-H01..RV-H14 (8 SUPPORTED, 2 PARTIALLY_SUPPORTED, 4 REFUTED)"
+    },
+    {
+      "path": "../NEGATIVE-CONTROL-RECEIPT-V2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "30/30 RV-NC negative controls PASS including natural RV-NC25 label-permutation collapse (0.1429 vs 0.3507)"
+    },
+    {
+      "path": "../INDEPENDENT-REPLAY-RECEIPT-V2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Bit-identical deterministic replay verification receipt (SHA-256 matched)"
+    },
+    {
+      "path": "../SUPERVISION-EXPOSURE-LEDGER-V2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Complete supervision exposure ledger across Stages L2-L9 and pos:neg prior ratios"
+    },
+    {
+      "path": "../SOURCE-FREEZE-V2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Source tree, dv00a3bl_run.exe binary, LA-01R overlay, and consumer manifest SHA-256 freeze"
+    },
+    {
+      "path": "../FULL-PATH-RESOURCE-FRONTIER.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage L10 3x5x30 isolated process benchmarks across 12 workloads (6 synth + 6 NL) + 11-component state (1,507,608 B) + CPU telemetry"
+    },
+    {
+      "path": "../RAW-BENCHMARK-RECEIPTS.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Per-process raw benchmark receipts for Stage L10 full-path physical economics"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-L1-ACCESSIBILITY.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage L1 natural accessibility census (P0=7.03%, P6=83.71%, 12-category residual taxonomy across 1,540 eval docs / 5,181 typed entities)"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-L2-L4-RESULTS.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stages L2-L4 2x2 factorial with paired 95% bootstrap CIs, M0/M2/M4/M_PL/K1 weak lane, and N0..N4 negative policies"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-L5-L7-RESULTS.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stages L5-L7 5-seed S8..S512 curves, Regime B, 4096 BC0 vs BC3, within-source, LOSO, G00..G11, SG-R..SG-X, paid ladder"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-L8-L9-RESULTS.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stages L8-L9 U0..U4 out-of-ontology separation (U4 AP=0.6076), GM10 twins (AP=1.0000), CAL0..CAL6, mixed DEV+Natural retention (0.8350)"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-L11-A5-OPPORTUNITY.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage L11 A5 early-rejection opportunity breakdown (58.2%-82.2% scoring share, 61.1%-93.6% rejected candidates)"
+    },
+    {
+      "path": "../NATURAL-ACCESSIBILITY-AND-FUNNEL-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage L1 Natural Accessibility & Recognition Funnel Atlas"
+    },
+    {
+      "path": "../DATA-MECHANISM-FACTORIAL-AND-ANNOTATION-REPORT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stages L2-L4 Mechanism-Data Factorial, Annotation-Aware Learning & Negative Supervision Report"
+    },
+    {
+      "path": "../LINGUISTIC-LEARNING-AND-GENERALIZATION-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stages L5-L6 Linguistic Learning Curves & Cross-Domain Generalization Atlas"
+    },
+    {
+      "path": "../INFORMATIVE-EXPERIENCE-AND-EPISTEMIC-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stages L7-L9 Informative Experience, Out-of-Ontology Separation & Calibration Atlas"
+    },
+    {
+      "path": "../PHYSICAL-ECONOMICS-AND-A5-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stages L10-L11 Physical Economics, 11-Component State & A5 Opportunity Atlas"
+    },
+    {
+      "path": "../NEGATIVE-DATA-LEDGER-V2.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Negative Data, Refuted Hypotheses, Confounds & Errata Ledger (V2)"
+    },
+    {
+      "path": "../SCIENTIST-HANDOFF-V2.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Complete Section 23 Groups A-G Scientist Handoff & Terminal Disposition (V2)"
+    }
+  ]
+}

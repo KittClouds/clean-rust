@@ -1,0 +1,225 @@
+{
+  "receipt": "FIRST-BREATH-GATE-MATRIX",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "directive": "MEMORY-ASCENT-II-02D-V01 · THE FIRST BREATH",
+  "permitted_dispositions": ["PASS", "PASS_SCOPED", "PARTIAL", "FAIL", "NOT_APPLICABLE"],
+  "summary": {
+    "PASS": ["FB-G1", "FB-G5", "FB-G6", "FB-G7", "FB-G10", "FB-G13"],
+    "PASS_SCOPED": ["FB-G0", "FB-G2", "FB-G3", "FB-G4", "FB-G8", "FB-G9", "FB-G11", "FB-G12", "FB-G14"],
+    "PARTIAL": [],
+    "FAIL": [],
+    "NOT_APPLICABLE": []
+  },
+  "verification_basis": {
+    "source_head_before_this_work": "8e75cc5e3c170a87d75960ad2c6f4caae8db633a",
+    "lockfile": {"path": "workspace/Cargo.lock", "sha256": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee", "unchanged": true},
+    "organ_release_fault_injection": {"log": "receipts/build-logs/organ-release-feature-final-04.log", "result": "25 passed, 0 failed (includes stored_representation_is_refused_under_a_foreign_authority_or_after_tampering, added this pass)"},
+    "organ_debug": {"log": "receipts/build-logs/organ-debug-final-04.log", "result": "24 passed, 0 failed"},
+    "first_breath_release": {"log": "receipts/build-logs/first-breath-release-final-04.log", "result": "4 unit and 4 integration tests passed, 0 failed"},
+    "rustfmt": {"log": "receipts/build-logs/fmt-check-final-04.log", "result": "clean after formatting the first-breath package; the failing pre-format check is preserved in receipts/build-logs/fmt-check-final-04-before-format.log"},
+    "clippy_our_crates_without_deny": {"log": "receipts/build-logs/clippy-final-04-nodeny.log", "result": "exit 0; zero findings located in memory-ascent-vector or memory-ascent-first-breath"},
+    "clippy_with_deny_warnings": {"log": "receipts/build-logs/clippy-final-04.log", "result": "exit 101; compilation of the inherited genesis-core crate stopped on 31 pre-existing lints before the run completed; recorded as ledger F-11"},
+    "release_rerun_after_formatting": {"receipts": "receipts/final-04/", "note": "binaries rebuilt from the formatted source; deterministic correctness controls rerun; see FIRST-BREATH-RELEASE-MANIFEST.json"}
+  },
+  "gates": [
+    {
+      "gate": "FB-G0",
+      "responsibility": "Source inheritance and numerical implementation correspondence",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/FIRST-BREATH-INHERITANCE-RECEIPT.json: three predecessor evidence manifests match the directive pins",
+        "receipts/engine-src-workspace-sha256.txt and receipts/engine-src-vendor-sha256.txt: phoenix-turboquant-owned src tree, 12 files, identical",
+        "Cargo.toml path-depth and rust-version differences recorded as source adaptations"
+      ],
+      "scope": "Source correspondence and targeted regression evidence only. No digest-level comparison against the predecessor fixture was made.",
+      "residuals": ["R-04", "R-11", "R-16", "F-08 (rust-version 1.89 to 1.85; no reason recorded; owner to confirm)"]
+    },
+    {
+      "gate": "FB-G1",
+      "responsibility": "Numerical space and occurrence identity",
+      "disposition": "PASS",
+      "evidence": [
+        "test identity_is_content_addressed",
+        "test rebuilding_is_deterministic_and_republication_leaves_the_store_unchanged",
+        "FIRST-BREATH-NUMERICAL-IDENTITY-CONTRACT.md"
+      ],
+      "scope": "NumericalSpaceId, GenerationId and RepresentationId are durable and content-addressed. ActivationId is process-local by design.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G2",
+      "responsibility": "Representation and generation integrity",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "test stored_representation_is_refused_under_a_foreign_authority_or_after_tampering: positive control opens the genuine bytes; a foreign generation authority is refused; a single flipped byte in the stored payload is refused",
+        "test interrupted_publication_leaves_no_partial_state_and_replays_cleanly",
+        "test reopened_store_and_backup_restore_the_same_numerical_answers",
+        "SQLite integrity_check run after republication in rebuilding_is_deterministic_and_republication_leaves_the_store_unchanged"
+      ],
+      "scope": "The tamper control acts on bytes read from the store and opened under authority at the engine boundary. No test corrupts the store itself and then checks organ-level activation refusal. The activation binding checks (REPRESENTATION_BINDING_MISMATCH at organ.rs lines 282-291, and the exact-slab hash check at organ.rs lines 318-319) are reviewed in code but not exercised by a store-tamper test.",
+      "residuals": ["G2-1: organ-level store-tamper test not yet written"]
+    },
+    {
+      "gate": "FB-G3",
+      "responsibility": "Approximate acquisition parity",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "test approximate_acquisition_is_bit_identical_to_the_engine",
+        "test wire_answers_match_native_answers_bitwise",
+        "test mcp_surface_answers_match_the_native_organ_bit_for_bit",
+        "receipts/final-02/INHERITED-POPULATION-PROBE-final-02.json: all_passed true; 960 of 960 hits resolved to stored bytes"
+      ],
+      "scope": "Parity is against the engine's direct search, not against predecessor digests (R-04). Approximate recall is reported and not gated: mean 0.594 at 2 bits and 0.875 at 4 bits on the inherited population.",
+      "residuals": ["R-04", "R-06"]
+    },
+    {
+      "gate": "FB-G4",
+      "responsibility": "Exact-backed shortlist refinement parity",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "test refined_rerank_is_bitwise_identical_to_the_engine_rerank",
+        "test refined_scores_are_exact_f32_inner_products_over_the_shortlist",
+        "receipts/final-02/INHERITED-POPULATION-PROBE-final-02.json: refined max absolute score error 2.98e-8 at 2 and 4 bits",
+        "receipts/final-02/scale: refined max absolute score error 7.45e-8 (q1), 1.49e-7 (q16), 1.86e-7 (q64)"
+      ],
+      "scope": "Refined results are exact only over the depth-D shortlist. Top-10 equals the brute-force top-10 for 9 of 16 queries at 2 bits and 16 of 16 at 4 bits.",
+      "residuals": ["R-05"]
+    },
+    {
+      "gate": "FB-G5",
+      "responsibility": "Compressed-only retention and restoration",
+      "disposition": "PASS",
+      "evidence": [
+        "receipts/FIRST-BREATH-LIFECYCLE-RECEIPT.json",
+        "receipts/final-02/STANDALONE-CONSUMER-RECEIPT-final-02.json: compact activation, release and restoration on compressed-only retention; 3 hits bitwise identical after restoration",
+        "test reopened_store_and_backup_restore_the_same_numerical_answers"
+      ],
+      "scope": "Compressed-only restoration is exercised in the standalone consumer. Exact-backed restoration is exercised in the same run.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G6",
+      "responsibility": "Publication and revision eligibility",
+      "disposition": "PASS",
+      "evidence": [
+        "test refused_publication_leaves_the_store_and_active_pointer_unchanged",
+        "test revision_replacement_keeps_previous_attempts_readable",
+        "test rebuilding_is_deterministic_and_republication_leaves_the_store_unchanged: republication replays with the original commit identifier",
+        "PUBLICATION_REFUSED mapping in the organ error module"
+      ],
+      "scope": "Covers the refusals exercised by the tests above. The full admission and eligibility rule set is not enumerated here.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G7",
+      "responsibility": "Activation, release and historical access",
+      "disposition": "PASS",
+      "evidence": [
+        "receipts/FIRST-BREATH-LIFECYCLE-RECEIPT.json",
+        "test profile_requirements_are_enforced_without_fallback",
+        "test failed_activation_leaves_the_previous_activation_intact",
+        "test acquisition_rechecks_currentness_on_every_call",
+        "test retirement_makes_generations_stale_and_keeps_history",
+        "test release_returns_to_dormancy_without_touching_the_store",
+        "receipts/final-02/CROSS-ORGAN-EXERCISE-final-02.json: superseded generation reports Stale; historical activation requires allow_historical"
+      ],
+      "scope": "Release returns the organ to dormancy and leaves the store unchanged. The organ claims no reduction of operating-system working set on release.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G8",
+      "responsibility": "Resource admission and malformed-input safety",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "test admission_refuses_out_of_envelope_inputs",
+        "test acquisition_admission_is_checked_before_any_work",
+        "test nonfinite_and_overflow_inputs_are_refused_before_any_work",
+        "test wire_frames_are_bounded_and_structured",
+        "test oversized_responses_are_refused_with_a_structured_error",
+        "test gateway_answers_one_frame_per_line_and_refuses_oversized_frames"
+      ],
+      "scope": "The 256 MiB activation budget is checked in admission code. The historical 256 MiB Job-object limit is not enforced by any probe. Peak working set measured in the inherited probe was about 87.6 MiB.",
+      "residuals": ["R-02"]
+    },
+    {
+      "gate": "FB-G9",
+      "responsibility": "Permissions and completeness semantics",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "test permission_removes_denied_occurrences_before_scores_leave_the_organ",
+        "receipts/FIRST-BREATH-CROSS-ORGAN-RECEIPT.json: numerical denied hits returned 0; numerical resolve refused; lexical resolution of the denied revision refused; consumer denied items returned 0; structural walk through denied revision incomplete and does not reach the third revision",
+        "completeness variants ApproximateFullPopulation, ApproximateAuthorizedPopulation, RefinedGlobalShortlist and RefinedAuthorizedShortlist are reported in each response"
+      ],
+      "scope": "Refined results under permission are restricted to the shortlist (R-07). The lexical engine returns candidates with no permission filter; the consumer filters them before reading evidence (R-08).",
+      "residuals": ["R-07", "R-08"]
+    },
+    {
+      "gate": "FB-G10",
+      "responsibility": "Cross-organ source correspondence",
+      "disposition": "PASS",
+      "evidence": [
+        "receipts/FIRST-BREATH-CROSS-ORGAN-RECEIPT.json",
+        "120 of 120 evidence items match the stored first line",
+        "12 of 12 lexical and numerical byte comparisons agree",
+        "12 of 12 topics reach revisions b and c through the structural walk"
+      ],
+      "scope": "Synthetic 12-topic fixture with 60 sources. No semantic claim.",
+      "residuals": ["R-14"]
+    },
+    {
+      "gate": "FB-G11",
+      "responsibility": "Integrated resource and lifecycle economics",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "FIRST-BREATH-RESOURCE-ATLAS.md: sampled working set and private bytes by phase; store and scratch sizes",
+        "FIRST-BREATH-OPERATING-ENVELOPE.md: activation time 30 to 126 ms; amortized per-query economics",
+        "receipts/final-02/scale: synthetic scale probe, nine configurations"
+      ],
+      "scope": "Single runs on a shared host, not benchmarks (R-12). Process-wide samples only. Allocation traffic, peak live allocations, retained capacity and SQLite logical bytes are not measured (R-03).",
+      "residuals": ["R-03", "R-09", "R-12"]
+    },
+    {
+      "gate": "FB-G12",
+      "responsibility": "Native and bounded gateway interface",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "first-breath-mcp: six vector tools (vector_describe, vector_inspect, vector_activate, vector_search, vector_resolve, vector_release)",
+        "test mcp_surface_answers_match_the_native_organ_bit_for_bit: ordinal and score bits; resolved evidence digest equals the native digest",
+        "test gateway_answers_one_frame_per_line_and_refuses_oversized_frames",
+        "wire frame and response limits of 1 MiB"
+      ],
+      "scope": "The MCP surface is a sibling server, not a tool inside the protected BC1-03 gateway. The MCP server cannot build or publish generations. The inherited protected gateway was not modified.",
+      "residuals": ["R-01", "R-15"]
+    },
+    {
+      "gate": "FB-G13",
+      "responsibility": "Recovery and backup restoration",
+      "disposition": "PASS",
+      "evidence": [
+        "receipts/FIRST-BREATH-LIFECYCLE-RECEIPT.json",
+        "test interrupted_publication_leaves_no_partial_state_and_replays_cleanly: crash runs in a child process; parent asserts child exit code is not 101 (ledger F-02)",
+        "test reopened_store_and_backup_restore_the_same_numerical_answers",
+        "receipts/final-02/STANDALONE-CONSUMER-RECEIPT-final-02.json: backup restoration bitwise identical"
+      ],
+      "scope": "Recovery and backup restoration are demonstrated in process. Cross-host restore is not claimed.",
+      "residuals": ["R-13"]
+    },
+    {
+      "gate": "FB-G14",
+      "responsibility": "Reproducible release and consumer documentation",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/FIRST-BREATH-RELEASE-MANIFEST.json: base commit, source and lockfile hashes, executable hashes and sizes, receipt hashes",
+        "FIRST-BREATH-CONSUMER-GUIDE.md",
+        "FIRST-BREATH-NATIVE-CONTRACT.md",
+        "FIRST-BREATH-NUMERICAL-IDENTITY-CONTRACT.md",
+        "FIRST-BREATH-NEGATIVE-AND-RESIDUAL-LEDGER.md",
+        "FIRST-BREATH-OPERATING-ENVELOPE.md",
+        "FIRST-BREATH-RESOURCE-ATLAS.md",
+        "all runs locked with cargo --locked"
+      ],
+      "scope": "No clean-checkout rebuild or independent builder reproduction was performed. Reproducibility is established as a locked build with recorded identities and a rerun of the deterministic correctness controls.",
+      "residuals": ["R-18"]
+    }
+  ]
+}

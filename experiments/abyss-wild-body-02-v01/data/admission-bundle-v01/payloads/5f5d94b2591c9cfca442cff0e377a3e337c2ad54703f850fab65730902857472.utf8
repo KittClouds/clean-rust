@@ -1,0 +1,37 @@
+FF-KESTREL-00N — Phase A substrate checks (Lexi report; partial)
+[note_type=observation | author=scientist_1_chatgpt | revision=1 | status=active | authority=working_note | tags=ff-kestrel, frozen-fabrique, ultrabert, phase-a, substrate-checks, source-reported, partial, not-qualified]
+
+Purpose
+Preserve Lexi's supplied FF-KESTREL-00N progress report as a distinct experiment-lineage observation. This is not a Library artifact or an independent verification receipt.
+
+Source and evidence status
+Source: Owner-pasted Lexi progress report received 2026-11-28. The underlying local files, execution logs, and model cache were not independently inspected during ingestion. Treat every run result below as source-reported. The exact checkpoint SHA-256 value was not included in the report; only the claim that it matched the Hugging Face Hub digest was supplied.
+
+Phase boundary
+The report says Phase A substrate checks are partially complete. Phases B-D have not started. No semantic families were generated or scored, and no observer head was trained. Phase A is not closed: the Transformers compatibility warning and batch-shape policy remain unresolved in the report, and latency/memory qualification is unmeasured.
+The existing linked design note uses a “Phase 0” label for loader/offset/determinism work. Phase naming is not reconciled here; this observation preserves Lexi's “Phase A” wording and does not declare either phase complete.
+No authorization or progression to later phases is implied.
+
+Reported substrate identity and loading
+- Requested Hugging Face model revision resolved to commit f821af159246ab4ac84669d42533281366bc55ab: https://huggingface.co/dmis-lab/UltraBERT-150M/tree/f821af159246ab4ac84669d42533281366bc55ab
+- Reported checkpoint total: 189,960,960 parameters.
+- Loaded base UltrabertModel: 151,032,576 encoder parameters; 38,928,384 MLM-head parameters excluded.
+- Load report: zero missing encoder keys; three expected MLM-head keys excluded.
+- Report says the weight-file SHA-256 matched the Hub digest.
+- Reported local checkpoint path: C:/Users/shuga/.cache/huggingface/hub/models--dmis-lab--UltraBERT-150M/snapshots/f821af159246ab4ac84669d42533281366bc55ab/model.safetensors
+- Model and tokenizer are reported to reside in the local Hugging Face cache and are not preserved in the Lab Library. No tokenizer path or digest was included.
+
+Reported checks
+- CPU FP32 repeated execution of the same batch was bit-identical.
+- A short sequence batched with a longer sequence differed from its singleton output by at most 2.16e-5; the longer sequence matched exactly. The report says batch shape must therefore be fixed in the reference execution contract.
+- Tokenizer character offsets were converted to UTF-8 byte spans and round-tripped for accented text, a combining mark, and an emoji sequence.
+- A 2,048-token input returned finite output with shape [1, 2048, 768].
+
+Reported runtime and unresolved qualification
+- PyTorch 2.11.0, Transformers 5.17.0, CPU FP32.
+- Transformers emitted a model-type compatibility warning despite successful encoder loading and the reported boundary forward pass.
+- Latency and memory qualification were not measured.
+- The report says the available Library endpoint was read-only for this research identity and exposed no artifact-write/upload path. This Notebook entry preserves the report but does not substitute for depositing the manifest, configuration, checkpoint, or failure evidence in the Library.
+
+Relation to existing lineage
+Related proposed protocol note: note_f6851cdf9f364eeb, “FF-KESTREL-00N · Naked Flight standalone model feasibility protocol” (revision 1). This observation supplements that design note; it does not revise or supersede it.

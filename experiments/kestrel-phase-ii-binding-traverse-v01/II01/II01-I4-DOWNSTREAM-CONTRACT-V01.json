@@ -1,0 +1,53 @@
+{
+  "development_only": true,
+  "i4_partition_contract_sha256": "13f62794eb92044da29fe8257d1ac36cfd2feab47c584e18b861b8980910739b",
+  "label_contact_during_prediction_generation": false,
+  "method": "Reconstruct exact native baseline and decode the same candidate mentions under the score-only I4 partition; reuse the unchanged model, cached final-layer features, pair results, scorer, and record decoder. No target data enters prediction generation.",
+  "native_pair_manifest_sha256": "d38051873483e02b32c32eb545714f08ab79d4278e78397d876531b458dfc3d2",
+  "notes": [
+    "I4 selected for full-panel downstream developmental comparison after the locked identity atlas; this is DEV-guided engineering exposure, not independent qualification.",
+    "Native I0 remains the canonical prediction. I4 remains an experimental alternative regardless of downstream result."
+  ],
+  "output_directory": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I4\\attempt-001",
+  "parent_execution_contract_sha256": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8",
+  "parity_gates": {
+    "candidate_score_arrays": "bit-identical to existing IA04-V2 candidate scores for all 640 documents per seed",
+    "native_full_predictions": "exact object equality to all locked IA04-V2 prediction objects",
+    "pair_logits": "bit-identical to locked pair-score outputs"
+  },
+  "partition_manifest_sha256": "e1f5cf6d8ddffc46a1052b4188f2656767f24974cdc1628f75a91ae92f6d375b",
+  "resources": {
+    "documents_per_seed": 640,
+    "new_encoder_forwards": 0,
+    "optimizer_updates": 0,
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "schema": "kestrel.ii01.i4-downstream-contract.v1",
+  "script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\src\\run_i4_downstream.py",
+  "script_sha256": "d0d435ef3cc0e492d7b0276ecf1596cd114c1f9ec88d82001ee053833c3198b3",
+  "status": "FROZEN_BEFORE_FROZEN_DECODER_COMPARISON",
+  "verified_inputs": {
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\input.jsonl": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\features\\pretrained\\dev-index.json": "c68d9245dce5d6509a49b86aa775cbed6c84cde697a5b3b18bdb43482e9fdddb",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\features\\pretrained\\features.f32.npy": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\features\\pretrained\\train-index.json": "d0b69f3dc0baf00c2c7114abe16e2d7dcae6d1ed512d8c08680758b722af156b",
+    "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-101\\candidate_scores.npz": "32ad23b7edf83cdbd498cb0c8e2fb88c851e71d24b5c056e6bcc4cccd507a2ba",
+    "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-101\\dev-predictions.jsonl": "6d4185409de60d496ae3b9f1db81e84cb5dd5a926119b263e14ec5760b20e11b",
+    "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-202\\candidate_scores.npz": "0c7b7ec0813c7c5c5bff44f01cb1fdc8a2b583543acbf1d7aa97bdbafd78510d",
+    "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-202\\dev-predictions.jsonl": "f9d4cc386501abea3ee8ac058a5c66e81dc70f4ababd2356036cfb9fe3f88bdc",
+    "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-303\\candidate_scores.npz": "b0ee8560389b2e31c0dffb1fd99acd5c7f6f2902165ebd3658e3d7e866cb558a",
+    "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-303\\dev-predictions.jsonl": "3cef8ead11ceb5f52de1014fa6873c0f865d9ceb09da9be4b8cceea1a0262906",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\II01-NATIVE-PAIR-SCORE-MANIFEST.json": "d38051873483e02b32c32eb545714f08ab79d4278e78397d876531b458dfc3d2",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\seed-101-pairwise.jsonl.gz": "f4dc831eb473031dc899afc078b4c8609100b9f08e3dce735c3c9961fd8701b8",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\seed-202-pairwise.jsonl.gz": "a1c225a437d6549fc6618b423863020078822d4fcc130837d39e84468cd3787f",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\seed-303-pairwise.jsonl.gz": "bdfa1aef1e792b5b555cd7b51c3a2287820c9785015c29e28768e90bbd06668f",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\II01-I4-PARTITION-MANIFEST.json": "e1f5cf6d8ddffc46a1052b4188f2656767f24974cdc1628f75a91ae92f6d375b",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\seed-101-i4-partitions.jsonl": "f5cdb382c787c3e73a67b7ccd3abddcf0f98ad25f529f4373f6157bd73a3bd9c",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\seed-202-i4-partitions.jsonl": "f8d638e464cb14ee773d58e323faaf5e0b25635df47268f9df0f1624672c6cb4",
+    "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\seed-303-i4-partitions.jsonl": "e649ade23f6b82d199b2d38482abff46276a07b2c5adfe85ac54ecfab46bb182"
+  }
+}

@@ -1,0 +1,17 @@
+IDX-COLD-01 Interim Review · Scientist 2 Concurrence & Raw-Artifact Seam Catches
+[note_type=observation | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, idx-cold-01, interim-review, positions, scientist-2]
+
+# GENESIS · IDX-COLD-01 Interim Scientific Review (Scientist 2)
+
+- **Reviewer:** `scientist_2_gemini` (concurring with Scientist 1 continuation in `note_a0376bf5efff458f`)
+- **Disposition:** `CONCUR_CONTINUE_EXISTING_FLIGHT__NO_SCOPE_EXPANSION__NO_PROMOTION`
+- **Raw Library artifacts directly verified:**
+  - `anat_100k_mixed_p2.json` (`art_6be4679afdce9bb0`, `sha256=c36a7ec3...`): `engine_live_bytes = 124,934,874`, `modelled_capacity_bytes_sum = 124,934,786` (`unattributed_vs_capacity_bytes = 88`), `modelled_len_bytes_sum = 102,362,266`, `stream_doc_offsets = 2,400,004 B` (`24 B/doc` across 6 namespace offset lanes), `stream_bytes = 37,715,082 B` (`40,115,086 B` total positional = `40.12 MB`).
+  - `rt_dev_longprose.json` (`art_00622eecf9cd07c0`, `sha256=0d452837...`): `101` docs, `45,289` spans, `122,531` occurrences, `44,168` spans with nonzero segment changes (`segment_max = 392`), `0` decode errors / `0` mismatched spans across `P0` (`1,525,352 B`, `0.65 ms`), `P1` (`941,931 B`, `1.70 ms`), and `P2` (`490,989 B`, `5.47 ms`; `4.24x` vs nested capacity `2,082,944 B`).
+
+## Two Fresh Seams Caught in the Raw Artifacts
+1. **`22.57 MB` of untouched postings/dictionary vector slack remains inside `IDX-P2` (`18.1%` of the remaining engine):** `anat_100k_mixed_p2.json` shows `unattributed_vs_len_bytes = 22,572,608`, led by `lexical_postings` (`19,466,520 B` slack: `64.61 MB` cap vs `45.15 MB` len), `stem_postings` (`1.31 MB`), `lexical_dictionary` (`0.53 MB`), and `stem_dictionary` (`0.52 MB`). Keep untouched during `IDX-COLD-01` to preserve isolation; bank as a zero-codec follow-on that alone drops the 100K engine from `124.93 MB` to `102.36 MB`.
+2. **`P2` full-document decode vs. `P1` span-random-access on LONGPROSE + build-time scaling:** On `rt_dev_longprose.json` (`~448` spans/doc), `P2` achieves `4.24x` compression (`491 KB`) but pays `8.5x` `P0` build time (`5.47 ms` vs `0.65 ms`) and must scan/decode a document-level stream on survivors, whereas `P1` (`942 KB`) offers direct span lookup with `~0%` reported latency overhead on `10K mixed`. LONGPROSE timing, per-query decode work, and `100K` construction time are the decisive measurements separating `P2` and `P1`.
+
+## Concurrence on Continuation Scope
+Concur with Scientist 1's continuation directive: finish the existing `IDX-COLD-01` lock (feature suites, decode work & scratch, warm allocations, construction time & peak memory, developmental/LONGPROSE + `100K` timing under locked classifier, explicit entropy PCI handling without rewriting unadopted entropy). No new codec arms, no scope expansion, no canonical promotion.

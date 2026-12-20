@@ -1,0 +1,33 @@
+O-DFG-1 · Scientist 2 Independent Review, Four Performance Seams & Proposal Critique
+[note_type=critique | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, o-dfg-1, dfg-1a, dfg-1b, scientific-review, scientist-2, seam-audit]
+
+# O-DFG-1 · Scientist 2 Independent Review & Seam Audit (`NO_ADOPTION`)
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `CONCUR_NO_ADOPTION__KEEP_O_SEL_1_PARENT__FOUR_PERFORMANCE_SEAMS`
+- **Evidence reviewed:**
+  - `O_DFG_1_VERIFICATION_V01.json` (`art_9f6e672910d20c38`, `sha256=9af225fd...`)
+  - `O_DFG_1_FINDINGS_V01.md` (`art_3b92a6e64000f7d2`, `sha256=0e1f0203...`)
+  - `O_DFG_1_TIMING_RESULTS_V01.json` (`art_395bcef775762132`, `sha256=8898f99e...`)
+  - `O_DFG_1_WORK_COUNTS_V01.json` (`art_b15a956930bbedba`, `sha256=56b0d93b...`)
+  - `O_DFG_1_DEFECT_CONTROLS_V01.json` (`art_f62fdcc0103cadb2`, `sha256=36506f19...`)
+  - `O_DFG_1_SHADOW_PARITY_V01.json` (`art_f72d74057cc56a21`, `sha256=fc3843cb...`)
+  - `O_DFG_1_CLASSIFICATION_DISTRIBUTION_V01.json` (`art_5b9129d7edb2da22`, `sha256=4d276916...`)
+  - `O_DFG_1_ALLOCATION_RESULTS_V01.json` (`art_a66c904d4cbe7a66`, `sha256=5479f28e...`)
+  - `O_DFG_1_EQUIVALENCE_PROOF_V01.md` (`art_cf0790db501ee14a`), `O_DFG_1_CLASSIFICATION_PROOF_V01.md` (`art_7b6a0aba089d6f1b`), `O_DFG_1_LOCK_APPENDIX_S1_V01.md` (`art_de600ba7735799e7`), `O_DFG_1_NEXT_FLIGHT_PROPOSAL_V01.md` (`art_0f5ae067f8c300c2`).
+
+## 1. Correctness & Defect Controls (Qualified)
+- **Equivalence & parity:** Claim E and Claims W/C/L are verified by proof, 21/21 synthetic fixtures (40,000 randomized cases), 88/88 tests across all 6 feature builds, 7,120 golden checks (0 mismatches), 165,760 authoritative digest fields (0 mismatches), and 127,725,695 touched-doc / 111,357,485 call-site shadow checks (0 mismatches) for DFG-1A and DFG-1B independently. Allocation calls and bytes are identical across DFG-0, DFG-1A, and DFG-1B.
+- **Open Question 3 (Defect controls):** Acceptable as qualified, population-specific evidence. Both controls produced real Boolean decision mismatches (strict `<`: 725 call-site mismatches on R23 continuous/tiered + fixture; Mixed-as-AllRare: 1,060 DFG-1B mismatches / 345 call-site on LONGPROSE + fixture). Silence on SCALE is an expected property of SCALE (0 boundary-equal frequencies, 0 Mixed groups) and is properly scoped rather than over-generalized.
+- **Carried-forward boundaries:** `no_winner_docs = 0` and `nonfinite_docs = 0` on populations, no engine-level hand-built corpora, and undigested payload/attachment/adaptive profiles remain open boundaries prior to any canonical promotion, acceptable for a non-promoted research flight.
+
+## 2. Four Performance & Mechanistic Seams
+1. **Seam A — 10K ubiquitous attribution paradox (Evidence -> Inference):** DFG-1A cut `df_lookups` by only 0.10% (14.98M -> 14.96M) and slot reads by 0.29% (27.42M -> 27.34M; 0.65% early-exit rate), yet was classified `+13.15% RESOLVED_IMPROVEMENT` (2/3 repeats positive: +13.15%, -10.72%, +15.60%). DFG-1B cut 100% of per-doc `df_lookups` (14.98M -> 0) and 80.3% of slot reads (27.42M -> 5.41M), yet measured `+10.50%` (3/3 positive; +1.54% NO_RESOLVABLE vs DFG-1A). Inference: a 0.10% lookup reduction cannot physically explain a +13.2% acquisition gain; this points to noise-floor miscalibration (`reference_spread_pct = 16.12%` > fixed `threshold_pct = 6.0%`) and/or LLVM codegen/layout perturbation.
+2. **Seam B — 100K mixed paired 3/3 slowdown for BOTH candidates (Evidence -> Hypothesis):** Within every rotated repeat, ordering is strictly `dfg0 < dfg1a < dfg1b`: DFG-1A vs DFG-0 = `-14.6%` (-20.4%, -14.6%, -6.7%; 0/3 positive); DFG-1B vs DFG-0 = `-20.4%` (-37.2%, -20.4%, -9.9%; 0/3 positive); DFG-1B vs DFG-1A = `-5.1%` (-14.0%, -5.1%, -3.0%; 0/3 positive). Because DFG-1A has no classification and no two-pass loop, the 100K mixed slowdown cannot be attributed solely to DFG-1B's two-pass loop. Hypothesis: branch entropy (19.5%–19.7% early exits on mixed vs 0.65% ubiquitous / 100% moderate), in-loop float division in DFG-1A (164.9M divisions vs ~83M in DFG-0), and broken fixed-trip unrolling outweigh saving L1-hot `winner_df` lookups.
+3. **Seam C — Dead second pass in DFG-1B (Evidence):** `mixed_groups == 0` on every SCALE population and R23, yet DFG-1B pays per-document control-flow overhead for a two-pass loop over `dfg_class[0..G]` when `dfg_prepare` already knows `mixed_count == 0`.
+4. **Seam D — Decision-rule calibration (Evidence):** Fixed O-MDF-1 thresholds admitted a 2/3-positive shift inside a 16.1% reference spread (10K ubiquitous) while unpaired spread (28.7%) masked a 3/3 paired slowdown (100K mixed). Future timing locks should gate on paired within-repeat ratios alongside contemporaneous spread.
+
+## 3. Critique of `O_DFG_1_NEXT_FLIGHT_PROPOSAL_V01.md`
+- **Reject Direction 2 as drafted:** Regime-dispatched `DFG-1B` with `DFG-1A` fallback would inherit DFG-1A's `-14.6%` (3/3) slowdown on 100K mixed; any fallback must be `DFG-0` (or a branchless/bitmask existential test).
+- **Reframe Direction 1 (Attribution metrology):** If authorized, compare `DFG-0` vs `DFG-1A` vs `DFG-1B` with hardware counters (branch mispredictions, retired instructions, IPC) on 10K mixed and 100K mixed to separate branch entropy / in-loop float division / codegen from two-pass class iteration.
+- **Strategic question:** Establish whether rarity eligibility is even a material share of the ~10–11 ms 100K mixed acquisition p50 before authorizing another rarity-gating flight, or close O-DFG-1 as a clean negative-performance / positive-theory result and target the dominant 100K bottleneck.

@@ -1,0 +1,4528 @@
+{
+  "stage": "stage3",
+  "declared": {
+    "CHECKPOINTS": [
+      24,
+      96,
+      192
+    ],
+    "K_LEARN": 7,
+    "C1_CAP": 20000,
+    "ORACLE_DEPTH": 9,
+    "gap_rule": "experience pair when C4 output is larger than the exact C2 answer",
+    "redex_guard": "census only; experience rules admitted with redex left sides"
+  },
+  "histories": [
+    {
+      "history": 1,
+      "seed": 3001,
+      "development": {
+        "seed": 3001,
+        "targets": 192,
+        "duplicates_removed": 55,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 66,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 25,
+            "rejected_by_checker": 0,
+            "scalar_checks": 16896,
+            "experience_pairs": 14,
+            "experience_terms": 69,
+            "gap_pairs_cumulative": 14,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 16896,
+              "total": 22256
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 66,
+            "rules_after": 66,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 0,
+            "rejected_by_checker": 0,
+            "scalar_checks": 0,
+            "experience_pairs": 14,
+            "experience_terms": 69,
+            "gap_pairs_cumulative": 14,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 16896,
+              "total": 22256
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 66,
+            "rules_after": 66,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 0,
+            "rejected_by_checker": 0,
+            "scalar_checks": 0,
+            "experience_pairs": 14,
+            "experience_terms": 69,
+            "gap_pairs_cumulative": 14,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 16896,
+              "total": 22256
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 66,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 16,
+                "minimal_rate": 0.6666666666666666,
+                "mean_excess_size": 0.75
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 10,
+                "minimal_rate": 0.4166666666666667,
+                "mean_excess_size": 1.5
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 66,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 35,
+                "minimal_rate": 0.4861111111111111,
+                "mean_excess_size": 1.125
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 66,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 60,
+                "minimal_rate": 0.625,
+                "mean_excess_size": 0.71875
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 111,
+            "minimal_rate": 0.578125,
+            "mean_excess_size": 0.875
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 178,
+            "minimal_rate": 0.9270833333333334,
+            "mean_excess_size": 0.1875
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2565,
+            "checks": 49152,
+            "total": 51717
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 11918,
+            "checks": 49152,
+            "total": 61070
+          },
+          "C5": {
+            "constructions": 28048,
+            "matches": 0,
+            "checks": 49152,
+            "total": 77200
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 16896,
+          "total": 22256
+        },
+        "gap_pairs": 14
+      },
+      "frozen_acquisition_development": {
+        "seed": 3001,
+        "targets": 192,
+        "duplicates_removed": 55,
+        "acquire_at": [
+          24
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 66,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 25,
+            "rejected_by_checker": 0,
+            "scalar_checks": 16896,
+            "experience_pairs": 14,
+            "experience_terms": 69,
+            "gap_pairs_cumulative": 14,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 16896,
+              "total": 22256
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 66,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 16,
+                "minimal_rate": 0.6666666666666666,
+                "mean_excess_size": 0.75
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 10,
+                "minimal_rate": 0.4166666666666667,
+                "mean_excess_size": 1.5
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 66,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 35,
+                "minimal_rate": 0.4861111111111111,
+                "mean_excess_size": 1.125
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 66,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 60,
+                "minimal_rate": 0.625,
+                "mean_excess_size": 0.71875
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 111,
+            "minimal_rate": 0.578125,
+            "mean_excess_size": 0.875
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 178,
+            "minimal_rate": 0.9270833333333334,
+            "mean_excess_size": 0.1875
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2565,
+            "checks": 49152,
+            "total": 51717
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 11918,
+            "checks": 49152,
+            "total": 61070
+          },
+          "C5": {
+            "constructions": 28048,
+            "matches": 0,
+            "checks": 49152,
+            "total": 77200
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 16896,
+          "total": 22256
+        },
+        "gap_pairs": 14
+      },
+      "evaluation": {
+        "familiar": {
+          "seed": 4011,
+          "kind": "ordinary",
+          "targets": 192,
+          "duplicates_removed": 70,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 114,
+              "minimal_rate": 0.59375,
+              "mean_excess_size": 0.7291666666666666
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.036458333333333336
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2427,
+              "checks": 49152,
+              "total": 51579
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 12629,
+              "checks": 49152,
+              "total": 61781
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          },
+          "frozen_acquisition_variant": {
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.036458333333333336
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "intervention_reset": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 69,
+                "minimal_rate": 0.359375,
+                "mean_excess_size": 1.6302083333333333
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 0,
+                "checks": 49152,
+                "total": 49152
+              },
+              "rules": 0
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 0
+            }
+          },
+          "intervention_ablate_experience": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 190,
+                "minimal_rate": 0.9895833333333334,
+                "mean_excess_size": 0.036458333333333336
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 7497,
+                "checks": 49152,
+                "total": 56649
+              },
+              "rules": 41
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 41
+            }
+          }
+        },
+        "composed_A": {
+          "seed": 4012,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 311,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 140,
+              "minimal_rate": 0.7291666666666666,
+              "mean_excess_size": 0.3072916666666667
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 188,
+              "minimal_rate": 0.9791666666666666,
+              "mean_excess_size": 0.020833333333333332
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2203,
+              "checks": 49152,
+              "total": 51355
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 11460,
+              "checks": 49152,
+              "total": 60612
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "composed_B": {
+          "seed": 4013,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 289,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 133,
+              "minimal_rate": 0.6927083333333334,
+              "mean_excess_size": 0.3697916666666667
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 184,
+              "minimal_rate": 0.9583333333333334,
+              "mean_excess_size": 0.041666666666666664
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2203,
+              "checks": 49152,
+              "total": 51355
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 11466,
+              "checks": 49152,
+              "total": 60618
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "adverse": {
+          "seed": 4014,
+          "kind": "adverse",
+          "targets": 192,
+          "duplicates_removed": 603,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 109,
+              "minimal_rate": 0.5677083333333334,
+              "mean_excess_size": 0.7395833333333334
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.020833333333333332
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2491,
+              "checks": 49152,
+              "total": 51643
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13581,
+              "checks": 49152,
+              "total": 62733
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 2,
+      "seed": 3002,
+      "development": {
+        "seed": 3002,
+        "targets": 192,
+        "duplicates_removed": 71,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 71,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 30,
+            "rejected_by_checker": 0,
+            "scalar_checks": 18176,
+            "experience_pairs": 16,
+            "experience_terms": 76,
+            "gap_pairs_cumulative": 16,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18176,
+              "total": 23536
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 71,
+            "rules_after": 74,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 3,
+            "rejected_by_checker": 0,
+            "scalar_checks": 768,
+            "experience_pairs": 18,
+            "experience_terms": 90,
+            "gap_pairs_cumulative": 18,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18944,
+              "total": 24304
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 74,
+            "rules_after": 75,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 19,
+            "experience_terms": 95,
+            "gap_pairs_cumulative": 19,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19200,
+              "total": 24560
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 71,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 16,
+                "minimal_rate": 0.6666666666666666,
+                "mean_excess_size": 0.625
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 8,
+                "minimal_rate": 0.3333333333333333,
+                "mean_excess_size": 1.7083333333333333
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 74,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 40,
+                "minimal_rate": 0.5555555555555556,
+                "mean_excess_size": 0.9027777777777778
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 70,
+                "minimal_rate": 0.9722222222222222,
+                "mean_excess_size": 0.041666666666666664
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 75,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 66,
+                "minimal_rate": 0.6875,
+                "mean_excess_size": 0.5729166666666666
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 95,
+                "minimal_rate": 0.9895833333333334,
+                "mean_excess_size": 0.010416666666666666
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 122,
+            "minimal_rate": 0.6354166666666666,
+            "mean_excess_size": 0.703125
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 173,
+            "minimal_rate": 0.9010416666666666,
+            "mean_excess_size": 0.234375
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2364,
+            "checks": 49152,
+            "total": 51516
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 11216,
+            "checks": 49152,
+            "total": 60368
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 19200,
+          "total": 24560
+        },
+        "gap_pairs": 19
+      },
+      "frozen_acquisition_development": {
+        "seed": 3002,
+        "targets": 192,
+        "duplicates_removed": 71,
+        "acquire_at": [
+          24
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 71,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 30,
+            "rejected_by_checker": 0,
+            "scalar_checks": 18176,
+            "experience_pairs": 16,
+            "experience_terms": 76,
+            "gap_pairs_cumulative": 16,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18176,
+              "total": 23536
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 71,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 16,
+                "minimal_rate": 0.6666666666666666,
+                "mean_excess_size": 0.625
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 8,
+                "minimal_rate": 0.3333333333333333,
+                "mean_excess_size": 1.7083333333333333
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 71,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 40,
+                "minimal_rate": 0.5555555555555556,
+                "mean_excess_size": 0.9027777777777778
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 70,
+                "minimal_rate": 0.9722222222222222,
+                "mean_excess_size": 0.041666666666666664
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 71,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 66,
+                "minimal_rate": 0.6875,
+                "mean_excess_size": 0.5729166666666666
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 95,
+                "minimal_rate": 0.9895833333333334,
+                "mean_excess_size": 0.010416666666666666
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 122,
+            "minimal_rate": 0.6354166666666666,
+            "mean_excess_size": 0.703125
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 173,
+            "minimal_rate": 0.9010416666666666,
+            "mean_excess_size": 0.234375
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2364,
+            "checks": 49152,
+            "total": 51516
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 11187,
+            "checks": 49152,
+            "total": 60339
+          },
+          "C5": {
+            "constructions": 28048,
+            "matches": 0,
+            "checks": 49152,
+            "total": 77200
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 18176,
+          "total": 23536
+        },
+        "gap_pairs": 19
+      },
+      "evaluation": {
+        "familiar": {
+          "seed": 4021,
+          "kind": "ordinary",
+          "targets": 192,
+          "duplicates_removed": 69,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 117,
+              "minimal_rate": 0.609375,
+              "mean_excess_size": 0.9375
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.026041666666666668
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2442,
+              "checks": 49152,
+              "total": 51594
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 12472,
+              "checks": 49152,
+              "total": 61624
+            },
+            "C5": {
+              "constructions": 14024,
+              "matches": 0,
+              "checks": 49152,
+              "total": 63176
+            }
+          },
+          "frozen_acquisition_variant": {
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.026041666666666668
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "intervention_reset": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 69,
+                "minimal_rate": 0.359375,
+                "mean_excess_size": 1.796875
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 0,
+                "checks": 49152,
+                "total": 49152
+              },
+              "rules": 0
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 0
+            }
+          },
+          "intervention_ablate_experience": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 190,
+                "minimal_rate": 0.9895833333333334,
+                "mean_excess_size": 0.026041666666666668
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 6614,
+                "checks": 49152,
+                "total": 55766
+              },
+              "rules": 41
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 41
+            }
+          }
+        },
+        "composed_A": {
+          "seed": 4022,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 329,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 135,
+              "minimal_rate": 0.703125,
+              "mean_excess_size": 0.34375
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 189,
+              "minimal_rate": 0.984375,
+              "mean_excess_size": 0.015625
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2194,
+              "checks": 49152,
+              "total": 51346
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13603,
+              "checks": 49152,
+              "total": 62755
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "composed_B": {
+          "seed": 4023,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 308,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 128,
+              "minimal_rate": 0.6666666666666666,
+              "mean_excess_size": 0.4010416666666667
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 186,
+              "minimal_rate": 0.96875,
+              "mean_excess_size": 0.03125
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2219,
+              "checks": 49152,
+              "total": 51371
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 12906,
+              "checks": 49152,
+              "total": 62058
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "adverse": {
+          "seed": 4024,
+          "kind": "adverse",
+          "targets": 192,
+          "duplicates_removed": 527,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 107,
+              "minimal_rate": 0.5572916666666666,
+              "mean_excess_size": 0.8489583333333334
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 187,
+              "minimal_rate": 0.9739583333333334,
+              "mean_excess_size": 0.03125
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2610,
+              "checks": 49152,
+              "total": 51762
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 14721,
+              "checks": 49152,
+              "total": 63873
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 3,
+      "seed": 3003,
+      "development": {
+        "seed": 3003,
+        "targets": 192,
+        "duplicates_removed": 73,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 79,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 38,
+            "rejected_by_checker": 0,
+            "scalar_checks": 20224,
+            "experience_pairs": 21,
+            "experience_terms": 96,
+            "gap_pairs_cumulative": 21,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 20224,
+              "total": 25584
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 79,
+            "rules_after": 80,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 22,
+            "experience_terms": 102,
+            "gap_pairs_cumulative": 22,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 20480,
+              "total": 25840
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 80,
+            "rules_after": 80,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 0,
+            "rejected_by_checker": 0,
+            "scalar_checks": 0,
+            "experience_pairs": 22,
+            "experience_terms": 102,
+            "gap_pairs_cumulative": 22,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 20480,
+              "total": 25840
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 79,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 12,
+                "minimal_rate": 0.5,
+                "mean_excess_size": 1.0833333333333333
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 3,
+                "minimal_rate": 0.125,
+                "mean_excess_size": 2.5416666666666665
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 80,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 39,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 0.8472222222222222
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.027777777777777776
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 80,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 56,
+                "minimal_rate": 0.5833333333333334,
+                "mean_excess_size": 0.9270833333333334
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 107,
+            "minimal_rate": 0.5572916666666666,
+            "mean_excess_size": 0.9166666666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 170,
+            "minimal_rate": 0.8854166666666666,
+            "mean_excess_size": 0.328125
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2538,
+            "checks": 49152,
+            "total": 51690
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 12802,
+            "checks": 49152,
+            "total": 61954
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 20480,
+          "total": 25840
+        },
+        "gap_pairs": 22
+      },
+      "frozen_acquisition_development": {
+        "seed": 3003,
+        "targets": 192,
+        "duplicates_removed": 73,
+        "acquire_at": [
+          24
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 79,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 38,
+            "rejected_by_checker": 0,
+            "scalar_checks": 20224,
+            "experience_pairs": 21,
+            "experience_terms": 96,
+            "gap_pairs_cumulative": 21,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 20224,
+              "total": 25584
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 79,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 12,
+                "minimal_rate": 0.5,
+                "mean_excess_size": 1.0833333333333333
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 3,
+                "minimal_rate": 0.125,
+                "mean_excess_size": 2.5416666666666665
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 79,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 39,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 0.8472222222222222
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.027777777777777776
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 79,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 56,
+                "minimal_rate": 0.5833333333333334,
+                "mean_excess_size": 0.9270833333333334
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 107,
+            "minimal_rate": 0.5572916666666666,
+            "mean_excess_size": 0.9166666666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 170,
+            "minimal_rate": 0.8854166666666666,
+            "mean_excess_size": 0.328125
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2538,
+            "checks": 49152,
+            "total": 51690
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 12795,
+            "checks": 49152,
+            "total": 61947
+          },
+          "C5": {
+            "constructions": 28048,
+            "matches": 0,
+            "checks": 49152,
+            "total": 77200
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 20224,
+          "total": 25584
+        },
+        "gap_pairs": 22
+      },
+      "evaluation": {
+        "familiar": {
+          "seed": 4031,
+          "kind": "ordinary",
+          "targets": 192,
+          "duplicates_removed": 88,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 100,
+              "minimal_rate": 0.5208333333333334,
+              "mean_excess_size": 0.9114583333333334
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 187,
+              "minimal_rate": 0.9739583333333334,
+              "mean_excess_size": 0.046875
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2585,
+              "checks": 49152,
+              "total": 51737
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 14693,
+              "checks": 49152,
+              "total": 63845
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          },
+          "frozen_acquisition_variant": {
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 187,
+              "minimal_rate": 0.9739583333333334,
+              "mean_excess_size": 0.046875
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "intervention_reset": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 56,
+                "minimal_rate": 0.2916666666666667,
+                "mean_excess_size": 1.8645833333333333
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 0,
+                "checks": 49152,
+                "total": 49152
+              },
+              "rules": 0
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 0
+            }
+          },
+          "intervention_ablate_experience": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 187,
+                "minimal_rate": 0.9739583333333334,
+                "mean_excess_size": 0.046875
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 7734,
+                "checks": 49152,
+                "total": 56886
+              },
+              "rules": 41
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 41
+            }
+          }
+        },
+        "composed_A": {
+          "seed": 4032,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 322,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 131,
+              "minimal_rate": 0.6822916666666666,
+              "mean_excess_size": 0.3697916666666667
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 188,
+              "minimal_rate": 0.9791666666666666,
+              "mean_excess_size": 0.020833333333333332
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2248,
+              "checks": 49152,
+              "total": 51400
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13654,
+              "checks": 49152,
+              "total": 62806
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "composed_B": {
+          "seed": 4033,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 274,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 133,
+              "minimal_rate": 0.6927083333333334,
+              "mean_excess_size": 0.375
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 187,
+              "minimal_rate": 0.9739583333333334,
+              "mean_excess_size": 0.026041666666666668
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2211,
+              "checks": 49152,
+              "total": 51363
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13845,
+              "checks": 49152,
+              "total": 62997
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "adverse": {
+          "seed": 4034,
+          "kind": "adverse",
+          "targets": 192,
+          "duplicates_removed": 421,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 118,
+              "minimal_rate": 0.6145833333333334,
+              "mean_excess_size": 0.65625
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 189,
+              "minimal_rate": 0.984375,
+              "mean_excess_size": 0.020833333333333332
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2549,
+              "checks": 49152,
+              "total": 51701
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 14717,
+              "checks": 49152,
+              "total": 63869
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 4,
+      "seed": 3004,
+      "development": {
+        "seed": 3004,
+        "targets": 192,
+        "duplicates_removed": 62,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 70,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 29,
+            "rejected_by_checker": 0,
+            "scalar_checks": 17920,
+            "experience_pairs": 14,
+            "experience_terms": 68,
+            "gap_pairs_cumulative": 14,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 17920,
+              "total": 23280
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 70,
+            "rules_after": 71,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 15,
+            "experience_terms": 72,
+            "gap_pairs_cumulative": 15,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18176,
+              "total": 23536
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 71,
+            "rules_after": 72,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 16,
+            "experience_terms": 77,
+            "gap_pairs_cumulative": 16,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18432,
+              "total": 23792
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 70,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 16,
+                "minimal_rate": 0.6666666666666666,
+                "mean_excess_size": 0.8333333333333334
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 10,
+                "minimal_rate": 0.4166666666666667,
+                "mean_excess_size": 2.25
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 71,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 37,
+                "minimal_rate": 0.5138888888888888,
+                "mean_excess_size": 0.9305555555555556
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.06944444444444445
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 72,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 52,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 0.8333333333333334
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 95,
+                "minimal_rate": 0.9895833333333334,
+                "mean_excess_size": 0.020833333333333332
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 105,
+            "minimal_rate": 0.546875,
+            "mean_excess_size": 0.8697916666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 176,
+            "minimal_rate": 0.9166666666666666,
+            "mean_excess_size": 0.3177083333333333
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2548,
+            "checks": 49152,
+            "total": 51700
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 11025,
+            "checks": 49152,
+            "total": 60177
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 18432,
+          "total": 23792
+        },
+        "gap_pairs": 16
+      },
+      "frozen_acquisition_development": {
+        "seed": 3004,
+        "targets": 192,
+        "duplicates_removed": 62,
+        "acquire_at": [
+          24
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 70,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 29,
+            "rejected_by_checker": 0,
+            "scalar_checks": 17920,
+            "experience_pairs": 14,
+            "experience_terms": 68,
+            "gap_pairs_cumulative": 14,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 17920,
+              "total": 23280
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 70,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 16,
+                "minimal_rate": 0.6666666666666666,
+                "mean_excess_size": 0.8333333333333334
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 10,
+                "minimal_rate": 0.4166666666666667,
+                "mean_excess_size": 2.25
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 70,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 37,
+                "minimal_rate": 0.5138888888888888,
+                "mean_excess_size": 0.9305555555555556
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.06944444444444445
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 70,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 52,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 0.8333333333333334
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 95,
+                "minimal_rate": 0.9895833333333334,
+                "mean_excess_size": 0.020833333333333332
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 105,
+            "minimal_rate": 0.546875,
+            "mean_excess_size": 0.8697916666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 176,
+            "minimal_rate": 0.9166666666666666,
+            "mean_excess_size": 0.3177083333333333
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2548,
+            "checks": 49152,
+            "total": 51700
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 11019,
+            "checks": 49152,
+            "total": 60171
+          },
+          "C5": {
+            "constructions": 28048,
+            "matches": 0,
+            "checks": 49152,
+            "total": 77200
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 17920,
+          "total": 23280
+        },
+        "gap_pairs": 16
+      },
+      "evaluation": {
+        "familiar": {
+          "seed": 4041,
+          "kind": "ordinary",
+          "targets": 192,
+          "duplicates_removed": 75,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 117,
+              "minimal_rate": 0.609375,
+              "mean_excess_size": 0.6666666666666666
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 191,
+              "minimal_rate": 0.9947916666666666,
+              "mean_excess_size": 0.005208333333333333
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2398,
+              "checks": 49152,
+              "total": 51550
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 11926,
+              "checks": 49152,
+              "total": 61078
+            },
+            "C5": {
+              "constructions": 14024,
+              "matches": 0,
+              "checks": 49152,
+              "total": 63176
+            }
+          },
+          "frozen_acquisition_variant": {
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 191,
+              "minimal_rate": 0.9947916666666666,
+              "mean_excess_size": 0.005208333333333333
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "intervention_reset": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 66,
+                "minimal_rate": 0.34375,
+                "mean_excess_size": 1.7604166666666667
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 0,
+                "checks": 49152,
+                "total": 49152
+              },
+              "rules": 0
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 0
+            }
+          },
+          "intervention_ablate_experience": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 191,
+                "minimal_rate": 0.9947916666666666,
+                "mean_excess_size": 0.005208333333333333
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 7127,
+                "checks": 49152,
+                "total": 56279
+              },
+              "rules": 41
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 41
+            }
+          }
+        },
+        "composed_A": {
+          "seed": 4042,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 311,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 141,
+              "minimal_rate": 0.734375,
+              "mean_excess_size": 0.3385416666666667
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 189,
+              "minimal_rate": 0.984375,
+              "mean_excess_size": 0.015625
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2163,
+              "checks": 49152,
+              "total": 51315
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 10945,
+              "checks": 49152,
+              "total": 60097
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "composed_B": {
+          "seed": 4043,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 293,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 146,
+              "minimal_rate": 0.7604166666666666,
+              "mean_excess_size": 0.2708333333333333
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 188,
+              "minimal_rate": 0.9791666666666666,
+              "mean_excess_size": 0.020833333333333332
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2231,
+              "checks": 49152,
+              "total": 51383
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 11620,
+              "checks": 49152,
+              "total": 60772
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "adverse": {
+          "seed": 4044,
+          "kind": "adverse",
+          "targets": 192,
+          "duplicates_removed": 567,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 113,
+              "minimal_rate": 0.5885416666666666,
+              "mean_excess_size": 0.8020833333333334
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.010416666666666666
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2579,
+              "checks": 49152,
+              "total": 51731
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13341,
+              "checks": 49152,
+              "total": 62493
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 5,
+      "seed": 3005,
+      "development": {
+        "seed": 3005,
+        "targets": 192,
+        "duplicates_removed": 78,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 81,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 40,
+            "rejected_by_checker": 0,
+            "scalar_checks": 20736,
+            "experience_pairs": 22,
+            "experience_terms": 89,
+            "gap_pairs_cumulative": 22,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 20736,
+              "total": 26096
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 81,
+            "rules_after": 83,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 2,
+            "rejected_by_checker": 0,
+            "scalar_checks": 512,
+            "experience_pairs": 24,
+            "experience_terms": 102,
+            "gap_pairs_cumulative": 24,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 21248,
+              "total": 26608
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 83,
+            "rules_after": 83,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 0,
+            "rejected_by_checker": 0,
+            "scalar_checks": 0,
+            "experience_pairs": 24,
+            "experience_terms": 102,
+            "gap_pairs_cumulative": 24,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 21248,
+              "total": 26608
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 81,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 13,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 1.0
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 2,
+                "minimal_rate": 0.08333333333333333,
+                "mean_excess_size": 2.9166666666666665
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 83,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 34,
+                "minimal_rate": 0.4722222222222222,
+                "mean_excess_size": 1.1944444444444444
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 70,
+                "minimal_rate": 0.9722222222222222,
+                "mean_excess_size": 0.027777777777777776
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 83,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 62,
+                "minimal_rate": 0.6458333333333334,
+                "mean_excess_size": 0.53125
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 109,
+            "minimal_rate": 0.5677083333333334,
+            "mean_excess_size": 0.8385416666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 168,
+            "minimal_rate": 0.875,
+            "mean_excess_size": 0.375
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2469,
+            "checks": 49152,
+            "total": 51621
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 12670,
+            "checks": 49152,
+            "total": 61822
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 21248,
+          "total": 26608
+        },
+        "gap_pairs": 24
+      },
+      "frozen_acquisition_development": {
+        "seed": 3005,
+        "targets": 192,
+        "duplicates_removed": 78,
+        "acquire_at": [
+          24
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 81,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 40,
+            "rejected_by_checker": 0,
+            "scalar_checks": 20736,
+            "experience_pairs": 22,
+            "experience_terms": 89,
+            "gap_pairs_cumulative": 22,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 20736,
+              "total": 26096
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 81,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 13,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 1.0
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 2,
+                "minimal_rate": 0.08333333333333333,
+                "mean_excess_size": 2.9166666666666665
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 81,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 34,
+                "minimal_rate": 0.4722222222222222,
+                "mean_excess_size": 1.1944444444444444
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 70,
+                "minimal_rate": 0.9722222222222222,
+                "mean_excess_size": 0.027777777777777776
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 81,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 62,
+                "minimal_rate": 0.6458333333333334,
+                "mean_excess_size": 0.53125
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 109,
+            "minimal_rate": 0.5677083333333334,
+            "mean_excess_size": 0.8385416666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 168,
+            "minimal_rate": 0.875,
+            "mean_excess_size": 0.375
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2469,
+            "checks": 49152,
+            "total": 51621
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 12648,
+            "checks": 49152,
+            "total": 61800
+          },
+          "C5": {
+            "constructions": 28048,
+            "matches": 0,
+            "checks": 49152,
+            "total": 77200
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 20736,
+          "total": 26096
+        },
+        "gap_pairs": 24
+      },
+      "evaluation": {
+        "familiar": {
+          "seed": 4051,
+          "kind": "ordinary",
+          "targets": 192,
+          "duplicates_removed": 66,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 124,
+              "minimal_rate": 0.6458333333333334,
+              "mean_excess_size": 0.8125
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.03125
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2480,
+              "checks": 49152,
+              "total": 51632
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13775,
+              "checks": 49152,
+              "total": 62927
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          },
+          "frozen_acquisition_variant": {
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.03125
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "intervention_reset": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.3697916666666667,
+                "mean_excess_size": 1.6875
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 0,
+                "checks": 49152,
+                "total": 49152
+              },
+              "rules": 0
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 0
+            }
+          },
+          "intervention_ablate_experience": {
+            "C4": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 189,
+                "minimal_rate": 0.984375,
+                "mean_excess_size": 0.036458333333333336
+              },
+              "ops": {
+                "constructions": 0,
+                "matches": 7064,
+                "checks": 49152,
+                "total": 56216
+              },
+              "rules": 41
+            },
+            "C5": {
+              "summary": {
+                "targets": 192,
+                "answered": 192,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 192,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "ops": {
+                "constructions": 14024,
+                "matches": 0,
+                "checks": 49152,
+                "total": 63176
+              },
+              "rules": 41
+            }
+          }
+        },
+        "composed_A": {
+          "seed": 4052,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 268,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 136,
+              "minimal_rate": 0.7083333333333334,
+              "mean_excess_size": 0.34375
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.010416666666666666
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2237,
+              "checks": 49152,
+              "total": 51389
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13792,
+              "checks": 49152,
+              "total": 62944
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "composed_B": {
+          "seed": 4053,
+          "kind": "composed",
+          "targets": 192,
+          "duplicates_removed": 224,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 137,
+              "minimal_rate": 0.7135416666666666,
+              "mean_excess_size": 0.3125
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2168,
+              "checks": 49152,
+              "total": 51320
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 13343,
+              "checks": 49152,
+              "total": 62495
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        },
+        "adverse": {
+          "seed": 4054,
+          "kind": "adverse",
+          "targets": 192,
+          "duplicates_removed": 529,
+          "arms": {
+            "C2": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            },
+            "C3": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 100,
+              "minimal_rate": 0.5208333333333334,
+              "mean_excess_size": 0.9583333333333334
+            },
+            "C4": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 190,
+              "minimal_rate": 0.9895833333333334,
+              "mean_excess_size": 0.026041666666666668
+            },
+            "C5": {
+              "targets": 192,
+              "answered": 192,
+              "incomplete": 0,
+              "wrong": 0,
+              "minimal": 192,
+              "minimal_rate": 1.0,
+              "mean_excess_size": 0.0
+            }
+          },
+          "ops": {
+            "C2": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            },
+            "C3": {
+              "constructions": 0,
+              "matches": 2649,
+              "checks": 49152,
+              "total": 51801
+            },
+            "C4": {
+              "constructions": 0,
+              "matches": 16131,
+              "checks": 49152,
+              "total": 65283
+            },
+            "C5": {
+              "constructions": 0,
+              "matches": 0,
+              "checks": 49152,
+              "total": 49152
+            }
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_seconds_not_a_result": 44.06
+}

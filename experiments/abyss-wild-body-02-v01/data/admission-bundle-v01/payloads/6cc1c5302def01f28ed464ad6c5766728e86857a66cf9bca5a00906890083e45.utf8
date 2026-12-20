@@ -1,0 +1,10 @@
+Jina v5 Nano Sovereign CUDA + Memory Ascent 256 MiB Job Appendage Results
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=jina-v5-nano, sovereign-cuda, cuda-graphs, turboquant, memory-ascent]
+
+Completed all three optimization tiers for jina-embeddings-v5-text-nano-retrieval in phoenix-embed + kammi-embed and verified the end-to-end Memory Ascent appendage boundary:
+- Tier 1: OutputSelector::no_default().with("sentence_embedding"), reusable BPE TensorScratch, single-pass embed_pad_free_flat (also eliminating duplicate tokenization in kammi-embed), wide::f32x8 L2 norm & MRL truncation.
+- Tier 2: EP-aware variant selection (model_fp16.onnx first for Cuda/DirectML, model_q4f16.onnx default for CPU).
+- Tier 3: Sovereign pure-Rust CUDA 12 EuroBERT runner (cuda_eurobert.rs) with NVRTC PTX cache, single sequential weight read, varlen zero-padding FlashAttention, packed QKV/GateUp cublasGemmEx, and CUDA Graph capture/replay (PHOENIX_EMBED_CUDA_GRAPH=1).
+- Bench (phoenix-jina-bench): Single query 26.379 ms (CPU q4f16) -> 1.107 ms (Sovereign CUDA+Graphs, 0.929-0.963 ms in E2E warm runs); QUERY_32 423.682 ms -> 3.916 ms (126,647 tok/s, ~108x); DOCS_24 3128.756 ms -> 26.786 ms (pad_ratio=1.000, 96,094 tok/s, ~117x); >=0.999998 cosine vs ORT CPU FP16 across 768/512/256 MRL dims.
+- Memory Ascent 256 MiB Job Worker (memory-ascent-jina-appendage-v01): 1,024 docs -> .phxe1 + 4-bit/2-bit .phxq1; inside 256 MiB Win32 Job Object peak job memory was 2.234 MiB (768d) / 1.875 MiB (256d MRL) with 100% 4-bit Recall@1 and 47.7-124.8 us + 1.8-3.9 us search+rerank.
+Registered as research:run:jina-v5-appendage-optimisation-v01:tier1-3-sovereign-cuda-graphs-e2e-20261207t1600z:a001.

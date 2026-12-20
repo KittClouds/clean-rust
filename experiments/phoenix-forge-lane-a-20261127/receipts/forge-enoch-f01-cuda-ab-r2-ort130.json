@@ -1,0 +1,363 @@
+{
+  "baseline": {
+    "expected_mentions": 4427,
+    "ner_fingerprint_blake3": "e243fc22d87dcc5bd3be9b13e6556b5d938db4dd29bd9329379a267b1be91e1e",
+    "receipt_sha256": "7d0b5aa33290cb84db7753ed176af6172dbd64685eea65e6984f4d33126ee645"
+  },
+  "benchmark_id": "PHOENIX_FORGE_ENOCH_F01_CUDA_AB",
+  "claim_scope": "matched full-source CPU/CUDA FP32 inference on Complete Enoch; no semantic-quality claim",
+  "limits": [
+    "Strict CUDA provider registration passed, but this receipt's timed runs are not a substitute for operator-placement profile evidence.",
+    "Exact parity is output reproducibility against B08, not semantic recall/precision.",
+    "No production promotion is claimed."
+  ],
+  "model": {
+    "assets": {
+      "asset_bytes": 1124912579,
+      "asset_count": 75,
+      "asset_manifest_sha256": "dc7cc1e05603f8a5066f000c14245ec0759abf640c3887e54ed4473098b3cb4c",
+      "onnxruntime_cuda_provider_dll_sha256": "343f7cd44b2888864136fce33abf0b011cf0c941c6d0005ed583374591f19c89",
+      "onnxruntime_dll_sha256": "4d6e44c81b17b2c5e1d1d2b7e64258685e685fa12af3f97941c61b32efb56ab5",
+      "onnxruntime_providers_shared_dll_sha256": "07d77c7a6d41bb370bb4e9ac461397d7ec21068173d6fd8eba264d9a0e6c88c2"
+    },
+    "gliner25_rs_revision": "a639bad1ee744a7884deea2bd01512fddd886b8d",
+    "intra_threads": 8,
+    "precision": "FP32",
+    "revision": "fastino/gliner2.5-base-v1@72ac19b486cd4557424c8d61114e7530c243e9b0",
+    "runtime": "ONNX Runtime GPU 1.30.0 DLL used by both arms"
+  },
+  "protocol": {
+    "all_cpu_repeated_outputs_exact": true,
+    "all_cpu_runs_exact_b08": false,
+    "all_cuda_repeated_outputs_exact": true,
+    "all_cuda_runs_exact_b08": false,
+    "chunk_words": 384,
+    "cpu_median_micros": 87464745,
+    "cpu_model_load_micros": 2077739,
+    "cpu_warmup": {
+      "elapsed_micros": 88029015,
+      "order": "CPU:warmup",
+      "output": {
+        "by_label": {
+          "angel": 264,
+          "deity": 520,
+          "event": 369,
+          "people group": 690,
+          "person": 1095,
+          "place": 1227,
+          "religious text": 258
+        },
+        "count": 4423,
+        "identity_fingerprint_blake3": "98365e9c8be6f7b8a7e82bfc791d3a22b9563ed81dca87d11137c7ba32a40bcf",
+        "invalid_labels": 0,
+        "invalid_region_spans": 0,
+        "invalid_source_spans": 0,
+        "non_finite_scores": 0,
+        "output_fingerprint_blake3": "81dbbc40d9ce58ce9a526235e28a3f9588372e1e4c6a8ca8718c182ac2e25f5f"
+      },
+      "pair": null
+    },
+    "cuda_median_micros": 7328659,
+    "cuda_model_load_micros": 2896202,
+    "cuda_speedup_vs_matched_cpu": 11.934617915774222,
+    "cuda_warmup": {
+      "elapsed_micros": 8602120,
+      "order": "CUDA:warmup",
+      "output": {
+        "by_label": {
+          "angel": 264,
+          "deity": 521,
+          "event": 369,
+          "people group": 689,
+          "person": 1094,
+          "place": 1227,
+          "religious text": 259
+        },
+        "count": 4423,
+        "identity_fingerprint_blake3": "3439ead83e1cc5481628e42bdaf71ed80a9a829a4e414d4ce19b9b9368c3671a",
+        "invalid_labels": 0,
+        "invalid_region_spans": 0,
+        "invalid_source_spans": 0,
+        "non_finite_scores": 0,
+        "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+      },
+      "pair": null
+    },
+    "matched_provider_identity_qualified": false,
+    "measured_pairs": 5,
+    "order": "alternating CPU_then_CUDA and CUDA_then_CPU",
+    "overlap_words": 64,
+    "paired_identity_exact": false,
+    "region_count": 26,
+    "score_drift": {
+      "compared_arm": "full-source warmup outputs; excluded from latency samples",
+      "cpu_identity_count": 4423,
+      "cuda_identity_count": 4423,
+      "extra_on_cuda": 2,
+      "matched_identities": 4421,
+      "matched_score_max_abs_delta": 0.0024953484535217285,
+      "matched_score_mean_abs_delta": 0.00014000394931612875,
+      "matched_score_threshold_crossings": 0,
+      "missing_from_cuda": 2,
+      "note": "Score drift is computed from the first warmup output and is separate from measured timing samples."
+    },
+    "threshold": 0.5,
+    "threshold_crossings": 0,
+    "trials": [
+      {
+        "elapsed_micros": 86272137,
+        "order": "CPU:CPU_then_CUDA",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 520,
+            "event": 369,
+            "people group": 690,
+            "person": 1095,
+            "place": 1227,
+            "religious text": 258
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "98365e9c8be6f7b8a7e82bfc791d3a22b9563ed81dca87d11137c7ba32a40bcf",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "81dbbc40d9ce58ce9a526235e28a3f9588372e1e4c6a8ca8718c182ac2e25f5f"
+        },
+        "pair": 1
+      },
+      {
+        "elapsed_micros": 6974923,
+        "order": "CUDA:CPU_then_CUDA",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 521,
+            "event": 369,
+            "people group": 689,
+            "person": 1094,
+            "place": 1227,
+            "religious text": 259
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "3439ead83e1cc5481628e42bdaf71ed80a9a829a4e414d4ce19b9b9368c3671a",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+        },
+        "pair": 1
+      },
+      {
+        "elapsed_micros": 86947952,
+        "order": "CPU:CUDA_then_CPU",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 520,
+            "event": 369,
+            "people group": 690,
+            "person": 1095,
+            "place": 1227,
+            "religious text": 258
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "98365e9c8be6f7b8a7e82bfc791d3a22b9563ed81dca87d11137c7ba32a40bcf",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "81dbbc40d9ce58ce9a526235e28a3f9588372e1e4c6a8ca8718c182ac2e25f5f"
+        },
+        "pair": 2
+      },
+      {
+        "elapsed_micros": 7088422,
+        "order": "CUDA:CUDA_then_CPU",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 521,
+            "event": 369,
+            "people group": 689,
+            "person": 1094,
+            "place": 1227,
+            "religious text": 259
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "3439ead83e1cc5481628e42bdaf71ed80a9a829a4e414d4ce19b9b9368c3671a",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+        },
+        "pair": 2
+      },
+      {
+        "elapsed_micros": 88263433,
+        "order": "CPU:CPU_then_CUDA",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 520,
+            "event": 369,
+            "people group": 690,
+            "person": 1095,
+            "place": 1227,
+            "religious text": 258
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "98365e9c8be6f7b8a7e82bfc791d3a22b9563ed81dca87d11137c7ba32a40bcf",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "81dbbc40d9ce58ce9a526235e28a3f9588372e1e4c6a8ca8718c182ac2e25f5f"
+        },
+        "pair": 3
+      },
+      {
+        "elapsed_micros": 8534483,
+        "order": "CUDA:CPU_then_CUDA",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 521,
+            "event": 369,
+            "people group": 689,
+            "person": 1094,
+            "place": 1227,
+            "religious text": 259
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "3439ead83e1cc5481628e42bdaf71ed80a9a829a4e414d4ce19b9b9368c3671a",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+        },
+        "pair": 3
+      },
+      {
+        "elapsed_micros": 87470354,
+        "order": "CPU:CUDA_then_CPU",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 520,
+            "event": 369,
+            "people group": 690,
+            "person": 1095,
+            "place": 1227,
+            "religious text": 258
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "98365e9c8be6f7b8a7e82bfc791d3a22b9563ed81dca87d11137c7ba32a40bcf",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "81dbbc40d9ce58ce9a526235e28a3f9588372e1e4c6a8ca8718c182ac2e25f5f"
+        },
+        "pair": 4
+      },
+      {
+        "elapsed_micros": 8556535,
+        "order": "CUDA:CUDA_then_CPU",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 521,
+            "event": 369,
+            "people group": 689,
+            "person": 1094,
+            "place": 1227,
+            "religious text": 259
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "3439ead83e1cc5481628e42bdaf71ed80a9a829a4e414d4ce19b9b9368c3671a",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+        },
+        "pair": 4
+      },
+      {
+        "elapsed_micros": 87464745,
+        "order": "CPU:CPU_then_CUDA",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 520,
+            "event": 369,
+            "people group": 690,
+            "person": 1095,
+            "place": 1227,
+            "religious text": 258
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "98365e9c8be6f7b8a7e82bfc791d3a22b9563ed81dca87d11137c7ba32a40bcf",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "81dbbc40d9ce58ce9a526235e28a3f9588372e1e4c6a8ca8718c182ac2e25f5f"
+        },
+        "pair": 5
+      },
+      {
+        "elapsed_micros": 7328659,
+        "order": "CUDA:CPU_then_CUDA",
+        "output": {
+          "by_label": {
+            "angel": 264,
+            "deity": 521,
+            "event": 369,
+            "people group": 689,
+            "person": 1094,
+            "place": 1227,
+            "religious text": 259
+          },
+          "count": 4423,
+          "identity_fingerprint_blake3": "3439ead83e1cc5481628e42bdaf71ed80a9a829a4e414d4ce19b9b9368c3671a",
+          "invalid_labels": 0,
+          "invalid_region_spans": 0,
+          "invalid_source_spans": 0,
+          "non_finite_scores": 0,
+          "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+        },
+        "pair": 5
+      }
+    ],
+    "warmup_runs_per_arm": 1,
+    "window_count": 236
+  },
+  "resource_sampling": {
+    "gpu_utilization_samples": null,
+    "host_working_set_peak_bytes": null,
+    "reason": "not sampled in the first latency loop; separate resource measurement required to avoid perturbing the benchmark",
+    "vram_peak_bytes": null
+  },
+  "retention": {
+    "mention_surfaces_persisted": false,
+    "parsed_document_data_persisted": false,
+    "receipt_contains_only_metadata_counts_hashes_and_timings": true,
+    "source_text_persisted": false,
+    "temporary_indexes_persisted": false
+  },
+  "schema": "phoenix_forge_enoch_f01_cuda_ab_v01",
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "bytes": 329220,
+    "parsed_document_data_persisted": false,
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "source_text_persisted": false
+  },
+  "status": "FAIL_PROVIDER_OUTPUT_DIVERGENCE"
+}

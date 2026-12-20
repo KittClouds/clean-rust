@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
 use crate::poincare::{self, PoincareBall};
-use crate::MetricF32;
+use crate::{MetricF32, MetricIdentity, MetricKind};
 
 const DEFAULT_EPS: f32 = 1e-6;
 const PI: f32 = core::f32::consts::PI;
@@ -502,6 +502,13 @@ impl MetricF32 for HybridInteriorMetric {
     #[inline]
     fn project_to_ball(&self, vector: &mut [f32]) {
         poincare::project_to_ball_inplace(vector, self.curvature, self.eps);
+    }
+
+    fn identity(&self) -> MetricIdentity {
+        MetricIdentity::known(
+            MetricKind::HybridInterior,
+            [self.curvature.to_bits(), self.eps.to_bits(), 0, 0],
+        )
     }
 }
 
@@ -1695,9 +1702,7 @@ pub fn busemann_signature(
     }
 
     if !(x_norm_sq.is_finite() && x_norm_sq < 1.0 - config.eps) {
-        return Err(HybridSpaceError::BusemannPointOutsideBall {
-            norm_sq: x_norm_sq,
-        });
+        return Err(HybridSpaceError::BusemannPointOutsideBall { norm_sq: x_norm_sq });
     }
 
     let mut scores = Vec::with_capacity(prototypes.len());
@@ -1717,12 +1722,7 @@ pub fn busemann_signature(
             });
         }
 
-        let score = busemann_score_unit_ball(
-            &x_unit,
-            x_norm_sq,
-            prototype,
-            config.eps,
-        )?;
+        let score = busemann_score_unit_ball(&x_unit, x_norm_sq, prototype, config.eps)?;
 
         scores.push(BusemannPrototypeScore {
             prototype_id: prototype.prototype_id,
@@ -1952,10 +1952,7 @@ mod busemann_tests {
 
         let point = vec![0.45, 0.0];
 
-        let prototypes = vec![
-            proto(1, 1.0, 0.0),
-            proto(2, -1.0, 0.0),
-        ];
+        let prototypes = vec![proto(1, 1.0, 0.0), proto(2, -1.0, 0.0)];
 
         let sig = busemann_signature(&point, 1.0, &prototypes, config)?;
 
@@ -1980,10 +1977,7 @@ mod busemann_tests {
 
         let point = vec![0.0, 0.0];
 
-        let prototypes = vec![
-            proto(1, 1.0, 0.0),
-            proto(2, -1.0, 0.0),
-        ];
+        let prototypes = vec![proto(1, 1.0, 0.0), proto(2, -1.0, 0.0)];
 
         let sig = busemann_signature(&point, 1.0, &prototypes, config)?;
 
@@ -2000,10 +1994,7 @@ mod busemann_tests {
 
         let point = vec![1.2, 0.0];
 
-        let prototypes = vec![
-            proto(1, 1.0, 0.0),
-            proto(2, -1.0, 0.0),
-        ];
+        let prototypes = vec![proto(1, 1.0, 0.0), proto(2, -1.0, 0.0)];
 
         let err = busemann_signature(&point, 1.0, &prototypes, config);
 

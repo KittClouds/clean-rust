@@ -1,0 +1,135 @@
+[
+ [
+  "stage0-a001",
+  "completed",
+  "Reproduction of the handoff controls from the GR05 packet (sha256 verified on original and working copies). Deterministic fields identical to the reference results (0 differences). Quoted figures reproduced: 41 shared rules, 912 incremental, 2283 batch, 14028 memoization, 19636 learned-rule enumeration. Development reproduction only; no independent holdout.",
+  [
+   "receipts/stage0-reproduction.md",
+   "packet-original",
+   "reference",
+   "stage0",
+   "tools/compare_reference.py"
+  ]
+ ],
+ [
+  "stage1-screen-a001",
+  "completed",
+  "Stage 1 screen of exposed microcensuses only: BDD order sensitivity (paired linear, separated about fourfold per pair; order chosen by the control, no public-structure heuristic); guards 0 of 22 domains exact by one rectangle, mean coverage 0.63, mean exact cover 4.04 rectangles; abstraction fixture with ablate/restore contrast (fixture built to contain the mechanism; supplied_factor_only is self-learned); final-state vs full-trace commutation 24 vs 6 of 36. No predictions frozen.",
+  [
+   "receipts/stage1-screen-exposed.md"
+  ]
+ ],
+[
+  "wpa-representation-a001",
+  "completed",
+  "WP-A representation screen, exposed data only. Public first-appearance BDD order equals the exhaustive optimum on the 6 pairs instances where computed (m=2,3); linear 4m nodes to m=6 while index order reaches 36-156 at m=4-6. Random terms within 2x of best for every order. Compiled BDDs checked against the scalar evaluator. No fresh test; no predictions frozen for this screen.",
+  [
+    "receipts/screens/representation-screen-a001.json",
+    "sidecar/ad/bdd.py",
+    "sidecar/screens/representation.py"
+  ]
+],
+[
+  "wpb-guards-a001",
+  "completed",
+  "WP-B guard screen, exposed 3-atom equality domains. Single rectangle exact on 0 of 22 (mean coverage 0.633, mean 11.5 counterexamples, max 19; matches handoff reference). Counterexample-only disjunction exact on 22 of 22 with zero false worlds, 3.5 rectangles and 28.3 verifier calls on average. No fresh guard test; G3 not implemented.",
+  [
+    "receipts/screens/guards-screen-a001.json",
+    "sidecar/ad/guards.py",
+    "sidecar/screens/guards.py"
+  ]
+],
+[
+  "wpd-transitions-a001",
+  "completed",
+  "WP-D transition screen, exposed microcensus. 2 bits: 24 of 36 ordered action pairs certified by final state, 18 false (75%); 6 trace-commuting. 3 bits: 63 of 81 certified, 54 false (86%); 9 trace-commuting. Reproduced by a002 from the committed driver. No fresh interface test; no interventions run.",
+  [
+    "receipts/screens/transitions-screen-a001.json",
+    "receipts/screens/transitions-screen-a002.json",
+    "sidecar/ad/transitions.py",
+    "sidecar/screens/transitions.py"
+  ]
+],
+[
+  "wpc-static-exposed-a001",
+  "completed",
+  "WP-C static screen, exposed targets (80: 40 ordinary, 40 composed, sizes 6-9). C2 and C5 minimal 80 of 80; C4 self laws 78 of 80; C3 textbook seven laws 45 of 80; C1 flat capped at 20000 constructions per task incomplete on 45 of 80. No wrong answers in any arm.",
+  [
+    "receipts/screens/discovery-static-exposed-a001.json",
+    "sidecar/ad/discovery.py",
+    "sidecar/ad/census.py",
+    "sidecar/screens/static_screen.py"
+  ]
+],
+[
+  "wpc-static-exposed-a002",
+  "completed",
+  "Replicate of wpc-static-exposed-a001 on the pre-freeze code state. Deterministic fields identical to a001.",
+  [
+    "receipts/screens/discovery-static-exposed-a002.json"
+  ]
+],
+[
+  "wpc-superseded-experience-a001",
+  "superseded",
+  "First developmental loop, superseded before the freeze. Its experience channel was empty by construction: the learner's own normalised answers contain a redex, and the redex guard discarded every pair (experience_added 0 at checkpoints 24, 96, 192 on exposed seed 1001). Fixed in commit bd51a98f: gap pairs (target, exact answer) with the guard applied to census enumeration only. The defect did not change any answer on that stream. Not evidence.",
+  [
+    "receipts/development/superseded-experience-channel-a001.md"
+  ]
+],
+[
+  "stage2-development-a001",
+  "completed",
+  "Stage 2 developmental histories, seeds 2101, 2102, 2103 (192 ordinary tasks each; checkpoints 24, 96, 192). Development only, no pooled prediction. C4 minimal on development 0.891 to 0.896 overall; windows rise from 0.17-0.29 (no rules) to 0.97-0.99 and 0.97-1.00. Zero wrong answers. Acquisition: 41 census rules and 35-36 experience rules per history at checkpoint 192.",
+  [
+    "receipts/development/stage2-development-a001.json"
+  ]
+],
+[
+  "stage3-fresh-eval-a001",
+  "completed",
+  "Stage 3 frozen evaluation (commit f87a1a00 predictions, bd51a98f code). Five developmental histories (seeds 3001-3005), frozen, then four fresh populations of 192 per history: familiar, composed A, composed B, adverse. Predictions F1-F11 checked: 11 of 11 pass. C4 minimal 0.976-0.988 on all populations; C3 0.57-0.71; C2 and C5 exact. Reset drops C4 to 0.345; census-only ablation gives 0.9865; acquisition at 24 only gives 0.9875. Experience-family rules fired 3 times in 3840 targets (firing audit). Term overlap with development 2-3%. Zero wrong answers. Fresh WP-B, WP-D tests, anti-unification and sham arms not run. Return report GR05-AD-DF-01-RETURN-REPORT.md. ANAMNESIS note reopened (read-only).",
+  [
+    "receipts/development/stage3-fresh-eval-a001.json",
+    "receipts/development/prediction-check-stage3-a001.json",
+    "receipts/development/overlap-audit-a001.json",
+    "receipts/development/experience-ledger-stage3-a001.json",
+    "receipts/development/rule-firing-audit-stage3-a001.json",
+    "PREDICTIONS-FROZEN-STAGE2-3.md",
+    "sidecar/screens/development.py",
+    "sidecar/ad/discovery.py",
+    "analysis/check_predictions.py",
+    "analysis/export_experience.py",
+    "analysis/firing.py",
+    "analysis/overlap.py",
+    "GR05-AD-DF-01-RETURN-REPORT.md"
+  ]
+],
+  ["ad2-boundary-audit-a001", "completed", "AD-DF-02 information-boundary audit of the 95 AD-DF-01 gap pairs (read-only). All 95 answers equal the oracle minimum and are smaller than the target; they came from the learner's own exact C2 semantic table (participant-computed, uncharged to acquisition); the evaluator-only oracle was read only for scoring. No evaluator-only information entered acquisition. AD-DF-02 charges the solver and bounds it to a depth-6 peephole table.", ["receipts2/boundary-audit-a001.json", "analysis2/audit_boundary.py"]],
+  ["ad2-au-census-exposed-a001", "completed", "Exhaustive paired anti-unification census, 3 atoms, terms of size <= 7 (2,007 non-minimal terms paired with their class minimum), exposed. whole 477 valid laws; shape 477 valid and 96 instance-valid but universally invalid; typed 561 valid and 202 invalid. All 41 census rules recovered exactly in every mode; zero independent recheck failures; zero instance-recovery failures.", ["receipts2/au-census-exposed-a001.json", "sidecar/ad2/au.py", "sidecar/ad2/pattern.py", "sidecar/screens2/census_au.py"]],
+  ["ad2-cond-screen-exposed-a001", "completed", "Conditional acquisition screen on the 96 shape generalisations that fail verification (3 atoms, exposed). G1 (single rectangle, counterexample-only) admissible 18; G2 (union of rectangles, counterexample-only) admissible and exact on 96/96; G3 (pairwise-projection closure, domain-exposed control) admissible 64 and 32 failed independent certification. Guarded laws carry no universal authority.", ["receipts2/cond-screen-exposed-a001.json", "sidecar/ad2/cond.py", "sidecar/screens2/cond_screen.py"]],
+  ["ad2-dev-screen-exposed-a001", "completed", "Exposed developmental screens, stage base seed 9100 (a001 14 arms x 4 histories; a002 four arms with restore, sham and large-size controls; a003 full rerun plus predictions dry run, 16 of 17 with the F15 class-overlap threshold then 0.6, changed to 0.9 before the freeze). Used to set thresholds. Not frozen evidence.", ["receipts2/dev-screen-exposed-a001.json", "receipts2/dev-screen-exposed-a002.json", "receipts2/dev-screen-exposed-a003.json", "receipts2/prediction-dryrun-exposed.json", "sidecar/ad2/learner.py", "sidecar/ad2/gen2.py", "sidecar/screens2/dev_screen.py"]],
+  ["ad2-predictions-freeze-a001", "completed", "Predictions F1-F17 frozen in commit 91b75527 before any fresh population (stage base seed 4100) was generated. Thresholds were set after exposed screens with those results in view; exposed and fresh seeds are disjoint.", ["PREDICTIONS-FROZEN-AD2.md", "analysis2/check_predictions.py"]],
+  ["ad2-dev-screen-fresh-a001", "completed", "Fresh developmental evaluation, stage base seed 4100: 4 histories (abs, dist, dem, mixed; 120 tasks), 8 test families of 40 at sizes 8-12, 14 arms plus freeze/reset/restore/exchange/supplied-copy/size-matched random census/valid-irrelevant sham controls. Frozen predictions F1-F17: 17 of 17 pass. Experience-only AU 0.45-0.72 pooled minimal rate (none 0.013, whole-term 0.05-0.07, census7 0.959, census6 0.744, bounded memo 0.881); guarded 0.65-0.88; unverified AU 212-301 wrong answers per 320; zero wrong in every other arm. F12 passed partly trivially (libraries larger than the census in two histories). Post-freeze code deltas: learner improver_depth parameter and gen2 ATOMS hook (defaults preserve frozen behaviour).", ["receipts2/dev-screen-fresh-a001.json", "receipts2/dev-screen-fresh-a001.log", "receipts2/prediction-check-fresh-a001.json"]],
+  ["ad2-bootstrap-fresh-a001", "completed", "Second-generation law analysis on fresh histories: laws adopted from gaps that earlier laws had already shrunk. Removing them drops the pooled rate by 0.30-0.47 (au-shape) and 0.01-0.12 (au-raw). Generalised laws enable further useful laws; whole-term laws did not.", ["receipts2/bootstrap-fresh-a001.json", "analysis2/bootstrap_fresh.py"]],
+  ["ad2-scale-screen-exposed-a001", "superseded", "First scale screen (V=4..12). Superseded: its exact-memo comparator used the world-enumerating Census table (world setup was outside the timed build, and V=10 was censored by an implementation artefact rather than memory) and process_time. Replaced by a002 with arithmetic packed tables and a memory cap.", ["receipts2/scale-screen-exposed-a001.json"]],
+  ["ad2-scale-screen-exposed-a002", "completed", "Scale screen exposed, V = 4, 6, 8, 10, 12, 120 targets per V. Laws acquired once at 4 atoms (49 AU laws 0.42 s; 41 census laws 0.22 s) applied unchanged at every V: zero wrong answers by packed 4^V-world signatures. Mean reduction AU 4.52/3.85/3.53/3.25/3.39, census 5.27/4.40/4.19/3.74/3.91, memo d6 5.27/4.26/3.93/censored/censored, memo d5 4.81/3.73/3.60/3.17/censored. Table builds censored at V=10 depth 6 and V=12 depth 4-6 by a 1.5 GB cap. Exactness only at V=6 (oracle depth 10).", ["receipts2/scale-screen-exposed-a002.json", "sidecar/ad2/packed.py", "sidecar/screens2/scale_screen.py"]],
+  ["ad2-beyond-census-a001", "completed", "Post-freeze exploratory arm (not among F1-F17): au-census with improver depth 6/8/9 against census7 and census8. Exposed 120 and 480 tasks and fresh 120 tasks. Exposed (120 tasks): +0.0125 (dist, 3 laws) and +0.0063 (mixed, 5 laws), 0 in abs and dem. Fresh (120 tasks): dist 0.959 -> 0.975 (2 laws), mixed 0.959 -> 0.981 (4 laws), 0 in abs and dem; zero wrong answers; depth-8 matched census adds nothing. Small but real gain beyond the census from experience-derived generalised laws; improver cost 11,176 constructions against 21,556 for census depth 8.", ["receipts2/beyond-census-exposed-a001.json", "receipts2/beyond-census-fresh-a001.json", "receipts2/beyond-census-fresh-a001.log", "sidecar/screens2/beyond_census.py"]],
+  ["ad2-beyond-census-h480-a001", "aborted", "Exploratory beyond-census run with a 480-task history on exposed seeds. Stopped by the operator by process id after more than 25 CPU-minutes without output (the script writes its receipt only at the end); no receipt exists. No result is claimed; the 120-task runs are the evidence.", ["sidecar/screens2/beyond_census.py"]],
+  ["ad3-support-control-a001", "completed", "AD-DF-03 standalone mathematical control (owner-supplied script, saved verbatim, sha256 a351d984...1a46): size <= d depends on at most floor((d+1)/2) atoms; 44,914 classes enumerated over four atoms (essential-atom histogram 1:20, 2:940, 3:12,330, 4:26,120, 5:5,504); local lookup agrees with the global table with 0 mismatches at bounds 6 (860 hits) and 8 (6,580 hits); absorption check passes. Tests cost and membership only, not the lab implementation.", ["receipts3/support-control-a001.json", "brief3/AD-DF-03-support-control.py", "brief3/AD-DF-03-design-brief.md"]],
+  ["ad3-local-comparator-validation-a001", "completed", "Validation of the lab local-support comparator (exposed): size agrees with global semantic tables on every hit at 5 and 6 ambient atoms (2,707 and 2,616 hits, identical representatives, tie sensitivity 0, no miss where the global table has a representative); injective renamings into 10 and 12 names change no size over 800 trees; the independent evaluator accepts 385 equivalent pairs and rejects 382 mutants; the 41-law census baseline reproduces.", ["receipts3/local-comparator-validation-a001.json", "sidecar/ad3/support.py", "sidecar/tests/ad3_local_tests.py"]],
+  ["ad3-profile-exposed-a001", "completed", "Exposed prefix profiles with atomic snapshots (30/60/120/240/480) at 12 atoms (mixed, gap-rich, two seeds) and 4 atoms (natural): a 480-task history costs about 1 s of learning and 63 MB at 12 atoms; interrupt/resume from an interior snapshot reproduces the uninterrupted run (digest, counters, gaps, laws, stats). An earlier resume test failed on cache-dependent signature-node accounting and was fixed by charging per query; the passing receipts are these.", ["receipts3/profile-V12-mixed-9301-a001.json", "receipts3/profile-V12-gaprich-9301-a001.json", "receipts3/profile-V12-gaprich-9302-h480-a001.json", "receipts3/profile-V4-natural-9303-h480-a001.json", "sidecar/ad3/profile3.py", "sidecar/ad3/learner3.py"]],
+  ["ad3-rename-control-exposed-a001", "completed", "End-to-end paired injective renaming control (exposed): learning and evaluating on 4-name and 12-name copies of identical histories (3 seeds, 240 tasks, 310 targets each) gives identical library digests and gaps and 0 output-size differences; 0 unsound answers.", ["receipts3/rename-control-exposed-a001.json", "sidecar/ad3/rename_control.py"]],
+  ["ad3-screen-exposed-a001", "completed", "Exposed developmental variance screen: ambient 4 and 12 (a001; 5 histories per group) and 10 (V10 file; 3 histories), natural and gap-rich histories, horizon 480, 14 arms. Experience beats the census by 0.01-0.03 (natural) and 0.06-0.12 (gap-rich) nodes on the main denominator and 0.65-3.3 on census-resistant targets; against equal-budget offline discovery the difference is about 0; the inference-time local improver is at least as good; no second-generation acquisition by parent rewrites; disabling learned rewrites during gap construction costs 0.02-0.05 main and 1.4-1.5 resistant nodes in gap-rich histories; zero unsound answers. Used to set replication (20 histories per group) and thresholds. Not frozen evidence.", ["receipts3/screen-exposed-a001.json", "receipts3/screen-exposed-V10-a001.json", "receipts3/screen-exposed-a001.log", "receipts3/aggregate-exposed-a001.json", "sidecar/ad3/screen3.py", "sidecar/ad3/run3.py", "analysis3/aggregate.py"]],
+  ["ad3-screen-exposed-aborted-a001", "aborted", "Earlier launches of the exposed screen produced no receipt: the first was backgrounded twice inside a background call and was reaped after three log lines; a relaunch ran duplicate processes with an offline synthetic stream of 6x horizon and an uncapped gap-rich rejection loop that stalled at 4 atoms, and both were stopped by process id. Stream size was then reduced to 2x horizon and the rejection loop capped at 150,000 tries (declared in the development log). No result is claimed from these attempts.", ["sidecar/ad3/screen3.py"]],
+  ["ad3-contrast-exposed-a001", "completed", "Exposed history-exchange contrast (4 and 12 atoms, 6 seeds each, horizon 480, common budget 400 candidates / 60,000 checks / 1,000 lookups): D is positive in every seed (V4 mean 2.94, V12 2.13), so history-specific capability follows the history; against a generic equal-budget offline learner D is about 0 (V4 +0.09, V12 -0.17). The 10-atom contrast is unexposed.", ["receipts3/contrast-exposed-a001.json", "sidecar/ad3/contrast3.py"]],
+  ["ad3-predictions-freeze-a001", "completed", "AD-DF-03 contract and predictions F1-F16 frozen in commit faa16d7a before any fresh seed (stage bases 5100 screens, 5400 controls, 5800 contrast, 5900 profiles) was generated; fresh stage NOT run. Thresholds were set with exposed results in view (dry run 16 of 16); exposed and fresh seeds are disjoint (seed ledger). Includes runbook, manifest of source and receipt sha256, development log, runtime projection (about 85 min) and the exposure record.", ["PREDICTIONS-FROZEN-AD3.md", "MANIFEST-AD3-FREEZE.sha256", "RUNBOOK-AD3-FRESH.ps1", "analysis3/check_predictions3.py", "analysis3/seed_ledger.py", "receipts3/prediction-dryrun-exposed.json", "receipts3/seed-ledger-a001.json"]],
+  ["ad3-fresh-prelaunch-a001", "aborted", "AD-DF-03 fresh stage halted at pre-launch verification under the owner GO; no fresh seed generated, no fresh receipt, faa16d7a unaltered. Freeze hashes and all 35 manifest entries match; exposed dry run identical; exposed contrast identical except timing. Failed: frozen sidecar/ad3/rename_control.py crashes on its second seed (variable b reassigned), so runbook step 2 and prediction F2 cannot complete; the committed local-comparator validation receipt has stale cost counters (results otherwise identical).", ["GR05-AD-DF-03-PRELAUNCH-HALT.md", "receipts3/prelaunch-a001/rename-control-rerun-crash.log", "receipts3/prelaunch-a001/local-comparator-validation-rerun.json", "receipts3/prelaunch-a001/prediction-dryrun-rerun.json", "receipts3/prelaunch-a001/contrast-exposed-rerun.json", "sidecar/ad3/rename_control.py"]],
+  ["ad3-freeze-errata-a001", "completed", "Errata to AD-DF-03 records, originals not edited: the support control ran over 5 ambient atoms (max tree size 10), not four as the ad3-support-control-a001 summary says; contract section 10 wrongly states learner snapshots are preserved (the screen writes none); the 300 s and 2 GB limits are scored, not enforced; the freeze manifest omits sidecar/ad/*.py (unchanged since faa16d7a).", ["GR05-AD-DF-03-PRELAUNCH-HALT.md", "receipts3/support-control-a001.json"]],
+  ["ad3-rehearsal-a002", "completed", "Exposed-seed rehearsal of all six AD-DF-03 runbook steps after the amendment (exit 0): 2 histories per screen group and 2 contrast seeds at 4, 10 and 12 atoms, 3 renaming seeds (0 size differences), 15 resume tests. The 12 histories equal the a001 exposed receipts in all non-timing fields; 132 snapshot files load and 60 experience snapshots resume to 480 identically; rehearsal check 15 of 16 (F11 fails on a 2-seed t interval), exposed dry run with a002 receipts 16 of 16. First exposure of the contrast at 10 atoms (D 2.10, 2.43; vs generic offline -0.67, +0.33). Not evidence for the predictions.", ["receipts3/rehearsal-a002/rehearsal.log", "receipts3/rehearsal-a002/screen-exposed-a002.json", "receipts3/rehearsal-a002/contrast-exposed-a002.json", "receipts3/rehearsal-a002/aggregate-exposed-a002.json", "receipts3/rehearsal-a002/prediction-check-exposed-a002.json", "receipts3/rehearsal-a002/snapshot-resume-check.json", "receipts3/local-comparator-validation-exposed-a002.json", "receipts3/rename-control-exposed-a002.json", "receipts3/prediction-dryrun-exposed-a002.json", "analysis3/verify_snapshots.py"]],
+  ["ad3-predictions-freeze-a002", "completed", "AD-DF-03 re-frozen as a002 in commit fc9d3092 after the halted a001 launch: rename-control crash fixed, screen and contrast persist learner snapshots and partial rows and refuse overwrite, runbook stops at the first failure and needs -Fresh or -Rehearse, sidecar/ad added to the manifest. F1-F16, thresholds, replication and fresh seed bases (5100, 5400, 5800, 5900, calibration 5000) unchanged. Fresh stage NOT run and no fresh seed generated; it needs a new owner GO.", ["PREDICTIONS-FROZEN-AD3-A002.md", "MANIFEST-AD3-FREEZE-A002.sha256", "RUNBOOK-AD3-FRESH.ps1", "receipts3/seed-ledger-a002.json", "sidecar/ad3/screen3.py", "sidecar/ad3/contrast3.py", "sidecar/ad3/rename_control.py", "sidecar/ad3/run3.py"]],
+  ["ad3-fresh-controls-a002", "completed", "AD-DF-03 fresh controls (owner GO, commit fc9d3092, one run): local comparator calibration seed 5000 agrees on all 2,737 and 2,647 hits, term renaming 0 differences; end-to-end renaming control (10 seeds from 5410) FAILED its zero-difference prediction: seeds 5414 and 5416 each have one target of 310 with a different output size, experience arm only, cause not established; 15 of 15 resume tests equal; 0 unsound.", ["receipts3/local-comparator-validation-fresh-a002.json", "receipts3/rename-control-fresh-a002.json", "receipts3/resume-fresh-V10-5911-a002.json", "receipts3/resume-fresh-V10-5912-a002.json", "receipts3/resume-fresh-V10-5913-a002.json", "receipts3/resume-fresh-V10-5914-a002.json", "receipts3/resume-fresh-V10-5915-a002.json", "receipts3/resume-fresh-V12-5921-a002.json", "receipts3/resume-fresh-V12-5922-a002.json", "receipts3/resume-fresh-V12-5923-a002.json", "receipts3/resume-fresh-V12-5924-a002.json", "receipts3/resume-fresh-V12-5925-a002.json", "receipts3/resume-fresh-V4-5901-a002.json", "receipts3/resume-fresh-V4-5902-a002.json", "receipts3/resume-fresh-V4-5903-a002.json", "receipts3/resume-fresh-V4-5904-a002.json", "receipts3/resume-fresh-V4-5905-a002.json"]],
+  ["ad3-fresh-screen-a002", "completed", "AD-DF-03 fresh developmental screen (base 5100; ambient 4, 10, 12; natural and gap-rich; 20 histories each; horizon 480): 120 histories, all arms sound, longest history 31.9 s, peak RSS 1,260 MB (projected 354 MB). Main-denominator advantage over census +0.025 to +0.153 nodes; against equal-budget offline -0.005 to +0.006; against the inference-time improver -0.105 to +0.009. 120 partial rows and 1,320 learner snapshots kept locally (hash list).", ["receipts3/screen-fresh-a002.json", "receipts3/screen-fresh-a002.partial.jsonl", "receipts3/snapshots-fresh-a002.sha256"]],
+  ["ad3-fresh-contrast-a002", "completed", "AD-DF-03 fresh history-exchange contrast (base 5800; 20 seeds at 4, 10 and 12 atoms): D 2.30, 1.95, 2.44 with 95% intervals above 1.7; against generic offline 0.08, -0.12, -0.13 with intervals containing 0. 180 final learner states kept locally.", ["receipts3/contrast-fresh-a002.json", "receipts3/contrast-fresh-a002.partial.jsonl", "receipts3/snapshots-fresh-a002.sha256"]],
+  ["ad3-fresh-verdict-a002", "completed", "AD-DF-03 frozen checker on the fresh receipts: 14 of 16. F2 (renaming invariance) and F4 (natural headroom <= 0.05; 12 atoms 0.0575) FAIL. No experience advantage claimed in any group (frozen rule: lower 95% bound > 0.05 nodes against census, inference-time improver and equal-budget offline together). One run from 03:08:26 to 03:55:12 on 2026-12-16, exit 0, no rerun or edit. Stopped for scientific review; proposed, AI-only review.", ["receipts3/prediction-check-fresh-a002.json", "receipts3/aggregate-fresh-a002.json", "receipts3/fresh-run-a002.log", "GR05-AD-DF-03-FRESH-RETURN.md"]]
+]

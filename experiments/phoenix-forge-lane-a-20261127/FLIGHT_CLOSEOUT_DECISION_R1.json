@@ -1,0 +1,46 @@
+{
+  "schema": "phoenix_forge_enoch_flight_closeout_decision_v01",
+  "decision_id": "PHOENIX_FORGE_ENOCH_FLIGHT_CLOSEOUT_R1",
+  "recorded_date": "2026-11-28",
+  "disposition": "FLIGHT_CLOSED__CUDA_RETAINED_AS_SEMANTIC_CANDIDATE",
+  "supersedes_snapshot": "FORGE_ENOCH_FOLLOW_ON_LEDGER_R6.json",
+  "supersedes_snapshot_sha256": "8eafef1e9c2fecacda3382bb3ecad173e5e9033a1ff966facff2deb3f785f21d",
+  "decision": {
+    "cpu_role": "exact implementation reference for regression and parity checks; not semantic ground truth",
+    "cuda_role": "separate faster semantic candidate; output correctness and performance remain unqualified",
+    "next_campaign_evidence": "independently human-adjudicated evidence frozen before provider comparison",
+    "incremental_cache": "carry forward the qualified transient CPU NER cache architecture for the tested unchanged, insertion, and deletion cases",
+    "cache_qualification_boundary": "F03 tested parity only; downstream ALEX, meaning-frame, and graph invalidation remain unqualified"
+  },
+  "evidence": {
+    "cuda_diagnostic_receipt": "receipts/forge-enoch-f01-gpu-mismatch-diagnostic-r5.json",
+    "cuda_diagnostic_receipt_sha256": "3753f83e120ec0ca635470419ef6210ae74c53e20d7eb7923e915763e6b96b99",
+    "cpu_cache_edit_receipt": "receipts/forge-enoch-f03-cpu-cache-edit-benchmark-r1.json",
+    "cpu_cache_edit_receipt_sha256": "6bf1f58b833690e87c9f02e9ace9177e38aa0feb7d11a52e3db8374d4a7e8d5d",
+    "cpu_mentions": 4423,
+    "cuda_mentions": 4423,
+    "exact_shared_identities": 4421,
+    "cpu_only_identities": 2,
+    "cuda_only_identities": 2,
+    "both_match_frozen_b08": false,
+    "semantic_quality_evaluated": false,
+    "gpu_operator_placement_proven": false,
+    "single_cold_run_timing_ratio": 10.5918,
+    "timing_accepted_as_speed_win": false,
+    "cpu_cache_edit_outputs_exact_to_paired_clean_rebuilds": true
+  },
+  "next_pass_agenda": "NEXT_RESEARCH_PASS_R2.md",
+  "scope": {
+    "natural_language_corpus": "THE COMPLETE Enoch.txt only",
+    "production_promotion": false,
+    "corpus_expansion": false,
+    "next_campaign_started": false,
+    "kestrel_data_imported": false
+  },
+  "retention": {
+    "parsed_documents_persisted_by_this_decision": false,
+    "mentions_or_cache_payloads_persisted_by_this_decision": false,
+    "only_metadata_and_receipt_references_recorded": true,
+    "prior_ledgers_and_attempts_modified": false
+  }
+}

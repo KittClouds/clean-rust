@@ -1,0 +1,17 @@
+GLiNER 2.5 Base Optimization & Small Custom Rust Runner (Arms A-E Results)
+[note_type=observation | author=antigravity | revision=1 | status=proposed_evidence | authority=working_note | tags=gliner25, small-model, ner, rust-runner, hybrid-fp16, pharos-routing, reality-v-input]
+
+Completed GLiNER 2.5 Base optimization pass and GLiNER 2.5 Small (fastino/gliner2.5-small-v1, 74M) custom Rust runner evaluation in `experiments/gliner25-base-and-small-runner-v01` (proposed evidence only, not promoted).
+
+### Headline Findings (RTX 3080, ORT 1.30 CUDA 13 + cuDNN 9, docs/shortrun.md 110 windows)
+- **Arm A Baselines:** Base CPU FP32 = 56,979.38 ms (2,438 mentions); unmodified Base CUDA FP32 = 4,704.18 ms (load 46.5 s).
+- **Arm B (Optimized Base):** Fused `gather_boundary_L{bucket}` + dynamic batching + GPU IoBinding + Hybrid `Fp16EncFp32Head` = **1,124.98 ms at B=8** (10.23 ms/win; 50.6x vs CPU, 4.18x vs CUDA A2; load 2.85 s; disk 405.75 MiB; VRAM +2,016 MiB). Strict FP32 (`tf32=false`) achieved zero batch drift across B=1/4/8 (`max_delta=2.98e-6` on 2,438/2,438 matched A1 mentions).
+- **Arm C (GLiNER 2.5 Small Custom Rust Runner):** Disk bundle **179.70 MiB (-76.2%)**, VRAM delta **+1,296 MiB (-58.2% vs Base FP32)**, CPU **23,757 ms (2.40x vs Base CPU)**, CUDA strict FP32 B=8 **996.64 ms**, CUDA Hybrid FP16 **821.84 ms (B=8)** / **725.86 ms (B=16; 78.5x vs Base CPU, 6.48x vs CUDA A2, 1.52x vs Opt Base B=16)**. PyTorch vs Rust parity verified 60/60 exact on 8 probe passages. Critical caveat: at B=1 on GPU, Small is slower than Base due to 12-layer launch latency — batching (B>=4) is required.
+- **Arms D & E (Exploratory 36-Passage Single-Annotator Gold Probe, 160 entities — NOT human-adjudicated ground truth):**
+  - Hybrid FP16 lost 0.000 F1 on both Base and Small.
+  - Standalone Small tied Base's exact Novel-Entity Recall (21/28 = 75.0%) with higher precision (0.530 vs 0.409) and F1 (0.629 vs 0.548), trailing only on registered recall (0.780 vs 0.848).
+  - **Arm D (Small + Aho-Corasick Registry Rescue):** R=0.919 (beats raw Base 0.831), P=0.572, F1=0.705, NovelR=21/28 (100% preserved), Shortrun B=16 = **678.24 ms** (6.17 ms/win).
+  - **Arm E (Small + Pharos-Guided Selective Routing `n=1`):** Skips 6/36 passages (16.7%) with ZERO recall or novel-recall loss (R=0.919, NovelR=21/28), lifting P=0.618 / F1=0.739. Higher thresholds (`n=2/3`) trade novel recall (64.3% / 42.9%) for up to 72% skipped neural calls.
+- **Rejected Attempts Preserved:** Full-FP16 boundary head (`B3a/b/c`, logit overflow 205.26, Jaccard 0.465) and ORT CUDA Graph capture (`B6`, rejected by DeBERTa-v3 `If` control-flow nodes).
+
+Registered Kammi V3 container: `research:experiment:gliner25-base-and-small-runner-v01:20261210`.

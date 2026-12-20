@@ -1,0 +1,633 @@
+{
+  "schema": "phoenix.qps_revc_integration.source_granularity_qual/v1",
+  "disposition_basis": "QPS_HELDOUT_CONFIRMED / OPT_IN_ADAPTER_FEASIBLE / SOURCE_GRANULARITY_QUALIFICATION",
+  "corpus_source_docs": 1958,
+  "corpus_indexed_chunks": 3128,
+  "part1_source_concentration_off": {
+    "mode": "IncumbentL0 (OFF)",
+    "queries_evaluated": 80,
+    "unique_sources_in_top8": {
+      "min": 6.0,
+      "q25": 7.0,
+      "median": 8.0,
+      "q75": 8.0,
+      "p95": 8.0,
+      "p99": 8.0,
+      "max": 8.0,
+      "mean": 7.5375
+    },
+    "unique_sources_in_top10": {
+      "min": 7.0,
+      "q25": 9.0,
+      "median": 10.0,
+      "q75": 10.0,
+      "p95": 10.0,
+      "p99": 10.0,
+      "max": 10.0,
+      "mean": 9.425
+    },
+    "unique_sources_in_top100": {
+      "min": 25.0,
+      "q25": 80.0,
+      "median": 93.0,
+      "q75": 95.0,
+      "p95": 98.0,
+      "p99": 100.0,
+      "max": 100.0,
+      "mean": 85.7875
+    },
+    "max_single_source_slots_in_top8": {
+      "min": 1.0,
+      "q25": 1.0,
+      "median": 1.0,
+      "q75": 2.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "max": 3.0,
+      "mean": 1.375
+    },
+    "queries_with_any_dup_source_in_top8": 29,
+    "pct_queries_with_dup_source_in_top8": 36.25,
+    "queries_with_monolithic_ge2_slots_in_top8": 29,
+    "queries_with_monolithic_ge4_slots_in_top8": 0,
+    "queries_with_monolithic_ge6_slots_in_top8": 0,
+    "queries_with_monolithic_all8_slots_in_top8": 0,
+    "mean_chunk_slots_per_unique_source_top8": 1.0708333333333337,
+    "mean_chunk_slots_per_unique_source_top10": 1.0707341269841275,
+    "mean_chunk_slots_per_unique_source_top100": 1.249251322570799,
+    "top_concentrated_examples": [
+      {
+        "dominant_source_slots_in_top8": 3,
+        "dominant_source_uri": "phoenix-native/crates/phoenix-lexical-qps/src/index.rs",
+        "query": "where does block_max accumulation prune posting ranges in index.rs",
+        "unique_sources_in_top10": 7,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/lib.rs",
+        "query": "trace merge_m1_lock_top_p_rev_b tie breaking on equal scores",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/bin/it3_revc_ablation.rs",
+        "query": "where is doc_covers_protected_rev_b invoked during candidate merge",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-02/qps_alt_eval/src/rev_b_safety.rs",
+        "query": "verify doc_meets_orig_coverage_floor rewrite credit accounting",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/bin/it3_revc_ablation.rs",
+        "query": "compare FROZEN_K_LOCK=8 and FROZEN_SCALE=0.50 displacement rates",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/bin/it3_revc_ablation.rs",
+        "query": "check policy-v2-gate admission rules for candidate merge",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "docs/mother2.md",
+        "query": "why did training loop blow up during gradient accumulation",
+        "unique_sources_in_top10": 7,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "docs/reborn5.md",
+        "query": "why did naive full string scan blow up latency on multi page docs",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      }
+    ]
+  },
+  "part1_source_concentration_on": {
+    "mode": "OptInRevC (ON)",
+    "queries_evaluated": 80,
+    "unique_sources_in_top8": {
+      "min": 6.0,
+      "q25": 7.0,
+      "median": 8.0,
+      "q75": 8.0,
+      "p95": 8.0,
+      "p99": 8.0,
+      "max": 8.0,
+      "mean": 7.5375
+    },
+    "unique_sources_in_top10": {
+      "min": 7.0,
+      "q25": 9.0,
+      "median": 10.0,
+      "q75": 10.0,
+      "p95": 10.0,
+      "p99": 10.0,
+      "max": 10.0,
+      "mean": 9.425
+    },
+    "unique_sources_in_top100": {
+      "min": 25.0,
+      "q25": 80.0,
+      "median": 93.0,
+      "q75": 95.0,
+      "p95": 98.0,
+      "p99": 100.0,
+      "max": 100.0,
+      "mean": 85.7875
+    },
+    "max_single_source_slots_in_top8": {
+      "min": 1.0,
+      "q25": 1.0,
+      "median": 1.0,
+      "q75": 2.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "max": 3.0,
+      "mean": 1.375
+    },
+    "queries_with_any_dup_source_in_top8": 29,
+    "pct_queries_with_dup_source_in_top8": 36.25,
+    "queries_with_monolithic_ge2_slots_in_top8": 29,
+    "queries_with_monolithic_ge4_slots_in_top8": 0,
+    "queries_with_monolithic_ge6_slots_in_top8": 0,
+    "queries_with_monolithic_all8_slots_in_top8": 0,
+    "mean_chunk_slots_per_unique_source_top8": 1.0708333333333337,
+    "mean_chunk_slots_per_unique_source_top10": 1.0707341269841275,
+    "mean_chunk_slots_per_unique_source_top100": 1.249251322570799,
+    "top_concentrated_examples": [
+      {
+        "dominant_source_slots_in_top8": 3,
+        "dominant_source_uri": "phoenix-native/crates/phoenix-lexical-qps/src/index.rs",
+        "query": "where does block_max accumulation prune posting ranges in index.rs",
+        "unique_sources_in_top10": 7,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/lib.rs",
+        "query": "trace merge_m1_lock_top_p_rev_b tie breaking on equal scores",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-02/qps_alt_eval/src/rev_b_safety.rs",
+        "query": "where is doc_covers_protected_rev_b invoked during candidate merge",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/rev_c_safety.rs",
+        "query": "verify doc_meets_orig_coverage_floor rewrite credit accounting",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-02/qps_alt_eval/src/lib.rs",
+        "query": "compare FROZEN_K_LOCK=8 and FROZEN_SCALE=0.50 displacement rates",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "experiments/phoenix-contextual-retrieval-03/rev_c/src/rev_c_safety.rs",
+        "query": "check policy-v2-gate admission rules for candidate merge",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "docs/mother2.md",
+        "query": "why did training loop blow up during gradient accumulation",
+        "unique_sources_in_top10": 7,
+        "unique_sources_in_top8": 6
+      },
+      {
+        "dominant_source_slots_in_top8": 2,
+        "dominant_source_uri": "docs/reborn5.md",
+        "query": "why did naive full string scan blow up latency on multi page docs",
+        "unique_sources_in_top10": 8,
+        "unique_sources_in_top8": 6
+      }
+    ]
+  },
+  "part2_chunk_boundary_stats": {
+    "total_chunk_boundaries": 1170,
+    "clean_newline_splits": 1170,
+    "midline_whitespace_splits": 0,
+    "hard_non_whitespace_splits": 0,
+    "valid_utf8_boundaries": 3128,
+    "lossless_byte_slice_matches": 3128,
+    "multibyte_utf8_stress_passed": true
+  },
+  "part2_boundary_crossing_probes": [
+    {
+      "probe_id": "B1_phrase_cross",
+      "probe_type": "phrase_crossing",
+      "description": "Audited phrase 'out of memory' split across exact 256B newline boundary",
+      "query": "which workers ran out of memory during flush",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": true,
+      "zero_overlap_top1_chunk_idx": 1,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": false,
+      "zero_overlap_notes": "SPLIT ACROSS BOUNDARY (0-overlap): chunk 0 ends with 'out of', chunk 1 starts with 'memory'; top1=chunk Some(1) loses sibling context.",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    },
+    {
+      "probe_id": "B2a_tech_id_ws_wrap",
+      "probe_type": "technical_identifier_whitespace_wrap",
+      "description": "Kebab ID 'checkpoint-seal-v3' crossing 256B with preceding whitespace (snaps intact)",
+      "query": "why did checkpoint-seal-v3 fail during flush",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": true,
+      "zero_overlap_top1_chunk_idx": 1,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": true,
+      "zero_overlap_notes": "Chunker kept both halves intact inside a single chunk (2 chunks total; top1=chunk Some(1)).",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    },
+    {
+      "probe_id": "B2b_tech_id_no_ws",
+      "probe_type": "technical_identifier_unbroken_line",
+      "description": "Kebab ID 'checkpoint-seal-v3' inside >256B unbroken line with zero whitespace",
+      "query": "why did checkpoint-seal-v3 fail during flush",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": false,
+      "zero_overlap_top1_chunk_idx": null,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": false,
+      "zero_overlap_notes": "SPLIT ACROSS BOUNDARY (0-overlap): chunk 0 ends with 'checkpoint', chunk 1 starts with 'v3'; top1=chunk None loses sibling context.",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    },
+    {
+      "probe_id": "B3_version_cross",
+      "probe_type": "version_qualification_crossing",
+      "description": "Protocol 'TLS' at end of chunk 0 and '1.3' at start of chunk 1",
+      "query": "verify audit routes using TLS 1.3 encryption",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": true,
+      "zero_overlap_top1_chunk_idx": 1,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": false,
+      "zero_overlap_notes": "SPLIT ACROSS BOUNDARY (0-overlap): chunk 0 ends with 'tls', chunk 1 starts with '1.3'; top1=chunk Some(1) loses sibling context.",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    },
+    {
+      "probe_id": "B4_qualification_cross",
+      "probe_type": "qualification_crossing",
+      "description": "Condition 'ONLY when debug_mode is enabled:' at end of chunk 0, action in chunk 1",
+      "query": "disable checkpoint-seal-v3 verification",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": true,
+      "zero_overlap_top1_chunk_idx": 1,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": false,
+      "zero_overlap_notes": "SPLIT ACROSS BOUNDARY (0-overlap): chunk 0 ends with 'only when debug_mode', chunk 1 starts with 'disable checkpoint-seal-v3'; top1=chunk Some(1) loses sibling context.",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    },
+    {
+      "probe_id": "B5_contradiction_cross",
+      "probe_type": "contradiction_negation_crossing",
+      "description": "Governing negation 'DO NOT USE (deprecated in v3):' at end of chunk 0, command in chunk 1",
+      "query": "set --dense-simd-threshold to 0 for production replay",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": true,
+      "zero_overlap_top1_chunk_idx": 1,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": false,
+      "zero_overlap_notes": "SPLIT ACROSS BOUNDARY (0-overlap): chunk 0 ends with 'do not use', chunk 1 starts with '--dense-simd-threshold'; top1=chunk Some(1) loses sibling context.",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    },
+    {
+      "probe_id": "B6_evidence_cross",
+      "probe_type": "multi_section_evidence_crossing",
+      "description": "Symptom 'shard-worker-01 stalled.' at end of chunk 0, root cause 'OOM' in chunk 1",
+      "query": "why did shard-worker-01 run out of memory",
+      "zero_overlap_chunks": 2,
+      "zero_overlap_split_clean_on_newline": true,
+      "zero_overlap_top1_chunk_idx": 0,
+      "zero_overlap_boundary_signal_preserved_in_single_chunk": false,
+      "zero_overlap_notes": "SPLIT ACROSS BOUNDARY (0-overlap): chunk 0 ends with 'shard-worker-01', chunk 1 starts with 'oom'; top1=chunk Some(0) loses sibling context.",
+      "diag_512b_overlap_signal_preserved_in_single_chunk": true
+    }
+  ],
+  "part3_judged_staging_queries_count": 20,
+  "part3_source_aware_diagnostic": [
+    {
+      "view_name": "Frozen_ChunkLevel_It3_RevC",
+      "queries": 20,
+      "mean_unique_sources_top8": 7.65,
+      "mean_unique_sources_top10": 9.45,
+      "source_hit_at_10": 0.5,
+      "source_mrr_at_10": 0.35625,
+      "source_recall_at_8": 0.475,
+      "source_recall_at_10": 0.475,
+      "total_judged_relevant_sources_found_top10": 16,
+      "total_judged_relevant_sources_possible": 32,
+      "total_relevant_chunks_in_top10": 21,
+      "lost_relevant_chunks_vs_frozen_top10": 0,
+      "queries_gaining_new_relevant_source_vs_frozen": 0,
+      "queries_losing_relevant_chunk_vs_frozen": 0
+    },
+    {
+      "view_name": "Diag_SourceCap_1_PerSource",
+      "queries": 20,
+      "mean_unique_sources_top8": 8.0,
+      "mean_unique_sources_top10": 10.0,
+      "source_hit_at_10": 0.5,
+      "source_mrr_at_10": 0.35625,
+      "source_recall_at_8": 0.475,
+      "source_recall_at_10": 0.475,
+      "total_judged_relevant_sources_found_top10": 16,
+      "total_judged_relevant_sources_possible": 32,
+      "total_relevant_chunks_in_top10": 16,
+      "lost_relevant_chunks_vs_frozen_top10": 5,
+      "queries_gaining_new_relevant_source_vs_frozen": 0,
+      "queries_losing_relevant_chunk_vs_frozen": 3
+    },
+    {
+      "view_name": "Diag_SourceCap_2_PerSource",
+      "queries": 20,
+      "mean_unique_sources_top8": 7.7,
+      "mean_unique_sources_top10": 9.55,
+      "source_hit_at_10": 0.5,
+      "source_mrr_at_10": 0.35625,
+      "source_recall_at_8": 0.475,
+      "source_recall_at_10": 0.475,
+      "total_judged_relevant_sources_found_top10": 16,
+      "total_judged_relevant_sources_possible": 32,
+      "total_relevant_chunks_in_top10": 19,
+      "lost_relevant_chunks_vs_frozen_top10": 2,
+      "queries_gaining_new_relevant_source_vs_frozen": 0,
+      "queries_losing_relevant_chunk_vs_frozen": 1
+    }
+  ],
+  "part3_per_query_diagnostic_diffs": [
+    {
+      "frozen_rel_chunks_top10": 4,
+      "frozen_rel_sources_top10": 1,
+      "lost_rel_chunks": 3,
+      "possible_rel_sources": 1,
+      "query": "where does block_max accumulation prune posting ranges in index.rs",
+      "view": "Diag_SourceCap_1_PerSource",
+      "view_rel_chunks_top10": 1,
+      "view_rel_sources_top10": 1
+    },
+    {
+      "frozen_rel_chunks_top10": 3,
+      "frozen_rel_sources_top10": 2,
+      "lost_rel_chunks": 1,
+      "possible_rel_sources": 2,
+      "query": "how does FastDocGuardIndex eliminate repeated full string tokenization in Iteration 3",
+      "view": "Diag_SourceCap_1_PerSource",
+      "view_rel_chunks_top10": 2,
+      "view_rel_sources_top10": 2
+    },
+    {
+      "frozen_rel_chunks_top10": 3,
+      "frozen_rel_sources_top10": 2,
+      "lost_rel_chunks": 1,
+      "possible_rel_sources": 2,
+      "query": "how did It3_RevC repair checkpoint-seal-v3 digit bearing three segment kebab identifiers",
+      "view": "Diag_SourceCap_1_PerSource",
+      "view_rel_chunks_top10": 2,
+      "view_rel_sources_top10": 2
+    },
+    {
+      "frozen_rel_chunks_top10": 4,
+      "frozen_rel_sources_top10": 1,
+      "lost_rel_chunks": 2,
+      "possible_rel_sources": 1,
+      "query": "where does block_max accumulation prune posting ranges in index.rs",
+      "view": "Diag_SourceCap_2_PerSource",
+      "view_rel_chunks_top10": 2,
+      "view_rel_sources_top10": 1
+    }
+  ],
+  "part4_steady_state_concurrency": [
+    {
+      "threads": 1,
+      "mode": "IncumbentL0",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0013834,
+      "queries_executed": 6246,
+      "throughput_qps": 1248.8544669460853,
+      "scaling_efficiency_vs_1t_pct": 100.0,
+      "lat_us": {
+        "min": 207.8,
+        "q25": 461.4,
+        "median": 627.0,
+        "q75": 917.9,
+        "p95": 1838.3,
+        "p99": 3221.2,
+        "max": 15503.4,
+        "mean": 794.086935638808
+      },
+      "process_cpu_sec": 4.796875,
+      "effective_cpu_cores": 0.9591096335465903,
+      "cpu_utilization_of_threads_pct": 95.91096335465903,
+      "alloc_calls_per_query": 327.9044188280499,
+      "alloc_bytes_per_query": 34475.7795389049,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 1,
+      "mode": "OptInRevC",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0004947,
+      "queries_executed": 5660,
+      "throughput_qps": 1131.8880110001917,
+      "scaling_efficiency_vs_1t_pct": 100.0,
+      "lat_us": {
+        "min": 214.3,
+        "q25": 483.4,
+        "median": 676.1,
+        "q75": 1101.5,
+        "p95": 1951.0,
+        "p99": 3253.7,
+        "max": 12029.400000000001,
+        "mean": 876.0487455830397
+      },
+      "process_cpu_sec": 4.96875,
+      "effective_cpu_cores": 0.9936516881019792,
+      "cpu_utilization_of_threads_pct": 99.36516881019793,
+      "alloc_calls_per_query": 415.4125441696113,
+      "alloc_bytes_per_query": 41126.098409893995,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 2,
+      "mode": "IncumbentL0",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0009756,
+      "queries_executed": 10709,
+      "throughput_qps": 2141.3821735103047,
+      "scaling_efficiency_vs_1t_pct": 85.7338557128591,
+      "lat_us": {
+        "min": 204.3,
+        "q25": 549.0,
+        "median": 718.3,
+        "q75": 1041.8,
+        "p95": 2082.3,
+        "p99": 3676.1,
+        "max": 6735.1,
+        "mean": 924.0418806611261
+      },
+      "process_cpu_sec": 9.859375,
+      "effective_cpu_cores": 1.9714903228082135,
+      "cpu_utilization_of_threads_pct": 98.57451614041068,
+      "alloc_calls_per_query": 327.9071808758988,
+      "alloc_bytes_per_query": 34595.824726865256,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 2,
+      "mode": "OptInRevC",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0015385,
+      "queries_executed": 9701,
+      "throughput_qps": 1939.6031841002525,
+      "scaling_efficiency_vs_1t_pct": 85.67999507240668,
+      "lat_us": {
+        "min": 207.70000000000002,
+        "q25": 576.6999999999999,
+        "median": 783.5,
+        "q75": 1302.2,
+        "p95": 2217.7999999999997,
+        "p99": 3707.7999999999997,
+        "max": 10479.8,
+        "mean": 1020.6036594165524
+      },
+      "process_cpu_sec": 9.703125,
+      "effective_cpu_cores": 1.9400280533679788,
+      "cpu_utilization_of_threads_pct": 97.00140266839894,
+      "alloc_calls_per_query": 415.42923409957734,
+      "alloc_bytes_per_query": 41262.26419956706,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 4,
+      "mode": "IncumbentL0",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0012488,
+      "queries_executed": 20610,
+      "throughput_qps": 4120.970746346393,
+      "scaling_efficiency_vs_1t_pct": 82.49501554059583,
+      "lat_us": {
+        "min": 204.9,
+        "q25": 555.4,
+        "median": 733.9,
+        "q75": 1060.3999999999999,
+        "p95": 2166.5,
+        "p99": 4096.3,
+        "max": 41654.299999999996,
+        "mean": 959.6182920912184
+      },
+      "process_cpu_sec": 19.109375,
+      "effective_cpu_cores": 3.8209206868492527,
+      "cpu_utilization_of_threads_pct": 95.52301717123132,
+      "alloc_calls_per_query": 327.9070354196992,
+      "alloc_bytes_per_query": 34644.15298398836,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 4,
+      "mode": "OptInRevC",
+      "warmup_sec": 1.0,
+      "window_sec": 5.004578,
+      "queries_executed": 19729,
+      "throughput_qps": 3942.190530350411,
+      "scaling_efficiency_vs_1t_pct": 87.07112567759461,
+      "lat_us": {
+        "min": 205.70000000000002,
+        "q25": 564.8,
+        "median": 769.2,
+        "q75": 1283.2,
+        "p95": 2180.2000000000003,
+        "p99": 3756.5,
+        "max": 12288.0,
+        "mean": 1003.5177099700968
+      },
+      "process_cpu_sec": 19.65625,
+      "effective_cpu_cores": 3.927653840143964,
+      "cpu_utilization_of_threads_pct": 98.1913460035991,
+      "alloc_calls_per_query": 415.41492219575247,
+      "alloc_bytes_per_query": 41244.378985250136,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 8,
+      "mode": "IncumbentL0",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0028499,
+      "queries_executed": 39683,
+      "throughput_qps": 7932.0788736835775,
+      "scaling_efficiency_vs_1t_pct": 79.39354708279647,
+      "lat_us": {
+        "min": 201.10000000000002,
+        "q25": 584.0,
+        "median": 775.5,
+        "q75": 1117.9,
+        "p95": 2290.0,
+        "p99": 4197.8,
+        "max": 21118.7,
+        "mean": 996.618922460499
+      },
+      "process_cpu_sec": 37.828125,
+      "effective_cpu_cores": 7.561315201561413,
+      "cpu_utilization_of_threads_pct": 94.51644001951766,
+      "alloc_calls_per_query": 327.90703827835597,
+      "alloc_bytes_per_query": 34659.460197061715,
+      "cross_thread_determinism_mismatches": 0
+    },
+    {
+      "threads": 8,
+      "mode": "OptInRevC",
+      "warmup_sec": 1.0,
+      "window_sec": 5.0026890999999996,
+      "queries_executed": 36531,
+      "throughput_qps": 7302.27269170095,
+      "scaling_efficiency_vs_1t_pct": 80.64261460425206,
+      "lat_us": {
+        "min": 208.6,
+        "q25": 598.4,
+        "median": 826.5,
+        "q75": 1388.6000000000001,
+        "p95": 2336.2999999999997,
+        "p99": 4170.9,
+        "max": 49163.0,
+        "mean": 1083.700760997508
+      },
+      "process_cpu_sec": 38.453125,
+      "effective_cpu_cores": 7.686491051382746,
+      "cpu_utilization_of_threads_pct": 96.08113814228433,
+      "alloc_calls_per_query": 415.4475377077003,
+      "alloc_bytes_per_query": 41316.15885138649,
+      "cross_thread_determinism_mismatches": 0
+    }
+  ],
+  "part5_shared_vocab_verified_zero_mismatches": true,
+  "part5_shared_vocab_economics": {
+    "qps_vocab_terms": 106814,
+    "sub_only_overflow_terms": 925,
+    "overflow_pct_of_qps_vocab": 0.8659913494485743,
+    "independent_guard_ram_mb": 14.311288833618164,
+    "independent_guard_vocab_mb": 5.352739334106445,
+    "independent_guard_csr_mb": 8.958549499511719,
+    "shared_vocab_guard_incremental_ram_mb": 9.011876106262207,
+    "shared_vocab_overflow_mb": 0.04139423370361328,
+    "shared_vocab_csr_mb": 8.970481872558594,
+    "shared_vocab_df_vec_mb": 0.40746307373046875,
+    "guard_ram_saved_mb": 5.299412727355957,
+    "guard_ram_reduction_pct": 37.0295980254922
+  }
+}

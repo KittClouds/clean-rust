@@ -1,0 +1,37 @@
+{
+  "schema": "orraea-odin-orraea-recall-receipt-v2",
+  "attempt": {
+    "campaign": "ginger-kitsune-odin-lab-v01",
+    "run": "orraea-recall",
+    "attempt": "orraea-recall-a002",
+    "package": "Orraea-Odin/orraea-recall (package orraea_recall)",
+    "pre_cutover_head": "52325d7afc06ad12dd4da1daa068d8d0f5480047"
+  },
+  "authority": {
+    "authority_status": "proposed",
+    "disposition": "HOLD",
+    "review_kind": "ai_only",
+    "reviewers": [
+      "Antigravity"
+    ]
+  },
+  "lexical_cutover": {
+    "default_profile": "syve-forge-syvf02",
+    "fallback_profile": "syve-weave-a020",
+    "tests_passed": "9/9 PASS (1.043s, 0 leaks, -vet -vet-packages:orraea_recall)",
+    "parity_corpora": [
+      "NEON S01 + ACL bitsets",
+      "Gate 4 V02 R2.3",
+      "GEN-00 v02"
+    ],
+    "bench_5rep": {
+      "syvf02_50k_open_p50_ms": 12.808,
+      "syvf02_50k_open_p95_ms": 17.3,
+      "delta_1doc_weave_p50_ms": 0.011,
+      "delta_1doc_forge_p50_ms": 0.02,
+      "q1000_weave_p50_ms": 40.511,
+      "q1000_forge_p50_ms": 39.633,
+      "warm_allocs": 0
+    }
+  }
+}

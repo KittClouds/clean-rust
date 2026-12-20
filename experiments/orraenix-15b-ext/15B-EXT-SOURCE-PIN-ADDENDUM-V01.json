@@ -1,0 +1,29 @@
+{
+  "schema_version": "15B-EXT-SOURCE-PIN-ADDENDUM-v1",
+  "parent": "15B-EXT-EXECUTION-LOCK-V01.json",
+  "created_before_additional_source_content_or_scoring": true,
+  "attempt": "15B-ext-a002",
+  "reason": "The Stanford-hosted canonical FraCaS endpoint timed out during a001 acquisition; retain a001 as failed and pin stable mirrors for a002.",
+  "source_cache": "data/source-cache-v02",
+  "unchanged_git_sources": "Use only the 53 source files already acquired and Git-blob-verified in source-cache-v01; verify each against its pinned commit/tree before copying.",
+  "direct_sources": [
+    {
+      "name": "FraCaS English XML derivative",
+      "origin": "kumek GitHub Gist copy of Bill MacCartney's XML",
+      "gist_revision": "91aa06938e0ecfabcf7211e5e54cc06debb6ccef",
+      "file_revision": "916f4c1545124b1bb3c4b23dc465af5fa32eb20f",
+      "url": "https://gist.githubusercontent.com/kumek/bcc326ef4352fcd6452c566ad9ad084f/raw/916f4c1545124b1bb3c4b23dc465af5fa32eb20f/fracas.xml",
+      "scope": "Use only if all 346 problem records and stable IDs validate. Treat as a pinned derivative, not a byte-verified copy of the inaccessible Stanford endpoint."
+    },
+    {
+      "name": "WSC273 parquet",
+      "origin": "lighteval/winograd_wsc",
+      "revision": "16a88d0c8bee6f44eee3f255081d70c40f7c1277",
+      "path": "wsc273/test-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/lighteval/winograd_wsc/resolve/16a88d0c8bee6f44eee3f255081d70c40f7c1277/wsc273/test-00000-of-00001.parquet?download=true",
+      "license_reported_by_dataset_card": "CC-BY-4.0",
+      "scope": "Require 273 rows and required WSC fields; source version is separately identified from TFDS XML."
+    }
+  ],
+  "status": "prospective source pin only; no benchmark contents scored"
+}

@@ -1,0 +1,56 @@
+{
+  "receipt": "FIRST-BREATH-CROSS-ORGAN-RECEIPT",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "gates": ["FB-G9", "FB-G10"],
+  "dispositions": {"FB-G9": "PASS_SCOPED", "FB-G10": "PASS"},
+  "question_answered": "Q14: can numerical, lexical and structural acquisition cooperate?",
+  "answer": "Yes, over the fixed 12-topic fixture. Numerical, lexical and structural acquisition answer the same source population. Each returned item records which organ supplied it. Denied revisions are removed before any score or evidence leaves an organ.",
+  "source_receipt": "receipts/final-02/CROSS-ORGAN-EXERCISE-final-02.json",
+  "fixture": {"topics": 12, "rows": 60, "dimension": 32, "bits": 4, "retention": "exact_backed", "relations": 36},
+  "cross_organ_checks": {
+    "evidence_checked": 120,
+    "evidence_matches_stored_first_line": 120,
+    "lexical_numerical_bytes_checked": 12,
+    "lexical_numerical_bytes_agree": 12,
+    "lexical_seed_is_revision_a_only_topics": 12,
+    "structural_reaches_b_and_c_topics": 12,
+    "refined_hits_total": 60,
+    "refined_hits_inside_structural_closure": 36,
+    "approximate_same_topic_fraction": 1.0,
+    "refined_same_topic_fraction": 1.0
+  },
+  "permission": {
+    "denied_resource": "t00-x",
+    "numerical_denied_hits_returned": 0,
+    "numerical_resolve_refused": true,
+    "lexical_gate_refused_resolution_of_denied_revision": true,
+    "consumer_denied_items_returned": 0,
+    "graph_denied_target": {"status": "Incomplete(ProviderTruncated)", "reaches_c_through_denied_b": false}
+  },
+  "supersession": {
+    "superseded_resource": "t00-b",
+    "old_generation_state": "Stale",
+    "reason": "source revision t00-b/t00-b-r1 was replaced",
+    "historical_activation": true,
+    "stale_refusal": "STALE (source revision t00-b/t00-b-r1 was replaced)",
+    "successor_b_resolves_to_second_revision": true,
+    "successor_structural_walk": {"status": "Incomplete(ProviderTruncated)", "visited": 1, "reaches_c_r1": false},
+    "note": "the lineage must be re-pointed before the walk reaches the third revision (ledger R-10)"
+  },
+  "timings_micros_single_run_shared_host": {
+    "approximate_acquire_p50": 2145,
+    "approximate_acquire_p95": 2500,
+    "refined_acquire_p50": 1804,
+    "refined_acquire_p95": 2736,
+    "structural_walk_p50": 71,
+    "structural_walk_p95": 83,
+    "build_base": 18564,
+    "publish_base": 14093,
+    "note": "one run on a shared host; not a benchmark"
+  },
+  "limits": [
+    "the lexical engine returns candidates with no permission filter; the consumer filters them before reading evidence (ledger R-08)",
+    "structural neighbours carry lineage only and never evidence bytes",
+    "the fixture is synthetic and small; no semantic claim"
+  ]
+}

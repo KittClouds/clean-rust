@@ -1,0 +1,412 @@
+{
+  "schema": "genesis_gen.gen03_exp3e_forecast_adjudication/v1",
+  "experiment_id": "EXP-3E",
+  "status": "COMPLETE",
+  "pre_execution_lock_sha256": "55ae2472a6e778aa49a3bc3ecdc135ecae6537cc8fc7c68a71f6ccecbce25781",
+  "blinded_independence_claimed": false,
+  "retrospective_model_adjustment": false,
+  "scientist_claim_scorecards": [
+    {
+      "owner": "Scientist 1",
+      "claim_id": "EXP-3A_direct_gen_primary_parent_p95",
+      "prediction_summary": "[65.0, 84.0] us (point 75.5 us)",
+      "observed_summary": "84.40 us (direct per-query), parity=488/488",
+      "status": "MISSED_INTERVAL"
+    },
+    {
+      "owner": "Scientist 1",
+      "claim_id": "EXP-3A_direct_gen_primary_m052_p95",
+      "prediction_summary": "[84.0, 102.0] us (point 93.0 us)",
+      "observed_summary": "81.90 us (direct per-query), R4=ACCEPT_M05.2_PASSIVE_AUXILIARY_VOICE_CORRESPONDENCE",
+      "status": "MISSED_INTERVAL"
+    },
+    {
+      "owner": "Scientist 1",
+      "claim_id": "EXP-3C_mobius_comp_synergy_gt_0.02",
+      "prediction_summary": "Max multi-factor Mobius comp dividend > +0.02",
+      "observed_summary": "Max multi-factor Mobius comp dividend = +0.000001",
+      "status": "FALSIFIED"
+    },
+    {
+      "owner": "Scientist 1",
+      "claim_id": "EXP-3D_no_a2_or_a4_in_9_ge_misses",
+      "prediction_summary": "A2=0, A4=0; failures in menu/pool boundary",
+      "observed_summary": "boundaries={\"MENU_SELECTION_EVICTION_K24\": 1, \"PACKING_BUDGET_STARVATION\": 8}",
+      "status": "CONFIRMED"
+    },
+    {
+      "owner": "Scientist 2",
+      "claim_id": "EXP-3C_m031_da0p50_plus_m012_cures_g5len_foil",
+      "prediction_summary": "g5_len_slot_foil_rate <= 0.8000",
+      "observed_summary": "g5_len_slot_foil_rate=0.3333, eligible=true",
+      "status": "CONFIRMED"
+    },
+    {
+      "owner": "Scientist 2",
+      "claim_id": "EXP-3D_m061_recovers_0_of_9_ge_misses",
+      "prediction_summary": "0 of 9 G-E misses recovered by M06.1(HardFilter)",
+      "observed_summary": "n_ge_incomplete_naked=9, n_ge_incomplete_meta=9",
+      "status": "CONFIRMED"
+    }
+  ],
+  "overall_predictor_errors": {
+    "comp_additive": {
+      "n": 16,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_err": 0.0,
+      "mean_signed_bias": 0.0
+    },
+    "comp_stage_coupled": {
+      "n": 16,
+      "mae": 0.0083,
+      "rmse": 0.0149,
+      "max_abs_err": 0.033,
+      "mean_signed_bias": 0.0083
+    },
+    "latency_direct_p95_additive_us": {
+      "n": 16,
+      "mae": 39.2063,
+      "rmse": 42.3101,
+      "max_abs_err": 64.1,
+      "mean_signed_bias": 39.2063
+    },
+    "latency_direct_p95_stage_coupled_us": {
+      "n": 16,
+      "mae": 11.2237,
+      "rmse": 14.0124,
+      "max_abs_err": 26.02,
+      "mean_signed_bias": 10.0062
+    },
+    "latency_mat_p95_additive_us": {
+      "n": 16,
+      "mae": 30.9188,
+      "rmse": 35.4636,
+      "max_abs_err": 60.6,
+      "mean_signed_bias": 30.9188
+    },
+    "latency_mat_p95_stage_coupled_us": {
+      "n": 16,
+      "mae": 10.8063,
+      "rmse": 14.2848,
+      "max_abs_err": 23.5,
+      "mean_signed_bias": 10.3188
+    }
+  },
+  "grouped_latency_errors": {
+    "direct_m013_active__additive": {
+      "n": 8,
+      "mae": 39.6875,
+      "rmse": 42.5468,
+      "max_abs_err": 62.8,
+      "mean_signed_bias": 39.6875
+    },
+    "direct_m013_active__stage_coupled": {
+      "n": 8,
+      "mae": 8.1175,
+      "rmse": 10.0125,
+      "max_abs_err": 15.7,
+      "mean_signed_bias": 5.6825
+    },
+    "direct_m013_inactive__additive": {
+      "n": 8,
+      "mae": 38.725,
+      "rmse": 42.0721,
+      "max_abs_err": 64.1,
+      "mean_signed_bias": 38.725
+    },
+    "direct_m013_inactive__stage_coupled": {
+      "n": 8,
+      "mae": 14.33,
+      "rmse": 17.101,
+      "max_abs_err": 26.02,
+      "mean_signed_bias": 14.33
+    },
+    "direct_m052_active__additive": {
+      "n": 8,
+      "mae": 53.375,
+      "rmse": 53.8526,
+      "max_abs_err": 64.1,
+      "mean_signed_bias": 53.375
+    },
+    "direct_m052_active__stage_coupled": {
+      "n": 8,
+      "mae": 18.68,
+      "rmse": 19.3874,
+      "max_abs_err": 26.02,
+      "mean_signed_bias": 18.68
+    },
+    "direct_m052_inactive__additive": {
+      "n": 8,
+      "mae": 25.0375,
+      "rmse": 26.0803,
+      "max_abs_err": 35.6,
+      "mean_signed_bias": 25.0375
+    },
+    "direct_m052_inactive__stage_coupled": {
+      "n": 8,
+      "mae": 3.7675,
+      "rmse": 4.1014,
+      "max_abs_err": 6.1,
+      "mean_signed_bias": 1.3325
+    }
+  },
+  "per_config_rows": [
+    {
+      "config_key": "F16_00",
+      "descriptor": "M00_IDENTITY_INCUMBENT",
+      "has_m01_3": false,
+      "has_m04_1": false,
+      "has_m05_2": false,
+      "actual_comp": 0.735294,
+      "pred_comp_add": 0.735294,
+      "pred_comp_stage": 0.735294,
+      "actual_mat_p95_us": 53.4,
+      "pred_mat_add_us": 53.9,
+      "pred_mat_stage_us": 53.9,
+      "actual_direct_p95_us": 40.3,
+      "pred_direct_add_us": 53.9,
+      "pred_direct_stage_us": 44.5
+    },
+    {
+      "config_key": "F16_01",
+      "descriptor": "M04.1",
+      "has_m01_3": false,
+      "has_m04_1": true,
+      "has_m05_2": false,
+      "actual_comp": 0.823529,
+      "pred_comp_add": 0.823529,
+      "pred_comp_stage": 0.823529,
+      "actual_mat_p95_us": 59.5,
+      "pred_mat_add_us": 68.8,
+      "pred_mat_stage_us": 60.4,
+      "actual_direct_p95_us": 45.2,
+      "pred_direct_add_us": 68.8,
+      "pred_direct_stage_us": 50.0
+    },
+    {
+      "config_key": "F16_02",
+      "descriptor": "M06.2",
+      "has_m01_3": false,
+      "has_m04_1": false,
+      "has_m05_2": false,
+      "actual_comp": 0.764706,
+      "pred_comp_add": 0.764706,
+      "pred_comp_stage": 0.764706,
+      "actual_mat_p95_us": 53.1,
+      "pred_mat_add_us": 65.0,
+      "pred_mat_stage_us": 55.9,
+      "actual_direct_p95_us": 39.9,
+      "pred_direct_add_us": 65.0,
+      "pred_direct_stage_us": 46.0
+    },
+    {
+      "config_key": "F16_03",
+      "descriptor": "M04.1+M06.2",
+      "has_m01_3": false,
+      "has_m04_1": true,
+      "has_m05_2": false,
+      "actual_comp": 0.852941,
+      "pred_comp_add": 0.852941,
+      "pred_comp_stage": 0.852941,
+      "actual_mat_p95_us": 60.0,
+      "pred_mat_add_us": 79.9,
+      "pred_mat_stage_us": 62.4,
+      "actual_direct_p95_us": 46.2,
+      "pred_direct_add_us": 79.9,
+      "pred_direct_stage_us": 51.5
+    },
+    {
+      "config_key": "F16_04",
+      "descriptor": "M01.3",
+      "has_m01_3": true,
+      "has_m04_1": false,
+      "has_m05_2": false,
+      "actual_comp": 0.794118,
+      "pred_comp_add": 0.794118,
+      "pred_comp_stage": 0.794118,
+      "actual_mat_p95_us": 97.8,
+      "pred_mat_add_us": 108.2,
+      "pred_mat_stage_us": 93.9,
+      "actual_direct_p95_us": 75.1,
+      "pred_direct_add_us": 90.2,
+      "pred_direct_stage_us": 71.0
+    },
+    {
+      "config_key": "F16_05",
+      "descriptor": "M04.1+M01.3",
+      "has_m01_3": true,
+      "has_m04_1": true,
+      "has_m05_2": false,
+      "actual_comp": 0.882353,
+      "pred_comp_add": 0.882353,
+      "pred_comp_stage": 0.907353,
+      "actual_mat_p95_us": 101.8,
+      "pred_mat_add_us": 123.1,
+      "pred_mat_stage_us": 102.5,
+      "actual_direct_p95_us": 79.3,
+      "pred_direct_add_us": 105.1,
+      "pred_direct_stage_us": 76.88
+    },
+    {
+      "config_key": "F16_06",
+      "descriptor": "M06.2+M01.3",
+      "has_m01_3": true,
+      "has_m04_1": false,
+      "has_m05_2": false,
+      "actual_comp": 0.823529,
+      "pred_comp_add": 0.82353,
+      "pred_comp_stage": 0.83153,
+      "actual_mat_p95_us": 95.6,
+      "pred_mat_add_us": 119.3,
+      "pred_mat_stage_us": 95.9,
+      "actual_direct_p95_us": 73.5,
+      "pred_direct_add_us": 101.3,
+      "pred_direct_stage_us": 72.5
+    },
+    {
+      "config_key": "F16_07",
+      "descriptor": "M04.1+M06.2+M01.3",
+      "has_m01_3": true,
+      "has_m04_1": true,
+      "has_m05_2": false,
+      "actual_comp": 0.911765,
+      "pred_comp_add": 0.911765,
+      "pred_comp_stage": 0.944765,
+      "actual_mat_p95_us": 102.6,
+      "pred_mat_add_us": 134.2,
+      "pred_mat_stage_us": 104.5,
+      "actual_direct_p95_us": 80.6,
+      "pred_direct_add_us": 116.2,
+      "pred_direct_stage_us": 78.38
+    },
+    {
+      "config_key": "F16_08",
+      "descriptor": "M05.2",
+      "has_m01_3": false,
+      "has_m04_1": false,
+      "has_m05_2": true,
+      "actual_comp": 0.735294,
+      "pred_comp_add": 0.735294,
+      "pred_comp_stage": 0.735294,
+      "actual_mat_p95_us": 54.0,
+      "pred_mat_add_us": 83.7,
+      "pred_mat_stage_us": 71.9,
+      "actual_direct_p95_us": 40.8,
+      "pred_direct_add_us": 83.7,
+      "pred_direct_stage_us": 62.0
+    },
+    {
+      "config_key": "F16_09",
+      "descriptor": "M04.1+M05.2",
+      "has_m01_3": false,
+      "has_m04_1": true,
+      "has_m05_2": true,
+      "actual_comp": 0.823529,
+      "pred_comp_add": 0.823529,
+      "pred_comp_stage": 0.823529,
+      "actual_mat_p95_us": 59.7,
+      "pred_mat_add_us": 98.6,
+      "pred_mat_stage_us": 81.1,
+      "actual_direct_p95_us": 45.7,
+      "pred_direct_add_us": 98.6,
+      "pred_direct_stage_us": 70.12
+    },
+    {
+      "config_key": "F16_10",
+      "descriptor": "M06.2+M05.2",
+      "has_m01_3": false,
+      "has_m04_1": false,
+      "has_m05_2": true,
+      "actual_comp": 0.764706,
+      "pred_comp_add": 0.764706,
+      "pred_comp_stage": 0.764706,
+      "actual_mat_p95_us": 53.1,
+      "pred_mat_add_us": 94.8,
+      "pred_mat_stage_us": 73.9,
+      "actual_direct_p95_us": 40.9,
+      "pred_direct_add_us": 94.8,
+      "pred_direct_stage_us": 63.5
+    },
+    {
+      "config_key": "F16_11",
+      "descriptor": "M04.1+M06.2+M05.2",
+      "has_m01_3": false,
+      "has_m04_1": true,
+      "has_m05_2": true,
+      "actual_comp": 0.852941,
+      "pred_comp_add": 0.852941,
+      "pred_comp_stage": 0.852941,
+      "actual_mat_p95_us": 59.6,
+      "pred_mat_add_us": 109.7,
+      "pred_mat_stage_us": 83.1,
+      "actual_direct_p95_us": 45.6,
+      "pred_direct_add_us": 109.7,
+      "pred_direct_stage_us": 71.62
+    },
+    {
+      "config_key": "F16_12",
+      "descriptor": "M01.3+M05.2",
+      "has_m01_3": true,
+      "has_m04_1": false,
+      "has_m05_2": true,
+      "actual_comp": 0.794118,
+      "pred_comp_add": 0.794118,
+      "pred_comp_stage": 0.794118,
+      "actual_mat_p95_us": 94.9,
+      "pred_mat_add_us": 138.0,
+      "pred_mat_stage_us": 111.9,
+      "actual_direct_p95_us": 76.4,
+      "pred_direct_add_us": 120.0,
+      "pred_direct_stage_us": 88.5
+    },
+    {
+      "config_key": "F16_13",
+      "descriptor": "M04.1+M01.3+M05.2",
+      "has_m01_3": true,
+      "has_m04_1": true,
+      "has_m05_2": true,
+      "actual_comp": 0.882353,
+      "pred_comp_add": 0.882353,
+      "pred_comp_stage": 0.907353,
+      "actual_mat_p95_us": 101.9,
+      "pred_mat_add_us": 152.9,
+      "pred_mat_stage_us": 123.2,
+      "actual_direct_p95_us": 81.3,
+      "pred_direct_add_us": 134.9,
+      "pred_direct_stage_us": 97.0
+    },
+    {
+      "config_key": "F16_14",
+      "descriptor": "M06.2+M01.3+M05.2",
+      "has_m01_3": true,
+      "has_m04_1": false,
+      "has_m05_2": true,
+      "actual_comp": 0.823529,
+      "pred_comp_add": 0.82353,
+      "pred_comp_stage": 0.83153,
+      "actual_mat_p95_us": 98.1,
+      "pred_mat_add_us": 149.1,
+      "pred_mat_stage_us": 113.9,
+      "actual_direct_p95_us": 77.9,
+      "pred_direct_add_us": 131.1,
+      "pred_direct_stage_us": 90.0
+    },
+    {
+      "config_key": "F16_15",
+      "descriptor": "M04.1+M06.2+M01.3+M05.2",
+      "has_m01_3": true,
+      "has_m04_1": true,
+      "has_m05_2": true,
+      "actual_comp": 0.911765,
+      "pred_comp_add": 0.911765,
+      "pred_comp_stage": 0.944765,
+      "actual_mat_p95_us": 103.4,
+      "pred_mat_add_us": 164.0,
+      "pred_mat_stage_us": 125.2,
+      "actual_direct_p95_us": 83.2,
+      "pred_direct_add_us": 146.0,
+      "pred_direct_stage_us": 98.5
+    }
+  ]
+}

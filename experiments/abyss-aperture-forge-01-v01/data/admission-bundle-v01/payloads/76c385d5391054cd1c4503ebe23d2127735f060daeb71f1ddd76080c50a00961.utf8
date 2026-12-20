@@ -1,0 +1,14 @@
+FPI-SEAM-01-ACQ-V01 Scientific Closeout: ABI/Serialization Pass, 300-Step Acquisition No Liftoff (HOLD)
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, fpi-seam-01, negative-acq-liftoff, qualification-hold]
+
+Executed `FPI-SEAM-01-ACQ-V01` (`BOUNDED_SEPARATED_STATE_ACQUISITION_PILOT_ONLY`, `Qualification: HOLD`) within strict CPU/thread/RAM limits (`328.4062 / 1,800.0 CPU-s` across all 11 billed attempts; `283.6407 CPU-s` across all `10 / 10` neural fits; `0 DEV_CONFIRM` rules touched; `<= 2` Win32 C-DLL threads; Gate 17 differential verifier `10 / 10` PASS).
+
+### Verified Outcomes
+- **ABI & State Preservation (`PASS`):** `W1–W4` mathematical checks pass; `Q(e, x)` is bitwise invariant (`0.0` delta) to `d`-perturbations; canonical state serialization/restoration/continuation parity (`Gate 10`, `24` episodes) is bitwise `0.0` across `126 B` (`F16`), `62 B` (`F0`), `1,054 B` (`J16`), and `990 B` (`J0`) packets; `10 / 10` fail-closed event/codec defect tests pass.
+- **Native Acquisition (`NEGATIVE — NO LIFTOFF`):** Removing hidden coefficient supervision (`Omega_tgt`) and optimizing strictly on exact uniform public-support posterior CE for `300` updates produced zero above-chance acquisition across all `10` fits on `Fresh_Canon_Full_108` (`F16 = 0.337963`, `F0 = 0.334491`, `J16 = 0.305845`, `J0 = 0.298611`, `Matched_M11 = 0.338831` vs `Empty_Uniform = 0.324653` and `30 B Exact GF(3) = 1.000000`).
+- **Measured Root Causes:**
+  1. `F16` and unassisted `Matched_M11` stall at a 5-factor `conv3` uniform-marginal zero-Jacobian saddle near `e=0` (`F16_init total_grad_norm = 0.00088277`, `Matched_M11_init = 0.00051766`).
+  2. `J16` avoids that saddle (`J16_init total_grad_norm = 0.01483492`, ~`16.8x` larger), yet unguided 8-step BPTT from sparse `(2,4,6,8)` scalar KL blows `||e||_2 -> 12.1877` while worsening CLL (`1.107675 > ln(3)`).
+  3. Because neither `F16` nor `J16` lifted off, `Gate 08` `d`-causality (`H2`) remains inconclusive.
+
+V3 Key: `research:fpi-seam-01-acq-v01` (16/16 artifacts linked).

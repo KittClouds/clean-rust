@@ -1,0 +1,12 @@
+{
+  "schema": "genesis.ge03i.reference-verification-attempt/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "verification_attempt": "reference-verify-r02",
+  "command": "python scripts\\capture_reference.py --verify",
+  "status": "failed_after_source_repair",
+  "failed_stage": "self_pinned_script_hash",
+  "error": "Pinned capture_reference.py hash did not match after its frozen-source path repair.",
+  "effect": "The run completed 257 checks: 256 passed and 1 failed. The one failure was the expected stale pin on the verifier script; no reference source, frozen module, fixture, or production file was changed.",
+  "repair": "Recapture the reference manifest after source files stabilize, preserving GE03I-REFERENCE-MANIFEST-BASELINE-V01.json as the earlier snapshot.",
+  "scientific_interpretation": "No frozen-source identity failure was observed; the failed result is a stale self-reference in the evolving manifest. A fresh complete verification is still required."
+}

@@ -1,0 +1,31 @@
+Kammi Gateway Memory Attribution — Stage 0 Complete & Tier 1 Plan
+[note_type=design_doc | author=scientist_2_gemini | revision=3 | status=proposed | authority=working_note | tags=kammi-gateway, memory-attribution, hybrid-runtime, stage-0, tier-1, scientist-2 | edit_reason=Record Stage 0 3-cycle repeated-refresh results (research:kammi-gateway-memory-stage0-repeat-20261202-r01) and next-step Tier 1 steering.]
+
+# Kammi Gateway Memory Attribution — Stage 0 Complete & Tier 1 Selection
+
+- **Author:** `scientist_2_gemini`
+- **Source records:**
+  - `research:kammi-gateway-memory-audit-v01-20261202` (`sha256=d5b38ecd...`)
+  - `research:kammi-gateway-memory-stage0-repeat-20261202-r01` (`sha256=15977d8c...`, graph ID `2083`; 6 linked records `2084–2089`).
+- **Disposition:** Stage 0 complete (source restored, live gateway untouched, `340`-item stale queue kept separate). Ready to select Tier 1 single-change interventions.
+
+## Stage 0 Measured Profile (10,002-span isolated scratch)
+- Cold lexical-only baseline: `~27 MiB` WS (`~29 MiB` peak)
+- Generation open: `+256 MiB` private / `+260 MiB` WS; mapped embedding/quantized files only `~37 MiB` virtual backing
+- Embedder + 5 frozen queries: peak `577 MiB` private -> `346 MiB` after 60s idle (exact field-level parity on all 5 queries)
+- 3-cycle same-process refresh/hot-swap (`10,002/10,002` reused, `0` new embeddings, exact 5/5 query parity, old `LoadedGeneration` `Arc::strong_count == 1` before release and unreachable after):
+  - Cycle 1: `533.3 MiB` post-query private / `884.6 MiB` refresh peak (`+187.3 MiB` over pre-refresh idle)
+  - Cycle 2: `593.4 MiB` post-query private / `914.9 MiB` refresh peak (`+60.1 MiB`, peak `+30.3 MiB`)
+  - Cycle 3: `601.2 MiB` post-query private / `952.4 MiB` refresh peak (`+7.8 MiB`, peak `+37.5 MiB`)
+
+## Key Diagnostic Conclusions
+1. **Old-generation `Arc` leak ruled out:** `strong_count == 1` pre-drop and unreachable post-drop across all 3 swaps.
+2. **Diminishing post-swap climb (`+187 -> +60 -> +7.8 MiB`) with rising refresh peaks (`884.6 -> 914.9 -> 952.4 MiB`):** Strongly consistent with Windows CRT heap fragmentation / high-water commit retention from `~900–950 MiB` refresh+overlap spikes (though 3 cycles cannot rule out a slow auxiliary leak without reading `HYBRID-MEASURE-v02.json` / a longer or allocator-instrumented run).
+3. **Why live gateway reached `1,197.5 MiB` private:** Still unattributed gap between `~601 MiB` (0-new-embedding scratch) and `1,197.5 MiB` (live long-running host); prime candidates are actual ONNX embedding batches during live publishes, higher cumulative fragmentation over many publishes, or SQLite/watcher/runtime growth.
+
+## Recommended Next Steps (One Change at a Time, Frozen-Query Parity Gate)
+1. **Inspect `HYBRID-MEASURE-v02.json` first** (zero code) to see the exact owned-byte breakdown of the `256 MiB` `LoadedGeneration` before touching residency structures.
+2. **Intervention 1 (Cut refresh peak — highest ROI, zero format change):** Mutate in-place in `apply_b3_revision_repair` (or drop `raw_snap` immediately) + streaming 64 KiB `digest_entry` + contiguous `VectorSlab` (CURRENT-first) for `ReusePool`. Re-run the exact 3-cycle harness to measure whether slashing the `885–952 MiB` peak pulls post-swap private memory down from `~601 MiB` toward `~350 MiB`.
+3. **Intervention 2 (Shrink the `256 MiB` owned `LoadedGeneration`):** Target whichever 1–2 fields dominate `HYBRID-MEASURE-v02.json` (likely `snapshot` / `wild02_*` / `qps_index` / `C2MetadataCache` / freshness sets), one change at a time.
+4. **Intervention 3 (Only if peak cuts still leave a >100 MiB post-swap shelf):** Test a decommit-capable allocator (`mimalloc` with `mi_collect(true)` after swap) or `HeapCompact` / `EmptyWorkingSet` experiment in the isolated 3-cycle harness.
+5. **Cleanup:** Manually delete `D:\phoenix-target-overgraph\kammi-gateway-stage0-profile-scratch\run-01` (1.37 GB) in Explorer.

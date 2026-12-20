@@ -1,0 +1,69 @@
+{
+  "schema": "grimoire.gr00.cleanroom.offline-author-inventory.v02",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "supersedes_result_of": "first inventory of the same date, which concluded no suitable local generative model",
+  "correction": "The first inventory searched only the Hugging Face cache and PATH tools. It missed the Phoenix model and runtime folders. This revision adds them. The earlier 'no suitable model' result is withdrawn.",
+  "method": "Read-only inventory. No download, no install, no model load, no inference, no model-selection campaign. Paths are given relative to the user profile as placeholders where possible.",
+  "local_generative_candidates": [
+    {
+      "name": "Ternary-Bonsai-2-27B (PTQ1_0 GGUF, 5,946,648,928 bytes)",
+      "location": "D:\\phoenix-models\\candidates\\ternary-bonsai-2-27b\\6ed5e12bf84b7a63069882c91dd9e9218647d17b\\Ternary-Bonsai-2-27B-PTQ1_0.gguf",
+      "revision": "6ed5e12bf84b7a63069882c91dd9e9218647d17b",
+      "documented_sha256_in_qualification": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee (63 hex characters; a SHA-256 has 64, so the record is malformed)",
+      "computed_sha256_of_local_file": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3",
+      "publisher_lfs_sha256_for_revision": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3 (Hugging Face X-Linked-ETag, X-Linked-Size 5946648928, X-Repo-Commit 6ed5e12bf84b7a63069882c91dd9e9218647d17b)",
+      "identity_status": "CONFIRMED against the publisher LFS hash. The qualification record's 63-character value is the same hash with its last character dropped.",
+      "runtime_required": "Prism llama.cpp prism-b10685-7dffb15 (win-cuda-12.4). Stock llama.cpp is not assumed to work.",
+      "qualification_records": [
+        "phoenix-native/docs/ternary-bonsai-qualification-20260917.md (same 63-character value in three copies)"
+      ],
+      "usable_for_author": "Candidate only. Requires owner approval for the author run. Reasoning must be off for extraction. The uncensored LoRA adapter must not be used for the author."
+    },
+    {
+      "name": "Swift-Bonsai-2-27B (PQ2_0 GGUF, 7,206,168,928 bytes)",
+      "location": "C:\\phoenix-models\\candidates\\swift-bonsai-2-27b\\a3bdac086bbb6b04d87d0108d18943b5f63868f7\\Swift-Bonsai-2-PQ2_0.gguf",
+      "documented_sha256_in_qualification": "5912bb739217cf25b4283a098c7b893d9baff36bdf2e72d3dbf4cb999d5633d5",
+      "identity_status": "not checked in this step",
+      "qualification_status": "frozen_unprobed (phoenix-native/docs/swift-bonsai-qualification-20260925.md)",
+      "usable_for_author": "No. Not used. Unprobed."
+    }
+  ],
+  "local_runtime": {
+    "prism_llama_cpp": "D:\\phoenix-runtimes\\prism-llama.cpp\\prism-b10685-7dffb15\\win-cuda-12.4\\runtime\\llama-server.exe",
+    "sha256": "e0ea4fd53e6f0c741cbd28093b427f333ada0eb03b83073e1f99c483793ea976",
+    "identity_status": "matches the documented runtime executable hash"
+  },
+  "other_local_models_reported_by_search_not_verified_here": [
+    "MiniCPM5-2B-Q8_0",
+    "K2-Horizon",
+    "LFM3-1.7B-Q4_K_M",
+    "Qwen3.5-0.8B-base",
+    "qwen-image-2.1 (C: drive)"
+  ],
+  "search_status": "A background search for other Bonsai sizes was still running when this revision was written. Output so far lists only the Swift folder and the Ternary pack. The search is incomplete.",
+  "local_inference_tools_first_inventory": {
+    "ollama": "not installed on PATH",
+    "LM Studio": "not installed",
+    "vllm, koboldcpp": "not installed"
+  },
+  "python_packages": {
+    "torch": "2.11.0 with CUDA build; CUDA available on the GPU below",
+    "transformers": "5.17.0"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3080 (12 GB card per qualification; driver reports a 32-bit VRAM field)",
+    "system_memory_bytes": 34239672320
+  },
+  "huggingface_cache_first_inventory": {
+    "location": "%USERPROFILE%\\.cache\\huggingface\\hub",
+    "repositories": [
+      {"name": "dmis-lab/UltraBERT-150M", "kind": "encoder, not generative", "suitable_as_spec_author": false},
+      {"name": "LiquidAI/LFM3-1.7B-Base", "weights": "none (reference file only)", "suitable_as_spec_author": false},
+      {"name": "Qwen/Qwen3.5-0.8B-Base", "weights": "none (reference file only)", "suitable_as_spec_author": false},
+      {"name": "Supertone/supertonic-3", "weights": "none (reference file only)", "kind": "speech model", "suitable_as_spec_author": false}
+    ]
+  },
+  "result": "A local generative model exists: Ternary-Bonsai-2-27B (PTQ1_0) with the Prism llama.cpp runtime. A copy has been made and its copy has been verified against the source (see GR00-BONSAI-COPY-VERIFY-V02.json). Its identity is confirmed against the publisher LFS hash for the pinned revision (the qualification record's 63-character value is that hash with its last character dropped). No author has been run. The author run, the broker and any external model all need separate owner authorization."
+}

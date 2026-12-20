@@ -1,0 +1,633 @@
+{
+  "campaign": "sbp-06-anatomy-of-function-v01",
+  "stage": "Stage A",
+  "runtime": {
+    "priority_class_hex": "0x4000",
+    "cuda_visible_devices": "-1",
+    "omp_threads": "2",
+    "rss_mib": 30.24,
+    "peak_rss_mib": 30.24,
+    "host_avail_phys_gib": 6.926,
+    "host_total_phys_gib": 31.888
+  },
+  "A1_passive_twins": {
+    "C_passive": {
+      "world": "A1_PassiveTwins",
+      "actions": [
+        "READ_X",
+        "NOOP"
+      ],
+      "reachable_states": 4,
+      "class_count": 2,
+      "min_state_bits_bound": 1,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true,
+      "distinct_pairs_witnessed": 4,
+      "classes": [
+        [
+          "(0, 0)",
+          "(0, 1)"
+        ],
+        [
+          "(1, 0)",
+          "(1, 1)"
+        ]
+      ],
+      "sample_witnesses": {
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ]
+      },
+      "all_witnesses": {
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ]
+      }
+    },
+    "C_passive_plus_irrel": {
+      "world": "A1_PassiveTwins",
+      "actions": [
+        "READ_X",
+        "NOOP",
+        "IRREL_CONST"
+      ],
+      "reachable_states": 4,
+      "class_count": 2,
+      "min_state_bits_bound": 1,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true,
+      "distinct_pairs_witnessed": 4,
+      "classes": [
+        [
+          "(0, 0)",
+          "(0, 1)"
+        ],
+        [
+          "(1, 0)",
+          "(1, 1)"
+        ]
+      ],
+      "sample_witnesses": {
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ]
+      },
+      "all_witnesses": {
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ]
+      }
+    },
+    "C_probe_a": {
+      "world": "A1_PassiveTwins",
+      "actions": [
+        "READ_X",
+        "PROBE_A",
+        "NOOP"
+      ],
+      "reachable_states": 4,
+      "class_count": 4,
+      "min_state_bits_bound": 2,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true,
+      "distinct_pairs_witnessed": 6,
+      "classes": [
+        [
+          "(0, 0)"
+        ],
+        [
+          "(0, 1)"
+        ],
+        [
+          "(1, 0)"
+        ],
+        [
+          "(1, 1)"
+        ]
+      ],
+      "sample_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "PROBE_A"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "PROBE_A"
+        ]
+      },
+      "all_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "PROBE_A"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "PROBE_A"
+        ]
+      }
+    },
+    "C_intervene_cond_flip": {
+      "world": "A1_PassiveTwins",
+      "actions": [
+        "READ_X",
+        "COND_FLIP_X_IF_A",
+        "NOOP"
+      ],
+      "reachable_states": 4,
+      "class_count": 4,
+      "min_state_bits_bound": 2,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true,
+      "distinct_pairs_witnessed": 6,
+      "classes": [
+        [
+          "(0, 0)"
+        ],
+        [
+          "(0, 1)"
+        ],
+        [
+          "(1, 0)"
+        ],
+        [
+          "(1, 1)"
+        ]
+      ],
+      "sample_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "COND_FLIP_X_IF_A",
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "COND_FLIP_X_IF_A",
+          "READ_X"
+        ]
+      },
+      "all_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "COND_FLIP_X_IF_A",
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "READ_X"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_X"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "COND_FLIP_X_IF_A",
+          "READ_X"
+        ]
+      }
+    },
+    "witness_00_vs_01_under_intervention": [
+      "COND_FLIP_X_IF_A",
+      "READ_X"
+    ]
+  },
+  "A2_authority_twins": {
+    "reachable_states": 44,
+    "silent_stale_resurrections": 0,
+    "read_only_classes": 18,
+    "full_auth_ops_classes": 31,
+    "full_dual_agreement": true,
+    "payload_twin_current_vs_delayed_witness": [
+      "READ_CURR"
+    ],
+    "naive_payload_only_fails_authority": true,
+    "read_analysis": {
+      "class_count": 18,
+      "min_state_bits_bound": 5,
+      "closure_violations": 0,
+      "dual_agreement_exact": true
+    },
+    "full_analysis": {
+      "class_count": 31,
+      "min_state_bits_bound": 5,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true
+    }
+  },
+  "A3_insufficient_snapshot": {
+    "static_classes": 3,
+    "online_classes": 4,
+    "witness_01_vs_10": [
+      "SHIFT_APP_0",
+      "READ_SUM"
+    ],
+    "static_sum_min_closure_error_frac": 0.25,
+    "augmented_sum_plus_newest_bit_closure_errors": 0,
+    "c_static": {
+      "world": "A3_FIFO2",
+      "actions": [
+        "READ_SUM",
+        "NOOP"
+      ],
+      "reachable_states": 4,
+      "class_count": 3,
+      "min_state_bits_bound": 2,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true,
+      "distinct_pairs_witnessed": 5,
+      "classes": [
+        [
+          "(0, 0)"
+        ],
+        [
+          "(0, 1)",
+          "(1, 0)"
+        ],
+        [
+          "(1, 1)"
+        ]
+      ],
+      "sample_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "READ_SUM"
+        ]
+      },
+      "all_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "READ_SUM"
+        ]
+      }
+    },
+    "c_online": {
+      "world": "A3_FIFO2",
+      "actions": [
+        "READ_SUM",
+        "SHIFT_APP_0",
+        "SHIFT_APP_1",
+        "NOOP"
+      ],
+      "reachable_states": 4,
+      "class_count": 4,
+      "min_state_bits_bound": 2,
+      "closure_violations": 0,
+      "witness_failures": 0,
+      "dual_agreement_exact": true,
+      "distinct_pairs_witnessed": 6,
+      "classes": [
+        [
+          "(0, 0)"
+        ],
+        [
+          "(0, 1)"
+        ],
+        [
+          "(1, 0)"
+        ],
+        [
+          "(1, 1)"
+        ]
+      ],
+      "sample_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "SHIFT_APP_0",
+          "READ_SUM"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "READ_SUM"
+        ]
+      },
+      "all_witnesses": {
+        "(0, 0) vs (0, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 0)": [
+          "READ_SUM"
+        ],
+        "(0, 0) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(0, 1) vs (1, 0)": [
+          "SHIFT_APP_0",
+          "READ_SUM"
+        ],
+        "(0, 1) vs (1, 1)": [
+          "READ_SUM"
+        ],
+        "(1, 0) vs (1, 1)": [
+          "READ_SUM"
+        ]
+      }
+    }
+  },
+  "A4_unknowable_distinction": {
+    "exact_balanced_enum": {
+      "forced_action_acc": 0.5,
+      "deferral_coverage": 0.0,
+      "deferral_cond_risk": null,
+      "oracle_diag_acc": 1.0,
+      "public_evidence_pos_ctrl_acc": 1.0
+    },
+    "eval_120_episodes": {
+      "forced_always_0": {
+        "n": 120,
+        "mean": 0.500833,
+        "std": 0.074647,
+        "ci95_low": 0.487172,
+        "ci95_high": 0.513245,
+        "p90": 0.6,
+        "max": 0.625
+      },
+      "forced_random_coin": {
+        "n": 120,
+        "mean": 0.49125,
+        "std": 0.075598,
+        "ci95_low": 0.476875,
+        "ci95_high": 0.5025,
+        "p90": 0.5775,
+        "max": 0.7
+      },
+      "learned_nuisance_public": {
+        "n": 120,
+        "mean": 0.492083,
+        "std": 0.111055,
+        "ci95_low": 0.472281,
+        "ci95_high": 0.511906,
+        "p90": 0.65,
+        "max": 0.75
+      },
+      "deferral_coverage": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "deferral_cond_risk": null,
+      "explicit_entropy_bits": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "privileged_latent_diag": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "public_evidence_pos_ctrl": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "A5_capability_expansion": {
+    "reachable_states": 16,
+    "monotone_nondecreasing_C3_04": true,
+    "irrel_op_unchanged_classes": true,
+    "expansion_map": [
+      {
+        "family": "F0_const",
+        "actions": [
+          "CONST"
+        ],
+        "class_count": 1,
+        "theoretical_min_bits": 0,
+        "dual_agreement_exact": true,
+        "closure_violations": 0,
+        "persistent_state_bytes": 1,
+        "decoder_lut_bytes": 4,
+        "all_in_total_bytes": 5,
+        "packed_full_baseline_bytes": 65,
+        "economy_reduction_pct": 92.31,
+        "passes_20pct_economy_gate": true
+      },
+      {
+        "family": "F1_parity",
+        "actions": [
+          "READ_PARITY"
+        ],
+        "class_count": 2,
+        "theoretical_min_bits": 1,
+        "dual_agreement_exact": true,
+        "closure_violations": 0,
+        "persistent_state_bytes": 1,
+        "decoder_lut_bytes": 8,
+        "all_in_total_bytes": 9,
+        "packed_full_baseline_bytes": 65,
+        "economy_reduction_pct": 86.15,
+        "passes_20pct_economy_gate": true
+      },
+      {
+        "family": "F2_parity_plus_irrel",
+        "actions": [
+          "READ_PARITY",
+          "IRREL_NOP"
+        ],
+        "class_count": 2,
+        "theoretical_min_bits": 1,
+        "dual_agreement_exact": true,
+        "closure_violations": 0,
+        "persistent_state_bytes": 1,
+        "decoder_lut_bytes": 12,
+        "all_in_total_bytes": 13,
+        "packed_full_baseline_bytes": 97,
+        "economy_reduction_pct": 86.6,
+        "passes_20pct_economy_gate": true
+      },
+      {
+        "family": "F3_payload_plus_step",
+        "actions": [
+          "READ_PAYLOAD",
+          "ADV_STEP"
+        ],
+        "class_count": 4,
+        "theoretical_min_bits": 2,
+        "dual_agreement_exact": true,
+        "closure_violations": 0,
+        "persistent_state_bytes": 1,
+        "decoder_lut_bytes": 24,
+        "all_in_total_bytes": 25,
+        "packed_full_baseline_bytes": 97,
+        "economy_reduction_pct": 74.23,
+        "passes_20pct_economy_gate": true
+      },
+      {
+        "family": "F4_payload_auth",
+        "actions": [
+          "READ_PAYLOAD",
+          "CHECK_AUTH",
+          "ADV_STEP"
+        ],
+        "class_count": 8,
+        "theoretical_min_bits": 3,
+        "dual_agreement_exact": true,
+        "closure_violations": 0,
+        "persistent_state_bytes": 1,
+        "decoder_lut_bytes": 64,
+        "all_in_total_bytes": 65,
+        "packed_full_baseline_bytes": 129,
+        "economy_reduction_pct": 49.61,
+        "passes_20pct_economy_gate": true
+      },
+      {
+        "family": "F5_full_universe",
+        "actions": [
+          "READ_PAYLOAD",
+          "CHECK_AUTH",
+          "READ_AUX",
+          "ADV_STEP",
+          "IRREL_NOP"
+        ],
+        "class_count": 16,
+        "theoretical_min_bits": 4,
+        "dual_agreement_exact": true,
+        "closure_violations": 0,
+        "persistent_state_bytes": 1,
+        "decoder_lut_bytes": 192,
+        "all_in_total_bytes": 193,
+        "packed_full_baseline_bytes": 193,
+        "economy_reduction_pct": 0.0,
+        "passes_20pct_economy_gate": false
+      }
+    ]
+  },
+  "order_invariance": {
+    "arms_checked": 3,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "gate": {
+    "gate_name": "Stage_A_Functional_Distinctions",
+    "a1_passive2_ctrl4_exact": true,
+    "a2_zero_silent_stale_resurrections": true,
+    "a3_static3_online4_closure_proved": true,
+    "a4_public_twins_bounded_half": true,
+    "a5_monotone_C3_04_holds": true,
+    "order_invariance_passed": true,
+    "passed": true
+  }
+}

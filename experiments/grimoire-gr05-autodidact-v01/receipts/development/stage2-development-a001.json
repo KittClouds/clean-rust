@@ -1,0 +1,867 @@
+{
+  "stage": "stage2",
+  "declared": {
+    "CHECKPOINTS": [
+      24,
+      96,
+      192
+    ],
+    "K_LEARN": 7,
+    "C1_CAP": 20000,
+    "ORACLE_DEPTH": 9,
+    "gap_rule": "experience pair when C4 output is larger than the exact C2 answer",
+    "redex_guard": "census only; experience rules admitted with redex left sides"
+  },
+  "histories": [
+    {
+      "seed": 2101,
+      "development": {
+        "seed": 2101,
+        "targets": 192,
+        "duplicates_removed": 90,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 72,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 31,
+            "rejected_by_checker": 0,
+            "scalar_checks": 18432,
+            "experience_pairs": 17,
+            "experience_terms": 80,
+            "gap_pairs_cumulative": 17,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18432,
+              "total": 23792
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 72,
+            "rules_after": 73,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 18,
+            "experience_terms": 85,
+            "gap_pairs_cumulative": 18,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 18688,
+              "total": 24048
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 73,
+            "rules_after": 77,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 4,
+            "rejected_by_checker": 0,
+            "scalar_checks": 1024,
+            "experience_pairs": 21,
+            "experience_terms": 99,
+            "gap_pairs_cumulative": 21,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19712,
+              "total": 25072
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 72,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 12,
+                "minimal_rate": 0.5,
+                "mean_excess_size": 1.2083333333333333
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 7,
+                "minimal_rate": 0.2916666666666667,
+                "mean_excess_size": 2.25
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 73,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 37,
+                "minimal_rate": 0.5138888888888888,
+                "mean_excess_size": 0.9861111111111112
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.013888888888888888
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 77,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 59,
+                "minimal_rate": 0.6145833333333334,
+                "mean_excess_size": 0.71875
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 93,
+                "minimal_rate": 0.96875,
+                "mean_excess_size": 0.041666666666666664
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 108,
+            "minimal_rate": 0.5625,
+            "mean_excess_size": 0.8802083333333334
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 171,
+            "minimal_rate": 0.890625,
+            "mean_excess_size": 0.3072916666666667
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2463,
+            "checks": 49152,
+            "total": 51615
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 10709,
+            "checks": 49152,
+            "total": 59861
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 19712,
+          "total": 25072
+        },
+        "gap_pairs": 21
+      }
+    },
+    {
+      "seed": 2102,
+      "development": {
+        "seed": 2102,
+        "targets": 192,
+        "duplicates_removed": 77,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 75,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 34,
+            "rejected_by_checker": 0,
+            "scalar_checks": 19200,
+            "experience_pairs": 20,
+            "experience_terms": 80,
+            "gap_pairs_cumulative": 20,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19200,
+              "total": 24560
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 75,
+            "rules_after": 76,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 21,
+            "experience_terms": 82,
+            "gap_pairs_cumulative": 21,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19456,
+              "total": 24816
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 76,
+            "rules_after": 76,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 0,
+            "rejected_by_checker": 0,
+            "scalar_checks": 0,
+            "experience_pairs": 21,
+            "experience_terms": 82,
+            "gap_pairs_cumulative": 21,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19456,
+              "total": 24816
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 75,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 13,
+                "minimal_rate": 0.5416666666666666,
+                "mean_excess_size": 1.1666666666666667
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 4,
+                "minimal_rate": 0.16666666666666666,
+                "mean_excess_size": 2.625
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 76,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 41,
+                "minimal_rate": 0.5694444444444444,
+                "mean_excess_size": 0.875
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.013888888888888888
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 76,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 61,
+                "minimal_rate": 0.6354166666666666,
+                "mean_excess_size": 0.7291666666666666
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 115,
+            "minimal_rate": 0.5989583333333334,
+            "mean_excess_size": 0.8385416666666666
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 171,
+            "minimal_rate": 0.890625,
+            "mean_excess_size": 0.3333333333333333
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2443,
+            "checks": 49152,
+            "total": 51595
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 10987,
+            "checks": 49152,
+            "total": 60139
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 19456,
+          "total": 24816
+        },
+        "gap_pairs": 21
+      }
+    },
+    {
+      "seed": 2103,
+      "development": {
+        "seed": 2103,
+        "targets": 192,
+        "duplicates_removed": 82,
+        "acquire_at": [
+          24,
+          96,
+          192
+        ],
+        "checkpoints": [
+          {
+            "at": 24,
+            "rules_before": 0,
+            "rules_after": 76,
+            "provenance": "checkpoint-24",
+            "census_added": 41,
+            "experience_added": 35,
+            "rejected_by_checker": 0,
+            "scalar_checks": 19456,
+            "experience_pairs": 19,
+            "experience_terms": 83,
+            "gap_pairs_cumulative": 19,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19456,
+              "total": 24816
+            }
+          },
+          {
+            "at": 96,
+            "rules_before": 76,
+            "rules_after": 77,
+            "provenance": "checkpoint-96",
+            "census_added": 0,
+            "experience_added": 1,
+            "rejected_by_checker": 0,
+            "scalar_checks": 256,
+            "experience_pairs": 20,
+            "experience_terms": 87,
+            "gap_pairs_cumulative": 20,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19712,
+              "total": 25072
+            }
+          },
+          {
+            "at": 192,
+            "rules_before": 77,
+            "rules_after": 77,
+            "provenance": "checkpoint-192",
+            "census_added": 0,
+            "experience_added": 0,
+            "rejected_by_checker": 0,
+            "scalar_checks": 0,
+            "experience_pairs": 20,
+            "experience_terms": 87,
+            "gap_pairs_cumulative": 20,
+            "acquisition_ops_cumulative": {
+              "constructions": 5360,
+              "matches": 0,
+              "checks": 19712,
+              "total": 25072
+            }
+          }
+        ],
+        "learning_curve": [
+          {
+            "after_task": 24,
+            "rules": 76,
+            "window": [
+              1,
+              24
+            ],
+            "summary": {
+              "C2": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 12,
+                "minimal_rate": 0.5,
+                "mean_excess_size": 1.125
+              },
+              "C4": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 5,
+                "minimal_rate": 0.20833333333333334,
+                "mean_excess_size": 2.4166666666666665
+              },
+              "C5": {
+                "targets": 24,
+                "answered": 24,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 24,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 96,
+            "rules": 77,
+            "window": [
+              25,
+              96
+            ],
+            "summary": {
+              "C2": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 36,
+                "minimal_rate": 0.5,
+                "mean_excess_size": 0.8888888888888888
+              },
+              "C4": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 71,
+                "minimal_rate": 0.9861111111111112,
+                "mean_excess_size": 0.027777777777777776
+              },
+              "C5": {
+                "targets": 72,
+                "answered": 72,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 72,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          },
+          {
+            "after_task": 192,
+            "rules": 77,
+            "window": [
+              97,
+              192
+            ],
+            "summary": {
+              "C2": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C3": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 69,
+                "minimal_rate": 0.71875,
+                "mean_excess_size": 0.625
+              },
+              "C4": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              },
+              "C5": {
+                "targets": 96,
+                "answered": 96,
+                "incomplete": 0,
+                "wrong": 0,
+                "minimal": 96,
+                "minimal_rate": 1.0,
+                "mean_excess_size": 0.0
+              }
+            }
+          }
+        ],
+        "development_summary": {
+          "C2": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          },
+          "C3": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 117,
+            "minimal_rate": 0.609375,
+            "mean_excess_size": 0.7864583333333334
+          },
+          "C4": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 172,
+            "minimal_rate": 0.8958333333333334,
+            "mean_excess_size": 0.3125
+          },
+          "C5": {
+            "targets": 192,
+            "answered": 192,
+            "incomplete": 0,
+            "wrong": 0,
+            "minimal": 192,
+            "minimal_rate": 1.0,
+            "mean_excess_size": 0.0
+          }
+        },
+        "development_ops": {
+          "C2": {
+            "constructions": 14024,
+            "matches": 0,
+            "checks": 49152,
+            "total": 63176
+          },
+          "C3": {
+            "constructions": 0,
+            "matches": 2375,
+            "checks": 49152,
+            "total": 51527
+          },
+          "C4": {
+            "constructions": 0,
+            "matches": 10693,
+            "checks": 49152,
+            "total": 59845
+          },
+          "C5": {
+            "constructions": 42072,
+            "matches": 0,
+            "checks": 49152,
+            "total": 91224
+          }
+        },
+        "acquisition_ops": {
+          "constructions": 5360,
+          "matches": 0,
+          "checks": 19712,
+          "total": 25072
+        },
+        "gap_pairs": 20
+      }
+    }
+  ],
+  "elapsed_seconds_not_a_result": 9.23
+}

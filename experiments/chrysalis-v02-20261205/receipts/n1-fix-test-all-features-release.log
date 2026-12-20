@@ -1,0 +1,84 @@
+   Compiling incremental-fst v0.1.0 (C:\code land\clean-rust\rust\incremental-fst)
+    Finished `release` profile [optimized] target(s) in 5.94s
+     Running unittests src\lib.rs (target\release\deps\incremental_fst-cb4b0c97b2bbeb08.exe)
+
+running 7 tests
+test rollback_tests::deferred_rebuild_is_not_an_error ... ok
+test rollback_tests::failed_rebuild_restores_a_map_value ... ok
+test rollback_tests::failed_finish_keeps_committed_bulk_keys_and_retries ... ok
+test rollback_tests::failed_map_finish_keeps_committed_bulk_entries_and_retries ... ok
+test rollback_tests::failed_remove_rolls_back_to_the_live_entry ... ok
+test rollback_tests::failed_rebuild_rolls_back_an_insert ... ok
+test rollback_tests::failed_rebuild_restores_a_cancelled_tombstone ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\e2e.rs (target\release\deps\e2e-fca7b63e2e677cdd.exe)
+
+running 19 tests
+test constructors_reject_the_other_buffer_kind ... ok
+test from_data_rejects_invalid_fst_bytes ... ok
+test map_snapshot_serde_round_trip ... ok
+test empty_key_round_trips_through_buffer_and_fst ... ok
+test bulk_insert_never_rebuilds_until_finished ... ok
+test set_delete_ratio_triggers_rebuild ... ok
+test map_search_merges_and_filters ... ok
+test set_snapshot_serde_round_trip ... ok
+test map_persistence_round_trip_with_pending_buffer ... ok
+test set_stream_merges_persisted_and_buffered_keys_in_order ... ok
+test set_insert_contains_remove_and_rebuild ... ok
+test map_insert_update_remove_and_rebuild ... ok
+test set_persistence_round_trip_with_pending_buffer ... ok
+test set_tombstone_shadows_persisted_key_until_rebuild ... ok
+test set_search_sees_persisted_and_buffered_keys_and_hides_tombstones ... ok
+test mmap_round_trip ... ok
+test randomized_set_matches_btreeset ... ok
+test randomized_map_matches_btreemap ... ok
+test minimum_rebuild_interval_defers_then_allows ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\v02_contracts.rs (target\release\deps\v02_contracts-944cc396298209ae.exe)
+
+running 21 tests
+test empty_checkpoint_round_trips ... ok
+test nc2_restore_rejects_an_out_of_range_span ... ok
+test restore_accepts_a_valid_snapshot_and_round_trips_it ... ok
+test checkpoint_identifies_its_generation_and_revision ... ok
+test restore_rejects_a_map_tombstone_carrying_a_value ... ok
+test checkpoint_base_bytes_load_as_a_plain_fst ... ok
+test bulk_insert_reports_change_and_skips_redundant_keys ... ok
+test live_stream_does_not_block_writers ... ok
+test restore_rejects_a_wrong_live_count ... ok
+test restore_from_checkpoint_refuses_an_initial_buffer_in_options ... ok
+test nc1_checkpoint_keeps_a_mutation_across_a_rebuild ... ok
+test restore_rejects_unsorted_keys ... ok
+test nc4_map_redundant_insert_reports_no_change ... ok
+test restore_rejects_overlapping_spans ... ok
+test nc4_redundant_operations_report_no_change_and_write_nothing ... ok
+test stream_is_a_snapshot_of_its_creation_time ... ok
+test len_agrees_with_the_stream_without_walking_it ... ok
+test restoring_the_base_cancels_the_pending_entry ... ok
+test compaction_bounds_arena_growth_under_churn ... ok
+test nc3_absent_key_churn_leaves_no_residue ... ok
+test from_persisted_file_copies_the_file ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\v02_differential.rs (target\release\deps\v02_differential-00c7f326a3061965.exe)
+
+running 3 tests
+test metrics_account_for_every_mutation ... ok
+test set_matches_btreeset_through_mutations_rebuilds_and_restores ... ok
+test map_matches_btreemap_through_mutations_rebuilds_and_restores ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
+
+   Doc-tests incremental_fst
+
+running 2 tests
+test src\lib.rs - (line 60) ... ok
+test src\lib.rs - (line 35) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+

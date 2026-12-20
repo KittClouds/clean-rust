@@ -1,0 +1,46 @@
+{
+  "run_id": "genesis-standalone-extraction-r01",
+  "scope": "standalone crate extraction and strict compatibility checks",
+  "status": "succeeded",
+  "recorded_utc": "2026-12-03T17:56:02Z",
+  "checks": [
+    {
+      "profile": "W1-H + IDX-P1",
+      "checked": 7120,
+      "mismatches": 0
+    },
+    {
+      "profile": "W1-E + IDX-P1",
+      "checked": 7120,
+      "mismatches": 0
+    },
+    {
+      "suite": "cargo test --workspace --locked --offline",
+      "passed": 53,
+      "failed": 0
+    },
+    {
+      "suite": "genesis-core W1-E tests",
+      "passed": 50,
+      "failed": 0
+    },
+    {
+      "check": "copied frozen kernel modules",
+      "byte_identical": "13/13"
+    },
+    {
+      "check": "runtime dependency exclusions",
+      "excluded": [
+        "SQLite",
+        "ONNX Runtime",
+        "WGPU"
+      ]
+    }
+  ],
+  "boundaries": [
+    "No production reader was switched; QPS remains authoritative and shadow migration is still required.",
+    "Current source-bundle open validates read-only mapped bytes, then materializes owned serving arrays; this is not mmap-backed serving and has no qualified memory/latency claim.",
+    "No corpus text, parsed documents, or semantic payloads were copied into the standalone workspace."
+  ],
+  "freeze_manifest_sha256": "3e4f64e114703104679248f986ca4b8b15572dc7eee315aec5958ec5a69a1ea7"
+}

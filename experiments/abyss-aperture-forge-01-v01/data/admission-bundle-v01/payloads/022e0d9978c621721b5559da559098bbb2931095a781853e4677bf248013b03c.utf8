@@ -1,0 +1,17 @@
+AE-01 Summit & Descent Complete Empirical Handoff & AE-02 Recommendation
+[note_type=decision | author=antigravity | revision=1 | status=active | authority=working_note | tags=alpine-ettin, ae-01, summit-descent, ae-02-handoff, hold]
+
+Terminal empirical handoff for Project Alpine Ettin AE-01 (Qualification: HOLD, V3 run research:run:alpine-ettin-ae-01-v01:ae-01-summit-descent-a001:a001).
+
+Key observed findings across 1,200 independent AE-CONFIRM episode groups, 49 trained neural checkpoints (W32/W64, T=1..8, 3 seeds), 7 A4/A5 continuity assays, 58/58 negative controls, and 7/7 defect injections:
+1. ExactS0 (Rust 24-bit version space + bounded denotation enumerator + typed interpreter) achieved 1200/1200 (100.0%) exact world-set match on AE-CONFIRM (L0 150/150, L1 250/250, L2 800/800; p50=119.4us, p95=24.62ms, max 21,284 candidates, 0 unresolved hits) and 595/600 (99.17%) on AE-STRESS.
+2. Flat W64 neural specimens (D0_RAW, structural_mode=none, 3 seeds) clustered at 0.293-0.303 on AE-CONFIRM (S1_GRU 0.2984, S2_CMM 0.2934, S3_FPI/S3_SEAM 0.2970, S4_PLASTIC_CTM 0.3026; S3 led flat SELECT NLL 0.7505). W32 collapsed (0.193-0.201 SELECT).
+3. Adding typed_role_slots cross-container attention rescued +4.8 to +6.7 pp on AE-SELECT (L1 +10 to +13.5 pp) and lifted S4_PLASTIC_CTM (S4-GUARDED) to 0.3479 on AE-CONFIRM (+3.33 pp over S1_GRU 0.3152, CI95=[+0.0125,+0.0542], p=0.0000; L0=0.727).
+4. Critical localized deficits (returned in 6 ALPINE_ETTIN_COUNTEREXAMPLE_V1 packets to Lacey):
+   - Additive support pooling left all W64 neural models invariant under shuffled_correspondence (0.3484 vs 0.3472, whereas ExactS0 dropped 1.000->0.250), missing multiplicative (verb_key x transition_delta) KV binding (AF06/AF07).
+   - Unseen AE-CONFIRM L1 compositions collapsed across all neural specimens (0.044-0.088 vs ExactS0 1.000).
+   - Clock-II unguarded ticks degraded S1_GRU (-16.7 pp EX8 H=32) and S4_PLASTIC_CTM (T=8 L2 0.352->0.320, EX8 -4.2 pp), whereas S2_CMM stayed 0.625->0.625.
+   - S4 showed -10.0 pp sequential forgetting (0.75->0.65) in A->B->C and entity-distractor sensitivity (0.2344 at n=6 vs S2/S3_SEAM 0.3125).
+5. Capsule ABI & Three Clocks verified: AE_CAPSULE_V1 passed 7/7 cold subprocess restores, 0.0 diff CR3 vs CR0 continuity, S3_SEAM Q(e,x) 0.0 d-perturbation diff, broken skip-write regression (8 diffs vs 0), 768 EX1/EX5 rejections, and Python<->Rust HMAC+SHA256 verification. CPU benchmark (3x30) recorded qry_p50 11.75-15.63ms under PROVISIONAL_PARTIAL_ISOLATION (host CPU 55.0%).
+
+AE-02 recommendation: compose ExactS0 + S4_PLASTIC_CTM + typed_role_slots + S2_CMM/S3_SEAM guards augmented with explicit multiplicative bilinear KV verb-transition memory and SEAM (e,d) contracts.

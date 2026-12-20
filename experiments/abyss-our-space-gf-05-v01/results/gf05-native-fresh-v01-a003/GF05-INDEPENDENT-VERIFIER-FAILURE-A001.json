@@ -1,0 +1,12 @@
+{
+  "schema": "abyss.gf05.failed-verifier-attempt.v1",
+  "campaign": "abyss-our-space-gf-05-v01",
+  "native_run_id": "gf05-native-fresh-v01-a003",
+  "verifier_attempt": "A001",
+  "status": "FAILED_INDEPENDENT_ACCOUNTING_ASSERTION",
+  "error": "storage index accounting mismatch",
+  "root_cause": "Python verifier assumed an 8-byte Arc slice pointer; the Rust 64-bit Arc<[u8]> index entry is 16 bytes",
+  "native_result_mutated": false,
+  "corrected_verifier_attempt": "A002",
+  "correction": "derive Vec Arc index bytes from the frozen 64-bit target layout: 16 bytes per entry"
+}

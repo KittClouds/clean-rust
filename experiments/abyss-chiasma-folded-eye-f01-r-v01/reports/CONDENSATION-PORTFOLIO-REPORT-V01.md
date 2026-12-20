@@ -1,0 +1,5 @@
+# Condensation and anchor-portfolio report
+
+The exact dropped-channel primitive charges a private L1 remainder by sum(|w_k|*radius). An independent checker tested 500 seeded scenarios and enumerated 509,710 concrete integer box assignments; no containment violation occurred. This establishes the simple box allowance, not a channel manager. No channel-budget policy, sensitivity-ranked dropping, grouped correlation retention, retirement/reintroduction, repeated condensation, or adaptive rebase experiment ran.
+
+The anchor portfolio intersects intervals only when all inputs share task, branch, arithmetic, generation, scope and population keys and are marked permitted and current. Compatible [0,4] and [3,9] yield [3,4]; empty intersections yield INCONSISTENT; stale or disallowed entries refuse. These are caller-provided metadata checks, not independently authenticated receipts. Cost-aware anchor selection, revocation recovery, dormant-anchor activation and mixed-branch controls remain open.

@@ -1,0 +1,14 @@
+{
+  "schema": "genesis.ig01m.a002.compile-repair/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a002",
+  "sequence": 2,
+  "recorded_utc": "2026-12-04T11:20:24.539032+00:00",
+  "status": "applied_pending_rerun",
+  "compiler_log_sha256": "a7f8cdda035c33d42ddeb7184bb719257068c26b88165a8c3df6672e98511c4a",
+  "diagnostic": "historical_parity.rs relative module paths resolved under the nested a002 copy and missed the preserved genesis-gen-03/genesis-gen-02 references",
+  "repair": "Correct only the three #[path] prefixes from ../../../ to ../../../../ so the isolated copy resolves the same existing frozen reference modules; do not change their contents or parity semantics.",
+  "no_parent_changes": true,
+  "no_tests_executed": true,
+  "compile_repair_cycles_used": 2,
+  "compile_repair_cycles_max": 3
+}

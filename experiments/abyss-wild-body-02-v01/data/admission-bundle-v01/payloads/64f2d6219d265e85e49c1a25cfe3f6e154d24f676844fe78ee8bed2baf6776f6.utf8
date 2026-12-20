@@ -1,0 +1,12 @@
+TRANSIT Greenfield II Terminal Checkpoint: The Symbiotic Railway (Stages I-V + Rust, Commit f5a7f534)
+[note_type=checkpoint | author=antigravity | revision=1 | status=completed_dev_scoped | authority=working_note | tags=transit-greenfield-02, symbiotic-railway, proposed-evidence, dev-only, negative-results-preserved]
+
+TRANSIT · GREENFIELD II (The Symbiotic Railway) completed in standalone `experiments/transit-greenfield-02` (local commit `f5a7f534`, predecessor `8736b1f2`, disposition `TRANSIT_GREENFIELD_II_COMPLETE_SCOPED`, DEV-only proposed evidence; GF-I, Orbital, and ORRAEA untouched).
+
+Key findings:
+1. Stage I (`transit-ii-kernels`, Clippy clean `-D warnings`, `3/3` parity tests in `0.01s`): Proved `BiSubspaceTransport` (`U != V`) violates contraction (`norm > 2.4` vs `||M||_op = 1.000` shared basis `V`), verified `SharedSubspacePath` and `UnionSubspaceCompiler` dense parity (`< 1e-11`), verified `FactoredQueryCompiler::fuse` single-vector ranking parity (`< 1e-12`), and verified `ConditionalGlsSelector` exact parity against full-block Joint GLS (`< 1e-11`).
+2. Stage II (48 fresh unexposed entities across 6 domains & 3 disjoint folds `E1 != E2 != DEV != E3` inside full 672 mixed pool): `M5_factored_single_vec` (`q_fused = normalize(x_hat + kappa * a_hat)`) achieves `Hit@1 = 1.000` on Gemma & Jina 2-hop (`0.958` 3-hop Gemma) at **`263.0 us` warm p50 E2E TQ4** (`3.7 us` fusion), eliminating two-stage `shortlist20_rerank` collapse (`0.438` 2-hop, `0.000` 3-hop, `275.3 us`). Orthogonal shared `M3/M4` hits `1.000` in ablation (`292.1 us` M4 E2E TQ4), contractive M4 lifts `M3` (`0.500 -> 0.604`, `W_metric` drops it to `0.479`), ambient `R_0` isometry destroys identity (`0.000`), and order swap drops `0.750 -> 0.500`.
+3. Stage III (`G0..G7`, 5 3-way entity-disjoint folds): `ConditionalGlsSelector` rejects duplicate probes `100%` (`dup = 0.00` vs `0.40..1.00` naive) and cuts `gf2_observatory` realized `emp_mse_L` by `36.8%` (`0.0716 -> 0.0452` vs `0.0561` indep, `150.1 us` p50), preserving the `N_cal < P` sample-covariance warning on `factorial` `d=8`.
+4. Stage IV (Symbiotic Missing-Edge Acquisition): Holds `Hit@1 = 1.000` across `0%..100%` edge masking on `gf2_observatory` and lifts masked `h0_scale ast_child_to_parent` (`0.065 -> 0.177`, `2.73x`) and `kammi_produced` (`0.364 -> 0.614` Gemma, `0.545 -> 0.705` Jina) with orthogonal `M3`.
+
+Primary container: `research:transit-greenfield-02-run-20261210`; Master report: `experiments/transit-greenfield-02/TRANSIT-II-REPORT.md`.

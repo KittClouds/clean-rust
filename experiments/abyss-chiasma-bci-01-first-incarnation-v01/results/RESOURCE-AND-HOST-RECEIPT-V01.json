@@ -1,0 +1,10 @@
+{
+  "schema":"CHIASMA-BCI01-RESOURCE-AND-HOST-RECEIPT-V01",
+  "sampled_utc":"2026-12-14T11:54:11Z",
+  "host":{"os":"Windows 11 Pro","version":"10.0.26300","cpu":"AMD Ryzen 7 5800X3D 8-Core Processor","physical_cores":8,"logical_processors":16,"python":"3.13.15","rustc":"rustc 1.96.0 (ac68faa20 2026-05-25)","cargo":"cargo 1.96.0 (30a34c682 2026-05-25)"},
+  "limits":{"worker_threads":2,"incremental_rss_ceiling_bytes":2147483648,"available_memory_floor_bytes":6442450944,"cumulative_campaign_cpu_ceiling_seconds":1800,"wall_clock_ceiling_seconds":3600,"free_build_volume_floor_bytes":4294967296},
+  "observed":{"available_memory_kib":10710864,"C_free_bytes":151162413056,"D_free_bytes":396552716288,"G_free_bytes":245760,"G_volume_label":"GENIG01M_BUILD","G_volume_size_bytes":6961491968},
+  "admission":{"memory_floor":"PASS","approved_build_volume":"G per repository instruction","build_volume_floor":"FAIL: G has 245760 free bytes; 4294967296 required","deficit_bytes":4294721536,"cargo_target_directory":"G:\\abyss-chiasma-bci01-target not created; no Cargo invocation made","status":"RESOURCE_LIMIT_BUILD_VOLUME","decision":"No native build/test/benchmark started. G is dedicated to GENIG01M_BUILD; no files were written there. D has capacity but is not substituted for the instructed G target without owner amendment."},
+  "work_so_far":{"cpu_only":true,"native_candidate_evaluation_started":false,"cargo_calls":0,"python_reference_replays":5,"replay_semantic_mismatches":0,"replay_wall_seconds_sum":20.594978,"population_freeze":"completed before native candidate evaluation","live_protected_data":false,"package_installation":false},
+  "limitations":["Incremental RSS and subprocess CPU were not sampled for small inherited Python replays.","Memory and free space are host observations, not enforced caps.","The available-memory floor passed at the sample; the G build-volume gate did not."]
+}

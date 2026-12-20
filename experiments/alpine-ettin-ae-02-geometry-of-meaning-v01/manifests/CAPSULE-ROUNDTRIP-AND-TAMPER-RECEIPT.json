@@ -1,0 +1,60 @@
+{
+  "schema": "ae02.capsule_roundtrip_tamper/1",
+  "all_passed": true,
+  "checks": [
+    {
+      "case": "roundtrip_v1_valid",
+      "expected_ok": true,
+      "actual_ok": true,
+      "stdout": "{\"capability_id\":\"ae02_h3_seam_three_clock_v1\",\"format_version\":1,\"ok\":true}"
+    },
+    {
+      "case": "roundtrip_v2_valid",
+      "expected_ok": true,
+      "actual_ok": true,
+      "stdout": "{\"capability_id\":\"ae02_h3_seam_three_clock_v1\",\"format_version\":2,\"ok\":true}"
+    },
+    {
+      "case": "tamper_payload_byte_fail_closed",
+      "expected_ok": false,
+      "actual_ok": false,
+      "stderr": "ERROR: Sha256Mismatch",
+      "passed": true
+    },
+    {
+      "case": "tamper_hmac_tag_fail_closed",
+      "expected_ok": false,
+      "actual_ok": false,
+      "stderr": "ERROR: HmacMismatch",
+      "passed": true
+    },
+    {
+      "case": "wrong_parent_gen_fail_closed",
+      "expected_ok": false,
+      "actual_ok": false,
+      "stderr": "ERROR: WrongParentGen",
+      "passed": true
+    },
+    {
+      "case": "wrong_schema_id_fail_closed",
+      "expected_ok": false,
+      "actual_ok": false,
+      "stderr": "ERROR: SchemaMismatch",
+      "passed": true
+    },
+    {
+      "case": "truncated_capsule_fail_closed",
+      "expected_ok": false,
+      "actual_ok": false,
+      "stderr": "ERROR: TooShort",
+      "passed": true
+    },
+    {
+      "case": "cross_version_downgrade_fail_closed",
+      "expected_ok": false,
+      "actual_ok": false,
+      "stderr": "ERROR: Sha256Mismatch",
+      "passed": true
+    }
+  ]
+}

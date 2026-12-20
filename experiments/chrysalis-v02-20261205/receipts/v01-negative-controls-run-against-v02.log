@@ -1,0 +1,25 @@
+   Compiling incremental-fst v0.1.0 (C:\code land\clean-rust\rust\incremental-fst)
+    Finished `release` profile [optimized] target(s) in 1.55s
+     Running tests\v01_negative_controls_probe.rs (target\release\deps\v01_negative_controls_probe-7135ee53529459fc.exe)
+
+running 4 tests
+test nc2_out_of_range_span_is_admitted_then_panics_on_read - should panic ... ok
+test nc1_split_snapshot_capture_loses_mutation - should panic ... ok
+test nc4_redundant_insert_reports_change - should panic ... FAILED
+test nc3_absent_key_churn_grows_buffer_without_bound - should panic ... FAILED
+
+failures:
+
+---- nc4_redundant_insert_reports_change stdout ----
+note: test did not panic as expected at tests\v01_negative_controls_probe.rs:65:4
+---- nc3_absent_key_churn_grows_buffer_without_bound stdout ----
+note: test did not panic as expected at tests\v01_negative_controls_probe.rs:45:4
+
+failures:
+    nc3_absent_key_churn_grows_buffer_without_bound
+    nc4_redundant_insert_reports_change
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test v01_negative_controls_probe`
+EXIT=101

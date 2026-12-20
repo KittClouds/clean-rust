@@ -1,0 +1,27 @@
+{
+  "schema": "orraenix-consolidation/parity-checker-selftest-v1",
+  "captured_utc": "2026-12-12T20:00:51Z",
+  "supersedes": "receipts/PARITY-CHECKER-SELFTEST-V01.json (retained)",
+  "checker": "harness/parity_checker.py",
+  "checker_sha256": "f43e63cdb6d1a80f63f96afd6e1224c80e6c9f91d315e3819c3671cf0f416833",
+  "command": "python -I harness/parity_checker.py --self-test",
+  "exit_code": 0,
+  "changes_from_v01": [
+    "generation_id is recorded but no longer compared; V01 compared it, so every incremental-vs-full-rebuild and cross-installation comparison would have reported MISMATCH",
+    "score_bits must be exactly 16 lowercase hex digits on every row; V01 accepted any string and stopped at the first bad row"
+  ],
+  "checks": [
+    {"case": "identical accepted", "result": "PASS"},
+    {"case": "different generation_id accepted (incremental vs full rebuild)", "result": "PASS"},
+    {"case": "one-bit score change rejected", "result": "PASS"},
+    {"case": "one-position order change rejected", "result": "PASS"},
+    {"case": "missing row rejected", "result": "PASS"},
+    {"case": "non-hex score_bits rejected", "result": "PASS"},
+    {"case": "short score_bits rejected", "result": "PASS"},
+    {"case": "uppercase score_bits rejected", "result": "PASS"},
+    {"case": "missing score_bits on a later row rejected", "result": "PASS"},
+    {"case": "completeness change rejected", "result": "PASS"},
+    {"case": "missing generation_id rejected", "result": "PASS"}
+  ],
+  "scope": "Checker self-test on synthetic receipts only. No live or copied gateway query parity established. The receipt format the gateway actually emits has not yet been mapped to this schema."
+}

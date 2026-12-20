@@ -1,0 +1,15 @@
+FPI-00 Stage 0A.3-T Frontier Complete: B8 vs B7_GRU Double-Dissociation (HOLD)
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, stage-0a3t, adaptive-frontier, hold]
+
+Completed FPI-00 Stage 0A.3-T CPU-only Adaptive Baseline Frontier under E2-T_TYPED_PUBLIC_OBSERVATION (Qualification=HOLD; V3 run: research:run:fpi-00-v01-0a3t:frontier:20261202T1110Z).
+
+1. Gate 00 & Gate 01 Pilot: All 17 negative controls (NC_01..NC_17), Instruments A-D, 3^8=6561 reachability, BelowNormal (0x4000) CPU enforcement, and 196,608-event parser parity (0 parse errors) PASSED across 3,072 disjoint G4 worlds (128 fresh words, 0 prior overlap).
+2. DEV_CONFIRM Single-Shot Frontier (1,152 worlds / 73,728 events):
+   - A0_Stateless_Uniform: tie_acc=0.0798 (fc=0.3845, 91.28% ties); A0_TrainPrior: 0.3853.
+   - B1_LastObs: 0.6917 (cll=4.4002); B2_LatestAuthFeedback: 0.7470 (Ctx1=1.0000); B2b: 0.7596; B3_Tuned(g=0.95,a=0.5): 0.7940 (cll=0.4767, sup_chg=0.3652).
+   - B4_Window(W=1/4/8): 0.0798 / 0.2551 / 0.4279; B5_Episodic(cap=8/32): 0.6142 (IMM=0.4761 < D8=0.7523 write eviction) / 0.7882 (cll=3.0447).
+   - B8_PublicBayesFilter: 0.8272 (cll=0.4797, IMM=0.8669, D8=0.7875, CONTEXT_BOUND=0.8390, Ctx1=0.9994, 7/8 recov=0.6623, G0_LEGACY OOD=0.8271).
+   - StaticClassifier (6,467p): 0.4506 / 0.4509 -> B6_OnlineReadout (6,488p, lr=0.8): 0.7707 / 0.7629 (+32.01 pp paired gain, Ctx1=0.970-0.977, G0=0.7603).
+   - B7_GRU_W32 (11,715p): 0.8021 / 0.8161 (G0=0.7352); B7_GRU_W64 (35,619p): 0.8281 / 0.8305 (cll=0.4297/0.4296, ECE=0.010-0.013).
+   - PublicHistorySolver_Diag: 0.9632 (cll=0.0841, 7/8 recov=0.9037).
+3. Double-Dissociation: Aggregate accuracy ties B7_GRU_W64 (0.8305) with B8_PublicBayesFilter (0.8272), but B7_GRU_W64 exploits GLOBAL_RULE schedules (0.922-0.926) and suffers -18.4 to -19.7 pp drop on CONTEXT_BOUND (0.730-0.739), 16.6-17.1% immutable Context 1 loss, and -10.7 pp OOD drop on G0_LEGACY (0.7207).

@@ -1,0 +1,88 @@
+{
+  "receipt_version": "ORRAEA-MEMORY-RECEIPT-V01",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run_id": "orraea-memory",
+  "attempt": "a001",
+  "authority_status": "proposed",
+  "qualification": "HOLD",
+  "review_kind": "ai_only",
+  "package": "Orraea-Odin/orraea-memory",
+  "compiler": {
+    "toolchain": "Odin dev-2026-12",
+    "test_flags": "-o:speed -microarch:native -vet -vet-packages:orraea_memory",
+    "bounds_checks": "ON",
+    "mmap_used": false,
+    "bm25_or_neural_in_src": false
+  },
+  "bedrock_dependency": {
+    "package": "Orraea-Odin/kitsune-vault",
+    "architecture": "BC0 (.kpak/.kbao Bao-verified external payloads) + BC1 (SQLite 3.54.1)",
+    "inline_threshold_bytes": 0,
+    "sqlite_synchronous": "FULL"
+  },
+  "gates_m1_to_m5": {
+    "command": "powershell -ExecutionPolicy Bypass -File \"C:\\code land\\clean-rust\\Orraea-Odin\\orraea-memory\\build.ps1\" -TestOnly",
+    "total_tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "tracking_allocator_leaks": 0,
+    "vet_warnings": 0,
+    "wall_seconds": 10.1648178
+  },
+  "gate_m6_paired_benchmark": {
+    "repetitions_rotated": 5,
+    "config": {
+      "records_b1": 10000,
+      "span_reads_b2": 1000,
+      "capsules_b3": 50,
+      "foxglove_queries_b4": 100,
+      "foxglove_records_b4": 1000,
+      "claim_dag_nodes_b5": 200,
+      "sqlite_synchronous": "FULL",
+      "odin_inline_threshold_bytes": 0,
+      "rust_incumbent": "C:\\code land\\clean-rust\\experiments\\orraea-grand-foundation-v01\\crates (orraea-foundation + orraea-mind, compiled untouched in C:\\orraea-memory-target\\rust-m6-bench)"
+    },
+    "odin": {
+      "peak_rss_bytes": 25153536,
+      "peak_rss_mib": 23.99,
+      "tracking_allocator_leaks": 0,
+      "B1_publish_batch": { "p50_ms": 3977.203, "p95_ms": 4047.997, "min_ms": 3483.984, "max_ms": 4047.997, "sqlite_bytes": 24592720, "bc0_bytes": 134217728, "total_db_bytes": 158810448, "parity_ok": true, "items": 10000 },
+      "B2_source_span_read": { "p50_ms": 175.928, "p95_ms": 189.423, "min_ms": 131.980, "max_ms": 189.423, "parity_ok": true, "items": 1000 },
+      "B3_capsule_resume_and_list": { "p50_ms": 312.345, "p95_ms": 337.612, "min_ms": 305.347, "max_ms": 337.612, "sqlite_bytes": 7190680, "bc0_bytes": 134217728, "total_db_bytes": 141408408, "parity_ok": true, "items": 50 },
+      "B4_foxglove_perspective": { "p50_ms": 2044.943, "p95_ms": 2068.776, "min_ms": 1994.460, "max_ms": 2068.776, "sqlite_bytes": 5273232, "bc0_bytes": 134217728, "total_db_bytes": 139490960, "parity_ok": true, "items": 100 },
+      "B5_retraction_cascade": { "p50_ms": 534.208, "p95_ms": 561.154, "min_ms": 505.559, "max_ms": 561.154, "sqlite_bytes": 9760208, "bc0_bytes": 134217728, "total_db_bytes": 143977936, "parity_ok": true, "items": 200 }
+    },
+    "rust": {
+      "peak_rss_bytes": 47833088,
+      "peak_rss_mib": 45.62,
+      "B1_publish_batch": { "p50_ms": 1765.118, "p95_ms": 1840.836, "min_ms": 1742.226, "max_ms": 1840.836, "total_db_bytes": 35720968, "parity_ok": true, "items": 10000 },
+      "B2_source_span_read": { "p50_ms": 69.070, "p95_ms": 93.671, "min_ms": 60.753, "max_ms": 93.671, "parity_ok": true, "items": 1000 },
+      "B3_capsule_resume_list": { "p50_ms": 366.820, "p95_ms": 461.203, "min_ms": 348.011, "max_ms": 461.203, "total_db_bytes": 5103456, "parity_ok": true, "items": 50 },
+      "B4_foxglove_perspective": { "p50_ms": 27789.982, "p95_ms": 30793.837, "min_ms": 24931.321, "max_ms": 30793.837, "total_db_bytes": 3567736, "parity_ok": true, "items": 100 },
+      "B5_retraction_cascade": { "p50_ms": 3604.588, "p95_ms": 3909.823, "min_ms": 3175.281, "max_ms": 3909.823, "total_db_bytes": 5681184, "parity_ok": true, "items": 200 }
+    },
+    "odin_vs_rust_p50_speedup": {
+      "B1_publish_batch": 0.444,
+      "B2_source_span_read": 0.393,
+      "B3_capsule_resume_and_list": 1.174,
+      "B4_foxglove_perspective": 13.590,
+      "B5_retraction_cascade": 6.748,
+      "peak_rss_ratio_odin_over_rust": 0.526,
+      "notes": "Odin B1/B2 enforce inline_threshold_bytes=0 with dual WAL PRAGMA synchronous=FULL fsyncs (bc1.sqlite + orraea_memory.sqlite) and Bao cryptographic proof verification on every BC0 payload read/write, explaining the higher B1/B2 latency and 134,217,728 B preallocated BC0 segment size while SQLite metadata shrinks from 35.72 MB to 24.59 MB."
+    }
+  },
+  "artifacts": [
+    { "path": "Orraea-Odin/orraea-memory/src/types.odin", "bytes": 66831, "sha256": "0f926dd62ae79f83cafd9ebba79f0f3ac8dca2a9d552b1e442ab7c2416c15230" },
+    { "path": "Orraea-Odin/orraea-memory/src/json_codec.odin", "bytes": 55083, "sha256": "99108f743e9fa0fddc775b7b88414b92936b434a65fff38e1b8efbd25d212941" },
+    { "path": "Orraea-Odin/orraea-memory/src/schema_v5.odin", "bytes": 45412, "sha256": "9c937c424ebbb81fef0062b9db27b1f6e899bb9578a75dcb19f47f8e2e556e23" },
+    { "path": "Orraea-Odin/orraea-memory/src/store.odin", "bytes": 156951, "sha256": "edea8d72895cde6c5d736ffe5c91a7729844e96dfc721a19fc355dd43e8cc49e" },
+    { "path": "Orraea-Odin/orraea-memory/src/lifeboat.odin", "bytes": 64793, "sha256": "3fdf53fc8ebde4d2819d372db579bd7792f89138ef329d4bbac03a188cd41782" },
+    { "path": "Orraea-Odin/orraea-memory/src/foxglove.odin", "bytes": 9898, "sha256": "5fb6a6c21e49b7e617a57c1c4be27c6412ac5dfa822b6b304bcac53faec33f63" },
+    { "path": "Orraea-Odin/orraea-memory/src/mind_consolidate.odin", "bytes": 35650, "sha256": "ea5074237472478302f4798e5e27af27d54ca28b0aa40104ebf84e921328d952" },
+    { "path": "Orraea-Odin/orraea-memory/src/mind_evidence.odin", "bytes": 38888, "sha256": "48c22e8b2870116740ff8e7e2b1edfbf08b13f0e914983caa1ee2a9ec8a34c40" },
+    { "path": "Orraea-Odin/orraea-memory/src/mind_ops.odin", "bytes": 87495, "sha256": "253d0aed3086bcb61d8325bd9ce52c3a3449e41dc382bf4784673b33bb5631d4" },
+    { "path": "Orraea-Odin/orraea-memory/src/memory_test.odin", "bytes": 53383, "sha256": "6075bb25b02d9cf55b07427fd2754f4db084d1a7ac6128fbc1763ec79f97f072" },
+    { "path": "Orraea-Odin/orraea-memory/bench/main.odin", "bytes": 20854, "sha256": "98ecc170c0bf3e8f3b8a9c766ff51d04fa7c6f0e0e09d3e4b74ec0ca917e7909" },
+    { "path": "Orraea-Odin/orraea-memory/build.ps1", "bytes": 1098, "sha256": "8b8cf1ffc87851c944cc2916289d4e49dee5b0e74d6d1f98e05f4c5867050e5f" }
+  ]
+}

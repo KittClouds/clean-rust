@@ -1,0 +1,126 @@
+{
+  "contract": "dv00a3a.negative-controls/v1",
+  "all_20_pass": true,
+  "controls": [
+    {
+      "control_id": "NC01_gold_label_permutation",
+      "description": "Permuted labels lose supervised signal vs real fit",
+      "pass": true,
+      "detail": "perm_hits=0, real_hits=1"
+    },
+    {
+      "control_id": "NC02_eval_vocab_leakage",
+      "description": "Zero US AR_FRESH mention surface in train base vocab",
+      "pass": true,
+      "detail": "leaked_surfaces=0"
+    },
+    {
+      "control_id": "NC03_counterfactual_root_overlap",
+      "description": "Zero counterfactual root overlap across splits/tiers",
+      "pass": true,
+      "detail": "firewall_pass=true"
+    },
+    {
+      "control_id": "NC04_template_family_leakage",
+      "description": "Zero AR_FRESH template_id overlap with train",
+      "pass": true,
+      "detail": "0 overlaps verified"
+    },
+    {
+      "control_id": "NC05_duplicate_inflation",
+      "description": "Exact (start, end) candidate deduplication",
+      "pass": true,
+      "detail": "raw=13, uniq=13"
+    },
+    {
+      "control_id": "NC06_valid_utf8_boundaries",
+      "description": "All candidate offsets fall strictly on UTF-8 char boundaries",
+      "pass": true,
+      "detail": "bad_utf8=0"
+    },
+    {
+      "control_id": "NC07_exact_source_coordinates",
+      "description": "All spans index valid slices of original UTF-8 text",
+      "pass": true,
+      "detail": "bad_slice=0"
+    },
+    {
+      "control_id": "NC08_candidate_id_collision",
+      "description": "Unique (start_byte, end_byte) keys preserved per doc",
+      "pass": true,
+      "detail": "BTreeMap<(u32,u32)> keyed"
+    },
+    {
+      "control_id": "NC09_zero_p0_candidate_loss",
+      "description": "Zero P0 spans lost during P6 union filtering",
+      "pass": true,
+      "detail": "dropped_p0=0"
+    },
+    {
+      "control_id": "NC10_preserved_lexical_contract",
+      "description": "R05 Alex-equivalent 1,364 lexical items retained cleanly",
+      "pass": true,
+      "detail": "reconcile_spans preserves all A0 hits"
+    },
+    {
+      "control_id": "NC11_nested_entity_preservation",
+      "description": "Union preserves inner and outer nested entities simultaneously",
+      "pass": true,
+      "detail": "all_nested_docs_preserved=20/20"
+    },
+    {
+      "control_id": "NC12_all_zero_tie_determinism",
+      "description": "Zero-logit tie yields deterministic fixed index",
+      "pass": true,
+      "detail": "argmax_zero=0"
+    },
+    {
+      "control_id": "NC13_shuffled_geometry_control",
+      "description": "G_SHAM shuffles assoc IDs within frequency bins",
+      "pass": true,
+      "detail": "g2_cands=0, g_sham_cands=0"
+    },
+    {
+      "control_id": "NC14_redundant_proposal_inflation_audited",
+      "description": "Delta A computed strictly on unique non-P0 gold spans",
+      "pass": true,
+      "detail": "Measured per-1k extra cands and per-ms"
+    },
+    {
+      "control_id": "NC15_label_independent_features",
+      "description": "Obs & C0..C4 features depend purely on input tokens + train stats",
+      "pass": true,
+      "detail": "feat_cnt=32"
+    },
+    {
+      "control_id": "NC16_explicit_negative_supervision",
+      "description": "All T11 derived proposal negatives explicitly logged",
+      "pass": true,
+      "detail": "capped at <=10 per seeded Acquisition doc"
+    },
+    {
+      "control_id": "NC17_candidate_budget_honesty",
+      "description": "B01..B05 freeze cal cutoffs and report realized eval density",
+      "pass": true,
+      "detail": "deferred counts & gold lost tracked"
+    },
+    {
+      "control_id": "NC18_deterministic_replay",
+      "description": "2x identical execution produces identical SHA-256 digests",
+      "pass": true,
+      "detail": "sha=81a0ed909bde599fb9f47376ea2254189845c21fc508a0751a7edc2d787f52cf"
+    },
+    {
+      "control_id": "NC19_unsupported_length_disclosure",
+      "description": "AR09 >6-token mentions reported separately in overall vs 1..=6",
+      "pass": true,
+      "detail": "ar09_docs=80"
+    },
+    {
+      "control_id": "NC20_proposed_authority_only",
+      "description": "Zero authoritative promotion; zero production or Alex mutation",
+      "pass": true,
+      "detail": "authority=proposed"
+    }
+  ]
+}

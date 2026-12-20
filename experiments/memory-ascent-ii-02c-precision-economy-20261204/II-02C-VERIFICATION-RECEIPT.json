@@ -1,0 +1,43 @@
+{
+  "schema": "memory-ascent-ii-02c-verification/v1",
+  "candidate": "II-02C-DEV-V04",
+  "candidate_sha256": "a681f9bf1fd1c5fabcec3e87d5ceccbc95edb2f7bdbfd1cf9d5fdd0311354dda",
+  "run_receipt_sha256": "476e0bddcd205ca41a10d5a9537c7940ff06eecd5217ebdcc920f31ffc65215f",
+  "parent_pins": {
+    "ii02b_v05_manifest": "6933035bb546a8fd6ee79630bf73fb6b558f480d2aeccc9af51e04e01358d84f",
+    "ii02a_v03_manifest": "1844488578205bdccbac2281fe5f67c7d44c441cd76278dfdaf1b007feef8aa3",
+    "ii02b_v05_executable": "0caab9fbec6e9ccbb15d9ea3c13169a4ee1169cc1e12553a19d63b32e9d56c97"
+  },
+  "build": {
+    "command": "cargo build --release --bin ii-02c",
+    "cargo_build_jobs": 1,
+    "cargo_target_dir": "G:\\memory-ascent-ii-02b-target",
+    "release_profile": "opt-level=3; fat LTO; one codegen unit; panic=abort",
+    "source_freeze": "artifacts/ii-02c-dev-v04/II-02C-CANDIDATE-FREEZE.json"
+  },
+  "run": {
+    "command": "artifacts/ii-02c-dev-v04/ii-02c.exe --run-dir runs/ii-02c-dev-v04",
+    "status": "BOUNDED_DEVELOPMENT_EXECUTED",
+    "elapsed_us": 16092542,
+    "precision_cases": 8,
+    "compressed_owned_trace_parity": {"count": 512, "denominator": 512},
+    "integrity_controls": {"passed": 7, "total": 7},
+    "compressed_only": "PASS",
+    "backup_restore": "PASS"
+  },
+  "code_quality": [
+    {"command": "cargo test --workspace --all-targets --release", "status": "PASS", "tests_passed": 23, "tests_failed": 0},
+    {"command": "cargo fmt --all -- --check", "status": "PASS"},
+    {"command": "cargo clippy --workspace --all-targets --release -- -D warnings", "status": "PASS"}
+  ],
+  "test_breakdown": {
+    "inherited_coordinate_foundry": 7,
+    "inherited_recovery": 3,
+    "inherited_persistence": 6,
+    "selective_integrity": 3,
+    "ii02c_unit": 4,
+    "total": 23
+  },
+  "parent_integrity": "Verified before the run by the frozen candidate; final post-run parent census is recorded in II-02C-EVIDENCE-MANIFEST.json.",
+  "qualification": "Development evidence only. No production, fresh qualification, gateway deployment or automatic policy promotion."
+}

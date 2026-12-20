@@ -1,0 +1,80 @@
+{
+  "schema": "orraenix.r03.activation-manifest/v2",
+  "campaign": "orraenix-native-observatory-r03",
+  "as_of": "2026-12-11",
+  "status": "LOCAL_RELEASE_READY_LIVE_ACTIVATION_BLOCKED_BY_MISSING_ADMISSIONS_AND_CATALOG_ROUTE",
+  "previous_manifest": "ORRAENIX-R03-ACTIVATION-MANIFEST-V01.json",
+  "remote": {
+    "connected_tool_count": 36,
+    "local_tool_count": 43,
+    "catalog_write_or_deployment_route": "unavailable in this session",
+    "catalog_change_performed": false
+  },
+  "local_release": {
+    "status": "synthetic_vertical_slice_passed",
+    "tool_schema_policy": "all 43 exposed tools have closed request objects; nested identity and Lifeboat payloads are typed",
+    "compact_tool_list_bytes": 54330,
+    "persistent_worker_processes": 2,
+    "worker_policy": "one R02 and one R03 native process per host session; Chrysalis snapshot is retained in the R03 worker",
+    "archive_search_parity": "exact synthetic parity",
+    "stdio_execution": "initialize, tools/list, archive_search and graph_explore exercised through the adapter process"
+  },
+  "chrysalis": {
+    "live_snapshot_status": "NOT_ADMITTED",
+    "current_live_library_generation": {
+      "generation_id": "lex:library:mig1796958026322",
+      "producer": "kammi-orraenix-migrator/bm25f-v1",
+      "entry_count": 23252,
+      "generation_bytes": 127547280,
+      "compatible_with_chrysalis": false
+    },
+    "synthetic_generation_controls": "PASS",
+    "activation": "not performed; no admitted Chrysalis snapshot"
+  },
+  "first_breath": {
+    "approved_host_store": false,
+    "pinned_generation": false,
+    "matching_query_encoder": false,
+    "stale_generation_refusal": "PASS",
+    "missing_store_preflight": "PASS",
+    "r03_tool_activation_search_resolution_release": "NOT_QUALIFIED__NO_ADMITTED_OPERATIONAL_STORE_OR_MATCHING_HOST_ENCODER",
+    "longmemeval_evaluation_arm": {
+      "status": "PASS_INHERITED_NOT_RERUN",
+      "evidence": "ORRAENIX-R03-FIRST-BREATH-LME-INHERITANCE-V01.json",
+      "cases_completed": 500,
+      "sessions": 23867,
+      "verified_source_resolutions": 5000,
+      "case_store_releases": 500,
+      "scope": "ORRÆA Arm F using disposable per-case stores; not the live R03 tool path",
+      "chrysalis_shadow_complete_cases": 496,
+      "chrysalis_shadow_incomplete_cases": 4,
+      "frozen_baseline_mismatch_count": 0
+    }
+  },
+  "ner": {
+    "status": "UNAVAILABLE_EXTRACTION_ONLY_ROUTE_NOT_APPROVED",
+    "schema_id": "phoenix-story-boundary-shadow-v1",
+    "frozen_candidate": "FREEZE-01-SMALL-HYBRID-ARMD",
+    "candidate_authority": "proposed_frozen_candidate",
+    "available_phoenix_route": "full analysis producer; not an extraction-only remote route"
+  },
+  "permissions_and_writes": {
+    "actor_source": "host-authenticated principal and admitted domain configuration",
+    "caller_may_supply_principal": false,
+    "source_text_default": false,
+    "connection_proposals": "working/proposed Notebook records only",
+    "canonical_promotion": false,
+    "four_r02_exclusions_preserved": [
+      "research_publish",
+      "agent_message",
+      "capability_invoke",
+      "maintenance_tick"
+    ]
+  },
+  "qualification_boundary": [
+    "Synthetic and direct API parity is not live remote integration.",
+    "The scoped LongMemEval First Breath arm completed 500 evaluation cases; the separate R03 live numerical tool path remains unqualified.",
+    "NER source-bound extraction remains unavailable.",
+    "No live source read, production store change or hosted catalogue update was performed."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "ae04r.registration_readback/1",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "status": "PENDING. Run records exist but artifacts are not registered; registration is NOT complete.",
+ "predecessor_intended": "research:run:alpine-ettin-ae-04-geometry-of-foresight:ae04-20261208t023316z:a001",
+ "run_slug": "ae04r-20261208t035033z",
+ "run_attempts": [
+  {
+   "key": "research:run:alpine-ettin-ae-04r-geometry-of-transfer:ae04r-20261208t035033z:a001",
+   "status": "planned",
+   "artifacts_registered": 0,
+   "note": "First register call timed out after writing the run record. Its artifact classes were invalid (source, contract, manifest, document, local_receipt rejected with INVALID_ARGUMENT on retry). Interrupted; kept."
+  },
+  {
+   "key": "research:run:alpine-ettin-ae-04r-geometry-of-transfer:ae04r-20261208t035033z:a002",
+   "status": "planned",
+   "artifacts_registered": 0,
+   "retry_of": "a001",
+   "note": "Retry with valid classes. Pipe timed out; no artifacts written; graph revision unchanged on re-check."
+  },
+  {
+   "key": "research:run:alpine-ettin-ae-04r-geometry-of-transfer:ae04r-20261208t035033z:a003",
+   "status": "planned",
+   "artifacts_registered": 0,
+   "retry_of": "a002",
+   "note": "Retry. Pipe timed out after 16 s."
+  }
+ ],
+ "artifacts_intended": 81,
+ "artifacts_registered": 0,
+ "artifacts_matched": 0,
+ "cli_failure": "kammi library register returns exit 2 with pipe response timed out after about 16 s; artifact ingestion for 51 files does not complete within that window. The predecessor run (39 artifacts) registered earlier. No fix was found within the CLI usage.",
+ "artifact_probe": "search for research:artifact:sha256 of ae04r/tabular.py returns 0 nodes",
+ "local_manifest_sha256": "69d049f4e93a20d40b13b10d9f8a795d36a602ea079e9f2d3d2e4feb522bab76",
+ "freeze_sha256": "bca3ba451962a6b005091c9b44830984709c57bf0f186390247de62bd4049fdf",
+ "notebook_link_status": "Blocked: no authorised Notebook write route in this session; note ids recorded as provenance only.",
+ "next_action": "Owner or V03 maintainer to check artifact ingestion timeout, or clear the three planned attempts. Then re-run register with --retry-of a003 and readback.",
+ "manifest_note": "Manifest regenerated after Reconciliation 01 (51 -> 81 artifacts). The larger manifest makes the 16 s ingestion timeout more likely; batching or a maintainer fix is needed."
+}

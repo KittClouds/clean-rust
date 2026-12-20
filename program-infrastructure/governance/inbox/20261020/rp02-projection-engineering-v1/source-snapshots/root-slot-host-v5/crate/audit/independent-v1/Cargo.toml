@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "rp02-independent-audit-v1"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+rp02-projection-synthetic = { path = "../..", default-features = false }
+kammi-jcs = { path = "../../../../crates/kammi-jcs" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ed25519-dalek = "2.1"
+getrandom = "0.2"
+
+[[bin]]
+name = "rp02-independent-audit-v1"
+path = "src/main.rs"

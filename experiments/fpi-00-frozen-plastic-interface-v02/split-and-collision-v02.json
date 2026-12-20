@@ -1,0 +1,57 @@
+{
+  "contract_id": "FPI00_SPLIT_AND_COLLISION_V02",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "status": "AUTHORIZED_STAGE_0A1",
+  "corpus_isolation": "Fresh FPI v02 seeds, templates, and lexicons under D:\\codex-runs\\fpi-00-frozen-plastic-interface-v02\\. Zero reuse of FAS phase1-v03, BANK-06, JEV, R3, H1, or NEON.",
+  "stage_0a1_active_partitions": {
+    "DEV_TRAIN": {
+      "template_ids": [0, 1],
+      "schedule_offset": 0,
+      "role": "Probe/adapter/baseline training in Stage 0A.2+",
+      "g0_legacy_lexicon": {"contexts": ["Karo", "Mivu"], "entities": ["vorp", "neth", "zuli", "mavik"]},
+      "g3_g4_disjoint_lexicon": {
+        "contexts": ["Alden", "Brel", "Cova", "Drin"],
+        "entities": ["tarnak", "velor", "qelix", "morn", "syrak", "phent", "korin", "voss"]
+      }
+    },
+    "DEV_TUNE": {
+      "template_ids": [2],
+      "schedule_offset": 0,
+      "role": "Model/sensor surface selection in Stage 0A.2/0A.3 (DEV-internal)",
+      "g0_legacy_lexicon": {"contexts": ["Karo", "Mivu"], "entities": ["vorp", "neth", "zuli", "mavik"]},
+      "g3_g4_disjoint_lexicon": {
+        "contexts": ["Elva", "Faro", "Geth", "Halen"],
+        "entities": ["brenik", "calor", "dyra", "fennel", "glint", "harik", "jolen", "krynn"]
+      }
+    },
+    "DEV_SENSOR_TEST": {
+      "template_ids": [3],
+      "schedule_offset": 0,
+      "role": "Once-only confirmation for winning Stage 0A.2 sensor surface (retired after single evaluation)",
+      "g0_legacy_lexicon": {"contexts": ["Karo", "Mivu"], "entities": ["vorp", "neth", "zuli", "mavik"]},
+      "g3_g4_disjoint_lexicon": {
+        "contexts": ["Ivor", "Juna", "Kestrel", "Lorn"],
+        "entities": ["myral", "norin", "orvak", "pylon", "quell", "riven", "sora", "talis"]
+      }
+    },
+    "DEV_BASELINE_TEST": {
+      "template_ids": [4],
+      "schedule_offset": 0,
+      "role": "Unexposed DEV baseline frontier holdout for Stage 0A.3 comparators",
+      "g0_legacy_lexicon": {"contexts": ["Karo", "Mivu"], "entities": ["vorp", "neth", "zuli", "mavik"]},
+      "g3_g4_disjoint_lexicon": {
+        "contexts": ["Maren", "Nivra", "Osten", "Pell"],
+        "entities": ["uldar", "varen", "wrenik", "xylen", "yaris", "zoren", "arvik", "belen"]
+      }
+    }
+  },
+  "sealed_unopened_partitions_not_generated_in_0a1": {
+    "QUAL": {"template_ids": [5, 6], "schedule_offset": 1, "status": "SEALED_UNOPENED_IN_0A1", "reserved_lexicon_disjoint": true},
+    "EVAL": {"template_ids": [7, 8], "schedule_offset": 2, "status": "SEALED_UNOPENED_IN_0A1", "reserved_lexicon_disjoint": true}
+  },
+  "dependency_clustering": {
+    "cluster_unit": "world_seed (crosses family x track x feedback x label_rotation as paired measurements)",
+    "bootstrap_rule": "Whole-world-cluster resampling only; per-event IID confidence intervals prohibited."
+  },
+  "sizing_protocol": "Execute 4-cluster-per-cell pilot first -> measure runtime, bytes, balance, collisions, and CI width -> lock prospective DEV cluster counts before full generation (preventing accidental giant multiplication)."
+}

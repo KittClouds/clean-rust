@@ -1,0 +1,174 @@
+{
+  "schema": "kammi.v3.custody-intake/v01",
+  "intake_id": "kammi-v3-phase1-5-custody-v01-20261123",
+  "intake_date": "2026-11-23",
+  "custodian": "Chief Kammi (Codex workspace custodian)",
+  "custody_authority": "The project owner delegated full custody of the final system in this conversation.",
+  "owner_disposition": "KAMMI_V3_PHASE1_5_QUALIFIED / MULTICLIENT_RECOVERY_PASS / GRAPH_AUTHORITY_GUARDS_PASS / LIVE_CUSTODY_INTEGRATION_PENDING",
+  "qualification_scope": "Phase 1.5 standalone Kammi V3 daemon and MCP client binaries, local operational qualification harness and recorded receipts.",
+  "qualification_result": {
+    "matrix": {
+      "passed": 28,
+      "total": 28,
+      "disposition": "PHASE_1_5_QUALIFIED_AND_FROZEN"
+    },
+    "failure_injections": {
+      "passed": 10,
+      "total": 10
+    },
+    "mcp_interoperability": {
+      "client_profiles": 3,
+      "access_control_checks": 8,
+      "protocol_versions": [
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    },
+    "multiclient_recovery": "PASS in recorded QB-01..QB-06 cases; includes 8 concurrent client profiles, crash recovery and persisted graph identity checks.",
+    "graph_authority_guards": "PASS in recorded QC-01..QC-07 and FI-04..FI-06 cases."
+  },
+  "frozen_source_binding": {
+    "manifest_path": "program-infrastructure/kammi-v3-qualification-v01/receipts/phase1-frozen-daemon-manifest-v01.json",
+    "manifest_raw_file_sha256": "8e1d593b0dd50ba0a6ff65d17038f85a5bf2264b6ff4f5bbc784735acd2b1814",
+    "manifest_entries": 17,
+    "verified_entries": 17,
+    "manifest_projection_sha256": "e2f88c02164dc1a67f8421c489d00ff6d6be8ba852efa8414f04e6b1ad97b943",
+    "digest_note": "The embedded manifest_sha256 is the ordered path|size|file-sha256 projection digest defined by the harness, not the raw JSON file hash."
+  },
+  "receipt_bindings": [
+    {
+      "path": "program-infrastructure/kammi-v3-qualification-v01/receipts/qualification-matrix-receipt-v01.json",
+      "raw_file_sha256": "a567c7e559cda406d3f84f22e1b6a5ee4bca5727fc29959dc5069404a784efb4",
+      "cases_passed": 28,
+      "cases_total": 28
+    },
+    {
+      "path": "program-infrastructure/kammi-v3-qualification-v01/receipts/mcp-interoperability-receipt-v01.json",
+      "raw_file_sha256": "148fd0a4202442d5e1d6ae95c4ac4a432a8a6b0a0ebccbef30419e9c2ebeb644",
+      "canonical_receipt_sha256": "b2fd0125786ab4d04786b707c04ac6c22d83028e5b95b5567d9c115eefbfcb56",
+      "profiles": 3,
+      "access_checks": 8
+    },
+    {
+      "path": "program-infrastructure/kammi-v3-qualification-v01/receipts/failure-injection-receipt-v01.json",
+      "raw_file_sha256": "bbd8f371421819351ddf128cbe2a7dd46cbc63af1fa71549da927899def4eaca",
+      "canonical_receipt_sha256": "1c21b109f9c30b6ffdd2cca5d7eecda9ee1f6237e610d0d6925931cefa9ef7da",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "path": "docs/kammi-v3-phase1-5-qualification-report-v01-20261123.md",
+      "raw_file_sha256": "6b1fe004e38a740c1f87aabe0b206e365dd252caab079ec4b1102de4c2113b00"
+    }
+  ],
+  "qualified_binaries": [
+    {
+      "path": "program-infrastructure/kammi-v3/target/release/kammid.exe",
+      "size_bytes": 2798592,
+      "sha256": "15cd08a20761ab1de9e365103c23a964ef4a1e416de5e9d19d7f09b652f90554"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/target/release/kammi-mcp.exe",
+      "size_bytes": 710144,
+      "sha256": "1419d445f1d79e60235bebc02e2557853dccf01c9b9a47a6e155e7dddfd721dd"
+    }
+  ],
+  "custody_boundary": {
+    "local_source_and_evidence_custody": "ACCEPTED",
+    "live_custody_integration": "PENDING",
+    "production_deployment": "NOT ESTABLISHED BY THIS INTAKE",
+    "library_registration": "NOT CLAIMED",
+    "off_host_backup": "NOT ESTABLISHED; D: snapshot is a second local copy only",
+    "protected_inputs_or_live_credentials_used": false,
+    "qualification_tests_rerun_during_intake": false
+  },
+  "repository_state": "The Kammi V3 source and qualification package directories were untracked workspace content at intake. No commit or tag was created.",
+  "local_snapshot_path": "D:\\kammi-preservation\\kammi-v3-phase1-5-custody-v01-20261123",
+  "manifest_source_files": [
+    {
+      "path": "program-infrastructure/kammi-v3/Cargo.toml",
+      "size_bytes": 648,
+      "sha256": "342226a7bfed76a9431ae167c08fb3dfa1e7456471365c4f4dc15d6460ac8ca5"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/Cargo.lock",
+      "size_bytes": 29144,
+      "sha256": "94f179f79c871bcaf8006e9fbf679b146eda0462ce2ee856fb5333edc7bc7367"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/README.md",
+      "size_bytes": 2592,
+      "sha256": "8d339b42e97b6b725f6100f5629d6b282fafce5468ebe4dbca94e721aee54f94"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-core/Cargo.toml",
+      "size_bytes": 301,
+      "sha256": "4ea58094c6c0f7a86aa77a79efaa81f5b4be551df2f46c742aeb1d8f3d97ab8c"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-core/src/lib.rs",
+      "size_bytes": 12425,
+      "sha256": "ca5383b2ed6d18f0c9630ef52c91c26e7cad9aca7ca0954f1344c620545fe5a9"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-graph/Cargo.toml",
+      "size_bytes": 444,
+      "sha256": "507513573d445970737ebb92c9cf054c3e0941227701a6f63219df1260c383c3"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-graph/src/lib.rs",
+      "size_bytes": 56724,
+      "sha256": "af3d13bddcb6ae2eb1875522e05fdd771782f0a9aa49eb425223d70a877f924c"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-phoenix-bridge/Cargo.toml",
+      "size_bytes": 358,
+      "sha256": "b3b410eb137f653c7fc59be172fe56cad1b201640267742cd133202a4bea5605"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-phoenix-bridge/src/lib.rs",
+      "size_bytes": 29322,
+      "sha256": "ba16b072d2d01cb18f335351ed0c71bbcfbb02a934fae5e9944e6bbdf40127db"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-mcp/Cargo.toml",
+      "size_bytes": 593,
+      "sha256": "0ab10aafa2d4b84f6df41f6c1461b3f343101bce0bee0202aa44014b4d269293"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-mcp/src/lib.rs",
+      "size_bytes": 44792,
+      "sha256": "4b5374a1ada4c74e210c31a1e0ed69413389dec120e75d1599d5a508001c6b7f"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-mcp/src/bin/kammi_mcp_stdio.rs",
+      "size_bytes": 4742,
+      "sha256": "6d37fc026d0563846cf304b570822f4f33b1f87b3c839c1703a4481df7bf4e56"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammi-v3-mcp/tests/e2e_http_and_stdio.rs",
+      "size_bytes": 6050,
+      "sha256": "d64567c255d25fa4cd993a3db105dc440a3b0a9f4269f9621e4644c133a1d734"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammid/Cargo.toml",
+      "size_bytes": 542,
+      "sha256": "a355f845cc7fbdf69d91d6e1b4d3efec690402176c4742dbd8c32d4e1c8f82ec"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/crates/kammid/src/main.rs",
+      "size_bytes": 4881,
+      "sha256": "a989d7ccf6c25dff25cb07dc3a99267c9ccdb9b5c6bd051ae906e0e6055ae9c0"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/target/release/kammid.exe",
+      "size_bytes": 2798592,
+      "sha256": "15cd08a20761ab1de9e365103c23a964ef4a1e416de5e9d19d7f09b652f90554"
+    },
+    {
+      "path": "program-infrastructure/kammi-v3/target/release/kammi-mcp.exe",
+      "size_bytes": 710144,
+      "sha256": "1419d445f1d79e60235bebc02e2557853dccf01c9b9a47a6e155e7dddfd721dd"
+    }
+  ]
+}

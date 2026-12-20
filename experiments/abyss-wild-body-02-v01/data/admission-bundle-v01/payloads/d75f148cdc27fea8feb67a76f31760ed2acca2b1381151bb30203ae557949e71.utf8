@@ -1,0 +1,12 @@
+FPI-00 Stage 0A.2R v03 Gate 00 Resource & Parity Pass (HOLD)
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, fpi-00-v03, stage-0a2r, gate-00, qualification-hold]
+
+## FPI-00 Stage `0A.2R v03` · Gate 00 PASS (`1,094.35 MiB` Tree RSS / `0.0` Diff / `HOLD`)
+
+- **Run Record:** `research:run:fpi-00-v03:gate00:20261202T0814Z` (`authority_status: proposed`, `Qualification: HOLD`)
+- **Comparison Report:** [GATE-00-COMPARISON-REPORT.md](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v03/GATE-00-COMPARISON-REPORT.md)
+- **Key Verified Outcomes (`R01`–`R04` without needing `R05`):**
+  1. **Simultaneous Process-Tree Incremental Peak RSS:** **`1,094.35 MiB`** (`1,571.70 MiB` peak over `477.35 MiB` baseline, vs `2,708.93 MiB` `v02` replay — **59.6% reduction**, comfortably below the `2,048 MiB` ceiling; host min available `4,279.50 MiB`; `R02` isolated confirmation worker peaked at `978.62 MiB` total / `491.28 MiB` inc RSS).
+  2. **Wall & CPU Compliance:** `1,413.488 s` wall (`< 1,800 s`), `2,503.327 s` cumulative CPU (`< 7,200 s`), strictly CPU-only (`2` threads, `0x4000`, `CUDA` disabled).
+  3. **Numerical & RNG Preservation (`R03 <= 1e-12`):** `0.0` max diff across `NC_07`, `NC_06`, `DEV_TUNE`, and `DEV_SENSOR_TEST`; **`0.0`** elementwise raw probability & logit diff across pilot (`Sensor_M_final`, `Sensor_L14Q_L15Q`, `Control_MM_final`) and confirmation fixtures; **bit-exact** `SENSOR-TRAINING-AND-SELECTION-LEDGER.jsonl` (`sha256: 0392d75e...`); continuous 18-step RNG state checksum chain verified; `Sensor_L14Q_L15Q` selection & `v02` unresolved `RoleSwap = 0.5000` disposition preserved verbatim (`DEV_SENSOR_TEST` retired).
+- **Separate Stage `0A.2R` Proposal (`DESIGN_ONLY`):** [PROPOSED-STAGE-0A2R-SEMANTIC-BINDING-REFINEMENT.md](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v03/PROPOSED-STAGE-0A2R-SEMANTIC-BINDING-REFINEMENT.md) (`research:design:fpi-00-v03:stage0a2r_semantic_proposal:20261202T0814Z`, awaiting explicit `OWNER:GO`).

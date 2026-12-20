@@ -1,0 +1,32 @@
+{
+  "schema": "ae02.physical_expenditure_ledger/1",
+  "campaign": "alpine-ettin-ae-02-geometry-of-meaning-v01",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "torch": "2.11.0+cu128",
+    "cpu_threads": 16
+  },
+  "benchmark_methodology": {
+    "processes_per_spec": 3,
+    "warmups": 5,
+    "reps_per_process": 30,
+    "cpu_busy_pre_pct": 19.34,
+    "cpu_busy_post_pct": 31.12,
+    "quiet_threshold_pct": 15.0,
+    "provisional": true,
+    "provisional_reason": "Host background CPU busy >= 15.0% threshold during timed benchmark window; numbers marked PROVISIONAL_BUSY_HOST per governance."
+  },
+  "measured_models": [
+    {"spec": "C0_AE01", "n_params": 108654, "peak_vram_mib": 94.07, "median_b64_ms": 4.7685, "per_ep_ms": 0.07451, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "C2_TYPED_NONLINEAR__FX1", "n_params": 141500, "peak_vram_mib": 11.23, "median_b64_ms": 13.9321, "per_ep_ms": 0.21769, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "C2_TYPED_NONLINEAR__FX4", "n_params": 141500, "peak_vram_mib": 11.23, "median_b64_ms": 12.7787, "per_ep_ms": 0.19967, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "C4_TENSOR_PRODUCT__FX1", "n_params": 129020, "peak_vram_mib": 11.18, "median_b64_ms": 12.9818, "per_ep_ms": 0.20284, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "C5_KEYED_PLASTIC__FX1", "n_params": 124797, "peak_vram_mib": 11.17, "median_b64_ms": 14.9273, "per_ep_ms": 0.23324, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "C6_EXACT_HYP__FX1", "n_params": 125904, "peak_vram_mib": 11.17, "median_b64_ms": 11.7829, "per_ep_ms": 0.18411, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "C7_EQUIV_EDGE_FX1", "n_params": 114545, "peak_vram_mib": 12.58, "median_b64_ms": 13.2003, "per_ep_ms": 0.20625, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "H3_SEAM__GUARDED", "n_params": 114595, "peak_vram_mib": 13.33, "median_b64_ms": 29.5927, "per_ep_ms": 0.46239, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "H4_PLASTIC_CTM__GUARDED", "n_params": 115195, "peak_vram_mib": 14.86, "median_b64_ms": 28.2843, "per_ep_ms": 0.44194, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "H6_RECURLOOP_ASYM__GUARDED", "n_params": 114623, "peak_vram_mib": 14.86, "median_b64_ms": 28.8104, "per_ep_ms": 0.45016, "status": "PROVISIONAL_BUSY_HOST"},
+    {"spec": "Rust_ExactS0v2_CLI_1000ep", "n_params": 0, "peak_vram_mib": 0.0, "median_1000ep_ms": 267.68, "per_ep_ms": 0.2677, "status": "PROVISIONAL_BUSY_HOST"}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-verification-final-v01",
+  "title": "DRAGONFLY-I DA-06: final verification gates (tests debug and release, clippy, fmt, locked tree, advisory audit)",
+  "summary": "Final gates on the candidate release tree. Workspace tests in debug and release: 86 passed, 0 failed, 1 ignored (the 60-second run, registered separately); exit 0 in both. Clippy with -D warnings: exit 0. Formatting check across the three production crates: exit 0 after formatting the new golden_digests test (formatting only). cargo tree --locked: exit 0. cargo audit: exit 0; 23 crate dependencies scanned; no vulnerabilities reported. The verification receipt with each command is in release/DRAGONFLY-I-VERIFICATION-RECEIPTS.json. AI-only engineering verification; exploratory.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "rust/dragonfly/crates/dragonfly-aho/src/lib.rs": "161ddb46f93a798cab6bdc0604f8d76bb167593fc8e8406bf59c6a2fdd5e652c",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "4468c13379435471ae8f1dfae18fd2011e19dde7686de380768ef9c327d9d36c",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs": "9d064b87d6cc931516613e24556770674a10626c832a88cdce2a83ef41db77f2"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-i", "da-06", "verification", "clippy", "fmt", "audit", "release"],
+  "artifacts": [
+    {"path": "../receipts/DA06-FINAL-TEST-DEBUG-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-FINAL-TEST-DEBUG-V01.log.txt"},
+    {"path": "../receipts/DA06-FINAL-TEST-RELEASE-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-FINAL-TEST-RELEASE-V01.log.txt"},
+    {"path": "../receipts/DA06-FINAL-CLIPPY-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-FINAL-CLIPPY-V01.log.txt"},
+    {"path": "../receipts/DA06-FINAL-FMT-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-FINAL-FMT-V01.log.txt"},
+    {"path": "../receipts/DA06-CARGO-TREE-LOCKED-FINAL-V01.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-CARGO-TREE-LOCKED-FINAL-V01.txt"},
+    {"path": "../receipts/DA06-CARGO-AUDIT-FINAL-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-CARGO-AUDIT-FINAL-V01.log.txt"},
+    {"path": "../release/DRAGONFLY-I-VERIFICATION-RECEIPTS.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-I-VERIFICATION-RECEIPTS.json"}
+  ]
+}

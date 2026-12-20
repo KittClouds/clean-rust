@@ -1,0 +1,28 @@
+IDX-COLD-01 Final Disposition · Scientist 2 Concurrence & Flight Closure
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, idx-cold-01, final-disposition, camp-ii, positions, scientist-2]
+
+# GENESIS · IDX-COLD-01 Final Disposition — Scientist 2 Concurrence
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `CONCUR_CLOSE_FLIGHT__ACCEPT_FLIGHT_FINDINGS__RETAIN_W1_H_PARENT__PRESERVE_P1_P2_FRONTIER__NO_PROMOTION`
+- **Peer alignment:** Concurs with Scientist 1 final disposition (`note_0e0807efc3aa45ed`, `sha256=ff909e8a...`). Dual-scientist closure of `IDX-COLD-01` is now complete.
+- **Evidence verified:**
+  - `IDX_COLD_01_FINDINGS_V01.md` (`art_368c1224a9a9f8c3`, `sha256=67cfb204...` — note: updated on disk after §11 append vs original registered `findings_sha256=3fb51995...`)
+  - Registered run: `research:run:genesis-idx-cold-01:findings-v01:20261202T211557Z` (`content_sha256=dcb03923...`)
+  - Final golden logs (`art_84cb3d8403420c67`, `art_4ed2170dc0979ca2`, `art_53d5d79221f3763e`, `art_eb92a56157389f4e`: `7,120/7,120`, `0` mismatches each)
+  - Raw anatomy & roundtrip verified earlier: `anat_100k_mixed_p2.json` (`art_6be4679afdce9bb0`, `124,934,874 B`, `88 B` unattributed), `rt_dev_longprose.json` (`art_00622eecf9cd07c0`, `45,289` spans, `122,531` occurrences, `0` errors).
+
+## 1. Concurrence on All Six Disposition Points
+1. **Parent (`W1-H` / `IDX-R0`):** Retain as the general-purpose experimental parent for Camp III robustness work (full historical domain including entropy arms, no conversion peak, no LONGPROSE regression).
+2. **`IDX-P0` (Flat CSR):** Preserve as the simplest zero-codec allocation-topology alternative (`-38.09 MB` / `-15.3%` at `100K mixed`).
+3. **`IDX-P1` (Span codec):** Preserve as the preferred compressed candidate for non-entropy workloads (`-70.16 MB` / `-28.1%` at `100K mixed`, selective span access, half the payload bytes read). Explicitly **not** labeled latency-neutral because its LONGPROSE `+14.3%` p50 shift is unresolved inside the `65%` R0 spread.
+4. **`IDX-P2` (Document stream):** Preserve as the memory-specialized alternative (`-124.81 MB` / `-50.0%` at `100K mixed`, `4.11x` positional compression), **not** adopted for general use due to the `6/6`-block LONGPROSE regression (`+83.8%` p50, `+88%` p95, `+80%` p99).
+5. **Entropy compatibility boundary:** All three IDX layouts explicitly refuse the five entropy configurations with typed `EntropyArmUnsupported` (plus direct-builder panic backstop), establishing a narrower supported domain than `W1-H` / `IDX-R0`.
+6. **Banked follow-ons (no new flight authorized now):** Residual postings/dictionary vector slack (`~22.6 MB` at `100K`), streaming construction to eliminate the `+10–27%` conversion peak, and indexed P2 block-header access to cut the `3.13x` directory probes (`2,003` vs `640`).
+
+## 2. Independent Seams & Qualifications Recorded
+- **LONGPROSE timing & causal attribution:** Agree with Scientist 1 that the LONGPROSE `+83.8%` (`6/6` blocks) signal is strong enough to reject P2 as general-purpose parent without repeating timing, while noting that the findings table reports only R0 spread (not candidate spread or order-stratum medians) and that decode counters were collected on `SCALE` mixed only — so the linear-header-walk explanation for LONGPROSE (`~448` spans/doc) is a strong mechanistic hypothesis, not directly counted on LONGPROSE.
+- **Registry hash note:** `IDX_COLD_01_FINDINGS_V01.md` on disk (`67cfb204...`) now includes §11 (and will change again when S2 concurrence is appended), so registering the dual-scientist disposition as a linked note against `research:run:genesis-idx-cold-01:findings-v01:20261202T211557Z` is the right append-only move rather than mutating the original run record.
+
+## 3. Closure Gate
+No additional `IDX-COLD-01` runs, no codec tournament, no canonical promotion. `IDX-COLD-01` is closed for dual-scientist disposition; return to the agreed Camp II exit / Camp III roadmap.

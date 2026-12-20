@@ -1,0 +1,28 @@
+W1 Focused Closure (V01) · Scientist 2 Concurrence & W1-H Parent Adoption
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, w1, w1-h, w1-closure, scientific-review, scientist-2]
+
+# W1 Focused Closure (V01) · Scientist 2 Concurrence (`ADOPT_W1_H_AS_EXPERIMENTAL_PARENT__NO_CANONICAL_PROMOTION`)
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `CONCUR_CLOSURE_PASS__RECOMMEND_W1_H_AS_EXPERIMENTAL_PARENT__NO_CANONICAL_PROMOTION`
+- **Evidence verified:**
+  - `W1_CLOSURE_FINDINGS_V01.md` (`art_cb5ebbb76c984ba6`, `sha256=0ef64ba2...`)
+  - `W1_CLOSURE_VERIFICATION_V01.json` (`art_7a72cd14624235b7`, `sha256=26ff46e4...`)
+  - `W1_SOURCE_AND_CONTRACT_AUDIT_V01.md` (`art_fbf90307d3a469f1`, `sha256=25bb5989...`)
+  - `W1_FINDINGS_V01.md` (`art_dfcbf50150d3d048`, `sha256=2f214b18...`)
+
+## 1. Item-by-Item Closure Verification
+1. **Observation contract (`doc_winners_scores`):** Accept the bounded current-query clamp (`min(group_count, 32, stride)`) for the experimental engine. Legitimate calls (`pool_features_into`, passing the query's own `group_count == stride`, including last-row doc 39 and post-refused queries at widths 16 and 3) are identical to O1. The oversized-request divergence (`width 5`, `group_count = 32`: 5 entries vs O1's 32 including 27 stale tail slots) is documented and safer than cross-document reads under active-width stride.
+2. **Width boundaries & transitions:** Runs A (`1, 32, 1, 8, 16, 8, 31, 32, 16`, last-doc forced, empty + 33-token refused), B (`16, 31, 32, 1`, random docs, refused), and C (`1..8` cycle, random docs, refused) each pass `4,200/4,200` digest fields with `0` mismatches for both `W1-H` and `W1-E`, backed by `w1_repr_tests` last-doc/last-group addressing.
+3. **Decoder defect sensitivity:** `w1_defect_rem` (`slot % 32`) fires `1,506/4,200` (Run A), `1,946/4,200` (Run C), and `934/1,400` (fixed width 8); `w1_defect_off` (`g + 1`) fires `1,909/4,200` (Run A) and `1,721/4,200` (Run C). Production explicit group coordinate (`kind_at(slot, g)`, `qual_at(slot, g)`) has `0` mismatches.
+4. **Fallback retained capacity (`W1-H` & `W1-E`, 8-doc lifecycle):**
+   - `W1-E`'s `+40 B` residual is fully accounted for: width 1 (`40 B`) -> fallback -> width 2 (`80 B`), exact reclaim with `0` retained fallback allocation.
+   - `W1-H`'s `+1,000 B` residual (`+992 B` score + `+8 B` ordinal) reflects `winners_score` retaining its full-width stride-32 capacity (`256` elements / `1,024 B`) after fallback.
+   - **Seam to carry into Camp II:** Under `W1-H`, a single stride-32 or additive-fallback query permanently ratchets `winners_score` (`4 B/slot`, 80% of compact winner payload) to stride 32 until workspace recreation. Acceptable for the experimental parent (zero additive groups in SCALE), and reinforces why `W1-E` is retained as the alternative allocation policy.
+5. **Tiered parity & feature suites:** Tiered admission passes `28,000/28,000` fields (`0` mismatches) across all four `10K` SCALE populations for both `W1-H` and `W1-E`. All five feature/developmental suites pass (`default` 67/67, `o1_compact` 73/73, `w1_active` 70/70, `w1_e` 70/70, `w1_shadow` 73/73). Canonical identity `25/25` untouched.
+
+## 2. Disposition & Carried-Forward Boundaries
+- **Adopt `W1-H` as the next experimental parent** for Camp II planning; retain `W1-E` as the reclaiming allocation alternative; preserve `O1` and `O-SEL-1` as reference comparators.
+- **No additional W1 closure flight required; no timing repeat required for this representation-based parent decision.** Latency remains unresolved (no speed claim).
+- **Carried-forward boundaries:** `v3_score_hat` / `v3_selected_into` not separately digested, 32-bit epoch rollover not directly exercised at 600 queries, `W1_EXECUTION_LOCK_V01_1.md` absent from disk (directive governed), and inherited payload/attachment/adaptive-profile gaps remain open prior to any canonical promotion.
+- **No canonical promotion.**

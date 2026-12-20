@@ -1,0 +1,70 @@
+{
+ "schema": "ae04r.reconciliation/1",
+ "id": "RECONCILIATION-AE04R-01",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "review": "single AI agent; not human-adjudicated, not independently reviewed",
+ "principle": "First-run manifests are kept unchanged. New runs cover only what was missing: literal W1, W2 (new engine), literal C0, literal CR1 with a CR3 control. No other stage was re-run.",
+ "new_artifacts": [
+  "ae04r/constructive.py",
+  "runs/reconcile_w1_w2_literal.py",
+  "runs/reconcile_c0_literal.py",
+  "runs/r09_cr1_literal.py",
+  "runs/r09_cr1_literal_child.py",
+  "runs/make_reconciliation_ae04r.py",
+  "manifests/W1-W2-LITERAL.json",
+  "manifests/C0-LITERAL.json",
+  "manifests/R09-CR-LITERAL.json"
+ ],
+ "items": {
+  "engine": {
+   "finding": "ae04.exact does not support constructive state transitions (fixed latent world, Bayesian update only, each action at most once, reward = terminal accuracy). ae04r.tabular has the same structure.",
+   "disposition_in_ae04_exact": "Implementation blocked",
+   "remedy": "ae04r/constructive.py: separate minimal exact engine (repeatable actions, state transitions, state-dependent reward, shared hard budget)",
+   "evidence": "manifests/W1-W2-LITERAL.json engine_inspection",
+   "probe": {
+    "setup": "single action 'tryA', budget 2",
+    "update_calls": 2,
+    "max_uses_of_tryA_on_any_path": 1
+   }
+  },
+  "W1": {
+   "first_run": "searched identification problems with binary channels and found one with fixed 9/10, adaptive 19/20. Same numbers, different problem class: not the W1 witness.",
+   "first_run_reclassified_as": "numerical coincidence in a different problem class; kept as reported",
+   "literal": "frontiers A ['0', '1/2', '3/4'], B ['0', '2/5', '2/5']; fixed 9/10; adaptive 19/20 (recursion) = 19/20 (enumeration of 13 policies) = stated policy 19/20",
+   "disposition": "Supported"
+  },
+  "W2": {
+   "first_run": "searched identification problems for greedy target-risk 0.4 at optimum 1; not found (Inconclusive). The literal W2 is a constructive problem the searched family cannot contain.",
+   "first_run_reclassified_as": "search of the wrong problem class; its Inconclusive disposition is withdrawn for W2 and kept only as a statement about that family",
+   "literal": "greedy immediate reward 2/5 (takes B first); optimum 1 (recursion) = 1 (enumeration); A frontier ['0', '0', '1'] not concave",
+   "disposition": "Supported"
+  },
+  "C0": {
+   "first_run": "labelled C0 = multiplicative both-correct objective under one shared hard budget. The shared budget is the C1 coupling and the both-correct objective couples the components (a C2 feature).",
+   "first_run_reclassified_as": "C1xC2 hybrid (shared hard budget, coupled objective). Its numbers stand under that label: factored = joint 132/132, value curves insufficient 3/132, frontier-only regret max 1/16, monolith = separated 132/132.",
+   "literal": "independent budgets and additive independent objectives on the same 66 library pairs, budget pairs [[1, 1], [1, 2], [2, 1], [2, 2]]: joint optimum = sum of local optima on 264/264; coordination overhead (provisional) joint 13.662 s vs local 0.355 s (x38.52)",
+   "disposition": "Supported",
+   "unchanged": "C1 (additive, shared hard budget) matched the brief and stands as reported; R04 is on C1 and stands."
+  },
+  "CR": {
+   "mapping": {
+    "reference (parent)": "CR0",
+    "CR1 (pending lost)": "CR2 literal",
+    "CR2 (used-action set lost)": "supplementary ablation X-AVAIL",
+    "CR0 (budget counter lost)": "supplementary ablation X-BUDGET",
+    "CR3": "CR3"
+   },
+   "first_run_reclassified": "the arm labelled CR0 was not the uninterrupted reference; the arm labelled CR1 was literal CR2; the arms labelled CR2 and CR0 are supplementary ablations X-AVAIL and X-BUDGET (each diverged 15/15). Literal CR1 was missing.",
+   "literal": {
+    "CR0": "uninterrupted reference trajectory (parent process), identical between both runs 15/15",
+    "CR1": "execution state only, table reconstructed by cold DP and charged, pending lost: log identical 15/15, charged queries +1 on every episode (15 total), reconstructed table identical to the bundle 15/15, reconstruction 0.1168 s total (provisional)",
+    "CR2": "first-run arm 'CR1': log identical 15/15, charged queries +1 on 15/15",
+    "CR3": "first run identical 15/15; control on re-signed identical bundles identical 15/15"
+   },
+   "new_key_note": "New per-run test key from os.urandom; environment only; never written; not independent custody.",
+   "disposition": "Passed within restricted scope: CR3 identical; CR1 and CR2 diverge only in charged queries (logs identical). The declared developmental state is reconstructible by cold DP at small cost in this fixture, so it is not load-bearing for the trajectory, only for cost.",
+   "open_question": "CR1 could instead be read as 'no reconstruction allowed' (act without the table). That reading was not run."
+  }
+ }
+}

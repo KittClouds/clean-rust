@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = ["."]
+
+[package]
+name = "phoenix-ingest-01"
+version = "0.1.0-dev"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+compact_str = { version = "0.8", features = ["serde"] }
+hashbrown = { version = "0.15", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+kammi-hybrid-runtime = { path = "../../program-infrastructure/kammi-hybrid-runtime" }
+kammi-core = { path = "../../program-infrastructure/kammi-ledger-rs/crates/kammi-core" }
+kammi-embed = { path = "../../program-infrastructure/kammi-ledger-rs/crates/kammi-embed" }
+phoenix-lexical-qps = { path = "../phoenix-wild-02/crates/phoenix-lexical-qps" }
+phoenix-wild-02 = { path = "../phoenix-wild-02" }
+phoenix-turboquant = { path = "../../rust-native/phoenix-spikes/phoenix-turboquant" }
+
+phoenix-alex = { path = "../../rust-native/phoenix/crates/phoenix-alex" }
+phoenix_chunker_native = { package = "phoenix-chunker", path = "../../rust-native/phoenix/crates/phoenix-chunker" }
+phoenix-dynamic-ner = { path = "../../rust-native/phoenix/crates/phoenix-dynamic-ner" }
+phoenix-graph-rebuild = { path = "../../rust-native/phoenix/crates/phoenix-graph-rebuild" }
+phoenix-rel-post = { path = "../../rust-native/phoenix/crates/phoenix-rel-post" }
+phoenix-types = { path = "../../rust-native/phoenix/crates/phoenix-types" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[patch.crates-io]
+esaxx-rs = { path = "../../rust-native/phoenix-gliner-smoke/vendor/esaxx-rs" }
+scirs2-text = { path = "../../rust-native/phoenix/vendor/scirs2-text" }

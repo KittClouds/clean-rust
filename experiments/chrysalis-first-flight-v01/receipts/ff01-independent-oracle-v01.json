@@ -1,0 +1,64 @@
+{
+  "schema": "ff-test-receipt/v01",
+  "work_package": "FFQ-01",
+  "as_of": "2026-12-06",
+  "base_commit": "b6d2775c3466a5d1d0bff19ce43cdd453ab34681",
+  "check": "independent logical oracle against BTreeSet and BTreeMap over the admitted key and value domain",
+  "test_file": "rust/incremental-fst/tests/ff01_independent_oracle.rs",
+  "test_file_sha256": "0A9F94320A49D6DC21740CF2ACC947598CD8D590B7572B06C2EBCCC985248CD9",
+  "command": "cargo test --test ff01_independent_oracle",
+  "profile": "debug",
+  "features": "default (serde, mmap) at base commit 6f60aff9. mmap is no longer a default feature after FFQ-02",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "result": "pass",
+  "exit_code": 0,
+  "elapsed_seconds": 361.12,
+  "tests": [
+    {
+      "name": "set_matches_btreeset_over_the_admitted_domain",
+      "passed": true,
+      "seeds": [11, 23, 37],
+      "steps_per_seed": 2000,
+      "operations": "insert, remove, bulk_insert (1 to 128 keys), force_rebuild, checkpoint and from_checkpoint, search with a byte-prefix automaton, contains, len, full enumeration every 250 steps"
+    },
+    {
+      "name": "map_matches_btreemap_over_the_full_u64_value_range",
+      "passed": true,
+      "seeds": [11, 23, 37],
+      "steps_per_seed": 2000,
+      "operations": "insert and replace, remove, bulk_insert (1 to 128 entries), force_rebuild, checkpoint and from_checkpoint, search with a byte-prefix automaton, get, len, full enumeration every 250 steps"
+    },
+    {
+      "name": "bulk_ingestion_at_the_4096_operation_cap_matches_the_model",
+      "passed": true,
+      "rounds": 3,
+      "keys_per_round": 4096,
+      "operations": "set and map bulk_insert, len, full enumeration after each round"
+    },
+    {
+      "name": "longest_admitted_key_round_trips_through_rebuild_checkpoint_and_search",
+      "passed": true,
+      "key_bytes": 256,
+      "operations": "insert, contains, force_rebuild, checkpoint and from_checkpoint, search with a 200-byte prefix, map get after rebuild with value u64::MAX"
+    }
+  ],
+  "total_passed": 4,
+  "total_failed": 0,
+  "key_domain_exercised": [
+    "empty key",
+    "256-byte keys",
+    "arbitrary bytes 0 to 255",
+    "UTF-8 samples: café, naïve, 日本語, мир, 🦀 crab",
+    "short keys over three letters, collision-heavy"
+  ],
+  "value_domain_exercised": ["0", "u64::MAX", "1 << 63", "1 << 32 plus 0 to 3", "random u64"],
+  "not_covered": [
+    "rollback after an injected rebuild failure, and bulk partial application: not run by this receipt. Covered by cfg(test) unit tests in src/rollback_tests.rs and src/arena_failure_tests.rs (FF-G3)",
+    "u32 arena exhaustion and the f32 deletes-ratio boundary (FFQ-02, FF-G5)",
+    "concurrency and snapshot behaviour (FFQ-03)",
+    "feature sets other than the default (FFQ-05)"
+  ],
+  "full_log_sha256": "2629705F956DA81DC88DA94F97881DB5468686BB83F5C1D0566A0BB98B4F3D0D",
+  "full_log_retention": "kept outside version control: repository ignore rule *.log",
+  "review": "automated test result; no human adjudication"
+}

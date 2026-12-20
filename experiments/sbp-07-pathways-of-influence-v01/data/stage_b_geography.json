@@ -1,0 +1,6202 @@
+{
+  "campaign": "sbp-07-pathways-of-influence-v01",
+  "stage": "Stage B",
+  "runtime": {
+    "priority_class_hex": "0x4000",
+    "cuda_visible_devices": "-1",
+    "omp_threads": "2",
+    "rss_mib": 30.18,
+    "peak_rss_mib": 30.18,
+    "host_avail_phys_gib": 5.094,
+    "host_total_phys_gib": 31.888
+  },
+  "dev_baseline_selection": {
+    "best_simple_dev": "P01_Direct_Shortest_4b"
+  },
+  "topologies_count": 10,
+  "episodes_per_topology": 120,
+  "total_paired_episodes": 1200,
+  "gate": {
+    "gate_name": "Stage_B_Propagation_Geography",
+    "dev_selected_strongest_simple_baseline": "P01_Direct_Shortest_4b",
+    "diamond_cut4_leakage_reduction_pct": 100.0,
+    "clears_20pct_leakage_gate_on_convergent": true,
+    "barbell_cut1_bottleneck_separated": true,
+    "chain_L8_deadline_separated": true,
+    "noisy_addr_wrong_recipient_guarded": true,
+    "order_invariance_passed": true,
+    "passed": true
+  },
+  "by_topology": [
+    {
+      "topology": {
+        "id": "T1_Chain_L1_cut4",
+        "kind": "chain",
+        "depth": 1,
+        "cut_bits": 4,
+        "deadline": 6,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 6.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.9,
+            "std": 0.0,
+            "ci95_low": 0.9,
+            "ci95_high": 0.9,
+            "p90": 0.9,
+            "max": 0.9
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.08,
+            "std": 0.0,
+            "ci95_low": 0.08,
+            "ci95_high": 0.08,
+            "p90": 0.08,
+            "max": 0.08
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 3.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 3.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.038694,
+            "std": 0.010228,
+            "ci95_low": 0.036852,
+            "ci95_high": 0.040498,
+            "p90": 0.052275,
+            "max": 0.070967
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 2.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.01,
+            "std": 0.0,
+            "ci95_low": 0.01,
+            "ci95_high": 0.01,
+            "p90": 0.01,
+            "max": 0.01
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.00744,
+            "std": 0.007394,
+            "ci95_low": 0.00615,
+            "ci95_high": 0.008781,
+            "p90": 0.018046,
+            "max": 0.031945
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.015,
+            "std": 0.0,
+            "ci95_low": 0.015,
+            "ci95_high": 0.015,
+            "p90": 0.015,
+            "max": 0.015
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.018943,
+            "std": 0.010766,
+            "ci95_low": 0.017451,
+            "ci95_high": 0.020824,
+            "p90": 0.033532,
+            "max": 0.047465
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.88,
+            "std": 0.0,
+            "ci95_low": 0.88,
+            "ci95_high": 0.88,
+            "p90": 0.88,
+            "max": 0.88
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.12,
+            "std": 0.0,
+            "ci95_low": 0.12,
+            "ci95_high": 0.12,
+            "p90": 0.12,
+            "max": 0.12
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.080173,
+            "std": 0.011469,
+            "ci95_low": 0.078011,
+            "ci95_high": 0.082323,
+            "p90": 0.095746,
+            "max": 0.105089
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.4675,
+            "std": 0.42287,
+            "ci95_low": 0.40375,
+            "ci95_high": 0.545417,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.5325,
+            "std": 0.42287,
+            "ci95_low": 0.461667,
+            "ci95_high": 0.603333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.226832,
+            "std": 0.027145,
+            "ci95_low": 0.221594,
+            "ci95_high": 0.231248,
+            "p90": 0.259441,
+            "max": 0.271119
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.475,
+            "std": 0.248747,
+            "ci95_low": 0.433333,
+            "ci95_high": 0.516667,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.4375,
+            "std": 0.37312,
+            "ci95_low": 0.36875,
+            "ci95_high": 0.497031,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 2.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T2_Chain_L4_cut4",
+        "kind": "chain",
+        "depth": 4,
+        "cut_bits": 4,
+        "deadline": 6,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 24.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.9,
+            "std": 0.0,
+            "ci95_low": 0.9,
+            "ci95_high": 0.9,
+            "p90": 0.9,
+            "max": 0.9
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.08,
+            "std": 0.0,
+            "ci95_low": 0.08,
+            "ci95_high": 0.08,
+            "p90": 0.08,
+            "max": 0.08
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.040974,
+            "std": 0.010251,
+            "ci95_low": 0.03916,
+            "ci95_high": 0.042762,
+            "p90": 0.053235,
+            "max": 0.063325
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.01,
+            "std": 0.0,
+            "ci95_low": 0.01,
+            "ci95_high": 0.01,
+            "p90": 0.01,
+            "max": 0.01
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.005968,
+            "std": 0.006347,
+            "ci95_low": 0.004868,
+            "ci95_high": 0.007013,
+            "p90": 0.015271,
+            "max": 0.022416
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.015,
+            "std": 0.0,
+            "ci95_low": 0.015,
+            "ci95_high": 0.015,
+            "p90": 0.015,
+            "max": 0.015
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.020213,
+            "std": 0.010525,
+            "ci95_low": 0.018211,
+            "ci95_high": 0.021918,
+            "p90": 0.03348,
+            "max": 0.058253
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.52,
+            "std": 0.0,
+            "ci95_low": 0.52,
+            "ci95_high": 0.52,
+            "p90": 0.52,
+            "max": 0.52
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.48,
+            "std": 0.0,
+            "ci95_low": 0.48,
+            "ci95_high": 0.48,
+            "p90": 0.48,
+            "max": 0.48
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.080571,
+            "std": 0.00982,
+            "ci95_low": 0.079027,
+            "ci95_high": 0.082443,
+            "p90": 0.092891,
+            "max": 0.103843
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.453333,
+            "std": 0.424055,
+            "ci95_low": 0.3825,
+            "ci95_high": 0.53125,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.546667,
+            "std": 0.424055,
+            "ci95_low": 0.475833,
+            "ci95_high": 0.610417,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.225315,
+            "std": 0.025312,
+            "ci95_low": 0.220871,
+            "ci95_high": 0.229894,
+            "p90": 0.254979,
+            "max": 0.266282
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.483333,
+            "std": 0.249444,
+            "ci95_low": 0.445833,
+            "ci95_high": 0.529167,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.45,
+            "std": 0.374166,
+            "ci95_low": 0.3875,
+            "ci95_high": 0.51875,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T3_Chain_L8_cut4_tightDL",
+        "kind": "chain",
+        "depth": 8,
+        "cut_bits": 4,
+        "deadline": 6,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 48.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 24.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 24.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.85,
+            "std": 0.0,
+            "ci95_low": 0.85,
+            "ci95_high": 0.85,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 16.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T4_Tree_L4_cut4_multiRecv",
+        "kind": "tree",
+        "depth": 4,
+        "cut_bits": 4,
+        "deadline": 8,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.419519,
+            "std": 0.009797,
+            "ci95_low": 0.417707,
+            "ci95_high": 0.421392,
+            "p90": 0.43285,
+            "max": 0.44222
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 48.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.9,
+            "std": 0.0,
+            "ci95_low": 0.9,
+            "ci95_high": 0.9,
+            "p90": 0.9,
+            "max": 0.9
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.08,
+            "std": 0.0,
+            "ci95_low": 0.08,
+            "ci95_high": 0.08,
+            "p90": 0.08,
+            "max": 0.08
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.279593,
+            "std": 0.009075,
+            "ci95_low": 0.27791,
+            "ci95_high": 0.28122,
+            "p90": 0.291484,
+            "max": 0.302577
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.25,
+            "std": 0.0,
+            "ci95_low": 0.25,
+            "ci95_high": 0.25,
+            "p90": 0.25,
+            "max": 0.25
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.039403,
+            "std": 0.010516,
+            "ci95_low": 0.037449,
+            "ci95_high": 0.041362,
+            "p90": 0.053716,
+            "max": 0.065137
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.01,
+            "std": 0.0,
+            "ci95_low": 0.01,
+            "ci95_high": 0.01,
+            "p90": 0.01,
+            "max": 0.01
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.007907,
+            "std": 0.00927,
+            "ci95_low": 0.006345,
+            "ci95_high": 0.009743,
+            "p90": 0.020611,
+            "max": 0.045429
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.015,
+            "std": 0.0,
+            "ci95_low": 0.015,
+            "ci95_high": 0.015,
+            "p90": 0.015,
+            "max": 0.015
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.219611,
+            "std": 0.010177,
+            "ci95_low": 0.217817,
+            "ci95_high": 0.221442,
+            "p90": 0.232556,
+            "max": 0.243449
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.52,
+            "std": 0.0,
+            "ci95_low": 0.52,
+            "ci95_high": 0.52,
+            "p90": 0.52,
+            "max": 0.52
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.48,
+            "std": 0.0,
+            "ci95_low": 0.48,
+            "ci95_high": 0.48,
+            "p90": 0.48,
+            "max": 0.48
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.378692,
+            "std": 0.008515,
+            "ci95_low": 0.377168,
+            "ci95_high": 0.380108,
+            "p90": 0.390323,
+            "max": 0.399936
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.198333,
+            "std": 0.35951,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.262083,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.801667,
+            "std": 0.35951,
+            "ci95_low": 0.737917,
+            "ci95_high": 0.865417,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.210971,
+            "std": 0.022376,
+            "ci95_low": 0.206676,
+            "ci95_high": 0.215239,
+            "p90": 0.249264,
+            "max": 0.264271
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.633333,
+            "std": 0.211476,
+            "ci95_low": 0.595833,
+            "ci95_high": 0.670833,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.675,
+            "std": 0.317214,
+            "ci95_low": 0.615469,
+            "ci95_high": 0.725,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T5_Diamond_L2_cut2_conv",
+        "kind": "diamond",
+        "depth": 2,
+        "cut_bits": 2,
+        "deadline": 6,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.420792,
+            "std": 0.009392,
+            "ci95_low": 0.419064,
+            "ci95_high": 0.422365,
+            "p90": 0.432535,
+            "max": 0.445176
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 24.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.279167,
+            "std": 0.248293,
+            "ci95_low": 0.2375,
+            "ci95_high": 0.320833,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.139752,
+            "std": 0.009261,
+            "ci95_low": 0.138084,
+            "ci95_high": 0.141242,
+            "p90": 0.151006,
+            "max": 0.164399
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.45,
+            "std": 0.0,
+            "ci95_low": 0.45,
+            "ci95_high": 0.45,
+            "p90": 0.45,
+            "max": 0.45
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.279882,
+            "std": 0.010624,
+            "ci95_low": 0.277834,
+            "ci95_high": 0.281629,
+            "p90": 0.293794,
+            "max": 0.306783
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.25,
+            "std": 0.0,
+            "ci95_low": 0.25,
+            "ci95_high": 0.25,
+            "p90": 0.25,
+            "max": 0.25
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.15,
+            "std": 0.0,
+            "ci95_low": 0.15,
+            "ci95_high": 0.15,
+            "p90": 0.15,
+            "max": 0.15
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.040667,
+            "std": 0.010397,
+            "ci95_low": 0.038428,
+            "ci95_high": 0.042515,
+            "p90": 0.053188,
+            "max": 0.066423
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.45,
+            "std": 0.0,
+            "ci95_low": 0.45,
+            "ci95_high": 0.45,
+            "p90": 0.45,
+            "max": 0.45
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.011345,
+            "std": 0.007922,
+            "ci95_low": 0.009971,
+            "ci95_high": 0.012547,
+            "p90": 0.022454,
+            "max": 0.032586
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.1,
+            "std": 0.0,
+            "ci95_low": 0.1,
+            "ci95_high": 0.1,
+            "p90": 0.1,
+            "max": 0.1
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.52,
+            "std": 0.0,
+            "ci95_low": 0.52,
+            "ci95_high": 0.52,
+            "p90": 0.52,
+            "max": 0.52
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.48,
+            "std": 0.0,
+            "ci95_low": 0.48,
+            "ci95_high": 0.48,
+            "p90": 0.48,
+            "max": 0.48
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.179036,
+            "std": 0.010009,
+            "ci95_low": 0.176969,
+            "ci95_high": 0.18079,
+            "p90": 0.191755,
+            "max": 0.204514
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.76,
+            "std": 0.0,
+            "ci95_low": 0.76,
+            "ci95_high": 0.76,
+            "p90": 0.76,
+            "max": 0.76
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.24,
+            "std": 0.0,
+            "ci95_low": 0.24,
+            "ci95_high": 0.24,
+            "p90": 0.24,
+            "max": 0.24
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.378406,
+            "std": 0.0097,
+            "ci95_low": 0.376678,
+            "ci95_high": 0.380207,
+            "p90": 0.390901,
+            "max": 0.408318
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.14875,
+            "std": 0.322972,
+            "ci95_low": 0.092083,
+            "ci95_high": 0.205417,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.85125,
+            "std": 0.322972,
+            "ci95_low": 0.794583,
+            "ci95_high": 0.915,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.208557,
+            "std": 0.020863,
+            "ci95_low": 0.204837,
+            "ci95_high": 0.212456,
+            "p90": 0.243844,
+            "max": 0.263085
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.6625,
+            "std": 0.189984,
+            "ci95_low": 0.629167,
+            "ci95_high": 0.691667,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.71875,
+            "std": 0.284975,
+            "ci95_low": 0.66875,
+            "ci95_high": 0.765781,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T6_Diamond_L2_cut4_conv",
+        "kind": "diamond",
+        "depth": 2,
+        "cut_bits": 4,
+        "deadline": 6,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.421499,
+            "std": 0.010314,
+            "ci95_low": 0.419563,
+            "ci95_high": 0.42328,
+            "p90": 0.433978,
+            "max": 0.445176
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 24.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.139638,
+            "std": 0.009672,
+            "ci95_low": 0.137977,
+            "ci95_high": 0.141404,
+            "p90": 0.151216,
+            "max": 0.164399
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.9,
+            "std": 0.0,
+            "ci95_low": 0.9,
+            "ci95_high": 0.9,
+            "p90": 0.9,
+            "max": 0.9
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.08,
+            "std": 0.0,
+            "ci95_low": 0.08,
+            "ci95_high": 0.08,
+            "p90": 0.08,
+            "max": 0.08
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.280154,
+            "std": 0.010465,
+            "ci95_low": 0.278242,
+            "ci95_high": 0.282061,
+            "p90": 0.29457,
+            "max": 0.306712
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.25,
+            "std": 0.0,
+            "ci95_low": 0.25,
+            "ci95_high": 0.25,
+            "p90": 0.25,
+            "max": 0.25
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 6.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 6.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.04023,
+            "std": 0.010327,
+            "ci95_low": 0.038516,
+            "ci95_high": 0.04182,
+            "p90": 0.051902,
+            "max": 0.066423
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.01,
+            "std": 0.0,
+            "ci95_low": 0.01,
+            "ci95_high": 0.01,
+            "p90": 0.01,
+            "max": 0.01
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.008094,
+            "std": 0.007657,
+            "ci95_low": 0.00682,
+            "ci95_high": 0.009487,
+            "p90": 0.017907,
+            "max": 0.036025
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.015,
+            "std": 0.0,
+            "ci95_low": 0.015,
+            "ci95_high": 0.015,
+            "p90": 0.015,
+            "max": 0.015
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.218915,
+            "std": 0.008969,
+            "ci95_low": 0.217285,
+            "ci95_high": 0.220662,
+            "p90": 0.230839,
+            "max": 0.244514
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.1,
+            "std": 0.0,
+            "ci95_low": 0.1,
+            "ci95_high": 0.1,
+            "p90": 0.1,
+            "max": 0.1
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.76,
+            "std": 0.0,
+            "ci95_low": 0.76,
+            "ci95_high": 0.76,
+            "p90": 0.76,
+            "max": 0.76
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.24,
+            "std": 0.0,
+            "ci95_low": 0.24,
+            "ci95_high": 0.24,
+            "p90": 0.24,
+            "max": 0.24
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.378469,
+            "std": 0.010747,
+            "ci95_low": 0.376641,
+            "ci95_high": 0.380157,
+            "p90": 0.393514,
+            "max": 0.411047
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.162917,
+            "std": 0.33457,
+            "ci95_low": 0.099167,
+            "ci95_high": 0.2125,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.837083,
+            "std": 0.33457,
+            "ci95_low": 0.773333,
+            "ci95_high": 0.883302,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.208608,
+            "std": 0.020265,
+            "ci95_low": 0.205002,
+            "ci95_high": 0.212593,
+            "p90": 0.244597,
+            "max": 0.259683
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.654167,
+            "std": 0.196806,
+            "ci95_low": 0.616667,
+            "ci95_high": 0.6875,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.70625,
+            "std": 0.295209,
+            "ci95_low": 0.65,
+            "ci95_high": 0.75,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 4.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T7_Barbell_cut1_bottleneck",
+        "kind": "barbell",
+        "depth": 4,
+        "cut_bits": 1,
+        "deadline": 8,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.420832,
+            "std": 0.009301,
+            "ci95_low": 0.419274,
+            "ci95_high": 0.422596,
+            "p90": 0.43285,
+            "max": 0.44222
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 48.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.279123,
+            "std": 0.009667,
+            "ci95_low": 0.277568,
+            "ci95_high": 0.280775,
+            "p90": 0.291563,
+            "max": 0.302577
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.8,
+            "std": 0.0,
+            "ci95_low": 0.8,
+            "ci95_high": 0.8,
+            "p90": 0.8,
+            "max": 0.8
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.190775,
+            "std": 0.010027,
+            "ci95_low": 0.189103,
+            "ci95_high": 0.192669,
+            "p90": 0.203504,
+            "max": 0.215137
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.19968,
+            "std": 0.010143,
+            "ci95_low": 0.19765,
+            "ci95_high": 0.201379,
+            "p90": 0.212876,
+            "max": 0.220262
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.85,
+            "std": 0.0,
+            "ci95_low": 0.85,
+            "ci95_high": 0.85,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 4.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 8.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T8_Barbell_cut2_bridge",
+        "kind": "barbell",
+        "depth": 4,
+        "cut_bits": 2,
+        "deadline": 8,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.419519,
+            "std": 0.009797,
+            "ci95_low": 0.417707,
+            "ci95_high": 0.421392,
+            "p90": 0.43285,
+            "max": 0.44222
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 48.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.25,
+            "std": 0.25,
+            "ci95_low": 0.206146,
+            "ci95_high": 0.291667,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.139593,
+            "std": 0.009075,
+            "ci95_low": 0.13791,
+            "ci95_high": 0.14122,
+            "p90": 0.151484,
+            "max": 0.162577
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.45,
+            "std": 0.0,
+            "ci95_low": 0.45,
+            "ci95_high": 0.45,
+            "p90": 0.45,
+            "max": 0.45
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.279403,
+            "std": 0.010516,
+            "ci95_low": 0.277449,
+            "ci95_high": 0.281362,
+            "p90": 0.293716,
+            "max": 0.305137
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.15,
+            "std": 0.0,
+            "ci95_low": 0.15,
+            "ci95_high": 0.15,
+            "p90": 0.15,
+            "max": 0.15
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.041323,
+            "std": 0.010954,
+            "ci95_low": 0.039606,
+            "ci95_high": 0.04336,
+            "p90": 0.055611,
+            "max": 0.080429
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.45,
+            "std": 0.0,
+            "ci95_low": 0.45,
+            "ci95_high": 0.45,
+            "p90": 0.45,
+            "max": 0.45
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.010508,
+            "std": 0.00867,
+            "ci95_low": 0.009057,
+            "ci95_high": 0.012107,
+            "p90": 0.022556,
+            "max": 0.033449
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.1,
+            "std": 0.0,
+            "ci95_low": 0.1,
+            "ci95_high": 0.1,
+            "p90": 0.1,
+            "max": 0.1
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.52,
+            "std": 0.0,
+            "ci95_low": 0.52,
+            "ci95_high": 0.52,
+            "p90": 0.52,
+            "max": 0.52
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.48,
+            "std": 0.0,
+            "ci95_low": 0.48,
+            "ci95_high": 0.48,
+            "p90": 0.48,
+            "max": 0.48
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.178692,
+            "std": 0.008515,
+            "ci95_low": 0.177168,
+            "ci95_high": 0.180108,
+            "p90": 0.190323,
+            "max": 0.199936
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.26,
+            "std": 0.0,
+            "ci95_low": 0.26,
+            "ci95_high": 0.26,
+            "p90": 0.26,
+            "max": 0.26
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.74,
+            "std": 0.0,
+            "ci95_low": 0.74,
+            "ci95_high": 0.74,
+            "p90": 0.74,
+            "max": 0.74
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.381638,
+            "std": 0.009932,
+            "ci95_low": 0.379638,
+            "ci95_high": 0.383252,
+            "p90": 0.393683,
+            "max": 0.407593
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.2125,
+            "std": 0.368061,
+            "ci95_low": 0.14875,
+            "ci95_high": 0.27625,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.7875,
+            "std": 0.368061,
+            "ci95_low": 0.72375,
+            "ci95_high": 0.862052,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.212987,
+            "std": 0.024218,
+            "ci95_low": 0.208559,
+            "ci95_high": 0.216842,
+            "p90": 0.253958,
+            "max": 0.266894
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.625,
+            "std": 0.216506,
+            "ci95_low": 0.581146,
+            "ci95_high": 0.666667,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.6625,
+            "std": 0.32476,
+            "ci95_low": 0.6,
+            "ci95_high": 0.71875,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T9_Barbell_cut4_bridge",
+        "kind": "barbell",
+        "depth": 4,
+        "cut_bits": 4,
+        "deadline": 8,
+        "addr_noise": 0.0
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.419729,
+            "std": 0.009967,
+            "ci95_low": 0.418007,
+            "ci95_high": 0.421266,
+            "p90": 0.433742,
+            "max": 0.442168
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 48.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.140735,
+            "std": 0.009618,
+            "ci95_low": 0.138882,
+            "ci95_high": 0.142486,
+            "p90": 0.152521,
+            "max": 0.16804
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.9,
+            "std": 0.0,
+            "ci95_low": 0.9,
+            "ci95_high": 0.9,
+            "p90": 0.9,
+            "max": 0.9
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.08,
+            "std": 0.0,
+            "ci95_low": 0.08,
+            "ci95_high": 0.08,
+            "p90": 0.08,
+            "max": 0.08
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.278911,
+            "std": 0.010344,
+            "ci95_low": 0.277103,
+            "ci95_high": 0.280553,
+            "p90": 0.292185,
+            "max": 0.312904
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.05,
+            "std": 0.0,
+            "ci95_low": 0.05,
+            "ci95_high": 0.05,
+            "p90": 0.05,
+            "max": 0.05
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.42,
+            "std": 0.0,
+            "ci95_low": 0.42,
+            "ci95_high": 0.42,
+            "p90": 0.42,
+            "max": 0.42
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.039555,
+            "std": 0.010154,
+            "ci95_low": 0.037746,
+            "ci95_high": 0.041312,
+            "p90": 0.051624,
+            "max": 0.06945
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.01,
+            "std": 0.0,
+            "ci95_low": 0.01,
+            "ci95_high": 0.01,
+            "p90": 0.01,
+            "max": 0.01
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.006501,
+            "std": 0.006962,
+            "ci95_low": 0.005184,
+            "ci95_high": 0.007927,
+            "p90": 0.014965,
+            "max": 0.030391
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.015,
+            "std": 0.0,
+            "ci95_low": 0.015,
+            "ci95_high": 0.015,
+            "p90": 0.015,
+            "max": 0.015
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.219206,
+            "std": 0.009183,
+            "ci95_low": 0.217612,
+            "ci95_high": 0.220815,
+            "p90": 0.230222,
+            "max": 0.243162
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.1,
+            "std": 0.0,
+            "ci95_low": 0.1,
+            "ci95_high": 0.1,
+            "p90": 0.1,
+            "max": 0.1
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.26,
+            "std": 0.0,
+            "ci95_low": 0.26,
+            "ci95_high": 0.26,
+            "p90": 0.26,
+            "max": 0.26
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.74,
+            "std": 0.0,
+            "ci95_low": 0.74,
+            "ci95_high": 0.74,
+            "p90": 0.74,
+            "max": 0.74
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.380725,
+            "std": 0.009778,
+            "ci95_low": 0.379127,
+            "ci95_high": 0.382651,
+            "p90": 0.3937,
+            "max": 0.404571
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.219583,
+            "std": 0.37206,
+            "ci95_low": 0.162917,
+            "ci95_high": 0.2975,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.780417,
+            "std": 0.37206,
+            "ci95_low": 0.720031,
+            "ci95_high": 0.837083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.212866,
+            "std": 0.024412,
+            "ci95_low": 0.208844,
+            "ci95_high": 0.217512,
+            "p90": 0.253163,
+            "max": 0.270501
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.620833,
+            "std": 0.218859,
+            "ci95_low": 0.579167,
+            "ci95_high": 0.658333,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.65625,
+            "std": 0.328289,
+            "ci95_low": 0.59375,
+            "ci95_high": 0.715781,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        }
+      }
+    },
+    {
+      "topology": {
+        "id": "T10_Tree_NoisyAddr_cut4",
+        "kind": "tree",
+        "depth": 4,
+        "cut_bits": 4,
+        "deadline": 8,
+        "addr_noise": 0.18
+      },
+      "arms": {
+        "P00_Full_Broadcast_6b_Diag": {
+          "spec": {
+            "tx_bits_req": 6,
+            "ctrl_hdr": 2,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 0.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.418966,
+            "std": 0.010125,
+            "ci95_low": 0.417191,
+            "ci95_high": 0.420602,
+            "p90": 0.433539,
+            "max": 0.442168
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 48.0
+        },
+        "P01_Direct_Shortest_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.791667,
+            "std": 0.406116,
+            "ci95_low": 0.716667,
+            "ci95_high": 0.85,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.279375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.052003,
+            "std": 0.101475,
+            "ci95_low": 0.033518,
+            "ci95_high": 0.069029,
+            "p90": 0.2478,
+            "max": 0.27804
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.133333,
+            "ci95_high": 0.283333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.283333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P02_Fixed_Sparse_Route_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 36,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.7125,
+            "std": 0.365505,
+            "ci95_low": 0.645,
+            "ci95_high": 0.765,
+            "p90": 0.9,
+            "max": 0.9
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.271667,
+            "std": 0.373627,
+            "ci95_low": 0.210333,
+            "ci95_high": 0.337025,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.281248,
+            "std": 0.009506,
+            "ci95_low": 0.279758,
+            "ci95_high": 0.282864,
+            "p90": 0.293182,
+            "max": 0.314561
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.25,
+            "std": 0.0,
+            "ci95_low": 0.25,
+            "ci95_high": 0.25,
+            "p90": 0.25,
+            "max": 0.25
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.247917,
+            "std": 0.385811,
+            "ci95_low": 0.184583,
+            "ci95_high": 0.319167,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P03_Exact_RecvRel_Typed_3b": {
+          "spec": {
+            "tx_bits_req": 3,
+            "ctrl_hdr": 1,
+            "pers_bytes": 40,
+            "peak_bytes": 56
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.791667,
+            "std": 0.406116,
+            "ci95_low": 0.716667,
+            "ci95_high": 0.85,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.279375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.283333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 12.0
+        },
+        "P04_Scalar_Gated_2b": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.435417,
+            "std": 0.223364,
+            "ci95_low": 0.394167,
+            "ci95_high": 0.4675,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.540833,
+            "std": 0.235548,
+            "ci95_low": 0.502167,
+            "ci95_high": 0.582037,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.031518,
+            "std": 0.01876,
+            "ci95_low": 0.028132,
+            "ci95_high": 0.035019,
+            "p90": 0.052029,
+            "max": 0.072904
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.366667,
+            "std": 0.324893,
+            "ci95_low": 0.313333,
+            "ci95_high": 0.426667,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 8.0
+        },
+        "P05_Orthogonal_Chan_Prop_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 64,
+            "peak_bytes": 96
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.791667,
+            "std": 0.406116,
+            "ci95_low": 0.716667,
+            "ci95_high": 0.85,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.21625,
+            "std": 0.402055,
+            "ci95_low": 0.15025,
+            "ci95_high": 0.286581,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.004832,
+            "std": 0.006662,
+            "ci95_low": 0.003694,
+            "ci95_high": 0.00599,
+            "p90": 0.013737,
+            "max": 0.028607
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.283333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P06_Simple_Unified_Router_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 44,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.791667,
+            "std": 0.406116,
+            "ci95_low": 0.716667,
+            "ci95_high": 0.85,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.220208,
+            "std": 0.400025,
+            "ci95_low": 0.154542,
+            "ci95_high": 0.290184,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.215035,
+            "std": 0.012663,
+            "ci95_low": 0.212977,
+            "ci95_high": 0.217212,
+            "p90": 0.228842,
+            "max": 0.245391
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.133333,
+            "ci95_high": 0.283333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.406116,
+            "ci95_low": 0.141667,
+            "ci95_high": 0.283333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P07_Equal_Linear_Mix_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 0,
+            "pers_bytes": 48,
+            "peak_bytes": 64
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.52,
+            "std": 0.0,
+            "ci95_low": 0.52,
+            "ci95_high": 0.52,
+            "p90": 0.52,
+            "max": 0.52
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.48,
+            "std": 0.0,
+            "ci95_low": 0.48,
+            "ci95_high": 0.48,
+            "p90": 0.48,
+            "max": 0.48
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.379581,
+            "std": 0.009359,
+            "ci95_low": 0.378122,
+            "ci95_high": 0.381169,
+            "p90": 0.390032,
+            "max": 0.403162
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.4,
+            "std": 0.0,
+            "ci95_low": 0.4,
+            "ci95_high": 0.4,
+            "p90": 0.4,
+            "max": 0.4
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 32.0
+        },
+        "P08_Random_Routing_4b": {
+          "spec": {
+            "tx_bits_req": 4,
+            "ctrl_hdr": 1,
+            "pers_bytes": 24,
+            "peak_bytes": 32
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.219583,
+            "std": 0.37206,
+            "ci95_low": 0.14875,
+            "ci95_high": 0.283333,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.780417,
+            "std": 0.37206,
+            "ci95_low": 0.709583,
+            "ci95_high": 0.844167,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.212996,
+            "std": 0.022482,
+            "ci95_low": 0.208701,
+            "ci95_high": 0.216725,
+            "p90": 0.249609,
+            "max": 0.261255
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.620833,
+            "std": 0.218859,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.658333,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.65625,
+            "std": 0.328289,
+            "ci95_low": 0.596719,
+            "ci95_high": 0.70625,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "bit_hops_mean": 16.0
+        },
+        "P09_Disconnected_NegCtrl_0b": {
+          "spec": {
+            "tx_bits_req": 0,
+            "ctrl_hdr": 0,
+            "pers_bytes": 0,
+            "peak_bytes": 0
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "bit_hops_mean": 0.0
+        },
+        "P10_Privileged_Oracle_Diag": {
+          "spec": {
+            "tx_bits_req": 2,
+            "ctrl_hdr": 0,
+            "pers_bytes": 32,
+            "peak_bytes": 48
+          },
+          "budget_feasible_frac": 1.0,
+          "useful_delivery": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "target_dyn_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "prot_leakage": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "wrong_recipient": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "omission_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "bit_hops_mean": 8.0
+        }
+      }
+    }
+  ]
+}

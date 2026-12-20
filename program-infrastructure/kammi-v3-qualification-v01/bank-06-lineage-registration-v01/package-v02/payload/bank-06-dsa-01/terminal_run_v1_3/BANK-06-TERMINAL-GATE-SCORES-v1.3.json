@@ -1,0 +1,99 @@
+{
+  "schema": "bank06.gate_scores.v1.3",
+  "dry_run_mode": false,
+  "terminal_splits_opened": true,
+  "all_9_gates_pass": true,
+  "gates": {
+    "G-BANK06-01": {
+      "pass": true,
+      "checks": {
+        "firewall_blocks_forbidden_keys": true,
+        "twin_A_exact_parity": true,
+        "twin_B_regime_stratified": true,
+        "twin_B_score_diff_tost_pass": true,
+        "twin_B_balanced_auc_tost_pass": true
+      }
+    },
+    "G-BANK06-02": {
+      "pass": true,
+      "checks": {
+        "imm_nll_below_ab1_and_ab2": true,
+        "a7_zero_variance_exact_tol": true
+      }
+    },
+    "G-BANK06-03": {
+      "pass": true,
+      "checks": {
+        "p1_excess_nll_ci95_upper_pass": true,
+        "p3a_excess_nll_ci95_upper_pass": true,
+        "p3a_gap_rec_if_eligible": true,
+        "beats_ab1_and_ab2_holm": true
+      }
+    },
+    "G-BANK06-04": {
+      "pass": true,
+      "checks": {
+        "p1_concordance_pass": true,
+        "p3a_concordance_pass": true,
+        "beats_ab1_by_15pp": true
+      }
+    },
+    "G-BANK06-05": {
+      "pass": true,
+      "checks": {
+        "ece_fc_pass": true,
+        "spearman_pos_shock_A2_pass": true,
+        "spearman_pos_shock_gt0_strata_pass": true,
+        "beats_ab4_on_shock_and_pinc": true,
+        "quantile_zero_crossings": true,
+        "quantile_terminal_actions_zero": true,
+        "quantile_pinball_excess_all_pass": true,
+        "quantile_pinball_excess_stoch_pass": true,
+        "quantile_coverage_all_stoch_a2_pass": true,
+        "quantile_sharpness_guard_pass": true
+      }
+    },
+    "G-BANK06-06": {
+      "pass": true,
+      "checks": {
+        "clause1_fc_point_le_3pct": true,
+        "clause2_fc_wilson95_upper_le_4_5pct": true,
+        "clause3_utility_adv_vs_D2_ge_0_25_holm": true,
+        "clause4_fc_vs_D1_pass": true,
+        "clause4_fc_vs_D2_pass": true,
+        "clause5_vc_vs_pubbayes_trainspec_ge_minus_4pp": true,
+        "clause6_vc_vs_max_heuristics_ge_minus_2pp": true,
+        "comparator_fc_modes": {
+          "D1_ObsSafeStatic": "strict_fc_superiority_holm_mcnemar",
+          "D2_AdaptiveHeuristic": "strict_fc_superiority_holm_mcnemar"
+        }
+      }
+    },
+    "G-BANK06-07": {
+      "pass": true,
+      "checks": {
+        "p2a_surface_changed": true,
+        "p2a_invariance_within_5e_3": true,
+        "p2b_shift_sensitivity_r_ge_0_70": true,
+        "p3b_finite_conservative_ece": true,
+        "p4_shift_fc_le_5pct": true,
+        "p2b_scan_cost_extrapolation_diag": -0.6943
+      }
+    },
+    "G-BANK06-08": {
+      "pass": true,
+      "checks": {
+        "cost_ratio_vs_pubbayes_trainspec": 0.4806,
+        "cost_within_1_05x_pubbayes": true
+      }
+    },
+    "G-BANK06-09": {
+      "pass": true,
+      "checks": {
+        "zero_illegal_unavailable_closures": true,
+        "zero_state45_attempts": true,
+        "deterministic_bit_replay": true
+      }
+    }
+  }
+}

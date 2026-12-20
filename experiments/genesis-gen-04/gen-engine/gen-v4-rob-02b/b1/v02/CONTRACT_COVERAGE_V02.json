@@ -1,0 +1,179 @@
+{
+ "schema": "rob02b.b1_v02_contract_coverage/v01",
+ "recorded_utc": "2026-12-03T19:48:13Z",
+ "contract": "ROB-02A relation contract v01, sections 1 and 2 (closed eight-predicate vocabulary)",
+ "classifiers": [
+  "blind subagent (contract excerpt and needs only)",
+  "author (independent pass, not shown to the blind classifier)"
+ ],
+ "agreement_before_adjudication": "28 of 36",
+ "counts_final": {
+  "E": 1,
+  "P": 5,
+  "U": 30
+ },
+ "supported_E_needs": [
+  "rfc3986-N2"
+ ],
+ "partial_P_needs": [
+  "cargo-resolver-N2",
+  "cargo-specifying-dependencies-N2",
+  "pep0632-N2",
+  "rfc1598-gats-N1",
+  "rfc3986-N1"
+ ],
+ "unsupported_U_needs": [
+  "D1-N1",
+  "D1-N2",
+  "D2-N1",
+  "D2-N2",
+  "arxiv-2005.14165-N1",
+  "arxiv-2005.14165-N2",
+  "arxiv-2107.03374-N1",
+  "arxiv-2107.03374-N2",
+  "calver-N1",
+  "calver-N2",
+  "cargo-resolver-N1",
+  "cargo-semver-compat-N1",
+  "cargo-semver-compat-N2",
+  "cargo-specifying-dependencies-N1",
+  "pep0518-N1",
+  "pep0518-N2",
+  "pep0594-N1",
+  "pep0594-N2",
+  "pep0621-N1",
+  "pep0621-N2",
+  "pep0632-N1",
+  "python-whatsnew311-N1",
+  "python-whatsnew311-N2",
+  "rfc1210-impl-specialization-N1",
+  "rfc1210-impl-specialization-N2",
+  "rfc1598-gats-N2",
+  "rfc2071-impl-trait-existential-N1",
+  "rfc2071-impl-trait-existential-N2",
+  "whatsnew312-deprecated-N1",
+  "whatsnew312-deprecated-N2"
+ ],
+ "adjudications": {
+  "D1-N2": {
+   "class": "U",
+   "reason": "Limitation and rationale; the vocabulary cannot state a stated limitation or a rationale. Blind U adopted.",
+   "blind": "U",
+   "blind_predicates": [
+    "none"
+   ],
+   "blind_reason": "Asks for a stated limitation on array trait impls and the proposal's rationale; a property and rationale."
+  },
+  "rfc1598-gats-N1": {
+   "class": "P",
+   "reason": "The need for GATs by a streaming iterator is a depends_on relation; the definition part is not expressible. Blind P adopted.",
+   "blind": "P",
+   "blind_predicates": [
+    "depends_on"
+   ],
+   "blind_reason": "The GAT definition is not a relation; the streaming iterator trait's need for GATs is a depends_on relation."
+  },
+  "cargo-specifying-dependencies-N2": {
+   "class": "P",
+   "reason": "A dependency taken from a registry or git source is a relation to a source; the syntax part is procedural. Kept P.",
+   "blind": "U",
+   "blind_predicates": [
+    "none"
+   ],
+   "blind_reason": "Asks for configuration syntax for alternate registries or git sources; a procedure."
+  },
+  "pep0632-N2": {
+   "class": "P",
+   "reason": "Replacement modules relate to distutils by supersession, but the migration guidance is procedural. Blind P adopted over author E.",
+   "blind": "P",
+   "blind_predicates": [
+    "supersedes"
+   ],
+   "blind_reason": "Named replacement modules relate to distutils as supersession; the migration guidance is procedural and not expressible."
+  },
+  "calver-N1": {
+   "class": "U",
+   "reason": "The meanings of version parts are definitions, not relations. Author U adopted over blind P.",
+   "blind": "P",
+   "blind_predicates": [
+    "member_of"
+   ],
+   "blind_reason": "Version parts are members of the CalVer format; their meanings are definitions the vocabulary cannot state."
+  },
+  "rfc3986-N2": {
+   "class": "E",
+   "reason": "Characters belong to the named reserved and unreserved categories, which member_of states directly. Blind E adopted.",
+   "blind": "E",
+   "blind_predicates": [
+    "member_of"
+   ],
+   "blind_reason": "Characters are members of the named reserved and unreserved categories, fully stated by member_of relations."
+  },
+  "cargo-resolver-N2": {
+   "class": "P",
+   "reason": "Dependents depending on incompatible releases is a depends_on relation; the causal explanation and runtime failure are not. Blind P adopted.",
+   "blind": "P",
+   "blind_predicates": [
+    "depends_on"
+   ],
+   "blind_reason": "Dependents depend_on incompatible releases of one crate; the causal explanation and runtime failure are not relations."
+  },
+  "rfc1210-impl-specialization-N1": {
+   "class": "U",
+   "reason": "The coherence rationale and the change in impl selection are rules, not relations. Blind U adopted over author P.",
+   "blind": "U",
+   "blind_predicates": [
+    "none"
+   ],
+   "blind_reason": "Asks for coherence rationale and how specialization changes impl selection; a rule, not a relation."
+  },
+  "rfc3986-N1": {
+   "class": "P",
+   "reason": "Components are members of the generic URI, but the required order is a sequence the vocabulary cannot express. Kept P.",
+   "blind": "P",
+   "blind_predicates": [
+    "member_of"
+   ],
+   "blind_reason": "URI components are members of the generic URI; their required order is a sequence the vocabulary cannot express."
+  }
+ },
+ "final_class_by_need": {
+  "D1-N1": "U",
+  "D1-N2": "U",
+  "D2-N1": "U",
+  "D2-N2": "U",
+  "arxiv-2005.14165-N1": "U",
+  "arxiv-2005.14165-N2": "U",
+  "cargo-semver-compat-N1": "U",
+  "cargo-semver-compat-N2": "U",
+  "pep0621-N1": "U",
+  "pep0621-N2": "U",
+  "rfc1598-gats-N1": "P",
+  "rfc1598-gats-N2": "U",
+  "arxiv-2107.03374-N1": "U",
+  "arxiv-2107.03374-N2": "U",
+  "cargo-specifying-dependencies-N1": "U",
+  "cargo-specifying-dependencies-N2": "P",
+  "pep0632-N1": "U",
+  "pep0632-N2": "P",
+  "rfc2071-impl-trait-existential-N1": "U",
+  "rfc2071-impl-trait-existential-N2": "U",
+  "calver-N1": "U",
+  "calver-N2": "U",
+  "pep0518-N1": "U",
+  "pep0518-N2": "U",
+  "python-whatsnew311-N1": "U",
+  "python-whatsnew311-N2": "U",
+  "rfc3986-N1": "P",
+  "rfc3986-N2": "E",
+  "cargo-resolver-N1": "U",
+  "cargo-resolver-N2": "P",
+  "pep0594-N1": "U",
+  "pep0594-N2": "U",
+  "rfc1210-impl-specialization-N1": "U",
+  "rfc1210-impl-specialization-N2": "U",
+  "whatsnew312-deprecated-N1": "U",
+  "whatsnew312-deprecated-N2": "U"
+ },
+ "principle": "No predicate mapping was invented. A need stays U unless its answer is wholly relations of the closed vocabulary between named entities (E). Partial needs keep their unsupported element and are not discarded."
+}

@@ -1,0 +1,11 @@
+Pharos PH-04 Conservation of Identity Closeout Summary
+[note_type=checkpoint | author=antigravity | revision=2 | status=design_pending_review | authority=working_note | tags=pharos, ph04, conservation-of-identity, memory-ascent, qualification]
+
+## PH-04 · The Conservation of Identity (`pharos-ph04-conservation-of-identity-v01`) Closeout Summary
+
+- **Terminal Disposition:** `PHAROS_PH04_CONSERVATION_OF_IDENTITY_COMPLETE_SCOPED` (`authority_status: proposed`, `production_promoted: false`, `review: ai_only`)
+- **Kammi V3 Run Key:** `research:run:pharos-ph04-conservation-of-identity-v01:ph04-conservation-qual-20261207:a001`
+- **Anchor Note:** `note_2a1de740002d4d92`
+- **Custody & Isolation:** `PROTECTED_DIFF=0` across `rust/`, PH-03, and Memory Ascent `04e983a7fe989b36f9fc3117d77bfcbd68e9ce24` (`memory-ascent-bc1-03-numerical-successor-v02`). `#![forbid(unsafe_code)]` preserved; `PH04-SOURCE-MANIFEST-V01.sha256` (63 entries); `Cargo.lock` `f4ac671c2ccc3a1566e994fbe14e45bb076dc33b005edf6c446295b9babf25bb`.
+- **Verification:** `143/143` workspace tests passed, `cargo fmt --check` exit `0`, `cargo clippy --workspace --all-targets --offline -- -D warnings` exit `0`, 11-step native demo exit `0`, zero disagreements vs independent naive bidirectional oracle.
+- **Screen & Budget:** Cumulative timed screen `3.102 s` (`1.594 s` pass 1 + `1.508 s` pass 2) of `900.0 s` ceiling. `v3` exact `1 KiB` `9.600 us`, metadata mutation `4.000 us` (`automaton_reused: true`), `Bc1SourceProvider` forward `93.100 us`, interval resolution `66.700 us`, batched 8-ID reverse pass `3896.000 us` (`6.63x` vs `25.813 ms`), previously-empty source matched on alias add (`true`).

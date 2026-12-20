@@ -1,0 +1,402 @@
+{
+  "territory": "T2_scientific_literature",
+  "written_before": "any native GENESIS run on B1 roots",
+  "needs": [
+    {
+      "need_id": "arxiv-2310.11511-N1",
+      "root": "arxiv-2310.11511",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Does the model decide for itself when to retrieve, instead of retrieving every time?",
+      "evidence_quotes": [
+        "learn to use retrieval on-demand"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is retrieval triggered by the model's own judgment rather than always performed?",
+        "Can the language model choose whether to fetch documents for a given query?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2310.11511-N2",
+      "root": "arxiv-2310.11511",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What training set size was used in the ablation study?",
+      "evidence_quotes": [
+        "we use a training instance size of 50k"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "How many training examples did the ablation experiments use?",
+        "What was the instance count for the reduced-scale training variations?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2310.11511-N3",
+      "root": "arxiv-2310.11511",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Which retriever does the default setup use to fetch passages?",
+      "evidence_quotes": [
+        "By default, we use Contriever-MS MARCO to retrieve the top five documents"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What dense retrieval model is the default for pulling passages?",
+        "Which retrieval encoder is used out of the box in the experiments?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2310.11511-N4",
+      "root": "arxiv-2310.11511",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "How many hours of GPU compute were used to train the critic model?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "What was the total training time in GPU hours for the critic?",
+        "How long did the critic training run take on accelerators?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2401.04088-N1",
+      "root": "arxiv-2401.04088",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "How many experts process each token at a given layer?",
+      "evidence_quotes": [
+        "a router network selects two experts to process the current state"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Per layer, how many expert networks are activated for one token?",
+        "What is the number of experts chosen by the router for each position?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2401.04088-N2",
+      "root": "arxiv-2401.04088",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What context length was the model trained with?",
+      "evidence_quotes": [
+        "ixtral was trained with a context size of 32k tokens"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Up to what token window was the network trained?",
+        "What is the maximum sequence length used during training of this model?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2401.04088-N3",
+      "root": "arxiv-2401.04088",
+      "partition": "development",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Does the router choose experts once per sequence or once per token?",
+      "evidence_quotes": [
+        "At every layer, for every token, a router network chooses two"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is routing decided per token at each layer or fixed for the whole input?",
+        "At what granularity is the expert selection made?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2401.04088-N4",
+      "root": "arxiv-2401.04088",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What was the total training cost in US dollars?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How much money was spent on training this model?",
+        "What is the price tag of the pretraining run?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2309.00267-N1",
+      "root": "arxiv-2309.00267",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Does RLAIF match RLHF on the evaluated tasks?",
+      "evidence_quotes": [
+        "RLAIF achieves comparable performance to RLHF for the tasks of summarization"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is reinforcement learning from AI feedback roughly as good as the human feedback version?",
+        "Are AI-labelled preferences as effective as human-labelled ones in these experiments?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2309.00267-N2",
+      "root": "arxiv-2309.00267",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "How does direct RLAIF compare with canonical RLAIF?",
+      "evidence_quotes": [
+        "d-RLAIF matches or outperforms canonical RLAIF"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Does the variant without a reward model do at least as well as the standard pipeline?",
+        "Is direct-RLAIF no worse than canonical RLAIF?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2309.00267-N3",
+      "root": "arxiv-2309.00267",
+      "partition": "development",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Does direct RLAIF still train a separate reward model?",
+      "evidence_quotes": [
+        "circumvents reward model training by obtaining rewards directly from an off-the"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is a standalone reward network part of the d-RLAIF pipeline?",
+        "Does the direct variant skip building a reward model?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2309.00267-N4",
+      "root": "arxiv-2309.00267",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What is the human agreement rate on the harmlessness labels?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "What percentage of raters agreed on the harmless labels?",
+        "How consistent were the human annotators on harmlessness judgments?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2305.14314-N1",
+      "root": "arxiv-2305.14314",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Why is the 4-bit NormalFloat data type suited to normally distributed weights?",
+      "evidence_quotes": [
+        "a new data type that is information theoretically optimal for normally distributed weights"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What makes the NF4 format a good fit for Gaussian-like weight values?",
+        "Is the 4-bit normal float information-theoretically optimal for bell-shaped weight distributions?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2305.14314-N2",
+      "root": "arxiv-2305.14314",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What does double quantization reduce?",
+      "evidence_quotes": [
+        "reduce the average memory footprint by quantizing the quantization constants"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which memory overhead is cut by quantizing the scaling constants themselves?",
+        "What is the saving obtained from the second quantization step?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2305.14314-N3",
+      "root": "arxiv-2305.14314",
+      "partition": "audit",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "How much GPU memory does finetuning a 65B model need with this method?",
+      "evidence_quotes": [
+        "finetuning a 65B parameter model from"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What memory footprint is claimed for adapting a 65-billion-parameter network with the quantized approach?",
+        "How much accelerator memory does the 65B finetune require?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2305.14314-N4",
+      "root": "arxiv-2305.14314",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What was the total dollar cost of training Guanaco?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How much did it cost to produce the Guanaco model?",
+        "What is the monetary expense of the Guanaco training run?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2312.10997-N1",
+      "root": "arxiv-2312.10997",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Which paradigms does the survey use to classify RAG development?",
+      "evidence_quotes": [
+        "Naive RAG, the Advanced RAG, and the Modular RAG"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What three stages of retrieval-augmented generation does the review distinguish?",
+        "Into which categories is the progression of RAG systems divided?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2312.10997-N2",
+      "root": "arxiv-2312.10997",
+      "partition": "audit",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Why were Advanced and Modular RAG developed?",
+      "evidence_quotes": [
+        "is a response to these specific shortcomings in Naive RAG"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What motivated the later RAG paradigms beyond the naive design?",
+        "Which deficiencies of the basic pipeline led to the newer variants?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2312.10997-N3",
+      "root": "arxiv-2312.10997",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Does the survey describe query routing as a method?",
+      "evidence_quotes": [
+        "metadata-based methods for enhanced query routing"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is directing each query to a suitable retrieval path discussed in the review?",
+        "Does the survey cover routing queries using metadata?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2312.10997-N4",
+      "root": "arxiv-2312.10997",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What embedding dimension does the survey recommend?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "Which vector size is advised for the embeddings?",
+        "Does the review specify a preferred number of embedding coordinates?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2402.03300-N1",
+      "root": "arxiv-2402.03300",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Does DeepSeekMath solve competition math without external toolkits?",
+      "evidence_quotes": [
+        "without relying on external toolkits and voting techniques"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is the MATH benchmark result obtained without tool calls or majority voting?",
+        "Can the model reach its competition-math score unaided by calculators or voting?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2402.03300-N2",
+      "root": "arxiv-2402.03300",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "What corpus was used for the math pretraining?",
+      "evidence_quotes": [
+        "120B math-related tokens sourced from Common Crawl"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "How many math tokens were collected from web crawl data for pretraining?",
+        "Which web source supplied the mathematical training text?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2402.03300-N3",
+      "root": "arxiv-2402.03300",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "What does GRPO stand for?",
+      "evidence_quotes": [
+        "Second, we introduce Group Relative Policy Optimization (GRPO), a variant of Proximal Policy Optimization (PPO)"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Expand the acronym GRPO as used in the reinforcement learning section.",
+        "What is the full name behind the abbreviation used for the policy method?"
+      ]
+    },
+    {
+      "need_id": "arxiv-2402.03300-N4",
+      "root": "arxiv-2402.03300",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What was the total GPU-hour budget for the reinforcement learning stage?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How many accelerator hours were spent on the RL phase?",
+        "What compute time was allocated to the reinforcement learning training?"
+      ]
+    }
+  ]
+}

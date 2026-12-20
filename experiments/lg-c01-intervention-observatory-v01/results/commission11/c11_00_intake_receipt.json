@@ -1,0 +1,95 @@
+{
+  "attempt": "a048",
+  "track": "Commission-11 C11-00: Custody, Blade Repro & Pre-Registration",
+  "status": "PASS",
+  "all_nb_3_pinned": true,
+  "frozen_17_unchanged": true,
+  "a048_free": true,
+  "c10_independence_audit": {
+    "evaluated_file": "eval/run_c10_07_integration.py",
+    "dev_ablation_seed_base": 2107100,
+    "sealed_confirmation_reg_seed_base": 2107900,
+    "sealed_confirmation_ep_seed_base": 2107950,
+    "post_gate_fix_reran_separate_seed_2107950": true,
+    "retrospective_a046_receipt_modified": false,
+    "note": "Inspection of eval/run_c10_07_integration.py confirms Camp II kept separate dev (2107100) and confirmation (2107900/2107950) seed bases; however, because the archive_preserved gate bug was discovered and fixed inside run_c10_07_integration.py before its final re-run, Commission 11 enforces strictly disjoint blind/confirmation seed bases for all v3 tracks."
+  },
+  "blade_repro_stdout": [
+    "=== 1. Autonomous Rank Select (Directed 6-Ring, NO rank given) ===",
+    "  Weyl floor=0.00355 | cand_ranks=[1, 2, 3, 4, 5, 6] | selected k*=1 (true=6) | val_nll=0.6932",
+    "",
+    "=== 2. Doubling-Shell PARALLAX-2 (Zero Offline Enumeration, Shells 8 -> 16) ===",
+    "  far [2,3,15]     -> ADMITTED_WITHIN_SHELL | shell=16 | scope=(2, 3, 4, 6, 14, 15) | hold_nll=0.3206",
+    "  iid noise        -> NO_STRUCTURE_FOUND_WITHIN_SCOPE(H_max=16) | shell=16 | scope=() | hold_nll=0.6931",
+    "  beyond [2,3,29]  -> NO_STRUCTURE_FOUND_WITHIN_SCOPE(H_max=16) | shell=16 | scope=() | hold_nll=0.6931",
+    "",
+    "=== 3. Joint-Witness Retention (t0 with lags 2, 3, 15) ===",
+    "  Individual-point sampling (R=64): joint_hits=0/500 (theory ~ 0.000017)",
+    "  Aligned-bundle reservoir  (R=64): joint_hits=40/500 (exact pi_bundle=0.0650)"
+  ],
+  "blade_rank_collapse_diagnosis": {
+    "rank_1": {
+      "cone_valid": true,
+      "nll": 0.69319,
+      "first_violation": null
+    },
+    "rank_2": {
+      "cone_valid": true,
+      "nll": 0.69314,
+      "first_violation": null
+    },
+    "rank_3": {
+      "cone_valid": false,
+      "nll": null,
+      "first_violation": {
+        "step": 22,
+        "raw_p": [
+          -0.663064,
+          1.668407
+        ]
+      }
+    },
+    "rank_4": {
+      "cone_valid": false,
+      "nll": null,
+      "first_violation": {
+        "step": 6,
+        "raw_p": [
+          -0.040116,
+          1.037446
+        ]
+      }
+    },
+    "rank_5": {
+      "cone_valid": false,
+      "nll": null,
+      "first_violation": {
+        "step": 5,
+        "raw_p": [
+          1.023646,
+          -0.022439
+        ]
+      }
+    },
+    "rank_6": {
+      "cone_valid": false,
+      "nll": null,
+      "first_violation": {
+        "step": 100,
+        "raw_p": [
+          -0.076881,
+          1.077711
+        ]
+      }
+    }
+  },
+  "starting_reserve_hours": 1.714197,
+  "resources": {
+    "cpu_seconds": 0.2812,
+    "cpu_core_hours": 7.8e-05,
+    "cap_core_hours": 0.015,
+    "peak_rss_gib": 0.0383,
+    "host_avail_ram_gib": 9.6582
+  },
+  "qualification": "HOLD"
+}

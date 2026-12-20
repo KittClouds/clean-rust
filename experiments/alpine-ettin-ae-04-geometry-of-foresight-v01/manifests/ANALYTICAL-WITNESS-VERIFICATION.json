@@ -1,0 +1,433 @@
+{
+ "schema": "ae04.analytical_witnesses/1",
+ "status": "verification_run",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "tolerance": 1e-09,
+ "checks": [
+  {
+   "check": "A2 greedy target-risk accuracy",
+   "expected": "3/4",
+   "computed": "3/4",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A2 optimal adaptive accuracy (DP)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A2 optimal adaptive accuracy (enumerator)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A2 optimal fixed design (DP)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A2 optimal fixed design (enumerator)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A2 DP equals enumerator (optimal)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A2 DP equals enumerator (fixed)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 I(H;A) bits",
+   "expected": "1.0",
+   "computed": "1.0",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 I(H;B) = h2(3/8) bits",
+   "expected": "0.954434",
+   "computed": "0.954434",
+   "match": true,
+   "note": "closed form h2(3/8)=0.954434"
+  },
+  {
+   "check": "A3 greedy first action is A (strictly preferred)",
+   "expected": "A",
+   "computed": "A",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 greedy first-step scores: A strictly above B and C (1 bit vs 0.954434)",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 greedy total information bits",
+   "expected": "1.405639",
+   "computed": "1.405639",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 fixed B,C information bits",
+   "expected": "1.75",
+   "computed": "1.75",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 greedy information-gain MAP accuracy",
+   "expected": "3/8",
+   "computed": "3/8",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A3 fixed B,C MAP accuracy (enumerator)",
+   "expected": "1/2",
+   "computed": "1/2",
+   "match": true,
+   "note": "maximum over fixed sequences by enumeration"
+  },
+  {
+   "check": "A3 optimal adaptive MAP accuracy (DP equals enumerator)",
+   "expected": "1/2",
+   "computed": "1/2",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A4 greedy target-risk accuracy",
+   "expected": "3/4",
+   "computed": "3/4",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A4 optimal fixed design (DP)",
+   "expected": "3/4",
+   "computed": "3/4",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A4 optimal fixed design (enumerator)",
+   "expected": "3/4",
+   "computed": "3/4",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A4 optimal adaptive accuracy (DP)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A4 optimal adaptive accuracy (enumerator)",
+   "expected": "1",
+   "computed": "1",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A4 feedback gap (fixed minus adaptive is -0.25 in value; adaptive minus fixed = 0.25)",
+   "expected": "1/4",
+   "computed": "1/4",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A5 n=5 q=3 h* = ceil(log_q(n+1)) = 2",
+   "expected": "2",
+   "computed": "2",
+   "match": true,
+   "note": "position code separates all n+1 hypotheses"
+  },
+  {
+   "check": "A5 n=5 q=3 fixed position code separates all hypotheses",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A5 n=5 q=3 fewer than h* queries cannot separate (counting)",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A5 n=8 q=2 h* = ceil(log_q(n+1)) = 4",
+   "expected": "4",
+   "computed": "4",
+   "match": true,
+   "note": "position code separates all n+1 hypotheses"
+  },
+  {
+   "check": "A5 n=8 q=2 fixed position code separates all hypotheses",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A5 n=8 q=2 fewer than h* queries cannot separate (counting)",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A5 n=11 q=3 h* = ceil(log_q(n+1)) = 3",
+   "expected": "3",
+   "computed": "3",
+   "match": true,
+   "note": "position code separates all n+1 hypotheses"
+  },
+  {
+   "check": "A5 n=11 q=3 fixed position code separates all hypotheses",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A5 n=11 q=3 fewer than h* queries cannot separate (counting)",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A6 0.95^12 exact",
+   "expected": "2213314919066161/4096000000000000",
+   "computed": "2213314919066161/4096000000000000",
+   "match": true,
+   "note": "approx 0.54036"
+  },
+  {
+   "check": "A6 0.95^12 numeric",
+   "expected": "0.54036",
+   "computed": "0.54036",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A6 dependent joint lower bound (Bonferroni)",
+   "expected": "2/5",
+   "computed": "2/5",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A6 dependent joint upper bound (comonotone)",
+   "expected": "19/20",
+   "computed": "19/20",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A6 disjoint-error joint: all-correct probability attains lower bound",
+   "expected": "2/5",
+   "computed": "2/5",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "A6 disjoint-error joint: each marginal correctness 0.95",
+   "expected": "[Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20)]",
+   "computed": "[Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20), Fraction(19, 20)]",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "E2 one concordant observation posterior",
+   "expected": "9/10",
+   "computed": "9/10",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "E2 four independent concordant posterior 6561/6562",
+   "expected": "6561/6562",
+   "computed": "6561/6562",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "E2 four independent concordant posterior numeric",
+   "expected": "0.999848",
+   "computed": "0.999848",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "E2 four copies of one capture posterior (equal to one)",
+   "expected": "9/10",
+   "computed": "9/10",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "E2 four distinct captures with one shared latent error (equal to one)",
+   "expected": "9/10",
+   "computed": "9/10",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "F1 identical MAP confidence",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "F1 identical entropy",
+   "expected": "True",
+   "computed": "True",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "F1 profile-aware expected error",
+   "expected": "0",
+   "computed": "0",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "F1 profile-blind expected error (fixed coordinate 1)",
+   "expected": "1/8",
+   "computed": "1/8",
+   "match": true,
+   "note": ""
+  },
+  {
+   "check": "F1 profile-blind expected error (fixed coordinate 2, symmetric)",
+   "expected": "1/8",
+   "computed": "1/8",
+   "match": true,
+   "note": ""
+  }
+ ],
+ "all_match": true,
+ "n_checks": 47,
+ "n_mismatch": 0,
+ "results": {
+  "A2": {
+   "dp_optimal": "1",
+   "enum_optimal": "1",
+   "enum_policies": 28,
+   "fixed_dp_best": "1",
+   "enum_fixed_best": "1",
+   "enum_fixed_sequence": [
+    "B",
+    "C"
+   ],
+   "greedy_target_risk": "3/4",
+   "greedy_path": [
+    [
+     "A",
+     [
+      0.25,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "myopia_gap": "1/4"
+  },
+  "A3": {
+   "dp_optimal": "1/2",
+   "enum_optimal": "1/2",
+   "enum_policies": 28,
+   "fixed_dp_best": "1/2",
+   "enum_fixed_best": "1/2",
+   "enum_fixed_sequence": [
+    "B",
+    "C"
+   ],
+   "greedy_info_accuracy": "3/8",
+   "greedy_path": [
+    [
+     "A",
+     [
+      1.0,
+      0.954434002925,
+      0.954434002925
+     ]
+    ]
+   ],
+   "I_A_bits": 1.0,
+   "I_B_bits": 0.9544340029249652,
+   "I_C_bits": 0.9544340029249652,
+   "h2_3_8": 0.954434002924965,
+   "greedy_total_info_bits": 1.4056390622295665,
+   "fixed_BC_info_bits": 1.75,
+   "myopia_gap_accuracy": "1/8"
+  },
+  "A4": {
+   "dp_optimal": "1",
+   "enum_optimal": "1",
+   "enum_policies": 28,
+   "fixed_dp_best": "3/4",
+   "enum_fixed_best": "3/4",
+   "enum_fixed_sequence": [
+    "A"
+   ],
+   "greedy_target_risk": "3/4",
+   "greedy_path": [
+    [
+     "A",
+     [
+      0.25,
+      0.25,
+      0.0
+     ]
+    ]
+   ],
+   "feedback_gap": "1/4"
+  },
+  "A5": {
+   "rule": "h*=ceil(log_q(n+1)); worst-case count bound; not an expected-cost claim"
+  },
+  "A6": {
+   "lower": "2/5",
+   "upper": "19/20",
+   "independent": "2213314919066161/4096000000000000"
+  },
+  "E2": {
+   "one": "9/10",
+   "four_independent": "6561/6562"
+  },
+  "F1": {
+   "aware": "0",
+   "blind": "1/8"
+  }
+ }
+}

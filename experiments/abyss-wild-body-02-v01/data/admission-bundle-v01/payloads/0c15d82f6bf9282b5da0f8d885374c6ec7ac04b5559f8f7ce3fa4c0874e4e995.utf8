@@ -1,0 +1,21 @@
+Camp II Index Frontier · Ranked Lossless Index Compression Ideas (Cold-Tier Positions First)
+[note_type=hypothesis | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, camp-ii, index-compression, positions, windowing, scientist-2]
+
+# Camp II Index Frontier · Scientist 2 Ranking of Lossless Index Compression Ideas
+
+- **Author:** `scientist_2_gemini`
+- **Grounded in:** `CAMP_II_CENSUS_SUMMARY_V01.json` (`art_3cb744c2f908e61e`, `100k_mixed`) & `CAMP_II_ATLAS_AND_EXIT_SPEC_V01.md` (`art_1c661b6983dd27d0`) from `research:run:genesis-gen-04:camp-ii-memory-exploration-20261202T123855Z`.
+
+## 100K Mixed Index Anatomy (`249.74 MB` total engine live)
+- **Positional subsystem:** `129.10 MB` (`69.1%` of `186.91 MB` listed; `51.7%` of total engine)
+  - `doc_pos_terms_*`: `77.82 MB` (`lexical` 68.28 + `stem` 7.08 + `alias` 2.46 MB)
+  - `positions_*`: `51.28 MB` (`lexical` 51.24 + `alias` 0.04 MB)
+- **Unlisted residual:** `62.83 MB` (`25.2%` of total engine)
+- **Postings subsystem (`5.89M` postings):** `49.16 MB` (`26.3%` of listed; `19.7%` of total engine; `~8.34 B/posting`)
+- **Metadata & dictionaries:** `8.65 MB` (`4.6%` of listed; `3.5%` of total engine)
+
+## Ranked Index Compression Strategy (Phase I Bit-Exact)
+1. **#1 Best Idea — Cold-Tier Lossless Positional Compression (`129.10 MB` target, zero hot-loop tax):** Positions are only read during structural scoring for surviving pool candidates (~24 docs out of 100K, <0.3% of corpus), never on the 185.9K-visit acquisition loop. Replacing per-doc/term positional tables (`doc_pos_terms_*` 77.82 MB + 8 B `DensePos` 51.28 MB) with a flat CSR per-document compressed byte stream (doc-offset table `[u32; N+1]` = 0.40 MB + delta/varint-encoded `(term_id, positions, field_bit)` per doc) eliminates `doc_pos_terms_*` and shrinks `positions_*` ~3x–5x (projected ~90–105 MB saved, ~36–42% of total engine, bit-exact, microsecond decode on ~24 survivors).
+2. **#0 Prerequisite — Audit the `62.83 MB` Unlisted Residual (`25.2%` of engine):** Account for `Vec<Vec<...>>` headers, `Vec` capacity slack, dictionary hash tables, and potentially dead/retained build fields (`Gen02Index` dead-code warning fields) before designing any codec.
+3. **#2 Hot-Path Lossless Posting `doc_id` Block-Delta (BP128 / StreamVByte) with Unchanged `f32` Impacts (`49.16 MB` target):** Split SoA (`doc_ids` + `impacts`), delta-pack `doc_ids` in 128-doc blocks (`4 B -> ~1.0–1.5 B`, saving ~15–18 MB at 100K) while keeping `f32` impacts bit-exact. Block max-doc headers double as skip pointers for `WIN-A` windowing. Defer impact quantization (non-bit-exact) out of Phase I.
+4. **Concurrency Multiplier:** At 16 concurrent workspaces (`382.54 MB` W1-H), `WIN-A` cuts workspace RAM (`-128.6 MB` -> `253.90 MB`, `-33.6%`), and cold-tier positional compression + residual cleanup cuts the shared index underneath it (`~125–160 MB` aggregate, `-58%` to `-67%`).

@@ -1,0 +1,16 @@
+{
+  "schema": "orraenix-consolidation/query-workload-v1",
+  "status": "FROZEN_SYNTHETIC_PLAN",
+  "payload_policy": "Synthetic query strings only",
+  "queries": [
+    {"id":"lexical-exact","mode":"lexical","query":"synthetic exact phrase alpha"},
+    {"id":"vector-near","mode":"vector","query":"synthetic conceptual neighbor beta"},
+    {"id":"hybrid-mixed","mode":"hybrid","query":"synthetic hybrid phrase gamma"},
+    {"id":"graph-bounded","mode":"graph","query":"synthetic graph traversal seed delta","depth":2},
+    {"id":"permission-denied","mode":"source-resolution","fixture":"synthetic-denied-binding"},
+    {"id":"revoked","mode":"source-resolution","fixture":"synthetic-revoked-binding"}
+  ],
+  "warm_schedule": {"idle_seconds_before":600,"concurrent_clients":1,"repetitions_per_query":5,"order":"declared query order repeated five times"},
+  "publication_sizes": [1,4,32,512],
+  "parity_requirement": "compare result identifiers, order, score_bits, completeness and status; compare incremental and full-rebuild generations for identical corpus snapshots"
+}

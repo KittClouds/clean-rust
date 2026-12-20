@@ -1,0 +1,57 @@
+{
+  "receipt_id": "KAMMI_V3_READER_SYNTHETIC_BOUNDARY_2026-11-25_V01",
+  "contract": "KAMMI_V3_RESEARCH_READER_GATEWAY_V01",
+  "status": "SYNTHETIC_BOUNDARY_SELF_TEST_PASS",
+  "observed_date": "2026-11-25",
+  "review_class": "author_run_synthetic_tests_independent_adversarial_review_pending",
+  "scope": "Hostile synthetic inputs and fake V3/V1 backends only; no production services or credentials.",
+  "test_command": "cargo test --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml --target-dir D:/cargo-targets/kammi-v3-reader-gateway",
+  "test_results": {
+    "library_unit_tests_passed": 23,
+    "library_unit_tests_failed": 0,
+    "hostile_boundary_tests_passed": 14,
+    "hostile_boundary_tests_failed": 0,
+    "total_tests_passed": 37,
+    "total_tests_failed": 0,
+    "clippy_warnings_with_D_warnings": 0
+  },
+  "verified_cases": [
+    "Modern MCP unsupported versions, incomplete headers, and body/header mismatch are rejected before backend dispatch; requests cannot downgrade to legacy dispatch.",
+    "Unauthenticated and malformed requests do not reach the backend; oversized request bodies are rejected.",
+    "Search, state, and graph responses are locally capped, restricted to the research namespace, and projected through an explicit field allowlist.",
+    "Graph traversal does not expand non-research nodes and remains within fixed depth, node, and expansion budgets.",
+    "A fake backend cannot substitute a different requested node identity or forge registered artifact bytes, digest, or artifact identity.",
+    "Unapproved V1 vault IDs are refused before socket access; exact-vault fake V1 reads verify actor route, separate downstream credential, artifact ID, and content hash.",
+    "Fake V3 HTTP integration verifies the fixed graph-search operation, research namespace binding, downstream token separation, result cap, and custody-namespace filtering.",
+    "Malformed, ambiguous, unsupported, oversized, truncated, or trailing-byte HTTP response framing is refused.",
+    "Binary, NUL-containing, invalid UTF-8, and oversized artifact payloads are refused; returned text is explicitly marked untrusted source material.",
+    "Audit tests verify entry-chain integrity and that request query text and bearer credentials are omitted."
+  ],
+  "corrected_defects": [
+    "Modern-protocol markers previously could fall through to legacy dispatch when negotiation was unsupported or incomplete.",
+    "A backend ignoring requested limits could previously over-return research nodes beyond the public result cap.",
+    "ReaderService previously relied on LocalKammiBackend alone to validate returned artifact bytes and identity.",
+    "Loopback HTTP parsing now rejects ambiguous transfer framing and trailing bytes after chunk termination."
+  ],
+  "source_bindings": {
+    "Cargo.toml": "sha256:58f7afc6a8d23da11bdcf6158c39c90e0e6ca083b935afd7cdf0ef6db754091b",
+    "Cargo.lock": "sha256:ba1aa6b8c808113162c168f1cc29c98f95cf162347237c12b76d057bc3cb774e",
+    "src/backend.rs": "sha256:265b54a6255e7283e474893747d47263ca0fc3e581283c0fadb5afc234348f4f",
+    "src/http.rs": "sha256:1abf26aab890f42cf9c54db5a848ece17c8ad6f16264ed3eabdc7dcdbd2765ab",
+    "src/reader.rs": "sha256:cc4a26a8df23e07e2c576e7b3e534a71864a4b72a5d754d2e5e0ee0a42f53277",
+    "src/server.rs": "sha256:4719bdabced8960b0cc1c4fb571a0453bb94dbc6889cebe659ad3ae3a7df1efd",
+    "tests/hostile_boundary.rs": "sha256:3fb710fbd0767dc6dfec857eead7d8ad2a2805a95a12622892e42e9614cf6d3c"
+  },
+  "boundaries_not_established": [
+    "No independent security reviewer has reviewed the source or receipt.",
+    "No live V3 or V1 daemon, production credential, protected panel, or research vault was contacted.",
+    "Windows service identity, effective ACLs, process/network restrictions, and dedicated gateway deployment remain unqualified.",
+    "Tunnel, ChatGPT, Gemini, provider-specific authentication, and external data governance remain unqualified.",
+    "The audit chain has no external head anchor; whole-file replacement or truncation cannot be detected from the local chain alone.",
+    "The tests do not establish production latency, deployment concurrency limits, or provider-side handling of returned source text."
+  ],
+  "frozen_systems_modified": false,
+  "live_credentials_used": false,
+  "live_daemon_contacted": false,
+  "protected_material_opened": false
+}

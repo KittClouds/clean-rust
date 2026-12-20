@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "thist-tr01"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "THIST TR01 greenfield II: historical reconstruction (R00) and independent structural geometry (R01). Research only; no production authority."
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+# Read-only path dependencies on frozen predecessor crates (never modified by this campaign).
+phoenix-hyperbolic = { path = "../../../rust-native/phoenix/crates/phoenix-hyperbolic" }
+phoenix-memory-embeddings = { path = "../../../phoenix-native/crates/phoenix-memory-embeddings" }
+
+[profile.release]
+opt-level = 3
+codegen-units = 1

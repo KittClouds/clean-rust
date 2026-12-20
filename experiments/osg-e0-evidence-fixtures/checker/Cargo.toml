@@ -1,0 +1,17 @@
+# Standalone checker for OSG-E0 evidence-invariance and contradiction fixtures.
+# It is its own workspace on purpose, so it does not join the bonsai-05-osg workspace.
+[package]
+name = "osg_e0_evidence_checker"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Runs OSG-E0 evidence fixtures against the real osg_engine crate and writes a per-fixture receipt."
+
+[workspace]
+
+[dependencies]
+# The engine under test, used in place (not copied).
+osg_engine = { path = "../../bonsai-05-osg/crates/osg_engine" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+blake3 = "1.8"

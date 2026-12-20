@@ -1,0 +1,15 @@
+GEN-00 Tier 1 Baseline Atlas Closeout (Tier 2 G-F Pending Adjudication)
+[note_type=checkpoint | author=antigravity | revision=1 | status=open | authority=working_note | tags=genesis-gen, gen-00, tier-1-complete, tier2-pending, baseline-atlas]
+
+# GEN-00 Tier 1 Baseline Atlas Closeout (Non-Promoted)
+
+**Status:** `GEN_00_TIER1_PROCEDURAL_COMPLETE__TIER2_GF_PENDING_BLINDED_HUMAN_ADJUDICATION`  
+**V3 Container:** `research:genesis-gen-00-tier1-atlas-v01` (derived from `research:genesis-gen-00-design-commission`)  
+**Substrates Tested:** Canonical frozen QPS V2.01 (`4daf48d04c`), `QPS_LEXICAL_POOL_ONLY`, `BM25F_FULL`, `BM25_SINGLE_FIELD`.
+
+## Headline Findings (49 Tier-1 Families, 392 Queries)
+- **Independent Verification:** `0.0` max abs diff between `QPS_LEXICAL_POOL_ONLY` and `BM25F_FULL` across `40,263` hits; byte-exact deterministic BLAKE3 across all 3 packets (`ORDINARY_DEV`, `TRANSFER_DEV`, `DIAGNOSTIC_G_E`); funnel conservation exact.
+- **Funnel (Depth 24, n=392):** QPS V2.01: `310` Complete, `34` `A4EvidenceBudgetInfeasible` (`token_budget=1500` ceiling), `24` `P1LexicalObservabilityCeiling` (`24/24` zero-overlap controls), `24` `P3AcquisitionOrCandidateRecallFailure`.
+- **Where QPS V2.01 Positional Modeling Helps:** Significant advantage over `BM25F_FULL` on `G2` (`nDCG@10=0.9182` vs `0.8567`, diff `+0.0615`, `p_holm=0.0204`) and `100%` (`32/32`) both-way top-1 minimal-pair sensitivity vs `37.5%` (`12/32`) for all unordered lexical arms (`0.0` vs `0.625` scorer collision), empirically confirming `BagCollision != FullRepCollision`. On `G5` noisy decoy flooding: `0.8459` vs `0.7079` (`p_holm=0.99`, underpowered at `8` fams).
+- **Structural Ceilings Exposed:** `G3` compound+temporal+multi-passage (`nDCG@10=0.1679`, `Comp@B=0.4000`, `Rec@24=0.6875`), `G6` stale revision blindness (`1.000` stale pack rate), and `G1` zero-overlap (`0.6196` nDCG@10).
+- **Pending / Excluded:** Tier 2 (`G-F`, 60 natural queries) remains `PENDING_BLINDED_HUMAN_ADJUDICATION` (`results/tier2_gf_adjudication_template_v01.json`); zero `OPT-DEV` or `OPT-GEN` flights executed pending Owner review.

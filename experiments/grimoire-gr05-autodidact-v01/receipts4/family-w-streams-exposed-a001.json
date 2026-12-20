@@ -1,0 +1,95 @@
+{
+ "seed": 30963,
+ "repeats": 100,
+ "tier1_non_P_laws": {
+  "Y=!x,Z=!x,W=!x": {
+   "['(a|(!b&(!c|(a&d)))) -> (a|!(b|c))']": 4,
+   "['(a&(!b|(!c&(a|d)))) -> (a&!(b&c))']": 3
+  },
+  "Y=!x,Z=!x,W=x": {
+   "['(a|(!b&(!c|(a&d)))) -> (a|!(b|c))']": 3,
+   "['(a&(!b|(!c&(a|d)))) -> (a&!(b&c))']": 4
+  },
+  "Y=!x,Z=!x,W=x&y": {
+   "['(a|(!b&(!c|(a&d)))) -> (a|!(b|c))']": 4,
+   "['(a&(!b|(!c&(a|d)))) -> (a&!(b&c))']": 4
+  },
+  "Y=!x,Z=x|y,W=!x": {
+   "['(a&(b|((a|c)&(d|e)))) -> (a&(d|(b|e)))']": 4,
+   "['(a|(b&((a&c)|(d&e)))) -> (a|(d&(b&e)))']": 3
+  },
+  "Y=!x,Z=x|y,W=x": {
+   "['(a|(b&((a&c)|(d&e)))) -> (a|(d&(b&e)))']": 3,
+   "['(a&(b|((a|c)&(d|e)))) -> (a&(d|(b|e)))']": 4
+  },
+  "Y=!x,Z=x|y,W=x&y": {
+   "['(a&(b|((a|c)&(d|e)))) -> (a&(d|(b|e)))']": 4,
+   "['(a|(b&((a&c)|(d&e)))) -> (a|(d&(b&e)))']": 4
+  },
+  "Y=x&y,Z=x|y,W=!x": {
+   "[]": 7
+  },
+  "Y=x&y,Z=x|y,W=x": {
+   "[]": 7
+  },
+  "Y=x&y,Z=x|y,W=x&y": {
+   "[]": 8
+  }
+ },
+ "tier2_law_by_D_filler": {
+  "D=x&!y": {
+   "D*": 22
+  },
+  "D=x": {
+   "D*": 26
+  },
+  "D=x|y": {
+   "variant": 25
+  },
+  "D=x&y": {
+   "D*": 24
+  }
+ },
+ "law_worth": {
+  "(!(a|b)|(!a&(c|(d&(e&!b))))) -> !(a|(b&!c))": {
+   "lhs": 16,
+   "rhs": 7,
+   "identity": true,
+   "instance_of_D*": true,
+   "saves_T_test_or_dual": 0,
+   "saves_T_test_with_K=u|v_or_dual": 13
+  },
+  "(!(a&b)&(!a|(c&(d|(e|!b))))) -> !(a&(b|!c))": {
+   "lhs": 16,
+   "rhs": 7,
+   "identity": true,
+   "instance_of_D*": true,
+   "saves_T_test_or_dual": 0,
+   "saves_T_test_with_K=u|v_or_dual": 13
+  }
+ },
+ "stream_1": {
+  "P*": 71,
+  "D*": 76,
+  "T_test solved": 76
+ },
+ "stream_2": {
+  "P*": 87,
+  "D*": 94,
+  "T_test solved": 94
+ },
+ "stream_3": {
+  "P*": 98,
+  "D*": 100,
+  "T_test solved": 100
+ },
+ "stream_5": {
+  "P*": 98,
+  "D*": 100,
+  "T_test solved": 100
+ },
+ "cross_dual": {
+  "P* alone saves on P*dual": 0,
+  "D* alone saves on dual T_test": 0
+ }
+}

@@ -1,0 +1,11 @@
+FPI-00 Stage 0B.2B-II-S Functional Separation Closeout (Decisions A+D, HOLD)
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, 0b2b-iis, functional-separation, decision-a, decision-d, hold]
+
+Completed Stage 0B.2B-II-S (FPI-00-0B2BII-SEPARATION-V01, 0 fits, 19.22/300.0 CPU-s, min_avail_ram=8,599.54 MiB across 23 0.25s periodic/boundary checks, compliant=True, HOLD).
+
+Headline finding — Decisions A + D:
+- Clean P-only (S001: h=0, M_payload=0, M_meta=-1.0, only P_ctx0 1,024 B retained) preserves 96-107.5% of native acquisition utility across BOTH K_M11 seeds and ALL THREE populations (Pop_K 108: 0.6238/0.5625 vs Native 0.6343/0.5515; Pop_G 79: 0.5791/0.5601; strict Pop_G_Novel 18: 0.6146/0.6042, cluster +28.35/+24.11 pp over Empty, 7/7=1.0000 on native exact subsets). Self-reattachment and clean replay parity = 0.0.
+- Complete 2x2x2 ABI verified (S101==S111, S010==S000 bitwise 0.0); h-only (0.302-0.359) and norm/spectrum Sham_P (0.316-0.358) stay at chance; h*P interaction overlaps zero.
+- R-Soft (60 B) reproduces S111/S001 to 0.0 with 0 neural weights; R-Hard (5 B) explodes CLL (10.15-12.39).
+- Crucial upstream variance signal: both seeds get 7/18 exact G-Novel recoveries, yet the sets are 100% disjoint (0/14 overlap, Jaccard=0.0).
+- Reconciled '384 state' = h(64)+M_payload(64)+P_ctx0(256) omitting M_meta(32, init -1.0) & P_ctx1(256).

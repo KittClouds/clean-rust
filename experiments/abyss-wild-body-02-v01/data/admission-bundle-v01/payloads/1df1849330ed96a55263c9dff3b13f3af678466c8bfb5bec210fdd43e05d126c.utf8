@@ -1,0 +1,11 @@
+FPI-00 Stage 0B.2B-I-P Finding: INSUFFICIENT_ACQUISITION_EVIDENCE & Spectral Rank-1 Collapse in P
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, stage-0b2b-ip, negative-result, rank-collapse, hold]
+
+Executed FPI-00 Stage 0B.2B-I-P (FPI-00-0B2BI-PILOT-V01, BOUNDED_ACQUISITION_TRAIN_TUNE_ONLY) on E2-OP GF(3)^4->GF(3) across W64 P0_MatchedFixedP_W64 vs P1_PlasticCTM_FastP_T4_W64 (seeds 20261204, 20261205, 8 common epochs).
+
+Verified outcomes:
+- Gates 00-04 PASS: Parent constants preserved (eta_0=0.35), 100% GF(3) Bayesian reference parity (17,280/17,280 TRAIN, 3,840/3,840 TUNE), FD rel_err <= 5.21e-6, zero-P query mutation verified. Cumulative CPU 645.717 / 2,400.0 s (incl. dev failures). DEV_CONFIRM_0B2B remained strictly unmaterialized (54 rules sealed).
+- Disposition: INSUFFICIENT_ACQUISITION_EVIDENCE (Qualification: HOLD). Neither P0 nor P1 acquired OOD rule inference on DEV_TUNE_0B2B (P0 best-ep acc 0.32891, P1 0.31745/0.32292 vs uniform 0.33125). P1 reduced TRAIN loss faster (1.101->1.078) while monotonically overfitting TUNE (NLL 1.1056->1.1402 and 1.1017->1.1430). Rank-5 acquisition gains over label-withheld A2 were <= 0.
+- Causal P (CI-A/B/C): P causally perturbs query distributions (q0 TV 0.0059-0.0150) without query mutation (contraction err <= 7.2e-7), yet zeroing P post-support slightly improved s20261204 CLL (-0.00434 nat) and gave +0.00074 nat on s20261205 (< 0.02 screen).
+- Mechanistic anatomy finding: 82.0-94.9% of P singular energy collapsed into 1 axis (eff_rank_2=1.24-1.69 out of 16; cos_align decaying to <=0.058 at k=32), incompatible with retaining a 5-parameter GF(3)^4 affine rule under 240 optimizer steps.
+- Also verified historical Stage 0B.2B-I V3 duplicate run keys (...051920z vs ...051947z) correspond to one physical 9.9063s run.

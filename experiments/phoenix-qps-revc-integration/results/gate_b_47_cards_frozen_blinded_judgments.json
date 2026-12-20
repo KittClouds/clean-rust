@@ -1,0 +1,1238 @@
+{
+  "schema": "phoenix_qps_revc_gate_b_frozen_blinded_judgments_v1",
+  "frozen_source_packet_sha256": "6533d8e590e6ac2abd7333868bf64adb716a2f9cf55ba2085470151e618276aa",
+  "blinded_review_sheet_path": "results/gate_b_47_cards_blinded_review_sheet.json",
+  "independent_reviewer_conversations": [
+    "fb17cf4c-2823-40a2-8547-88d67e6daf01 (Independent Blinded Reviewer 1: blind-card-001..blind-card-024)",
+    "bd045df6-81a2-474e-8050-b514b1ee82b2 (Independent Blinded Reviewer 2: blind-card-025..blind-card-047)"
+  ],
+  "frozen_before_unblinding": true,
+  "cards_count": 47,
+  "judgments": [
+    {
+      "card_id": "blind-card-001",
+      "query_id": "phx-q-031",
+      "query_category": "natural_language",
+      "query_text": "how do workers recover when arena allocation runs out of memory",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language mechanism query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks between Arm A and Arm B in top-100 are non-relevant fiction chapters, unrelated experiment reports, or Temporal R-GCN evaluation throughput summaries that do not discuss worker OOM recovery from arena allocation."
+    },
+    {
+      "card_id": "blind-card-002",
+      "query_id": "phx-q-036",
+      "query_category": "natural_language",
+      "query_text": "how does adjacent context expansion reattach detached qualifications",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language mechanism query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks across top-20 and top-100 are Grade 0 (fiction chapters, unrelated Drosophila/FAS/Witness experiments, or chunk 2033 which is a self-referential benchmark query list in it3_revc_ablation.rs)."
+    },
+    {
+      "card_id": "blind-card-003",
+      "query_id": "phx-q-038",
+      "query_category": "natural_language",
+      "query_text": "which background tasks shut down during workspace session teardown",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2284,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements PhoenixShell::on_app_quit teardown in phoenix-native/apps/phoenix-shell-proof/src/shell.rs, saving shell state/Kammi history and spawning background tasks to shut down reader and graph instances."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "Top-10 and top-20 are identical; at top-100, Arm A ranks the relevant Phoenix shell shutdown implementation (chunk 2284) slightly higher at rank 57 vs rank 60 in Arm B."
+    },
+    {
+      "card_id": "blind-card-004",
+      "query_id": "phx-q-039",
+      "query_category": "natural_language",
+      "query_text": "how does coordinator roll back failed staging promotion cleanly",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language mechanism query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "The only three differing chunks (ranks 16-18) are a fiction chapter (chunk 433), a self-referential benchmark query list in it3_revc_ablation.rs (chunk 2033), and a crate directory listing in CLEANROOM_BACKEND_PLAN.md (chunk 2516) that does not explain staging promotion rollback."
+    },
+    {
+      "card_id": "blind-card-005",
+      "query_id": "phx-q-041",
+      "query_category": "natural_language",
+      "query_text": "when did encoder training loop blow up on long sequence batches",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks in top-100 are fiction chapters or unrelated WD50K/FLY-REACH-03 documents (chunks 621 and 1866) that do not discuss encoder training instability on long sequence batches."
+    },
+    {
+      "card_id": "blind-card-006",
+      "query_id": "phx-q-043",
+      "query_category": "natural_language",
+      "query_text": "why did worker thread give up waiting for memory lock permit",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks in top-100 are fiction chapters, synthetic unit-test fixture strings in rev_c/src/lib.rs (chunk 2036), or kammi-projector journal sequence catch-up loops (chunks 2771 and 2880) unrelated to memory lock permits."
+    },
+    {
+      "card_id": "blind-card-007",
+      "query_id": "phx-q-046",
+      "query_category": "natural_language",
+      "query_text": "how does lexical engine spin up concurrent reader scratch buffers",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2202,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements concurrent QPS reader qualification in phoenix-native/apps/phoenix-memory-lock/src/qps_qualification/concurrency.rs using worker threads and phoenix_lexical_qps::SearchScratch."
+        },
+        {
+          "chunk_id": 2559,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents the qps-concurrent-workload benchmark in phoenix-native/memory-lock/README.md with sharded bounded queues and worker-local SearchScratch buffers across 1..16 workers."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "Top-10 and top-20 are identical; in top-100, Arm A ranks chunk 2559 (memory-lock/README.md documenting worker-local scratch in qps-concurrent-workload) substantially higher at rank 36 vs rank 63 in Arm B, while chunk 2202 differs by only two positions (59 vs 57)."
+    },
+    {
+      "card_id": "blind-card-008",
+      "query_id": "phx-q-048",
+      "query_category": "natural_language",
+      "query_text": "how does stem inflection bucket matching recover plural noun queries",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2009,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents Iteration 2 alternate-query generation arms (including A4 stem/inflection bucket expansion) over QPS V2.01 in ITERATION_2_ALTERNATE_QUERY_REPORT.md."
+        },
+        {
+          "chunk_id": 2026,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Calls qps_alt_eval::build_inflection_buckets(&df_filt) to populate DatasetLexicon.stems in it3_dev_bench.rs."
+        },
+        {
+          "chunk_id": 2028,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Constructs stem inflection buckets via qps_alt_eval::build_inflection_buckets(&df) for DatasetLexicon in it3_safety_eval.rs."
+        },
+        {
+          "chunk_id": 2032,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Imports and uses build_inflection_buckets from qps_alt_eval in the RevC ablation suite (it3_revc_ablation.rs [0-32743])."
+        },
+        {
+          "chunk_id": 2185,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Analyzes literal QPS misses and heuristic_stem_overlap recovery in phoenix-native/apps/phoenix-memory-lock/src/bin/qps_miss_taxonomy.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks in top-10 and top-20 are non-relevant Grade 0 chunks (resulting in Ties at @10 and @20); in top-100, Arm B uniquely retrieves two additional Grade 1 chunks (chunk 2185 at rank 71 and chunk 2028 at rank 90)."
+    },
+    {
+      "card_id": "blind-card-009",
+      "query_id": "phx-q-049",
+      "query_category": "natural_language",
+      "query_text": "what causes monolithic source files to occupy multiple top results",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks in top-100 are fiction chapters, unrelated experiments, or general audit notes that do not discuss why chunked monolithic source files occupy multiple top search results."
+    },
+    {
+      "card_id": "blind-card-010",
+      "query_id": "phx-q-050",
+      "query_category": "natural_language",
+      "query_text": "how does presentation grouping collapse duplicate source chunks",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All differing chunks in top-100 are fiction chapters, unrelated experiments, raw legacy console logs (docs/tree logs.md), or training split provenance types (ledger_v3.rs) that do not explain presentation grouping of duplicate source chunks."
+    },
+    {
+      "card_id": "blind-card-011",
+      "query_id": "phx-q-051",
+      "query_category": "natural_language",
+      "query_text": "inspect narrative timeline and chapter transitions in docs",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "All six differing chunks in top-100 (ranks 96-100) are Grade 0 (five raw fiction novel excerpts matching the word 'timeline' in character dialogue and one synthetic benchmark generator in phoenix-wild-01)."
+    },
+    {
+      "card_id": "blind-card-012",
+      "query_id": "phx-q-052",
+      "query_category": "natural_language",
+      "query_text": "compare run transcripts and checkpoint summaries across experiments",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 625,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Summarizes and compares cross-lab research state checkpoints and run history pointers across FAS, JEV, and R&D-C in docs/day-06-research-state-2026-09-25.md."
+        },
+        {
+          "chunk_id": 627,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Provides the Day 7 cross-lab research checkpoint summary comparing state transitions and run receipts against Day 6 in docs/day-07-research-state-2026-09-26.md."
+        },
+        {
+          "chunk_id": 686,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Compares experiment checkpoint reports and handoff summaries across R&D-C, JEV, and Lexi workstreams in docs/horizon-1-reviewer-handoff-20261112.md."
+        },
+        {
+          "chunk_id": 1254,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Summarizes experiment checkpoints, run records, and status snapshots across six research workstreams in docs/six-workstream-onboarding.md."
+        },
+        {
+          "chunk_id": 2090,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Reconstructs and compares session run transcripts (transcript_full.jsonl) and background task logs across WILD-02 runs in WILD02-EXECUTION-TIMELINE.md."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "Top-10 and top-20 are identical; in top-100, Arm B ranks all five cross-experiment checkpoint and transcript summary documents (chunks 625, 686, 1254, 627, and 2090) 1 to 6 positions higher than Arm A."
+    },
+    {
+      "card_id": "blind-card-013",
+      "query_id": "phx-q-054",
+      "query_category": "natural_language",
+      "query_text": "how does scene compiler publish immutable archive bundles",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2129,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Uses PhoenixSceneArchiveV1 and ScenePublicationStore in phoenix-legacy-bridge/src/materialized.rs to publish materialized scene archive bundles."
+        },
+        {
+          "chunk_id": 2244,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Verifies published PhoenixSceneArchiveV1 format version, page count, archive hash, and product-index binding in phoenix-shell-proof/src/proof.rs."
+        },
+        {
+          "chunk_id": 2459,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Tests compile_graph_generation_v2 and ScenePublicationStore archive bundle publication in phoenix-scene-compiler/src/v2_tests.rs."
+        },
+        {
+          "chunk_id": 2460,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements deterministic visual contract receipts for NativeScenePublication archive pages in phoenix-scene-compiler/src/visual_v3.rs."
+        },
+        {
+          "chunk_id": 2463,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Defines the versioned scene authority and NATIVE_SCENE_COMPILER_V2_CONTRACT over PhoenixSceneArchiveV1 in phoenix-scene-contract/src/lib.rs."
+        },
+        {
+          "chunk_id": 2475,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements ScenePublicationStore in phoenix-scene-publisher/src/store.rs, building PhoenixSceneArchiveV1 bundles and atomically publishing immutable scene archives and product indexes."
+        },
+        {
+          "chunk_id": 2476,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Tests ScenePublicationStore creation and immutable archive publication in phoenix-scene-publisher/src/tests.rs."
+        },
+        {
+          "chunk_id": 2517,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents the frozen PhoenixGraphGenerationV2 contract and borrowed scene compiler reader boundary in CLEANROOM_CONTRACT_V2.md."
+        },
+        {
+          "chunk_id": 2522,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents immutable generation publication, manifest recovery, and resident scene authority verification in CLEANROOM_CUT9_RELEASE_LOCK_2026-07-29.md."
+        }
+      ],
+      "blinded_preference_at_10": "Arm_B",
+      "blinded_preference_at_20": "Arm_A",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "At @10, Arm B ranks Grade 2 chunk 2459 (phoenix-scene-compiler/src/v2_tests.rs) higher at rank 9 vs 10. At @20, Arm A retains Grade 1 chunk 2522 at rank 11 (demoted to 34 in Arm B), whereas at @100 Arm B ranks both Grade 2 chunks (2459 at 9 vs 10, 2475 at 29 vs 32) and nearly all scene-compiler/publisher chunks higher."
+    },
+    {
+      "card_id": "blind-card-014",
+      "query_id": "phx-q-055",
+      "query_category": "natural_language",
+      "query_text": "how does semantic lens extract entity graphs from documents",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 1036,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents Phoenix data flow from documents through scanner and graptor pipelines into entity/graph relations in docs/phoenix-data-shapes.md."
+        },
+        {
+          "chunk_id": 1043,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Inventories Phoenix NER, text graph extraction, and multi-lane graph factory capabilities in docs/phoenix-pipeline-capability-inventory.md."
+        },
+        {
+          "chunk_id": 2045,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Invokes build_lens_chunks, build_chunk_semantic_bridge_run_from_snapshot, build_document_semantic_summary, and build_graph_rebuild_snapshot to extract semantic entity graphs from documents."
+        },
+        {
+          "chunk_id": 2335,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Coordinates structural and entity graph generation from documents in phoenix-app-core/src/scene_authority_v2.rs."
+        },
+        {
+          "chunk_id": 2365,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Validates extracted entity, mention, chunk, and document topology records in phoenix-graph-generation-v2/src/topology.rs."
+        },
+        {
+          "chunk_id": 2453,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Compiles extracted document and entity graph generation records into scene projections in phoenix-scene-compiler/src/compile_v2.rs."
+        },
+        {
+          "chunk_id": 2975,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Loads GraptorGraph entity/candidate graph snapshots for retrieval in rust/phoenix/crates/phoenix-gldr/src/lib.rs."
+        },
+        {
+          "chunk_id": 3014,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements native_scan, native_project, native_structure, and semantic entity graph extraction in rust/phoenix/crates/phoenix-invarant/src/lib.rs."
+        },
+        {
+          "chunk_id": 3076,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements atlas_rich_scan and phase2_merge_evidence_refs for document entity graph extraction in rust/phoenix/crates/phoenix-runtime/src/lib.rs."
+        },
+        {
+          "chunk_id": 3087,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Tests atlas_rich_scan entity and dynamic surface frame extraction from documents in rust/phoenix/crates/phoenix-runtime/src/lib.rs."
+        },
+        {
+          "chunk_id": 3098,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Coordinates PhoenixIngestNative, MentionCompiler, SurfaceCompiler, and DeterministicKernel in rust/phoenix/crates/phoenix-runtime-native/src/lib.rs."
+        },
+        {
+          "chunk_id": 3118,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Integrates GraptorGraph and phoenix-invarant CanonicalEntity/Claim/Event graph artifacts in rust/phoenix/crates/phoenix-triverse/src/lib.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Arm_B",
+      "blinded_preference_at_20": "Arm_B",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — natural language query without negation constraint.",
+      "identifier_version_assessment": "NA — natural language query without exact identifier or version constraint.",
+      "card_assessment_note": "Arm B promotes Grade 1 chunk 3076 (phoenix-runtime atlas_rich_scan) into the top-10 at rank 9 (vs rank 11 in Arm A, where rank 9 is a non-relevant UI journal entry) and elevates Grade 2 chunk 2045 (build_lens_chunks + build_document_semantic_summary, rank 74 vs 90) and six other entity-graph code chunks by 16-18 positions in top-100."
+    },
+    {
+      "card_id": "blind-card-015",
+      "query_id": "phx-q-084",
+      "query_category": "exact_identifier",
+      "query_text": "verify rerank_v3_generated_top_k_in_place hot candidate layout",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2213,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Directly imports and benchmarks rerank_v3_generated_top_k_in_place over 160 candidates in phoenix-native/apps/phoenix-memory-lock/src/qps_v3/kernel_bench.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Arm_B",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — exact-identifier query without negation constraint.",
+      "identifier_version_assessment": "Pass — Arm B promotes chunk 2213 containing exact identifier rerank_v3_generated_top_k_in_place into top-20.",
+      "card_assessment_note": "Top-10 is identical; Arm B promotes the authoritative kernel_bench.rs chunk containing rerank_v3_generated_top_k_in_place (chunk 2213) from rank 23 into top-20 at rank 17, demoting six non-relevant Grade 0 chunks."
+    },
+    {
+      "card_id": "blind-card-016",
+      "query_id": "phx-q-086",
+      "query_category": "exact_identifier",
+      "query_text": "how does phoenix-tts-native stream audio synthesis frames",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2501,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Demonstrates phoenix-tts-native streaming audio synthesis frames via NativeProvider::generate_streamed and tracking chunk.first_frame and chunk.pcm in phoenix-tts-native/examples/cache_smoke.rs."
+        },
+        {
+          "chunk_id": 2502,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Shows phoenix-tts-native streaming paragraph audio frames via provider.generate_streamed with frame-continuity assertions in phoenix-tts-native/examples/chapter_quality.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — exact-identifier query without negation constraint.",
+      "identifier_version_assessment": "Pass — chunks 2501 and 2502 directly match the exact crate identifier phoenix-tts-native.",
+      "card_assessment_note": "Top-10 and top-20 are identical; in top-100, Arm B ranks Grade 2 chunk 2502 (phoenix-tts-native/examples/chapter_quality.rs) one position higher (26 vs 27) and uniquely retrieves Grade 2 chunk 2501 (phoenix-tts-native/examples/cache_smoke.rs) at rank 87."
+    },
+    {
+      "card_id": "blind-card-017",
+      "query_id": "phx-q-095",
+      "query_category": "negative_qualification",
+      "query_text": "why must validation and held out partitions never be reopened after closeout",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2009,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Enforces the partition discipline invariant that VALIDATION and HELD_OUT partitions remain completely unopened during DEVELOPMENT discovery in ITERATION_2_ALTERNATE_QUERY_REPORT.md."
+        },
+        {
+          "chunk_id": 2016,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents in qps_alt_eval/src/lib.rs that the frozen DEV threshold constant is never tuned or reopened on VALIDATION/HELD_OUT."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "Pass — relevant chunks preserve the negative constraint forbidding reopening or tuning on VALIDATION and HELD_OUT partitions.",
+      "identifier_version_assessment": "NA — no exact code identifier or version constraint in query.",
+      "card_assessment_note": "Top-10 and top-20 are identical; at top-100, Arm A ranks the two partially relevant partition-discipline chunks (2009 and 2016) one position higher (ranks 60 and 90 vs 61 and 91 in Arm B)."
+    },
+    {
+      "card_id": "blind-card-018",
+      "query_id": "phx-q-097",
+      "query_category": "negative_qualification",
+      "query_text": "why must downstream consumers not treat candidate discovery as proposition truth",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 670,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Establishes in docs/frozen-graph-research-snapshot-v1.md that unresolved candidates and candidate edges remain candidate-only and must not be treated as authoritative graph truth."
+        },
+        {
+          "chunk_id": 2524,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Inventories V1 candidate vs accepted edge records and downstream consumer contracts in phoenix-native/docs/CLEANROOM_V1_INVENTORY.md."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "Pass — relevant chunks uphold the distinction that candidate discovery/edges are not authoritative truth.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "All differing chunks in top-20 are Grade 0; in top-100, Arm A ranks the two partially relevant Phoenix graph-authority boundary documents (chunk 670 at 26 vs 27 and chunk 2524 at 55 vs 56) one rank higher because Arm B promoted an unrelated BANK-v3 scaffold doc (chunk 1761) to rank 17."
+    },
+    {
+      "card_id": "blind-card-019",
+      "query_id": "phx-q-101",
+      "query_category": "negative_qualification",
+      "query_text": "why should trigger rate above forty percent not cause automatic canary rollback",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no relevant differing chunks in top-100.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "All differing chunks in top-100 are fiction chapters or unrelated documents (chunks 663, 2022, and 3000) that do not discuss canary rollback or the 40% trigger-rate threshold."
+    },
+    {
+      "card_id": "blind-card-020",
+      "query_id": "phx-q-103",
+      "query_category": "negative_qualification",
+      "query_text": "why does post retrieval context expansion not fix retrieval time phrase splits",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2018,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements the decoupled pre-retrieval alternate-query evaluator in experiments/phoenix-contextual-retrieval-02/qps_alt_eval/src/main.rs to recover retrieval-time phrase splits missed by L0_literal."
+        },
+        {
+          "chunk_id": 2374,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Analyzes retrieval-time literal misses vs ranking misses in phoenix-native/crates/phoenix-lexical-qps/redline/MISS_TAXONOMY.md."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "Pass — chunks address retrieval-time literal misses requiring pre-retrieval alternate queries rather than post-retrieval expansion.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top-10 and top-20 are identical; in top-100, Arm B ranks chunks 2374 and 2018 one rank higher (84 and 85 vs 85 and 86 in Arm A) after dropping an unrelated FAS-R1 design audit chunk (chunk 1693) from rank 81."
+    },
+    {
+      "card_id": "blind-card-021",
+      "query_id": "phx-q-107",
+      "query_category": "negative_qualification",
+      "query_text": "when does protected compound guard reject mismatched middle or suffix segments",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2005,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Discusses lexical protected-identifier bypass and transport safety constraints in experiments/phoenix-contextual-retrieval-01/ITERATION_1_COMPARISON_REPORT.md."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "Pass — provides partial context on protected-identifier safety guards in Phoenix Contextual Retrieval.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top-10 and top-20 are identical; at top-100, Arm B ranks chunk 2005 one position higher (88 vs 89 in Arm A) after dropping an unrelated E012 custody maintenance note (chunk 1660) from rank 62."
+    },
+    {
+      "card_id": "blind-card-022",
+      "query_id": "phx-q-108",
+      "query_category": "negative_qualification",
+      "query_text": "why must shadow mode errors never block or degrade live incumbent responses",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2538,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Documents in phoenix-native/docs/QPS_V3_PROMOTION_LOOP.md how the frozen V2 retrieval substrate remains the explicit incumbent/rollback engine while V3/shadow candidates remain gated."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "Pass — respects the requirement that shadow/challenger lanes do not degrade or alter the live V2 incumbent.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "In top-20, Arm B demotes an unrelated Drosophila experiment chunk (chunk 1545, rank 14 in Arm A -> rank 66 in Arm B), which shifts Grade 1 chunk 2538 (QPS_V3_PROMOTION_LOOP.md) up from rank 29 to rank 28 in top-100."
+    },
+    {
+      "card_id": "blind-card-023",
+      "query_id": "phx-q-109",
+      "query_category": "negative_qualification",
+      "query_text": "why does verified adjacent context slice not establish documentary completeness",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2024,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements the Iteration 3 post-freeze claim-boundary audit (it3_claim_audit.rs) separating lexical pre-retrieval/context-slice behavior from semantic proposition and documentary completeness."
+        },
+        {
+          "chunk_id": 2026,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Benchmarks multi-page Phoenix document retrieval and adjacent context slice evaluation in it3_dev_bench.rs."
+        },
+        {
+          "chunk_id": 2032,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Evaluates real multi-page Phoenix/Bonsai documents and adjacent context expansion boundaries in it3_revc_ablation.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "Pass — relevant Iteration 3 claim-boundary audit chunks enforce the boundary between adjacent context retrieval and documentary completeness.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top-10 and top-20 are identical; in top-100, Arm A ranks all three Phoenix Contextual Retrieval Iteration 3 chunks higher (chunk 2026 at 35 vs 36, chunk 2024 at 89 vs 93, and chunk 2032 at 93 vs 98) because Arm B promoted unrelated WTNS-003/005 chunks."
+    },
+    {
+      "card_id": "blind-card-024",
+      "query_id": "phx-q-111",
+      "query_category": "negative_qualification",
+      "query_text": "do not modify frozen candidate manifests or retune trigger thresholds after freeze",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2023,
+          "grade": 2,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Directly states in experiments/phoenix-contextual-retrieval-03/ITERATION_3_DEV_REPORT.md that IT3_CANDIDATE_MANIFEST.json is frozen prior to running the sealed safety suite once with zero post-evaluation tuning or modification of frozen artifacts."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "Pass — chunk 2023 explicitly enforces immutable frozen candidate manifests and zero post-freeze threshold retuning.",
+      "identifier_version_assessment": "NA — no exact code identifier or version constraint in query.",
+      "card_assessment_note": "Top-10 and top-20 are identical; in top-100, Arm B promotes the directly relevant Iteration 3 DEV report (chunk 2023) by 18 positions from rank 68 in Arm A to rank 50 in Arm B."
+    },
+    {
+      "card_id": "blind-card-025",
+      "query_id": "phx-q-112",
+      "query_category": "negative_qualification",
+      "query_text": "why did single token synonym injection fail without multi token phrase context",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "Pass — neither arm promotes chunks violating the without-multi-token-phrase-context qualification; differing chunks are non-relevant noise or benchmark ablation query lists.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top 10 is identical. Arm B promotes chunk 2032 (it3_revc_ablation.rs, a self-referential benchmark query-list/ablation harness graded 0) from rank 62 to rank 20; all other differing chunks are unrelated Grade 0 noise."
+    },
+    {
+      "card_id": "blind-card-026",
+      "query_id": "phx-q-136",
+      "query_category": "technical_version",
+      "query_text": "check 1024 byte adjacent context window snapping on UTF-8 newlines",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "Pass — authoritative 1024-byte UTF-8 newline snapping chunks are identical at the top of both rankings; tail differences at ranks 79-86 are Grade 0 noise.",
+      "card_assessment_note": "Top 78 results are identical across both arms. The 8 differing chunks at ranks 79-86 are unrelated docs and files matching generic numbers or storage terms (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-027",
+      "query_id": "phx-q-140",
+      "query_category": "technical_version",
+      "query_text": "check 64 KiB Merkle block hash tree integrity conditions for blobs",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "Pass — top 97 results are identical across both arms; tail differences at ranks 98-100 are unrelated Grade 0 noise.",
+      "card_assessment_note": "Top 97 results are identical. The 4 differing chunks at ranks 98-100 are unrelated governance and experiment documents (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-028",
+      "query_id": "phx-q-141",
+      "query_category": "natural_language",
+      "query_text": "how does scene compiler publish archive bundles",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2475,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements ScenePublicationStore in phoenix-scene-publisher/src/store.rs, which packages NativeScenePublication compiler outputs into .psa scene archive and .pspi product index bundles and atomically publishes them."
+        },
+        {
+          "chunk_id": 2338,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements phoenix-app-core scene_publication.rs, coordinating scene compiler authority verification and opening/publishing NativeScenePublication archive bundles via ScenePublicationStore."
+        },
+        {
+          "chunk_id": 2524,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "CLEANROOM_V1_INVENTORY.md documents phoenix-scene-compiler compilation into scene/product-index projections and atomic scene archive publication."
+        },
+        {
+          "chunk_id": 2463,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Defines NATIVE_SCENE_COMPILER_CONTRACT and shared scene/archive contract types in phoenix-scene-contract/src/lib.rs."
+        },
+        {
+          "chunk_id": 2476,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Unit tests in phoenix-scene-publisher/src/tests.rs exercising NativeScenePublication archive bundle construction and publication."
+        },
+        {
+          "chunk_id": 2129,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Materializes legacy bridge scene records into NativeScenePublication and ScenePublicationStore archive bundles."
+        },
+        {
+          "chunk_id": 2460,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements visual_v3.rs in phoenix-scene-compiler, verifying visual contract receipts over NativeScenePublication and ScenePublicationReceipt alongside the V1 archive format."
+        },
+        {
+          "chunk_id": 2470,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Example utility in phoenix-scene-publisher that republishes .psa scene archive and .pspi product index bundle pairs via ScenePublicationStore."
+        },
+        {
+          "chunk_id": 2457,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Defines VerifiedStructuralSource in phoenix-scene-compiler/src/structural_source.rs consumed during scene compilation."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Arm_A",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "NA — natural language query without strict version or exact identifier token.",
+      "card_assessment_note": "Top-10 differences only swap Grade 0 chunks at ranks 9-11. In top 20, Arm B boosts Grade 0 chunks 2243 (rank 61->14) and 2522 (rank 70->19), pushing authoritative Grade 2 chunk 2475 (phoenix-scene-publisher/src/store.rs) down from rank 17 to 20 and Grade 1 chunks 2524, 2463, and 2476 down by 2 ranks each."
+    },
+    {
+      "card_id": "blind-card-029",
+      "query_id": "phx-q-142",
+      "query_category": "natural_language",
+      "query_text": "how does semantic lens extract entity graphs",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2477,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Defines the phoenix-semantic-lens-pack/v1 binary format and CoreSemanticClass variants (Identity, Relation, Occurrence, etc.) in phoenix-semantic-lens/src/format.rs."
+        },
+        {
+          "chunk_id": 2365,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "Defines SemanticEndpointKind (Entity, Event, Episode, DynamicChunk) and topology validation for semantic graph generation in phoenix-graph-generation-v2/src/topology.rs."
+        },
+        {
+          "chunk_id": 2517,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "CLEANROOM_CONTRACT_V2.md documents the V2 graph generation schema for entities, mentions, evidence, and semantic candidates."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "NA — natural language query.",
+      "card_assessment_note": "Arm B promotes Grade 0 UI journal chunk 1046 from rank 49 to rank 9, which only displaces other Grade 0 chunks in top 10/20 but pushes Grade 1 chunks 2477 (32->34) and 2517 (73->79) down and drops Grade 1 chunk 2365 (72->null) out of top 100."
+    },
+    {
+      "card_id": "blind-card-030",
+      "query_id": "phx-q-147",
+      "query_category": "natural_language",
+      "query_text": "how do test harnesses tear down sandboxes",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "NA — natural language query.",
+      "card_assessment_note": "Top 10 is identical. Arm B promotes chunk 2724 (kammi-ledger-rs/README.md) from rank 57 to 13, but that chunk only mentions 'harnesses' and 'sandboxes' in passing without explaining sandbox teardown (Grade 0); all other 44 differing chunks are fiction chapters (Grade 0)."
+    },
+    {
+      "card_id": "blind-card-031",
+      "query_id": "phx-q-151",
+      "query_category": "exact_identifier",
+      "query_text": "how does phoenix-scene-compiler publish archive bundles",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2338,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Coordinates phoenix-scene-compiler authority verification and NativeScenePublication archive bundle publication in phoenix-app-core/src/scene_publication.rs."
+        },
+        {
+          "chunk_id": 2460,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements visual_v3.rs inside phoenix-scene-compiler, producing deterministic visual contract receipts over NativeScenePublication and ScenePublicationReceipt alongside the V1 archive format."
+        },
+        {
+          "chunk_id": 2475,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements ScenePublicationStore in phoenix-scene-publisher/src/store.rs to write .psa scene archive and .pspi index bundles from NativeScenePublication."
+        },
+        {
+          "chunk_id": 2337,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Binds phoenix_scene_compiler::VisualContractReceiptV3 to phoenix_scene_publisher::ScenePublicationStore durable authority records in phoenix-app-core/src/scene_compiler_authority_v3.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Arm_A",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "Pass — Arm A keeps Grade 1 scene_publication.rs (2338) in top 20, whereas Arm B promotes a Grade 0 Cargo.toml string-inclusion test (2342) to rank 17.",
+      "card_assessment_note": "Top 10 is identical. In Arm B, chunk 2342 (a Grade 0 test in phoenix-app-core/src/tests.rs that merely references phoenix-scene-compiler/Cargo.toml in a manifest check) jumps from rank 44 to 17, pushing Grade 1 chunk 2338 out of top 20 (20->21) and shifting Grade 1 chunks 2460 (33->34) and 2475 (41->42) down, though Arm B adds Grade 1 chunk 2337 at rank 73."
+    },
+    {
+      "card_id": "blind-card-032",
+      "query_id": "phx-q-154",
+      "query_category": "exact_identifier",
+      "query_text": "how does phoenix-workspace manage reader sessions",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2515,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Core phoenix-workspace crate implementation (phoenix-workspace/src/lib.rs) managing workspace documents, leases, revisions, and workspace authority."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "NA — no negation or negative qualification in query.",
+      "identifier_version_assessment": "Pass — chunk 2515 is the exact phoenix-workspace crate implementation.",
+      "card_assessment_note": "Top 20 is identical. At rank 53, Arm B inserts chunk 2341 (phoenix-app-core/src/tests.rs, Grade 0), which shifts Grade 1 chunk 2515 (phoenix-workspace/src/lib.rs) down from rank 74 to 75."
+    },
+    {
+      "card_id": "blind-card-033",
+      "query_id": "phx-q-162",
+      "query_category": "negative_qualification",
+      "query_text": "why must candidate rollbacks preserve frozen manifests",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2023,
+          "grade": 1,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "ITERATION_3_DEV_REPORT.md documents candidate freeze discipline (IT3_CANDIDATE_MANIFEST.json) and preservation of prior frozen candidate manifests and receipts without modification."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "Pass — chunk 2023 respects the preservation of frozen manifests.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top 20 is identical. In top 100, Arm B retrieves Grade 1 chunk 2023 (ITERATION_3_DEV_REPORT.md) at rank 75 (absent in Arm A), while all other differing chunks are Grade 0 noise."
+    },
+    {
+      "card_id": "blind-card-034",
+      "query_id": "phx-q-163",
+      "query_category": "negative_qualification",
+      "query_text": "why do guard predicates reject mismatched compounds",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2009,
+          "grade": 2,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "ITERATION_2_ALTERNATE_QUERY_REPORT.md directly explains why shortened alternate queries require a deterministic protected-token document-coverage guard to reject wrong-ID and mismatched-compound distractors."
+        },
+        {
+          "chunk_id": 2031,
+          "grade": 2,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "IT3_REVC_QUALIFICATION_DOSSIER.md directly explains compound-span protection rules and why RevC guard predicates reject mismatched technical compounds."
+        },
+        {
+          "chunk_id": 2023,
+          "grade": 2,
+          "negation_qualification_status": "Pass",
+          "identifier_version_status": "NA",
+          "is_self_referential_query_list": false,
+          "rationale": "ITERATION_3_DEV_REPORT.md details FastDocGuardIndex and Stage 3 guard predicates rejecting all 28 REJECT/BYPASS_PROTECTED_ID traps and mismatched compounds."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Arm_B",
+      "blinded_preference_at_100": "Arm_A",
+      "negation_qualification_assessment": "Pass — chunks 2009, 2031, and 2023 directly explain the guard predicates' rejection of mismatched compounds.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "At @10, the only change is Arm B dropping Grade 0 chunk 2040 from rank 9 (Tie). At @20, dropping 2040 shifts Grade 2 chunk 2009 up from rank 13 to 12 in Arm B (while Arm B also promotes Grade 0 self-referential benchmark query-list chunks 2032/2033 to ranks 13-14). At @100, Arm A retains authoritative Grade 2 chunk 2031 (IT3_REVC_QUALIFICATION_DOSSIER.md) at rank 28, whereas Arm B drops it completely out of top 100."
+    },
+    {
+      "card_id": "blind-card-035",
+      "query_id": "phx-q-164",
+      "query_category": "negative_qualification",
+      "query_text": "why do context expansions refuse tampered sources",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "Pass — authoritative source-binding chunks explaining tampered-source refusal are identical in top 19; differing chunks are Grade 0 noise.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top 19 results are identical. All differing chunks from rank 20 to 100 match isolated words ('expansions', 'context', 'refuse', 'sources') in unrelated QPS/RP02/fiction documents and are Grade 0."
+    },
+    {
+      "card_id": "blind-card-036",
+      "query_id": "phx-q-165",
+      "query_category": "negative_qualification",
+      "query_text": "why must shadow errors never degrade live responses",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "Pass — authoritative shadow-cut docs are identical in top 20; differing chunks in ranks 21-100 are Grade 0 noise.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top 20 results are identical across both arms. Differing chunks at ranks 25-100 are fiction chapters and unrelated documents matching the word 'shadow' (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-037",
+      "query_id": "phx-q-167",
+      "query_category": "negative_qualification",
+      "query_text": "why did source caps lose relevant chunks",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "Pass — neither arm promotes chunks violating the query qualification; differing chunks are Grade 0 noise.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "All 51 differing chunks are fiction chapters or unrelated engineering files matching generic words ('source', 'Caps' manifold, 'relevant', 'chunks') rather than source caps losing relevant chunks (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-038",
+      "query_id": "phx-q-168",
+      "query_category": "negative_qualification",
+      "query_text": "why must downstream contracts deny documentary completeness",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "Pass — authoritative memory contract chunks are identical in the top 10; differing chunks from rank 14 to 100 are Grade 0 noise.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top 10 results are identical. Arm B promotes chunk 1832 (wtns004/README.md, Grade 0) from rank 67 to 14; all other differing chunks are fiction chapters or unrelated experiments matching 'downstream', 'contracts', or 'completeness' (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-039",
+      "query_id": "phx-q-169",
+      "query_category": "negative_qualification",
+      "query_text": "why do bare numbers never activate disease aliases",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "Pass — authoritative biomedical disease-alias guard docs/code are identical in the top 83 results.",
+      "identifier_version_assessment": "NA — no exact identifier or version constraint in query.",
+      "card_assessment_note": "Top 83 results are identical across both arms. The 8 differing chunks at ranks 84-91 are 7 fiction chapters and 1 unrelated phase0-semantic-interface doc (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-040",
+      "query_id": "phx-q-172",
+      "query_category": "technical_version",
+      "query_text": "why did TLS 1.3 fail boundary version probes",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — top 8 results are identical; differing chunks merely swap or shift unrelated Grade 0 docs matching 'boundary', 'version', or 'probes'.",
+      "card_assessment_note": "All 51 differing chunks are unrelated governance/RP02/experiment docs or fiction chapters matching 'boundary', 'version', or 'probes' without discussing TLS 1.3 boundary version probes (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-041",
+      "query_id": "phx-q-177",
+      "query_category": "technical_version",
+      "query_text": "how does 32 KiB chunker preserve newline boundaries",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — top 8 results are identical across both arms; differing chunks at ranks 9-100 are unrelated Grade 0 docs.",
+      "card_assessment_note": "Top 8 results are identical. All 66 differing chunks from rank 9 to 100 are unrelated experiment/governance docs or fiction chapters matching 'boundaries', 'preserve', or 'chunker' without discussing the 32 KiB chunker (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-042",
+      "query_id": "phx-q-178",
+      "query_category": "technical_version",
+      "query_text": "how do 64 KiB Merkle blocks verify immutable blobs",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — top 38 results are identical across both arms; differing chunks at ranks 39-100 are unrelated Grade 0 noise.",
+      "card_assessment_note": "Top 38 results are identical. All 44 differing chunks at ranks 39-100 are unrelated docs, code, or fiction chapters matching '64', 'blocks', 'verify', or 'immutable' (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-043",
+      "query_id": "phx-q-179",
+      "query_category": "technical_version",
+      "query_text": "how does k_lock 8 lock literal top results",
+      "relevant_differing_chunks": [
+        {
+          "chunk_id": 2018,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Decoupled alternate-query evaluator in qps_alt_eval/src/main.rs implementing and evaluating the M1_LockTopP (k_lock=8) merge policy over L0 literal and alternate rankings."
+        },
+        {
+          "chunk_id": 2017,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements the M1 top-P lock merge function and literal query runner in qps_alt_eval/src/lib.rs that locks the top k_lock literal results before merging discounted alternate hits."
+        },
+        {
+          "chunk_id": 2035,
+          "grade": 2,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Implements merge_m1_indexed_bounded_lazy for M1_LockTopP(k_lock=8, scale=0.50) in rev_c/src/lib.rs, locking the top 8 literal L0 hits and scoring remaining candidates via max(s_l0, s_alt * scale)."
+        },
+        {
+          "chunk_id": 2019,
+          "grade": 1,
+          "negation_qualification_status": "NA",
+          "identifier_version_status": "Pass",
+          "is_self_referential_query_list": false,
+          "rationale": "Sweeps k_locks and scales across evaluate_merge_policy(..., \"M1_LockTopP\", ...) in qps_alt_eval/src/main.rs."
+        }
+      ],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Arm_B",
+      "blinded_preference_at_100": "Arm_B",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — Arm B promotes exact k_lock=8 M1_LockTopP merge implementations into top 20 and top 100.",
+      "card_assessment_note": "Top 10 is identical. In top 20, Arm B promotes Grade 2 chunk 2018 (qps_alt_eval/src/main.rs) from rank 33 to 12 and brings Grade 2 chunk 2017 (qps_alt_eval/src/lib.rs) from outside top 100 to rank 13. In top 100, Arm B also retrieves Grade 2 chunk 2035 (rev_c/src/lib.rs) at rank 43 (absent in Arm A)."
+    },
+    {
+      "card_id": "blind-card-044",
+      "query_id": "phx-q-180",
+      "query_category": "technical_version",
+      "query_text": "how does scale 0.50 discount alternate query scores",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — top 68 results are identical across both arms; tail differences at ranks 69-100 are Grade 0.",
+      "card_assessment_note": "Top 68 results are identical across both arms. In the tail (ranks 69-100), Arm B inserts unrelated chunk 1730 (FAS-S12-PROPOSAL-V01.md matching '0.50') at rank 69, shifting tail chunks down by 1 rank."
+    },
+    {
+      "card_id": "blind-card-045",
+      "query_id": "phx-q-184",
+      "query_category": "natural_language",
+      "query_text": "tear down ephemeral sandbox",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "NA — natural language query.",
+      "card_assessment_note": "All 26 differing chunks are fiction chapters matching 'tear' or 'ephemeral', Velotype menu hover code ('tear the menu down'), or a phrase-rewrite table literal ('tear down' -> 'destroy'), all Grade 0."
+    },
+    {
+      "card_id": "blind-card-046",
+      "query_id": "phx-q-197",
+      "query_category": "technical_version",
+      "query_text": "SegmentIdOverflow u16 chunks",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — top 50 results containing all SegmentIdOverflow occurrences are identical across both arms.",
+      "card_assessment_note": "Top 50 results are identical. All 43 differing chunks at ranks 51-100 lack SegmentIdOverflow and merely match generic tokens 'u16' or 'chunks' (all Grade 0)."
+    },
+    {
+      "card_id": "blind-card-047",
+      "query_id": "phx-q-199",
+      "query_category": "technical_version",
+      "query_text": "UB-44 UltraBERT SWORDS benchmarks",
+      "relevant_differing_chunks": [],
+      "blinded_preference_at_10": "Tie",
+      "blinded_preference_at_20": "Tie",
+      "blinded_preference_at_100": "Tie",
+      "negation_qualification_assessment": "NA — no negation in query.",
+      "identifier_version_assessment": "Pass — top 10 results containing the authoritative UB-44 UltraBERT SWORDS benchmark reports are identical across both arms.",
+      "card_assessment_note": "Top 10 results are identical. The 6 differing chunks at ranks 11-18 merely permute LFM3 reports or tokenizer/guard counterexamples that mention 'UB-44' as an identifier example rather than UltraBERT SWORDS benchmarks (all Grade 0)."
+    }
+  ]
+}

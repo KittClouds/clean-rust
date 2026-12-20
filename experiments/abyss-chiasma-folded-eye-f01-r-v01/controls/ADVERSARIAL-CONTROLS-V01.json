@@ -1,0 +1,115 @@
+{
+  "schema": "CHIASMA-F01R-ADVERSARIAL-CONTROLS-V01",
+  "campaign": "abyss-chiasma-folded-eye-f01-r-v01",
+  "frozen_before_candidate_evaluation": true,
+  "f32_bits": {
+    "positive_zero": "00000000",
+    "negative_zero": "80000000",
+    "min_subnormal": "00000001",
+    "negative_min_subnormal": "80000001",
+    "min_normal": "00800000",
+    "max_finite": "7f7fffff",
+    "negative_max_finite": "ff7fffff",
+    "one": "3f800000",
+    "two": "40000000",
+    "half_ulp_at_one": "33800000",
+    "tie_shift_2m25": "33000000",
+    "approximately_1e20": "60ad78ec"
+  },
+  "controls": [
+    {
+      "id": "C01-QUERY-OSCILLATION",
+      "case": "a=[0,1,0], b in [-1,1], M=1",
+      "expected": "path cross-term allowance 2; live-endpoint bound 0 at final endpoint"
+    },
+    {
+      "id": "C02-EXACT-SCORE-NOT-LATENT",
+      "case": "historical exact score with latent b in [-1,1], later a changes",
+      "expected": "no exact historical latent correction; residual remains bounded"
+    },
+    {
+      "id": "C03-ASYNC-ANCHORS",
+      "case": "hA<hB<t with shared rectangular increments",
+      "expected": "piecewise active sensitivity support; fresh anchor empty suffix contributes 0"
+    },
+    {
+      "id": "C04-TRANSIENT-SPIKE",
+      "case": "exact score 1e20 then remove spike leaving 1",
+      "expected": "binary64 naive incremental loses low term; exact fixed-width returns exact 1"
+    },
+    {
+      "id": "C05-576-VS-640",
+      "case": "maximum finite f32 products at n=768",
+      "expected": "576-bit signed score fits; 640-bit also fits; payloads 72 and 80 bytes"
+    },
+    {
+      "id": "C06-DELIVERED-TIE",
+      "case": "scores 2^-25 and 0 then common translation +1 with opposing identity tie priority",
+      "expected": "real gap preserved, RN32 tie and ordering certificate invalidated"
+    },
+    {
+      "id": "C07-SUBNORMAL-AND-BINADES",
+      "case": "minimum subnormal, negative values, exact midpoint, binade crossing",
+      "expected": "ties-to-even exact output bits"
+    },
+    {
+      "id": "C08-OVERFLOW-RESTORE",
+      "case": "finite input dot temporarily rounds to infinity then cancels to finite",
+      "expected": "internal exact state retained; no accumulator wrap"
+    },
+    {
+      "id": "C09-EDIT-COVERAGE",
+      "case": "missing, duplicate, unsorted, non-finite, stale-generation edits",
+      "expected": "reject before atomic state commit"
+    },
+    {
+      "id": "C10-SUPPORT-COUNT",
+      "case": "m=2,4,8,16,32; same, distinct, fresh anchors; signed coefficients",
+      "expected": "reference support equals complete vertex enumeration for small d"
+    },
+    {
+      "id": "C11-PIVOT-TRAP",
+      "case": "winner scores A=100,B=99 and outsider X=99.5, k=2",
+      "expected": "strong winner A is not a valid weakest-winner pivot"
+    },
+    {
+      "id": "C12-LOW-ENERGY-CHANNEL",
+      "case": "small amplitude channel uniquely separates near-tied candidates",
+      "expected": "magnitude selector alone cannot drop it; removed uncertainty charged to remainder"
+    },
+    {
+      "id": "C13-ANCHOR-INTERSECTION",
+      "case": "compatible intervals [0,4] and [3,9]",
+      "expected": "intersection [3,4] is strictly narrower"
+    },
+    {
+      "id": "C14-CONTRADICTORY-ANCHORS",
+      "case": "same declared lineage intervals [0,2] and [3,5]",
+      "expected": "INCONSISTENT, no point estimate"
+    },
+    {
+      "id": "C15-STALE-OR-REVOKED",
+      "case": "revoked permission, cross branch, missing suffix, stale arithmetic",
+      "expected": "refuse anchor; never broaden unauthorized acquisition"
+    },
+    {
+      "id": "C16-DENSE-REBASE",
+      "case": "dense edits or channel count exceeds maintenance cap",
+      "expected": "explicitly charged exact rebase or unresolved within budget"
+    },
+    {
+      "id": "C17-ORACLE-ISOLATION",
+      "case": "selector sees only current applicable evidence and costs",
+      "expected": "no expected score, future updates or reference ordering in selector inputs"
+    }
+  ],
+  "named_negative_arms": [
+    "binary64 incremental",
+    "path-accumulated bilinear bound",
+    "single preferred anchor",
+    "unchecked pivot",
+    "drop-smallest-channel without remainder",
+    "complete recomputation baseline"
+  ],
+  "source_limit": "Controls are successor fixtures; historical A001/A002 files were unavailable and were not replayed."
+}

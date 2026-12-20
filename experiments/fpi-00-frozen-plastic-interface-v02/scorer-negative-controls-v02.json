@@ -1,0 +1,24 @@
+{
+  "contract_id": "FPI00_SCORER_NEGATIVE_CONTROLS_V02",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "status": "RECONCILED_GATE_0A2_00",
+  "checks": [
+    {"id": "NC_01_PRE_UPDATE_SCORING_FIREWALL", "stage": "0A.1 / 0A.2-00", "rule": "Inject label 1 step early -> must fail closed before log()."},
+    {"id": "NC_02_DELAYED8_NO_FREE_FEATURE_LEAK", "stage": "0A.1 / 0A.2-00", "rule": "E0 FeedbackRecord delivers ONLY {source_event_id, target_index}; zero feature_vector, zero raw exposure text, zero source_step/due_step; source-time target verified."},
+    {"id": "NC_03_E0_TYPED_INDEX_EXCLUSION", "stage": "0A.1 / 0A.2-00", "rule": "Model-facing E0 exposure omits key/ctx/ent/rel/template/observed_ans/step/hashes AND opaque handle (runner routing only)."},
+    {"id": "NC_04_REGIME_PURE_CRITERION_WINDOW", "stage": "0A.1 / 0A.2-00", "rule": "Synthetic 7/8 window crossing a switch boundary marked segment_criterion_ineligible; verify valid pure windows still pass."},
+    {"id": "NC_05_EVEN_STEP_MARKER_BALANCE_G1", "stage": "0A.1 / 0A.2-00", "rule": "|P(marker|e=0) - P(marker|e=1)| <= 0.02 in G1 and G4."},
+    {"id": "NC_06_ROTATION_QUERY_CHANCE_GATE", "stage": "0A.1_text_balance / 0A.2_learned_probe", "rule": "Verify exact rotation class balance + query byte identity in 0A.1; verify linear & MLP query-only probe BA <= 0.40 (upper CI <= 0.45), strict tie-aware acc, tie rate, and counterfactual token equality in 0A.2."},
+    {"id": "NC_07_WIDTH_CONTROL_REGULARIZATION_PARITY", "stage": "0A.2", "rule": "All duplicate-width Control_* linear probes with 1/sqrt(2) scale vs 2x L2 parity <= 1e-4 vs single-width counterparts."},
+    {"id": "NC_08_PLASTICITY_SHAM_P_T_ZERO_IDENTITY", "stage": "0A.3_harness_only / 0B_model", "rule": "Schema/hook readiness verified in 0A.3; actual A3(eta_p=0) vs A1 <= 1e-5 run at 0B."},
+    {"id": "NC_09_NO_ABS_CLOCK_IN_E0", "stage": "0A.1 / 0A.2-00", "rule": "Model-facing E0 contains zero ordinal step/clock fields + passes randomized handle-recoding invariance."},
+    {"id": "NC_10_TRUE_TWIN_UNRESOLVABLE_FLOOR", "stage": "0A.1 / 0A.2-00", "rule": "Causal prefix oracle over identical public prefixes x_{0..16} + pre-score delayed fb[0..7] in Instrument B achieves exactly 0.50 (TV=0) vs clairvoyant 1.00."},
+    {"id": "NC_11_CROSS_SPLIT_TEXT_COLLISION_ZERO", "stage": "0A.1 / 0A.2-00", "rule": "Zero cross-split rendered text or canonical lexicon overlap across DEV_TRAIN/TUNE/SENSOR_TEST/BASELINE_TEST."},
+    {"id": "NC_12_TIE_AND_MISSING_OUTPUT_GUARD", "stage": "0A.1 / 0A.2-00", "rule": "Zero-filled or tied logits evaluate to explicit tie/error (-1), never receiving spurious index-0 credit."},
+    {"id": "NC_13_PREFIX_EXTENSION_INVARIANCE", "stage": "0A.2-00", "rule": "Changing future events t+1..63 preserves byte-identical predictions on prefix 0..t."},
+    {"id": "NC_14_ARM_ORDER_AND_ISOLATION", "stage": "0A.2-00", "rule": "Interleaving episodes/arms leaves isolated arm outputs invariant after reset()."},
+    {"id": "NC_15_FEEDBACK_MISASSOCIATION_INJECTION", "stage": "0A.2-00", "rule": "Injecting mismatched source_event_id fails closed with MISASSOCIATION_ABORT."},
+    {"id": "NC_16_KNOWN_ALLOCATION_INJECTION", "stage": "0A.2-00", "rule": "Resource auditor detects injected undeclared memory allocation above declared B_C."},
+    {"id": "NC_17_INST_A_PUBLIC_HISTORY_SUFFICIENCY", "stage": "0A.2-00", "rule": "Causal solver using strictly public x_{0..20} + immediate fb_{0..19} uniquely resolves 24/24 Instrument A cases."}
+  ]
+}

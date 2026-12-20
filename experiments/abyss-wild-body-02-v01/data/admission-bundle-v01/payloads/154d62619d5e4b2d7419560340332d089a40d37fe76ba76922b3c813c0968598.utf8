@@ -1,0 +1,24 @@
+FPI-00 Stage 0A.1 v02 Readiness Verification & Stage 0A.2 Proposal Handoff
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, fpi-00-v02, stage-0a1, qualification-hold, stage-0a2-pending]
+
+## FPI-00 Stage 0A.1 v02 Readiness Summary (`PASS — Qualification HOLD`)
+
+- **Campaign:** `fpi-00-frozen-plastic-interface-v02`
+- **Executed Stage:** `0A.1_GENERATOR_AND_EXPOSURE_READINESS` (strict CPU-only: `8.266 CPU s`, `192.73 MiB` incremental peak RSS, `2` threads, Windows `0x4000`, `cuda_initialized=false`, `python -B`, zero LFM3 weight contact; `v01` design package, `FAS-00`, and `ff-lfm3-00` 100% untouched).
+- **Authoritative Kammi V3 Nodes:**
+  - Run: `research:run:fpi-00-v02:stage0a1:20261202T0515Z` (`authority_status: proposed`, `qualification_status: HOLD`)
+  - Stage 0A.2 Proposed Design Note (`DESIGN_ONLY`): `research:design:fpi-00-v02:stage0a2_proposal:20261202T0515Z` (`execution_authorized: false`)
+  - Receipt: `research:receipt:fpi-00-v02:stage0a1_receipts:20261202T0515Z` (`STAGE-0A1-RECEIPTS.json`)
+  - Pain caught & fixed: `fpi00_v02_opaque_id_feedback_collision_caught`
+
+### Key Measured Outcomes
+1. **Pilot & Locked DEV Corpus (`QUAL`/`EVAL` strictly unopened):** `160`-world pilot (`1.1345 ms/world`) locked `44` clusters -> `3,072` DEV worlds (`196,608` events) across `DEV_TRAIN` (`1,056`), `DEV_TUNE` (`672`), `DEV_SENSOR_TEST` (`672`), `DEV_BASELINE_TEST` (`672`), exact `1/3` rotation balance, `100%` `independent_truth_oracle` parity, `E2_LATEST_AUTH` ~`0.815–0.820`.
+2. **Reachable Manifold vs Ideal Bound:** `3` distinct 8-key states in `GLOBAL_RULE` and `9` in `CONTEXT_BOUND` (`3/6/9` across families) vs `3^8 = 6,561` (`13`-bit) independent capacity bound.
+3. **Diagnostic Instruments:**
+   - `A` (`12` pairs at `step=20`, `identical_current_obs=None`, opposite targets)
+   - `B` (`12` True Twins across `0..16`, `identical_prefix_len=17`, Causal Bayes prefix oracle = `0.5000` vs Clairvoyant = `1.0000`)
+   - `C/D` (`DELAYED8` crossings `13->21`, `14->22`, `17->25`, `18->26`; `6` poison bursts isolated cleanly)
+4. **Negative Controls:** `NC_01..NC_06_0a1` and `NC_09..NC_12` all **PASS** (`NC_05` G1/G2/G4 marker diff = `0.0` vs G0/G3 `1.0`; `NC_09` `|rho| = 0.063`; `NC_11` `0` cross-split collisions; `NC_12` `64/64` uniform ties -> `0.0`). `NC_07` deferred to `0A.2`, `NC_08` to `0A.3/0B`.
+5. **Access-Boundary Disclosure:** Referenced private notes `note_a278557e7d524f3f`, `note_561c1b73997a43f7`, and `note_1999d8fa9335441e` returned `lacks access to private record` in the Operator view; execution relied strictly on master v02 charter `note_f68fec6144684e86` and `note_aab8daaf1fd04058`.
+
+**Stop State:** Qualification = **`HOLD`**. Stage `0A.2` (`STAGE-0A2-PROPOSED-READINESS-PACKAGE.md`, `DESIGN_ONLY`) awaits explicit Owner model-contact `GO`.

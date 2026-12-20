@@ -1,0 +1,23 @@
+{
+  "contract": "dv00a3br.n2-n4-parity-receipt/v1",
+  "parent_slice_docs": 512,
+  "parent_slice_source_distribution": {
+    "atlas:source:crossner:v1": 512
+  },
+  "distinct_sources_in_parent_512_slice": 1,
+  "n2_total_examples": 4222,
+  "n4_total_examples": 4222,
+  "n2_pos_neg": {
+    "pos": 3022,
+    "neg": 1200
+  },
+  "n4_pos_neg": {
+    "pos": 3022,
+    "neg": 1200
+  },
+  "exact_feature_vector_diffs": 0,
+  "exact_label_mask_diffs": 0,
+  "exact_weight_diffs": 0,
+  "exact_example_stream_identical": true,
+  "root_cause_diagnosis": "DEFECT CONFIRMED: Parent `acq_strat_4096.jsonl` is ordered by source, so `&acq_strat_4096[..512]` contained ONLY 1 source (`atlas:source:crossner:v1`, 512 docs), making `per_src_cap = 1200 / 1 = 1200` inactive; furthermore, both N2 and N4 assigned priority=3 to overlapping partials and exhausted `neg_per_doc_cap=5` / `total_neg_cap=1200` on the exact same overlapping candidates, producing bit-identical training streams and coefficients."
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "kestrel-phase-i.ia01-config.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "status": "candidate_frozen_before_model_contact",
+  "substrate": {
+    "repository": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "encoder_updates": 0,
+    "feature_surface": "R13 v06 K2 final hidden state from existing 25-state FP32 cache",
+    "feature_cache_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "feature_cache_bytes": 10344576128,
+    "cache_provenance_status": "full_content_hash_verified_against_receipt"
+  },
+  "reference": {
+    "r13_config_sha256": "e1834d185b73856ac73ccf5f46cd999b46566727b8b0b1f84eda2d5dba89b1c9",
+    "scorer_v04_sha256": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9",
+    "updates_per_seed": 600,
+    "seeds": [101, 202, 303],
+    "batch_documents": 8,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "precision": "float32",
+    "tf32": false,
+    "trainable_parameter_ceiling_exclusive": 10000000
+  },
+  "partition": {
+    "fit_fraction_target": 0.70,
+    "calibration_fraction_target": 0.15,
+    "validation_fraction_target": 0.15,
+    "partition_seed": "kestrel-phase-i-train-partition-v04-20261202",
+    "unit": "connected source-root component; exact duplicate text also joins components; per-family component counts target 70/15/15",
+    "targets_in_optimizer": "TRAIN fit only",
+    "manifest_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V04.json",
+    "manifest_sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115",
+    "connected_components": 706,
+    "fit_components": 494,
+    "calibration_components": 106,
+    "validation_components": 106,
+    "family_support_limitation": "B1 has 6 connected components total (4/1/1) and 18 source documents; B1-specific estimates are descriptive"
+  },
+  "intervention": {
+    "name": "structured_partial_overlap_negative_sampling",
+    "positive_spans": "retain all annotated positives",
+    "negative_spans_per_document": 128,
+    "partial_overlap_quota": 64,
+    "remaining_quota": "stable SHA-256 ranked non-overlap negatives; fill any overlap shortfall",
+    "loss": "unchanged categorical cross entropy over selected candidates",
+    "all_other_losses_and_samplers": "unchanged R13 v06",
+    "model_score_mining": false,
+    "dev_threshold_tuning": false
+  },
+  "data_pack": {
+    "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION",
+    "receipt_sha256": "a07a435b577cb14904f0e6d481e1ac7a4cc034ae715827a20b4df30ff50b5e5b",
+    "fit_documents": 1957,
+    "gold_mentions": 11656,
+    "documents_with_at_least_64_partial_overlap_negatives": 1957,
+    "dev_targets_read": false
+  },
+  "runner": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit.py",
+    "sha256": "5188965508f9f9888bb14fe6ba6c4a2a81ffd0b6365020a5e24a98d2f01b29b5",
+    "sampler_test_path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_sampler.py",
+    "sampler_test_sha256": "4e012c24c33627d8fd3fe7b16be689f1f68024184219d7e0b6f82a8d602786fe",
+    "partitioner_sha256": "c56f55f411af6a914c0d65ad0a80985eec9d2cf51630dfb637f4b73f936667a6",
+    "train_packer_sha256": "549fbae3b9bc162acfc7b267caee2983a0e63f740aeed7abd8b116d2f0c760ba",
+    "historical_loss_implementation": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py",
+    "historical_loss_sha256": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19"
+  },
+  "evaluation_contract": {
+    "primary_input": "same independently rendered historical DEV documents for both arms; commit all candidate outputs before target scoring",
+    "threshold": "unchanged R13 v06 fixed argmax/sigmoid rules; no DEV tuning",
+    "prediction_runner": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_prediction.py",
+    "scoring_runner": "experiments/kestrel-phase-i-perception-slope-v01/src/score_ia01_dev.py",
+    "prediction_runner_sha256": "1b34914f4984dc2986edbe95d0eddf4cce559bb13eacea4066a858c46fd8a279",
+    "scoring_runner_sha256": "cf7cbab3bccd1f1a1b8865fb1944d4e703cd91de1015c55bc25d8da700cbc8d6",
+    "scoring": "accepted R13 v04 metric_doc and aggregate functions; exact per-seed and per-family reports; complete-document exactness",
+    "paired_effect_bootstrap": {"resamples": 5000, "unit": "counterfactual root; all four variants retained", "seed": 20261202, "effect": "treatment minus control, averaged across three matching model seeds"},
+    "qualification_status": "developmental_only",
+    "gold_upstream_diagnostic": "not included in IA01 initial run"
+  },
+  "arms": ["uniform_control", "overlap_curriculum"],
+  "execution_boundary": {
+    "qual_contact_authorized": false,
+    "protected_evaluation_contact_authorized": false,
+    "backbone_weight_modification_authorized": false,
+    "production_integration_authorized": false,
+    "external_teacher_authorized": false
+  }
+}

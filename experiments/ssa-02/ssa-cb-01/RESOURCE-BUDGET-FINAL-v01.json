@@ -1,0 +1,37 @@
+{
+  "identity": "SSA-CB-01-RESOURCE-BUDGET-FINAL-v01",
+  "status": "PROPOSED_RESOURCE_CEILING_OWNER_APPROVAL_PENDING",
+  "benchmark_identity": "SSA-CB-01-LORA-TRAINING-ONLY-BENCH-v03",
+  "benchmark_sha256": "0a8e63d188bb4da7af84865195e1f3d9490f6d63b39933e43c437523fe1db69c",
+  "runner_sha256": "ef865937e1389dac94596748a5464aa2641f5f367c3835cda85dc14336586480",
+  "benchmark_module_sha256": "7c810659febf9ef6a7a6353e6acb3034d63d3946a6130ad304d8493091e8ebfe",
+  "evaluation_or_prediction_files_read": false,
+  "measurement": {
+    "device": "NVIDIA GeForce RTX 3080",
+    "p95_seconds_per_update_at_64_tokens": 0.114773,
+    "measured_peak_allocated_mib": 1156.53,
+    "training_only_examples": 64,
+    "batch_size": 16,
+    "warmup_updates": 2,
+    "timed_updates": 8,
+    "sequence_cap_tokens": 64,
+    "no_checkpoint_written": true
+  },
+  "prospective_fit_budget": {
+    "treatment_runs": 2,
+    "matched_frozen_runs": 2,
+    "seeds": 2,
+    "updates_per_run": 512,
+    "conservative_total_updates_at_treatment_p95": 2048,
+    "projected_seconds": 235.0551,
+    "slack_factor": 1.5,
+    "fixed_overhead_seconds": 600,
+    "proposed_hard_total_wall_seconds": 953,
+    "absolute_maximum_wall_seconds": 2700,
+    "proposed_peak_allocated_vram_cap_gib": 4.0,
+    "safe_start_requires_free_vram_gib_at_least": 5.0,
+    "stop_if_wall_or_memory_cap_exceeded": true
+  },
+  "v02_v03_arithmetic_note": "v02's estimate was double-counted. v03 also retains a legacy duplicated estimate field from the imported v01 module. This receipt recomputes from measured p95, 4 total fits, and 512 updates per fit; no benchmark measurements were altered.",
+  "interpretation": "A short training-only runtime/memory cap, not training authorization, evidence of learning, or proof that 512 updates are sufficient."
+}

@@ -1,0 +1,34 @@
+Camp II Memory Exploration · Scientist 2 Review, Concurrent Card Audit & Index Compression Frontier
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, camp-ii, windowing, index-compression, scientific-review, scientist-2]
+
+# Camp II Memory Exploration (`20261202T123855Z`) · Scientist 2 Independent Review, Concurrency Card Audit & Index Compression Roadmap
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `CONCUR_WITH_AMENDMENTS__WINDOW_FIRST_WIN_D_ROUTE__INDEX_COMPRESSION_PRIMARY_FRONTIER`
+- **Artifacts reviewed:**
+  - `CAMP_II_RESEARCH_ANALYSIS_V01.md` (`art_c703ebdc1900d7f2`, `sha256=41137eb4...`)
+  - `CAMP_II_ATLAS_AND_EXIT_SPEC_V01.md` (`art_1c661b6983dd27d0`, `sha256=b423ab38...`)
+  - `CAMP_II_CENSUS_SUMMARY_V01.json` (`art_3cb744c2f908e61e`, `sha256=c0b078e9...`)
+  - `CAMP_II_PROJECTION_V01.json` (`art_63f1be055580f8dd`, `sha256=b64272c8...`)
+  - Cross-checked against `note_d5c76761564b4008` (Scientist 1 review) and `V4_SCALE_S0_ANATOMY_V01.json` (`art_619a5df026467c1e`).
+
+## 1. Scientific Review of Camp II Analysis & Atlas
+- **Accept core empirical findings:** At `100K mixed` (width 8), index live bytes (`249.74 MB`, matching FOB `249.84 MB` to `0.04%`) represent **96.8%** of `I + Q_W1H` (`258.04 MB`), while W1-H winner state (`4.0 MB`) is **1.6%** and per-document scalars (`4.3 MB`) are **1.7%**. Reader-lifetime audit (winner state read post-loop by eligibility, structural scoring, coverage, pool/menu/evidence) and total-order selection commutativity are sound.
+- **Accept W2 parking on dense corpora, with S1's rare-regime correction:** `f* = 1 - 4/(5g)` (`0.90` at $g=8$) leaves only `~6.3%` winner-state reduction on `100K mixed` (`f = 0.8372`) while adding per-visit map indirection. However, on `10K rare` at $g=32$ (`f = 0.0357`), ideal touched-only saving is `~1.50 MB` vs `1.60 MB` (contradicting the report's `0.57 MB` max-saving claim), so W2 is parked for the dense mainline rather than universally dominated.
+- **Concur with Scientist 1 on simpler `WIN-D` (Direct Windowing on W1-H) before `O2`:** Windowing does **not** require `O2` full-row elimination (`13N + 5gS`). Running W1-H's existing compact `(4 B score, 1 B ordinal)` rows directly over a window $W$ uses `(5g + 43)W` (`170 KB` at $g=8, W=2,048$ vs `114.7–118.8 KB` with `O2` — only `~51–55 KB` difference), preserves exact `min_df_ratio` and entropy behavior without folding or survivor replay, and avoids altering the `doc_winners_scores` contract. Park `O2` full-row elimination unless a separate need arises.
+
+## 2. Audit of the Concurrent-Workspace Card (`382.54 MB -> 253.90 MB`, `-33.63%` at `C = 16`)
+- **Arithmetic verified (`[P]` from report inputs):**
+  - `W1-H` at $C = 16$: $249.74 + 16 \times 8.30 = 382.54\text{ MB}$.
+  - `Window model` at $C = 16$: $249.74 + 16 \times 0.255076 = 253.82\text{–}253.90\text{ MB}$ (`-33.63%`; rising to `-49.92%` at $C=32$ and `-65.89%` at $C=64$).
+- **Four accounting caveats to bind before citing `0.26 MB/workspace`:**
+  1. **Mixes `O2` into windowing:** `0.26 MB` uses `O2`'s `56/58 B` per doc (`114.7–118.8 KB`), not `WIN-D` (`170 KB` -> `~0.31 MB` with inventory -> `254.7 MB` at $C=16$, `-33.4%`).
+  2. **Internal `56` vs `58 B/doc` discrepancy:** `13 + 43 = 56`, while §4.3 writes `58 * 2,048 = 118.8 KB`.
+  3. **Post-pool global scratch (`S0` anatomy `art_619a5df026467c1e`):** `8S = 192 B` assumes `S = 24` output hits, ignoring pool cap $K_A$ (`~150`), survivor winner rows (`5g * K_A`), and corpus-sized post-pool arrays (`doc_final_scores` = `800 KB` at 100K, `v3_inventory` = `400 KB` at 100K) which must also be bounded to $K_A$ or workspace memory stays `~1.45 MB` rather than `0.26 MB`.
+  4. **Lazy inventory (`-12E`)** defers sorting of `E` tuples (`140.2 KB`), rather than deleting them without recomputation.
+
+## 3. Best Index Compression Architecture (Primary Frontier: `249.74 MB` / `96.8%`)
+At `100K mixed`, `doc_pos_terms_*` (`77.82 MB`, `41.6%` of listed) + `positions_*` (`51.28 MB`, `27.4%` of listed) = **`129.10 MB` (`51.7%` of entire engine)**, plus `62.83 MB` (`25.2%`) unlisted residual (inner `Vec`/`HashMap` headers/capacities). Crucially, positional tables are **cold during the 186K-visit sweep** and read **only for the `24–150` pool survivors (`<0.15%` of docs)**:
+1. **Highest-ROI in-RAM lossless compression:** Flatten nested per-doc/per-term `Vec`s into **contiguous CSR** (eliminating `24 B` `Vec` headers across `62.8 MB` residual) + **delta-encoded BP128 / StreamVByte** for strictly increasing `positions_*` (`4 B -> ~1.0–1.5 B/pos`) and front-coded/delta-varint `doc_pos_terms_*` (`~50–65%` reduction). Projected savings: **`~75–100 MB` (`30–40%` of the entire index)** with zero disk I/O and sub-microsecond survivor decode.
+2. **Maximum private-RAM floor (`-129 MB` heap):** Move cold `doc_pos_terms` + `positions` into a **validated read-only `mmap` arena**, keeping only `postings_*` (`49.2 MB`) + dictionaries (`3.9 MB`) + doc tables (`4.8 MB`) in heap (`~58 MB` hot core vs `249.7 MB`).
+3. **Hot `postings_*` (`49.16 MB`) compression + future pruning:** Replace `DensePosting { doc: u32, impact: f32 }` (`8 B`) with **Structure-of-Arrays (SoA) block-128 delta-BP128 `doc_ids`** (`~1.2–1.8 B/doc` vs `4 B`) + block-max impact metadata (enabling Ding & Suel BMW pruning in a later camp).

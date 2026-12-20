@@ -1,0 +1,23 @@
+[package]
+name = "genesis-gen04-descriptive-v02"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+hashbrown = "0.15"
+sha2 = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+genesis-gen04-descriptive-v01 = { path = "../descriptive-v01" }
+neon_lexical_substrate = { path = "../../neon-standalone/crates/neon_lexical_substrate" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

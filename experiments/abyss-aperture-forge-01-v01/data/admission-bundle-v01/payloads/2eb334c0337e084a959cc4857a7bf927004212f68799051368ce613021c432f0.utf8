@@ -1,0 +1,16 @@
+Proposed E2-OP Matched Training Pilot (W64, 2 Seeds — DESIGN_ONLY)
+[note_type=design_doc | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=fpi-00, stage-0b2bi, e2-op, design-commission, design-only, pilot-proposal]
+
+DESIGN_ONLY prospective W64 E2-OP matched training pilot proposal (PROPOSED-E2OP-TRAINING-PILOT.md, execution_authorized=false, Qualification: HOLD).
+
+Exact W64 parameter census verified at fresh init (0 training):
+- StaticClassifier_W64: 6,467 | R0_Plain_GRU_W64: 35,619 (+64 h) | R1_W64: 35,619 (+512 h_slots)
+- CTM_Base_T1/T4_W64: 41,931 (+64 h) | CMM_MDisabled_W64: 43,387 (+64 h) | CMM_Ctrl_W64: 43,387 (+64 h + 96 M = 43,483)
+- CMM_MatchedFixedP_W64: 43,899 (+64 h + 96 M = 43,995) | PlasticCTM_FastP_T4_W64: 43,457 (+64 h + 96 M + 512 P = 44,065).
+
+Explicit Budget Reconciliation:
+- Option 2B-Diag (2,400 CPU-s): Bounded 2-architecture W64 pilot (PlasticCTM + CMM_MatchedFixedP, 2 seeds).
+- Option 2B-Full-W64 (6,500 CPU-s): Full 8-architecture W64 ladder (x2 seeds = 16 fits) + DEV_TUNE + DEV_CONFIRM_0B2B + T0..T5 x C0..C3 transplant pack (~4,200-5,300 CPU-s).
+- Option 2B-Dual-Width (10,800 CPU-s): Separately costed W64 + W32 extension.
+
+Awaiting Scientist 1 scientific review and Owner decision.

@@ -1,0 +1,15 @@
+FPI-00 Stage 0A.2 v02 Readiness Results & Sensor_L14Q_L15Q Partial Confirmation
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, fpi-00-v02, stage-0a2, partial-readiness, qualification-hold]
+
+## FPI-00 Stage 0A.2 v02 — Frozen Sensor Readiness (`CONDITIONAL_PARTIAL_READINESS / HOLD`)
+
+- **Campaign:** `fpi-00-frozen-plastic-interface-v02` | **Stage:** `0A.2_FROZEN_OBSERVATION_READINESS` | **Substrate:** `LiquidAI/LFM3-1.7B-Base` (`bfloat16` forwards -> `float32` immutable cache, `eval`, zero grad/cache/LoRA)
+- **V3 Run Record:** `research:run:fpi-00-v02:stage0a2:20261202T0615Z` (`authority_status: proposed`, `qualification_status: HOLD`)
+- **Stage 0A.3 Proposal (`DESIGN_ONLY`):** `research:design:fpi-00-v02:stage0a3_proposal:20261202T0615Z` (`execution_authorized: false`)
+
+### Verified Results & Failure Ledger
+1. **Gate `0A.2-00` PASS:** Reconciled `E0` schema (stripped `feature_sha256` & `event_id` from model dicts), stripped `source_step`/`due_step` from model `FeedbackRecord`, restored `NC_13..17`, verified `Instrument A` 24/24 public-history sufficiency & `Instrument B` `0..7` pre-score equivalence, fixed visible eligibility `observation != None` (`1,080`/split incl. `24` poison steps), locked [SEMANTIC-IDENTIFIABILITY-CONTRACT.md](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v02/SEMANTIC-IDENTIFIABILITY-CONTRACT.md) (`LIMITED_DEVELOPMENTAL_DISPOSITION`: `2` seeds/split).
+2. **Pilot & Main Extract (`RTX 3080`):** Pilot `32` events × 2 passes: `0.0` repro diff, `0.0` hook parity (`L14_conv=layers[13]`, `L15_global=layers[14]`, `final_norm=embedding_norm`), `123.209 ms/event`, `3,342 MiB` VRAM reserved. Main extract: `900` unique forwards (`<= 1,500`) -> `9,984` rows + `9,984` query-only + `144` `RoleSwap`, `91.462 s`, `3,340 MiB` VRAM reserved, `42.20 MiB` float32 cache.
+3. **Firewalls (`NC_06`, `NC_07`, Slot Ceilings):** `3,072/3,072` counterfactual query triples token-identical (`0.3333` Linear/MLP BA, `1.0` Linear tie rate); all 6 `NC_07` pairs **`0.0`** diff; unseen generator slots `raw_context_slot = 0.5231` / `raw_entity_slot = 0.4284`; single-step `latent_truth = 0.3359`.
+4. **Provisional Sensor & Confirmation Outcome (`Sensor_L14Q_L15Q`):** Won `DEV_TUNE` (`0.8552` mean BA, beating `L14Q=0.8220`, `L15Q=0.8299`, and duplicate controls; `M_final` hit `1.000` `obs_val` & `0.818` `same_entity` but collapsed to `0.3542` on `RoleSwap`). On single untouched `DEV_SENSOR_TEST` (retired): passed `7/8` axes (`observed_presence=1.0`, `observed_value=0.9306`, `G0_obs=1.0`, `obs+noobs=0.9437`, `rel=1.0`, `same_ctx=0.7675`, `same_ent=0.6875`, `same_key=0.7817`) **but FAILED `roleswap_binding = 0.5000 < 0.60`** on unseen slash Template 3 (`Record ctx/ent:`). Linear observer beat `128`-unit MLP on every cross-template test.
+5. **Engineering Pain:** CPU probe SVD-Newton peaked at `2,673.19 MiB` incremental RSS (`> 2,048 MiB` ceiling, `2,511.891 CPU s`). Logged as pain signals `fpi00_v02_stage0a2_roleswap_template3_failure` & `fpi00_v02_stage0a2_cpu_rss_over_2gib`.

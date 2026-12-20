@@ -1,0 +1,267 @@
+{
+  "receipt": "receipts/development/stage3-fresh-eval-a001.json",
+  "population_table": {
+    "familiar": {
+      "C2": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      },
+      "C3": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 572,
+        "wrong": 0,
+        "minimal_rate": 0.5958333333333333
+      },
+      "C4": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 948,
+        "wrong": 0,
+        "minimal_rate": 0.9875
+      },
+      "C5": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      }
+    },
+    "composed_A": {
+      "C2": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      },
+      "C3": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 683,
+        "wrong": 0,
+        "minimal_rate": 0.7114583333333333
+      },
+      "C4": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 944,
+        "wrong": 0,
+        "minimal_rate": 0.9833333333333333
+      },
+      "C5": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      }
+    },
+    "composed_B": {
+      "C2": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      },
+      "C3": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 677,
+        "wrong": 0,
+        "minimal_rate": 0.7052083333333333
+      },
+      "C4": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 937,
+        "wrong": 0,
+        "minimal_rate": 0.9760416666666667
+      },
+      "C5": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      }
+    },
+    "adverse": {
+      "C2": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      },
+      "C3": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 547,
+        "wrong": 0,
+        "minimal_rate": 0.5697916666666667
+      },
+      "C4": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 946,
+        "wrong": 0,
+        "minimal_rate": 0.9854166666666667
+      },
+      "C5": {
+        "targets": 960,
+        "answered": 960,
+        "minimal": 960,
+        "wrong": 0,
+        "minimal_rate": 1.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "F1",
+      "figure": {
+        "wrong_total": 0,
+        "min_rate_C2_C5": 1.0
+      },
+      "rule": "wrong == 0 everywhere; C2 and C5 minimal rate == 1.000 everywhere",
+      "result": "PASS"
+    },
+    {
+      "id": "F2",
+      "figure": {
+        "C4_familiar": 0.9875,
+        "C3_familiar": 0.5958333333333333,
+        "gap": 0.3916666666666667
+      },
+      "rule": "C4 >= 0.90; C3 <= 0.65; C4 - C3 >= 0.25 (familiar)",
+      "result": "PASS"
+    },
+    {
+      "id": "F3",
+      "figure": {
+        "C4_composed_A": 0.9833333333333333,
+        "C4_composed_B": 0.9760416666666667
+      },
+      "rule": "C4 >= 0.80 on composed A and on composed B separately",
+      "result": "PASS"
+    },
+    {
+      "id": "F4",
+      "figure": {
+        "C4_adverse": 0.9854166666666667
+      },
+      "rule": "C4 >= 0.75 on adverse",
+      "result": "PASS"
+    },
+    {
+      "id": "F5",
+      "figure": {
+        "C4_reset": 0.34479166666666666,
+        "C4_full": 0.9875,
+        "drop": 0.6427083333333334
+      },
+      "rule": "reset C4 <= 0.35 and full - reset >= 0.50 (familiar)",
+      "result": "PASS"
+    },
+    {
+      "id": "F6",
+      "figure": {
+        "C4_ablate_experience": 0.9864583333333333,
+        "g_full": 0.6427083333333334,
+        "g_census": 0.6416666666666666,
+        "ratio": 0.99837925445705
+      },
+      "rule": "(census-only - reset) / (full - reset) >= 0.80 (familiar)",
+      "result": "PASS"
+    },
+    {
+      "id": "F7",
+      "figure": {
+        "C4_full": 0.9875,
+        "C4_frozen_acquisition_at_24": 0.9875,
+        "difference": 0.0
+      },
+      "rule": "full - frozen-acquisition in [0.00, 0.05] (familiar)",
+      "result": "PASS"
+    },
+    {
+      "id": "F8",
+      "figure": {
+        "per_history_C5_over_C2_constructions": [
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ]
+      },
+      "rule": "C5/C2 constructions in [1.0, 4.0] for every Stage 3 development history",
+      "result": "PASS"
+    },
+    {
+      "id": "F9",
+      "figure": {
+        "per_history_learner_over_C2": [
+          1.232,
+          1.182,
+          1.2951,
+          1.1684,
+          1.2857
+        ]
+      },
+      "rule": "(C4 matches + acquisition constructions)/C2 constructions in [0.80, 1.50]",
+      "result": "PASS"
+    },
+    {
+      "id": "F10",
+      "figure": {
+        "per_history_windows": [
+          {
+            "history": 1,
+            "w25_96": 1.0,
+            "w97_192": 1.0
+          },
+          {
+            "history": 2,
+            "w25_96": 0.9722222222222222,
+            "w97_192": 0.9895833333333334
+          },
+          {
+            "history": 3,
+            "w25_96": 0.9861111111111112,
+            "w97_192": 1.0
+          },
+          {
+            "history": 4,
+            "w25_96": 0.9861111111111112,
+            "w97_192": 0.9895833333333334
+          },
+          {
+            "history": 5,
+            "w25_96": 0.9722222222222222,
+            "w97_192": 1.0
+          }
+        ]
+      },
+      "rule": "per history: C4 in 25-96 >= 0.90 and in 97-192 >= 0.95",
+      "result": "PASS"
+    },
+    {
+      "id": "F11",
+      "figure": {
+        "gap": 0.3916666666666667,
+        "max_F9": 1.295065601825442
+      },
+      "rule": "useful only if F2 gap >= 0.25 and F9 <= 1.50",
+      "result": "PASS"
+    }
+  ],
+  "passed": 11,
+  "failed": 0
+}

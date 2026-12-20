@@ -1,0 +1,402 @@
+{
+  "stage1": {
+    "terms": 189,
+    "semantic_classes": 44,
+    "shrinking_proposals": 141,
+    "added_rules": 13,
+    "scalar_checks": 832,
+    "rules": [
+      "!!a -> a",
+      "(a&a) -> a",
+      "(a|a) -> a",
+      "(a&(a|b)) -> a",
+      "(a|(a&b)) -> a",
+      "(a&(a&b)) -> (a&b)",
+      "(a|(a|b)) -> (a|b)",
+      "!(a&!a) -> (a|!a)",
+      "!(a&!b) -> (b|!a)",
+      "!(a|!a) -> (a&!a)",
+      "!(a|!b) -> (b&!a)",
+      "(!a&!b) -> !(a|b)",
+      "(!a|!b) -> !(a&b)"
+    ]
+  },
+  "stage2": {
+    "terms": 426,
+    "semantic_classes": 196,
+    "shrinking_proposals": 150,
+    "added_rules": 28,
+    "scalar_checks": 1792,
+    "rules": [
+      "(a&(b|(a|c))) -> a",
+      "(a|(b&(a&c))) -> a",
+      "(a&(b&(a|c))) -> (a&b)",
+      "((a&b)&(a|b)) -> (a&b)",
+      "((a&b)&(a|c)) -> (a&b)",
+      "(a|(b|(a&c))) -> (a|b)",
+      "((a&b)|(a|b)) -> (a|b)",
+      "((a&b)|(a|c)) -> (a|c)",
+      "(a&(b&(a&c))) -> (a&(b&c))",
+      "(a&(b|(a&c))) -> (a&(b|c))",
+      "((a&b)&(a&c)) -> (a&(b&c))",
+      "((a|b)&(a|c)) -> (a|(b&c))",
+      "(a|(b&(a|c))) -> (a|(b&c))",
+      "(a|(b|(a|c))) -> (a|(b|c))",
+      "((a&b)|(a&c)) -> (a&(b|c))",
+      "((a|b)|(a|c)) -> (a|(b|c))",
+      "!(a&(b&!a)) -> (a|!(a&b))",
+      "!(a&(b&!b)) -> (b|!(a&b))",
+      "!(a&(b&!c)) -> (c|!(a&b))",
+      "!(a|(b|!a)) -> (a&!(a|b))",
+      "!(a|(b|!b)) -> (b&!(a|b))",
+      "!(a|(b|!c)) -> (c&!(a|b))",
+      "(!a&(a&!b)) -> (a&!(a|b))",
+      "(!a&(b&!b)) -> (b&!(a|b))",
+      "(!a&(b&!c)) -> (b&!(a|c))",
+      "(!a|(a|!b)) -> (a|!(a&b))",
+      "(!a|(b|!b)) -> (b|!(a&b))",
+      "(!a|(b|!c)) -> (b|!(a&c))"
+    ]
+  },
+  "stage2_raw_constructed": 2283,
+  "stage2_with_prior_constructed": 723,
+  "sparse_equality_risk": {
+    "classical_only": {
+      "candidate_equalities": 2187,
+      "false_universal_equalities": 400,
+      "worlds": [
+        21,
+        22,
+        25,
+        26,
+        37,
+        38,
+        41,
+        42
+      ]
+    },
+    "eight_signed": {
+      "candidate_equalities": 2193,
+      "false_universal_equalities": 480,
+      "worlds": [
+        45,
+        7,
+        31,
+        17,
+        32,
+        33,
+        40,
+        21
+      ]
+    }
+  },
+  "heldout_4_variables_size9": {
+    "commutativity_only": {
+      "rows": [
+        {
+          "size": 1,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 4
+        },
+        {
+          "size": 2,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 8
+        },
+        {
+          "size": 3,
+          "constructed": 24,
+          "retained": 24,
+          "distinct_semantics_cumulative": 20
+        },
+        {
+          "size": 4,
+          "constructed": 56,
+          "retained": 56,
+          "distinct_semantics_cumulative": 64
+        },
+        {
+          "size": 5,
+          "constructed": 268,
+          "retained": 268,
+          "distinct_semantics_cumulative": 96
+        },
+        {
+          "size": 6,
+          "constructed": 908,
+          "retained": 908,
+          "distinct_semantics_cumulative": 416
+        },
+        {
+          "size": 7,
+          "constructed": 4100,
+          "retained": 4100,
+          "distinct_semantics_cumulative": 564
+        },
+        {
+          "size": 8,
+          "constructed": 16196,
+          "retained": 16196,
+          "distinct_semantics_cumulative": 2280
+        },
+        {
+          "size": 9,
+          "constructed": 72316,
+          "retained": 72316,
+          "distinct_semantics_cumulative": 4168
+        }
+      ],
+      "constructed": 93876,
+      "retained": 93876,
+      "elapsed_s_diagnostic": 0.6146437830000053
+    },
+    "learned_generation_1": {
+      "rows": [
+        {
+          "size": 1,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 4
+        },
+        {
+          "size": 2,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 8
+        },
+        {
+          "size": 3,
+          "constructed": 24,
+          "retained": 12,
+          "distinct_semantics_cumulative": 20
+        },
+        {
+          "size": 4,
+          "constructed": 44,
+          "retained": 44,
+          "distinct_semantics_cumulative": 64
+        },
+        {
+          "size": 5,
+          "constructed": 160,
+          "retained": 48,
+          "distinct_semantics_cumulative": 96
+        },
+        {
+          "size": 6,
+          "constructed": 496,
+          "retained": 432,
+          "distinct_semantics_cumulative": 416
+        },
+        {
+          "size": 7,
+          "constructed": 1324,
+          "retained": 804,
+          "distinct_semantics_cumulative": 564
+        },
+        {
+          "size": 8,
+          "constructed": 5700,
+          "retained": 4740,
+          "distinct_semantics_cumulative": 2280
+        },
+        {
+          "size": 9,
+          "constructed": 17760,
+          "retained": 14816,
+          "distinct_semantics_cumulative": 4168
+        }
+      ],
+      "constructed": 25516,
+      "retained": 20904,
+      "elapsed_s_diagnostic": 0.3877854240000005
+    },
+    "learned_generations_1_2": {
+      "rows": [
+        {
+          "size": 1,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 4
+        },
+        {
+          "size": 2,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 8
+        },
+        {
+          "size": 3,
+          "constructed": 24,
+          "retained": 12,
+          "distinct_semantics_cumulative": 20
+        },
+        {
+          "size": 4,
+          "constructed": 44,
+          "retained": 44,
+          "distinct_semantics_cumulative": 64
+        },
+        {
+          "size": 5,
+          "constructed": 160,
+          "retained": 48,
+          "distinct_semantics_cumulative": 96
+        },
+        {
+          "size": 6,
+          "constructed": 496,
+          "retained": 432,
+          "distinct_semantics_cumulative": 416
+        },
+        {
+          "size": 7,
+          "constructed": 1324,
+          "retained": 312,
+          "distinct_semantics_cumulative": 564
+        },
+        {
+          "size": 8,
+          "constructed": 5208,
+          "retained": 3288,
+          "distinct_semantics_cumulative": 2280
+        },
+        {
+          "size": 9,
+          "constructed": 12372,
+          "retained": 6432,
+          "distinct_semantics_cumulative": 4168
+        }
+      ],
+      "constructed": 19636,
+      "retained": 10576,
+      "elapsed_s_diagnostic": 0.5505678930000073
+    },
+    "exact_signature_dp": {
+      "rows": [
+        {
+          "size": 1,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 4
+        },
+        {
+          "size": 2,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 8
+        },
+        {
+          "size": 3,
+          "constructed": 24,
+          "retained": 12,
+          "distinct_semantics_cumulative": 20
+        },
+        {
+          "size": 4,
+          "constructed": 44,
+          "retained": 44,
+          "distinct_semantics_cumulative": 64
+        },
+        {
+          "size": 5,
+          "constructed": 160,
+          "retained": 32,
+          "distinct_semantics_cumulative": 96
+        },
+        {
+          "size": 6,
+          "constructed": 480,
+          "retained": 320,
+          "distinct_semantics_cumulative": 416
+        },
+        {
+          "size": 7,
+          "constructed": 1084,
+          "retained": 148,
+          "distinct_semantics_cumulative": 564
+        },
+        {
+          "size": 8,
+          "constructed": 4020,
+          "retained": 1716,
+          "distinct_semantics_cumulative": 2280
+        },
+        {
+          "size": 9,
+          "constructed": 8208,
+          "retained": 1888,
+          "distinct_semantics_cumulative": 4168
+        }
+      ],
+      "constructed": 14028,
+      "retained": 4168,
+      "elapsed_s_diagnostic": 0.04982002699999555
+    },
+    "signature_dp_plus_learned": {
+      "rows": [
+        {
+          "size": 1,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 4
+        },
+        {
+          "size": 2,
+          "constructed": 4,
+          "retained": 4,
+          "distinct_semantics_cumulative": 8
+        },
+        {
+          "size": 3,
+          "constructed": 24,
+          "retained": 12,
+          "distinct_semantics_cumulative": 20
+        },
+        {
+          "size": 4,
+          "constructed": 44,
+          "retained": 44,
+          "distinct_semantics_cumulative": 64
+        },
+        {
+          "size": 5,
+          "constructed": 160,
+          "retained": 32,
+          "distinct_semantics_cumulative": 96
+        },
+        {
+          "size": 6,
+          "constructed": 480,
+          "retained": 320,
+          "distinct_semantics_cumulative": 416
+        },
+        {
+          "size": 7,
+          "constructed": 1084,
+          "retained": 148,
+          "distinct_semantics_cumulative": 564
+        },
+        {
+          "size": 8,
+          "constructed": 4020,
+          "retained": 1716,
+          "distinct_semantics_cumulative": 2280
+        },
+        {
+          "size": 9,
+          "constructed": 8208,
+          "retained": 1888,
+          "distinct_semantics_cumulative": 4168
+        }
+      ],
+      "constructed": 14028,
+      "retained": 4168,
+      "elapsed_s_diagnostic": 0.39668751499999644
+    }
+  },
+  "coverage_exact_at_each_bound": true,
+  "scope": "pure constant-free propositional AND/OR/NOT, 3-variable training, 4-variable larger bounded census; no quantifiers, admission, native runtime or autonomous task stream."
+}

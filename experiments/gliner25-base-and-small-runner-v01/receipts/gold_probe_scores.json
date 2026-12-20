@@ -1,0 +1,1520 @@
+{
+  "note": "Single-annotator exploratory probe (probe/gold.json, 36 passages, 160 gold entities); NOT human-adjudicated ground truth.",
+  "arms": {
+    "Base_FP32_Strict": {
+      "passages_total": 36,
+      "passages_invoked_neural": 36,
+      "rescued_hits": 0,
+      "tp": 133,
+      "fp": 192,
+      "fn": 27,
+      "precision": 0.4092,
+      "recall": 0.8313,
+      "f1": 0.5485,
+      "type_accuracy": 0.8947,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 112,
+      "registered_recall": 0.8485,
+      "per_class": {
+        "character": {
+          "tp": 92,
+          "fp": 17,
+          "fn": 3,
+          "precision": 0.844,
+          "recall": 0.9684
+        },
+        "concept": {
+          "tp": 9,
+          "fp": 34,
+          "fn": 15,
+          "precision": 0.2093,
+          "recall": 0.375
+        },
+        "faction": {
+          "tp": 10,
+          "fp": 21,
+          "fn": 5,
+          "precision": 0.3226,
+          "recall": 0.6667
+        },
+        "item": {
+          "tp": 4,
+          "fp": 75,
+          "fn": 3,
+          "precision": 0.0506,
+          "recall": 0.5714
+        },
+        "location": {
+          "tp": 18,
+          "fp": 45,
+          "fn": 1,
+          "precision": 0.2857,
+          "recall": 0.9474
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "highway",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p00",
+          "surface": "tank truck",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "front door",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "briefcase",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "multiculturalism",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "character"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p02",
+          "entity": "plymouth fury",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p02",
+          "entity": "genome",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "dynanet",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "junkyard",
+          "gold_kind": "location",
+          "novel": true
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p06",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p08",
+          "entity": "il migliore",
+          "gold_kind": "faction",
+          "novel": false
+        },
+        {
+          "pid": "p10",
+          "entity": "ryan",
+          "gold_kind": "character",
+          "novel": false
+        }
+      ]
+    },
+    "Base_Hybrid_FP16": {
+      "passages_total": 36,
+      "passages_invoked_neural": 36,
+      "rescued_hits": 0,
+      "tp": 133,
+      "fp": 192,
+      "fn": 27,
+      "precision": 0.4092,
+      "recall": 0.8313,
+      "f1": 0.5485,
+      "type_accuracy": 0.8947,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 112,
+      "registered_recall": 0.8485,
+      "per_class": {
+        "character": {
+          "tp": 92,
+          "fp": 18,
+          "fn": 3,
+          "precision": 0.8364,
+          "recall": 0.9684
+        },
+        "concept": {
+          "tp": 9,
+          "fp": 34,
+          "fn": 15,
+          "precision": 0.2093,
+          "recall": 0.375
+        },
+        "faction": {
+          "tp": 10,
+          "fp": 20,
+          "fn": 5,
+          "precision": 0.3333,
+          "recall": 0.6667
+        },
+        "item": {
+          "tp": 4,
+          "fp": 75,
+          "fn": 3,
+          "precision": 0.0506,
+          "recall": 0.5714
+        },
+        "location": {
+          "tp": 18,
+          "fp": 45,
+          "fn": 1,
+          "precision": 0.2857,
+          "recall": 0.9474
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "highway",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p00",
+          "surface": "tank truck",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "front door",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "briefcase",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "multiculturalism",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "character"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p02",
+          "entity": "plymouth fury",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p02",
+          "entity": "genome",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "dynanet",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "junkyard",
+          "gold_kind": "location",
+          "novel": true
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p06",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p08",
+          "entity": "il migliore",
+          "gold_kind": "faction",
+          "novel": false
+        },
+        {
+          "pid": "p10",
+          "entity": "ryan",
+          "gold_kind": "character",
+          "novel": false
+        }
+      ]
+    },
+    "Base_Hybrid_Rescue": {
+      "passages_total": 36,
+      "passages_invoked_neural": 36,
+      "rescued_hits": 37,
+      "tp": 151,
+      "fp": 192,
+      "fn": 9,
+      "precision": 0.4402,
+      "recall": 0.9437,
+      "f1": 0.6004,
+      "type_accuracy": 0.8344,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 130,
+      "registered_recall": 0.9848,
+      "per_class": {
+        "character": {
+          "tp": 95,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.8407,
+          "recall": 1.0
+        },
+        "concept": {
+          "tp": 20,
+          "fp": 34,
+          "fn": 4,
+          "precision": 0.3704,
+          "recall": 0.8333
+        },
+        "faction": {
+          "tp": 14,
+          "fp": 20,
+          "fn": 1,
+          "precision": 0.4118,
+          "recall": 0.9333
+        },
+        "item": {
+          "tp": 4,
+          "fp": 75,
+          "fn": 3,
+          "precision": 0.0506,
+          "recall": 0.5714
+        },
+        "location": {
+          "tp": 18,
+          "fp": 45,
+          "fn": 1,
+          "precision": 0.2857,
+          "recall": 0.9474
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "highway",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p00",
+          "surface": "tank truck",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "front door",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p01",
+          "surface": "multiculturalism",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p01",
+          "surface": "briefcase",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p02",
+          "surface": "car",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p02",
+          "surface": "wall",
+          "pred_kind": "item"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p02",
+          "entity": "plymouth fury",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p04",
+          "entity": "junkyard",
+          "gold_kind": "location",
+          "novel": true
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p16",
+          "entity": "fisty",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p25",
+          "entity": "elixir",
+          "gold_kind": "concept",
+          "novel": true
+        },
+        {
+          "pid": "p26",
+          "entity": "elixir",
+          "gold_kind": "concept",
+          "novel": true
+        },
+        {
+          "pid": "p27",
+          "entity": "plymouth fury",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p27",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        }
+      ]
+    },
+    "Small_FP32_Strict": {
+      "passages_total": 36,
+      "passages_invoked_neural": 36,
+      "rescued_hits": 0,
+      "tp": 124,
+      "fp": 110,
+      "fn": 36,
+      "precision": 0.5299,
+      "recall": 0.775,
+      "f1": 0.6294,
+      "type_accuracy": 0.879,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 103,
+      "registered_recall": 0.7803,
+      "per_class": {
+        "character": {
+          "tp": 83,
+          "fp": 4,
+          "fn": 12,
+          "precision": 0.954,
+          "recall": 0.8737
+        },
+        "concept": {
+          "tp": 7,
+          "fp": 17,
+          "fn": 17,
+          "precision": 0.2917,
+          "recall": 0.2917
+        },
+        "faction": {
+          "tp": 11,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.4583,
+          "recall": 0.7333
+        },
+        "item": {
+          "tp": 6,
+          "fp": 56,
+          "fn": 1,
+          "precision": 0.0968,
+          "recall": 0.8571
+        },
+        "location": {
+          "tp": 17,
+          "fp": 20,
+          "fn": 2,
+          "precision": 0.4595,
+          "recall": 0.8947
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "bliss-addict meth-head",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "immortal",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p02",
+          "surface": "wall",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p03",
+          "surface": "counter",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p03",
+          "surface": "banknotes",
+          "pred_kind": "item"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p01",
+          "entity": "ryan",
+          "gold_kind": "character",
+          "novel": false
+        },
+        {
+          "pid": "p01",
+          "entity": "wrangler",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p02",
+          "entity": "genome",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "wyvern",
+          "gold_kind": "character",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "leo hargraves",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p06",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p07",
+          "entity": "new rome",
+          "gold_kind": "location",
+          "novel": false
+        }
+      ]
+    },
+    "Small_Hybrid_FP16": {
+      "passages_total": 36,
+      "passages_invoked_neural": 36,
+      "rescued_hits": 0,
+      "tp": 124,
+      "fp": 110,
+      "fn": 36,
+      "precision": 0.5299,
+      "recall": 0.775,
+      "f1": 0.6294,
+      "type_accuracy": 0.879,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 103,
+      "registered_recall": 0.7803,
+      "per_class": {
+        "character": {
+          "tp": 83,
+          "fp": 4,
+          "fn": 12,
+          "precision": 0.954,
+          "recall": 0.8737
+        },
+        "concept": {
+          "tp": 7,
+          "fp": 17,
+          "fn": 17,
+          "precision": 0.2917,
+          "recall": 0.2917
+        },
+        "faction": {
+          "tp": 11,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.4583,
+          "recall": 0.7333
+        },
+        "item": {
+          "tp": 6,
+          "fp": 56,
+          "fn": 1,
+          "precision": 0.0968,
+          "recall": 0.8571
+        },
+        "location": {
+          "tp": 17,
+          "fp": 20,
+          "fn": 2,
+          "precision": 0.4595,
+          "recall": 0.8947
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "bliss-addict meth-head",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "immortal",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p02",
+          "surface": "wall",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p03",
+          "surface": "counter",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p03",
+          "surface": "banknotes",
+          "pred_kind": "item"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p01",
+          "entity": "ryan",
+          "gold_kind": "character",
+          "novel": false
+        },
+        {
+          "pid": "p01",
+          "entity": "wrangler",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p02",
+          "entity": "genome",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "wyvern",
+          "gold_kind": "character",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "leo hargraves",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p06",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p07",
+          "entity": "new rome",
+          "gold_kind": "location",
+          "novel": false
+        }
+      ]
+    },
+    "Small_Rescue_ArmD": {
+      "passages_total": 36,
+      "passages_invoked_neural": 36,
+      "rescued_hits": 52,
+      "tp": 147,
+      "fp": 110,
+      "fn": 13,
+      "precision": 0.572,
+      "recall": 0.9187,
+      "f1": 0.705,
+      "type_accuracy": 0.8299,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 126,
+      "registered_recall": 0.9545,
+      "per_class": {
+        "character": {
+          "tp": 92,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.9583,
+          "recall": 0.9684
+        },
+        "concept": {
+          "tp": 17,
+          "fp": 17,
+          "fn": 7,
+          "precision": 0.5,
+          "recall": 0.7083
+        },
+        "faction": {
+          "tp": 14,
+          "fp": 13,
+          "fn": 1,
+          "precision": 0.5185,
+          "recall": 0.9333
+        },
+        "item": {
+          "tp": 6,
+          "fp": 56,
+          "fn": 1,
+          "precision": 0.0968,
+          "recall": 0.8571
+        },
+        "location": {
+          "tp": 18,
+          "fp": 20,
+          "fn": 1,
+          "precision": 0.4737,
+          "recall": 0.9474
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "bliss-addict meth-head",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "immortal",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "wall",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p03",
+          "surface": "counter",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p03",
+          "surface": "banknotes",
+          "pred_kind": "item"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "leo hargraves",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p07",
+          "entity": "new rome",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p07",
+          "entity": "psycho",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p10",
+          "entity": "gruntie",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p16",
+          "entity": "fisty",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p22",
+          "entity": "psycho",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p25",
+          "entity": "elixir",
+          "gold_kind": "concept",
+          "novel": true
+        }
+      ]
+    },
+    "Small_Select_n1_ArmE": {
+      "passages_total": 36,
+      "passages_invoked_neural": 30,
+      "rescued_hits": 80,
+      "tp": 147,
+      "fp": 91,
+      "fn": 13,
+      "precision": 0.6176,
+      "recall": 0.9187,
+      "f1": 0.7387,
+      "type_accuracy": 0.8367,
+      "novel_gold_total": 28,
+      "novel_tp": 21,
+      "novel_recall": 0.75,
+      "registered_gold_total": 132,
+      "registered_tp": 126,
+      "registered_recall": 0.9545,
+      "per_class": {
+        "character": {
+          "tp": 92,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.9583,
+          "recall": 0.9684
+        },
+        "concept": {
+          "tp": 17,
+          "fp": 13,
+          "fn": 7,
+          "precision": 0.5667,
+          "recall": 0.7083
+        },
+        "faction": {
+          "tp": 14,
+          "fp": 12,
+          "fn": 1,
+          "precision": 0.5385,
+          "recall": 0.9333
+        },
+        "item": {
+          "tp": 6,
+          "fp": 46,
+          "fn": 1,
+          "precision": 0.1154,
+          "recall": 0.8571
+        },
+        "location": {
+          "tp": 18,
+          "fp": 16,
+          "fn": 1,
+          "precision": 0.5294,
+          "recall": 0.9474
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "bliss-addict meth-head",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "immortal",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "wall",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p03",
+          "surface": "counter",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p03",
+          "surface": "banknotes",
+          "pred_kind": "item"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "leo hargraves",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p07",
+          "entity": "new rome",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p07",
+          "entity": "psycho",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p10",
+          "entity": "gruntie",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p16",
+          "entity": "fisty",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p22",
+          "entity": "psycho",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p25",
+          "entity": "elixir",
+          "gold_kind": "concept",
+          "novel": true
+        }
+      ]
+    },
+    "Small_Select_n2_ArmE": {
+      "passages_total": 36,
+      "passages_invoked_neural": 21,
+      "rescued_hits": 126,
+      "tp": 144,
+      "fp": 58,
+      "fn": 16,
+      "precision": 0.7129,
+      "recall": 0.9,
+      "f1": 0.7956,
+      "type_accuracy": 0.8403,
+      "novel_gold_total": 28,
+      "novel_tp": 18,
+      "novel_recall": 0.6429,
+      "registered_gold_total": 132,
+      "registered_tp": 126,
+      "registered_recall": 0.9545,
+      "per_class": {
+        "character": {
+          "tp": 91,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.9681,
+          "recall": 0.9579
+        },
+        "concept": {
+          "tp": 17,
+          "fp": 8,
+          "fn": 7,
+          "precision": 0.68,
+          "recall": 0.7083
+        },
+        "faction": {
+          "tp": 14,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.6087,
+          "recall": 0.9333
+        },
+        "item": {
+          "tp": 5,
+          "fp": 30,
+          "fn": 2,
+          "precision": 0.1429,
+          "recall": 0.7143
+        },
+        "location": {
+          "tp": 17,
+          "fp": 8,
+          "fn": 2,
+          "precision": 0.68,
+          "recall": 0.8947
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "bliss-addict meth-head",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "immortal",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p02",
+          "surface": "wall",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p02",
+          "surface": "assassin",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p02",
+          "surface": "spanish muchacho",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p05",
+          "surface": "merchandising rights",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p06",
+          "surface": "new hardware",
+          "pred_kind": "item"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "leo hargraves",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p07",
+          "entity": "new rome",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p07",
+          "entity": "psycho",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p10",
+          "entity": "gruntie",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p12",
+          "entity": "adam",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p16",
+          "entity": "fisty",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p21",
+          "entity": "junkyard",
+          "gold_kind": "location",
+          "novel": true
+        }
+      ]
+    },
+    "Small_Select_n3_ArmE": {
+      "passages_total": 36,
+      "passages_invoked_neural": 10,
+      "rescued_hits": 172,
+      "tp": 137,
+      "fp": 29,
+      "fn": 23,
+      "precision": 0.8253,
+      "recall": 0.8562,
+      "f1": 0.8405,
+      "type_accuracy": 0.8394,
+      "novel_gold_total": 28,
+      "novel_tp": 12,
+      "novel_recall": 0.4286,
+      "registered_gold_total": 132,
+      "registered_tp": 125,
+      "registered_recall": 0.947,
+      "per_class": {
+        "character": {
+          "tp": 91,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.9891,
+          "recall": 0.9579
+        },
+        "concept": {
+          "tp": 17,
+          "fp": 6,
+          "fn": 7,
+          "precision": 0.7391,
+          "recall": 0.7083
+        },
+        "faction": {
+          "tp": 12,
+          "fp": 5,
+          "fn": 3,
+          "precision": 0.7059,
+          "recall": 0.8
+        },
+        "item": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 3,
+          "precision": 0.2353,
+          "recall": 0.5714
+        },
+        "location": {
+          "tp": 13,
+          "fp": 4,
+          "fn": 6,
+          "precision": 0.7647,
+          "recall": 0.6842
+        }
+      },
+      "sample_fps": [
+        {
+          "pid": "p00",
+          "surface": "bliss-addict meth-head",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p01",
+          "surface": "barman",
+          "pred_kind": "character"
+        },
+        {
+          "pid": "p01",
+          "surface": "mushrooms",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "bomb",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p01",
+          "surface": "immortal",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p05",
+          "surface": "merchandising rights",
+          "pred_kind": "item"
+        },
+        {
+          "pid": "p07",
+          "surface": "new rome\u2019s colosseum",
+          "pred_kind": "location"
+        },
+        {
+          "pid": "p10",
+          "surface": "video game",
+          "pred_kind": "concept"
+        },
+        {
+          "pid": "p10",
+          "surface": "mooks",
+          "pred_kind": "faction"
+        },
+        {
+          "pid": "p10",
+          "surface": "superpower",
+          "pred_kind": "concept"
+        }
+      ],
+      "sample_fns": [
+        {
+          "pid": "p00",
+          "entity": "bliss",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p02",
+          "entity": "wrangler",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p02",
+          "entity": "plymouth fury",
+          "gold_kind": "item",
+          "novel": true
+        },
+        {
+          "pid": "p04",
+          "entity": "junkyard",
+          "gold_kind": "location",
+          "novel": true
+        },
+        {
+          "pid": "p04",
+          "entity": "genius",
+          "gold_kind": "concept",
+          "novel": false
+        },
+        {
+          "pid": "p05",
+          "entity": "leo hargraves",
+          "gold_kind": "character",
+          "novel": true
+        },
+        {
+          "pid": "p05",
+          "entity": "carnival",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p06",
+          "entity": "meta",
+          "gold_kind": "faction",
+          "novel": true
+        },
+        {
+          "pid": "p07",
+          "entity": "new rome",
+          "gold_kind": "location",
+          "novel": false
+        },
+        {
+          "pid": "p07",
+          "entity": "psycho",
+          "gold_kind": "concept",
+          "novel": false
+        }
+      ]
+    }
+  }
+}

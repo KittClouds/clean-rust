@@ -1,0 +1,8 @@
+# C10 · Qualification Boundary & Supported Claims
+
+- **Disposition:** **`HOLD`** (`proposed` experimental research only; zero production deployment, autonomous promotion, or remote execution authorized).
+- **Clean-Room Boundaries Verified:** Zero Transformer/attention/QKV components; zero external weights, language APIs, GPU execution, or cloud usage; `VESPER-LG-v1.0-frozen`, `a001`–`a038`, `CHLADNI`, and `AMPHORA-00` verified byte-for-byte identical before and after Commission 10 (`all_frozen_unchanged = True` across `17` hashed paths in [C10-FROZEN-DIGESTS.json](file:///c:/code%20land/clean-rust/experiments/lg-c01-intervention-observatory-v01/manifests/commission10/C10-FROZEN-DIGESTS.json)).
+- **What Is Established (Bounded Local Worlds):**
+  - Selective integration (`VESPER-LG-v2-experimental`) reproduces all `v1.0-frozen` safety and delusion controls (`0` melts across `30` dev + `40` confirm worlds) while solving `40/40` 8-step synergistic/regularity/refinement developmental loops (`0` melts) where single-organ ablations fall to `0/40`.
+  - Three-bank `64 KiB` archiving preserves active contractual witnesses without silent eviction (`CAPACITY_SATURATED_REFUSE_NEW_OBLIGATION`), maintains unbiased stratified Horvitz-Thompson inference (`bias = -0.1463` on `899.75` true total), and stamps developmental buffers `NON_STATISTICAL_DEVELOPMENTAL`.
+- **Explicit Non-Claims:** Does not establish open-world natural language learning, autonomous physical law invention outside declared hypothesis families, universal Lipschitz certification from finite data, or general cross-domain intelligence.

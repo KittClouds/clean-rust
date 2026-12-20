@@ -1,0 +1,24 @@
+store: revision=1 live_keys=8
+publish 1: published 1
+scan of publication 1: publication 1 with 5 match(es)
+  "Ann Smith" [0, 9) Canonical entities=["ann"]
+  "Ember Gate" [18, 28) Canonical entities=["ember"]
+  "Iron Dawn Guard" [30, 45) Canonical entities=["guard"]
+  "Ann" [47, 50) Alias entities=["ann"]
+  "Ember Gate" [60, 70) Canonical entities=["ember"]
+after casing change: currency=RecognitionCurrent lexical_behind_by=1
+metadata renewal: automaton reused=true
+publish metadata renewal: redundant (current 1)
+after recognition change: currency=RecognitionStale
+recognition renewal: automaton reused=false
+publish recognition renewal: published 2
+after publication: currency=Current
+scan of the renewed publication: publication 2 with 5 match(es)
+  "Ann Smith" [0, 9) Canonical entities=["ann"]
+  "Ember" [18, 23) AutoAlias entities=["ember"]
+  "Iron Dawn Guard" [30, 45) Canonical entities=["guard"]
+  "Ann" [47, 50) Alias entities=["ann"]
+  "Ember" [60, 65) AutoAlias entities=["ember"]
+live-key limit: KeyLimit { keys: 4, max: 3 }; live_keys=3 revision=1
+tight build: refused with Kernel(TooManyPatterns { count: 8, max: 2 })
+serving publication after the refused build: 2

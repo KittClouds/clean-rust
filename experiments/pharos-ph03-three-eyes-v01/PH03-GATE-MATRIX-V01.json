@@ -1,0 +1,87 @@
+{
+  "campaign": "pharos-ph03-three-eyes-v01",
+  "document_role": "qualification_gate_matrix",
+  "terminal_disposition": "PHAROS_PH03_THREE_EYES_COMPLETE_SCOPED",
+  "authority_status": "proposed",
+  "production_promoted": false,
+  "gates": [
+    {
+      "gate_id": "PH03-G00",
+      "name": "Predecessor Custody & Frozen Candidate Integrity",
+      "status": "PASS",
+      "evidence": "32/32 frozen files match CANDIDATE-FREEZE-V01.json SHA-256 hashes (0 mismatches); rust/ diff empty; PH03-SOURCE-MANIFEST-V01.sha256 records 57 workspace source files."
+    },
+    {
+      "gate_id": "PH03-G01",
+      "name": "Admission & Zero Unsafe Boundary",
+      "status": "PASS",
+      "evidence": "#![forbid(unsafe_code)] active; 5/5 tests in admission.rs pass covering PH-02 Speed Lab, Thompson A2, and Lev/OSA A2."
+    },
+    {
+      "gate_id": "PH03-G02",
+      "name": "Generalized Pharos-Owned Surface Admission (>4 Tokens, S-23 Resolved)",
+      "status": "PASS",
+      "evidence": "LexicalProfile::v3() admits >4-token surfaces up to 256 bytes cleanly while preserving LexicalProfile::v1()/v2() 4-token cap; verified in three_eyes::control_01_to_03 and 10-scenario demo."
+    },
+    {
+      "gate_id": "PH03-G03",
+      "name": "Unicode-Preserving Lexical Normalization & Byte Offset Mapping",
+      "status": "PASS",
+      "evidence": "NormalizationPolicy::UnicodeV3 preserves NFC accented Latin/non-ASCII word letters and maps UTF-8 offsets faithfully; verified in unicode_v3_preserves_accented_letters_and_maps_offsets_back and fast_canonicalize_matches_dragonfly_alex_on_all_ascii_and_unicode."
+    },
+    {
+      "gate_id": "PH03-G04",
+      "name": "Exact-Only Zero-Regression & Zero-Tax Preservation (v2 vs v3)",
+      "status": "PASS",
+      "evidence": "v3_recognise_1kib_us=11.500 us vs v2_recognise_1kib_us=11.600 us (ratio 0.9914); v3_metadata_only_mutation_us=7.000 us; v3_zero_structural_and_approx_on_exact_only=true."
+    },
+    {
+      "gate_id": "PH03-G05",
+      "name": "Thompson Structural Engine Native Integration & Packed Compilation",
+      "status": "PASS",
+      "evidence": "27/27 dragonfly-nfa tests + 1 doc-test + three_eyes::control_07_to_09; compile_ms=0.078 ms, packed_bytes=324, 1 KiB scan_us=24.700 us."
+    },
+    {
+      "gate_id": "PH03-G06",
+      "name": "Levenshtein / Restricted OSA Native Integration & Tie Preservation",
+      "status": "PASS",
+      "evidence": "33/33 dragonfly-lev + dragonfly-lev-chrysalis tests + three_eyes::control_10_to_15; 25k lazy first-use build 66.594 ms, selective r1 4.900 us / r2 89.800 us, ties preserved."
+    },
+    {
+      "gate_id": "PH03-G07",
+      "name": "Selective Cooperation, Mandatory Anchor Skip & Equivalence",
+      "status": "PASS",
+      "evidence": "case6_cooperation_4kib: Composed 70.900 us vs Diagnostic 126.900 us (1.79x speedup, 0 vs 103 regions visited, output_equivalent=true)."
+    },
+    {
+      "gate_id": "PH03-G08",
+      "name": "Explicit Provenance, Uncertainty, Authority Separation & Incomplete Flags",
+      "status": "PASS",
+      "evidence": "Ambiguous shared surfaces and approximate ties preserved without silent winner synthesis; AcquisitionMode records explicit Provenance & IncompleteReason."
+    },
+    {
+      "gate_id": "PH03-G09",
+      "name": "Generation Currency, Reuse Metrics, Store Incarnation & Access Policy",
+      "status": "PASS",
+      "evidence": "Currentness::Current vs Historical enforced across rebuilds; Store incarnation checked in verify(); AccessPolicy redacts protected source/identity evidence; verified in control_16_to_20."
+    },
+    {
+      "gate_id": "PH03-G10",
+      "name": "Domain Transfer Beyond Narrative Benchmarks",
+      "status": "PASS",
+      "evidence": "4 domain-diverse structural rules and narrative + technical/non-narrative fixtures verified in three_eyes::domain_transfer_narrative_and_non_narrative_diagnostics."
+    },
+    {
+      "gate_id": "PH03-G11",
+      "name": "Scale Envelope (200k Identities) & Sub-900s Experimental Budget",
+      "status": "PASS",
+      "evidence": "case7_scale_200k: register 1582.753 ms, build 1570.139 ms, recognise_1kib 18.800 us, resync 1952.756 ms; cumulative timed screen 81.593 s / 900.0 s ceiling."
+    },
+    {
+      "gate_id": "PH03-G12",
+      "name": "Inherited Scope Bounds & Chrysalis Residuals Honestly Bounded",
+      "status": "SCOPED_PASS",
+      "evidence": "Source byte cap remains 65,536 bytes; private bulk up to 16,384 keys enforced; legacy Chrysalis un-moded per-mutation clone cost preserved untouched in rust/ (explicit scope qualifiers documented in report)."
+    }
+  ]
+}

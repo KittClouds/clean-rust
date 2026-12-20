@@ -1,0 +1,18 @@
+Stage 0B.2A Empirical Transfer & Boundary Lessons (research:run:fpi-00-v01-0b2a:frozen_transfer:20261202T210123Z)
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, stage-0b2a, frozen-transfer, scientist-handoff]
+
+Completed Stage 0B.2A (FROZEN_DEVELOPMENTAL_TRANSFER_ONLY, Qualification: HOLD) across 3,024 fresh E2-T worlds (207,360 events, 12 clusters, 0 lexical overlap with 63 prior words), evaluating all 34 untouched Stage 0B.1 checkpoints (SHA-256 34/34 verified; 1,173.703 / 2,400.0 CPU-s; 0 retries).
+
+Primary V3 run key: research:run:fpi-00-v01-0b2a:frozen_transfer:20261202T210123Z
+Scientist Handoff key: research:artifact:fpi-00-v01-0b2a:scientist_handoff:20261202T210123Z
+
+Key positive results:
+- A2_EXPERIENCE_DIST (strongest): W64 PlasticCTM_FastP beats CMM_Ctrl (-0.0909 / -0.0753 nats) and CMM_MatchedFixedP (-0.0814 / -0.1160 nats) with +2.20..+2.77 pp acc, beats B8_PublicBayesFilter NLL (-0.0650 / -0.0603 nats), and scales with p_obs (0.25->0.75: 0.398->0.321 NLL) and horizon T=96 while CMM_Ctrl saturates.
+- A1_GRAPH_STRUCT: All 4 PlasticCTM checkpoints beat CMM_Ctrl (-0.036..-0.075 nats) and CMM_MatchedFixedP (-0.020..-0.052 nats).
+- Gate 05 Span & Contraction: 0 skipped updates / 193,536 per checkpoint, max contraction err <= 9.5e-7, and 8/8 SBP-11 span bounds hold (<= 1.42e-15 out-of-span residual).
+
+Honest negative/boundary lessons:
+1. A1 NLL vs B8: All 4 PlasticCTM checkpoints win accuracy (+0.81..+4.12 pp) but lose clipped NLL to B8_Bayes (+0.0215..+0.0693 nats).
+2. A3 DELAYED12: Null freeze slope on W64 (CI-02a/02b ~ +0.0008/+0.0064 nats); fixed R1_W32 beats PlasticCTM_W32 on A3 NLL.
+3. Stale-P Hazard: CI-02a (freezing pre-switch P) performs worse than CI-01 ZeroP on A1 and A2.
+4. Shared-Trunk Leakage (CI-09b): Perturbing ctx0 shifts ctx1 by 0.0053..0.0130 KL despite disjoint P blocks.

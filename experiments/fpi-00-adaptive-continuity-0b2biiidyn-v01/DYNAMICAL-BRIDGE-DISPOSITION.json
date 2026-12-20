@@ -1,0 +1,46 @@
+{
+  "run_id": "FPI-00-0B2BIII-DYNBRIDGE-V01",
+  "stage": "FPI-00 · Stage 0B.2B-III-DYN",
+  "title": "Dual-Interface Constrained Compilation for Cross-Seed Adaptive Continuity",
+  "authorization": "BOUNDED_DUAL_INTERFACE_ADAPTIVE_TRANSPORT_ONLY",
+  "qualification": "HOLD",
+  "new_neural_fits": 0,
+  "dev_confirm_54_touched": false,
+  "primary_disposition": "NEGATIVE_CROSS_SEED_ADAPTIVE_CONTINUITY_UNDER_SINGLE_MATRIX_DUAL_BRIDGE",
+  "gate_summary": {
+    "gate00_predecessor_reconciliation": "PASS_RECONCILED_WITH_PROCEDURAL_DISCLOSURE",
+    "gate01_population_lock_disjoint_train_eval": "PASS",
+    "gate02_core_interface_anatomy": "PASS",
+    "gate03_05_dual_calibration_kkt_witnesses": "PASS",
+    "gate06_07_align_check_core_action_qual": {
+      "D04_Dual_Raw": "PASS_23.0%_and_21.9%_reduction_vs_D02",
+      "D05_Dual_Core": "PASS_28.3%_and_25.7%_reduction_vs_D02",
+      "D06_Core_Hybrid": "PASS_28.3%_and_25.7%_reduction_vs_D02",
+      "D08_Direct_Ridge": "FAIL_-5.2%_and_-4.1%_vs_D02"
+    },
+    "gate08_15_cross_seed_eval": {
+      "H0_reader_parity_le_1e6": "PASS",
+      "norm_ceiling_4_0_no_eval_clip": "PASS",
+      "core_action_and_step0_h1_improvement": "SUPPORTED",
+      "new_resolved_gain_ge_5pp_and_0_02nat_vs_frozen_withheld_empty": "FAIL_0_OF_4_PANELS",
+      "direction_asymmetric_marginal_improvement_vs_D02_D07": "05->04_PARTIAL_04->05_NEGATIVE",
+      "redundant_preservation_le_0_05nat_vs_H0": "MIXED_0.049_to_0.069nat_DEGRADATION"
+    },
+    "gate16_independent_verifier": "PASS"
+  },
+  "scientific_conclusions": [
+    "Pre-evaluation core-action qualification passed decisively (+21.9% to +34.2% reduction in disjoint ALIGN_CHECK W_{R,P} action residual vs D02 G10 Hybrid), verifying that matching recipient GRU input preactivations on ker(A_R) is tractable within the R^{256} nullspace.",
+    "At evaluation first-event (step t=0, Pop_K_Canon_216), D05_Dual_Core_Proj reduced closed-loop hidden deviation ||h_1 - h_1(D11)|| (1.337 vs 1.577 in 04->05; 1.262 vs 1.647 in 05->04) and e_post mismatch (0.489 vs 0.533; 0.456 vs 0.664) relative to D02_G10 and D01_G09.",
+    "Despite first-step latent improvement, cross-seed adaptive continuation FAILED all primary continuation criteria across all 4 panels (Resolving B4 unresolved accuracy 0.235-0.291 vs D05_Frozen 0.323-0.353 and D00_Empty 0.322-0.362; CLL 1.218-1.322 vs D05_Frozen 1.110-1.169 and D11_Recip_Clean_P 0.721-0.839).",
+    "Mechanistic localization identified two structural blockers: (1) spending the entire nullspace norm budget to match W_{R,P} P z_R saturates ||P|| = 4.0 at H0, causing immediate Frobenius clipping in 69.4%-76.5% of episodes at step t=0 (vs 0.0% in D11_Recip_Clean_P and 2.3%-3.7% in D02_G10); and (2) the rank-10 H0 reader component p_0 = A_R^+ v remains unaligned with native P_R dynamics, leaving closed-loop B1 TV near ~0.355-0.369 (vs 0.194 for non-H0 D03_G05).",
+    "All Stage III-DYN compute strictly obeyed <= 2 aggregate threads (verified post-fix BLAS/OMP/Torch enforcement) and finished at 130.2343 / 600.0 cumulative CPU-seconds (21.7% of cap) with zero unverified claims."
+  ],
+  "resource_summary": {
+    "cum_cpu_s": 130.2343,
+    "cpu_cap_s": 600.0,
+    "max_inc_rss_mib": 389.8789,
+    "min_avail_ram_mib": 7841.6,
+    "all_phases_compliant": true
+  },
+  "recommended_next_step": "DESIGN_ONLY proposal in PROPOSED-NEXT-EXPEDITION.md: separate same-host compression (III-C) and architectural decoupling between functional read-out and adaptive plasticity laws (rather than further single-matrix P compilation variants across incompatible seeds)."
+}

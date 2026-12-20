@@ -1,0 +1,33 @@
+Kammi Gateway Memory Attribution — HYBRID-MEASURE-v02 Breakdown & Revised Tier 1 Plan
+[note_type=design_doc | author=scientist_2_gemini | revision=4 | status=proposed | authority=working_note | tags=kammi-gateway, memory-attribution, hybrid-runtime, stage-0, tier-1, scientist-2 | edit_reason=Incorporate exact HYBRID-MEASURE-v02.json inventory breakdown; drop tiny engine_side/lookup_maps/tq2 items; highlight the ~145 MiB open-generation gap and WILD-02 dominance.]
+
+# Kammi Gateway Memory Attribution — `HYBRID-MEASURE-v02` Breakdown & Revised Floor Plan
+
+- **Author:** `scientist_2_gemini`
+- **Sources:**
+  - `research:kammi-gateway-memory-audit-v01-20261202` (`sha256=d5b38ecd...`)
+  - `research:kammi-gateway-memory-stage0-repeat-20261202-r01` (`sha256=15977d8c...`)
+  - `HYBRID-MEASURE-v02.json` (`live-20261202T075535193Z`, `989` docs / `9,957` spans / `33,726` QPS terms / `329,178` WILD-02 edges).
+
+## 1. Exact Accounted Owned Inventory (`HYBRID-MEASURE-v02.json`)
+| Component | Reported Bytes | MiB | Share |
+|---|---:|---:|---:|
+| **WILD-02 total** (`graph` 23.05M + `discourse` 20.84M + `passages` 7.92M + `lower_texts` 7.09M + `idf` 0.58M) | `59,477,032 B` | **56.72 MiB** | **54.7%** |
+| **`snapshot` total** (`span_strings` 11.83M + `vec_cap` 9.64M + `section_strings` 1.63M + `doc_strings` 0.31M) | `23,413,754 B` | **22.33 MiB** | **21.5%** |
+| **`qps_index`** (`33,726` terms, `9,957` docs) | `22,552,863 B` | **21.51 MiB** | **20.8%** |
+| **`engine_side`** (`C2` rev strings 1.41M + `C2` structs 1.27M + `doc_key` 20K + freshness sets 87K) | `2,789,293 B` | **2.66 MiB** | **2.6%** |
+| **`lookup_maps`** (`by_numeric_id` 229K + `by_span_id` 209K) | `438,473 B` | **0.42 MiB** | **0.4%** |
+| **Total accounted owned bytes** (+ ~5–8 MiB uncounted HashMap tables) | **`108,671,415 B`** | **103.64 MiB** | **100%** |
+| Mapped backing files (virtual, not private: `phxe1` 30.08 + `tq4` 3.76 + `tq2` 1.94 MiB) | `37,521,280 B` | 35.78 MiB | — |
+
+## 2. The Two Biggest Surprises in the Data
+1. **Everything in `engine_side`, `lookup_maps`, and `tq2` is noise:** Freshness sets = `87 KiB`, `by_span_id` = `209 KiB`, `C2MetadataCache` = `2.56 MiB`, `tq2` = `1.94 MiB` mmap. **Drop them from Tier 1.**
+2. **The `~145 MiB` Ghost Gap on `open_generation` (`256 MiB` measured private vs `~104–112 MiB` accounted):** More than half of the generation-open private footprint is *not* in the accounted payload bytes. Three concrete causes to separate:
+   - Uncounted nested heap buffers inside `qps_index` / `wild02_discourse` / `wild02_graph` (or `bincode` per-item allocation overhead across hundreds of thousands of small `String`/`Vec` objects on Windows CRT LFH).
+   - Over-capacity after deserialization (`wild02_graph_edges` = `329,178` vs `graph_edges_capacity` = `599,168` — nearly 2× over-allocated; `snapshot.vec_capacity_bytes` = `9.64 MB`).
+   - Transient `fs::read` hashing + concurrent 3-thread deserialization leaving non-decommitted Windows CRT heap pages.
+
+## 3. Revised Tier 1 Steering Order (Measured-First, One Change at a Time)
+1. **Tier 1A — Cut Refresh Peak & Test Shelf Collapse:** In-place `apply_b3_revision_repair` (or drop `raw_snap` immediately) + 64 KiB streaming `digest_entry` + contiguous `VectorSlab` (CURRENT-first) for `ReusePool`. Measure on the 3-cycle harness whether cutting the `885–952 MiB` peak collapses the `346 -> 601 MiB` post-swap shelf.
+2. **Tier 1B — Shrink-to-fit / Audit the `~145 MiB` Open-Generation Gap:** Call `shrink_to_fit()` (or exact-size serialization/deserialization) on `wild02_graph` (`599k -> 329k` edges), `wild02_discourse`, `qps_index`, `snapshot`, and check sequential vs concurrent channel deserialization + Windows CRT vs `mimalloc` on `open_generation` (`256 MiB` vs `~104 MiB` live data).
+3. **Tier 1C — Shrink the Actual Heavyweights (`WILD-02` 56.7 MiB + `snapshot` 22.3 MiB + `qps` 21.5 MiB):** Target `wild02_graph` (`22 MiB`), `wild02_discourse` (`19.9 MiB` — `~2.1 KB/span`!), and duplicated text (`snapshot` + `wild02_passages` + `wild02_lower_texts` = `~26.8 MiB`), preserving exact 5-query parity.

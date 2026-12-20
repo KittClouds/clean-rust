@@ -1,0 +1,38 @@
+{
+  "schema": "grimoire.gr00.cleanroom.openrouter-advisor-probe-attempt-r6.v02",
+  "phase": "H11",
+  "date": "2026-12-08",
+  "authorization": "Owner: \"Retry them\" (contradiction and history only, on google/gemma-4-31b-it:free). Synthetic packets only; no GR-00 packet content; no author run.",
+  "model": "google/gemma-4-31b-it:free",
+  "result": "FAILED: both probes returned provider errors again (Google AI Studio 503 high demand after retries). No output.",
+  "tasks": [
+    {
+      "task": "synthetic-contradiction-01",
+      "packet_kind": "contradiction",
+      "request_error": "openrouter request for synthetic-contradiction-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again la",
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 255
+    },
+    {
+      "task": "synthetic-history-01",
+      "packet_kind": "history",
+      "request_error": "openrouter request for synthetic-history-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\"",
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 212
+    }
+  ]
+}

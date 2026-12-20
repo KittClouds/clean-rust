@@ -1,0 +1,475 @@
+{
+  "artifact": "BC1-03-OPERATION-SCHEMAS",
+  "candidate": "BC1-03-RELEASE-QUALIFICATION-v04",
+  "protocol_version": "2025-11-25",
+  "source": "actual external stdio tools/list response",
+  "source_sha256": "dc1ef316e66a13c3845c1717cd1ca675f1971745f97aaa7aa7a4d22cf762d666",
+  "tool_count": 8,
+  "tools": [
+    {
+      "description": "Read resource identity and current revision metadata.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "resource_id": {
+            "maxLength": 512,
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id"
+        ],
+        "type": "object"
+      },
+      "name": "resource_get"
+    },
+    {
+      "description": "Read exact revision metadata without materializing its payload.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "resource_id",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "revision_get"
+    },
+    {
+      "description": "Read explicitly bounded binary/text ranges using the selected integrity mode. Offsets are decimal strings.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "ordinary_range",
+              "verified_blob_batch",
+              "verified_owned_snapshot"
+            ]
+          },
+          "ranges": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "maximum": 131072,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "offset": {
+                  "pattern": "^(0|[1-9][0-9]*)$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "offset",
+                "length"
+              ],
+              "type": "object"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "type": "array"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "resource_id",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference",
+          "mode",
+          "ranges"
+        ],
+        "type": "object"
+      },
+      "name": "payload_read"
+    },
+    {
+      "description": "Read a bounded, ordered set of revision-bound relationships.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "outgoing",
+              "incoming"
+            ]
+          },
+          "limit": {
+            "maximum": 128,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "resource_id",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference",
+          "direction",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "name": "relation_trace"
+    },
+    {
+      "description": "Inspect generation identity, coverage, integrity and validity under a bounded admission envelope.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "generation": {
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "resource_id",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "generation"
+        ],
+        "type": "object"
+      },
+      "name": "generation_inspect"
+    },
+    {
+      "description": "Resolve up to 64 generation-bound coordinates. Historical access requires an explicit mode. The generation is bounded to 256 entries and 16 MiB of source bytes.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "generation": {
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "resource_id",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "mode": {
+            "enum": [
+              "current_only",
+              "historical_explicit"
+            ]
+          },
+          "ordinals": {
+            "items": {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "generation",
+          "ordinals",
+          "mode"
+        ],
+        "type": "object"
+      },
+      "name": "coordinate_resolve"
+    },
+    {
+      "description": "Apply an atomic revision publication only under the launch-bound writer scope and exact expected-head read set. Payloads are lowercase or uppercase hex.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "change": {
+            "additionalProperties": false,
+            "properties": {
+              "commit_id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "relations": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "resource_id": {
+                          "maxLength": 512,
+                          "type": "string"
+                        },
+                        "revision_id": {
+                          "maxLength": 512,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "resource_id",
+                        "revision_id"
+                      ],
+                      "type": "object"
+                    },
+                    "kind": {
+                      "enum": [
+                        "supersedes",
+                        "depends_on",
+                        "supports",
+                        "contradicts"
+                      ]
+                    },
+                    "relation_id": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "to": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "resource_id": {
+                          "maxLength": 512,
+                          "type": "string"
+                        },
+                        "revision_id": {
+                          "maxLength": 512,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "resource_id",
+                        "revision_id"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "relation_id",
+                    "kind",
+                    "from",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 128,
+                "type": "array"
+              },
+              "resources": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "expected_current": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "resource_id": {
+                              "maxLength": 512,
+                              "type": "string"
+                            },
+                            "revision_id": {
+                              "maxLength": 512,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "resource_id",
+                            "revision_id"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "resource_id": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "format_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "payload_hex": {
+                          "maxLength": 524288,
+                          "pattern": "^(?:[0-9A-Fa-f]{2})*$",
+                          "type": "string"
+                        },
+                        "revision_id": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "schema_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "revision_id",
+                        "format_id",
+                        "schema_id",
+                        "payload_hex"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "resource_id",
+                    "expected_current",
+                    "revision"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 64,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "commit_id",
+              "idempotency_key",
+              "resources",
+              "relations"
+            ],
+            "type": "object"
+          },
+          "expected_heads": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "current_revision_id": {
+                  "oneOf": [
+                    {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "resource_id": {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "resource_id",
+                "current_revision_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "type": "array"
+          },
+          "operation_class": {
+            "const": "resource_revision_publish"
+          },
+          "scope_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope_id",
+          "operation_class",
+          "change",
+          "expected_heads"
+        ],
+        "type": "object"
+      },
+      "name": "changeset_apply"
+    },
+    {
+      "description": "Report effective SQLite settings, memory counters, persistence footprint and admitted limits.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "name": "system_status"
+    }
+  ]
+}

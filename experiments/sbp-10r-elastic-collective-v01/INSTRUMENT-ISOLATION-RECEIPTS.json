@@ -1,0 +1,109 @@
+{
+  "abi_and_isolation": {
+    "abi_guards": {
+      "all_forbidden_blocked": true,
+      "forbidden_count": 14,
+      "probes": {
+        "evaluator_target": true,
+        "future_disturbances": true,
+        "global_authority_state": true,
+        "hidden_fault_mask": true,
+        "oracle_clean_vec": true,
+        "oracle_recovery_state": true,
+        "protected_readout_oracle": true,
+        "true_common_state": true,
+        "true_dependency_oracle": true,
+        "true_future_dwell": true,
+        "true_latent_cause": true,
+        "true_regime_label": true,
+        "true_support_mask": true,
+        "true_unseen_revoke": true
+      },
+      "sample_obs_nbytes": 111
+    },
+    "deterministic_sha256_seed_match": true,
+    "dev_seeds": [
+      7601,
+      7602,
+      7603
+    ],
+    "episodes_per_seed": 24,
+    "eval_seeds": [
+      7701,
+      7802,
+      7903,
+      8004,
+      8105
+    ],
+    "order_isolated": true,
+    "order_isolation_max_abs_diff": 0.0
+  },
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 4.92,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 32.99,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 31.5
+  },
+  "tight_cap_audit": {
+    "budget_cap_bytes": 1024,
+    "policies": {
+      "blocked_global_fallback": {
+        "blocked_attempts_mean": 20.0,
+        "cap_violations_mean": 0.0,
+        "legal_under_cap": true,
+        "mean_step_loss": 0.14171,
+        "switches_mean": 0.0,
+        "valid_coverage": 0.8196
+      },
+      "legal_fixed_m1_inq": {
+        "blocked_attempts_mean": 0.0,
+        "cap_violations_mean": 0.0,
+        "legal_under_cap": true,
+        "mean_step_loss": 0.13237,
+        "switches_mean": 0.0,
+        "valid_coverage": 0.8971
+      },
+      "selective_local_streaming": {
+        "blocked_attempts_mean": 0.0,
+        "cap_violations_mean": 0.0,
+        "legal_under_cap": true,
+        "mean_step_loss": 0.13239,
+        "switches_mean": 1.0,
+        "valid_coverage": 0.8971
+      },
+      "xii_illegal_m2_init": {
+        "blocked_attempts_mean": 0.0,
+        "cap_violations_mean": 501.0,
+        "legal_under_cap": false,
+        "mean_step_loss": 0.13313,
+        "switches_mean": 0.0,
+        "valid_coverage": 1.0
+      }
+    },
+    "xii_mode_audit": {
+      "M0_sparse_exact": {
+        "legal_under_1024_cap": true,
+        "persist_bytes": 592,
+        "steady_peak_bytes": 832
+      },
+      "M1_compact_shared": {
+        "legal_under_1024_cap": true,
+        "persist_bytes": 544,
+        "steady_peak_bytes": 768
+      },
+      "M2_grouped_cow": {
+        "legal_under_1024_cap": false,
+        "persist_bytes": 768,
+        "steady_peak_bytes": 1088
+      },
+      "M3_isolated_tmr": {
+        "legal_under_1024_cap": false,
+        "persist_bytes": 1280,
+        "steady_peak_bytes": 1664
+      }
+    }
+  }
+}

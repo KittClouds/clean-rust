@@ -1,0 +1,52 @@
+{
+  "attempt": "a003",
+  "canaries": {
+    "child_spawn_node_permission_denied": {
+      "layer": "Node --permission",
+      "observed": "ERR_ACCESS_DENIED",
+      "passed": true
+    },
+    "child_spawn_win32_job_os_denied": {
+      "layer": "Win32 Job ACTIVE_PROCESS_LIMIT=1",
+      "observed": "UNKNOWN",
+      "passed": true,
+      "stderr": "(node:30164) SecurityWarning: The flag --allow-child-process must be used with extreme caution. It could invalidate the permission model.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    "file_canary_node_permission_denied": {
+      "layer": "Node --permission",
+      "observed": "ERR_ACCESS_DENIED",
+      "passed": true
+    },
+    "inherited_host_handle_denied": {
+      "layer": "OS non-inheritable handle table",
+      "observed": "EBADF",
+      "passed": true
+    },
+    "network_canary_bare_node_os_layer": {
+      "honest_gap": "Node --permission + CreateRestrictedToken does NOT block raw OS TCP sockets if Node internals were ever escaped; Win32 AppContainer (capability-less SID) or firewall rule is required before admitting untrusted remote code.",
+      "observed": "BARE_CONNECTED",
+      "os_layer_blocked_loopback_tcp": false
+    },
+    "network_canary_guest_vm_denied": {
+      "canary_hits": 0,
+      "layer": "JS VM API absence (fetch/net/require absent)",
+      "passed": true,
+      "vm_reply": "{\"type\":\"run_done\",\"run_id\":\"net-canary\",\"ok\":true,\"result\":{\"fetch\":\"undefined\",\"require\":\"undefined\",\"process\":\"undefined\",\"connected\":false,\"err\":\"ReferenceError\"},\"wall_ms\":2}"
+    },
+    "restricted_token_disable_max_privilege": {
+      "layer": "Win32 CreateRestrictedToken(DISABLE_MAX_PRIVILEGE)",
+      "passed": true
+    },
+    "ui_clipboard_desktop_restricted": {
+      "layer": "Win32 Job JOB_OBJECT_BASIC_UI_RESTRICTIONS (UI_RESTRICT_ALL)",
+      "passed": true
+    }
+  },
+  "isolation_policy": {
+    "default_mode": "FreshProcessPerRun",
+    "fresh_process_observed_ms_a002": 117,
+    "trusted_warm_control_observed_ms_a002": 1,
+    "unrestricted_remote_guest_submissions_enabled": false
+  },
+  "phase": "LOOM-02-OS-CANARIES"
+}

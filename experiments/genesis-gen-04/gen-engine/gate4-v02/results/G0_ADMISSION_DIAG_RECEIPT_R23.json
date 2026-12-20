@@ -1,0 +1,138 @@
+{
+  "schema": "genesis.gate4_v02.g0_admission_diagnostic_receipt/v1",
+  "protocol": "R2.3",
+  "ticket": "G0 (split from the KESTREL/GENESIS Phase 0 research tickets): candidate admission losses on the exposed Gate 4 V02 population",
+  "status": "DISCOVERY ONLY. Not scoring, qualification or promotion. Evidence label: AI-only, single operator, exploratory.",
+  "authority": "Owner standing rules in AGENTS.md (register own run artifacts; evidence is not authority). No custody, promotion or grant action.",
+  "operator": "Claude Code (Haiku 5.5) under a session started from the KESTREL R13 pilot; no owner approval was requested for diagnostic runs",
+  "generated_utc": "2026-11-30T18:33:19Z",
+  "original_gate4_opened": false,
+  "gate4_folder_untouched_outputs": "All prior outputs (RAW run, scores, reconciliation, freeze receipt, protocol) untouched; new receipts written only with new names.",
+  "engine_change": {
+    "kind": "additive read-only accessor for the admission ledger; one import line changed",
+    "functions": [
+      "DenseIndex::touched_ledger_into",
+      "ScoredCandidates::touched_ledger_into"
+    ],
+    "types": [
+      "direct_runtime::TouchedLedgerRow",
+      "direct_runtime::TIER_NOT_ADMITTED"
+    ],
+    "patch": "results/G0_ENGINE_ACCESSOR_PATCH_R23.diff",
+    "pre_change_snapshot": "results/g0_pre_change_src/",
+    "note": "gen-engine is untracked in git; the snapshot and the patch are the version record. Behavior identity verified below."
+  },
+  "identity_check": {
+    "GEN": {
+      "mismatched_queries_with_ledger": [],
+      "mismatched_queries_without_ledger": [],
+      "mismatches_with_ledger": 0,
+      "mismatches_without_ledger": 0,
+      "queries": 60,
+      "raw_profile": "GEN"
+    },
+    "GEN-ACQ v02": {
+      "mismatched_queries_with_ledger": [],
+      "mismatched_queries_without_ledger": [],
+      "mismatches_with_ledger": 0,
+      "mismatches_without_ledger": 0,
+      "queries": 60,
+      "raw_profile": "GEN-ACQ v02"
+    }
+  },
+  "tests_run_after_change": {
+    "command": "cargo test --release --offline --test historical_parity --test acq_v01_gates --lib",
+    "results": {
+      "lib unit tests": "31 passed, 0 failed",
+      "acq_v01_gates": "11 passed, 0 failed",
+      "historical_parity": "1 passed, 0 failed"
+    }
+  },
+  "build": {
+    "command": "cargo build --release --offline --bin gate4_v02_admission_diag",
+    "wall_seconds": 29.3,
+    "warning": "pre-existing unused-field warning in src/engine.rs (Gen02Index), not introduced here"
+  },
+  "run": {
+    "command": "gate4_v02_admission_diag.exe (release)",
+    "wall_seconds": 0.224,
+    "output": "results/G0_ADMISSION_LEDGER_R23.json",
+    "timing": {
+      "host": "single host, diagnostic only, not a benchmark",
+      "ledger_pass_ms": 13.782,
+      "ledger_read_total_ms": 0.3939,
+      "plain_pass_ms": 9.2475,
+      "v02": {
+        "host": "single host, diagnostic only, not a benchmark",
+        "ledger_pass_ms": 7.781599999999999,
+        "ledger_read_total_ms": 0.4123,
+        "plain_pass_ms": 3.4823
+      }
+    }
+  },
+  "analysis": {
+    "command": "python -I G0_ADMISSION_ANALYSIS_R23.py",
+    "wall_seconds": 0.42,
+    "checks_total": 17,
+    "checks_all_pass": true
+  },
+  "inputs_sha256": {
+    "results/GATE4_V02_RUN_R23_RAW.json": "a16a5ce340d96f1dbc5a9cb8d2bc7db672680c70f62c4f866c901df581d64f1c",
+    "results/GATE4_V02_SCORES_R23.json": "ae4a91f4e8d26bde09f9a99c36ab6b189dad57d86a23fdd2323d027b13800cd6",
+    "GATE4_V02_FREEZE_RECEIPT_R23.json": "219b9236a6fca9880f3408ee2089614d05068706324713f681ebc673d359ecc2",
+    "GATE4_V02_PROTOCOL_R23.md": "33400192454f5c84f139b60fb76a863b4f17cf9f06089a6fc4acc65bae644d41",
+    "judgments_v02/FINAL_CLASSIFICATION_R23.json": "748a846f876e2f73741d2094c4adae295d64fea0ad93a6090ca327721e6e2c01",
+    "questions_v02/QUESTION_SET_R23_FROZEN.json": "5afc86c1c3307befe7c7aac46ee1fd62bcad502b140ac9b40a2239d0a759a797",
+    "selection_v02/G4V2_CORPUS_V01.json": "f8f5d5da90b132d69b64f353c40d795274888c9ba8709c6b39e7eb095340adfd"
+  },
+  "engine_sources_sha256": {
+    "src/direct_runtime.rs (post-change)": "e5a3a979733a6585ffa62ff6caa75c26a7831bfa459929246ca8db784353f926",
+    "src/pipeline.rs (post-change)": "f33f947cdebeadc78ce2cd7262cf27ffa7a1ece9f02d6a01798650e28eeb8ae5",
+    "src/engine.rs (unchanged)": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "src/pack_eval.rs (unchanged)": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "src/lib.rs (unchanged)": "5ba3dc0cf233c1aac51bc72fcd5832e58152af8eec43cd02c731257472017868",
+    "src/bin/gate4_v02_run.rs (unchanged)": "b842737a92989875af3abaeda54f328a5478e603b16fa39e6a98592f5796948a",
+    "src/bin/gate4_v02_admission_diag.rs (new)": "53d86bc442be15e615f901e228be0ce755625e45a28680a1589e19c21b4538f9"
+  },
+  "pre_change_sources_sha256": {
+    "src/direct_runtime.rs (pre-change snapshot)": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "src/pipeline.rs (pre-change snapshot)": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a"
+  },
+  "outputs_sha256": {
+    "results/G0_ADMISSION_LEDGER_R23.json": "be5d2fb87285a30d538e327157f76fd11675ddd4228b634e4d9001e6a60fd205",
+    "results/G0_ADMISSION_LOSS_TABLE_R23.json": "24053e26eecb765befed4febe738ee6f015c18fe39bb38896ad623c9b36ce92d",
+    "results/G0_ADMISSION_LOSS_TABLE_R23.md": "f6a4657782f696fe6dfb780d76ae49895f7dbbdfb7ce1d14de67655c71d714b0",
+    "results/G0_ADMISSION_CHECKS_R23.json": "ad3341e64a0efe300630ceb5eec83f67fe08a01c678686f7b5b2a70f763642b8",
+    "results/G0_ADMISSION_FINDINGS_R23.md": "2e788aa4453096570e7546a279a31ac296c664aeb31e739a814c47397cf59677",
+    "results/G0_ENGINE_ACCESSOR_PATCH_R23.diff": "66f884717c4bffd2a3a9cfbb5fcc936f7ddc82dfa3c27c10ad2da8917dbb0ebf",
+    "G0_ADMISSION_ANALYSIS_R23.py": "94ff91da7b68451d4c2f8da5365432388001fd839ec1693816636c812b85c01e",
+    "G0_ADMISSION_DIAG_SOURCE/gate4_v02_admission_diag.rs": "53d86bc442be15e615f901e228be0ce755625e45a28680a1589e19c21b4538f9"
+  },
+  "headline": {
+    "strong_pairs": 101,
+    "queries_answered": 59,
+    "refused": [
+      "Q43 (QueryTooLarge, 33 > 32 groups)"
+    ],
+    "GEN": {
+      "S1_coverage_floor": 7,
+      "S2_menu_not_selected": 2,
+      "delivered": 92
+    },
+    "GEN-ACQ v02": {
+      "S1b_backfill_df_gate": 2,
+      "S1c_backfill_quality_gate": 1,
+      "S1d_backfill_slot_cap": 6,
+      "delivered": 92
+    }
+  },
+  "limitations_summary": [
+    "AI-only annotation and adjudication; not human-adjudicated; corpus is not a Library sample",
+    "Only 8 strong pairs are backfill-eligible; all Tier-2 statements rest on eight pairs",
+    "Attribution uses coverage arithmetic on the same documents, not counterfactual engine reruns",
+    "Menu selection is lambda-weighted, so pool-size changes can reorder the top ten",
+    "Tokens not exported; bytes are a proxy; latency single host, descriptive only",
+    "A post hoc rarity-first ordering was checked and rejected (0 strong pairs admitted at cap 10)"
+  ],
+  "library_registration": "see G0_ADMISSION_LIBRARY_REGISTRATION_RECEIPT_R23.json (written separately after registration)"
+}

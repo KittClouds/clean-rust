@@ -1,0 +1,107 @@
+{
+  "run_id": "FPI-00-0B2BIII-DYNBRIDGE-V01",
+  "verifier_overall_pass": true,
+  "independent_verification": {
+    "20261204_to_20261205": {
+      "Pop_K_Canon_216": {
+        "ind_normal_eq_vs_svd_max_param_diff": 0.0,
+        "ind_kkt_max_grad_norm": 2.9192169670702836e-12,
+        "ind_max_complementarity_err": 2.618373392032804e-13,
+        "ind_resolving_B4_max_prob_diff": 0.0,
+        "max_installed_fp32_norm": 4.0,
+        "parity_pass": true
+      },
+      "Pop_G_Coord_85": {
+        "ind_normal_eq_vs_svd_max_param_diff": 0.0,
+        "ind_kkt_max_grad_norm": 2.7066626392034868e-12,
+        "ind_max_complementarity_err": 1.915022393362744e-13,
+        "ind_resolving_B4_max_prob_diff": 0.0,
+        "max_installed_fp32_norm": 4.0,
+        "parity_pass": true
+      }
+    },
+    "20261205_to_20261204": {
+      "Pop_K_Canon_216": {
+        "ind_normal_eq_vs_svd_max_param_diff": 0.0,
+        "ind_kkt_max_grad_norm": 2.9433553420811623e-12,
+        "ind_max_complementarity_err": 3.255828335088251e-13,
+        "ind_resolving_B4_max_prob_diff": 0.0,
+        "max_installed_fp32_norm": 4.0,
+        "parity_pass": true
+      },
+      "Pop_G_Coord_85": {
+        "ind_normal_eq_vs_svd_max_param_diff": 0.0,
+        "ind_kkt_max_grad_norm": 3.145645096880289e-12,
+        "ind_max_complementarity_err": 2.954887530309516e-13,
+        "ind_resolving_B4_max_prob_diff": 0.0,
+        "max_installed_fp32_norm": 4.0,
+        "parity_pass": true
+      }
+    }
+  },
+  "synthetic_defect_injections_10": {
+    "defect_01_swapped_readers": {
+      "caught": true
+    },
+    "defect_02_colmajor_flattening": {
+      "caught": true,
+      "err": 0.2292
+    },
+    "defect_03_wrong_gru_slice": {
+      "caught": true,
+      "diff": 0.7317
+    },
+    "defect_04_unconstrained_clip_needed": {
+      "caught": true,
+      "unconst_norm": 13.5281,
+      "rho": 3.4238
+    },
+    "defect_05_silent_clipping_h0_break": {
+      "caught": true,
+      "err": 1.9913
+    },
+    "defect_06_train_eval_disjoint": {
+      "caught": true
+    },
+    "defect_07_corrupted_null_basis_leak": {
+      "caught": true,
+      "rowspace_leak": 6.4028
+    },
+    "defect_08_corrupted_d07_leak": {
+      "caught": true,
+      "err": 1.8609
+    },
+    "defect_09_all_phases_thread_cap_le_2": {
+      "caught": true
+    },
+    "defect_10_sham_derangement_disjoint": {
+      "caught": true
+    }
+  },
+  "resource_compliance": {
+    "total_cum_cpu_s": 130.2343,
+    "cpu_cap_s": 600.0,
+    "max_inc_rss_mib": 389.8789,
+    "min_avail_ram_mib": 7841.6,
+    "all_phases_compliant": true
+  },
+  "watchdog_phase": {
+    "poll_interval_s": 0.25,
+    "periodic_plus_boundary_samples": 34,
+    "min_avail_ram_mib": 8622.93,
+    "max_inc_rss_mib": 308.2773,
+    "max_cum_cpu_s": 130.2343,
+    "cpu_cap_s": 600.0,
+    "avail_ram_floor_mib": 2048.0,
+    "inc_rss_cap_mib": 2048.0,
+    "phase_wall_cap_s": 1800.0,
+    "torch_threads": 2,
+    "env_threads": {
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2"
+    },
+    "abort_reason": null,
+    "compliant": true
+  }
+}

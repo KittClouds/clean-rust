@@ -1,0 +1,36 @@
+{
+  "contract": "dv00a2.negative-controls/v1",
+  "all_passed": true,
+  "controls": [
+    {
+      "id": "NC1_ANTI_LEAKAGE",
+      "description": "Zero eval roots, identities, duplicate groups, or unseen eval tokens leaked into base vocab/IDF",
+      "passed": true,
+      "observed": "overlap_roots=0, overlap_id=0, leaked_us=0, vocab_leaks=0"
+    },
+    {
+      "id": "NC2_ZERO_LEXICON_EVAL_MATCH",
+      "description": "TrainLexicon produces zero exact matches on novel US_FC/US_UC surfaces",
+      "passed": true,
+      "observed": "us_mentions=520, train_lex_matches=0"
+    },
+    {
+      "id": "NC3_SENTENCE_BARRIER",
+      "description": "Native A1 variable-slot proposer respects sentence boundaries with zero cross-sentence candidates",
+      "passed": true,
+      "observed": "cross_sentence_candidates=0"
+    },
+    {
+      "id": "NC4_NONENTITY_FILLER_SUPPRESSION",
+      "description": "Contextual discrimination cuts ordinary NONENTITY false admissions relative to unconditioned A1",
+      "passed": true,
+      "observed": "a1_false_admissions=256, a3_logistic_false_admissions=0"
+    },
+    {
+      "id": "NC5_SCRAMBLED_LABEL_COLLAPSE",
+      "description": "Shuffling grounded seed labels degrades Joint Typed F1 substantially vs grounded S32",
+      "passed": true,
+      "observed": "grounded_joint_f1=0.9287, scrambled_joint_f1=0.0279"
+    }
+  ]
+}

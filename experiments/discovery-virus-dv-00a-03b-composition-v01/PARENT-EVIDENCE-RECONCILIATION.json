@@ -1,0 +1,166 @@
+{
+  "contract": "dv00a3bc.parent-evidence-reconciliation/v1",
+  "retroactive_gate_promotion_applied": false,
+  "preserved_parent_disposition": "SUPERVISION_CORRECTED__REPRESENTATIONAL_RESIDUALS_REMAIN",
+  "preserved_parent_gates_passed": 11,
+  "preserved_parent_gates_total": 16,
+  "preserved_parent_nc_passed": 29,
+  "c0_1_cryptographic_commitments": {
+    "parent_bug_root_cause": "dv-00a-03b-admission-geometry-v01/src/sha256.rs::hex_bytes hex-encoded raw input bytes without hashing via sha256::digest first",
+    "parent_shortrun_hex_prefix": "4368617074657220313a20517569636b",
+    "true_shortrun_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+    "parent_finalist_freeze_hex_len": 174,
+    "true_parent_finalist_freeze_sha256": "1694a7d913385ecdf017a6c166735f649cd4dc37ffac1d17be3a1a2bb86ca43c",
+    "dv7_base_universe_sha256": "28e9a7987f43f4a8e0011f68bdac2a18879b54bea39f39e0e67a98749cb50029",
+    "dv7_rf3_universe_sha256": "5e62212131e3780f9e36f9629fb4dd1f25eed019320ecc63cfcf5644d448dea7",
+    "dv7_rf1_universe_sha256": "3335a2ad6fbb36f090a809e9d729aef06ff65e8ec2a95e30f1232031b49051a1",
+    "dv7_pos_pool_sha256": "36de041c99172c97c84a70218aceeb8b1bca5646b7774a8b79d95fdd87e73044"
+  },
+  "c0_2_candidate_prevalence_by_source": {
+    "atlas:source:crossner:v1": {
+      "docs": 587,
+      "aligned_positives_total_text": 3411,
+      "p6_accessible_positives": 2828,
+      "lawful_distinct_p6_negatives": 21357,
+      "unresolved_distinct_p6": 0,
+      "total_distinct_p6_candidates": 24185,
+      "total_p6_spans_raw": 24185,
+      "true_candidate_prevalence_pi_p6": 0.11693198263386397,
+      "parent_mixed_ratio_reported": 0.14103783336778994
+    },
+    "atlas:source:few-nerd:v1": {
+      "docs": 2429,
+      "aligned_positives_total_text": 6242,
+      "p6_accessible_positives": 5828,
+      "lawful_distinct_p6_negatives": 46837,
+      "unresolved_distinct_p6": 0,
+      "total_distinct_p6_candidates": 52665,
+      "total_p6_spans_raw": 52665,
+      "true_candidate_prevalence_pi_p6": 0.110661729801576,
+      "parent_mixed_ratio_reported": 0.11852273806133105
+    },
+    "atlas:source:gum:v12.2.0": {
+      "docs": 163,
+      "aligned_positives_total_text": 10633,
+      "p6_accessible_positives": 6251,
+      "lawful_distinct_p6_negatives": 73159,
+      "unresolved_distinct_p6": 469,
+      "total_distinct_p6_candidates": 79879,
+      "total_p6_spans_raw": 79879,
+      "true_candidate_prevalence_pi_p6": 0.07825586199126178,
+      "parent_mixed_ratio_reported": 0.13311383467494586
+    },
+    "atlas:source:litbank:v1": {
+      "docs": 70,
+      "aligned_positives_total_text": 4154,
+      "p6_accessible_positives": 2779,
+      "lawful_distinct_p6_negatives": 60726,
+      "unresolved_distinct_p6": 0,
+      "total_distinct_p6_candidates": 63505,
+      "total_p6_spans_raw": 63505,
+      "true_candidate_prevalence_pi_p6": 0.04376033383198173,
+      "parent_mixed_ratio_reported": 0.06541217226990001
+    },
+    "atlas:source:wnut17:v1": {
+      "docs": 847,
+      "aligned_positives_total_text": 490,
+      "p6_accessible_positives": 430,
+      "lawful_distinct_p6_negatives": 13939,
+      "unresolved_distinct_p6": 0,
+      "total_distinct_p6_candidates": 14369,
+      "total_p6_spans_raw": 14369,
+      "true_candidate_prevalence_pi_p6": 0.029925534135987194,
+      "parent_mixed_ratio_reported": 0.034101190061938895
+    }
+  },
+  "c0_3_nc17_tolerance_discrepancy": {
+    "spec_threshold": 0.0001,
+    "parent_code_threshold": 0.000000000001,
+    "parent_measured_max_logit_ap_drift": 0.000000004452920199238264,
+    "preserved_parent_nc17_pass": false,
+    "preserved_parent_g3_pass": false,
+    "preserved_parent_g14_pass": false,
+    "explanation": "Measured f64 Platt scaling drift 4.45e-9 satisfies the <1e-4 specification threshold cleanly but triggered the stricter <1e-12 assertion inside stage_r0_r1.rs:905."
+  },
+  "c0_4_r1_ap_population_scope": {
+    "p6_proposed_positive_denominator": 4337,
+    "all_gold_positive_denominator": 5181,
+    "recall_coverage_ratio": 0.8370970855047288,
+    "parent_ag0_candidate_ap": 0.3451812400034066,
+    "parent_ag0_recall_adjusted_oracle_ap": 0.2889502099777592,
+    "parent_ge6_candidate_ap": 0.39055498393038096,
+    "parent_ge6_recall_adjusted_oracle_ap": 0.3269324387774694,
+    "explanation": "PrFeasibilityOracle::compute normalized AP by all 5,181 gold supported entities (including 844 spans unproposed by P6), whereas STAGE-R2 and NC17 normalized AP over the 4,337 P6-proposed positive candidates."
+  },
+  "c0_5_u4_reporting_panel_discrepancy": {
+    "authoritative_json_receipt": {
+      "contract": "dv00a3br.stage-r4c-ontology-end-to-end/v1",
+      "u4_extra_retained_bytes": 122760,
+      "u4_gold_oracle_ooo_ap": 0.5105580788640893,
+      "u4_end_to_end_admitted_ooo_ap": 0.2505623201850524,
+      "five_channel_no_u4_end_to_end": {
+        "typed_predictions": 4798,
+        "joint_tp": 1218,
+        "joint_precision": 0.2538557732388495,
+        "joint_recall": 0.2350897510133179,
+        "joint_f1": 0.2441126365367271,
+        "ooo_falsely_forced_into_supported_type": 234
+      },
+      "six_channel_with_u4_end_to_end": {
+        "typed_predictions": 3668,
+        "joint_tp": 1113,
+        "joint_precision": 0.30343511450381677,
+        "joint_recall": 0.21482339316734222,
+        "joint_f1": 0.25155384789241725,
+        "ooo_predictions": 484,
+        "ooo_tp": 31,
+        "ooo_precision": 0.0640495867768595,
+        "ooo_recall": 0.03734939759036145,
+        "ooo_f1": 0.0471841704718417,
+        "ooo_falsely_forced_into_supported_type": 179,
+        "supported_misrouted_to_ooo": 51,
+        "ambiguous_type_deferred": 646
+      },
+      "gm10_ambiguous_twins": {
+        "gold_entities": 72,
+        "admitted_gold_under_atlas_tau": 72,
+        "ranking_ap": 0.9999999999999983
+      },
+      "gm10_disambiguated_twins": {
+        "gold_entities": 24,
+        "admitted_gold_under_atlas_tau": 24,
+        "ranking_ap": 0.9999999999999996
+      }
+    },
+    "explanation": "BOUNDARY-ONTOLOGY-AND-REPRESENTATION-ATLAS.md mixed STAGE-R4C-ONTOLOGY-END-TO-END.json totals (jP 0.2539->0.3034, jF1 0.2441->0.2516, 646 deferred) with parenthetical deltas (+4.70pp, +0.53pp) carried from an earlier panel draft (0.2638->0.3108, 620 deferred) in SCIENTIST-HANDOFF.md."
+  },
+  "c0_6_r7_output_count_discrepancy": {
+    "shortrun_p6_candidates": 13872,
+    "bench_child_ag3_outputs_bc0": 1407,
+    "stage_a5_ge6_outputs": 1172,
+    "explanation": "Both routines executed on the identical 13,872-candidate P6 stream, but stage_r6_r7.rs::run_bench_child_r7 fitted an unweighted AG3 1:4 model inside child processes (1,407 BC0 outputs / 1,220 BC3 outputs) whereas run_stage_r7_economics_and_a5 scored the parent GE6 weighted model (1,172 outputs). DV VII C7 eliminates this by serializing and loading the identical frozen capsule."
+  },
+  "c0_7_state_and_r03_prose_reconciliation": {
+    "parent_state_11comp": {
+      "shared_feature_inventory_bytes": 184116,
+      "admission_coefficients_bytes": 61380,
+      "conditional_type_coefficients_bytes": 245520,
+      "ontology_support_coefficients_bytes": 61380,
+      "candidate_generation_state_bytes": 174464,
+      "boundary_policy_bytes": 64,
+      "calibration_bytes": 128,
+      "serialized_generation_bytes": 553100,
+      "active_execution_total_bytes": 793100,
+      "activation_scratch_bytes": 65536,
+      "training_only_development_state_bytes": 61682688
+    },
+    "serialized_accounting_explanation": "553,100 B = feat_inv(184,116) + w_e(61,380) + W_t(245,520) + u(61,380) + bc(64) + cal(128) + provenance(512). Provenance 512 B was omitted from Markdown table rows, and candidate_generation P6 state (174,464 B) is included in active execution (793,100 B) rather than the trainable capsule.",
+    "r03_authoritative_counts": {
+      "BOUNDARY_CONTRAST_NEGATIVE": 89107,
+      "CONTRACT_DERIVED_NEGATIVE": 126751,
+      "HUMAN_GROUNDED_NEGATIVE": 160,
+      "UNRESOLVED_CANDIDATE": 469
+    },
+    "r03_prose_explanation": "SUPERVISION-AUTHORITY-RECEIPT.json (89,107 boundary + 126,751 contract_derived + 160 human_d1 = 216,018) is code-authoritative; SCIENTIST-HANDOFF.md §A.6 printed stale draft subcounts summing to the same 216,018 total."
+  }
+}

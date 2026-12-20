@@ -1,0 +1,18 @@
+{
+  "schema":"genesis.ig01.synthetic-smoke-receipt/v1",
+  "status":"bounded_controls_passed_with_unexercised_controls",
+  "isolation":"separate diagnostic package and target; frozen parent source not edited",
+  "clean_round_trip":{"layout":"P2","test":"synthetic logical span round_trip","spans":5,"occurrences":15,"mismatches":0,"errors":0,"result":"passed"},
+  "injected_defects":[
+    {"control":"field identity flip","layout":"P1","detector":"round_trip mismatch counter","triggered":true},
+    {"control":"position/delta substitution","layout":"P1","detector":"round_trip mismatch counter","triggered":true},
+    {"control":"segment delta omission","layout":"P1","detector":"round_trip mismatch counter","triggered":true},
+    {"control":"drop occurrence","layout":"P1","detector":"round_trip mismatch counter","triggered":true},
+    {"control":"duplicate occurrence/multiplicity change","layout":"P1","detector":"round_trip mismatch counter","triggered":true},
+    {"control":"span offset +1","layout":"P1","detector":"round_trip mismatch counter","triggered":true},
+    {"control":"namespace shift","layout":"P2","detector":"round_trip mismatch counter","triggered":true}
+  ],
+  "not_exercised":["source-identity corruption","missing-incidence corruption","unsupported profile refusal","exact impact-bit mutation"],
+  "test_execution":{"command":"cargo test --no-default-features --features layout-p2","tests_passed":1,"tests_failed":0,"preflight_process_tree_peak":"not sampled before principal monitor was established"},
+  "claim_limit":"These tests validate only the detector for enumerated synthetic corruption classes. They do not establish complete native pipeline parity or universal defect detection."
+}

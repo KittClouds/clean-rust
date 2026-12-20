@@ -1,0 +1,84 @@
+{
+  "schema": "cbwa-v2-a006-receipt-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "cbwa-v2-a006",
+  "status": "completed",
+  "authority": "proposed",
+  "scientific_qualification": "HOLD",
+  "review": "AI-only",
+  "date": "2026-12-18",
+  "parent_attempt": "cbwa-v2-a005",
+  "parent_source_snapshot_verified": true,
+  "parent_source_files_verified": 10,
+  "source_manifest": {
+    "path": "C:\\code land\\clean-rust\\Orraea-Odin\\cbwa-v2\\CBWA-V2.4-A006-SOURCE-MANIFEST.json",
+    "sha256": "8c6151d01da84b1554807e98abd8bf3be3c4f11e9f359f0e6ef9e545246c07af"
+  },
+  "build": {
+    "compiler": "Odin dev-2026-12",
+    "flags": [
+      "-o:speed",
+      "-microarch:native",
+      "-vet",
+      "-vet-packages:cbwa_v2",
+      "bounds-checks=enabled"
+    ],
+    "command": "build-a006.ps1",
+    "tests_passed": 28,
+    "tests_failed": 0,
+    "memory_tracking_enabled": true,
+    "leak_or_bad_free_diagnostics": 0,
+    "test_binary_retained": false
+  },
+  "redteam": {
+    "seed": 20261218,
+    "cases": 256,
+    "satisfiable_authorization_cases": 243,
+    "interval_cases": 256,
+    "unrelated_conflict_checks": 64,
+    "relevant_quarantine_checks": 64,
+    "proposer_packets": 256,
+    "false_auth_proven": 0,
+    "false_orphaned": 0,
+    "interval_exclusions": 0,
+    "conflict_scope_failures": 0,
+    "quarantine_failures": 0,
+    "proposer_false_authority": 0,
+    "spoofed_source_accepts": 0,
+    "replay_failures": 0,
+    "forged_outcome_accepts": 0
+  },
+  "rent_regression": {
+    "stationary": {
+      "payoff": 13548,
+      "evicted": 40,
+      "readmitted": 0
+    },
+    "shifted_t250": {
+      "payoff": 12884,
+      "evicted": 44,
+      "readmitted": 4,
+      "stale_active": 0
+    },
+    "truth_mismatches": 0
+  },
+  "binaries": [
+    {
+      "path": "G:\\cbwa-v2-target\\cbwa_v2_rent_bench_a006.exe",
+      "bytes": 371712,
+      "sha256": "905af2ee17f66a708e3d91f9ec260b2dfaa5c047c6fd9a382da314cc2c31f974"
+    },
+    {
+      "path": "G:\\cbwa-v2-target\\cbwa_v2_redteam_a006.exe",
+      "bytes": 420864,
+      "sha256": "05db1bc957a4390a7d0181b8697d089f353295877c6d6bbdfbdda3d063949a7a"
+    }
+  ],
+  "limitations": [
+    "synthetic deterministic harness only",
+    "no external model or live language proposer contact",
+    "verifier identity is in-process application configuration, not cryptographic authentication",
+    "one-step planner consumes caller-provided question and cost metadata",
+    "other-mind ledger is a depth-one kernel, not a deployed multi-agent system"
+  ]
+}

@@ -1,0 +1,13 @@
+DV-00A.2R Closeout: Anatomy of Admission (R0-R5), V01 Erratum, and R5 OOD Accessibility Gap
+[note_type=decision | author=antigravity | revision=1 | status=proposed | authority=working_note | tags=discovery-virus, dv-00a-2r, anatomy-of-admission, r0-erratum, closeout]
+
+Completed DV-00A.2R (R0-R5) in isolated workspace experiments/discovery-virus-dv-00a-02r-anatomy-of-admission-v01 while keeping frozen DV-00A.2 V01 (experiments/discovery-virus-dv-00a-02-contextual-field-v01, research:run:discovery-virus-dv-00a-02-contextual-field:dv-00a-02-contextual-field-v01:a001) unmodified. Cargo test suite passes (28/28), clippy has 0 warnings, binary frozen (executable_sha256: f5a415654e5e9d8010eb860ab0984fc3591c02dbd536c2590a9c0e68b29b3e90).
+
+Key outcomes:
+1. R0 Reconciliation & Append-Only Erratum (research:note:dv-00a-02-v01-r0-erratum): Authoritative V01 receipts and independent S32 reconstruction agree identically at 1,040/1,040 accessible mentions and 7,796/960 = 8.120833 cands/doc (V01 CANDIDATE-ACCESSIBILITY-ATLAS.md and V3 summary carried stale 1,016/1,040 and 7.93).
+2. R1 Residual Anatomy (S32, 784 gold): 110/110 A3_LOGISTIC FPs are co-occurring trailing partial_spans (0 boundary, nonentity, or typing FPs) vs 4,319 A4_BOUNDED FPs.
+3. R2 + R5 Generalization Split: C2_TOKEN_PAIRS_ONLY reaches 1.0000 in-dist (FULL_ALL=0.9287), yet collapses to 0/100 on UC1/UC2 and 0.0000 on FRESH-EVAL-R5 (seed=777, 0 dev overlap). FULL_ALL retains 0.76 on UC2 and GoldOracle eF1=0.9744 (neFA=0) on FRESH-EVAL-R5, where native A1 accessibility drops to 144/480 (30.0%) while exhaustive 1..=6 stays 480/480.
+4. R3 Separate Calibration (Cal 520 docs): Separating Entity-Existence (t_exist=0.5, ECE=0.0259) from Conditional-Type (t_type=0.25, ECE=2.74e-7) reaches P=1.0000 / R=0.9541 / jF1=0.9765 at tau_exist=0.95.
+5. R4 Compute (PROVISIONAL_PARTIAL_ISOLATION, 36 windows, 23.78% med CPU): shortrun A3_LOGISTIC_COMBINED_R05 runs 28.10 ms p50 / 36.99 ms p95 (max 39.67 ms <= 50 ms), 100% deterministic.
+
+V3 registration: research:run:discovery-virus-dv-00a-02r:dv-00a-02r-v01:a002 (retrying planned a001), derived_from V01 a001. Stopped strictly before A5/A6; proposed exploratory only.

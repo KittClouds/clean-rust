@@ -1,0 +1,12 @@
+Decision: Freeze GLiNER 2.5 Small Hybrid Arm D Default + Next Best 3 Candidates (v01)
+[note_type=decision | author=antigravity | revision=1 | status=proposed_frozen_candidate | authority=working_note | tags=gliner25, candidate-freeze, arm-d, small-model, reality-v-input]
+
+Owner selected **Arm D (`FREEZE-01-SMALL-HYBRID-ARMD`)** as the preferred default NER runner configuration for Memory Ascent / Reality V and froze the next best 3 candidates alongside it (`40/40` unique files SHA-256 verified, `0` failed; read-only binary staged at `D:\phoenix-models\gliner25-frozen-v01\bin\gliner25-fast-runner.exe`, SHA-256 `a16e6bfed5d9bda2518d6f7bb62438e9e791429118d76c8648a7c89876b32cfb`).
+
+### Frozen Roster (`gliner25-base-and-small-runner-freeze-v01`)
+1. **`FREEZE-01-SMALL-HYBRID-ARMD` (Preferred Default):** GLiNER 2.5 Small (`74M`) · Native `FastBoundaryEngine` · FP16 Encoder + FP32 Boundary Head · Configurable `B=8`/`B=16` · Arm D Deterministic Rescue · **Full (`100%`) neural inference coverage default** (avoids assuming novel entities must be capitalized); Selective Routing `n=1` optional, `n=2/3` experimental. (`179.70 MiB`, `+1,296 MiB` VRAM at `B=8`, `678.24 ms` Shortrun at `B=16`.)
+2. **`FREEZE-02-BASE-HYBRID-RESCUE` (Next Best #1 — High-Capacity Fallback):** GLiNER 2.5 Base (`194M`) · Hybrid FP16 Enc + FP32 Head · `B=8`/`B=16` · Optional Rescue (`405.75 MiB`, `+2,016 MiB` VRAM, `1,124.98 ms` B8; best cold-start zero-registry recall `R=0.831` / rescued `R=0.944`).
+3. **`FREEZE-03-SMALL-FP32-STRICT` (Next Best #2 — Strict FP32 & CPU Fallback):** GLiNER 2.5 Small (`74M`) · Strict FP32 (`tf32=false`) · CUDA `B=8` / CPU `8t` · Arm D Rescue (`313.67 MiB`, `+1,830 MiB` VRAM, `996.64 ms` GPU / `23.76 s` CPU, zero batch drift `B1==B8`).
+4. **`FREEZE-04-BASE-FP32-STRICT` (Next Best #3 — Audit Reference Oracle):** GLiNER 2.5 Base (`194M`) · Strict FP32 (`tf32=false`) · CUDA `B=8` (`755.06 MiB`, `+3,102 MiB` VRAM, `1,686.43 ms`, zero batch drift `B1==B4==B8`, `2,438/2,438` CPU A1 matches within `max_delta=2.98e-6`).
+
+Kammi V3 freeze node: `research:note:gliner25-base-small-v01-candidate-freeze:20261210`.

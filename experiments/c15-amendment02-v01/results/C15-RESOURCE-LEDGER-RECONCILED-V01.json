@@ -1,0 +1,65 @@
+{
+ "schema": "C15-RESOURCE-LEDGER-RECONCILED-v1",
+ "campaign": "LG-C01 / C15 Amendment 02",
+ "scientific_qualification": "HOLD",
+ "entries": [
+  {
+   "id": "15A-v02 a001+a002+a003",
+   "cpu_seconds": 15.78125,
+   "basis": "receipt upper bound (a003 uses max of receipt 7.1875 and external 7.328125)",
+   "kind": "measured_upper_bound"
+  },
+  {
+   "id": "15A-v03-a001",
+   "cpu_seconds": 0.34375,
+   "basis": "failure receipt",
+   "kind": "measured"
+  },
+  {
+   "id": "15A-v03-a002",
+   "cpu_seconds": 6.15625,
+   "basis": "preseal receipt resource block",
+   "kind": "measured"
+  },
+  {
+   "id": "15B-ext-eval-a001 main",
+   "cpu_seconds": 350.0,
+   "basis": "main-run guard value (script never wrote terminal resource receipt); fit stage alone measured 166.90625 s, load 2.28125 s; charged at the guard as conservative bound",
+   "kind": "conservative_bound_not_measured"
+  },
+  {
+   "id": "15B-ext-eval-a001 continuation-01",
+   "cpu_seconds": 13.0,
+   "basis": "interruption receipt",
+   "kind": "observed"
+  }
+ ],
+ "c15_pre_amendment_cpu_seconds_upper_bound": 385.28125,
+ "c15_pre_amendment_core_hours_upper_bound": 0.107023,
+ "unmeasured_or_unrecorded": [
+  "15B-EXT acquisition attempts A001-A006 (network, no CPU receipts)",
+  "15B-EXT parser smoke A001 (20 sentences)",
+  "15B-EXT cage smoke A001 (10,000 synthetic schedules x2)",
+  "15A-v01 / 15A-v02-diag (inherited earlier; not in amendment scope)"
+ ],
+ "assumption": "C15 spend is charged to the LG-C01 ledger on top of the C14 closing cumulative of 2.431721 h (C14-RESOURCE-LEDGER.json).",
+ "lg_c01_cumulative_through_a082_h": 2.431721,
+ "cumulative_before_amendment02_h": 2.538744,
+ "ceiling_h": 4.0,
+ "reserve_before_amendment02_h": 1.461256,
+ "protected_floor_h": 1.079353,
+ "unprotected_headroom_h": 0.381903,
+ "amendment_budget_h": 0.105,
+ "amendment_budget_seconds": 378.0,
+ "headroom_covers_budget": true,
+ "gate0_cpu_seconds": 2.7812,
+ "gate0_wall_seconds": 18.953,
+ "gate0_cap_seconds": 18.0,
+ "host_free_ram_gib": 9.658821105957031,
+ "custody_baseline": {
+  "path": "results/CUSTODY-BASELINE-V01.json",
+  "sha256": "2dea5af1079fd12a4b1f6a770b8dde46f34566a5f2e5e72bb231a6e3dbe1b96f",
+  "files": 2674
+ },
+ "verdict": "GATE0_GREEN"
+}

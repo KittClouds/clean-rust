@@ -1,0 +1,110 @@
+{
+  "schema": "genesis.g0_tier2.preparation_receipt/v1",
+  "status": "PARTIAL. Source selection, corpus, author view, arm isolation and stage-0 verified. Question authoring, blind annotation, adjudication, judgment freeze and scoring-script freeze are NOT done. Scored execution is NOT authorized.",
+  "generated_utc": "2026-11-30T18:50:38Z",
+  "owner_decisions": "OWNER:GO D1-D6 recorded in protocol v02 section 13",
+  "source_boundary": {
+    "universe_files": 160,
+    "eligible_files": 112,
+    "exclusion_reasons": {
+      "excluded_dir_prefix": 5,
+      "excluded_s01_origin": 10,
+      "excluded_r23_origin": 36,
+      "protected_path": 3,
+      "ineligible_too_few_paragraphs": 48,
+      "near_dup_exposed_paragraphs": 17,
+      "within_corpus_near_dup_file": 2
+    },
+    "r23_excluded_directories": 36,
+    "s01_origin_dirs_excluded": 11,
+    "files_chosen": 50,
+    "excerpts": 200,
+    "directories_used": 43,
+    "checks_all_pass": true,
+    "seed_revealed_in_manifest": true,
+    "original_gate4_opened": false
+  },
+  "artifact_hashes": {
+    "stage0_freeze": {
+      "path": "gate4-v02/G0T2_FRESH_STAGE0_FREEZE.json",
+      "sha256": "15302690fca94b2fd4b8aed6af5b05cae6a9f5305de037dd7280f65eb20d465a",
+      "bytes": 695
+    },
+    "protocol_v02": {
+      "path": "gate4-v02/G0_TIER2_BUDGET_INVESTIGATION_PROTOCOL_V02.md",
+      "sha256": "eb9b3ac20b17e5dbb68eea53d8fd0d4ee0c43261f304f72e1d1144cb4c5629df",
+      "bytes": 12015
+    },
+    "selector_v01": {
+      "path": "gate4-v02/SELECT_G0_T2_FRESH_V01.py",
+      "sha256": "6db3b4ca9debcb14cde9a7e1c0b2c9d372c84f00e0a4cb35ec8b0c7a2fabf127",
+      "bytes": 12979
+    },
+    "selection_manifest": {
+      "path": "gate4-v02/g0t2_fresh/G0T2_SELECTION_MANIFEST_V01.json",
+      "sha256": "4a90d563e16c9abce5a6f249dfeb745beae8e704a2c313cd9f4d7d8cb2e43e2e",
+      "bytes": 25370
+    },
+    "corpus_internal": {
+      "path": "gate4-v02/g0t2_fresh/G0T2_CORPUS_V01.json",
+      "sha256": "d90cf1e3e3365db2ebfa1215781e76a7ea76d5b5ded4362a8348a3ed4ef16508",
+      "bytes": 144238
+    },
+    "author_view": {
+      "path": "gate4-v02/g0t2_fresh/G0T2_AUTHOR_VIEW_V01.json",
+      "sha256": "a47963d2cef4de25b5dc5e978ca28e2f0f623a7251c786066095137e7c9501ad",
+      "bytes": 119827
+    },
+    "arm_config_diff_receipt": {
+      "path": "gate4-v02/results/G0T2_ARM_CONFIG_DIFF_R1.json",
+      "sha256": "520153a938d737882ce2c98b26b0b7625cbcbb3bf7e65d000bfdea0fb352ae64",
+      "bytes": 2392
+    },
+    "engine_acq_v01_rs": {
+      "path": "src/acq_v01.rs",
+      "sha256": "dc07cf9353a88c07db1de57eff566eb8341bb0de506761ea89fd2b023df8a513",
+      "bytes": 28922
+    },
+    "arm_config_diff_bin": {
+      "path": "src/bin/g0_t2_arm_config_diff.rs",
+      "sha256": "1baeb69184eb05e8a98d3d0fa2e1e0de5dd34742a0f3098107cbc199329a2d79",
+      "bytes": 3990
+    },
+    "engine_direct_runtime_rs": {
+      "path": "src/direct_runtime.rs",
+      "sha256": "e5a3a979733a6585ffa62ff6caa75c26a7831bfa459929246ca8db784353f926",
+      "bytes": 161877
+    },
+    "engine_pipeline_rs": {
+      "path": "src/pipeline.rs",
+      "sha256": "f33f947cdebeadc78ce2cd7262cf27ffa7a1ece9f02d6a01798650e28eeb8ae5",
+      "bytes": 27246
+    },
+    "draft_v01_prereg": {
+      "path": "gate4-v02/G0_TIER2_BUDGET_TEST_PREREG_DRAFT_V01.md",
+      "sha256": "4bab809ac69cb4ae4da9a42440d32a1ffe66ac25a1789a4e95b5addb29c81d9d",
+      "bytes": 9303
+    }
+  },
+  "arm_isolation": {
+    "receipt": "results/G0T2_ARM_CONFIG_DIFF_R1.json",
+    "all_pairs_only_slot_cap_and_label": true
+  },
+  "engine_regression_tests_after_additive_change": {
+    "command": "cargo test --release --offline --test historical_parity --test acq_v01_gates --lib",
+    "results": {
+      "lib": "31 passed",
+      "acq_v01_gates": "11 passed",
+      "historical_parity": "1 passed"
+    }
+  },
+  "pending": [
+    "question authoring by independent authors (method decision pending with owner)",
+    "two independent blind annotation sessions, 60 x 200 pairs",
+    "adjudication and unresolved list",
+    "judgment freeze and question freeze with SHA-256",
+    "scoring script and contrasts frozen with hash",
+    "runner for arms A/B/C on the fresh corpus (prepared at scored-execution time)",
+    "freeze receipt (complete)"
+  ]
+}

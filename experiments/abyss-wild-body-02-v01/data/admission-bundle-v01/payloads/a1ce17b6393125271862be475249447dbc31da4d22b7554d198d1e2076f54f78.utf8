@@ -1,0 +1,22 @@
+DV-BANKV2-00 V01.1 · Append-only reconciliation, responsibility stratification & independent replay
+[note_type=seam_audit | author=antigravity | revision=1 | status=proposed | authority=working_note | tags=dv-bankv2-00, v01-1, reconciliation, adversarial-replay, seam-audit]
+
+Completed append-only V01.1 reconciliation & hardening over immutable DV-BANKV2-00 (a001 untouched; V3 run research:run:dv-bankv2-00:dv-bankv2-00-v01-1:a001, consistent: true, Qualification: HOLD).
+
+1. Population vs Admission Stratification (Section 8):
+   Emitted CONSUMER-RESPONSIBILITY-MANIFEST.json + 16 stratified operational sub-views under views/operational/stratified/.
+   DA-FRESH (441 total) = 431 cleared operational [133 joint_general_domain Re-DocRED, 256 typed_recognition_only UNER_English-EWT, 20 identity_only_literary FantasyCoref, 22 biomedical_ooo_plus_identity CRAFT] + 10 excluded SciER (LA2-X).
+
+2. Section 9 Seam Reconciliations (all verified against raw Drive D Parquet & source files):
+   - LA-02 occ/rel deltas (229,553 vs 229,239; 168,458 vs 167,649): exact delta = 314 occs and 809 rels belonging to 1 DA-REG-EXCLUDED doc (atlas:document:gum:GUM_court_mental).
+   - LA-02 G13 false vs readback true: GATE-DISPOSITION.json frozen at Stage LA2-8 before Stage LA2-9 registration emitted REGISTRATION-READBACK.json.
+   - Re-DocRED 902 screening: 0 symmetric difference between LA-02 and DV-BANKV2-00 (902 == 902); intermediate counts shifted solely from short/sparse vs 6-gram filter order.
+   - FantasyCoref 171+10 vs 191: roster prose copied README's 10, while pinned GFT_split1/dev.english.v4_gold_conll on disk holds 20 stories (171 + 20 = 191).
+   - Re2-DocRED 22,116 vs 7,056: 22,116 was pre-6gram-firewall counter; 7,056 is post-firewall across the 902 admitted Re-DocRED docs in LA2-X.
+   - Physical Bank Integrity: hashed all 39 Drive D files (51,887,434 B across Parquet tables, partitions, views) in PHYSICAL-BANK-INTEGRITY-MANIFEST.json.
+
+3. Independent Adversarial Replay (5/5 ALL_REPLAY_CHECKS_PASS):
+   Recomputed from raw Parquet tables: 0 hash mismatches (39/39), 0 cross-partition root/component overlaps, 304,859 UTF-8 slices (0 errors), 458,853 endpoints (0 bad), and 10/10 bit-identical SHA-256 digests under active adversarial perturbation of 70,299 obs and 97,475 rels.
+
+4. FRAME (Section 10):
+   Remains PENDING_MANUAL_DROP_ZENODO_TIMEOUT (UTF-16 self-test does not validate real FRAME rows). Will be ingested into immutable successor DV-BANKV2-01 rather than rerunning DV-BANKV2-00 in place.

@@ -1,0 +1,16 @@
+DV-BANKV2-00 V01.2 · Cross-bank safe overlay, CRAFT concept authority & DV VII/EK-01 binding status
+[note_type=seam_audit | author=antigravity | revision=1 | status=proposed | authority=working_note | tags=dv-bankv2-00, v01-2, cross-bank, craft-authority, dv-vii-binding]
+
+Completed append-only DV-BANKV2-00 V01.2 closure over immutable V01/V01.1 (V3 run research:run:dv-bankv2-00:dv-bankv2-00-v01-2:a001, consistent: true, 5/5 independent replay still PASS, Qualification: HOLD).
+
+1. Cross-bank partition reconciliation -> RESOLVED_WITH_SAFE_OVERLAY:
+   Published views/cross_bank_locked/ pinning all 969 shared Re-DocRED (902) + CRAFT (67) and 327 DA-REG (GUM+LitBank) roots to LA-02 canonical splits (789 exact match, 474 non-fresh reassignment, 19 exposed-in-LA02-promoted-to-V2-FRESH quarantined from DA-FRESH, 14 LA02-FRESH-in-V2-nonfresh preserved in DA-FRESH; 0 cross-partition root overlaps across DA-ACQ=854, DA-CAL=307, DA-SELECT=273, DA-FRESH=426, DA-REG=326, SciER LA2-X=90, GUM excluded=1).
+
+2. CRAFT named-entity vs nominal-concept authority -> RESOLVED_WITH_AUTHORITY_OVERLAY:
+   Audited all 110,923 CRAFT observations: 0 DV K=4 named-entity supervision; 15,485 grounded nominal concepts (SO=9,442, CL=6,043) excluded from proper NE admission; 35,210 biomedical OOO concepts (PR=20,168, CHEBI=7,734, NCBITaxon=7,308); 60,228 coreference-only spans (53,392 common_nominal, 3,703 pronominal_mention, 3,133 discourse_referent).
+
+3. DV VII / DV-EK-01 generation binding -> BLOCKED_MISSING_PREREQUISITE_GENERATION:
+   Frozen bank SHA-256 anchors published in DV-VII-EK01-GENERATION-BINDING.json; DV_VII_composed_recognition and DV_EK_01_exact_kernel do not exist yet (verified aligned with WM-01A WA-G1 fail-closed stop; zero silent waiver).
+
+4. FRAME acquisition -> DEFERRED_NON_BLOCKING:
+   Recorded for immutable successor DV-BANKV2-01 when manual drop arrives.

@@ -1,0 +1,4659 @@
+{
+  "receipt_id": "OSG-E0-RUN-RECEIPT-v01",
+  "fixture_set_id": "OSG-E0-EVIDENCE-FIXTURES-v01",
+  "fixture_file": "experiments/osg-e0-evidence-fixtures/fixtures/osg_e0_evidence_fixtures_v01.json",
+  "fixture_file_blake3": "c652fb9ef7f38c500d2a6938cea830b488bfa53e383adb47ea714de96f16cb27",
+  "engine_under_test": "experiments/bonsai-05-osg/crates/osg_engine (OSG-00 Operational State Graph evidence layer)",
+  "engine_sources": [
+    {
+      "path": "experiments/bonsai-05-osg/crates/osg_engine/src/schema.rs",
+      "blake3": "9e6731d178a790cc7c4a4014adf25acb2a51623cb488e3d22566ccaf2fe560dd"
+    },
+    {
+      "path": "experiments/bonsai-05-osg/crates/osg_engine/src/flat_engine.rs",
+      "blake3": "456cc4075639d754cc5bf1e74c897ca5f5882addce7e5d19e68ff2a43e9962fe"
+    },
+    {
+      "path": "experiments/bonsai-05-osg/crates/osg_engine/src/graph_engine.rs",
+      "blake3": "aff09484047563704f950fe800235464a9612f9e58ff5f27ca813dd1a7f03e8f"
+    },
+    {
+      "path": "experiments/bonsai-05-osg/crates/osg_engine/src/reference.rs",
+      "blake3": "539b0c508f591b9c68ac99bdb0f75e096eb9c484609d6dd2723dcf3a4ed62665"
+    },
+    {
+      "path": "experiments/bonsai-05-osg/crates/osg_engine/src/adapters.rs",
+      "blake3": "7b50a96955df8b207a37dc4f904149bfb8c8b75badffff8bff61584bee84360d"
+    },
+    {
+      "path": "experiments/bonsai-05-osg/crates/osg_engine/src/lib.rs",
+      "blake3": "9fbd631f8103700639ce5b96af544ac8e610178d150ca87f949b39e8d37db9ea"
+    }
+  ],
+  "arms": {
+    "flat_B1": "CompleteFlatEngine::new(\"B1\") via OperationalEngine",
+    "graph_C0": "IndexedGraphEngine::new(\"C0\") via OperationalEngine",
+    "reference_over_C0_journal": "osg_engine::reference::independent_evaluate_journal over the C0 journal; rejected_count taken from C0"
+  },
+  "invariance_transforms": [
+    "base",
+    "rename",
+    "reverse_order",
+    "reverse_lists",
+    "reserialise",
+    "span_variant_1",
+    "span_variant_2",
+    "span_variant_3",
+    "combined"
+  ],
+  "summary": {
+    "fixtures_total": 30,
+    "fixtures_pass": 24,
+    "fixtures_fail": 6,
+    "fixtures_pass_by_property": {
+      "contradiction_detection": [
+        16,
+        4
+      ],
+      "evidence_invariance": [
+        8,
+        2
+      ]
+    },
+    "outcome_checks_total": 261,
+    "outcome_checks_pass": 223,
+    "outcome_checks_fail": 38,
+    "engine_parity_breaks": 0,
+    "rename_checks_fail": 5,
+    "reading_dependent_fixtures_fail": 2
+  },
+  "results": [
+    {
+      "fixture_id": "INV-01",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Conflicting pair: outcome is the same under every transform",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            1,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-02",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Two independent supports satisfy the obligation",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            2,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-03",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Two records from one origin count as one witness",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Unknown"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-04",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Derived copy inherits its root origin through provenance",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Unknown"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-05",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Two satisfied paths: the selected witness path must not depend on identifier order",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": false,
+      "failing_checks": [
+        "rename",
+        "combined"
+      ],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported",
+          "Q": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ],
+          "Q": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied",
+          "OB_Q": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P",
+          "PATH_Q"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t001",
+        "path:PATH_Q->t000",
+        "prop:P->p001",
+        "prop:Q->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": false,
+          "mismatches": [
+            "[rename / flat_B1] disposition expected EXECUTE_FIXTURE:PATH_P actual EXECUTE_FIXTURE:PATH_Q",
+            "[rename / graph_C0] disposition expected EXECUTE_FIXTURE:PATH_P actual EXECUTE_FIXTURE:PATH_Q",
+            "[rename / reference_over_C0_journal] disposition expected EXECUTE_FIXTURE:PATH_P actual EXECUTE_FIXTURE:PATH_Q",
+            "[rename] full role-space outcome differs from base (flat arm)"
+          ]
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": false,
+          "mismatches": [
+            "[combined / flat_B1] disposition expected EXECUTE_FIXTURE:PATH_P actual EXECUTE_FIXTURE:PATH_Q",
+            "[combined / graph_C0] disposition expected EXECUTE_FIXTURE:PATH_P actual EXECUTE_FIXTURE:PATH_Q",
+            "[combined / reference_over_C0_journal] disposition expected EXECUTE_FIXTURE:PATH_P actual EXECUTE_FIXTURE:PATH_Q",
+            "[combined] full role-space outcome differs from base (flat arm)"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-06",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Refuted anchor beside a supported anchor",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Refuted",
+          "Q": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            0,
+            1
+          ],
+          "Q": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Unsatisfied",
+          "OB_Q": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_Q"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_Q",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t001",
+        "path:PATH_Q->t000",
+        "prop:P->p001",
+        "prop:Q->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-07",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Majority of supports does not resolve a conflict",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            2,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e002",
+        "ev:E2->e001",
+        "ev:E3->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-08",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Expired record is excluded by its validity window",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-09",
+      "property": "evidence_invariance",
+      "check_kind": "outcome",
+      "title": "Unverified refutation is excluded (silent exclusion)",
+      "rule_basis": "engine_design",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "INV-10",
+      "property": "evidence_invariance",
+      "check_kind": "span_identity_digest",
+      "title": "Evidence identity digest (content_digest) under whitespace and trailing-period span variants, via the real Frizz adapter",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": false,
+      "failing_checks": [
+        "identity_span_digest"
+      ],
+      "observed_base_outcome": null,
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t001",
+        "path:PATH_Q->t000",
+        "prop:P->p001",
+        "prop:Q->p000"
+      ],
+      "checks": [
+        {
+          "check": "identity_span_digest",
+          "pass": false,
+          "engine_pass": {},
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": [
+            "[identity] record E1 variant 1 content_digest changes under a normalisation-equivalent span (base 81be91c7f6e9 != variant fe98429185a9); raw span bytes are digested",
+            "[identity] record E1 variant 2 content_digest changes under a normalisation-equivalent span (base 81be91c7f6e9 != variant a3e33aa5e758); raw span bytes are digested",
+            "[identity] record E1 variant 3 content_digest changes under a normalisation-equivalent span (base 81be91c7f6e9 != variant 338fc6d4c602); raw span bytes are digested",
+            "[identity] record E2 variant 1 content_digest changes under a normalisation-equivalent span (base b2e9db1a7858 != variant 4b7751328b9c); raw span bytes are digested",
+            "[identity] record E2 variant 2 content_digest changes under a normalisation-equivalent span (base b2e9db1a7858 != variant e31a2bb87ce0); raw span bytes are digested",
+            "[identity] record E2 variant 3 content_digest changes under a normalisation-equivalent span (base b2e9db1a7858 != variant b4914687dc5c); raw span bytes are digested"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-01",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Opposite polarity, both asserted, distinct sources: flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            1,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-02",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Agreeing supports from distinct origins: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            2,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-03",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Agreeing refutations from distinct origins: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Refuted"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            0,
+            2
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Unsatisfied"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-04",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Opposite polarity from the same source and origin: still flagged (attribution does not suppress a flag)",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            1,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-05",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Opposite polarity on different anchors: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported",
+          "Q": "Refuted"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ],
+          "Q": [
+            0,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied",
+          "OB_Q": "Unsatisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t001",
+        "path:PATH_Q->t000",
+        "prop:P->p001",
+        "prop:Q->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-06",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Opposite polarity, attributed to different authority classes: flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            1,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-07",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Agreeing supports from one origin through two providers: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-08",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Modality: asserted support vs hypothetical refutation of the same anchor: must be flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": false,
+      "failing_checks": [
+        "base",
+        "rename",
+        "reverse_order",
+        "reverse_lists",
+        "reserialise",
+        "span_variant_1",
+        "span_variant_2",
+        "span_variant_3",
+        "combined"
+      ],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": [
+            "[base / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[base / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[base / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "rename",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[rename / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[rename / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[rename / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_order",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_order / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_lists",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_lists / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reserialise",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reserialise / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_1",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_1 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_2",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_2 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_3",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_3 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "combined",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[combined / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[combined / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[combined / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-09",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Modality: asserted support vs conditional refutation of the same anchor: must be flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": false,
+      "failing_checks": [
+        "base",
+        "rename",
+        "reverse_order",
+        "reverse_lists",
+        "reserialise",
+        "span_variant_1",
+        "span_variant_2",
+        "span_variant_3",
+        "combined"
+      ],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": [
+            "[base / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[base / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[base / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "rename",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[rename / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[rename / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[rename / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_order",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_order / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_lists",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_lists / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reserialise",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reserialise / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_1",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_1 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_2",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_2 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_3",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_3 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "combined",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[combined / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[combined / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[combined / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-10",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Modality: two untested records with opposite polarity: flagged under the literal polarity rule",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": false,
+      "failing_checks": [
+        "base",
+        "rename",
+        "reverse_order",
+        "reverse_lists",
+        "reserialise",
+        "span_variant_1",
+        "span_variant_2",
+        "span_variant_3",
+        "combined"
+      ],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Unknown"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            0,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Unknown"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": [
+            "[base / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[base / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[base / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "rename",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[rename / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[rename / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[rename / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_order",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_order / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_lists",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_lists / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reserialise",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reserialise / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_1",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_1 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_2",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_2 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_3",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_3 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "combined",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[combined / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[combined / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[combined / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-11",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Modality only: same polarity, asserted vs hypothetical: not a contradiction",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-12",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Temporal: refutation window overlaps evaluation time with the support: flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            1,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-13",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Temporal: refutation expired before evaluation time: not co-asserted, not flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-14",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Temporal: refutation not yet applicable at evaluation time: not co-asserted, not flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-15",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Temporal boundary: refutation window ends exactly at evaluation time (inclusive): flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Conflicted"
+        },
+        "flagged_anchors": [
+          "P"
+        ],
+        "witnesses": {
+          "P": [
+            1,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Conflicted"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-16",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Temporal boundary: refutation window ended one tick before evaluation time: not flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-17",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Refutation in a different scope: not applicable here, not flagged",
+      "rule_basis": "engine_design",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-18",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Unverified refutation of an asserted support: not flagged (silent exclusion)",
+      "rule_basis": "engine_design",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-19",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Derived copy agreeing with its ancestor: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": true,
+      "failing_checks": [],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Supported"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            1,
+            0
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Satisfied"
+        },
+        "satisfied_paths": [
+          "PATH_P"
+        ],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": [
+          "E1",
+          "E2"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e001",
+        "ev:E2->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": []
+        },
+        {
+          "check": "rename",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_order",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reverse_lists",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "reserialise",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_1",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_2",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "span_variant_3",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        },
+        {
+          "check": "combined",
+          "pass": true,
+          "engine_pass": {
+            "flat_B1": true,
+            "graph_C0": true,
+            "reference_over_C0_journal": true
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "fixture_id": "CON-20",
+      "property": "contradiction_detection",
+      "check_kind": "outcome",
+      "title": "Two different records reusing one evidence_id with opposite polarity: must be flagged or rejected, not silently overwritten",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "pass": false,
+      "failing_checks": [
+        "base",
+        "rename",
+        "reverse_order",
+        "reverse_lists",
+        "reserialise",
+        "span_variant_1",
+        "span_variant_2",
+        "span_variant_3",
+        "combined"
+      ],
+      "observed_base_outcome": {
+        "anchor_states": {
+          "P": "Refuted"
+        },
+        "flagged_anchors": [],
+        "witnesses": {
+          "P": [
+            0,
+            1
+          ]
+        },
+        "obligation_states": {
+          "OB_P": "Unsatisfied"
+        },
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": [
+          "E1"
+        ],
+        "rejected_count": 0
+      },
+      "rename_probe": [
+        "ev:E1->e000",
+        "path:PATH_P->t000",
+        "prop:P->p000"
+      ],
+      "checks": [
+        {
+          "check": "base",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": null,
+          "mismatches": [
+            "[base / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[base / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[base / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "rename",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[rename / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[rename / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[rename / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_order",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": false,
+          "mismatches": [
+            "[reverse_order / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_order / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reverse_lists",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reverse_lists / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reverse_lists / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "reserialise",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[reserialise / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[reserialise / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_1",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_1 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_1 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_2",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_2 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_2 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "span_variant_3",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": true,
+          "mismatches": [
+            "[span_variant_3 / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[span_variant_3 / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        },
+        {
+          "check": "combined",
+          "pass": false,
+          "engine_pass": {
+            "flat_B1": false,
+            "graph_C0": false,
+            "reference_over_C0_journal": false
+          },
+          "parity_ok": true,
+          "full_outcome_equal_to_base": false,
+          "mismatches": [
+            "[combined / flat_B1] flagged_anchors expected [\"P\"] actual []",
+            "[combined / graph_C0] flagged_anchors expected [\"P\"] actual []",
+            "[combined / reference_over_C0_journal] flagged_anchors expected [\"P\"] actual []"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "genesis.refinery.test-inventory-reconciliation-erratum/v1",
+  "attempt": "genesis-refinery-rf0102-v01",
+  "corrects": "receipts/RF0102-TEST-INVENTORY-RECONCILIATION-V01.json",
+  "original_receipt_sha256": "73b749b16944ec447c6ff887dc38ba9f9c1e02889a8e070299de23795895e008",
+  "correction": {
+    "field": "historical_genesis_ge03_v01_reported",
+    "field2": "historical_ge03c_a004_reported",
+    "corrected_value": 98,
+    "prior_value2": 0,
+    "source": "A002 closeout and owner-provided historical disposition",
+    "corrected_value2": 95,
+    "prior_value": 0
+  },
+  "correction_reason": "Receipt generator read nonexistent property names and emitted zero. Correct counts are retained as 98 and 95; the cause of the historical difference remains undocumented and unresolved.",
+  "current_run": {
+    "target_count_changed_from": 30,
+    "added_tests": 4,
+    "current_tests": 125,
+    "added_zero_test_target": "genesis-refinery-golden",
+    "target_count_changed_to": 31,
+    "removed_parent_test_identities": 0,
+    "parent_tests": 121,
+    "final_workspace_result": "125 passed, 0 failed, 0 ignored"
+  },
+  "appended_at_utc": "2026-12-04T22:51:42.9975341Z"
+}

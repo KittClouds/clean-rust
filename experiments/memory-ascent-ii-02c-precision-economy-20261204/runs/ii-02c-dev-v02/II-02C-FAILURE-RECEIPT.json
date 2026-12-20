@@ -1,0 +1,34 @@
+{
+  "schema": "memory-ascent-ii-02c-failure-receipt/v1",
+  "run_identity": "ii-02c-dev-v02",
+  "status": "IMPLEMENTATION_DEFECT__PARTIAL_EVIDENCE_PRESERVED",
+  "candidate_executable_sha256": "1bc4e99eac939e1a6c9d88e083be0bea9739dc49278a19f943f6261134565920",
+  "frozen_candidate_manifest_sha256": "6bcf3022e4e5a0f604b3d74d516269dcfaf536adf6a0c4b9d7ad6ab847b3f144",
+  "failed_phase": "C0 integrity-directory publication across multiple synthetic geometries",
+  "observed_error": "RevisionAlreadyExists(\"exact-v1\")",
+  "diagnosis": "The BC1 schema enforces globally unique revision IDs. The candidate reused exact-v1, generation-v1 and directory-v1 across distinct resource identities; the second geometry commit was rejected atomically.",
+  "source_code_repair": "Use geometry-qualified globally unique revision IDs for exact, generation, directory, quantized and passport records.",
+  "preserved_outputs": [
+    {
+      "path": "II-02C-CANDIDATE-TRACES.json",
+      "bytes": 1519847,
+      "sha256": "273ecbbcddaa9f5a4a6e43dfa321a102bf0b802953f61806c4ae0b676abd6599"
+    },
+    {
+      "path": "II-02C-NUMERICAL-RECEIPT.json",
+      "bytes": 46054,
+      "sha256": "c082476a82177615fe586a5ce82e17ca5e9567d2ff38daa0472d2b23cf9fe3f0"
+    },
+    {
+      "path": "integrity-directory.sqlite",
+      "bytes": 13197312,
+      "sha256": "c7e54bc5a8eb644c220588aec228fe2d97842f9c63032f411c0838ec563f3857"
+    }
+  ],
+  "execution_log": {
+    "path": "II-02C-EXECUTION-LOG.txt",
+    "bytes": 255,
+    "sha256": "34b196f94bb39f4f5d2ae2f8f4c5d7adf2d7039bb159ee6d2971af45ddf57cf2"
+  },
+  "immutable_scope": "No parent source, frozen artifact or production data was modified."
+}

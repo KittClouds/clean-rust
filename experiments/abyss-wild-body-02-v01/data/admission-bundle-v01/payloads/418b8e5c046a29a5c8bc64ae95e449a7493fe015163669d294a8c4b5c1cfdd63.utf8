@@ -1,0 +1,19 @@
+FPI-00 Expedition Readiness Audit & FAS-00 Stream Map (DESIGN_ONLY)
+[note_type=seam_audit | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=fpi-00, fas-00, sakana, design-commission, design-only, seam-audit]
+
+FPI-00 Next-Expedition Readiness Audit & FAS-00 Stream Map (DESIGN_ONLY, execution_authorized=false).
+
+1. Sakana Caveat Audit (docs/fpi-00-sakana-expedition-audit-20261201.md):
+- Synthesizes CMM (arXiv:2610.07907v1: sink-token bypass on 39x39 mazes, no automatic frozen-ViT ImageNet-100 lift) and Differentiable Plastic RNNs (OpenReview: 8z0trg6tku: optimizer indifference, P^t=0 inference ablation, episodic Split-MNIST scope).
+- Reconciles Scientist 2 Lab Mapping against disk records: FAS-R1 (0.37-0.43 BA), REACH-02 (87.206% unstable), Drosophila Order-3 (0 / 1,090,580), JEV R3 step-80 CI [-0.21740, +0.51620] & D3 gelu_non_equiv_rel, FF-UB-53 (166/4,320), NEON S02-D3a/b-v2 (41.7%-45.0% Data-Base 1024-tok dilution, 372.25 ms GPU vs 0.514 ms CPU), OSG-03-G9 ND-G9-06 (+8.0 tok-equiv/family, 0 gain), GENESIS V4-01B, FOB-01.
+- Tightens FPI proposal: add B_det and A0b comparators, use chunked/token-level frozen states for long-context tasks, disaggregate backbone vs interface latency, and anchor falsifiers to BBT-G9-01..05 until BBT-1..9 are populated on disk.
+
+2. FAS-00 Stream Map & Code Audit (docs/fpi-00-fas00-stream-map-20261201.md):
+- Preserves FAS-00 8-key/8-family/2-track mechanics, 13-bit floor, U_obs/R_phi/U_fb firewall, and R0/R1/R2 resets while recording 5 verified findings from src/world.rs and FAS-S05-S11:
+  (a) Use planned_proper_events >= 64 (32-step qual splits risk right-censoring on CONTEXT_BOUND + DELAYED8).
+  (b) FAS-S05 already measured Sensor M vs Sensor F on FAS-00: context BA rose (0.5654->0.6722) while entity BA dropped (0.8119->0.6676), with 79.6/86.8 deg rank-2 planes -> test M, F, and [M; F].
+  (c) world.rs appends the irrelevant marker iff step%2==0 (entity_id==0).
+  (d) CONTEXTS has only 2 terms per split.
+  (e) Restrict neural arms away from Exposure typed indices (key_id, context_id, entity_id, relation_id, observed_answer_index) while keeping LAST_OBSERVATION/COUNTER as typed baselines.
+
+Canonical V3 container: research:fpi-00-expedition-readiness-audit-20261201

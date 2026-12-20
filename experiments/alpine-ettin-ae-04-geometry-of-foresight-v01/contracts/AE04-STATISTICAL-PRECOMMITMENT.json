@@ -1,0 +1,40 @@
+{
+  "schema": "ae04.statistical_precommitment/1",
+  "status": "precommitted_before_principal_fitting",
+  "written_before": ["any A1 planner run", "any witness verification run", "any learned fitting"],
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "populations": {
+    "analytical_witnesses": "fixed closed-form fixtures (A2-A4, E2, F1). Verification instruments, not generalization evidence.",
+    "exact_small_worlds": "generated from seed block 5000 (development) and 5500 (confirmatory within this expedition). Hypothesis families drawn from the AE-03 generator family; overlap declared (shared generators, integers, function families).",
+    "held_out": "seed block 6000 (held-out territories) and 6500 (held-out planning horizon). Not used for any threshold selection.",
+    "protected": "AE02-CONFIRM and any AE-03/AE-04 protected confirmation population: NOT generated, NOT accessed."
+  },
+  "seeds": {"principal_learned_claims_minimum_matched_seeds": 3, "matched_seed_values": [4101, 4102, 4103]},
+  "bootstrap": {"method": "grouped paired bootstrap over tasks; all policy arms of a task stay together", "replicates": 2000, "rng_seed": 7},
+  "numerical_tolerances": {"planner_vs_enumerator_abs": 1e-9, "witness_vs_closed_form_abs": 1e-9, "entropy_float_report": 1e-9},
+  "gates": {
+    "G0": {"name": "predecessor and information integrity", "pass": "all predecessor hashes match READBACK; both Library runs retrievable"},
+    "G1": {"name": "exact planning and analytical witnesses", "pass": "A2, A3, A4 reproduced in exact rational arithmetic; A5 bound verified; planner matches enumerator within 1e-9 on every small world; zero false certificates in exhaustive populations"},
+    "G2": {"name": "foresight and feedback separation", "pass": "strict greedy regret reproduced on A2 and A3 (greedy accuracy < optimal accuracy); feedback gap A4 = 0.25 exactly; the two gaps reported separately"},
+    "G3": {"name": "zero-value acquisition boundaries", "pass": "fixed optimal design gap to adaptive = 0 (abs < 1e-9) on exact complete noiseless fixtures with the position code; A5 lower bound reproduced"},
+    "G4": {"name": "approximate planning and regret", "pass": "each approximation reports regret against the exact reference on the same worlds; no claim of optimality beyond the reference"},
+    "G5": {"name": "metareasoning and stopping certificates", "pass": "0 false certificates on exhaustive populations; certificate checking charged; a heuristic confidence is never used as a certificate"},
+    "G6": {"name": "policy compilation correctness", "pass": "exact compiled policy agrees with source on 100% of reachable states of the verification populations (0 mismatches); approximate compilation reports regret and boundaries"},
+    "G7": {"name": "novel-target acquisition economics", "pass": "compiled artifact built from family-level information, evaluated on held-out targets, yields positive net benefit after the full lifecycle charges (Section 9 accounting); otherwise Falsified or Inconclusive"},
+    "G8": {"name": "provenance identity, dependence and authority", "pass": "4 replays of one capture preserve posterior 0.9 exactly; 4 distinct conditionally independent captures give posterior 0.999848 (6561/6562); 4 distinct captures sharing one latent error give the information of one observation"},
+    "G9": {"name": "retraction and adaptive continuation", "pass": "exact retraction matches full recomputation (0 mismatches) or retraction is reported approximate with measured error; tampered bundles refused 100 %"},
+    "G10": {"name": "recipient elicitation and decision sufficiency", "pass": "F1 witness reproduced exactly; elicitation cost measured; net saving after elicitation reported, positive or negative"},
+    "G11": {"name": "complete economic accounting", "pass": "every lifecycle component in the expenditure ledger is present, measured or explicitly listed as not measured"},
+    "G12": {"name": "independent verification and registration", "pass": "verifier detects 100 % of injected defects; live Library readback hashes match local files"}
+  },
+  "thresholds_for_claims": {
+    "strict_greedy_regret_min_accuracy_gap": 0.1,
+    "feedback_gap_expected_A4": 0.25,
+    "zero_adaptive_value_abs_tolerance": 1e-9,
+    "net_positive_benefit_requires_min_tasks_break_even": "reported; no threshold beyond positive sign after full charges",
+    "false_certificate_tolerance": 0
+  },
+  "dispositions": ["Supported", "Supported within restricted scope", "Falsified", "Inconclusive", "Not admitted", "Resource blocked", "Implementation blocked", "Authority blocked"],
+  "no_redefinition_after_results": true
+}

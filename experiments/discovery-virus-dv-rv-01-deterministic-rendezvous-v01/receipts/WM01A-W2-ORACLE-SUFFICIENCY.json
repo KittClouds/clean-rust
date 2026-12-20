@@ -1,0 +1,1707 @@
+{
+  "contract": "wm01a.w2-oracle-sufficiency-bundle/v1",
+  "parent_hold_run_key": "research:run:discovery-virus-wm-01a-discourse-anatomy:wm-01a-w0-hold-v01:a001",
+  "bootstrap_iters": 2000,
+  "precommitted_delta_pp": 2,
+  "local_window_sents_primary": 3,
+  "da_reg_326": {
+    "official_deferral_on": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OFFICIAL_USE_DEFERRAL_TRUE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 6346,
+          "joint_tp": 3932,
+          "pred_admitted": 13446,
+          "pred_typed": 11741,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.47196192176111856,
+          "exact_span_precision_verified_only": 0.47196192176111856,
+          "exact_span_recall": 0.3108194151932213,
+          "exact_span_f1": 0.3748043587396273,
+          "joint_typed_precision_conservative": 0.33489481304829233,
+          "joint_typed_precision_verified_only": 0.33489481304829233,
+          "joint_typed_recall": 0.2540379894043158,
+          "joint_typed_f1": 0.288915830853448
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 7385,
+          "joint_tp": 4639,
+          "pred_admitted": 14485,
+          "pred_typed": 12828,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.5098377632033138,
+          "exact_span_precision_verified_only": 0.5098377632033138,
+          "exact_span_recall": 0.3617083802713425,
+          "exact_span_f1": 0.42318491776975525,
+          "joint_typed_precision_conservative": 0.3616308076083567,
+          "joint_typed_precision_verified_only": 0.3616308076083567,
+          "joint_typed_recall": 0.2997157255459362,
+          "joint_typed_f1": 0.32777503002896907
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 7710,
+          "joint_tp": 4973,
+          "pred_admitted": 14810,
+          "pred_typed": 13168,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.5205941931127617,
+          "exact_span_precision_verified_only": 0.5205941931127617,
+          "exact_span_recall": 0.37762648773081253,
+          "exact_span_f1": 0.4377324211542283,
+          "joint_typed_precision_conservative": 0.37765795868772783,
+          "joint_typed_precision_verified_only": 0.37765795868772783,
+          "joint_typed_recall": 0.3212947409225998,
+          "joint_typed_f1": 0.3472037980869929
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 8439,
+          "joint_tp": 5493,
+          "pred_admitted": 15539,
+          "pred_typed": 13950,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.5430851406139391,
+          "exact_span_precision_verified_only": 0.5430851406139391,
+          "exact_span_recall": 0.41333202723220847,
+          "exact_span_f1": 0.4694070530648571,
+          "joint_typed_precision_conservative": 0.39376344086021503,
+          "joint_typed_precision_verified_only": 0.39376344086021503,
+          "joint_typed_recall": 0.3548908127665073,
+          "joint_typed_f1": 0.37331792850346607
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 12487,
+          "joint_tp": 10292,
+          "pred_admitted": 19587,
+          "pred_typed": 16236,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.6375146781028233,
+          "exact_span_precision_verified_only": 0.6375146781028233,
+          "exact_span_recall": 0.6115981779889308,
+          "exact_span_f1": 0.6242875712428756,
+          "joint_typed_precision_conservative": 0.63389997536339,
+          "joint_typed_precision_verified_only": 0.63389997536339,
+          "joint_typed_recall": 0.6649437911874919,
+          "joint_typed_f1": 0.6490508923503815
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 326,
+          "delta_exact_f1_pp_mean": 1.4500835709614397,
+          "delta_exact_f1_pp_ci95": [
+            1.0525365287905764,
+            1.8865706424947337
+          ],
+          "delta_joint_f1_pp_mean": 1.9373108785704487,
+          "delta_joint_f1_pp_ci95": [
+            1.43423117764373,
+            2.4767584807289356
+          ],
+          "prob_joint_delta_ge_2pp": 0.399,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 326,
+          "delta_exact_f1_pp_mean": 4.619543818918919,
+          "delta_exact_f1_pp_ci95": [
+            4.166189038037594,
+            5.081644032909793
+          ],
+          "delta_joint_f1_pp_mean": 4.55170955987827,
+          "delta_joint_f1_pp_ci95": [
+            3.992230446932238,
+            5.097262871755853
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 326,
+          "delta_exact_f1_pp_mean": 20.098530394757827,
+          "delta_exact_f1_pp_ci95": [
+            19.00676829739761,
+            21.200554656998037
+          ],
+          "delta_joint_f1_pp_mean": 32.122743366688226,
+          "delta_joint_f1_pp_ci95": [
+            30.515044865061125,
+            33.78233754819507
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "oa10_deferral_off": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OA10_DIAGNOSTIC_USE_DEFERRAL_FALSE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 6346,
+          "joint_tp": 3975,
+          "pred_admitted": 13446,
+          "pred_typed": 12129,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.47196192176111856,
+          "exact_span_precision_verified_only": 0.47196192176111856,
+          "exact_span_recall": 0.3108194151932213,
+          "exact_span_f1": 0.3748043587396273,
+          "joint_typed_precision_conservative": 0.32772693544397724,
+          "joint_typed_precision_verified_only": 0.32772693544397724,
+          "joint_typed_recall": 0.25681612611448507,
+          "joint_typed_f1": 0.2879704422791321
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 7400,
+          "joint_tp": 4683,
+          "pred_admitted": 14500,
+          "pred_typed": 13217,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.5103448275862069,
+          "exact_span_precision_verified_only": 0.5103448275862069,
+          "exact_span_recall": 0.3624430621540873,
+          "exact_span_f1": 0.42386230203052955,
+          "joint_typed_precision_conservative": 0.354316410683211,
+          "joint_typed_precision_verified_only": 0.354316410683211,
+          "joint_typed_recall": 0.3025584700865745,
+          "joint_typed_f1": 0.32639832723470985
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 7726,
+          "joint_tp": 5014,
+          "pred_admitted": 14826,
+          "pred_typed": 13552,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.5211115607716175,
+          "exact_span_precision_verified_only": 0.5211115607716175,
+          "exact_span_recall": 0.37841014840574033,
+          "exact_span_f1": 0.43844167636126324,
+          "joint_typed_precision_conservative": 0.3699822904368359,
+          "joint_typed_precision_verified_only": 0.3699822904368359,
+          "joint_typed_recall": 0.323943661971831,
+          "joint_typed_f1": 0.3454357561143644
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 8463,
+          "joint_tp": 5528,
+          "pred_admitted": 15563,
+          "pred_typed": 14321,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.5437897577587869,
+          "exact_span_precision_verified_only": 0.5437897577587869,
+          "exact_span_recall": 0.4145075182446001,
+          "exact_span_f1": 0.47042801556420233,
+          "joint_typed_precision_conservative": 0.386006563787445,
+          "joint_typed_precision_verified_only": 0.386006563787445,
+          "joint_typed_recall": 0.35715208683292415,
+          "joint_typed_f1": 0.3710191617168362
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 20417,
+          "gold_typed": 15478,
+          "exact_tp": 12487,
+          "joint_tp": 10292,
+          "pred_admitted": 19587,
+          "pred_typed": 16497,
+          "unannotated_pred": 0,
+          "exact_span_precision_conservative": 0.6375146781028233,
+          "exact_span_precision_verified_only": 0.6375146781028233,
+          "exact_span_recall": 0.6115981779889308,
+          "exact_span_f1": 0.6242875712428756,
+          "joint_typed_precision_conservative": 0.6238710068497303,
+          "joint_typed_precision_verified_only": 0.6238710068497303,
+          "joint_typed_recall": 0.6649437911874919,
+          "joint_typed_f1": 0.6437529319781079
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 326,
+          "delta_exact_f1_pp_mean": 1.4540410208565326,
+          "delta_exact_f1_pp_ci95": [
+            1.0562673760750652,
+            1.8895142910032636
+          ],
+          "delta_joint_f1_pp_mean": 1.8987921281914826,
+          "delta_joint_f1_pp_ci95": [
+            1.4060433953756224,
+            2.4299513663911476
+          ],
+          "prob_joint_delta_ge_2pp": 0.3395,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 326,
+          "delta_exact_f1_pp_mean": 4.654556642926719,
+          "delta_exact_f1_pp_ci95": [
+            4.2017944547495025,
+            5.116461108671566
+          ],
+          "delta_joint_f1_pp_mean": 4.460004968268363,
+          "delta_joint_f1_pp_ci95": [
+            3.914419195528007,
+            4.997833347025127
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 326,
+          "delta_exact_f1_pp_mean": 20.031415437595854,
+          "delta_exact_f1_pp_ci95": [
+            18.942459132387846,
+            21.121698245700347
+          ],
+          "delta_joint_f1_pp_mean": 31.730529661365534,
+          "delta_joint_f1_pp_ci95": [
+            30.15173479016052,
+            33.34670812204511
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "minimum_witness_l3_curve_official": [
+      {
+        "cap": "k_le_0",
+        "joint_tp": 3932,
+        "pred_typed": 11741,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.33489481304829233,
+        "joint_recall": 0.2540379894043158,
+        "joint_f1": 0.288915830853448
+      },
+      {
+        "cap": "k_le_1",
+        "joint_tp": 5403,
+        "pred_typed": 13950,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.38731182795698926,
+        "joint_recall": 0.34907610802429256,
+        "joint_f1": 0.3672013048797064
+      },
+      {
+        "cap": "k_le_2",
+        "joint_tp": 5334,
+        "pred_typed": 13950,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.3823655913978495,
+        "joint_recall": 0.3446181677219279,
+        "joint_f1": 0.362511893434824
+      },
+      {
+        "cap": "k_le_3",
+        "joint_tp": 5460,
+        "pred_typed": 13950,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.3913978494623656,
+        "joint_recall": 0.35275875436102855,
+        "joint_f1": 0.3710751665080875
+      },
+      {
+        "cap": "all",
+        "joint_tp": 5473,
+        "pred_typed": 13950,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.39232974910394264,
+        "joint_recall": 0.35359865615712627,
+        "joint_f1": 0.3719586788092973
+      }
+    ],
+    "minimum_witness_l3_curve_oa10": [
+      {
+        "cap": "k_le_0",
+        "joint_tp": 3975,
+        "pred_typed": 12129,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.32772693544397724,
+        "joint_recall": 0.25681612611448507,
+        "joint_f1": 0.2879704422791321
+      },
+      {
+        "cap": "k_le_1",
+        "joint_tp": 5437,
+        "pred_typed": 14321,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.37965225892046645,
+        "joint_recall": 0.35127277426024034,
+        "joint_f1": 0.3649115742138998
+      },
+      {
+        "cap": "k_le_2",
+        "joint_tp": 5360,
+        "pred_typed": 14321,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.3742755394176384,
+        "joint_recall": 0.34629797131412327,
+        "joint_f1": 0.35974361555756906
+      },
+      {
+        "cap": "k_le_3",
+        "joint_tp": 5489,
+        "pred_typed": 14321,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.3832832902730256,
+        "joint_recall": 0.3546323814446311,
+        "joint_f1": 0.36840162421557776
+      },
+      {
+        "cap": "all",
+        "joint_tp": 5507,
+        "pred_typed": 14321,
+        "gold_typed": 15478,
+        "unannotated_pred": 0,
+        "joint_precision_conservative": 0.3845401857412192,
+        "joint_recall": 0.35579532239307404,
+        "joint_f1": 0.3696097184469277
+      }
+    ],
+    "operational_anchor_frontier_official": [
+      {
+        "band": "all_typed_predictions",
+        "min_q": 0,
+        "min_best_type_prob": 0,
+        "pred_typed": 11741,
+        "span_tp": 5797,
+        "joint_tp": 3932,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.33489481304829233,
+        "joint_precision_verified_only": 0.33489481304829233,
+        "joint_recall": 0.2540379894043158
+      },
+      {
+        "band": "q_ge_0.50_tp_ge_0.60",
+        "min_q": 0.5,
+        "min_best_type_prob": 0.6,
+        "pred_typed": 3389,
+        "span_tp": 2383,
+        "joint_tp": 1963,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.5792269105930953,
+        "joint_precision_verified_only": 0.5792269105930953,
+        "joint_recall": 0.12682517121075074
+      },
+      {
+        "band": "q_ge_0.75_tp_ge_0.80",
+        "min_q": 0.75,
+        "min_best_type_prob": 0.8,
+        "pred_typed": 238,
+        "span_tp": 202,
+        "joint_tp": 166,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.6974789915966386,
+        "joint_precision_verified_only": 0.6974789915966386,
+        "joint_recall": 0.010724899857862773
+      },
+      {
+        "band": "q_ge_0.85_tp_ge_0.90",
+        "min_q": 0.85,
+        "min_best_type_prob": 0.9,
+        "pred_typed": 13,
+        "span_tp": 12,
+        "joint_tp": 9,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.6923076923076923,
+        "joint_precision_verified_only": 0.6923076923076923,
+        "joint_recall": 0.0005814704742214756
+      }
+    ],
+    "operational_anchor_frontier_oa10": [
+      {
+        "band": "all_typed_predictions",
+        "min_q": 0,
+        "min_best_type_prob": 0,
+        "pred_typed": 12129,
+        "span_tp": 5924,
+        "joint_tp": 3975,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.32772693544397724,
+        "joint_precision_verified_only": 0.32772693544397724,
+        "joint_recall": 0.25681612611448507
+      },
+      {
+        "band": "q_ge_0.50_tp_ge_0.60",
+        "min_q": 0.5,
+        "min_best_type_prob": 0.6,
+        "pred_typed": 3389,
+        "span_tp": 2383,
+        "joint_tp": 1963,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.5792269105930953,
+        "joint_precision_verified_only": 0.5792269105930953,
+        "joint_recall": 0.12682517121075074
+      },
+      {
+        "band": "q_ge_0.75_tp_ge_0.80",
+        "min_q": 0.75,
+        "min_best_type_prob": 0.8,
+        "pred_typed": 238,
+        "span_tp": 202,
+        "joint_tp": 166,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.6974789915966386,
+        "joint_precision_verified_only": 0.6974789915966386,
+        "joint_recall": 0.010724899857862773
+      },
+      {
+        "band": "q_ge_0.85_tp_ge_0.90",
+        "min_q": 0.85,
+        "min_best_type_prob": 0.9,
+        "pred_typed": 13,
+        "span_tp": 12,
+        "joint_tp": 9,
+        "unannotated_pred": 0,
+        "gold_typed": 15478,
+        "joint_precision_conservative": 0.6923076923076923,
+        "joint_precision_verified_only": 0.6923076923076923,
+        "joint_recall": 0.0005814704742214756
+      }
+    ]
+  },
+  "da_select_160_clean": {
+    "official_deferral_on": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OFFICIAL_USE_DEFERRAL_TRUE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2310,
+          "joint_tp": 1016,
+          "pred_admitted": 4340,
+          "pred_typed": 3118,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.532258064516129,
+          "exact_span_precision_verified_only": 0.5497382198952879,
+          "exact_span_recall": 0.36423841059602646,
+          "exact_span_f1": 0.4325032765399738,
+          "joint_typed_precision_conservative": 0.3258499037844772,
+          "joint_typed_precision_verified_only": 0.3409395973154362,
+          "joint_typed_recall": 0.36891793754538854,
+          "joint_typed_f1": 0.3460490463215259
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2599,
+          "joint_tp": 1192,
+          "pred_admitted": 4629,
+          "pred_typed": 3422,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5614603586087707,
+          "exact_span_precision_verified_only": 0.5787129815185927,
+          "exact_span_recall": 0.4098076316619363,
+          "exact_span_f1": 0.47379454926624737,
+          "joint_typed_precision_conservative": 0.3483343074225599,
+          "joint_typed_precision_verified_only": 0.3629719853836784,
+          "joint_typed_recall": 0.4328249818445897,
+          "joint_typed_f1": 0.3860103626943005
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2526,
+          "joint_tp": 1136,
+          "pred_admitted": 4556,
+          "pred_typed": 3342,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5544337137840211,
+          "exact_span_precision_verified_only": 0.5717519239474875,
+          "exact_span_recall": 0.39829706717123936,
+          "exact_span_f1": 0.4635712974857772,
+          "joint_typed_precision_conservative": 0.3399162178336326,
+          "joint_typed_precision_verified_only": 0.3545568039950062,
+          "joint_typed_recall": 0.41249092229484385,
+          "joint_typed_f1": 0.37270341207349084
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2727,
+          "joint_tp": 1248,
+          "pred_admitted": 4757,
+          "pred_typed": 3558,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5732604582720202,
+          "exact_span_precision_verified_only": 0.5903875297683481,
+          "exact_span_recall": 0.42999053926206243,
+          "exact_span_f1": 0.4913956212271376,
+          "joint_typed_precision_conservative": 0.35075885328836426,
+          "joint_typed_precision_verified_only": 0.3649122807017544,
+          "joint_typed_recall": 0.4531590413943355,
+          "joint_typed_f1": 0.39543726235741444
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 4338,
+          "joint_tp": 2657,
+          "pred_admitted": 6368,
+          "pred_typed": 3954,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6812185929648241,
+          "exact_span_precision_verified_only": 0.6963081861958267,
+          "exact_span_recall": 0.6840113528855251,
+          "exact_span_f1": 0.6826121164437451,
+          "joint_typed_precision_conservative": 0.6719777440566514,
+          "joint_typed_precision_verified_only": 0.6962788259958071,
+          "joint_typed_recall": 0.9647785039941903,
+          "joint_typed_f1": 0.7921884317233154
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 159,
+          "delta_exact_f1_pp_mean": -1.0567792953047273,
+          "delta_exact_f1_pp_ci95": [
+            -1.6981134220379057,
+            -0.47182332722447984
+          ],
+          "delta_joint_f1_pp_mean": -1.3258050611661922,
+          "delta_joint_f1_pp_ci95": [
+            -1.9825775460283634,
+            -0.694736072236446
+          ],
+          "prob_joint_delta_ge_2pp": 0,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 159,
+          "delta_exact_f1_pp_mean": 1.779530017584554,
+          "delta_exact_f1_pp_ci95": [
+            1.2362040559849796,
+            2.375234074785104
+          ],
+          "delta_joint_f1_pp_mean": 0.949386700153468,
+          "delta_joint_f1_pp_ci95": [
+            0.39605522054190767,
+            1.540227673561012
+          ],
+          "prob_joint_delta_ge_2pp": 0.0005,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 159,
+          "delta_exact_f1_pp_mean": 20.73290296558237,
+          "delta_exact_f1_pp_ci95": [
+            18.494401724571464,
+            22.670645314253505
+          ],
+          "delta_joint_f1_pp_mean": 40.647427110130415,
+          "delta_joint_f1_pp_ci95": [
+            37.641790167377174,
+            43.68685558034078
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "oa10_deferral_off": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OA10_DIAGNOSTIC_USE_DEFERRAL_FALSE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2310,
+          "joint_tp": 1029,
+          "pred_admitted": 4340,
+          "pred_typed": 3317,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.532258064516129,
+          "exact_span_precision_verified_only": 0.5497382198952879,
+          "exact_span_recall": 0.36423841059602646,
+          "exact_span_f1": 0.4325032765399738,
+          "joint_typed_precision_conservative": 0.310220078384082,
+          "joint_typed_precision_verified_only": 0.3236866939289085,
+          "joint_typed_recall": 0.37363834422657954,
+          "joint_typed_f1": 0.3389886344918465
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2608,
+          "joint_tp": 1201,
+          "pred_admitted": 4638,
+          "pred_typed": 3624,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5623113410952997,
+          "exact_span_precision_verified_only": 0.5795555555555556,
+          "exact_span_recall": 0.4112267423525702,
+          "exact_span_f1": 0.47504553734061933,
+          "joint_typed_precision_conservative": 0.331401766004415,
+          "joint_typed_precision_verified_only": 0.34452094090648305,
+          "joint_typed_recall": 0.4360929557007988,
+          "joint_typed_f1": 0.37660708686108496
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2530,
+          "joint_tp": 1150,
+          "pred_admitted": 4560,
+          "pred_typed": 3543,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5548245614035088,
+          "exact_span_precision_verified_only": 0.572139303482587,
+          "exact_span_recall": 0.3989277830337433,
+          "exact_span_f1": 0.46413502109704646,
+          "joint_typed_precision_conservative": 0.3245836861416878,
+          "joint_typed_precision_verified_only": 0.3377386196769457,
+          "joint_typed_recall": 0.4175744371822803,
+          "joint_typed_f1": 0.365253295219946
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 2741,
+          "joint_tp": 1256,
+          "pred_admitted": 4771,
+          "pred_typed": 3761,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5745126807797107,
+          "exact_span_precision_verified_only": 0.5916252967839413,
+          "exact_span_recall": 0.43219804478082624,
+          "exact_span_f1": 0.4932961396562584,
+          "joint_typed_precision_conservative": 0.33395373570858816,
+          "joint_typed_precision_verified_only": 0.3466740270494066,
+          "joint_typed_recall": 0.4560639070442992,
+          "joint_typed_f1": 0.3855717574827322
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 6342,
+          "gold_typed": 2754,
+          "exact_tp": 4338,
+          "joint_tp": 2657,
+          "pred_admitted": 6368,
+          "pred_typed": 4088,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6812185929648241,
+          "exact_span_precision_verified_only": 0.6963081861958267,
+          "exact_span_recall": 0.6840113528855251,
+          "exact_span_f1": 0.6826121164437451,
+          "joint_typed_precision_conservative": 0.6499510763209393,
+          "joint_typed_precision_verified_only": 0.6726582278481013,
+          "joint_typed_recall": 0.9647785039941903,
+          "joint_typed_f1": 0.7766734872844198
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 159,
+          "delta_exact_f1_pp_mean": -1.1278894263109105,
+          "delta_exact_f1_pp_ci95": [
+            -1.7608773168603875,
+            -0.5360617147376789
+          ],
+          "delta_joint_f1_pp_mean": -1.130538173642686,
+          "delta_joint_f1_pp_ci95": [
+            -1.6878875019285366,
+            -0.5806257058555642
+          ],
+          "prob_joint_delta_ge_2pp": 0,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 159,
+          "delta_exact_f1_pp_mean": 1.8453346559251869,
+          "delta_exact_f1_pp_ci95": [
+            1.2868192166752057,
+            2.450243107850408
+          ],
+          "delta_joint_f1_pp_mean": 0.9028680566526623,
+          "delta_joint_f1_pp_ci95": [
+            0.3708847884479616,
+            1.4691890921107953
+          ],
+          "prob_joint_delta_ge_2pp": 0.0005,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 159,
+          "delta_exact_f1_pp_mean": 20.603301588396025,
+          "delta_exact_f1_pp_ci95": [
+            18.325947137252196,
+            22.55615049889435
+          ],
+          "delta_joint_f1_pp_mean": 40.03408479193075,
+          "delta_joint_f1_pp_ci95": [
+            37.109270278505875,
+            43.00160888014438
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "minimum_witness_l3_curve_official": [
+      {
+        "cap": "k_le_0",
+        "joint_tp": 1016,
+        "pred_typed": 3118,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3258499037844772,
+        "joint_recall": 0.36891793754538854,
+        "joint_f1": 0.3460490463215259
+      },
+      {
+        "cap": "k_le_1",
+        "joint_tp": 1243,
+        "pred_typed": 3558,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.349353569421023,
+        "joint_recall": 0.4513435003631082,
+        "joint_f1": 0.3938529784537389
+      },
+      {
+        "cap": "k_le_2",
+        "joint_tp": 1243,
+        "pred_typed": 3558,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.349353569421023,
+        "joint_recall": 0.4513435003631082,
+        "joint_f1": 0.3938529784537389
+      },
+      {
+        "cap": "k_le_3",
+        "joint_tp": 1246,
+        "pred_typed": 3558,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3501967397414278,
+        "joint_recall": 0.4524328249818446,
+        "joint_f1": 0.39480354879594426
+      },
+      {
+        "cap": "all",
+        "joint_tp": 1250,
+        "pred_typed": 3558,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.35132096683530073,
+        "joint_recall": 0.4538852578068264,
+        "joint_f1": 0.3960709759188846
+      }
+    ],
+    "operational_anchor_frontier_official": [
+      {
+        "band": "all_typed_predictions",
+        "min_q": 0,
+        "min_best_type_prob": 0,
+        "pred_typed": 3118,
+        "span_tp": 1821,
+        "joint_tp": 1016,
+        "unannotated_pred": 102,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.3258499037844772,
+        "joint_precision_verified_only": 0.33687002652519893,
+        "joint_recall": 0.36891793754538854
+      },
+      {
+        "band": "q_ge_0.50_tp_ge_0.60",
+        "min_q": 0.5,
+        "min_best_type_prob": 0.6,
+        "pred_typed": 860,
+        "span_tp": 613,
+        "joint_tp": 446,
+        "unannotated_pred": 9,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.5186046511627908,
+        "joint_precision_verified_only": 0.5240893066980024,
+        "joint_recall": 0.16194625998547568
+      },
+      {
+        "band": "q_ge_0.75_tp_ge_0.80",
+        "min_q": 0.75,
+        "min_best_type_prob": 0.8,
+        "pred_typed": 113,
+        "span_tp": 87,
+        "joint_tp": 81,
+        "unannotated_pred": 1,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.7168141592920354,
+        "joint_precision_verified_only": 0.7232142857142857,
+        "joint_recall": 0.029411764705882353
+      },
+      {
+        "band": "q_ge_0.85_tp_ge_0.90",
+        "min_q": 0.85,
+        "min_best_type_prob": 0.9,
+        "pred_typed": 4,
+        "span_tp": 3,
+        "joint_tp": 3,
+        "unannotated_pred": 0,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.75,
+        "joint_precision_verified_only": 0.75,
+        "joint_recall": 0.0010893246187363835
+      }
+    ]
+  },
+  "da_select_redocred_154": {
+    "official_deferral_on": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OFFICIAL_USE_DEFERRAL_TRUE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 1888,
+          "joint_tp": 1016,
+          "pred_admitted": 3056,
+          "pred_typed": 2713,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6178010471204188,
+          "exact_span_precision_verified_only": 0.6470185058259081,
+          "exact_span_recall": 0.5600711954909522,
+          "exact_span_f1": 0.5875213941185623,
+          "joint_typed_precision_conservative": 0.3744931809804644,
+          "joint_typed_precision_verified_only": 0.3945631067961165,
+          "joint_typed_recall": 0.36891793754538854,
+          "joint_typed_f1": 0.3716846533747942
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 2175,
+          "joint_tp": 1192,
+          "pred_admitted": 3343,
+          "pred_typed": 3015,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6506132216571942,
+          "exact_span_precision_verified_only": 0.6786271450858035,
+          "exact_span_recall": 0.6452091367546722,
+          "exact_span_f1": 0.6478999106344951,
+          "joint_typed_precision_conservative": 0.3953565505804312,
+          "joint_typed_precision_verified_only": 0.4143204727146333,
+          "joint_typed_recall": 0.4328249818445897,
+          "joint_typed_f1": 0.41324319639452245
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 2089,
+          "joint_tp": 1136,
+          "pred_admitted": 3257,
+          "pred_typed": 2921,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6413877801657968,
+          "exact_span_precision_verified_only": 0.6697659506252004,
+          "exact_span_recall": 0.619697419163453,
+          "exact_span_f1": 0.6303560651780327,
+          "joint_typed_precision_conservative": 0.3889079082505991,
+          "joint_typed_precision_verified_only": 0.40819259791591805,
+          "joint_typed_recall": 0.41249092229484385,
+          "joint_typed_f1": 0.400352422907489
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 2280,
+          "joint_tp": 1248,
+          "pred_admitted": 3448,
+          "pred_typed": 3127,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6612529002320185,
+          "exact_span_precision_verified_only": 0.6888217522658611,
+          "exact_span_recall": 0.6763571640462771,
+          "exact_span_f1": 0.6687197536295644,
+          "joint_typed_precision_conservative": 0.3991045730732331,
+          "joint_typed_precision_verified_only": 0.4175309468049515,
+          "joint_typed_recall": 0.4531590413943355,
+          "joint_typed_f1": 0.42441761605169187
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 3208,
+          "joint_tp": 2657,
+          "pred_admitted": 4376,
+          "pred_typed": 3602,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.7330895795246801,
+          "exact_span_precision_verified_only": 0.7569608305804625,
+          "exact_span_recall": 0.9516463957282706,
+          "exact_span_f1": 0.8281915580224604,
+          "joint_typed_precision_conservative": 0.7376457523598001,
+          "joint_typed_precision_verified_only": 0.7670323325635104,
+          "joint_typed_recall": 0.9647785039941903,
+          "joint_typed_f1": 0.8360604153555696
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 153,
+          "delta_exact_f1_pp_mean": -1.755809321700752,
+          "delta_exact_f1_pp_ci95": [
+            -2.280845841997836,
+            -1.2200696202066874
+          ],
+          "delta_joint_f1_pp_mean": -1.2839028607433836,
+          "delta_joint_f1_pp_ci95": [
+            -1.9709545898711711,
+            -0.6403246579669952
+          ],
+          "prob_joint_delta_ge_2pp": 0,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 153,
+          "delta_exact_f1_pp_mean": 2.078147163328641,
+          "delta_exact_f1_pp_ci95": [
+            1.578205366298735,
+            2.634349456451013
+          ],
+          "delta_joint_f1_pp_mean": 1.1182603108809246,
+          "delta_joint_f1_pp_ci95": [
+            0.5969081949123323,
+            1.6855062633287454
+          ],
+          "prob_joint_delta_ge_2pp": 0.0025,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 153,
+          "delta_exact_f1_pp_mean": 18.067880114131427,
+          "delta_exact_f1_pp_ci95": [
+            16.40338155109493,
+            19.7422835865233
+          ],
+          "delta_joint_f1_pp_mean": 42.294508132204136,
+          "delta_joint_f1_pp_ci95": [
+            39.41926154662399,
+            45.19466225730054
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "oa10_deferral_off": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OA10_DIAGNOSTIC_USE_DEFERRAL_FALSE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 1888,
+          "joint_tp": 1029,
+          "pred_admitted": 3056,
+          "pred_typed": 2884,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6178010471204188,
+          "exact_span_precision_verified_only": 0.6470185058259081,
+          "exact_span_recall": 0.5600711954909522,
+          "exact_span_f1": 0.5875213941185623,
+          "joint_typed_precision_conservative": 0.3567961165048544,
+          "joint_typed_precision_verified_only": 0.37472687545520755,
+          "joint_typed_recall": 0.37363834422657954,
+          "joint_typed_f1": 0.3650230578219227
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 2184,
+          "joint_tp": 1201,
+          "pred_admitted": 3352,
+          "pred_typed": 3189,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6515513126491647,
+          "exact_span_precision_verified_only": 0.6795270690728065,
+          "exact_span_recall": 0.6478789676653812,
+          "exact_span_f1": 0.6497099509147701,
+          "joint_typed_precision_conservative": 0.37660708686108496,
+          "joint_typed_precision_verified_only": 0.39364142903965915,
+          "joint_typed_recall": 0.4360929557007988,
+          "joint_typed_f1": 0.4041729766111391
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 2093,
+          "joint_tp": 1150,
+          "pred_admitted": 3261,
+          "pred_typed": 3094,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6418276602269243,
+          "exact_span_precision_verified_only": 0.670188920909382,
+          "exact_span_recall": 0.6208840106793236,
+          "exact_span_f1": 0.6311821471652593,
+          "joint_typed_precision_conservative": 0.37168713639301876,
+          "joint_typed_precision_verified_only": 0.38903924221921515,
+          "joint_typed_recall": 0.4175744371822803,
+          "joint_typed_f1": 0.39329685362517103
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 2294,
+          "joint_tp": 1256,
+          "pred_admitted": 3462,
+          "pred_typed": 3302,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.6626227614095899,
+          "exact_span_precision_verified_only": 0.6901323706377858,
+          "exact_span_recall": 0.6805102343518243,
+          "exact_span_f1": 0.6714473876774477,
+          "joint_typed_precision_conservative": 0.3803755299818292,
+          "joint_typed_precision_verified_only": 0.3969658659924147,
+          "joint_typed_recall": 0.4560639070442992,
+          "joint_typed_f1": 0.4147952443857332
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 3371,
+          "gold_typed": 2754,
+          "exact_tp": 3208,
+          "joint_tp": 2657,
+          "pred_admitted": 4376,
+          "pred_typed": 3710,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.7330895795246801,
+          "exact_span_precision_verified_only": 0.7569608305804625,
+          "exact_span_recall": 0.9516463957282706,
+          "exact_span_f1": 0.8281915580224604,
+          "joint_typed_precision_conservative": 0.7161725067385445,
+          "joint_typed_precision_verified_only": 0.7438409854423292,
+          "joint_typed_recall": 0.9647785039941903,
+          "joint_typed_f1": 0.8220915841584159
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 153,
+          "delta_exact_f1_pp_mean": -1.854848202670647,
+          "delta_exact_f1_pp_ci95": [
+            -2.386099815669651,
+            -1.330246487987663
+          ],
+          "delta_joint_f1_pp_mean": -1.0846435379442743,
+          "delta_joint_f1_pp_ci95": [
+            -1.6926704227496814,
+            -0.5085665569040942
+          ],
+          "prob_joint_delta_ge_2pp": 0,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 153,
+          "delta_exact_f1_pp_mean": 2.1715885952856073,
+          "delta_exact_f1_pp_ci95": [
+            1.6665628123914478,
+            2.7265343969639977
+          ],
+          "delta_joint_f1_pp_mean": 1.0609556293730547,
+          "delta_joint_f1_pp_ci95": [
+            0.5741518010709379,
+            1.5954840363593237
+          ],
+          "prob_joint_delta_ge_2pp": 0.0005,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 153,
+          "delta_exact_f1_pp_mean": 17.887525685628617,
+          "delta_exact_f1_pp_ci95": [
+            16.22043096257001,
+            19.56286449073549
+          ],
+          "delta_joint_f1_pp_mean": 41.80177221308237,
+          "delta_joint_f1_pp_ci95": [
+            39.07121727774341,
+            44.58772782362242
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "minimum_witness_l3_curve_official": [
+      {
+        "cap": "k_le_0",
+        "joint_tp": 1016,
+        "pred_typed": 2713,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3744931809804644,
+        "joint_recall": 0.36891793754538854,
+        "joint_f1": 0.3716846533747942
+      },
+      {
+        "cap": "k_le_1",
+        "joint_tp": 1243,
+        "pred_typed": 3127,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3975055964182923,
+        "joint_recall": 0.4513435003631082,
+        "joint_f1": 0.42271722496174124
+      },
+      {
+        "cap": "k_le_2",
+        "joint_tp": 1243,
+        "pred_typed": 3127,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3975055964182923,
+        "joint_recall": 0.4513435003631082,
+        "joint_f1": 0.42271722496174124
+      },
+      {
+        "cap": "k_le_3",
+        "joint_tp": 1246,
+        "pred_typed": 3127,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3984649824112568,
+        "joint_recall": 0.4524328249818446,
+        "joint_f1": 0.4237374596157116
+      },
+      {
+        "cap": "all",
+        "joint_tp": 1250,
+        "pred_typed": 3127,
+        "gold_typed": 2754,
+        "unannotated_pred": 138,
+        "joint_precision_conservative": 0.3997441637352095,
+        "joint_recall": 0.4538852578068264,
+        "joint_f1": 0.4250977724876722
+      }
+    ],
+    "operational_anchor_frontier_official": [
+      {
+        "band": "all_typed_predictions",
+        "min_q": 0,
+        "min_best_type_prob": 0,
+        "pred_typed": 2713,
+        "span_tp": 1768,
+        "joint_tp": 1016,
+        "unannotated_pred": 102,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.3744931809804644,
+        "joint_precision_verified_only": 0.3891229414017618,
+        "joint_recall": 0.36891793754538854
+      },
+      {
+        "band": "q_ge_0.50_tp_ge_0.60",
+        "min_q": 0.5,
+        "min_best_type_prob": 0.6,
+        "pred_typed": 803,
+        "span_tp": 604,
+        "joint_tp": 446,
+        "unannotated_pred": 9,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.5554171855541719,
+        "joint_precision_verified_only": 0.5617128463476071,
+        "joint_recall": 0.16194625998547568
+      },
+      {
+        "band": "q_ge_0.75_tp_ge_0.80",
+        "min_q": 0.75,
+        "min_best_type_prob": 0.8,
+        "pred_typed": 109,
+        "span_tp": 86,
+        "joint_tp": 81,
+        "unannotated_pred": 1,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.7431192660550459,
+        "joint_precision_verified_only": 0.75,
+        "joint_recall": 0.029411764705882353
+      },
+      {
+        "band": "q_ge_0.85_tp_ge_0.90",
+        "min_q": 0.85,
+        "min_best_type_prob": 0.9,
+        "pred_typed": 4,
+        "span_tp": 3,
+        "joint_tp": 3,
+        "unannotated_pred": 0,
+        "gold_typed": 2754,
+        "joint_precision_conservative": 0.75,
+        "joint_precision_verified_only": 0.75,
+        "joint_recall": 0.0010893246187363835
+      }
+    ]
+  },
+  "combined_486": {
+    "official_deferral_on": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OFFICIAL_USE_DEFERRAL_TRUE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 8656,
+          "joint_tp": 4948,
+          "pred_admitted": 17786,
+          "pred_typed": 14859,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.48667491285280556,
+          "exact_span_precision_verified_only": 0.4904805077062557,
+          "exact_span_recall": 0.3234799506708024,
+          "exact_span_f1": 0.38864070041531035,
+          "joint_typed_precision_conservative": 0.3329968369338448,
+          "joint_typed_precision_verified_only": 0.3361184702126214,
+          "joint_typed_recall": 0.27139096094778414,
+          "joint_typed_f1": 0.29905412347768273
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 9984,
+          "joint_tp": 5831,
+          "pred_admitted": 19114,
+          "pred_typed": 16250,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5223396463325312,
+          "exact_span_precision_verified_only": 0.5261382799325464,
+          "exact_span_recall": 0.37310811315818976,
+          "exact_span_f1": 0.4352887319338173,
+          "joint_typed_precision_conservative": 0.35883076923076923,
+          "joint_typed_precision_verified_only": 0.36190417080436943,
+          "joint_typed_recall": 0.3198222904782799,
+          "joint_typed_f1": 0.33820544051969137
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 10236,
+          "joint_tp": 6109,
+          "pred_admitted": 19366,
+          "pred_typed": 16510,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.528555199834762,
+          "exact_span_precision_verified_only": 0.5323486582067818,
+          "exact_span_recall": 0.3825255054374229,
+          "exact_span_f1": 0.4438373983739837,
+          "joint_typed_precision_conservative": 0.37001817080557237,
+          "joint_typed_precision_verified_only": 0.3731370632787686,
+          "joint_typed_recall": 0.33507020623080297,
+          "joint_typed_f1": 0.3516780841632606
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 11166,
+          "joint_tp": 6741,
+          "pred_admitted": 20296,
+          "pred_typed": 17508,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5501576665352779,
+          "exact_span_precision_verified_only": 0.5539240003968647,
+          "exact_span_recall": 0.4172801674203072,
+          "exact_span_f1": 0.474593560726809,
+          "joint_typed_precision_conservative": 0.38502398903358465,
+          "joint_typed_precision_verified_only": 0.38808290155440417,
+          "joint_typed_recall": 0.36973453268977624,
+          "joint_typed_f1": 0.3772243984331281
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 16825,
+          "joint_tp": 12949,
+          "pred_admitted": 25955,
+          "pred_typed": 20190,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.648237333847043,
+          "exact_span_precision_verified_only": 0.6517023666576287,
+          "exact_span_recall": 0.6287604170559438,
+          "exact_span_f1": 0.6383503433622947,
+          "joint_typed_precision_conservative": 0.64135710747895,
+          "joint_typed_precision_verified_only": 0.645770995411929,
+          "joint_typed_recall": 0.7102347520842475,
+          "joint_typed_f1": 0.6740409140596534
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 485,
+          "delta_exact_f1_pp_mean": 0.8578712989548178,
+          "delta_exact_f1_pp_ci95": [
+            0.5227534155462177,
+            1.2067387543995611
+          ],
+          "delta_joint_f1_pp_mean": 1.352241296650645,
+          "delta_joint_f1_pp_ci95": [
+            0.9043194870913152,
+            1.8171424693810834
+          ],
+          "prob_joint_delta_ge_2pp": 0.002,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 485,
+          "delta_exact_f1_pp_mean": 3.930020215467483,
+          "delta_exact_f1_pp_ci95": [
+            3.4919268131134826,
+            4.378851086821417
+          ],
+          "delta_joint_f1_pp_mean": 3.9001767150651183,
+          "delta_joint_f1_pp_ci95": [
+            3.388361450030164,
+            4.4062548796112155
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 485,
+          "delta_exact_f1_pp_mean": 20.29801624308377,
+          "delta_exact_f1_pp_ci95": [
+            19.332421559335078,
+            21.259819888887243
+          ],
+          "delta_joint_f1_pp_mean": 33.586830272829566,
+          "delta_joint_f1_pp_ci95": [
+            32.15834369732897,
+            35.12061444571179
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    },
+    "oa10_deferral_off": {
+      "contract": "wm01a.w2-oracle-sufficiency/v1",
+      "arm": "OA10_DIAGNOSTIC_USE_DEFERRAL_FALSE",
+      "local_window_sents": 3,
+      "precommitted_delta_pp_reference": 2,
+      "tiers": [
+        {
+          "tier": "L0_BASELINE_FROZEN",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 8656,
+          "joint_tp": 5004,
+          "pred_admitted": 17786,
+          "pred_typed": 15446,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.48667491285280556,
+          "exact_span_precision_verified_only": 0.4904805077062557,
+          "exact_span_recall": 0.3234799506708024,
+          "exact_span_f1": 0.38864070041531035,
+          "joint_typed_precision_conservative": 0.3239673701929302,
+          "joint_typed_precision_verified_only": 0.3268879017507186,
+          "joint_typed_recall": 0.27446248354541464,
+          "joint_typed_f1": 0.2971672902191342
+        },
+        {
+          "tier": "L1_ENLARGED_LOCAL_WINDOW",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 10008,
+          "joint_tp": 5884,
+          "pred_admitted": 19138,
+          "pred_typed": 16841,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.522938656076915,
+          "exact_span_precision_verified_only": 0.5267368421052632,
+          "exact_span_recall": 0.3740050076609739,
+          "exact_span_f1": 0.436106935093797,
+          "joint_typed_precision_conservative": 0.34938542841874,
+          "joint_typed_precision_verified_only": 0.3522720469376759,
+          "joint_typed_recall": 0.322729267222466,
+          "joint_typed_f1": 0.33552875431243406
+        },
+        {
+          "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 10256,
+          "joint_tp": 6164,
+          "pred_admitted": 19386,
+          "pred_typed": 17095,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5290415763953369,
+          "exact_span_precision_verified_only": 0.5328345802161264,
+          "exact_span_recall": 0.38327291752307635,
+          "exact_span_f1": 0.4445118647740817,
+          "joint_typed_precision_conservative": 0.3605732670371454,
+          "joint_typed_precision_verified_only": 0.3635076959367813,
+          "joint_typed_recall": 0.33808688021061867,
+          "joint_typed_f1": 0.34896821128315453
+        },
+        {
+          "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+          "is_privileged_gold_oracle": false,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 11204,
+          "joint_tp": 6784,
+          "pred_admitted": 20334,
+          "pred_typed": 18082,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.5509983279236746,
+          "exact_span_precision_verified_only": 0.5547633194692019,
+          "exact_span_recall": 0.4187002503830487,
+          "exact_span_f1": 0.4758244325058926,
+          "joint_typed_precision_conservative": 0.3751797367547838,
+          "joint_typed_precision_verified_only": 0.3780650913954525,
+          "joint_typed_recall": 0.37209302325581395,
+          "joint_typed_f1": 0.373630004956766
+        },
+        {
+          "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+          "is_privileged_gold_oracle": true,
+          "gold_entities": 26759,
+          "gold_typed": 18232,
+          "exact_tp": 16825,
+          "joint_tp": 12949,
+          "pred_admitted": 25955,
+          "pred_typed": 20585,
+          "unannotated_pred": 138,
+          "exact_span_precision_conservative": 0.648237333847043,
+          "exact_span_precision_verified_only": 0.6517023666576287,
+          "exact_span_recall": 0.6287604170559438,
+          "exact_span_f1": 0.6383503433622947,
+          "joint_typed_precision_conservative": 0.6290502793296089,
+          "joint_typed_precision_verified_only": 0.6332958380202475,
+          "joint_typed_recall": 0.7102347520842475,
+          "joint_typed_f1": 0.6671819048355102
+        }
+      ],
+      "comparisons_vs_local_window": [
+        {
+          "comparison": "L2_CAUSAL_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 485,
+          "delta_exact_f1_pp_mean": 0.8433947160814856,
+          "delta_exact_f1_pp_ci95": [
+            0.5043150863045465,
+            1.1958478647518866
+          ],
+          "delta_joint_f1_pp_mean": 1.3502902910359027,
+          "delta_joint_f1_pp_ci95": [
+            0.9163043515363789,
+            1.802540973608735
+          ],
+          "prob_joint_delta_ge_2pp": 0.0015,
+          "exceeds_precommitted_2pp_threshold": false
+        },
+        {
+          "comparison": "L3_BIDIR_DISCOURSE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 485,
+          "delta_exact_f1_pp_mean": 3.9717288394269135,
+          "delta_exact_f1_pp_ci95": [
+            3.548106934915274,
+            4.42022035898203
+          ],
+          "delta_joint_f1_pp_mean": 3.8081885650858314,
+          "delta_joint_f1_pp_ci95": [
+            3.3001507713517784,
+            4.314345727810082
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        },
+        {
+          "comparison": "L4_PRIVILEGED_ORACLE_VS_L1_LOCAL_WINDOW",
+          "bootstrap_iters": 2000,
+          "num_components": 485,
+          "delta_exact_f1_pp_mean": 20.215542049188564,
+          "delta_exact_f1_pp_ci95": [
+            19.26225758797963,
+            21.178759500376838
+          ],
+          "delta_joint_f1_pp_mean": 33.168071485533,
+          "delta_joint_f1_pp_ci95": [
+            31.76688550913202,
+            34.658031741121256
+          ],
+          "prob_joint_delta_ge_2pp": 1,
+          "exceeds_precommitted_2pp_threshold": true
+        }
+      ]
+    }
+  },
+  "local_window_sensitivity_w1_w3_w5": {
+    "W_1": {
+      "da_reg_l1_joint_f1": 0.3117797005708541,
+      "da_reg_l1_exact_f1": 0.403284300925523,
+      "redocred_l1_joint_f1": 0.4028243601059135,
+      "redocred_l1_exact_f1": 0.6276643990929704
+    },
+    "W_3": {
+      "da_reg_l1_joint_f1": 0.32777503002896907,
+      "da_reg_l1_exact_f1": 0.42318491776975525,
+      "redocred_l1_joint_f1": 0.41324319639452245,
+      "redocred_l1_exact_f1": 0.6478999106344951
+    },
+    "W_5": {
+      "da_reg_l1_joint_f1": 0.3385487766460149,
+      "da_reg_l1_exact_f1": 0.4344437174636589,
+      "redocred_l1_joint_f1": 0.41913908420511065,
+      "redocred_l1_exact_f1": 0.6592822330527249
+    }
+  }
+}

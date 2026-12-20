@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-r05-compat-v01",
+  "title": "DRAGONFLY-I DA-06: bounded compatibility check against the R05 Phoenix Alex lineage",
+  "summary": "Bounded check on one registry (86 entities, sha256 d8f8fde2...) and one text (docs/shortrun.md, 159,398 bytes). R05 is a distinct lineage and is not modified. Results on capitalized unique explicit identifiers: 568 common; 590 spans where Dragonfly reports two or more identifiers and R05 reports a unique entity (resolution differences); 36 spans Dragonfly reports that R05 rejects for whole-word reasons. Divergence classes D1 to D8 are documented. No drop-in replacement claim. No Dynamic NER or NLI run was repeated. The harness depends on absolute paths into the staged R05 checkout and is reproducible only on that host. AI-only engineering check; exploratory.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/compat-r05/src/main.rs": "46a312ce4bf8e5cad2960d97535ecf9926885f91262587854e0ce0c7f3b6fe35",
+    "experiments/dragonfly-aho-v01/compat-r05/Cargo.lock": "4f109b40938f3ee2efa46203a1ab4b89425e06c9f033ee107ee53c0c6f7090db"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-alex", "dragonfly-i", "da-06", "r05", "compatibility", "alex", "divergence"],
+  "artifacts": [
+    {"path": "../receipts/DA06-R05-COMPAT-RESULT-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA06-R05-COMPAT-RESULT-V01.json"},
+    {"path": "../reports/DA06-R05-COMPATIBILITY-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DA06-R05-COMPATIBILITY-V01.md"}
+  ]
+}

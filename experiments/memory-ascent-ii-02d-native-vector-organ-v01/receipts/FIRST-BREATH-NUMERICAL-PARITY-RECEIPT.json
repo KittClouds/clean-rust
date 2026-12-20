@@ -1,0 +1,41 @@
+{
+  "receipt": "FIRST-BREATH-NUMERICAL-PARITY-RECEIPT",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "gates": ["FB-G3", "FB-G4"],
+  "dispositions": {"FB-G3": "PASS_SCOPED", "FB-G4": "PASS_SCOPED"},
+  "question_answered": "Q5: does numerical parity survive integration?",
+  "answer": "Yes, for the surfaces and populations tested, with two scoping limits: refined results are exact only over the depth-D shortlist, and no digest-level comparison against the predecessor fixture was made (ledger R-04, R-05).",
+  "bitwise_tests": [
+    {"test": "approximate_acquisition_is_bit_identical_to_the_engine", "file": "workspace/crates/memory-ascent-vector/src/tests.rs", "establishes": "organ approximate hits equal the engine's direct search, bit for bit"},
+    {"test": "refined_rerank_is_bitwise_identical_to_the_engine_rerank", "file": "workspace/crates/memory-ascent-vector/src/tests.rs", "establishes": "organ refined scores equal the engine's exact rerank of the same shortlist, bit for bit"},
+    {"test": "wire_answers_match_native_answers_bitwise", "file": "workspace/crates/memory-ascent-vector/src/tests.rs", "establishes": "wire frame answers equal native answers, bit for bit"},
+    {"test": "mcp_surface_answers_match_the_native_organ_bit_for_bit", "file": "workspace/crates/memory-ascent-first-breath/tests/integration.rs", "establishes": "MCP tool answers equal native answers (ordinal and score bits), approximate and refined, and the resolved evidence digest equals the native digest"},
+    {"test": "refined_scores_are_exact_f32_inner_products_over_the_shortlist", "file": "workspace/crates/memory-ascent-vector/src/tests.rs", "establishes": "refined scores are exact f32 inner products"}
+  ],
+  "inherited_population_probe": {
+    "receipt": "receipts/final-02/INHERITED-POPULATION-PROBE-final-02.json",
+    "population": "4,096 x 768, 64 sources, 16 queries, top-10",
+    "reference": "f64 brute-force inner products over the same rows, ties by ascending row",
+    "results": [
+      {"configuration": "compressed-b2", "approx_recall_at_10_mean": 0.5937, "approx_recall_at_10_min": 0.4, "refined": null},
+      {"configuration": "compressed-b4", "approx_recall_at_10_mean": 0.875, "approx_recall_at_10_min": 0.7, "refined": null},
+      {"configuration": "exact-b2", "approx_recall_at_10_mean": 0.5937, "approx_recall_at_10_min": 0.4, "refined_max_abs_score_error": 2.98e-08, "refined_top_10_equals_exact_top_10_queries": "9 of 16"},
+      {"configuration": "exact-b4", "approx_recall_at_10_mean": 0.875, "approx_recall_at_10_min": 0.7, "refined_max_abs_score_error": 2.98e-08, "refined_top_10_equals_exact_top_10_queries": "16 of 16"}
+    ],
+    "hits_resolved_to_stored_interval_and_bytes": "960 of 960",
+    "score_tolerance": 1e-5,
+    "all_configurations_passed": true
+  },
+  "synthetic_scale_probe": {
+    "receipts": "receipts/final-02/scale/",
+    "refined_max_abs_error_exact_backed": {"q1": 7.45e-08, "q16": 1.49e-07, "q64": 1.86e-07},
+    "refined_shortlist_recall_exact_backed": 1.0,
+    "compressed_refined_fields": "not reported; the probe writes 0 instead of null (ledger F-14)"
+  },
+  "engine_source_correspondence": "establishes the parity premise; see FIRST-BREATH-INHERITANCE-RECEIPT.json",
+  "not_established": [
+    "digest-level equality with the predecessor fixture (R-04)",
+    "global exact top-k under refinement (R-05)",
+    "parity on any real embedding population (R-14)"
+  ]
+}

@@ -1,0 +1,1207 @@
+{
+ "root": "cargo-resolver",
+ "information_needs": [
+  {
+   "id": "cargo-resolver-N1",
+   "need": "How does Cargo choose which version of a dependency to use when several versions satisfy a requirement?"
+  },
+  {
+   "id": "cargo-resolver-N2",
+   "need": "Why can two incompatible releases of one crate end up in the same build, and what runtime failure can that cause?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "cargo-resolver-P0000",
+   "text": "Press ← or → to navigate between chapters"
+  },
+  {
+   "passage_id": "cargo-resolver-P0001",
+   "text": "Press S or / to search in the book"
+  },
+  {
+   "passage_id": "cargo-resolver-P0002",
+   "text": "One of Cargo’s primary tasks is to determine the versions of dependencies to"
+  },
+  {
+   "passage_id": "cargo-resolver-P0003",
+   "text": "use based on the version requirements specified in each package. This process"
+  },
+  {
+   "passage_id": "cargo-resolver-P0004",
+   "text": "is called “dependency resolution” and is performed by the “resolver”. The"
+  },
+  {
+   "passage_id": "cargo-resolver-P0005",
+   "text": "result of the resolution is stored in the Cargo.lock file which “locks” the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0006",
+   "text": "dependencies to specific versions, and keeps them fixed over time."
+  },
+  {
+   "passage_id": "cargo-resolver-P0007",
+   "text": "The cargo tree command can be used to visualize the result of the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0008",
+   "text": "In many cases there is no single “best” dependency resolution."
+  },
+  {
+   "passage_id": "cargo-resolver-P0009",
+   "text": "The resolver operates under various constraints and heuristics to find a generally applicable resolution."
+  },
+  {
+   "passage_id": "cargo-resolver-P0010",
+   "text": "To understand how these interact, it is helpful to have a coarse understanding of how dependency resolution works."
+  },
+  {
+   "passage_id": "cargo-resolver-P0011",
+   "text": "pub fn resolve(workspace: &[Package], policy: Policy) -> Option<ResolveGraph> {"
+  },
+  {
+   "passage_id": "cargo-resolver-P0012",
+   "text": "fn resolve_next(dep_queue: Queue, resolved: ResolveGraph, policy: Policy) -> Option<ResolveGraph> {"
+  },
+  {
+   "passage_id": "cargo-resolver-P0013",
+   "text": "if let Some(resolved) = resolve_next(dep_queue, resolved, policy) {"
+  },
+  {
+   "passage_id": "cargo-resolver-P0014",
+   "text": "// No valid solution found, backtrack and `pick_next_version`"
+  },
+  {
+   "passage_id": "cargo-resolver-P0015",
+   "text": "how related version requirements for the same dependency get resolved, see unifying versions,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0016",
+   "text": "and how much the resolver backtracks, affecting resolver performance,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0017",
+   "text": "Cargo reuses versions where possible to reduce build times and allow types from common dependencies to be passed between APIs."
+  },
+  {
+   "passage_id": "cargo-resolver-P0018",
+   "text": "If multiple versions would have been unified if it wasn’t for conflicts in their dependency specifications, Cargo will backtrack, erroring if no solution is found, rather than selecting multiple versions."
+  },
+  {
+   "passage_id": "cargo-resolver-P0019",
+   "text": "A dependency specification or Cargo may decide that a version is undesirable,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0020",
+   "text": "preferring to backtrack or error rather than use it."
+  },
+  {
+   "passage_id": "cargo-resolver-P0021",
+   "text": "Cargo may decide that it should prefer a specific version,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0022",
+   "text": "falling back to the next version when backtracking."
+  },
+  {
+   "passage_id": "cargo-resolver-P0023",
+   "text": "Generally, Cargo prefers the highest version currently available."
+  },
+  {
+   "passage_id": "cargo-resolver-P0024",
+   "text": "For example, if you had a package in the resolve graph with:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0025",
+   "text": "If at the time the Cargo.lock file is generated, the greatest version of"
+  },
+  {
+   "passage_id": "cargo-resolver-P0026",
+   "text": "bitflags is 1.2.1, then the package will use 1.2.1."
+  },
+  {
+   "passage_id": "cargo-resolver-P0027",
+   "text": "For an example of a possible exception, see Rust version."
+  },
+  {
+   "passage_id": "cargo-resolver-P0028",
+   "text": "Package specify what versions they support, rejecting all others, through"
+  },
+  {
+   "passage_id": "cargo-resolver-P0029",
+   "text": "For example, if you had a package in the resolve graph with:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0030",
+   "text": "If at the time the Cargo.lock file is generated, the greatest version of"
+  },
+  {
+   "passage_id": "cargo-resolver-P0031",
+   "text": "bitflags is 1.2.1, then the package will use 1.2.1 because it is the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0032",
+   "text": "greatest within the compatibility range. If 2.0.0 is published, it will"
+  },
+  {
+   "passage_id": "cargo-resolver-P0033",
+   "text": "still use 1.2.1 because 2.0.0 is considered incompatible."
+  },
+  {
+   "passage_id": "cargo-resolver-P0034",
+   "text": "Cargo assumes packages follow SemVer and will unify dependency versions if they are"
+  },
+  {
+   "passage_id": "cargo-resolver-P0035",
+   "text": "SemVer compatible according to the Caret version requirements."
+  },
+  {
+   "passage_id": "cargo-resolver-P0036",
+   "text": "If two compatible versions cannot be unified because of conflicting version requirements,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0037",
+   "text": "See the SemVer Compatibility chapter for guidance on what is considered a"
+  },
+  {
+   "passage_id": "cargo-resolver-P0038",
+   "text": "The following two packages will have their dependencies on bitflags unified because any version picked will be compatible with each other."
+  },
+  {
+   "passage_id": "cargo-resolver-P0039",
+   "text": "The following packages will error because the version requirements conflict, selecting two distinct compatible versions."
+  },
+  {
+   "passage_id": "cargo-resolver-P0040",
+   "text": "The following two packages will not have their dependencies on rand unified because only incompatible versions are available for each."
+  },
+  {
+   "passage_id": "cargo-resolver-P0041",
+   "text": "Instead, two different versions (e.g. 0.6.5 and 0.7.3) will be resolved and built."
+  },
+  {
+   "passage_id": "cargo-resolver-P0042",
+   "text": "This can lead to potential problems, see the Version-incompatibility hazards section for more details."
+  },
+  {
+   "passage_id": "cargo-resolver-P0043",
+   "text": "Generally, the following two packages will not have their dependencies unified because incompatible versions are available that satisfy the version requirements:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0044",
+   "text": "Instead, two different versions (e.g. 0.6.5 and 0.7.3) will be resolved and built."
+  },
+  {
+   "passage_id": "cargo-resolver-P0045",
+   "text": "The application of other constraints or heuristics may cause these to be unified,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0046",
+   "text": "When multiple versions of a crate appear in the resolve graph, this can cause"
+  },
+  {
+   "passage_id": "cargo-resolver-P0047",
+   "text": "problems when types from those crates are exposed by the crates using them."
+  },
+  {
+   "passage_id": "cargo-resolver-P0048",
+   "text": "This is because the types and items are considered different by the Rust"
+  },
+  {
+   "passage_id": "cargo-resolver-P0049",
+   "text": "compiler, even if they have the same name. Libraries should take care when"
+  },
+  {
+   "passage_id": "cargo-resolver-P0050",
+   "text": "publishing a SemVer-incompatible version (for example, publishing 2.0.0"
+  },
+  {
+   "passage_id": "cargo-resolver-P0051",
+   "text": "after 1.0.0 has been in use), particularly for libraries that are widely"
+  },
+  {
+   "passage_id": "cargo-resolver-P0052",
+   "text": "The “semver trick” is a workaround for this problem of publishing a breaking"
+  },
+  {
+   "passage_id": "cargo-resolver-P0053",
+   "text": "change while retaining compatibility with older versions. The linked page goes"
+  },
+  {
+   "passage_id": "cargo-resolver-P0054",
+   "text": "into detail about what the problem is and how to address it. In short, when a"
+  },
+  {
+   "passage_id": "cargo-resolver-P0055",
+   "text": "library wants to publish a SemVer-breaking release, publish the new release,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0056",
+   "text": "and also publish a point release of the previous version that reexports the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0057",
+   "text": "These incompatibilities usually manifest as a compile-time error, but"
+  },
+  {
+   "passage_id": "cargo-resolver-P0058",
+   "text": "sometimes they will only appear as a runtime misbehavior. For example, let’s"
+  },
+  {
+   "passage_id": "cargo-resolver-P0059",
+   "text": "say there is a common library named foo that ends up appearing with both"
+  },
+  {
+   "passage_id": "cargo-resolver-P0060",
+   "text": "version 1.0.0 and 2.0.0 in the resolve graph. If downcast_ref is used"
+  },
+  {
+   "passage_id": "cargo-resolver-P0061",
+   "text": "on an object created by a library using version 1.0.0, and the code calling"
+  },
+  {
+   "passage_id": "cargo-resolver-P0062",
+   "text": "downcast_ref is downcasting to a type from version 2.0.0, the downcast"
+  },
+  {
+   "passage_id": "cargo-resolver-P0063",
+   "text": "It is important to make sure that if you have multiple versions of a library"
+  },
+  {
+   "passage_id": "cargo-resolver-P0064",
+   "text": "that you are properly using them, especially if it is ever possible for the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0065",
+   "text": "types from different versions to be used together. The cargo tree -d command can be used to identify duplicate versions and"
+  },
+  {
+   "passage_id": "cargo-resolver-P0066",
+   "text": "where they come from. Similarly, it is important to consider the impact on the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0067",
+   "text": "ecosystem if you publish a SemVer-incompatible version of a popular library."
+  },
+  {
+   "passage_id": "cargo-resolver-P0068",
+   "text": "Cargo gives the highest priority to versions contained in the Cargo.lock file, when used."
+  },
+  {
+   "passage_id": "cargo-resolver-P0069",
+   "text": "This is intended to balance reproducible builds with adjusting to changes in the manifest."
+  },
+  {
+   "passage_id": "cargo-resolver-P0070",
+   "text": "For example, if you had a package in the resolve graph with:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0071",
+   "text": "If at the time your Cargo.lock file is generated, the greatest version of"
+  },
+  {
+   "passage_id": "cargo-resolver-P0072",
+   "text": "bitflags is 1.2.1, then the package will use 1.2.1 and recorded in the Cargo.lock file."
+  },
+  {
+   "passage_id": "cargo-resolver-P0073",
+   "text": "By the time Cargo next runs, bitflags 1.3.5 is out."
+  },
+  {
+   "passage_id": "cargo-resolver-P0074",
+   "text": "1.2.1 will still be used because it is present in your Cargo.lock file."
+  },
+  {
+   "passage_id": "cargo-resolver-P0075",
+   "text": "bitflags 1.2.1 does not match this version requirement and so that entry in your Cargo.lock file is ignored and version 1.3.5 will now be used and recorded in your Cargo.lock file."
+  },
+  {
+   "passage_id": "cargo-resolver-P0076",
+   "text": "To support developing software with a minimum supported Rust version,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0077",
+   "text": "the resolver can take into account a dependency version’s compatibility with your Rust version."
+  },
+  {
+   "passage_id": "cargo-resolver-P0078",
+   "text": "This is controlled by the config field resolver.incompatible-rust-versions."
+  },
+  {
+   "passage_id": "cargo-resolver-P0079",
+   "text": "With the fallback setting, the resolver will prefer packages with a Rust version that is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0080",
+   "text": "less than or equal to your own Rust version."
+  },
+  {
+   "passage_id": "cargo-resolver-P0081",
+   "text": "For example, you are using Rust 1.85 to develop the following package:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0082",
+   "text": "The resolver would pick version 4.0.32 because it has a Rust version of 1.60.0."
+  },
+  {
+   "passage_id": "cargo-resolver-P0083",
+   "text": "4.0.0 is not picked because it is a lower version number despite it also having a Rust version of 1.60.0."
+  },
+  {
+   "passage_id": "cargo-resolver-P0084",
+   "text": "4.5.20 is not picked because it is incompatible with my-cli’s Rust version of 1.62 despite having a much higher version and it has a Rust version of 1.74.0 which is compatible with your 1.85 toolchain."
+  },
+  {
+   "passage_id": "cargo-resolver-P0085",
+   "text": "If a version requirement does not include a Rust version compatible dependency version,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0086",
+   "text": "the resolver won’t error but will instead pick a version, even if its potentially suboptimal."
+  },
+  {
+   "passage_id": "cargo-resolver-P0087",
+   "text": "For example, you change the dependency on clap:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0088",
+   "text": "No version of clap matches that version requirement"
+  },
+  {
+   "passage_id": "cargo-resolver-P0089",
+   "text": "The resolver will then pick an incompatible version, like 4.5.20 despite it having a Rust version of 1.74."
+  },
+  {
+   "passage_id": "cargo-resolver-P0090",
+   "text": "When the resolver selects a dependency version of a package,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0091",
+   "text": "it does not know all the workspace members that will eventually have a transitive dependency on that version"
+  },
+  {
+   "passage_id": "cargo-resolver-P0092",
+   "text": "and so it cannot take into account only the Rust versions relevant for that dependency."
+  },
+  {
+   "passage_id": "cargo-resolver-P0093",
+   "text": "The resolver has heuristics to find a “good enough” solution when workspace members have different Rust versions."
+  },
+  {
+   "passage_id": "cargo-resolver-P0094",
+   "text": "This applies even for packages in a workspace without a Rust version."
+  },
+  {
+   "passage_id": "cargo-resolver-P0095",
+   "text": "When a workspace has members with different Rust versions,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0096",
+   "text": "the resolver may pick a lower dependency version than necessary."
+  },
+  {
+   "passage_id": "cargo-resolver-P0097",
+   "text": "For example, you have the following workspace members:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0098",
+   "text": "Though package b does not have a Rust version and could use a higher version like 4.5.20,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0099",
+   "text": "4.0.32 will be selected because of package a’s Rust version of 1.62."
+  },
+  {
+   "passage_id": "cargo-resolver-P0100",
+   "text": "Or the resolver may pick too high of a version."
+  },
+  {
+   "passage_id": "cargo-resolver-P0101",
+   "text": "For example, you have the following workspace members:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0102",
+   "text": "Though each package has a version requirement for clap that would meet its own Rust version,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0103",
+   "text": "the resolver will need to pick one version that works in both cases and that would be a version like 4.5.20."
+  },
+  {
+   "passage_id": "cargo-resolver-P0104",
+   "text": "Versions with a publish time newer than the configured min-publish-age"
+  },
+  {
+   "passage_id": "cargo-resolver-P0105",
+   "text": "unless they already exist in the Cargo.lock file."
+  },
+  {
+   "passage_id": "cargo-resolver-P0106",
+   "text": "Setting the config to allow would disable the check,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0107",
+   "text": "cargo would pull in a specific version and its transitive dependencies."
+  },
+  {
+   "passage_id": "cargo-resolver-P0108",
+   "text": "For the purpose of generating Cargo.lock, the resolver builds the dependency"
+  },
+  {
+   "passage_id": "cargo-resolver-P0109",
+   "text": "graph as-if all features of all workspace members are enabled. This"
+  },
+  {
+   "passage_id": "cargo-resolver-P0110",
+   "text": "ensures that any optional dependencies are available and properly resolved"
+  },
+  {
+   "passage_id": "cargo-resolver-P0111",
+   "text": "with the rest of the graph when features are added or removed with the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0112",
+   "text": "The resolver runs a second time to determine the actual features used when"
+  },
+  {
+   "passage_id": "cargo-resolver-P0113",
+   "text": "compiling a crate, based on the features selected on the command-line."
+  },
+  {
+   "passage_id": "cargo-resolver-P0114",
+   "text": "Dependencies are resolved with the union of all features enabled on them. For"
+  },
+  {
+   "passage_id": "cargo-resolver-P0115",
+   "text": "example, if one package depends on the im package with the serde"
+  },
+  {
+   "passage_id": "cargo-resolver-P0116",
+   "text": "dependency enabled and another package depends on it with the rayon"
+  },
+  {
+   "passage_id": "cargo-resolver-P0117",
+   "text": "dependency enabled, then im will be built with both features enabled, and"
+  },
+  {
+   "passage_id": "cargo-resolver-P0118",
+   "text": "the serde and rayon crates will be included in the resolve graph. If no"
+  },
+  {
+   "passage_id": "cargo-resolver-P0119",
+   "text": "packages depend on im with those features, then those optional dependencies"
+  },
+  {
+   "passage_id": "cargo-resolver-P0120",
+   "text": "will be ignored, and they will not affect resolution."
+  },
+  {
+   "passage_id": "cargo-resolver-P0121",
+   "text": "When building multiple packages in a workspace (such as with --workspace or"
+  },
+  {
+   "passage_id": "cargo-resolver-P0122",
+   "text": "multiple -p flags), the features of the dependencies of all of those"
+  },
+  {
+   "passage_id": "cargo-resolver-P0123",
+   "text": "packages are unified. If you have a circumstance where you want to avoid that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0124",
+   "text": "unification for different workspace members, you will need to build them via"
+  },
+  {
+   "passage_id": "cargo-resolver-P0125",
+   "text": "The resolver will skip over versions of packages that are missing required"
+  },
+  {
+   "passage_id": "cargo-resolver-P0126",
+   "text": "features. For example, if a package depends on version ^1 of regex with"
+  },
+  {
+   "passage_id": "cargo-resolver-P0127",
+   "text": "the perf feature, then the oldest version it can select is 1.3.0,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0128",
+   "text": "because versions prior to that did not contain the perf feature. Similarly,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0129",
+   "text": "if a feature is removed from a new release, then packages that require that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0130",
+   "text": "feature will be stuck on the older releases that contain that feature. It is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0131",
+   "text": "discouraged to remove features in a SemVer-compatible release. Beware that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0132",
+   "text": "optional dependencies also define an implicit feature, so removing an optional"
+  },
+  {
+   "passage_id": "cargo-resolver-P0133",
+   "text": "dependency or making it non-optional can cause problems, see removing an"
+  },
+  {
+   "passage_id": "cargo-resolver-P0134",
+   "text": "When resolver = \"2\" is specified in Cargo.toml (see resolver"
+  },
+  {
+   "passage_id": "cargo-resolver-P0135",
+   "text": "versions below), a different feature resolver is used"
+  },
+  {
+   "passage_id": "cargo-resolver-P0136",
+   "text": "which uses a different algorithm for unifying features. The version \"1\""
+  },
+  {
+   "passage_id": "cargo-resolver-P0137",
+   "text": "resolver will unify features for a package no matter where it is specified."
+  },
+  {
+   "passage_id": "cargo-resolver-P0138",
+   "text": "The version \"2\" resolver will avoid unifying features in the following"
+  },
+  {
+   "passage_id": "cargo-resolver-P0139",
+   "text": "Features for target-specific dependencies are not enabled if the target is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0140",
+   "text": "When building this example for a non-Windows platform, the f2 feature will"
+  },
+  {
+   "passage_id": "cargo-resolver-P0141",
+   "text": "Features enabled on build-dependencies or proc-macros will not be unified"
+  },
+  {
+   "passage_id": "cargo-resolver-P0142",
+   "text": "when those same dependencies are used as a normal dependency. For example:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0143",
+   "text": "When building the build script, the log crate will be built with the std"
+  },
+  {
+   "passage_id": "cargo-resolver-P0144",
+   "text": "feature. When building the library of your package, it will not enable the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0145",
+   "text": "Features enabled on dev-dependencies will not be unified when those same"
+  },
+  {
+   "passage_id": "cargo-resolver-P0146",
+   "text": "dependencies are used as a normal dependency, unless those dev-dependencies"
+  },
+  {
+   "passage_id": "cargo-resolver-P0147",
+   "text": "serde = {version = \"1.0\", default-features = false}"
+  },
+  {
+   "passage_id": "cargo-resolver-P0148",
+   "text": "serde = {version = \"1.0\", features = [\"std\"]}"
+  },
+  {
+   "passage_id": "cargo-resolver-P0149",
+   "text": "In this example, the library will normally link against serde without the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0150",
+   "text": "std feature. However, when built as a test or example, it will include the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0151",
+   "text": "std feature. For example, cargo test or cargo build --all-targets will"
+  },
+  {
+   "passage_id": "cargo-resolver-P0152",
+   "text": "unify these features. Note that dev-dependencies in dependencies are always"
+  },
+  {
+   "passage_id": "cargo-resolver-P0153",
+   "text": "ignored, this is only relevant for the top-level package or workspace"
+  },
+  {
+   "passage_id": "cargo-resolver-P0154",
+   "text": "The links field is used to ensure only one copy of a native library is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0155",
+   "text": "linked into a binary. The resolver will attempt to find a graph where there is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0156",
+   "text": "only one instance of each links name. If it is unable to find a graph that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0157",
+   "text": "satisfies that constraint, it will return an error."
+  },
+  {
+   "passage_id": "cargo-resolver-P0158",
+   "text": "For example, it is an error if one package depends on libgit2-sys version"
+  },
+  {
+   "passage_id": "cargo-resolver-P0159",
+   "text": "0.11 and another depends on 0.12, because Cargo is unable to unify those,"
+  },
+  {
+   "passage_id": "cargo-resolver-P0160",
+   "text": "but they both link to the git2 native library. Due to this requirement, it"
+  },
+  {
+   "passage_id": "cargo-resolver-P0161",
+   "text": "is encouraged to be very careful when making SemVer-incompatible releases with"
+  },
+  {
+   "passage_id": "cargo-resolver-P0162",
+   "text": "the links field if your library is in common use."
+  },
+  {
+   "passage_id": "cargo-resolver-P0163",
+   "text": "Yanked releases are those that are marked that they should not be"
+  },
+  {
+   "passage_id": "cargo-resolver-P0164",
+   "text": "used. When the resolver is building the graph, it will ignore all yanked"
+  },
+  {
+   "passage_id": "cargo-resolver-P0165",
+   "text": "releases unless they already exist in the Cargo.lock file or are explicitly"
+  },
+  {
+   "passage_id": "cargo-resolver-P0166",
+   "text": "requested by the --precise flag of cargo update."
+  },
+  {
+   "passage_id": "cargo-resolver-P0167",
+   "text": "Dependency resolution is automatically performed by all Cargo commands that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0168",
+   "text": "need to know about the dependency graph. For example, cargo build will run"
+  },
+  {
+   "passage_id": "cargo-resolver-P0169",
+   "text": "the resolver to discover all the dependencies to build. After the first time"
+  },
+  {
+   "passage_id": "cargo-resolver-P0170",
+   "text": "it runs, the result is stored in the Cargo.lock file. Subsequent commands"
+  },
+  {
+   "passage_id": "cargo-resolver-P0171",
+   "text": "will run the resolver, keeping dependencies locked to the versions in"
+  },
+  {
+   "passage_id": "cargo-resolver-P0172",
+   "text": "If the dependency list in Cargo.toml has been modified, for example changing"
+  },
+  {
+   "passage_id": "cargo-resolver-P0173",
+   "text": "the version of a dependency from 1.0 to 2.0, then the resolver will select"
+  },
+  {
+   "passage_id": "cargo-resolver-P0174",
+   "text": "a new version for that dependency that matches the new requirements. If that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0175",
+   "text": "new dependency introduces new requirements, those new requirements may also"
+  },
+  {
+   "passage_id": "cargo-resolver-P0176",
+   "text": "trigger additional updates. The Cargo.lock file will be updated with the new"
+  },
+  {
+   "passage_id": "cargo-resolver-P0177",
+   "text": "result. The --locked or --frozen flags can be used to change this behavior"
+  },
+  {
+   "passage_id": "cargo-resolver-P0178",
+   "text": "to prevent automatic updates when requirements change, and return an error"
+  },
+  {
+   "passage_id": "cargo-resolver-P0179",
+   "text": "cargo update can be used to update the entries in Cargo.lock when new"
+  },
+  {
+   "passage_id": "cargo-resolver-P0180",
+   "text": "versions are published. Without any options, it will attempt to update all"
+  },
+  {
+   "passage_id": "cargo-resolver-P0181",
+   "text": "packages in the lock file. The -p flag can be used to target the update for"
+  },
+  {
+   "passage_id": "cargo-resolver-P0182",
+   "text": "a specific package, and other flags such as --recursive or --precise can"
+  },
+  {
+   "passage_id": "cargo-resolver-P0183",
+   "text": "be used to control how versions are selected."
+  },
+  {
+   "passage_id": "cargo-resolver-P0184",
+   "text": "Cargo has several mechanisms to override dependencies within the graph. The"
+  },
+  {
+   "passage_id": "cargo-resolver-P0185",
+   "text": "Overriding Dependencies chapter goes into detail on how to use overrides."
+  },
+  {
+   "passage_id": "cargo-resolver-P0186",
+   "text": "The overrides appear as an overlay to a registry, replacing the patched"
+  },
+  {
+   "passage_id": "cargo-resolver-P0187",
+   "text": "version with the new entry. Otherwise, resolution is performed like normal."
+  },
+  {
+   "passage_id": "cargo-resolver-P0188",
+   "text": "There are three kinds of dependencies in a package: normal, build, and"
+  },
+  {
+   "passage_id": "cargo-resolver-P0189",
+   "text": "dev. For the most part these are all treated the same from"
+  },
+  {
+   "passage_id": "cargo-resolver-P0190",
+   "text": "the perspective of the resolver. One difference is that dev-dependencies for"
+  },
+  {
+   "passage_id": "cargo-resolver-P0191",
+   "text": "non-workspace members are always ignored, and do not influence resolution."
+  },
+  {
+   "passage_id": "cargo-resolver-P0192",
+   "text": "Platform-specific dependencies with the [target] table are resolved as-if"
+  },
+  {
+   "passage_id": "cargo-resolver-P0193",
+   "text": "all platforms are enabled. In other words, the resolver ignores the platform"
+  },
+  {
+   "passage_id": "cargo-resolver-P0194",
+   "text": "Usually the resolver does not allow cycles in the graph, but it does allow"
+  },
+  {
+   "passage_id": "cargo-resolver-P0195",
+   "text": "them for dev-dependencies. For example, project “foo” has a dev-dependency"
+  },
+  {
+   "passage_id": "cargo-resolver-P0196",
+   "text": "on “bar”, which has a normal dependency on “foo” (usually as a “path”"
+  },
+  {
+   "passage_id": "cargo-resolver-P0197",
+   "text": "dependency). This is allowed because there isn’t really a cycle from the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0198",
+   "text": "perspective of the build artifacts. In this example, the “foo” library is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0199",
+   "text": "built (which does not need “bar” because “bar” is only used for tests), and"
+  },
+  {
+   "passage_id": "cargo-resolver-P0200",
+   "text": "then “bar” can be built depending on “foo”, then the “foo” tests can be built"
+  },
+  {
+   "passage_id": "cargo-resolver-P0201",
+   "text": "Beware that this can lead to confusing errors. In the case of building library"
+  },
+  {
+   "passage_id": "cargo-resolver-P0202",
+   "text": "unit tests, there are actually two copies of the library linked into the final"
+  },
+  {
+   "passage_id": "cargo-resolver-P0203",
+   "text": "test binary: the one that was linked with “bar”, and the one built that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0204",
+   "text": "contains the unit tests. Similar to the issues highlighted in the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0205",
+   "text": "Version-incompatibility hazards section, the types between the two are not"
+  },
+  {
+   "passage_id": "cargo-resolver-P0206",
+   "text": "compatible. Be careful when exposing types of “foo” from “bar” in this"
+  },
+  {
+   "passage_id": "cargo-resolver-P0207",
+   "text": "situation, since the “foo” unit tests won’t treat them the same as the local"
+  },
+  {
+   "passage_id": "cargo-resolver-P0208",
+   "text": "If possible, try to split your package into multiple packages and restructure"
+  },
+  {
+   "passage_id": "cargo-resolver-P0209",
+   "text": "Different resolver behavior can be specified through the resolver"
+  },
+  {
+   "passage_id": "cargo-resolver-P0210",
+   "text": "\"2\" (edition = \"2021\" default): Introduces changes in feature"
+  },
+  {
+   "passage_id": "cargo-resolver-P0211",
+   "text": "\"3\" (edition = \"2024\" default, requires Rust 1.84+): Change the default for resolver.incompatible-rust-versions from allow to fallback"
+  },
+  {
+   "passage_id": "cargo-resolver-P0212",
+   "text": "The resolver is a global option that affects the entire workspace. The"
+  },
+  {
+   "passage_id": "cargo-resolver-P0213",
+   "text": "resolver version in dependencies is ignored, only the value in the top-level"
+  },
+  {
+   "passage_id": "cargo-resolver-P0214",
+   "text": "package will be used. If using a virtual workspace, the version should be"
+  },
+  {
+   "passage_id": "cargo-resolver-P0215",
+   "text": "The following are some recommendations for setting the version within your"
+  },
+  {
+   "passage_id": "cargo-resolver-P0216",
+   "text": "package, and for specifying dependency requirements. These are general"
+  },
+  {
+   "passage_id": "cargo-resolver-P0217",
+   "text": "guidelines that should apply to common situations, but of course some"
+  },
+  {
+   "passage_id": "cargo-resolver-P0218",
+   "text": "Follow the SemVer guidelines when deciding how to update your version"
+  },
+  {
+   "passage_id": "cargo-resolver-P0219",
+   "text": "number, and whether or not you will need to make a SemVer-incompatible"
+  },
+  {
+   "passage_id": "cargo-resolver-P0220",
+   "text": "Use caret requirements for dependencies, such as \"1.2.3\", for most"
+  },
+  {
+   "passage_id": "cargo-resolver-P0221",
+   "text": "situations. This ensures that the resolver can be maximally flexible in"
+  },
+  {
+   "passage_id": "cargo-resolver-P0222",
+   "text": "Specify all three components with the version you are currently using."
+  },
+  {
+   "passage_id": "cargo-resolver-P0223",
+   "text": "This helps set the minimum version that will be used, and ensures that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0224",
+   "text": "other users won’t end up with an older version of the dependency that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0225",
+   "text": "might be missing something that your package requires."
+  },
+  {
+   "passage_id": "cargo-resolver-P0226",
+   "text": "Avoid * requirements, as they are not allowed on crates.io, and they"
+  },
+  {
+   "passage_id": "cargo-resolver-P0227",
+   "text": "can pull in SemVer-breaking changes during a normal cargo update."
+  },
+  {
+   "passage_id": "cargo-resolver-P0228",
+   "text": "Avoid overly broad version requirements. For example, >=2.0.0 can pull"
+  },
+  {
+   "passage_id": "cargo-resolver-P0229",
+   "text": "in any SemVer-incompatible version, like version 5.0.0, which can result"
+  },
+  {
+   "passage_id": "cargo-resolver-P0230",
+   "text": "Avoid overly narrow version requirements if possible. For example, if you"
+  },
+  {
+   "passage_id": "cargo-resolver-P0231",
+   "text": "specify a tilde requirement like bar=\"~1.3\", and another package"
+  },
+  {
+   "passage_id": "cargo-resolver-P0232",
+   "text": "specifies a requirement of bar=\"1.4\", this will fail to resolve, even"
+  },
+  {
+   "passage_id": "cargo-resolver-P0233",
+   "text": "Try to keep the dependency versions up-to-date with the actual minimum"
+  },
+  {
+   "passage_id": "cargo-resolver-P0234",
+   "text": "versions that your library requires. For example, if you have a requirement"
+  },
+  {
+   "passage_id": "cargo-resolver-P0235",
+   "text": "of bar=\"1.0.12\", and then in a future release you start using new features"
+  },
+  {
+   "passage_id": "cargo-resolver-P0236",
+   "text": "added in the 1.1.0 release of “bar”, update your dependency requirement to"
+  },
+  {
+   "passage_id": "cargo-resolver-P0237",
+   "text": "If you fail to do this, it may not be immediately obvious because Cargo can"
+  },
+  {
+   "passage_id": "cargo-resolver-P0238",
+   "text": "opportunistically choose the newest version when you run a blanket cargo update. However, if another user depends on your library, and runs cargo update your-library, it will not automatically update “bar” if it is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0239",
+   "text": "locked in their Cargo.lock. It will only update “bar” in that situation if"
+  },
+  {
+   "passage_id": "cargo-resolver-P0240",
+   "text": "the dependency declaration is also updated. Failure to do so can cause"
+  },
+  {
+   "passage_id": "cargo-resolver-P0241",
+   "text": "confusing build errors for the user using cargo update your-library."
+  },
+  {
+   "passage_id": "cargo-resolver-P0242",
+   "text": "If two packages are tightly coupled, then an = dependency requirement may"
+  },
+  {
+   "passage_id": "cargo-resolver-P0243",
+   "text": "help ensure that they stay in sync. For example, a library with a companion"
+  },
+  {
+   "passage_id": "cargo-resolver-P0244",
+   "text": "proc-macro library will sometimes make assumptions between the two libraries"
+  },
+  {
+   "passage_id": "cargo-resolver-P0245",
+   "text": "that won’t work well if the two are out of sync (and it is never expected to"
+  },
+  {
+   "passage_id": "cargo-resolver-P0246",
+   "text": "use the two libraries independently). The parent library can use an ="
+  },
+  {
+   "passage_id": "cargo-resolver-P0247",
+   "text": "requirement on the proc-macro, and re-export the macros for easy access."
+  },
+  {
+   "passage_id": "cargo-resolver-P0248",
+   "text": "0.0.x versions can be used for packages that are permanently unstable."
+  },
+  {
+   "passage_id": "cargo-resolver-P0249",
+   "text": "In general, the stricter you make the dependency requirements, the more likely"
+  },
+  {
+   "passage_id": "cargo-resolver-P0250",
+   "text": "it will be for the resolver to fail. Conversely, if you use requirements that"
+  },
+  {
+   "passage_id": "cargo-resolver-P0251",
+   "text": "are too loose, it may be possible for new versions to be published that will"
+  },
+  {
+   "passage_id": "cargo-resolver-P0252",
+   "text": "The following illustrates some problems you may experience, and some possible"
+  },
+  {
+   "passage_id": "cargo-resolver-P0253",
+   "text": "Say you see dependency rand in the cargo check output but don’t think it’s needed and want to understand why it’s being pulled in."
+  },
+  {
+   "passage_id": "cargo-resolver-P0254",
+   "text": "$ cargo tree --workspace --target all --all-features --invert rand"
+  },
+  {
+   "passage_id": "cargo-resolver-P0255",
+   "text": "Why was that feature on this dependency enabled?"
+  },
+  {
+   "passage_id": "cargo-resolver-P0256",
+   "text": "You might identify that it was an activated feature that caused rand to show up. To figure out which package activated the feature, you can add the --edges features"
+  },
+  {
+   "passage_id": "cargo-resolver-P0257",
+   "text": "$ cargo tree --workspace --target all --all-features --edges features --invert rand"
+  },
+  {
+   "passage_id": "cargo-resolver-P0258",
+   "text": "You see multiple instances of rand when you run"
+  },
+  {
+   "passage_id": "cargo-resolver-P0259",
+   "text": "$ cargo tree --workspace --target all --all-features --duplicates"
+  },
+  {
+   "passage_id": "cargo-resolver-P0260",
+   "text": "The resolver algorithm has converged on a solution that includes two copies of a"
+  },
+  {
+   "passage_id": "cargo-resolver-P0261",
+   "text": "rand = \">=0.6\" # note: open requirements such as this are discouraged"
+  },
+  {
+   "passage_id": "cargo-resolver-P0262",
+   "text": "In this example, Cargo may build two copies of the rand crate, even though a"
+  },
+  {
+   "passage_id": "cargo-resolver-P0263",
+   "text": "single copy at version 0.7.3 would meet all requirements. This is because the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0264",
+   "text": "resolver’s algorithm favors building the latest available version of rand for"
+  },
+  {
+   "passage_id": "cargo-resolver-P0265",
+   "text": "Package B, which is 0.8.5 at the time of this writing, and that is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0266",
+   "text": "incompatible with Package A’s specification. The resolver’s algorithm does not"
+  },
+  {
+   "passage_id": "cargo-resolver-P0267",
+   "text": "The use of open-ended version requirements like >=0.6 is discouraged in Cargo."
+  },
+  {
+   "passage_id": "cargo-resolver-P0268",
+   "text": "But, if you run into this situation, the cargo update command with the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0269",
+   "text": "--precise flag can be used to manually remove such duplications."
+  },
+  {
+   "passage_id": "cargo-resolver-P0270",
+   "text": "Say you noticed that the latest version of a dependency wasn’t selected when you ran:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0271",
+   "text": "You can enable some extra logging to see why this happened:"
+  },
+  {
+   "passage_id": "cargo-resolver-P0272",
+   "text": "Cargo log targets and levels may change over time."
+  },
+  {
+   "passage_id": "cargo-resolver-P0273",
+   "text": "Sometimes a project may inadvertently publish a point release with a"
+  },
+  {
+   "passage_id": "cargo-resolver-P0274",
+   "text": "SemVer-breaking change. When users update with cargo update, they will pick"
+  },
+  {
+   "passage_id": "cargo-resolver-P0275",
+   "text": "up this new release, and then their build may break. In this situation, it is"
+  },
+  {
+   "passage_id": "cargo-resolver-P0276",
+   "text": "recommended that the project should yank the release, and either remove the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0277",
+   "text": "SemVer-breaking change, or publish it as a new SemVer-major version increase."
+  },
+  {
+   "passage_id": "cargo-resolver-P0278",
+   "text": "If the change happened in a third-party project, if possible try to"
+  },
+  {
+   "passage_id": "cargo-resolver-P0279",
+   "text": "(politely!) work with the project to resolve the issue."
+  },
+  {
+   "passage_id": "cargo-resolver-P0280",
+   "text": "While waiting for the release to be yanked, some workarounds depend on the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0281",
+   "text": "If your project is the end product (such as a binary executable), just avoid"
+  },
+  {
+   "passage_id": "cargo-resolver-P0282",
+   "text": "updating the offending package in Cargo.lock. This can be done with the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0283",
+   "text": "If you publish a binary on crates.io, then you can temporarily add an ="
+  },
+  {
+   "passage_id": "cargo-resolver-P0284",
+   "text": "requirement to force the dependency to a specific good version."
+  },
+  {
+   "passage_id": "cargo-resolver-P0285",
+   "text": "Binary projects can alternatively recommend users to use the --locked"
+  },
+  {
+   "passage_id": "cargo-resolver-P0286",
+   "text": "flag with cargo install to use the original Cargo.lock that contains"
+  },
+  {
+   "passage_id": "cargo-resolver-P0287",
+   "text": "Libraries may also consider publishing a temporary new release with stricter"
+  },
+  {
+   "passage_id": "cargo-resolver-P0288",
+   "text": "requirements that avoid the troublesome dependency. You may want to consider"
+  },
+  {
+   "passage_id": "cargo-resolver-P0289",
+   "text": "using range requirements (instead of =) to avoid overly-strict"
+  },
+  {
+   "passage_id": "cargo-resolver-P0290",
+   "text": "requirements that may conflict with other packages using the same"
+  },
+  {
+   "passage_id": "cargo-resolver-P0291",
+   "text": "dependency. Once the problem has been resolved, you can publish another"
+  },
+  {
+   "passage_id": "cargo-resolver-P0292",
+   "text": "point release that relaxes the dependency back to a caret requirement."
+  },
+  {
+   "passage_id": "cargo-resolver-P0293",
+   "text": "If it looks like the third-party project is unable or unwilling to yank the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0294",
+   "text": "release, then one option is to update your code to be compatible with the"
+  },
+  {
+   "passage_id": "cargo-resolver-P0295",
+   "text": "changes, and update the dependency requirement to set the minimum version to"
+  },
+  {
+   "passage_id": "cargo-resolver-P0296",
+   "text": "the new release. You will also need to consider if this is a SemVer-breaking"
+  },
+  {
+   "passage_id": "cargo-resolver-P0297",
+   "text": "change of your own library, for example if it exposes types from the"
+  }
+ ]
+}

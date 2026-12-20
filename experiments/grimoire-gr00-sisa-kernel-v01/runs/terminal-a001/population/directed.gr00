@@ -1,0 +1,42 @@
+FIXTURE noinference
+ENTITY a
+ENTITY b
+ENTITY c
+PREDICATE R 1 x:entity y:entity
+PUBLISH
+ADMIT ctx r1 positive (rel R@1 (x (ref a)) (y (ref b))) owner:t
+ADMIT ctx r2 positive (rel R@1 (x (ref b)) (y (ref c))) owner:t
+ASK sym ctx @1 (rel R@1 (x (ref b)) (y (ref a)))
+ASK trans ctx @1 (rel R@1 (x (ref a)) (y (ref c)))
+FIXTURE composite
+ENTITY a
+PREDICATE U 1 x:entity
+PREDICATE V 1 x:entity
+PUBLISH
+ASSERT ctx (and (rel U@1 (x (ref a))) (rel V@1 (x (ref a))))
+ASK left ctx @1 (rel U@1 (x (ref a)))
+ASK right ctx @1 (rel V@1 (x (ref a)))
+FIXTURE bothmember
+ENTITY a
+ENTITY b
+PREDICATE U 1 x:entity
+DOMAIN ctx d entity complete a b
+PUBLISH
+ADMIT ctx r1 positive (rel U@1 (x (ref a))) owner:t
+ADMIT ctx r2 negative (rel U@1 (x (ref a))) owner:t
+ADMIT ctx r3 positive (rel U@1 (x (ref b))) owner:t
+ASK all ctx @1 (forall $x d (rel U@1 (x $x)))
+ASK any ctx @1 (exists $x d (rel U@1 (x $x)))
+FIND who ctx @1 (find $x d (rel U@1 (x $x)))
+FIXTURE atomicity
+ENTITY a
+PREDICATE U 1 x:entity
+PUBLISH
+ADMIT ctx r1 positive (rel U@1 (x (ref a))) owner:t
+ASSERT ctx (rel U@1 (x (ref a)))
+STATE ctx
+ADMIT ctx r1 negative (rel U@1 (x (ref a))) owner:t
+ADMIT ctx r2 positive (rel U@1 (x (ref ghost))) owner:t
+ASSERT ctx (rel U@1 (x (ref ghost)))
+ASK bad ctx @1 (rel U@1 (x (ref ghost)))
+STATE ctx

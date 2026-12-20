@@ -1,0 +1,72 @@
+[package]
+name = "memory-ascent-bc1-03"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+name = "memory_ascent_bc1"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bc1-economics"
+path = "src/main.rs"
+
+[[bin]]
+name = "bc1-02-economics"
+path = "src/bin/bc1_02_economics.rs"
+
+[[bin]]
+name = "bc1-interruption-child"
+path = "src/bin/interruption_child.rs"
+required-features = ["test-fault-injection"]
+
+[[bin]]
+name = "bc1-03-gateway"
+path = "src/bin/bc1_03_gateway.rs"
+
+[[bin]]
+name = "bc1-03-fixture"
+path = "src/bin/bc1_03_fixture.rs"
+
+[[bin]]
+name = "bc1-03-alloc-probe"
+path = "src/bin/bc1_03_alloc_probe.rs"
+required-features = ["allocation-metrics"]
+
+[[bin]]
+name = "bc1-03-native-probe"
+path = "src/bin/bc1_03_native_probe.rs"
+
+[[bin]]
+name = "bc1-03-interruption"
+path = "src/bin/bc1_03_interruption.rs"
+required-features = ["test-fault-injection"]
+
+[features]
+default = []
+test-fault-injection = []
+allocation-metrics = []
+
+[dependencies]
+rusqlite = { version = "=0.43.0", features = ["bundled", "backup", "blob"] }
+sha2 = "=0.10.9"
+thiserror = "=2.0.21"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+
+[dev-dependencies]
+tempfile = "=3.24.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_JobObjects",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16

@@ -16,7 +16,10 @@ use crate::gliner_bi_tensors::{
     decode_token_predictions_for_word_ranges, extract_logits, word_ranges_for_input_spans,
     GlinerBiTextTensors,
 };
-use crate::ort_runtime::{load_session_with_intra_threads, recommended_thread_count};
+use crate::ort_cache::OrtSessionLoadInfo;
+use crate::ort_runtime::{
+    load_session_with_intra_threads_and_memory_pattern_with_info, recommended_thread_count,
+};
 
 const DEFAULT_BI_BATCH_SIZE: usize = 2;
 const GLINER_BI_BATCH_SIZE_ENV: &str = "PHOENIX_GLINER_BI_BATCH_SIZE";
@@ -250,6 +253,12 @@ struct GlinerRootConfig {
 
 impl GlinerBiModel {
     pub fn load(model_dir: &Path) -> Result<Self, GlinerBiError> {
+        Self::load_with_ort_info(model_dir).map(|(model, _)| model)
+    }
+
+    pub fn load_with_ort_info(
+        model_dir: &Path,
+    ) -> Result<(Self, OrtSessionLoadInfo), GlinerBiError> {
         let model_path = find_model_asset(model_dir)?;
         let text_tokenizer_path =
             find_existing_path(model_dir, &["tokenizer.json", "onnx/tokenizer.json"])?;
@@ -267,8 +276,16 @@ impl GlinerBiModel {
             .map_err(|error| GlinerBiError::ModelLoad(format!("text tokenizer: {error}")))?;
         let labels_tokenizer = Tokenizer::from_file(&labels_tokenizer_path)
             .map_err(|error| GlinerBiError::ModelLoad(format!("labels tokenizer: {error}")))?;
-        let session = load_session_with_intra_threads(&model_path, gliner_bi_thread_count())
-            .map_err(|error| GlinerBiError::ModelLoad(format!("session: {error}")))?;
+        // GLiNER accepts document-dependent sequence and span dimensions. ORT's CPU
+        // memory-pattern planner retains the largest dynamic activation arena it
+        // observes, turning one long window into process-lifetime multi-GiB
+        // residency. Let ORT allocate each dynamic run to its actual shape instead.
+        let (session, ort_info) = load_session_with_intra_threads_and_memory_pattern_with_info(
+            &model_path,
+            gliner_bi_thread_count(),
+            false,
+        )
+        .map_err(|error| GlinerBiError::ModelLoad(format!("session: {error}")))?;
         let label_inputs = detect_label_input_mode(model_dir, &session)?;
 
         let root_config = load_json::<GlinerRootConfig>(&model_dir.join("gliner_config.json"))
@@ -322,21 +339,24 @@ impl GlinerBiModel {
                 .collect(),
         };
 
-        Ok(Self {
-            session,
-            text_tokenizer,
-            labels_tokenizer,
-            max_width,
-            text_cls_id,
-            text_sep_id,
-            labels_cls_id,
-            labels_sep_id,
-            label_cache: Mutex::default(),
-            span_cache: Mutex::default(),
-            label_inputs,
-            output_mode,
-            metadata,
-        })
+        Ok((
+            Self {
+                session,
+                text_tokenizer,
+                labels_tokenizer,
+                max_width,
+                text_cls_id,
+                text_sep_id,
+                labels_cls_id,
+                labels_sep_id,
+                label_cache: Mutex::default(),
+                span_cache: Mutex::default(),
+                label_inputs,
+                output_mode,
+                metadata,
+            },
+            ort_info,
+        ))
     }
 
     pub fn metadata(&self) -> &GlinerBiModelMetadata {
@@ -400,16 +420,45 @@ impl GlinerBiModel {
         self.predict_texts_with_label_set(texts, label_set.as_ref(), options)
     }
 
+    pub fn predict_texts_with_options_batched(
+        &self,
+        texts: &[&str],
+        labels: &[String],
+        options: &GlinerBiPredictOptions,
+        max_batch_size: usize,
+    ) -> Result<Vec<GlinerBiSequencePrediction>, GlinerBiError> {
+        if texts.is_empty() || labels.is_empty() {
+            return Ok(Vec::new());
+        }
+        let label_set = self.cached_label_set(labels)?;
+        self.predict_texts_with_label_set_batched(
+            texts,
+            label_set.as_ref(),
+            options,
+            max_batch_size,
+        )
+    }
+
     pub fn predict_texts_with_label_set(
         &self,
         texts: &[&str],
         label_set: &GlinerBiLabelSet,
         options: &GlinerBiPredictOptions,
     ) -> Result<Vec<GlinerBiSequencePrediction>, GlinerBiError> {
+        self.predict_texts_with_label_set_batched(texts, label_set, options, gliner_bi_batch_size())
+    }
+
+    pub fn predict_texts_with_label_set_batched(
+        &self,
+        texts: &[&str],
+        label_set: &GlinerBiLabelSet,
+        options: &GlinerBiPredictOptions,
+        max_batch_size: usize,
+    ) -> Result<Vec<GlinerBiSequencePrediction>, GlinerBiError> {
         if texts.is_empty() || label_set.label_count() == 0 {
             return Ok(Vec::new());
         }
-        let batch_size = gliner_bi_batch_size();
+        let batch_size = max_batch_size.max(1);
         if batch_size <= 1 || texts.len() <= 1 || self.output_mode == GlinerBiOutputMode::Token {
             return self.predict_texts_sequential(texts, label_set, options);
         }

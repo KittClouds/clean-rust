@@ -1,0 +1,311 @@
+{
+  "schema": "kestrel.ia03.factorized-perception-contract.v1",
+  "status": "FROZEN_BEFORE_IA03_FITTING",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "parent": "KESTREL-IA02-IA04-OWNER-GO",
+  "scope": {
+    "purpose": "Developmental head-only comparison of the incumbent multiclass mention observer, a weighted marginal-existence objective, and a parameter-matched factorized existence/type observer.",
+    "training_encoder_forwards": 0,
+    "new_encoder_forwards": 0,
+    "frozen_encoder": true,
+    "backbone_updates": 0,
+    "dev_training": false,
+    "protected_or_qual_access": false,
+    "production_or_canonical_promotion": false,
+    "external_teacher_or_other_lab": false,
+    "development_only": true
+  },
+  "substrate": {
+    "model": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "tokenizer_and_transformers": "R13 v06 pinned reference contract; no tokenizer or alignment change",
+    "representation": "Frozen cached final-layer 768D token features; original start/end/mean span pooling to 2304D, then 256D span projection",
+    "cache_feature_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "cache_receipt_sha256": "5fcb91c4a545bb06b6a4a6d616a1f6ae62f17067064431faab01139471ee5032",
+    "arithmetic": "Reuse frozen Phase A cache; FP32 head execution; TF32 disabled; deterministic algorithms; source-span offsets unchanged",
+    "cache_feature_file_bytes": 10344576128,
+    "cache_identity_receipt_path": "experiments/kestrel-phase-i-perception-slope-v01/IA03/receipts/IA03_CACHE_IDENTITY_RECEIPT.json",
+    "cache_identity_receipt_sha256": "27cf5dfac33c6a29c3be1acb3309eb1a3663f731eaa3d69c5ffd75ec42dd75c1"
+  },
+  "data": {
+    "training_pack": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION",
+    "partition_manifest_sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115",
+    "pack_receipt_sha256": "a07a435b577cb14904f0e6d481e1ac7a4cc034ae715827a20b4df30ff50b5e5b",
+    "fit": {
+      "documents": 1957,
+      "components": 494,
+      "roots": 563
+    },
+    "train_validation": {
+      "documents": 417,
+      "components": 106,
+      "roots": 119
+    },
+    "train_calibration": {
+      "documents": 419,
+      "components": 106,
+      "roots": 118
+    },
+    "train_split_file_hashes": {
+      "train_calibration/feature_index.jsonl": "1a0e0ffa71218513cb2865b8e99c5065b3d30c99ba3615a7ac6a17ad7c69c37c",
+      "train_calibration/input.jsonl": "df8cc100d55b084a407973c20e66570aa62880a4019671dc768676f40a14f597",
+      "train_calibration/source_map.jsonl": "1cf5710eb9c99d4acab6affa39e2dc7e206e6731e4aa5317fba31f6004c0d626",
+      "train_calibration/target.jsonl": "8b32fd3593c59a36900cb41534e5985f2e89f7dd230334f826b3cbe0ae47a3a5",
+      "train_fit/feature_index.jsonl": "d319ff01f3b2052fcf58972ce209e45c48a2f34e7dbe70bf6c53de30ca081f1b",
+      "train_fit/input.jsonl": "54cf7db315ba447939be551ab427ae6199fb0252c4b9e734c6d5364126f587fb",
+      "train_fit/source_map.jsonl": "4633a5c480d5f678b178bc5332621751e2518aa340650670afd54004f96f4c08",
+      "train_fit/target.jsonl": "afbdbe4da91f90e58452bd114991fdfa4f6c921483f3823debc3bf8db8a791ca",
+      "train_validation/feature_index.jsonl": "22155f4415ace0f1c26bf851374df283311bf97881b6155f7739c76f1177252f",
+      "train_validation/input.jsonl": "09e0ebcbd0be2d0e6c3163aae1cb8058acff979647368fcbcd9eb37cef356091",
+      "train_validation/source_map.jsonl": "d93b8ce45220ba17f21b5450e3bc2603d893e9a823a016094685b667ce9d6414",
+      "train_validation/target.jsonl": "64ce9c8441d855f0d92ca9926086e5fc8d8135dbd5b19ab8402c7154a750b794"
+    },
+    "dev_source_file_hashes": {
+      "input.jsonl": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+      "targets.jsonl": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+      "source_map.jsonl": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+      "dev-index.json": "c68d9245dce5d6509a49b86aa775cbed6c84cde697a5b3b18bdb43482e9fdddb"
+    },
+    "dev": {
+      "documents": 640,
+      "roots": 160,
+      "families": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8"
+      ]
+    },
+    "split_rule": "Use the existing connected-component partition. Counterfactual siblings and exact-text relationships remain grouped. No TRAIN/DEV root overlap or exact text duplicate was reported in the parent partition audit.",
+    "candidate_inventory": "Same all-positive plus deterministic SHA256-ranked 128 negative span candidates per presented document, 32-token maximum width, same uniform sampler and fit order as IA01; no candidate change among P0/P1/P2.",
+    "dev_exposure": "DEV labels remain unopened for fitting, architecture/weight selection, calibration, or threshold selection. Primary DEV predictions are committed before metric scoring. DEV use is developmental and recorded."
+  },
+  "architectures": {
+    "P0": {
+      "name": "Uniform-trained multiclass incumbent",
+      "parameters": 1609082,
+      "identity": "Reuse IA01 uniform_control seeds 101, 202, 303 only after hash and receipt verification.",
+      "checkpoints": {
+        "101": {
+          "sha256": "00601fe4de6c591da7458c114911b2749378b00000c0a5ca7d0a3632a0dfb02d",
+          "receipt_sha256": "7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183"
+        },
+        "202": {
+          "sha256": "1754d57c29cc4216880f4d910374aa0820fb2e847d6d4c15724689f8422b41c7",
+          "receipt_sha256": "05a256f64f956fd2e32eaf7dbf5252a2cec05ee52e2f624a942fbe3d6117d1bd"
+        },
+        "303": {
+          "sha256": "aad99510fecd5ea8255178fae97a676b6b098b42b14bf6e03ac0b7c68f49ee82",
+          "receipt_sha256": "e7b88b836c4d7fd623920aa224487d3175c4840c20d12c1681b9882082da121c"
+        }
+      },
+      "objective": "Original 8-way categorical cross-entropy for mention span type; no change.",
+      "existence_scores": {
+        "primary_ap": "max(z_positive) - z_NONE",
+        "secondary_ap": "logsumexp(z_positive) - z_NONE"
+      }
+    },
+    "P1": {
+      "name": "Weighted marginal existence with original multiclass logits",
+      "parameters": 1609082,
+      "score": "S_exist = logsumexp(z_positive) - z_NONE; conditional type uses softmax over positive logits.",
+      "existence_scores": {
+        "primary_ap": "S_exist",
+        "secondary_ap": "max(z_positive) - z_NONE"
+      },
+      "loss": "For each document with N selected candidates and P positive candidates: lambda_exist * mean_N BCEWithLogits(S_exist, exists) + (P/N) * mean_P conditional positive-type cross-entropy. This equals the original mean multiclass CE when lambda_exist=1, subject only to floating-point tolerance.",
+      "screen": {
+        "seed": 101,
+        "lambda_exist": [
+          1.5,
+          2.0,
+          3.0
+        ],
+        "lambda_type": 1.0
+      },
+      "replication": "Select one lambda by frozen TRAIN-validation rule and fit it with seeds 202 and 303."
+    },
+    "P2": {
+      "name": "Factorized existence and conditional type readouts",
+      "parameters": 1609082,
+      "heads": {
+        "existence": "Linear(256,1), 257 parameters",
+        "conditional_type": "Linear(256,7), 1799 parameters"
+      },
+      "parameter_match": "Freeze the original Linear(256,8) mention classifier (2056 parameters) and replace it for optimization/inference with the two heads, also 2056 parameters total. All other R13 extraction heads and loss tasks remain unchanged.",
+      "loss": "Binary existence BCEWithLogits averaged over N selected candidates plus (P/N) times conditional type cross-entropy averaged over the P positives; no conditional type loss when P=0.",
+      "inference": "Existence is positive iff existence logit >= 0; type is the conditional type argmax. Preserve both scores; do not treat them as calibrated probabilities without measurement.",
+      "existence_scores": {
+        "primary_ap": "raw existence logit",
+        "secondary_ap": "none"
+      }
+    }
+  },
+  "optimization": {
+    "fit_seed_partition": "train_fit only",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "batch_documents": 8,
+    "gradient_clip_norm": 1.0,
+    "updates_per_fit": 600,
+    "scheduler": "none",
+    "dropout": 0.0,
+    "early_stopping": false,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "fit_plan": [
+      "P1 lambda screens 1.5, 2.0, 3.0 at seed 101: 3 fits.",
+      "P2 seed 101: 1 fit.",
+      "Replicate selected P1 lambda at seeds 202 and 303, and P2 at seeds 202 and 303: up to 4 fits."
+    ],
+    "maximum_new_fit_equivalents": 8,
+    "updates_per_equivalent": 600,
+    "maximum_new_optimizer_updates": 4800,
+    "authorized_remaining_allocation_after_this_plan": 4,
+    "gpu_policy": "RTX 3080 GPU-heavy workloads run sequentially; do not start while another GPU training job is active."
+  },
+  "selection_and_scoring": {
+    "P1_selection_population": "train_validation only",
+    "P1_selection_metric": "Micro exact typed-span F1 after the frozen mention decoder's byte-span deduplication and fixed 20-mention per-document cap, using fixed argmax decisions over the same deterministic candidate inventory.",
+    "P1_tie_rule": "If F1 values differ by less than 1e-4, choose the lower lambda_exist.",
+    "P2_selection": "No threshold fitting; fixed existence logit >=0 and conditional argmax. P2 is a separately reported candidate, not silently selected over P0/P1.",
+    "train_calibration": "Raw calibration diagnostics only; no fitting of thresholds or temperatures in this contract.",
+    "primary_dev_metrics": [
+      "existence AP",
+      "exact-span precision/recall/F1",
+      "exact typed-span precision/recall/F1",
+      "conditional type accuracy",
+      "false admissions",
+      "missed mentions",
+      "family-level scores",
+      "nested mention recovery",
+      "counterfactual consistency",
+      "complete document exact"
+    ],
+    "candidate_scoring_population": "All token spans of width 1..32 from the frozen tokenizer offsets; exact gold aligned spans are positives and the declared annotation-complete candidate inventory supplies negatives. Report AP and calibration on TRAIN validation, TRAIN calibration, and DEV separately.",
+    "existence_ap_score_rule": "Use each architecture's predeclared primary existence score from architectures.P0/P1/P2. For P0, also report secondary logsumexp score; for P1 report secondary max-positive margin. No post-hoc selection of a score is permitted.",
+    "stability_metrics": [
+      "raw score margins",
+      "per-seed variance",
+      "ECE and Brier score on TRAIN calibration and DEV as descriptive-only diagnostics",
+      "candidate shortlist coverage"
+    ],
+    "end_to_end": "Run the unchanged R13 downstream predictor and v04 scorer on committed primary predictions. Gold-upstream results remain diagnostic and are outside this contract's first comparison.",
+    "selection_boundary": "Do not use DEV labels to choose the P1 lambda, architecture, checkpoint, decision threshold, or candidate construction. Report all three seeds for each replicated architecture."
+  },
+  "equivalence_and_attribution": {
+    "loss_equivalence": "Before fitting, numerically verify original 8-way CE equals binary marginal-existence BCE plus positive conditional type CE at lambda=1 on saved logits and labels; report absolute and maximum error and gradient equivalence on those logits. This is an objective identity control, not a fitted candidate.",
+    "parameter_count": "Record trainable parameter count per architecture and assert P0/P1/P2 are each 1609082, below 10000000.",
+    "candidate_parity": "P0/P1/P2 share exact candidate generation, ordering, labels, and negative sampling. Verify per-document selected candidate signatures match.",
+    "checkpoint_replay": "Hash every checkpoint and reproduce predictions from a fresh process using the declared cache and inference implementation."
+  },
+  "source_bindings": [
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/r13_model.py",
+      "sha256": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py",
+      "sha256": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/predict_r13.py",
+      "sha256": "2f203784775b2c40d80c30b4393da8f275fea73b1ce83483ce2c1d151245497d"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/pilot_tasks.py",
+      "sha256": "e4e5f73bf26aabf6c4948c844a0e5c23f07e6c68d660e6b6f4f11e3424cb7ce5"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/DEV_PILOT_CONFIG_R13_V06.json",
+      "sha256": "e1834d185b73856ac73ccf5f46cd999b46566727b8b0b1f84eda2d5dba89b1c9"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py",
+      "sha256": "570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/score_ia01_dev.py",
+      "sha256": "cf7cbab3bccd1f1a1b8865fb1944d4e703cd91de1015c55bc25d8da700cbc8d6"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/FEATURE_CACHE_RECEIPT.json",
+      "sha256": "5fcb91c4a545bb06b6a4a6d616a1f6ae62f17067064431faab01139471ee5032"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/train-index.json",
+      "sha256": "d0b69f3dc0baf00c2c7114abe16e2d7dcae6d1ed512d8c08680758b722af156b"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/dev-index.json",
+      "sha256": "c68d9245dce5d6509a49b86aa775cbed6c84cde697a5b3b18bdb43482e9fdddb"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/train/input.jsonl",
+      "sha256": "0ad6d9daf1a3c589e39f660b20936a3afac9a54680f0ab5052a125a98052c2ea"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/train/targets.jsonl",
+      "sha256": "e6736d3c18a689934e42f554e96b4ad913523ffd5268c9e8e548e111a93eb610"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/train/source_map.jsonl",
+      "sha256": "7dee738256960e27bb0fb68ab2a2f1650c4dda04e5d4943973778c5fec441d19"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_mention_audit/candidate_span_logits.npz",
+      "sha256": "3c336160e642100fd178f30d281ff228e528fb7bfc418280f8c7f54d51260abe"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_mention_audit/gold_rows.json",
+      "sha256": "5918e9472b3ecaaa0ff19050712763fd8d26c0f255fff3d696db4d1f61c594b1"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_mention_audit/control_rows.json",
+      "sha256": "4205497b97b8f099e7a8c42d68da09d3cc9a59a6ef35bd31e366cff8c2a6f0f2"
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/checkpoint.pt",
+      "sha256": "00601fe4de6c591da7458c114911b2749378b00000c0a5ca7d0a3632a0dfb02d"
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-202/checkpoint.pt",
+      "sha256": "1754d57c29cc4216880f4d910374aa0820fb2e847d6d4c15724689f8422b41c7"
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-303/checkpoint.pt",
+      "sha256": "aad99510fecd5ea8255178fae97a676b6b098b42b14bf6e03ac0b7c68f49ee82"
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/PACK_RECEIPT.json",
+      "sha256": "a07a435b577cb14904f0e6d481e1ac7a4cc034ae715827a20b4df30ff50b5e5b"
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V04.json",
+      "sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/IA02/IA02-DEVELOPMENT-REPORT.md",
+      "sha256": "93fd5c52ea6be529b742fd48157780f0507911c2abf2964a781d25fcec9b6c07"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/IA03/receipts/IA03_CACHE_IDENTITY_RECEIPT.json",
+      "sha256": "27cf5dfac33c6a29c3be1acb3309eb1a3663f731eaa3d69c5ffd75ec42dd75c1"
+    }
+  ],
+  "run_identity": {
+    "source_root": "experiments/kestrel-phase-i-perception-slope-v01/IA03",
+    "heavy_root": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03",
+    "refuse_overwrite": true,
+    "preserve_failed_attempts": true
+  }
+}

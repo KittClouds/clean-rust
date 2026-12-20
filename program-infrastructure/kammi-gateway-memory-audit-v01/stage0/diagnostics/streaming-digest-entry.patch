@@ -1,0 +1,44 @@
+diff --git a/program-infrastructure/kammi-hybrid-runtime/src/generation.rs b/program-infrastructure/kammi-hybrid-runtime/src/generation.rs
+--- a/program-infrastructure/kammi-hybrid-runtime/src/generation.rs
++++ b/program-infrastructure/kammi-hybrid-runtime/src/generation.rs
+@@
+ use std::collections::{BTreeMap, HashMap, HashSet};
+ use std::fs;
++use std::io::Read;
+ use std::path::{Path, PathBuf};
+@@
+ use serde::{Deserialize, Serialize};
++use sha2::{Digest, Sha256};
+@@
+ fn digest_entry(path: &Path) -> Result<ArtifactDigestEntry> {
+-    let bytes = fs::read(path).with_context(|| format!("hash {}", path.display()))?;
+-    let mut b3 = String::with_capacity(64);
+-    for byte in blake3::hash(&bytes).as_bytes() {
+-        use std::fmt::Write;
+-        let _ = write!(&mut b3, "{byte:02x}");
+-    }
++    let mut file = fs::File::open(path).with_context(|| format!("hash {}", path.display()))?;
++    let mut sha256 = Sha256::new();
++    let mut blake3 = blake3::Hasher::new();
++    let mut buffer = [0u8; 64 * 1024];
++    let mut byte_count = 0u64;
++    loop {
++        let read = match file.read(&mut buffer) {
++            Ok(0) => break,
++            Ok(read) => read,
++            Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
++            Err(error) => return Err(error).with_context(|| format!("hash {}", path.display())),
++        };
++        sha256.update(&buffer[..read]);
++        blake3.update(&buffer[..read]);
++        byte_count += read as u64;
++    }
+     Ok(ArtifactDigestEntry {
+-        bytes: bytes.len() as u64,
+-        sha256: sha256_hex(&bytes),
+-        blake3: b3,
++        bytes: byte_count,
++        sha256: format!("{:x}", sha256.finalize()),
++        blake3: blake3.finalize().to_hex().to_string(),
+     })
+ }

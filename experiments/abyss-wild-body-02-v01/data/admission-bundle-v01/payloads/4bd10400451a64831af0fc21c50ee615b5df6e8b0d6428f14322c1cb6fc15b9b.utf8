@@ -1,0 +1,16 @@
+FPI-SEAM-01G-GEOMETRY-V01 Closeout: Zero-Fit Geometry Rescue to 100% + Order-Flexible F-P (HOLD)
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, fpi-seam-01g, geometry-assisted-acquisition, qualification-hold]
+
+Executed `FPI-SEAM-01G-GEOMETRY-V01` (`BOUNDED_FROZEN_PUBLIC_GEOMETRY_ACQUISITION_ONLY`, `0` new neural fits, `Qualification: HOLD`) within `33.6719 / 600.0 CPU-s` (`2/2` succeeded attempts, `<= 2` Win32 DLL threads, `Gate 19` `0.0` metric reconstruction diff & `6/6` isolated defects passed, protected split untouched).
+
+### Core Empirical Findings (`Decisions A, B, C, D` Supported)
+- **`F-KP` (`u600`) Achieves Strong Coordinate-Assisted Rescue Across Both Seeds:**
+  - `G03` (Lex + canonical-first) on `Fresh_Canon_Full_108`: **`0.994792` (`CLL=0.011537`, `all81=0.9938`, `99.07%` exact `81/81`)** (`s04`) and **`1.000000` (`CLL=0.006135`, `100.00%` exact `81/81`)** (`s05`).
+  - `G03` on **`Strict_Novelty_Lex` (`n=67`, strict TUNE->TUNE):** **`1.000000` (`CLL=0.004903 / 0.005407`)** both seeds; `Fresh_Coord_G1_Orig_108` (`n=108`): **`1.000000` (`CLL=0.006335 / 0.006284`)** both seeds.
+  - `G05` (Arrival + canonical-first): **`1.000000`** (`CLL=0.0072 / 0.0065`) both seeds (`Strict_Novelty_Arr` `n=62`: **`1.000000` (`0.0024 / 0.0095`)**).
+  - Unscheduled `G04` (Arrival, orig order) also hits `0.9809 / 0.9925` on `F-KP`, whereas unscheduled `G02` (Lex orig) drops `F-KP` to `0.5521 / 0.4369` and `G08` to `0.5324 / 0.4583` (`+44 to +56 pp` scheduling sensitivity under Lex framing).
+- **`F-P` Proves Order-Flexible Specialist (`Decision D`):**
+  - Unscheduled Lex `G02`: **`0.8808 / 0.9149`** (`F-P` beats `F-KP` by `+33 to +48 pp`); shuffled `G08`: **`0.8270 / 0.9323`**.
+- **Controls & Scope Boundaries:** Raw `G00` (`0.3385–0.3432`), raw basis-first `G01` (`0.3275–0.3478`), and fixed scramble `G06` (`0.3218–0.3374`) fail cleanly; `d` trajectories diverge across valid bases (`||d_G03 - d_G05||_2 = 3.7316`). Bundle cost = `222 B` (`36 B` frame + `126 B` tensor + `52 B` validator + `8 B` hdr) + `32 B` raw buffer (`vs 30 B Exact GF(3)`).
+
+V3 Key: `research:fpi-seam-01g-geometry-v01` (15/15 deliverables linked).

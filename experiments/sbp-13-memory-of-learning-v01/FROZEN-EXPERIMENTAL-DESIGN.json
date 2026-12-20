@@ -1,0 +1,406 @@
+{
+  "campaign": "sbp-13-memory-of-learning-v01",
+  "cell_registry": [
+    "Stage0_ABI_Isolation",
+    "StageA_A0_A7_Exact_Atlas",
+    "StageB1_Survival_5Schedules",
+    "StageB2_B3_Neural_Age_0_10_100_500_Rescue",
+    "StageC1_C4_Geometry_Forgetting",
+    "StageD1_D4_Evidence_Retraction_Authority",
+    "StageE1_E8_Continuity_Vault"
+  ],
+  "comparator_registry": [
+    "continuity_capsule",
+    "ctx_packed_ridge_fp32",
+    "ctx_packed_ridge_fp64",
+    "ctx_map_nlms_bank",
+    "replay_bank",
+    "stats_plus_receipts",
+    "shared_nlms",
+    "frozen",
+    "joint_full_history_diag"
+  ],
+  "dev_episodes_per_seed": 8,
+  "dev_seeds": [
+    4111,
+    4222,
+    4333
+  ],
+  "dev_selections": {
+    "stage_b": {
+      "b1": {
+        "anchor_penalty_shared": {
+          "arm": "anchor_penalty_shared",
+          "cfg": {
+            "eta": 0.5,
+            "mu": 10.0
+          },
+          "dev_mse": 1.565309,
+          "feasible": true,
+          "peak": 512,
+          "persist": 512,
+          "stage": "B1_DEV"
+        },
+        "ctx_nlms_bank": {
+          "arm": "ctx_nlms_bank",
+          "cfg": {
+            "eta": 1.0
+          },
+          "dev_mse": 0.168808,
+          "feasible": true,
+          "peak": 160,
+          "persist": 160,
+          "stage": "B1_DEV"
+        },
+        "ctx_packed_ridge_bank": {
+          "arm": "ctx_packed_ridge_bank",
+          "cfg": {
+            "alpha": 0.01
+          },
+          "dev_mse": 1e-06,
+          "feasible": true,
+          "peak": 1472,
+          "persist": 1472,
+          "stage": "B1_DEV"
+        },
+        "ewc_ogd_shared": {
+          "arm": "ewc_ogd_shared",
+          "cfg": {
+            "eta": 0.5,
+            "mu": 100.0
+          },
+          "dev_mse": 0.26967,
+          "feasible": true,
+          "peak": 256,
+          "persist": 256,
+          "stage": "B1_DEV"
+        },
+        "frozen_zero": {
+          "arm": "frozen_zero",
+          "cfg": {},
+          "dev_mse": 1.093306,
+          "feasible": true,
+          "peak": 32,
+          "persist": 32,
+          "stage": "B1_DEV"
+        },
+        "joint_history_oracle_diag": {
+          "arm": "joint_history_oracle_diag",
+          "cfg": {
+            "alpha": 0.01
+          },
+          "dev_mse": 1e-06,
+          "feasible": true,
+          "peak": 192,
+          "persist": 192,
+          "stage": "B1_DEV"
+        },
+        "replay_ctx_balanced": {
+          "arm": "replay_ctx_balanced",
+          "cfg": {
+            "cap_m": 32,
+            "eta": 0.5
+          },
+          "dev_mse": 0.119262,
+          "feasible": true,
+          "peak": 128,
+          "persist": 128,
+          "stage": "B1_DEV"
+        },
+        "replay_fifo": {
+          "arm": "replay_fifo",
+          "cfg": {
+            "cap_m": 8,
+            "eta": 0.5
+          },
+          "dev_mse": 2.172178,
+          "feasible": true,
+          "peak": 128,
+          "persist": 128,
+          "stage": "B1_DEV"
+        },
+        "replay_reservoir": {
+          "arm": "replay_reservoir",
+          "cfg": {
+            "cap_m": 32,
+            "eta": 0.5
+          },
+          "dev_mse": 1.489725,
+          "feasible": true,
+          "peak": 128,
+          "persist": 128,
+          "stage": "B1_DEV"
+        },
+        "shared_nlms": {
+          "arm": "shared_nlms",
+          "cfg": {
+            "eta": 0.1
+          },
+          "dev_mse": 1.214665,
+          "feasible": true,
+          "peak": 128,
+          "persist": 128,
+          "stage": "B1_DEV"
+        },
+        "snapshot_w_store": {
+          "arm": "snapshot_w_store",
+          "cfg": {
+            "eta": 1.0
+          },
+          "dev_mse": 0.168808,
+          "feasible": true,
+          "peak": 224,
+          "persist": 224,
+          "stage": "B1_DEV"
+        }
+      },
+      "b2": {
+        "relu": {
+          "dev_mse_age0_100": 0.466736,
+          "lr": 0.1,
+          "opt": "sgd",
+          "stage": "B2_DEV_relu",
+          "wd": 0.0001
+        },
+        "tanh": {
+          "dev_mse_age0_100": 0.215194,
+          "lr": 0.1,
+          "opt": "sgd",
+          "stage": "B2_DEV_tanh",
+          "wd": 0.0001
+        }
+      }
+    },
+    "stage_c": {
+      "block_selective_forget": {
+        "arm": "block_selective_forget",
+        "cfg": {
+          "lambda": 0.95
+        },
+        "dev_mse": 0.159106,
+        "stage": "StageC_DEV"
+      },
+      "uniform_forget": {
+        "arm": "uniform_forget",
+        "cfg": {
+          "lambda": 0.99
+        },
+        "dev_mse": 0.148048,
+        "stage": "StageC_DEV"
+      }
+    },
+    "stage_d": {
+      "alpha": 0.1,
+      "d1_policy": "dmin_greedy",
+      "huber_delta": 0.5
+    },
+    "stage_e": {
+      "continuity_capsule": {
+        "arm": "continuity_capsule",
+        "cfg": {
+          "alpha": 0.01
+        },
+        "joint_success": 1.0,
+        "mean_all_mse": 1e-06,
+        "peak_bytes": 5748,
+        "persist_bytes": 3700,
+        "stage": "StageE_DEV"
+      },
+      "ctx_map_nlms_bank": {
+        "arm": "ctx_map_nlms_bank",
+        "cfg": {
+          "eta": 1.0
+        },
+        "joint_success": 0.0,
+        "mean_all_mse": 0.141513,
+        "peak_bytes": 640,
+        "persist_bytes": 640,
+        "stage": "StageE_DEV"
+      },
+      "ctx_packed_ridge_fp32": {
+        "arm": "ctx_packed_ridge_fp32",
+        "cfg": {
+          "alpha": 0.01
+        },
+        "joint_success": 1.0,
+        "mean_all_mse": 1e-06,
+        "peak_bytes": 5748,
+        "persist_bytes": 3700,
+        "stage": "StageE_DEV"
+      },
+      "ctx_packed_ridge_fp64": {
+        "arm": "ctx_packed_ridge_fp64",
+        "cfg": {
+          "alpha": 0.01
+        },
+        "joint_success": 0.0,
+        "mean_all_mse": 0.6,
+        "peak_bytes": 7024,
+        "persist_bytes": 2928,
+        "stage": "StageE_DEV"
+      },
+      "frozen": {
+        "arm": "frozen",
+        "cfg": {},
+        "joint_success": 0.0,
+        "mean_all_mse": 1.0,
+        "peak_bytes": 160,
+        "persist_bytes": 160,
+        "stage": "StageE_DEV"
+      },
+      "joint_full_history_diag": {
+        "arm": "joint_full_history_diag",
+        "cfg": {
+          "alpha": 0.01
+        },
+        "joint_success": 1.0,
+        "mean_all_mse": 1e-06,
+        "peak_bytes": 5748,
+        "persist_bytes": 3700,
+        "stage": "StageE_DEV"
+      },
+      "replay_bank": {
+        "arm": "replay_bank",
+        "cfg": {
+          "eta": 1.0,
+          "replay_cap": 8
+        },
+        "joint_success": 0.75,
+        "mean_all_mse": 0.032759,
+        "peak_bytes": 3680,
+        "persist_bytes": 3680,
+        "stage": "StageE_DEV"
+      },
+      "shared_nlms": {
+        "arm": "shared_nlms",
+        "cfg": {
+          "eta": 0.1
+        },
+        "joint_success": 0.0,
+        "mean_all_mse": 0.856773,
+        "peak_bytes": 256,
+        "persist_bytes": 256,
+        "stage": "StageE_DEV"
+      },
+      "stats_plus_receipts": {
+        "arm": "stats_plus_receipts",
+        "cfg": {
+          "alpha": 0.01
+        },
+        "joint_success": 0.0,
+        "mean_all_mse": 0.8,
+        "peak_bytes": 5348,
+        "persist_bytes": 4008,
+        "stage": "StageE_DEV"
+      }
+    }
+  },
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 5.733,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 33.14,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 29.66
+  },
+  "eval_families": [
+    {
+      "episodes": 24,
+      "family": "F1",
+      "seed": 37101
+    },
+    {
+      "episodes": 24,
+      "family": "F2",
+      "seed": 38202
+    },
+    {
+      "episodes": 24,
+      "family": "F3",
+      "seed": 39303
+    },
+    {
+      "episodes": 24,
+      "family": "F4",
+      "seed": 40404
+    },
+    {
+      "episodes": 24,
+      "family": "F5",
+      "seed": 41505
+    }
+  ],
+  "freeze_status": "UNEXPOSED_PRE_EVAL",
+  "frozen_at_utc": "2026-12-03T06:42:52Z",
+  "frozen_source_sha256": {
+    "build_sbp13_deliverables.py": "ce4ad20385abe894d7bc614775f04345afc915c780ecd226550d260f41eec905",
+    "calibrate_and_freeze.py": "8516c2fee3ee2d167f8de69353000092c91efa6738a8fb9880512e7960f1e438",
+    "sbp13_common.py": "438d1707cf913a19bae7fef0f6ad5741c51f86974f940a61e5618aa2b2064597",
+    "stage0_sbp13.py": "41d07997ffb613d642ddafebe2b8a54863f7984d39a6520d649c0c8b5cb55753",
+    "stage_a_adaptive_potential.py": "2b913f232e504e605165a8761937819c9900390e1896c46ed79af70ed7b490fe",
+    "stage_b_survival_and_age.py": "a8c527c9fdffd90be0a9651f8e9805a646ed34abb2b627e655af64c186c34614",
+    "stage_c_geometry_continuity.py": "d874d8943472ac634440593f7c36323685f793265c92ab12c44418bc7a278e4d",
+    "stage_d_evidence_authority.py": "31b6eb1531cf27b84115880e3ba691258bedd0a1e0e139dbd997d1caeec09d80",
+    "stage_e_continuity_vault.py": "f5113cc9962a52f2b29c0107366e0680c96608a1c5bec3ba89345b1173f438d9"
+  },
+  "qualification": "HOLD",
+  "resource_envelopes": {
+    "neural_probe": {
+      "peak_bytes": 32768,
+      "persist_bytes": 16384
+    },
+    "primary_vault": {
+      "peak_bytes": 8192,
+      "persist_bytes": 4096
+    },
+    "stress_vault": {
+      "peak_bytes": 4096,
+      "persist_bytes": 2048
+    },
+    "tiers": [
+      {
+        "peak_bytes": 4096,
+        "persist_bytes": 2048,
+        "tier": "T2K"
+      },
+      {
+        "peak_bytes": 8192,
+        "persist_bytes": 4096,
+        "tier": "T4K"
+      },
+      {
+        "peak_bytes": 16384,
+        "persist_bytes": 8192,
+        "tier": "T8K"
+      },
+      {
+        "peak_bytes": 32768,
+        "persist_bytes": 16384,
+        "tier": "T16K"
+      },
+      {
+        "peak_bytes": 65536,
+        "persist_bytes": 32768,
+        "tier": "T32K"
+      }
+    ]
+  },
+  "statistical_contract": {
+    "df": 4,
+    "equal_family_weights": true,
+    "paired_unit": "family",
+    "t_one_sided_95": 2.131847,
+    "t_two_sided_95": 2.776445
+  },
+  "tolerances": {
+    "exact_f64": 1e-10,
+    "fp32_response": 1e-05,
+    "gate_e_coverage_min": 0.95,
+    "gate_e_overall_min": 0.9,
+    "gate_e_per_family_min": 0.8,
+    "gate_f_gain_min": 0.05,
+    "old_degradation_max": 0.02,
+    "prior_mse_max": 0.1
+  }
+}

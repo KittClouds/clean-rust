@@ -1,0 +1,43 @@
+{
+  "contract": "FB-G0 inherited condition characterization",
+  "test": "phoenix-turboquant-owned :: tests/inherited_allocations.rs :: warmed_search_path_has_zero_heap_allocations",
+  "source_file": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned/tests/inherited_allocations.rs",
+  "binaries": {
+    "debug": "D:/memory-ascent-ii-02d-target/debug/deps/inherited_allocations-2b94a3812dfd2d21.exe",
+    "release": "D:/memory-ascent-ii-02d-target/release/deps/inherited_allocations-800349d415b030c9.exe"
+  },
+  "observations": [
+    {
+      "run": "D0 baseline: whole-workspace debug run with --no-fail-fast",
+      "result": "FAILED",
+      "exit": "0xc00000fd STATUS_STACK_OVERFLOW (process exit 101 for the cargo run)",
+      "log": "receipts/d0-inheritance/baseline-workspace-debug-no-fail-fast.log"
+    },
+    {
+      "run": "owned crate suite, debug, --locked, --no-fail-fast, 2026-12-06",
+      "result": "PASSED",
+      "tests": {"unit": 8, "inherited_allocations": 1, "inherited_contracts": 11, "owned_activation": 1},
+      "exit": 0,
+      "log": "receipts/build-logs/owned-suite-debug-recheck-02.log"
+    },
+    {
+      "run": "same debug binary, default worker stack, 20 repeats, PowerShell Start-Process",
+      "passed": 13,
+      "failed": 7,
+      "failure_exit_codes": "-1073741571 (0xC00000FD STATUS_STACK_OVERFLOW)"
+    },
+    {
+      "run": "same debug binary, RUST_MIN_STACK=16777216, 20 repeats",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "run": "release binary, default worker stack, 20 repeats",
+      "passed": 20,
+      "failed": 0
+    }
+  ],
+  "excluded_observations": "Repeats launched through the Git Bash loop returned exit 127 (launcher not found) and are not evidence about the test; they were discarded and repeated through PowerShell.",
+  "interpretation": "The test runs its search on a rayon pool of four worker threads that use the default thread stack. In an unoptimized build the search path intermittently exhausts that stack. Raising the worker stack to 16 MiB removed every failure in 20 repeats. The organ does not use rayon and its own debug suite passes. The root cause is inferred from the stack-size correlation, not from a captured stack trace.",
+  "disposition": "Inherited, debug-only and intermittent. The upstream gate is release, which passes 20 of 20. The inherited test is left unmodified so its original failure stays in the evidence. Owner decision: whether to pin the worker stack in the engine's test."
+}

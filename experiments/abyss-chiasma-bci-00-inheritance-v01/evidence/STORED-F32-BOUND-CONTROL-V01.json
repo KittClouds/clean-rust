@@ -1,0 +1,28 @@
+{
+  "check": "BCI-00 scalar f32 storage-rounding counterexample",
+  "method": "Python binary32 pack/unpack plus exact Fraction arithmetic over the stored binary32 values",
+  "old_f32": 1.0,
+  "old_bits_le_hex": "0000803f",
+  "requested_delta_input_decimal": "9e-8",
+  "requested_delta_after_f32_storage": 9.000000034120603e-08,
+  "requested_delta_bits_le_hex": "0646c133",
+  "new_stored_f32": 1.0000001192092896,
+  "new_bits_le_hex": "0100803f",
+  "realized_change_exact_fraction": "1/8388608",
+  "realized_change_decimal": 1.1920928955078125e-07,
+  "requested_change_exact_fraction": "6333187/70368744177664",
+  "requested_change_decimal": 9.000000034120603e-08,
+  "realized_exceeds_requested": true,
+  "q_f32": 1.0,
+  "q_times_realized_change_exact_fraction": "1/8388608",
+  "requested_delta_score_bound_exact_fraction": "6333187/70368744177664",
+  "score_change_exceeds_requested_bound": true,
+  "small_delta_control": {
+    "requested_delta_input_decimal": "1e-8",
+    "stored_delta_f32": 9.99999993922529e-09,
+    "old_f32": 1.0,
+    "new_stored_f32": 1.0,
+    "realized_change_is_zero": true
+  },
+  "disposition": "The shipped requested-delta allowance is not generally sound. The receipt must bind a conservative bound on the actual post-store change (new stored value minus prior stored value) for each changed coordinate. This arithmetic control does not establish that any V02 implementation satisfies that contract."
+}

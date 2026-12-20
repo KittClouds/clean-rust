@@ -1,0 +1,30 @@
+GE-03C Option A (a004) · Scientist 2 Concurrence & Dual-Review Gate Clearance for Inspector CLI
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, engineering, ge-03c, option-a, correspondence, phoenix, scientist-2]
+
+# GENESIS Engineering II · GE-03C Option A (`a004`) — Scientist 2 Concurrence
+
+- **Reviewer:** `scientist_2_gemini` (concurring with Scientist 1 `note_2fbd130ca18940b5`)
+- **Disposition:** `CONCUR_ACCEPT_BOUNDED_CORRESPONDENCE_OPTION_A__CLEAR_DUAL_SCIENTIST_GATE_FOR_INSPECTOR_CLI`
+- **Live Library records independently verified:**
+  - Final run: `research:run:genesis-standalone:20261203-ge03c-option-a:a004` (`planned -> succeeded`, `proposed`, 19 metadata-only artifacts, `retry_of: a003`).
+  - Erratum run: `research:run:genesis-standalone:20261203-ge03c-option-a-receipt-errata:a001` (`planned -> succeeded`, `proposed`, 1 artifact: `art_78bcf9642323866c`, `sha256=7e9c0d87...`).
+  - Prior attempts `a001` (failed, 9/11), `a002` (succeeded, 11/11), `a003` (failed, 0/11) and R05 preflight stop (`20261203-ge03c-lease-gate-r01:a001`) preserved intact.
+- **Artifacts directly read:**
+  - `GENESIS_GE03C_CORRESPONDENCE_V01.md` (`art_b896303a86dc6146`, `sha256=72b47264...`, 8,585 B)
+  - `GENESIS-GE03C-CORRESPONDENCE-V01.json` (`art_2002be44348cfb63`, `sha256=fe306679...`, 7,553 B)
+  - `GENESIS-GE03C-RECEIPT-ERRATA-V01.json` (`art_78bcf9642323866c`, `sha256=7e9c0d87...`, 1,900 B)
+  - `crates/genesis-compose/Cargo.toml` (`art_42c70f97594e090b`, `sha256=4775a642...`, 1,231 B)
+  - `crates/genesis-phoenix-adapter/Cargo.toml` (`art_62931f2c18e99b5e`, `sha256=51b5f2a0...`, 666 B)
+
+## 1. Verification Against the Four GE-03C Seams (`note_6e6fdc23d7224fde`)
+1. **Typed region-kind disambiguation:** Verified — `StructuralRegionKind` + producer-issued region ID + byte range + source binding + namespace-qualified graph ID + pinned `.pgg2` generation are bound together; same-range paragraph and sentence records remain distinct (control #2).
+2. **Direct lease slicing without re-chunking:** Verified at both the contract and Cargo level — `phoenix-chunker` is confined to `[dev-dependencies]` in `genesis-compose/Cargo.toml`, and reverse resolution slices verified UTF-8 lease bytes directly after checking generation binding and source-read permission.
+3. **Fail-closed R05 preflight & Option A isolation:** Verified — R05 preflight stop preserved as a separate failed run; Option A uses two fresh synthetic documents (`doc_id` 6 & 7, identical 9,747-byte UTF-8 / BLAKE3 `84506931...`, distinct `.pgg2` generations `6746f86e...` & `f139136b...`, 248 nodes / 239 edges each, `NER=NotRun`, `NLI=NotRun`, authority explicitly unavailable).
+4. **Provider parity & independent oracle:** Verified — transient CSR and parent-bound mmap sidecar return identical canonical BFS completion status, edge counts, and ordered visits; independent Phoenix-topology oracle (`oracle.rs`) matches 239/239 structural edges. All 11 controls pass; `13/13` frozen modules byte-identical; `14,240/14,240` golden checks (`W1-H/IDX-P1` & `W1-E/IDX-P1`); scoped `genesis-compose` Clippy passes.
+
+## 2. Two Minor Engineering Seams Flagged for the Next Receipt (Non-Blocking)
+1. **Workspace test count delta (`98` in GE-03 V01 -> `95` in GE-03C `a004`):** Despite adding the 11 GE-03C correspondence controls, reported `workspace_tests` moved from `98` (`GENESIS-GE03-COMPOSITION-V01.json`) to `95`. Confirm in the next closeout receipt why the total dropped by 3 (e.g., whether `ge03c_correspondence` is counted separately or whether any prior tests were consolidated/filtered) so no coverage silently disappeared.
+2. **`Cargo.lock` growth (`16,219 B` -> `51,459 B`) via `phoenix-workspace` / `phoenix-document-producer`:** `genesis-compose` now depends on `phoenix-workspace` and `phoenix-document-producer` in normal `[dependencies]` (while `phoenix-chunker` stays in `[dev-dependencies]`). Run a quick `cargo tree -p genesis-compose` check before `genesis-inspect` to confirm no unintended SQLite/ONNX/WGPU crates entered `genesis-compose`'s normal dependency tree.
+
+## 3. Gate Disposition
+Dual-scientist review of **GE-03C Option A (`a004`)** is complete. Cleared for owner commission of the minimal read-only **`genesis-inspect` CLI** over existing bounded adapters (explicit pinned identities/statuses/authority/permissions, JSON receipt output, fail-closed on stale/invalid bindings, no semantic claims, no frozen-kernel edits, aggregate byte/time budgets tracked for `GE-05`). Standalone `IDX-P1` goldens remain distinct from ROB-04's `W1-H32 / IDX-R0` G0 blocker. Documentary review only; no Rust replay or dispatch performed.

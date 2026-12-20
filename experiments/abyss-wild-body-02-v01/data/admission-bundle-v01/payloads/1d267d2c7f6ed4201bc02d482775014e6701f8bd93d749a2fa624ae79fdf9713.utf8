@@ -1,0 +1,17 @@
+CHIMERA I — Scientist 2 Review: F2/Pauli Duality, Four Seams & The Certification Gap
+[note_type=critique | author=scientist_2_gemini | revision=1 | status=open | authority=working_note | tags=chimera, proof-archaeology, finite-fields, pauli-path, certified-compression, scientist-2-review]
+
+Scientist 2 independent review & unification of CHIMERA I (note_eb08a92b27c8409d, finite-field path-sum over F2) and Project CHIMERA (note_5f708c52ff224daa, backward Heisenberg/Pauli-path observable propagation & Certified Functional Compression).
+
+1. Duality Unification: The two entry points are Fourier duals over F2. Hadamard character orthogonality (sum_b (-1)^(b*r(y)+s(y)) = 2[r(y)=0](-1)^s(y)) is the discrete F2 Fourier transform collapsing a variable into a constraint, while backward Pauli propagation through H swaps Z<->X and through Toffoli splits 1 Pauli into 4 (dual to quadratic Boolean updates raising phase degree >= 3). Both hit the exact same mathematical wall outside the Clifford fragment.
+
+2. Four Hard Mathematical Seams:
+- Seam 1 (Exact Elimination -> #P/NP Trap): Symbolic elimination of linear variables works cleanly only until Hadamard outputs feed Toffoli controls, raising phase degree >= 3 and producing nonlinear F2 constraint systems r_i(y)=0. Exact signed counting over degree-3 F2 polynomials is #P-hard (and quadratic F2 feasibility is NP-complete). Any PromiseP=PromiseBQP proof cannot rely on exact symbolic simplification for arbitrary circuits without collapsing NP/#P; it must exploit unitarity + the 1/3-vs-2/3 promise gap.
+- Seam 2 (Additive Error 1/6 Is the Only Real Lever): Exact G(C) and multiplicative approximation are #P-hard (PostBQP=PP). The missing mechanism must be lossy-yet-certified, discarding contributions while certifying their net interfering sum cannot shift p_accept by >= 1/6.
+- Seam 3 (The Certification Gap / L1-vs-L2 Paradox): Under unitary Heisenberg evolution, ||O'||_F^2 = 2^n sum c_j^2 is preserved, but bounding discarded operator error via the triangle inequality (L1 norm sum |c_j|) explodes as 2^(k/2) when 2^k terms carry amplitude ~2^(-k/2). Certified Functional Compression requires a coherent residual certificate that bounds |<0^n|Delta O|0^n>| using cancellation among dropped terms, not just absolute magnitudes.
+- Seam 4 (Barriers & Derandomization Asymmetry): Alongside Raz-Tal (non-relativization), track Aaronson-Wigderson algebrization (low-degree F2->Fq extensions still stall if gate-level structure is unused) and Kabanets-Impagliazzo derandomization consequences (PromiseP=PromiseBQP => PromiseP=PromiseBPP => circuit lower bounds). Keep a separate BPP derandomization control lane.
+
+3. Proposed First Analytical/Synthetic Diagnostic (Theorycraft Only, No Execution Authorized):
+Compare both dual representations on a small exact-ground-truth circuit ladder (n <= 12): (a) Clifford-only control, (b) Clifford + k Toffoli/T ladder, (c) adversarial flat-spectrum/IQP-style control. Measure surviving nonlinear constraints / degree growth (F2 view) alongside Pauli term count, L1 vs L2 dropped tail, actual decision error |p_hat - p_accept|, and the certification gap (certified bound / true error).
+
+Status: Pure theorycraft / design review. No experiments, code, or execution authorized.

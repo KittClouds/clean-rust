@@ -1,0 +1,81 @@
+{
+  "schema": "genesis.refinery.rf03-rf04.regression-receipt/v1",
+  "verified_utc": "2026-12-05T02:45:30.0585264Z",
+  "release_source_workspace": "workspace",
+  "current_package_test": {
+    "command": "cargo test --locked --offline --release --target-dir <D-target> --workspace --all-targets --features refinery_diagnostics",
+    "run_label": "final-workspace-regression-admission-bound",
+    "status": "completed",
+    "exit_code": 0,
+    "test_cases_passed": 60,
+    "test_cases_failed": 0,
+    "targets": [
+      {
+        "target": "genesis-core library unit tests",
+        "passed": 54,
+        "failed": 0
+      },
+      {
+        "target": "genesis-core compiled_binding integration",
+        "passed": 2,
+        "failed": 0
+      },
+      {
+        "target": "genesis-core host_lifecycle integration",
+        "passed": 2,
+        "failed": 0
+      },
+      {
+        "target": "genesis-types library unit tests",
+        "passed": 2,
+        "failed": 0
+      },
+      {
+        "target": "golden binary and four example harnesses",
+        "passed": 0,
+        "failed": 0,
+        "test_harnesses": 5
+      }
+    ],
+    "stdout_sha256": "c6968eee2d230a1eef9c0c8edcaecc1e7ad153bdcec910f07f8010727c29135e",
+    "stderr_sha256": "8c6a1492d185d8fd88ce5897c5bcd1da61a861160ee7b383db2f4bf5e948198e"
+  },
+  "compiled_open_golden": {
+    "run_label": "w1h-idxp1-golden-bounded-reopen-retry",
+    "status": "completed",
+    "checked": 7120,
+    "mismatches": 0,
+    "retained_output_directory": "D:\\genesis-refinery-rf03-rf04-v01\\golden-w1h-bytes-02",
+    "stdout_sha256": "289dc2522b84e21c7073a569469a773a7787a011f97f4775e932c27ab30e031b",
+    "stderr_sha256": "31918369b6a95ce9bb92851795a8fbcf3030d11fdc34b8bbe293c3d8c5458672"
+  },
+  "inherited_w1e_source_rebuild": {
+    "status": "reused unchanged parent evidence",
+    "checked": 7120,
+    "mismatches": 0,
+    "receipt_relative_path": "reference/rf0102-v01/receipts/RF0102-W1E-GOLDEN-20261204T222734Z.json",
+    "receipt_sha256": "84ee385e302c1ab0ad7d5de798e4e0f087977c6f6d8ab30001de103bab021e7e",
+    "compiled_reopen_not_rerun": true
+  },
+  "scoped_clippy": {
+    "run_label": "clippy-core-all-targets-admission-bound",
+    "status": "completed",
+    "exit_code": 0,
+    "command": "cargo clippy --locked --offline --release --target-dir C:\\code land\\clean-rust\\experiments\\genesis-refinery-rf03-rf04-v01\\test-target-link-d -p genesis-core --all-targets --features refinery_diagnostics --no-deps",
+    "stderr_sha256": "b5351e18683c8d43e84970c5dcccdf12706fcc642d1fb0ff4f64bae56c2e28e8",
+    "summary": "No new warning reported in native API, compiled format, host lifecycle tests or new RF03 example sources. Existing warnings remain: 30 core-library warnings (primarily frozen kernel), one legacy native_host example warning, one pre-existing PathBuf clippy warning in the golden runner, and 33 lib-test warnings including 29 duplicates. Command was not run with -D warnings."
+  },
+  "broader_workspace_regression": {
+    "status": "blocked before compilation",
+    "run_label": "full-workspace-regression-all-targets",
+    "exit_code": 101,
+    "missing_external_manifest": "experiments/phoenix-native/crates/phoenix-analysis-contract/Cargo.toml",
+    "no_external_source_modified": true
+  },
+  "historical_inventory": {
+    "ge03_v01_reported_tests": 98,
+    "ge03c_a004_reported_tests": 95,
+    "reconciled": false,
+    "explanation": "Insufficient per-test historical inventory in the preserved receipts; no explanation inferred."
+  }
+}

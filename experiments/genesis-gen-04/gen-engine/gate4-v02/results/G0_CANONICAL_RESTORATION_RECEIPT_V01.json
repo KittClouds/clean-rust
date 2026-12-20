@@ -1,0 +1,49 @@
+{
+  "schema": "genesis.g0_isolation.canonical_restoration/v1",
+  "restored_utc": "2026-11-30T19:21:40Z",
+  "note": "direct_runtime.rs and pipeline.rs were restored by an earlier script that stopped at the third file, before this receipt was written; their post-G0 values are recorded per file. acq_v01.rs was restored in this step. The before-hash at this step is what the file contained when this step ran.",
+  "purpose": "Canonical engine returned to its verified registered bytes. The G0 accessor, Tier-2 arms and G0 bins are preserved in gen-engine-g0-instr and in the dated preserved-state copy. No registered artifact was overwritten.",
+  "restored_files": [
+    {
+      "file": "src/direct_runtime.rs",
+      "restored_sha256": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+      "source": "gate4-v02/results/g0_pre_change_src/direct_runtime.rs",
+      "basis": "GEN-V3 entropy flight 04 registration (51138eb2)",
+      "post_g0_sha256_before_isolation": "e5a3a979733a6585ffa62ff6caa75c26a7831bfa459929246ca8db784353f926",
+      "restored_in_partial_run": true,
+      "before_sha256_at_this_step": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597"
+    },
+    {
+      "file": "src/pipeline.rs",
+      "restored_sha256": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+      "source": "gate4-v02/results/g0_pre_change_src/pipeline.rs",
+      "basis": "GEN-V3 entropy flight 04 registration (0e5ffdeb)",
+      "post_g0_sha256_before_isolation": "f33f947cdebeadc78ce2cd7262cf27ffa7a1ece9f02d6a01798650e28eeb8ae5",
+      "restored_in_partial_run": true,
+      "before_sha256_at_this_step": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a"
+    },
+    {
+      "file": "src/acq_v01.rs",
+      "restored_sha256": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+      "source": "gate4-v02/results/g0_pre_change_src/acq_v01_pre_tier2_reconstructed.rs",
+      "basis": "GEN-ACQ v02 registration (1d5430ca); unchanged in V3 math index",
+      "post_g0_sha256_before_isolation": "dc07cf9353a88c07db1de57eff566eb8341bb0de506761ea89fd2b023df8a513",
+      "restored_in_partial_run": false,
+      "before_sha256_at_this_step": "dc07cf9353a88c07db1de57eff566eb8341bb0de506761ea89fd2b023df8a513"
+    }
+  ],
+  "removed_from_canonical": [
+    {
+      "file": "src/bin/g0_t2_arm_config_diff.rs",
+      "sha256": "1baeb69184eb05e8a98d3d0fa2e1e0de5dd34742a0f3098107cbc199329a2d79",
+      "preserved_copy": "gate4-v02/results/g0_isolation/preserved_post_g0_state/g0_t2_arm_config_diff.rs",
+      "instrumented_copy": "gen-engine-g0-instr/src/bin/g0_t2_arm_config_diff.rs"
+    },
+    {
+      "file": "src/bin/gate4_v02_admission_diag.rs",
+      "sha256": "53d86bc442be15e615f901e228be0ce755625e45a28680a1589e19c21b4538f9",
+      "preserved_copy": "gate4-v02/results/g0_isolation/preserved_post_g0_state/gate4_v02_admission_diag.rs",
+      "instrumented_copy": "gen-engine-g0-instr/src/bin/gate4_v02_admission_diag.rs"
+    }
+  ]
+}

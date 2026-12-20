@@ -1,0 +1,212 @@
+{
+  "contract": "dv-bankv2.source-roster-and-lanes/v1",
+  "generated_at_utc": "2026-12-06T12:06:00Z",
+  "scope": "DV-BANKV2-00 revised LA-02 feasibility roster, lane assignments, quarantine registry, and future cross-doc bank",
+  "priority_roster": [
+    {
+      "priority": 1,
+      "source_key": "frame_curated_21981061",
+      "name": "FRAME (Curated Text + Annotations)",
+      "primary_responsibility": "Dense typed, nominal, metadata, content, and coreference observations",
+      "url": "https://zenodo.org/records/21981061",
+      "excluded_distribution": "https://zenodo.org/records/18724632 (restricted raw dataset; do not access)",
+      "license": "CC-BY-4.0 (with third-party source rights reservations per description)",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-T", "LA2-I", "LA2-J", "LA2-R"],
+      "caveats": [
+        "Exclude images; acquire only curated ~4 MB UIMA XMI/CAS text+annotations.",
+        "Convert UTF-16 UIMA/XMI offsets to exact UTF-8 byte coordinates (handle surrogate pairs).",
+        "Separate art-historical nominal concepts from DV named-entity ontology.",
+        "Verify human-translated German->English stratum, artwork/source-root duplication, and per-text third-party rights."
+      ],
+      "acquisition_status": "PENDING_MANUAL_DROP_ZENODO_BOT_GATE_OR_TIMEOUT"
+    },
+    {
+      "priority": 2,
+      "source_key": "re_docred",
+      "name": "Re-DocRED (Human train_revised + dev_revised)",
+      "primary_responsibility": "Document-level Wikipedia entity, coreference, and Wikidata relation supervision",
+      "url": "https://huggingface.co/datasets/tonytan48/Re-DocRED",
+      "license": "MIT (annotations) + CC-BY-SA-3.0/4.0 (Wikipedia)",
+      "authority_tier": "H2",
+      "target_lanes": ["LA2-T", "LA2-I", "LA2-J", "LA2-R"],
+      "caveats": [
+        "Strictly exclude test_revised.json and DocRED test/train_distant.",
+        "PARTIALLY_ANNOTATED salience-bounded: absent annotations are never negatives.",
+        "Cross-Atlas Firewall against 175,791 LA-00 docs and GUM wiki_map.tab.",
+        "Share exposure roots (root:wikipedia:title:...) with DocRED and Re2-DocRED."
+      ],
+      "acquisition_status": "REUSED_FROM_LA02_RAW"
+    },
+    {
+      "priority": 3,
+      "source_key": "fantasycoref",
+      "name": "FantasyCoref (emorynlp/FantasyCoref)",
+      "primary_responsibility": "Literary coreference identity & omniscient-writer vs causal observability",
+      "url": "https://github.com/emorynlp/FantasyCoref",
+      "license": "Academic research / Project Gutenberg public-domain underlying texts (#5314, #20916, #11); CorefUD 1.4 packages CC-BY-SA",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-I"],
+      "caveats": [
+        "Exclude GFT_split1/test, GFT_split2/test, AFT_split3/test, AFT_original/test.",
+        "Admit GFT_split1 train (171 stories) + dev (10 stories) ONLY as identity-supervision candidate (not exhaustive NER).",
+        "Distinguish I_gold(x_i, x_j) (OMNISCIENT_WRITER_GOLD) from I_observable,t(x_i, x_j) (CAUSAL_OBSERVABLE_AT_T).",
+        "Deduplicate work roots against LitBank and GUM fiction."
+      ],
+      "acquisition_status": "READY_TO_ACQUIRE"
+    },
+    {
+      "priority": 4,
+      "source_key": "gum_v12_2_0_reg",
+      "name": "GUM V12.2.0 (DA-REG Historical Extension)",
+      "primary_responsibility": "Grounded historical regression",
+      "license": "Per-doc (CC-BY-4.0 / CC-BY-SA / CC-BY-NC preserved from LA-01R)",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-H"],
+      "caveats": ["All 226/227 docs permanently EXPOSED; DA-REG only, zero fresh eligibility."],
+      "acquisition_status": "REUSED_FROM_LA02_DA_REG"
+    },
+    {
+      "priority": 5,
+      "source_key": "litbank_v1_reg",
+      "name": "LitBank v1 (DA-REG Historical Extension)",
+      "primary_responsibility": "Long-range literary historical regression",
+      "license": "CC-BY-4.0",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-H"],
+      "caveats": ["All 100 docs permanently EXPOSED; DA-REG only, zero fresh eligibility."],
+      "acquisition_status": "REUSED_FROM_LA02_DA_REG"
+    },
+    {
+      "priority": 6,
+      "source_key": "uner_corefud_intersection",
+      "name": "UNER v2 / CorefUD 1.4 Intersection Audit",
+      "primary_responsibility": "Potential jointly annotated Universal Dependencies material",
+      "license": "CC-BY-SA-4.0 (UNER_English-EWT); per-corpus CorefUD 1.4",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-J", "LA2-X"],
+      "caveats": [
+        "Never assume alignment solely from shared UD provenance; require exact text, root, revision, and token-coordinate match.",
+        "English UNER (EWT, PUD) vs CorefUD 1.4 English (GUM, LitBank, FantasyCoref, ParCorFull) intersection audited explicitly."
+      ],
+      "acquisition_status": "METADATA_AUDIT_ONLY"
+    },
+    {
+      "priority": 7,
+      "source_key": "scier",
+      "name": "SciER (ACL 2024)",
+      "primary_responsibility": "Technical discourse & specialized Dataset/Method/Task relations",
+      "url": "https://github.com/edzq/SciER",
+      "license": "GPL-3.0 (repo); underlying ACL/arXiv scientific publications require separate text clearance",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-R", "LA2-X"],
+      "caveats": [
+        "Strictly exclude SciER test.jsonl and test_ood.jsonl.",
+        "Specialized ontology (Dataset, Method, Task) kept separate from DV 4 named types.",
+        "Do not assume general coreference supervision; primary value is GENESIS technical discourse."
+      ],
+      "acquisition_status": "READY_TO_ACQUIRE_NON_TEST"
+    },
+    {
+      "priority": 8,
+      "source_key": "novelcr",
+      "name": "NovelCR (ACL 2025)",
+      "primary_responsibility": "Conditional restricted long-span identity research",
+      "url": "https://aclanthology.org/2025.findings-acl.268/",
+      "license": "CC-BY-NC + unverified Wuxiaworld translated novel rights",
+      "authority_tier": "M1_LLM_ASSISTED",
+      "target_lanes": ["LA2-X"],
+      "caveats": [
+        "Person-only coreference; singletons removed; Stanford NER + ChatGPT candidate extraction + human verification.",
+        "Excluded from primary permissive/no-teacher lanes without owner & authority resolution.",
+        "Partition strictly by original novel + translation (work_group_id), never by chapter."
+      ],
+      "acquisition_status": "QUARANTINED_NO_BULK_DOWNLOAD"
+    },
+    {
+      "priority": 9,
+      "source_key": "dwie",
+      "name": "DWIE",
+      "primary_responsibility": "Conditional document-level joint supervision",
+      "license": "Unresolved Deutsche Welle text rights",
+      "authority_tier": "U1",
+      "target_lanes": ["LA2-X"],
+      "caveats": ["Excluded from primary admission until underlying text rights & access resolve."],
+      "acquisition_status": "QUARANTINED_NO_BULK_DOWNLOAD"
+    },
+    {
+      "priority": 10,
+      "source_key": "wikicoref_preco",
+      "name": "WikiCoref / PreCo",
+      "primary_responsibility": "Supplemental identity supervision",
+      "license": "Per-source",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-X"],
+      "caveats": ["Identity-only until typed coverage and Wikipedia root overlap are independently audited."],
+      "acquisition_status": "DEFERRED_REGISTRY_ONLY"
+    }
+  ],
+  "auxiliary_and_screened_sources": [
+    {
+      "source_key": "craft_v5_train_dev",
+      "name": "CRAFT v5.0.2 (train + dev, 67 articles)",
+      "license": "CC-BY-3.0",
+      "authority_tier": "H1",
+      "target_lanes": ["LA2-I", "LA2-R", "LA2-T"],
+      "note": "Already downloaded in la-02-discourse-v01/sources/raw/craft_v5; test (30 articles) excluded; supplies ORIGINAL_SOURCE_BYTES biomedical OOO entities + IDENTITY + APPOSITION + CONTAINMENT.",
+      "acquisition_status": "REUSED_FROM_LA02_RAW"
+    },
+    {
+      "source_key": "re2_docred_siftinglogic",
+      "name": "Re2-DocRED (EACL 2026 LLM-assisted additions)",
+      "url": "https://github.com/klassessg/re2-docred",
+      "license": "CC-BY-SA-4.0",
+      "authority_tier": "M1_LLM_ASSISTED",
+      "target_lanes": ["LA2-X"],
+      "note": "LLM-assisted SiftingLogic additions kept strictly in LA2-X separate from H2 human Re-DocRED, while sharing identical Wikipedia exposure roots."
+    },
+    {
+      "source_key": "conll_crossner_ner_with_context",
+      "name": "freethenation/conll-crossner-ner-with-context",
+      "url": "https://huggingface.co/datasets/freethenation/conll-crossner-ner-with-context",
+      "authority_tier": "U1",
+      "target_lanes": ["LA2-QX"],
+      "disposition": "PROTECTED_EVALUATION_EXCLUSION",
+      "note": "Targets originate from CoNLL-2003 and CrossNER official test sets with unannotated surrounding context. Zero download; construction method inherited as GENUINE_SOURCE_CONTEXT_RECOVERY_POLICY."
+    },
+    {
+      "source_key": "flan2021_coreference",
+      "name": "kowndinya23/flan2021-coreference",
+      "url": "https://huggingface.co/datasets/kowndinya23/flan2021-coreference",
+      "authority_tier": "U1",
+      "target_lanes": ["LA2-X"],
+      "disposition": "PROVENANCE_INVESTIGATION_REQUIRED",
+      "note": "Lacks dataset card documentation for corpus identity, annotation authority, license, and document geometry. Zero bulk download."
+    },
+    {
+      "source_key": "flan2021_coreference_held_out",
+      "name": "kowndinya23/flan2021-coreference-held-out",
+      "url": "https://huggingface.co/datasets/kowndinya23/flan2021-coreference-held-out",
+      "authority_tier": "U1",
+      "target_lanes": ["LA2-X"],
+      "disposition": "QUARANTINE_PENDING_PARTITION_AND_PROVENANCE_VERIFICATION",
+      "note": "Held-out status and underlying corpus provenance undocumented. Zero bulk download."
+    },
+    {
+      "source_key": "generated_ner_collections",
+      "name": "FiNERweb / NuNER / Pile-NER / Euro-GLiNER-X",
+      "authority_tier": "M1_LLM_ASSISTED",
+      "target_lanes": ["LA2-X"],
+      "disposition": "GENERATED_SUPERVISION_REFERENCE_ONLY",
+      "note": "Excluded from primary LA-02 admission; reserved only for potential future teacher-dependence experiments."
+    },
+    {
+      "source_key": "ucdcr_mcecr",
+      "name": "uCDCR & MCECR (Cross-Document Entity & Event Coreference)",
+      "authority_tier": "H1",
+      "target_lanes": ["FUTURE_CROSS_DOC_BANK"],
+      "disposition": "DEFERRED_TO_FUTURE_CROSS_DOC_BANK",
+      "note": "Belongs to future cross-document / Memory Ascent / GENESIS frontier after Clock 0 (DV-WM-01) completes."
+    }
+  ]
+}

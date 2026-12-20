@@ -1,0 +1,131 @@
+{
+  "schema": "hail_mary.hm00r_v03.consolidated_configuration/1",
+  "campaign": "hail-mary-hm00r-v03-second-ascent",
+  "parent_diagnostic": "hail-mary-hm00-ig01-diagnostic-v01",
+  "disposition": "RESEARCH_COMPLETE_FOR_INITIAL_V03_SELECTION__HEADROOM_FIRST__HOLD",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "execution_authorized": false,
+  "requires_explicit_owner_go_to_execute": true,
+  "baseline_v02_dev_measurements_lid_0_15": {
+    "population": "V02 DEV lid=0..15 (512 objectives: 500 resolvable, 12 obstruction; 256 SYNTHESIZE_RULE)",
+    "genuine_exact_ast_repeats_in_lifetime": "0/256 (0.00%)",
+    "sorted_handle_ast_repeats_in_lifetime": "0/256 (0.00%)",
+    "tractable_subset": "508/512 (num_hypotheses <= 32)",
+    "ho_with_gates_mean_cost_per_lifetime_508": 322.750,
+    "ho_with_gates_mean_cost_per_obj": 10.1654,
+    "h0_noacq_mean_cost_per_lifetime_508": 349.062,
+    "policy_search_headroom_h0_minus_ho": {
+      "units_per_lifetime": 26.312,
+      "percent": 7.54
+    },
+    "h0_vs_h0_noacq_all_512": {
+      "h0_mean_cost": 353.875,
+      "h0_noacq_mean_cost": 353.000,
+      "mean_diff": 0.8750,
+      "wins_losses_of_16": "10 wins / 6 losses",
+      "retrospective_g_oracle": 4.8750,
+      "retrospective_g_oracle_pct": 1.38
+    },
+    "frozen_v02_ckpts_under_isolated_v03_repairs_dev": {
+      "H1_s101": {"orig_cert_pct": 67.97, "repaired_cert_pct": 92.58, "orig_cost": 937.62, "repaired_cost": 676.06},
+      "H1_s202": {"orig_cert_pct": 58.98, "repaired_cert_pct": 87.50, "orig_cost": 929.00, "repaired_cost": 730.62},
+      "H1_s303": {"orig_cert_pct": 100.00, "repaired_cert_pct": 100.00, "orig_cost": 505.44, "repaired_cost": 505.44},
+      "H2_s101": {"orig_cert_pct": 100.00, "repaired_cert_pct": 100.00, "orig_cost": 548.44, "repaired_cost": 548.44},
+      "H2_s202": {"orig_cert_pct": 47.27, "repaired_cert_pct": 58.59, "orig_cost": 926.06, "repaired_cost": 857.88},
+      "H2_s303": {"orig_cert_pct": 50.00, "repaired_cert_pct": 50.00, "orig_cost": 1114.56, "repaired_cost": 1114.56},
+      "H3_s101": {"orig_cert_pct": 4.69, "repaired_cert_pct": 67.58, "c2_zero_plastic_pct": 67.58, "repaired_cost": 1150.81, "c2_cost": 1150.81},
+      "H3_s202": {"orig_cert_pct": 50.00, "repaired_cert_pct": 50.00, "c2_zero_plastic_pct": 50.00, "repaired_cost": 624.19, "c2_cost": 624.19},
+      "H3_s303": {"orig_cert_pct": 100.00, "repaired_cert_pct": 100.00, "c2_zero_plastic_pct": 100.00, "repaired_cost": 607.69, "c2_cost": 607.69}
+    },
+    "model_benchmarks_cpu_1thread": {
+      "CompactScorer_d64": {"params": 12099, "fwd_ms_per_step": 0.250},
+      "H1_GRU_d64": {"params": 37059, "fwd_ms_per_step": 0.344},
+      "H2_PredGRU_d64": {"params": 37319, "fwd_ms_per_step": 0.375},
+      "H3_PlasticCTM_d64_T4": {"params": 33604, "fwd_ms_per_step": 3.750, "v02_s4_train_ms_per_trans": 36.936}
+    }
+  },
+  "selected_controller_policy": {
+    "primary_selected_architecture": {
+      "id": "S_C",
+      "class_name": "CompactCandidateScorer",
+      "d_model": 64,
+      "params": 12099,
+      "rationale": "Smallest architecture matching Markov current-state candidate ranking over AccountableEye + BudgetLedger + PendingDRO features (s_vec[32], e_cands[K,20]); captures 7.54% DEV policy/search headroom + repaired invocation selection at 0.250 ms/step without recurrent or plastic overhead."
+    },
+    "gated_escalations": {
+      "H1_R_GRU_d64": {
+        "params": 37059,
+        "status": "CONDITIONALLY_GATED__NOT_DEFAULT",
+        "unlock_condition": "S3 DEV_V03 audit measures >= +3.0% or >= +10.0 cost units/lifetime of lawful historical memory headroom (V*_Markov - V*_history) that CompactScorer fails to recover."
+      },
+      "H3_R_PlasticCTM_d64_T4": {
+        "params": 33604,
+        "status": "DEFERRED__NOT_AUTHORIZED_FOR_INITIAL_FITS",
+        "unlock_condition": "H1_R vs CompactScorer exposes an explicit within-lifetime plasticity opportunity gap exceeding amortized ~4,060 CPU-s training cost, plus separate confirmation."
+      }
+    },
+    "preserved_historical_challenge": {
+      "v02_direct_control_no_organs": "H4-P / H4-M (has_organs=False, 0.00% / 0.03% in V02) preserved separately as historical negative result; not merged or silently redefined."
+    }
+  },
+  "matched_comparators": [
+    "HO_with_gates (exact per-obj DP reference, num_hypotheses <= 32, using solve_ho_tractable_objective + ae04/cost rational pattern)",
+    "HO_depth2_receding (ae04/runs/run_approximate_planning.py pattern for decision regret checks)",
+    "Constructive_Oracle_S3 (ae04r/constructive.py exact developmental lifetime prerequisite oracle)",
+    "H0_R (repaired deterministic coordinator + contextual acquisition selector + R32/CA comparator)",
+    "H0_R_noacq (deterministic no-acquisition control)",
+    "H0_random (legal random lower-bound control)",
+    "Frozen_V02_Checkpoints_Isolated_Repairs (Stage 1 zero-training eval of a002 H1/H2/H3 seeds 101/202/303)"
+  ],
+  "training_exposure_and_hyperparameters": {
+    "seeds": [101, 202, 303, 404, 505],
+    "n_seeds": 5,
+    "lifetimes_per_fit": 80,
+    "n_updates": 20,
+    "batch_lifetimes": 4,
+    "ppo_epochs": 2,
+    "gamma": 1.0,
+    "clip_eps": 0.2,
+    "optimizer": "Adam",
+    "lr": 0.0003,
+    "grad_clip_norm": 1.0,
+    "cost_lambda": 0.01,
+    "critic_target_scale": 0.1,
+    "critic_loss": "smooth_l1 (Huber, beta=1.0)",
+    "heads_and_diagnostics": ["policy_logits", "v_curr", "v_cont", "grad_norm_ratio_policy_to_value", "regret_vs_ho_and_calibration"],
+    "fast_state_interventions_if_h3_triggered": ["C2a_zero_plastic_weights", "C2b_freeze_plastic_writes", "C2c_full_plastic_influence_delta"]
+  },
+  "resource_envelope": {
+    "hardware_mode": "CPU_ONLY (CUDA_VISIBLE_DEVICES='', OMP_NUM_THREADS=1, MKL_NUM_THREADS=1)",
+    "supervisor": "alpine-ettin-es-00-scale-observatory-v01/es00/{supervisor.py, ledger.py}",
+    "headroom_margin_mib": 1536,
+    "per_cell_mem_cap_mib": 2048,
+    "aggregate_cpu_ceiling_seconds": 20000,
+    "estimated_initial_plan_cpu_seconds": {
+      "s3_preflight_and_headroom_and_stage1_frozen_v02": 600,
+      "stage2_compact_scorer_5_seeds_train_plus_dev_eval": 450,
+      "stage2_conditional_h1_r_5_seeds_if_memory_gate_trips": 1750,
+      "final_eval_v03_and_reporting": 500,
+      "total_initial_without_h3_r_deferral": "1550 to 3300 CPU-s (<= 16.5% of 20,000 ceiling)"
+    },
+    "charged_cost_categories": ["feature_obs", "comp_and_verification", "acq_and_maintenance", "neural_inference", "training_amortized", "restoration_and_gate_fees"]
+  },
+  "integrity_gates_before_eval_v03": [
+    "I1_DONOR_AND_V02_IMMUTABILITY: 30/30 Ettin donor + 6/6 V02 SHA-256 unchanged; zero access to V02 EVAL 0..31 or AE02-CONFIRM",
+    "I2_DRO_AND_BUDGET_FAIL_CLOSED: spent+reserved+available==b0 invariant; clean BUDGET_EXHAUSTED on empty legal masks; CANCEL_PENDING/W09/W08a_b preserved; accepted_invalid_commits==0",
+    "I3_VERIFICATION_INTEGRITY: separate current-answer agreement from exhaustive/symbolic reusable applicability; label partial checks VERIFICATION_PARTIAL_MULTIPOINT; 0% single-world false invoke admissions",
+    "I4_ENVIRONMENT_NON_TRIVIALITY_AND_FREEZE: DEV_V03 genuine recurrence >= 25% + explicit adverse recruitment distractors as designed positive controls; LEGACY_V03 slice retained; generators/splits/thresholds/seeds hashed prior to EVAL_V03",
+    "I5_SUPERVISOR_AND_AMORTIZATION: es00.supervisor child commit/WS/CPU telemetry + full training breakeven reported alongside forced-action rates and cross-seed SD/SE"
+  ],
+  "protected_evaluation_boundaries": {
+    "v02_retired_eval_ids": "SPLIT='EVAL', lid=0..31 (historical diagnostic only, never reused)",
+    "v03_split_rng_domain_prefix": "EDEN_V03",
+    "v03_seed_blocks": {
+      "DEV_V03": "lid=2000..2015 (open for headroom, S3, calibration, and model selection)",
+      "SELECT_V03": "lid=3000..3015 (model selection / early stopping only)",
+      "EVAL_V03": "lid=4000..4031 (SEALED until explicit Owner Execution GO + S3 Gate PASS + pre-eval freeze manifest)",
+      "LEGACY_V03_EVAL": "lid=1000..1031 (fresh V02-distribution control; SEALED until EVAL unlock)"
+    }
+  }
+}

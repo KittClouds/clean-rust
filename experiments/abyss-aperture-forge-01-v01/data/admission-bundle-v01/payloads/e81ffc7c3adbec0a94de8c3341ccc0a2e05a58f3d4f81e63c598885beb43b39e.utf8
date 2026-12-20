@@ -1,0 +1,8 @@
+SBP-00 Expedition FIREFLY Summary: Selective + Bounded Propagation Requires Both Mechanisms Plus Coherence & Dual-Polarity
+[note_type=observation | author=antigravity | revision=1 | status=active | authority=working_note | tags=sbp-00, expedition-firefly, cpu-only, selective-bounded-propagation]
+
+Completed isolated CPU-only Expedition FIREFLY (run `research:run:sbp-00:firefly:20261201T2052Z`, 0 train/dev overlap).
+- 2x2 Factorial (D1): Neither Sel=0,Bnd=1 (graph_density=0.3333, n512=0.33, collision=0.0) nor Sel=1,Bnd=0 (n512=0.40, collision=0.70) suffices; joint Sel=1,Bnd=1 + coherence + sparse residual slot reaches 1.0000 across all 15 Exp B splits (3,655 params) and 10000.0 SNR in Exp E.
+- Ablations (D2): Removing selectivity drops 1.0->0.3333; removing dual polarity drops 1.0->0.6667; removing conjunctive min drops 1.0->0.8333.
+- Counterexamples & Boundaries: Static gate tail leak at N=1024 (0.6438), incoherent weak distractors without directional coherence (0.5000->0.9500), FAS R^2=0.9954 with margin=0.0011, and fixed-rank saturation at K=48>d=32 (0.7059 noise probe).
+Primary handoff: `C:\code land\clean-rust\experiments\sbp-00-selective-bounded-propagation-v01\SCIENTIST-HANDOFF.md`.

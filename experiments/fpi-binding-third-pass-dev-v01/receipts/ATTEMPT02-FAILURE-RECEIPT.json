@@ -1,0 +1,31 @@
+{
+  "identity": "FPI_BINDING_THIRD_PASS_DEV_V01_ATTEMPT02_FAILURE",
+  "status": "FAILED_AFTER_PARTIAL_TRAINING",
+  "failure_stage": "multiclass calibration on CONFIRM rows with a gold ordered pair outside the five-candidate menu",
+  "error": "TypeError: one CONFIRM role-scorable row had gold_ordered_label=null because gold pair rank exceeded the fixed candidate menu; proper multiclass scoring attempted to index a null target",
+  "completed_fit": {
+    "train_rows": 552,
+    "updates": 512,
+    "seed": 20261202,
+    "checkpoint_bytes": 660412,
+    "checkpoint_path": "D:\\codex-runs\\fpi-binding-third-pass-dev-v01\\E0-seed20261202-step512-attempt02.pt",
+    "arm": "E0",
+    "checkpoint_sha256": "8A827E23AF82CB79469BBB006F490AABAB311A2539ADF7A1AF89F3E0629CBC4B"
+  },
+  "evaluation_exposure": {
+    "tune_rows_inferred": 276,
+    "confirm_calibration_aggregation_failed": true,
+    "protected_or_fresh_population_contacted": false,
+    "out_of_menu_gold_rows": 16,
+    "tune_scoring_completed": true,
+    "predictions_retained": false,
+    "confirm_row_accuracy_aggregation_completed": true,
+    "confirm_rows_inferred": 744
+  },
+  "resource": {
+    "exact_process_cpu_seconds": "unavailable",
+    "benchmark_incremental_peak_working_set_bytes": 219664384,
+    "benchmark_projected_full_cpu_seconds": 207.5
+  },
+  "disposition": "Preserved checkpoint and failure. Calibration now excludes only rows without a candidate-class target from proper multiclass loss/Brier and counts them as incorrect for top-label ECE and exact binding. Same fixed roster reruns under ATTEMPT03."
+}

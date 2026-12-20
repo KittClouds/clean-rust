@@ -1,0 +1,130 @@
+{
+  "schema": "tq-eq1-execution-finalizer/v3",
+  "identity": "tq-r01-eq1-finalizer-v03",
+  "status": "ENGINEERING_RUN_COMPLETE_NONPROMOTABLE",
+  "scientific_promotion": false,
+  "production_authority": "none",
+  "frozen_parents": {
+    "treatment_manifest": {
+      "path": "evidence/treatment-manifest-v03.json",
+      "sha256": "50a293ccb51c1a23ac6afd18fb9590b84ad880d40f61e366eb6f3b9725c2fbb4"
+    },
+    "domain_manifest": {
+      "path": "evidence/domain-manifest-v03.json",
+      "sha256": "54c43efa6fff07437914a886f74c60b346aebd8ef99735469e5ca21affa3c22f"
+    },
+    "premeasurement_bindings": {
+      "path": "evidence/premeasurement-bindings-v03.json",
+      "sha256": "183abe86d0869d5cb38cadc8dc25a0e5553925849b5721cc19d0f899bacdcb2c"
+    },
+    "runner_binary": {
+      "path": "evidence/bin/eq1-runner-v03.exe",
+      "sha256": "2e03c80d99c51917dd8c223530e40b4447183c9369085cf2da28058fc00caba1"
+    },
+    "allocation_binary": {
+      "path": "evidence/bin/eq1-alloc-v03.exe",
+      "sha256": "773477e6db5711dcf63c9258d3f78ea5978264da44c2c9f3402e068b0d5085b0"
+    }
+  },
+  "coverage": {
+    "timing": {
+      "measured": 684,
+      "expected_measured": 684,
+      "warmups_frozen_but_not_emitted": 100,
+      "duplicate": 0,
+      "missing": 0,
+      "extra": 0,
+      "paired_observations": 342,
+      "paired_output_parity_failures": 0
+    },
+    "allocation": {
+      "records": 84,
+      "expected": 84,
+      "duplicate": 0,
+      "missing": 0,
+      "extra": 0,
+      "paired_observations": 42,
+      "paired_output_parity_failures": 0
+    },
+    "lifecycle": {
+      "records": 24,
+      "expected": 24,
+      "duplicate": 0,
+      "missing": 0,
+      "extra": 0,
+      "paired_observations": 12,
+      "cross_open_and_artifact_parity_failures": 0
+    },
+    "phase_diagnostic_records": 20,
+    "process_memory_observations": 8,
+    "fixture_geometries": 4
+  },
+  "correctness": {
+    "receipt": "evidence/receipts/verification-v03.json",
+    "status": "PASS",
+    "fixture_comparisons": 336,
+    "numeric_boundary_checks": 48,
+    "invalid_input_cases": 6,
+    "failures": 0
+  },
+  "performance_summary": {
+    "timing_cells": 50,
+    "timing_repetitions_per_cell": "48 cells n=7; 2 extension cells n=3",
+    "median_of_cell_median_direct_to_baseline_ratio": 1.0333717633,
+    "median_cell_latency_change_percent": 3.34,
+    "cells_slower": 43,
+    "cells_faster": 7,
+    "aggregate_baseline_seconds": 21.913,
+    "aggregate_direct_seconds": 22.398,
+    "aggregate_latency_change_percent": 2.22,
+    "allocation_cells": 14,
+    "median_requested_allocation_reduction_percent": 49.26,
+    "median_peak_increment_reduction_percent": 48.72,
+    "cells_with_requested_allocation_reduction": 14,
+    "retained_output_allocation_changed": false,
+    "process_memory_conclusion": "coarse sampling; no general RSS or private-bytes reduction claim"
+  },
+  "tests": {
+    "release_test_commands": 4,
+    "release_test_command_failures": 0,
+    "candidate_and_reference_contract_tests_each": "11 passed",
+    "candidate_and_reference_allocation_tests_each": "1 passed",
+    "harness_correctness_tests": "3 passed",
+    "debug_allocation_attempts": 11,
+    "debug_allocation_failures": 5,
+    "debug_allocation_repeat_attempts": 10,
+    "debug_allocation_repeat_failures": 4,
+    "debug_failure_interpretation": "intermittent stack overflow observed on both candidate and reference; retained as a test-environment limitation"
+  },
+  "frozen_source_reconciliation": {
+    "bound_package_and_harness_files": 88,
+    "matching_files": 87,
+    "mismatching_files": 1,
+    "exception": {
+      "path": "candidate/phoenix-turboquant-candidate/Cargo.lock",
+      "expected_sha256": "2b102e614fdeae268c1ef63996ad426df898faaceaff047faf078f6c175911a7",
+      "observed_sha256": "92184e378ea725522f183ee266fe9b14d5472aa9d9d7a55375a479eb8752bba5",
+      "expected_bytes": 58486,
+      "observed_bytes": 58496,
+      "premeasurement_freeze_utc": "2026-12-05T04:11:52.708Z",
+      "runner_binary_mtime_utc": "2026-12-05T04:12:16.705Z",
+      "observed_lockfile_mtime_utc": "2026-12-05T04:18:45.459Z",
+      "first_timing_output_mtime_utc": "2026-12-05T04:33:27.167Z",
+      "diff_summary": "only the root package name changed from phoenix-turboquant to phoenix-turboquant-candidate",
+      "contract_rule": "TQ-EQ1-EXECUTION-CONTRACT-V01.md forbids package-source writes",
+      "cause": "not independently established"
+    },
+    "write_surface_status": "FAIL_KNOWN_PACKAGE_SOURCE_WRITE"
+  },
+  "disposition": "Results are preserved as a complete engineering artifact. They are not promoted because the frozen candidate package tree changed after binding and before formal measurement. Do not infer that this was harmless from the small lockfile diff. A clean retry requires a fresh identity with the corrected lockfile frozen before build and measurement.",
+  "evidence_paths": [
+    "evidence/raw/timing-v03.jsonl",
+    "evidence/raw/allocations-v03.jsonl",
+    "evidence/raw/lifecycle-v03.jsonl",
+    "evidence/raw/phases-v03.jsonl",
+    "evidence/raw/memory-v03.json",
+    "evidence/receipts/verification-v03.json",
+    "evidence/receipts/test-run-release-candidate-reference-v01.json",
+    "evidence/receipts/allocation-repeat-v01.json"
+  ]
+}

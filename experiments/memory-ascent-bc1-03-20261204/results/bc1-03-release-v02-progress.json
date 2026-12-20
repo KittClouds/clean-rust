@@ -1,0 +1,46 @@
+{
+  "status": "incomplete",
+  "boundary_receipts": {
+    "restore_and_corruption": {
+      "supported_backup_receipt": {
+        "backup": "complete"
+      },
+      "backup_bytes": 18280448,
+      "restored_database_sha256": "d37d5c55209083037f4b1bb13b91ce74db13a795f1fe0fa08fdcbcc06651115e",
+      "restored_mcp_resource_coordinate_payload": "PASS",
+      "corrupt_representation": {
+        "expected": "INVALID",
+        "observed": "INVALID",
+        "result": "PASS"
+      },
+      "wrong_generation_identity": "REFUSED",
+      "corrupt_fixture_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285"
+    },
+    "interruption_before_commit": {
+      "stage": "before-commit",
+      "child_exit_code_nonzero": 3221226505,
+      "gateway_retry_replayed": false,
+      "external_state_and_payload": "PASS",
+      "database_sha256_after_recovery": "b5787862725e708674b2bec8c53328eb17413c0aa127c473f4bf9be6c32ddcb5"
+    },
+    "interruption_after_commit_before_ack": {
+      "stage": "after-commit-before-ack",
+      "child_exit_code_nonzero": 3221226505,
+      "gateway_retry_replayed": true,
+      "external_state_and_payload": "PASS",
+      "database_sha256_after_recovery": "fb31adef6f19b3f8ee50456119e5c43c9803fbc94dfa03417320cf3bd7ace91c"
+    }
+  },
+  "runs": [],
+  "failure": {
+    "run_name": "bc1-03-release-v02",
+    "failed_run_index": 1,
+    "status": "INCOMPLETE_PRESERVED",
+    "error_type": "RuntimeError",
+    "error": "one or both required five-second observations have fewer than 40 periodic samples",
+    "boundary_receipts_file": "bc1-03-release-v02-boundary-receipts.json",
+    "completed_runs": [],
+    "timeseries_file": "bc1-03-release-v02-run-1-memory.jsonl",
+    "no_retry_performed": true
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "dv-rv-01.attempt-and-rescue-ledger/v1",
+  "isolation_threshold_cpu_pct": 15,
+  "max_retries_per_seed": 2,
+  "total_retries_triggered": 6,
+  "isolation_status": "QUIET_HOST_ISOLATED",
+  "median_cpu_busy_pct": 14.453125,
+  "accepted_cpu_samples": [
+    26.171875,
+    9.16030534351145,
+    14.453125
+  ],
+  "attempts": [
+    {
+      "seed": 101,
+      "attempt": 1,
+      "status": "HIGH_CPU_OBSERVED",
+      "cpu_busy_pct": 84.765625,
+      "elapsed_ms": 166383.55670000002,
+      "reason": "CPU > 15.0%; bounded retry scheduled"
+    },
+    {
+      "seed": 101,
+      "attempt": 2,
+      "status": "HIGH_CPU_OBSERVED",
+      "cpu_busy_pct": 89.84375,
+      "elapsed_ms": 161882.03999999998,
+      "reason": "CPU > 15.0%; bounded retry scheduled"
+    },
+    {
+      "seed": 101,
+      "attempt": 3,
+      "status": "HIGH_CPU_OBSERVED",
+      "cpu_busy_pct": 26.171875,
+      "elapsed_ms": 161475.8751,
+      "reason": "CPU > 15.0% on final retry; retaining lowest-CPU attempt provisionally"
+    },
+    {
+      "seed": 202,
+      "attempt": 1,
+      "status": "HIGH_CPU_OBSERVED",
+      "cpu_busy_pct": 31.640625,
+      "elapsed_ms": 138640.73690000002,
+      "reason": "CPU > 15.0%; bounded retry scheduled"
+    },
+    {
+      "seed": 202,
+      "attempt": 2,
+      "status": "ACCEPTED_QUIET",
+      "cpu_busy_pct": 9.16030534351145,
+      "elapsed_ms": 146584.2225,
+      "reason": "CPU <= 15.0% quiet isolation achieved"
+    },
+    {
+      "seed": 303,
+      "attempt": 1,
+      "status": "HIGH_CPU_OBSERVED",
+      "cpu_busy_pct": 51.171875,
+      "elapsed_ms": 139342.4465,
+      "reason": "CPU > 15.0%; bounded retry scheduled"
+    },
+    {
+      "seed": 303,
+      "attempt": 2,
+      "status": "HIGH_CPU_OBSERVED",
+      "cpu_busy_pct": 21.875,
+      "elapsed_ms": 124812.0144,
+      "reason": "CPU > 15.0%; bounded retry scheduled"
+    },
+    {
+      "seed": 303,
+      "attempt": 3,
+      "status": "ACCEPTED_QUIET",
+      "cpu_busy_pct": 14.453125,
+      "elapsed_ms": 148766.6212,
+      "reason": "CPU <= 15.0% quiet isolation achieved"
+    }
+  ]
+}

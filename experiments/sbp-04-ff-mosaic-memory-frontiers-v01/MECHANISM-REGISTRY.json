@@ -1,0 +1,77 @@
+{
+  "campaign": "sbp-04-ff-mosaic-memory-frontiers-v01",
+  "mechanisms": [
+    {
+      "id": "A1_sparse_LRU",
+      "stage": "A",
+      "bytes_K20": "976-3280B",
+      "role": "Content LRU"
+    },
+    {
+      "id": "A2_sparse_LFU",
+      "stage": "A",
+      "bytes_K20": "976-3280B",
+      "role": "Content LFU (Zipf)"
+    },
+    {
+      "id": "A3_dense_delta_fp32",
+      "stage": "A",
+      "bytes_K20": "1424B",
+      "role": "Dense incremental delta"
+    },
+    {
+      "id": "A4_dense_int8_lowrank",
+      "stage": "A",
+      "bytes_K20": "800B",
+      "role": "Low-rank int8 dense (1024B winner)"
+    },
+    {
+      "id": "A5_dense_dual_solver",
+      "stage": "A",
+      "bytes_K20": "2704B pers / 6800B peak",
+      "role": "Regularized dual solver"
+    },
+    {
+      "id": "A6_hybrid_25_75",
+      "stage": "A",
+      "bytes_K20": "944-4304B",
+      "role": "Fixed 25% cache + dense"
+    },
+    {
+      "id": "B5_group_OR_summary",
+      "stage": "B",
+      "bytes_N128_025": "12B",
+      "role": "Monotone grouped OR invalidation"
+    },
+    {
+      "id": "B6_monotone_bloom",
+      "stage": "B",
+      "bytes_N128_025": "12B+seeds",
+      "role": "Monotone Bloom invalidation"
+    },
+    {
+      "id": "M3_version_write_through",
+      "stage": "C",
+      "bytes": "616B",
+      "role": "Required S2 strong write-through comparator"
+    },
+    {
+      "id": "M6_full_contract_migration",
+      "stage": "C",
+      "bytes": "652B",
+      "role": "Full epoch+ver+qual+fence contract migration"
+    },
+    {
+      "id": "D4_int8_quantized_anchors_2048B",
+      "stage": "D",
+      "bytes": "2048B",
+      "role": "Quantized int8 selective public anchors"
+    },
+    {
+      "id": "D5_lowrank4_proj_anchors_1920B",
+      "stage": "D",
+      "bytes": "1920B",
+      "role": "Rank-4 projected anchors (negative drift)"
+    }
+  ]
+}

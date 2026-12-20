@@ -1,0 +1,17 @@
+FIREFLY XVII CA-4 Closeout — Learning to Teach EVAL a001 (HOLD, ai_only)
+[note_type=charter | author=antigravity | revision=1 | status=active | authority=working_note | tags=firefly, sbp-15, ca-4, learning-to-teach, closeout]
+
+FIREFLY XVII CA-4 (sbp-15-ca04-learning-to-teach-v01) completed DEV preflight (0 failures), froze CA04_EXECUTION_MANIFEST_V01.json (sha256 bb29d8ff6639bebc7446cae39741c448483799d2ad154417bb3ab27a968f7246), and ran locked EVAL [404, 505, 606]. Qualification: HOLD (ai_only).
+
+Gates G0..G10: 10/11 PASS (G0=PASS 120/120 d3 & 120/120 d4 genuine A0->B1->A2->B3 + IPC 6/6/dim + 100% drift reacquisition; G1..G6 PASS; G8..G10 PASS, replay_pass=true, 10/10 source hashes exact, 0.0 replay diff). Gate G7 recorded false solely because its frozen predicate chained R2 < R1 < R3 (2.4635 > 2.1532 between uncalibrated R1 and R3), while R2 (0.9714) strongly outperformed both; pain record agent:pain:ca04-g7-p6b-chained-r1-lt-r3-predicate-quirk filed honestly without altering frozen EVAL.
+
+Key findings:
+- CA4-H1 Supported: P_A (1.0625 vs 0.125), batch 0.0, 262144-pt Bayes quadrature exact.
+- CA4-H2/H3 Supported (restricted scope): T4 vs T0 -47.03% at k30 sigma=0.1; T5 vs T2 -44.38%; T3 ordinary sys-id == T4 (diff 0.00); k=1 zero gain; k=3 sigma=0.3 noisy T5 harms vs T2 (-40.35%).
+- CA4-H4 Supported (restricted scope): Q_hat frame prep -97.30% sequential MSE vs canonical (eq equiv 3.35e-15), 0 gain vs batch, diagonal canonical blindness & mixed-domain deferral 100%.
+- CA4-H5 Supported: query-equiv S=(e,d) pre diff 0.0, post diff 1.0637; D2 history beats D1 -34.86%; D3 surprise revalidation detects abrupt drift 90.0% (0 pre-shift false alarms) & cuts post-shift error -42.05%; rapid-scramble fails break-even.
+- CA4-H6 Supported (restricted scope): P6-A mutual teaching supported (A->B -47.72%, B->A -45.48%). P6-B R2 reduces Task-1 MSE (0.9714 vs 2.4635) and Stage-2 G_A cal MSE (0.0331 vs 0.0475 R1 / 0.0749 R7) and beats R3 sham (+0.1273, CI95 [+0.0165, +0.2426]), while B->A target MSE CIs vs R1 (+0.0237, [-0.0989, +0.1507]) and R7 (+0.0521, [-0.0575, +0.1590]) span zero, and independent R5/R6 outperform R2.
+- CA4-H7 Supported (restricted scope): serialized TeachingArtifact runs source-off & IPC 6/6 (-47.43% vs cold on reuse); fails blindly on unfamiliar recipients unless recalibrated.
+- CA4-H8 Supported (restricted scope): Regime A N*=16, Regime B N*=32; Regime D isotropic/noisy & rapid-drift negative break-even preserved.
+
+Run key: research:run:sbp-15-ca04-learning-to-teach-v01:firefly17-ca04-20261204t0107z:a001.

@@ -1,0 +1,75 @@
+{
+  "spec_version": "fpi-00-stage-0b2-info-metrics-v01",
+  "campaign": "fpi-00-acquired-functionality-0b2-v01",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "information_boundary_instruments": {
+    "uniquely_identifiable_slice": {
+      "name": "ID_UNIQUE_SUPPORT",
+      "property": "Posterior support over declared hypothesis family Omega_decl collapses to a unique rule omega* (|consistent(H_supp)| == 1, H(Omega | H_supp) == 0.0).",
+      "expected_declared_bayes_acc": "Near 1.000 under noise-free support; measures learning efficiency up to exact declared-family resolution."
+    },
+    "irreducibly_ambiguous_slice": {
+      "name": "ID_AMBIGUOUS_TWINS",
+      "property": "Constructed paired twin worlds (w_A, w_B) whose public support histories H_supp (events, lexical strings, feedback vectors, correspondence flags) are bit-for-bit identical, while latent rule omega_A != omega_B diverges on held-out query pair (a', b') giving y_A != y_B.",
+      "expected_declared_bayes_acc": "Bounded strictly below 1.000 (e.g., equal prior pair ambiguity => max attainable Bayes accuracy ~0.50 on diverging queries); empirical accuracy exceeding exact Bayes optimum signals information leak (fail-closed audit)."
+    },
+    "no_support_baseline_slice": {
+      "name": "ID_NO_SUPPORT",
+      "property": "Zero informative support (k_supp == 0) evaluating pure prior marginal baseline.",
+      "expected_declared_bayes_acc": "Chance / prior marginal (~0.3333 on balanced 3-way rules)."
+    },
+    "interpretation_boundary": "Oracle_Prior_PublicHypSolver_Omega establishes attainable Bayes performance ONLY under the declared hypothesis family Omega_decl and observation channel, NEVER a universal information-theoretic ceiling over undeclared hypotheses."
+  },
+  "required_metrics": {
+    "primary_performance": [
+      "novel_query_tie_aware_acc",
+      "novel_query_forced_choice_acc",
+      "novel_query_clipped_logloss",
+      "brier",
+      "ece_10bin_forced",
+      "raw_logloss_inf_rate"
+    ],
+    "support_learning_curves": {
+      "k_supp_grid": [0, 4, 8, 16, 24, 32],
+      "separate_zero_retraining_vs_offline_trained": true
+    },
+    "transplant_contrasts": [
+      "compat_minus_incompat_acc_and_cll",
+      "compat_minus_sham_acc_and_cll",
+      "compat_minus_zeroP_acc_and_cll",
+      "compat_minus_matchedM_acc_and_cll",
+      "post_C3_full_content_reset_residual_transfer"
+    ],
+    "preservation_and_isolation": [
+      "unrelated_ctx1_late_acc",
+      "targeted_ctx0_only_perturbation_delta_ctx1_acc_and_kl",
+      "address_recoding_parity_max_prob_diff_le_1e-12"
+    ],
+    "causal_and_spectral_anatomy": [
+      "native_minus_zeroP_acc_and_cll",
+      "native_minus_freezeP_post_support_acc_and_cll",
+      "eff_rank_1_linear_svals",
+      "eff_rank_2_squared_energy",
+      "top3_per_block_energy_fraction_mean_and_std",
+      "singular_spectrum_16",
+      "frob_norm_and_clip_rate",
+      "mean_kl_tv_max_prob_shift"
+    ],
+    "lifecycle_expenditure": [
+      "per_arm_train_cpu_s_and_wall_s",
+      "per_arm_support_donor_cpu_s_and_wall_s",
+      "per_arm_query_eval_cpu_s_and_wall_s",
+      "peak_inc_rss_mib",
+      "fixed_trainable_elements",
+      "mutable_M_and_P_elements_and_transfer_bytes"
+    ],
+    "uncertainty_and_honesty": {
+      "report_per_seed_separately": true,
+      "bootstrap_clusters": 12,
+      "bootstrap_resamples": 4000,
+      "no_universal_superiority_claim": true
+    }
+  }
+}

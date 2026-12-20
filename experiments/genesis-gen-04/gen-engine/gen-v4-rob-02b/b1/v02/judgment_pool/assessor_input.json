@@ -1,0 +1,334 @@
+{
+ "schema": "rob02b.b1_v02_assessor_input/v01",
+ "query_text": [
+  "Which characters are reserved as delimiters in a URI?",
+  "Which characters are unreserved in a URI?"
+ ],
+ "intended_need": "Which characters are reserved as delimiters in a URI, and which are unreserved?",
+ "passages": [
+  {
+   "judge_id": "J001",
+   "text": "corresponding to unreserved characters. In general, the terms \"escaped\" and \"unescaped\" have been replaced with \"percent-encoded\" and \"decoded\", respectively, to reduce confusion with other forms of escape mechanisms."
+  },
+  {
+   "judge_id": "J002",
+   "text": "pchar = unreserved | pct_encoded | sub_delims | ':' | '@'"
+  },
+  {
+   "judge_id": "J003",
+   "text": "unreserved = letter | digit | '-' | '.' | '_' | '~'"
+  },
+  {
+   "judge_id": "J004",
+   "text": "reg-name = *( unreserved / pct-encoded / sub-delims )"
+  },
+  {
+   "judge_id": "J005",
+   "text": "segment_nz_nc = ( unreserved | pct_encoded | sub_delims | '@')+"
+  },
+  {
+   "judge_id": "J006",
+   "text": "authority = [ userinfo \"@\" ] host [ \":\" port ] userinfo = *( unreserved / pct-encoded / sub-delims / \":\" ) host = IP-literal / IPv4address / reg-name port = *DIGIT"
+  },
+  {
+   "judge_id": "J007",
+   "text": "URIs that differ in the replacement of an unreserved character with its corresponding percent-encoded US-ASCII octet are equivalent: they identify the same resource. However, URI comparison implementations do not always perform normalization prior to comparison (see Section 6). For consistency, percent-encoded octets in the ranges of ALPHA (%41-%5A and %61-%7A), DIGIT (%30-%39), hyphen (%2D), period (%2E), underscore (%5F), or tilde (%7E) should not be created by URI producers and, when found in a URI, should be decoded to their corresponding unreserved characters by URI normalizers."
+  },
+  {
+   "judge_id": "J008",
+   "text": "The fragment identifier has been moved back into the section on generic syntax components and within the URI and relative-ref rules, though it remains excluded from absolute-URI. The number sign (\"#\") character has been moved back to the reserved set as a result of reintegrating the fragment syntax."
+  },
+  {
+   "judge_id": "J009",
+   "text": "Normalization should not remove delimiters when their associated component is empty unless licensed to do so by the scheme"
+  },
+  {
+   "judge_id": "J010",
+   "text": "URI producing applications should percent-encode data octets that correspond to characters in the reserved set unless these characters are specifically allowed by the URI scheme to represent data in that component. If a reserved character is found in a URI component and no delimiting role is known for that character, then it must be interpreted as representing the data octet corresponding to that character's encoding in US-ASCII."
+  },
+  {
+   "judge_id": "J011",
+   "text": "reg_name = ( unreserved | pct_encoded | sub_delims)*"
+  },
+  {
+   "judge_id": "J012",
+   "text": "The version 3 or 5 UUID is meant for generating UUIDs from \"names\" that are drawn from, and unique within, some \"name space\". The concept of name and name space should be broadly construed, and not limited to textual names. For example, some name spaces are the domain name system, URLs, ISO Object IDs (OIDs), X.500 Distinguished Names (DNs), and reserved words in a programming language. The mechanisms or conventions used for allocating names and ensuring their uniqueness within their name spaces are beyond the scope of this specification."
+  },
+  {
+   "judge_id": "J013",
+   "text": "specification. For example, the URI \"http://example.com/?\" cannot be assumed to be equivalent to any of the examples above. Likewise, the presence or absence of delimiters within a userinfo subcomponent is usually significant to its interpretation. The fragment component is not subject to any scheme-based normalization; thus, two URIs that differ only by the suffix \"#\" are considered different regardless of the scheme."
+  },
+  {
+   "judge_id": "J014",
+   "text": "A percent-encoding mechanism is used to represent a data octet in a component when that octet's corresponding character is outside the allowed set or is being used as a delimiter of, or within, the component. A percent-encoded octet is encoded as a character triplet, consisting of the percent character \"%\" followed by the two hexadecimal digits representing that octet's numeric value. For example, \"%20\" is the percent-encoding for the binary octet \"00100000\" (ABNF: %x20), which in US-ASCII corresponds to the space character (SP). Section 2.4 describes when percent-encoding and decoding is applied."
+  },
+  {
+   "judge_id": "J015",
+   "text": "Characters that are allowed in a URI but do not have a reserved purpose are called unreserved. These include uppercase and lowercase letters, decimal digits, hyphen, period, underscore, and tilde."
+  },
+  {
+   "judge_id": "J016",
+   "text": "reg_name = ( unreserved | pct_encoded | sub_delims)*"
+  },
+  {
+   "judge_id": "J017",
+   "text": "reg-name = *( unreserved / pct-encoded / sub-delims )"
+  },
+  {
+   "judge_id": "J018",
+   "text": "The percent-encoding mechanism (Section 2.1) is a frequent source of variance among otherwise identical URIs. In addition to the case normalization issue noted above, some URI producers percent-encode octets that do not require percent-encoding, resulting in URIs that are equivalent to their non-encoded counterparts. These URIs should be normalized by decoding any percent-encoded octet that corresponds to an unreserved character, as described in Section 2.3."
+  },
+  {
+   "judge_id": "J019",
+   "text": "U uniform 4 unreserved 13 URI grammar absolute-URI 27 ALPHA 11 authority 18 CR 11 dec-octet 20 DIGIT 11 DQUOTE 11 fragment 24 gen-delims 13"
+  },
+  {
+   "judge_id": "J020",
+   "text": "Section 2, on characters, has been rewritten to explain what characters are reserved, when they are reserved, and why they are reserved, even when they are not used as delimiters by the generic syntax. The mark characters that are typically unsafe to decode, including the exclamation mark (\"!\"), asterisk (\"*\"), single-quote (\"'\"), and open and close parentheses (\"(\" and \")\"), have been moved to the reserved set in order to clarify the distinction between reserved and unreserved and, hopefully, to answer the most common question of scheme designers. Likewise, the section on percent-encoded characters has been rewritten, and URI normalizers are now given license to decode any percent-encoded octets"
+  },
+  {
+   "judge_id": "J021",
+   "text": "The URI syntax is organized hierarchically, with components listed in order of decreasing significance from left to right. For some URI schemes, the visible hierarchy is limited to the scheme itself: everything after the scheme component delimiter (\":\") is considered opaque to URI processing. Other URI schemes make the hierarchy explicit and visible to generic parsing algorithms."
+  },
+  {
+   "judge_id": "J022",
+   "text": "IPvFuture = \"v\" 1*HEXDIG \".\" 1*( unreserved / sub-delims / \":\" )"
+  },
+  {
+   "judge_id": "J023",
+   "text": "A URI is composed from a limited set of characters consisting of digits, letters, and a few graphic symbols. A reserved subset of those characters may be used to delimit syntax components within a URI while the remaining characters, including both the unreserved set and those reserved characters not acting as delimiters, define each component's identifying data."
+  },
+  {
+   "judge_id": "J024",
+   "text": "The `#[fundamental]` attribute is intended to be a kind of \"minimal commitment\" that still permits the most important impl patterns we see in the wild. Because it is unstable, it can only be used within libstd for now. We are eventually committed to finding some way to accommodate the patterns above -- which could be as simple as stabilizing `#[fundamental]` (or, indeed, reverting this RFC altogether). It could also be a more general mechanism that lets users specify more precisely what kind of impls are reserved for future expansion and which are not."
+  },
+  {
+   "judge_id": "J025",
+   "text": "Special care should be taken when the URI path interpretation process involves the use of a back-end file system or related system functions. File systems typically assign an operational meaning to special characters, such as the \"/\", \"\\\", \":\", \"[\", and \"]\" characters, and to special device names like \".\", \"..\", \"...\", \"aux\", \"lpt\", etc. In some cases, merely testing for the existence of such a name will cause the operating system to pause or invoke unrelated system calls, leading to significant security concerns regarding denial of service and unintended data transfer. It would be impossible for this specification to list all such significant characters and device names. Implementers should research the reserved names and characters for the types of storage device that may be attached to their applications and restrict the use of data obtained from URI components accordingly."
+  },
+  {
+   "judge_id": "J026",
+   "text": "Tables not specified in this PEP are reserved for future use by other"
+  },
+  {
+   "judge_id": "J027",
+   "text": "Local names, such as file system names, are stored with a local character encoding. URI producing applications (e.g., origin servers) will typically use the local encoding as the basis for producing meaningful names. The URI producer will transform the local encoding to one that is suitable for a public interface and then transform the public interface encoding into the restricted set of URI characters (reserved, unreserved, and percent-encodings). Those characters are, in turn, encoded as octets to be used as a reference within a data format (e.g., a document charset), and such data formats are often subsequently encoded for transmission over Internet protocols."
+  },
+  {
+   "judge_id": "J028",
+   "text": "A scheme may define a default port. For example, the \"http\" scheme defines a default port of \"80\", corresponding to its reserved TCP port number. The type of port designated by the port number (e.g., TCP, UDP, SCTP) is defined by the URI scheme. URI producers and normalizers should omit the port component and its \":\" delimiter if port is empty or if its value would be the same as that of the scheme's default."
+  },
+  {
+   "judge_id": "J029",
+   "text": "* The minimum and maximum \"ID\" value for the subtype \"version\" within the \"OSF DCE / IETF\" variant is 0 through 15. The versions within Table 1 described as \"Reserved for future definition\" or \"unused\" are omitted from this IANA registry until properly defined."
+  },
+  {
+   "judge_id": "J030",
+   "text": "IPvFuture = \"v\" 1*HEXDIG \".\" 1*( unreserved / sub-delims / \":\" )"
+  },
+  {
+   "judge_id": "J031",
+   "text": "h16 20 HEXDIG 11 hier-part 16 host 19 IP-literal 19 IPv4address 20 IPv6address 20 IPvFuture 19 LF 11 ls32 20 OCTET 11 path 22 path-abempty 22 path-absolute 22 path-empty 22 path-noscheme 22 path-rootless 22 pchar 23 pct-encoded 12 port 22 query 24 reg-name 21 relative-ref 26 reserved 13 scheme 17 segment 23 segment-nz 23 segment-nz-nc 23 SP 11 sub-delims 13 unreserved 13 URI 16 URI-reference 25 userinfo 18 URI 16 URI-reference 25 URL 7 URN 7 userinfo 18"
+  },
+  {
+   "judge_id": "J032",
+   "text": "When a URI contains percent-encoded octets that match the delimiters for a given resolution or dereference protocol (for example, CR and LF characters for the TELNET protocol), these percent-encodings must not be decoded before transmission across that protocol. Transfer of the percent-encoding, which might violate the protocol, is less harmful than allowing decoded octets to be interpreted as additional operations or parameters, perhaps triggering an unexpected and possibly harmful remote operation."
+  },
+  {
+   "judge_id": "J033",
+   "text": "is using a new table name which falls under the reserved namespace as"
+  },
+  {
+   "judge_id": "J034",
+   "text": "unreserved = letter | digit | '-' | '.' | '_' | '~'"
+  },
+  {
+   "judge_id": "J035",
+   "text": "For most systems, an unreserved character appearing within a URI component is interpreted as representing the data octet corresponding to that character's encoding in US-ASCII. Consumers of URIs assume that the letter \"X\" corresponds to the octet \"01011000\", and even when that assumption is incorrect, there is no harm in making it. A system that internally provides identifiers in the form of a different character encoding, such as EBCDIC, will generally perform character translation of textual identifiers to UTF-8 [STD63] (or some other superset of the US-ASCII character encoding) at an internal interface, thereby providing more meaningful identifiers than those resulting from simply percent-encoding the original octets."
+  },
+  {
+   "judge_id": "J036",
+   "text": "userinfo = *( unreserved / pct-encoded / sub-delims / \":\" )"
+  },
+  {
+   "judge_id": "J037",
+   "text": "unreserved = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\" reserved = gen-delims / sub-delims gen-delims = \":\" / \"/\" / \"?\" / \"#\" / \"[\" / \"]\" / \"@\" sub-delims = \"!\" / \"$\" / \"&\" / \"'\" / \"(\" / \")\" / \"*\" / \"+\" / \",\" / \";\" / \"=\""
+  },
+  {
+   "judge_id": "J038",
+   "text": "pchar = unreserved / pct-encoded / sub-delims / \":\" / \"@\""
+  },
+  {
+   "judge_id": "J039",
+   "text": "pchar = unreserved / pct-encoded / sub-delims / \":\" / \"@\""
+  },
+  {
+   "judge_id": "J040",
+   "text": "IPv6 (and later) literals have been added to the list of possible identifiers for the host portion of an authority component, as described by [RFC2732], with the addition of \"[\" and \"]\" to the reserved set and a version flag to anticipate future versions of IP literals. Square brackets are now specified as reserved within the authority component and are not allowed outside their use as delimiters for an IP literal within host. In order to make this change without changing the technical definition of the path, query, and fragment components, those rules were redefined to directly specify the characters allowed."
+  },
+  {
+   "judge_id": "J041",
+   "text": "Though this RFC proposes that `await` be a built-in macro, we'd prefer that some day it be a normal control flow construct. The unresolved question about this is how to handle its precedence & whether or not to require delimiters of some kind."
+  },
+  {
+   "judge_id": "J042",
+   "text": "* The \"Subtype\" column is free-form text. However, at the time of publication, \"version\" and \"family\" are the only known UUID subtypes. The \"family\" subtype is part of the \"Apollo NCS\" variant space (both are outside the scope of this specification). The Microsoft variant may have subtyping mechanisms defined; however, they are unknown and outside of the scope of this specification. Similarly, the final \"Reserved for future definition\" variant may introduce new subtyping logic at a future date. Subtype IDs are permitted to overlap. That is, an ID of \"1\" may exist in multiple variant spaces."
+  },
+  {
+   "judge_id": "J043",
+   "text": "pchar = unreserved | pct_encoded | sub_delims | ':' | '@'"
+  },
+  {
+   "judge_id": "J044",
+   "text": "Percent-encoded octets must be decoded at some point during the dereference process. Applications must split the URI into its components and subcomponents prior to decoding the octets, as otherwise the decoded octets might be mistaken for delimiters. Security checks of the data within a URI should be applied after decoding the octets. Note, however, that the \"%00\" percent-encoding (NUL) may require special handling and should be rejected if the application is not expecting to receive raw data within a component."
+  },
+  {
+   "judge_id": "J045",
+   "text": "It is sometimes possible to construct a URI so that an attempt to perform a seemingly harmless, idempotent operation, such as the retrieval of a representation, will in fact cause a possibly damaging remote operation. The unsafe URI is typically constructed by specifying a port number other than that reserved for the network protocol in question. The client unwittingly contacts a site running a different protocol service, and data within the URI contains instructions that, when interpreted according to this other protocol, cause an unexpected operation. A frequent example of such abuse has been the use of a protocol-based scheme with a port component of \"25\", thereby fooling user agent software into sending an unintended or impersonating message via an SMTP server."
+  },
+  {
+   "judge_id": "J046",
+   "text": "Copyright (c) 2024 IETF Trust and the persons identified as the document authors. All rights reserved."
+  },
+  {
+   "judge_id": "J047",
+   "text": "Under normal circumstances, the only time when octets within a URI are percent-encoded is during the process of producing the URI from its component parts. This is when an implementation determines which of the reserved characters are to be used as subcomponent delimiters and which can be safely used as data. Once produced, a URI is always in its percent-encoded form."
+  },
+  {
+   "judge_id": "J048",
+   "text": "A Max UUID value can be used as a sentinel value in situations where a 128-bit UUID is required, but a concept such as \"end of UUID list\" needs to be expressed and is reserved for such use as needed for implementation-specific situations."
+  },
+  {
+   "judge_id": "J049",
+   "text": "1. Require delimiters of some kind, maybe braces or parens or either, so that it will look more like how you expect - `await { future }?` - this is rather noisy. 2. Define the precedence as the obvious, if inconvenient precedence, requiring users to write `(await future)?` - this seems very surprising for users. 3. Define the precedence as the inconvenient precedence - this seems equally surprising as the other precedence. 4. Introduce a special syntax to handle the multiple applications, such as `await? future` - this seems very unusual in its own way."
+  },
+  {
+   "judge_id": "J050",
+   "text": "1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . 4 1.1. Overview of URIs . . . . . . . . . . . . . . . . . . . . 4 1.1.1. Generic Syntax . . . . . . . . . . . . . . . . . 6 1.1.2. Examples . . . . . . . . . . . . . . . . . . . . 7 1.1.3. URI, URL, and URN . . . . . . . . . . . . . . . 7 1.2. Design Considerations . . . . . . . . . . . . . . . . . 8 1.2.1. Transcription . . . . . . . . . . . . . . . . . 8 1.2.2. Separating Identification from Interaction . . . 9 1.2.3. Hierarchical Identifiers . . . . . . . . . . . . 10 1.3. Syntax Notation . . . . . . . . . . . . . . . . . . . . 11 2. Characters . . . . . . . . . . . . . . . . . . . . . . . . . . 11 2.1. Percent-Encoding . . . . . . . . . . . . . . . . . . . . 12 2.2. Reserved Characters . . . . . . . . . . . . . . . . . . 12 2.3. Unreserved Characters . . . . . . . . . . . . . . . . . 13 2.4. When to Encode or Decode . . . . . . . . . . . . . . . . 14 2.5. Identifying Data . . . . . . . . . . . . . . . . . . . . 14 3. Syntax Components . . . . . . . . . . . . . . . . . . . . . . 16 3.1. Scheme . . . . . . . . . . . . . . . . . . . . . . . . . 17 3.2. Authority . . . . . . . . . . . . . . . . . . . . . . . 17 3.2.1. User Information . . . . . . . . . . . . . . . . 18 3.2.2. Host . . . . . . . . . . . . . . . . . . . . . . 18 3.2.3. Port . . . . . . . . . . . . . . . . . . . . . . 22 3.3. Path . . . . . . . . . . . . . . . . . . . . . . . . . . 22 3.4. Query . . . . . . . . . . . . . . . . . . . . . . . . . 23 3.5. Fragment . . . . . . . . . . . . . . . . . . . . . . . . 24 4. Usage . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25 4.1. URI Reference . . . . . . . . . . . . . . . . . . . . . 25 4.2. Relative Reference . . . . . . . . . . . . . . . . . . . 26 4.3. Absolute URI . . . . . . . . . . . . . . . . . . . . . . 27 4.4. Same-Document Reference . . . . . . . . . . . . . . . . 27 4.5. Suffix Reference . . . . . . . . . . . . . . . . . . . . 27 5. Reference Resolution . . . . . . . . . . . . . . . . . . . . . 28 5.1. Establishing a Base URI . . . . . . . . . . . . . . . . 28 5.1.1. Base URI Embedded in Content . . . . . . . . . . 29 5.1.2. Base URI from the Encapsulating Entity . . . . . 29 5.1.3. Base URI from the Retrieval URI . . . . . . . . 30 5.1.4. Default Base URI . . . . . . . . . . . . . . . . 30 5.2. Relative Resolution . . . . . . . . . . . . . . . . . . 30 5.2.1. Pre-parse the Base URI . . . . . . . . . . . . . 31 5.2.2. Transform References . . . . . . . . . . . . . . 31 5.2.3. Merge Paths . . . . . . . . . . . . . . . . . . 32 5.2.4. Remove Dot Segments . . . . . . . . . . . . . . 33 5.3. Component Recomposition . . . . . . . . . . . . . . . . 35 5.4. Reference Resolution Examples . . . . . . . . . . . . . 35 5.4.1. Normal Examples . . . . . . . . . . . . . . . . 36 5.4.2. Abnormal Examples . . . . . . . . . . . . . . . 36"
+  },
+  {
+   "judge_id": "J051",
+   "text": "URI producers and normalizers should omit the \":\" delimiter that separates host from port if the port component is empty. Some schemes do not allow the userinfo and/or port subcomponents."
+  },
+  {
+   "judge_id": "J052",
+   "text": "* The \"Variant\" column is free-form text. However, it is likely that one of four values will be included: the first three are \"OSF DCE / IETF\", \"Apollo NCS\", and \"Microsoft\", and the final variant value belongs to the \"Reserved for future definition\" variant and may introduce a new name at a future date."
+  },
+  {
+   "judge_id": "J053",
+   "text": "+======+======+======+======+=========+=========================+ | MSB0 | MSB1 | MSB2 | MSB3 | Variant | Description | +======+======+======+======+=========+=========================+ | 0 | x | x | x | 1-7 | Reserved. Network | | | | | | | Computing System (NCS) | | | | | | | backward compatibility, | | | | | | | and includes Nil UUID | | | | | | | as per Section 5.9. | +------+------+------+------+---------+-------------------------+ | 1 | 0 | x | x | 8-9,A-B | The variant specified | | | | | | | in this document. | +------+------+------+------+---------+-------------------------+ | 1 | 1 | 0 | x | C-D | Reserved. Microsoft | | | | | | | Corporation backward | | | | | | | compatibility. | +------+------+------+------+---------+-------------------------+ | 1 | 1 | 1 | x | E-F | Reserved for future | | | | | | | definition and includes | | | | | | | Max UUID as per | | | | | | | Section 5.10. | +------+------+------+------+---------+-------------------------+"
+  },
+  {
+   "judge_id": "J054",
+   "text": "The purpose of reserved characters is to provide a set of delimiting characters that are distinguishable from other data within a URI. URIs that differ in the replacement of a reserved character with its corresponding percent-encoded octet are not equivalent. Percent- encoding a reserved character, or decoding a percent-encoded octet that corresponds to a reserved character, will change how the URI is interpreted by most applications. Thus, characters in the reserved set are protected from normalization and are therefore safe to be used by scheme-specific and producer-specific algorithms for delimiting data subcomponents within a URI."
+  },
+  {
+   "judge_id": "J055",
+   "text": "When a new URI scheme defines a component that represents textual data consisting of characters from the Universal Character Set [UCS], the data should first be encoded as octets according to the UTF-8 character encoding [STD63]; then only those octets that do not correspond to characters in the unreserved set should be percent- encoded. For example, the character A would be represented as \"A\", the character LATIN CAPITAL LETTER A WITH GRAVE would be represented as \"%C3%80\", and the character KATAKANA LETTER A would be represented as \"%E3%82%A2\"."
+  },
+  {
+   "judge_id": "J056",
+   "text": "When a URI is dereferenced, the components and subcomponents significant to the scheme-specific dereferencing process (if any) must be parsed and separated before the percent-encoded octets within those components can be safely decoded, as otherwise the data may be mistaken for component delimiters. The only exception is for percent-encoded octets corresponding to characters in the unreserved set, which can be decoded at any time. For example, the octet corresponding to the tilde (\"~\") character is often encoded as \"%7E\" by older URI processing implementations; the \"%7E\" can be replaced by \"~\" without changing its interpretation."
+  },
+  {
+   "judge_id": "J057",
+   "text": "unreserved = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\""
+  },
+  {
+   "judge_id": "J058",
+   "text": "Explanation for Problem 4: The title of the work, En la barbería no se llora (No Crying Allowed in the Barbershop), suggests that the work explores themes of sexual stereotyping. This is because the title implies that the barbershop is a masculine space where emotions, specifically crying, are not allowed. This reinforces traditional gender roles and stereotypes, suggesting that men are not supposed to show emotions and that the barbershop is a space reserved for men. In contrast, the other options listed do not seem to be directly related to the title or themes of the work. Women’s liberation, conflict and peace, and racial discrimination are not mentioned or implied in the title, and therefore are not likely to be the main themes of the work. Therefore, the most likely answer is [A], because the work explores themes of sexual stereotyping."
+  },
+  {
+   "judge_id": "J059",
+   "text": "If a URI contains an authority component, then the path component must either be empty or begin with a slash (\"/\") character. Non- validating parsers (those that merely separate a URI reference into its major components) will often ignore the subcomponent structure of authority, treating it as an opaque string from the double-slash to the first terminating delimiter, until such time as the URI is dereferenced."
+  },
+  {
+   "judge_id": "J060",
+   "text": "sub-delims = \"!\" / \"$\" / \"&\" / \"'\" / \"(\" / \")\" / \"*\" / \"+\" / \",\" / \";\" / \"=\""
+  },
+  {
+   "judge_id": "J061",
+   "text": "For robustness, software that accepts user-typed URI should attempt to recognize and strip both delimiters and embedded whitespace."
+  },
+  {
+   "judge_id": "J062",
+   "text": "Aside from dot-segments in hierarchical paths, a path segment is considered opaque by the generic syntax. URI producing applications often use the reserved characters allowed in a segment to delimit scheme-specific or dereference-handler-specific subcomponents. For example, the semicolon (\";\") and equals (\"=\") reserved characters are often used to delimit parameters and parameter values applicable to that segment. The comma (\",\") reserved character is often used for similar purposes. For example, one URI producer might use a segment such as \"name;v=1.1\" to indicate a reference to version 1.1 of \"name\", whereas another might use a segment such as \"name,1.1\" to indicate the same. Parameter types may be defined by scheme-specific semantics, but in most cases the syntax of a parameter is specific to the implementation of the URI's dereferencing algorithm."
+  },
+  {
+   "judge_id": "J063",
+   "text": "segment = *pchar segment-nz = 1*pchar segment-nz-nc = 1*( unreserved / pct-encoded / sub-delims / \"@\" ) ; non-zero-length segment without any colon \":\""
+  },
+  {
+   "judge_id": "J064",
+   "text": "gen-delims = \":\" / \"/\" / \"?\" / \"#\" / \"[\" / \"]\" / \"@\""
+  },
+  {
+   "judge_id": "J065",
+   "text": "R reg-name 21 registered name 20 relative 10, 28 relative-path 26 relative-ref 26 remove_dot_segments 33 representation 9 reserved 12 resolution 9, 28 resource 5 retrieval 9"
+  },
+  {
+   "judge_id": "J066",
+   "text": "userinfo = ( unreserved | pct_encoded | sub_delims | ':')*"
+  },
+  {
+   "judge_id": "J067",
+   "text": "UUID = time-low \"-\" time-mid \"-\" time-high-and-version \"-\" clock-seq-and-reserved clock-seq-low \"-\" node time-low = 4hexOctet time-mid = 2hexOctet time-high-and-version = 2hexOctet clock-seq-and-reserved = hexOctet clock-seq-low = hexOctet node = 6hexOctet hexOctet = hexDigit hexDigit hexDigit = \"0\" / \"1\" / \"2\" / \"3\" / \"4\" / \"5\" / \"6\" / \"7\" / \"8\" / \"9\" / \"a\" / \"b\" / \"c\" / \"d\" / \"e\" / \"f\" / \"A\" / \"B\" / \"C\" / \"D\" / \"E\" / \"F\""
+  },
+  {
+   "judge_id": "J068",
+   "text": "IPvFuture = 'v' hexdig+ '.' ( unreserved | sub_delims | ':')+"
+  },
+  {
+   "judge_id": "J069",
+   "text": "segment = *pchar segment-nz = 1*pchar segment-nz-nc = 1*( unreserved / pct-encoded / sub-delims / \"@\" ) ; non-zero-length segment without any colon \":\""
+  },
+  {
+   "judge_id": "J070",
+   "text": "+======+======+======+======+=========+============================+ | MSB0 | MSB1 | MSB2 | MSB3 | Version | Description | +======+======+======+======+=========+============================+ | 0 | 0 | 0 | 0 | 0 | Unused. | +------+------+------+------+---------+----------------------------+ | 0 | 0 | 0 | 1 | 1 | The Gregorian time-based | | | | | | | UUID specified in this | | | | | | | document. | +------+------+------+------+---------+----------------------------+ | 0 | 0 | 1 | 0 | 2 | Reserved for DCE Security | | | | | | | version, with embedded | | | | | | | POSIX UUIDs. | +------+------+------+------+---------+----------------------------+ | 0 | 0 | 1 | 1 | 3 | The name-based version | | | | | | | specified in this document | | | | | | | that uses MD5 hashing. | +------+------+------+------+---------+----------------------------+ | 0 | 1 | 0 | 0 | 4 | The randomly or | | | | | | | pseudorandomly generated | | | | | | | version specified in this | | | | | | | document. | +------+------+------+------+---------+----------------------------+ | 0 | 1 | 0 | 1 | 5 | The name-based version | | | | | | | specified in this document | | | | | | | that uses SHA-1 hashing. | +------+------+------+------+---------+----------------------------+ | 0 | 1 | 1 | 0 | 6 | Reordered Gregorian time- | | | | | | | based UUID specified in | | | | | | | this document. | +------+------+------+------+---------+----------------------------+ | 0 | 1 | 1 | 1 | 7 | Unix Epoch time-based UUID | | | | | | | specified in this | | | | | | | document. | +------+------+------+------+---------+----------------------------+ | 1 | 0 | 0 | 0 | 8 | Reserved for custom UUID | | | | | | | formats specified in this | | | | | | | document. | +------+------+------+------+---------+----------------------------+ | 1 | 0 | 0 | 1 | 9 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+ | 1 | 0 | 1 | 0 | 10 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+ | 1 | 0 | 1 | 1 | 11 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+ | 1 | 1 | 0 | 0 | 12 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+ | 1 | 1 | 0 | 1 | 13 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+ | 1 | 1 | 1 | 0 | 14 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+ | 1 | 1 | 1 | 1 | 15 | Reserved for future | | | | | | | definition. | +------+------+------+------+---------+----------------------------+"
+  },
+  {
+   "judge_id": "J071",
+   "text": "In general, a URI that uses the generic syntax for authority with an empty path should be normalized to a path of \"/\". Likewise, an explicit \":port\", for which the port is empty or the default for the scheme, is equivalent to one where the port and its \":\" delimiter are elided and thus should be removed by scheme-based normalization. For example, the second URI above is the normal form for the \"http\" scheme."
+  },
+  {
+   "judge_id": "J072",
+   "text": "A Nil UUID value can be useful to communicate the absence of any other UUID value in situations that otherwise require or use a 128-bit UUID. A Nil UUID can express the concept \"no such value here\". Thus, it is reserved for such use as needed for implementation-specific situations."
+  },
+  {
+   "judge_id": "J073",
+   "text": "1 1 0 Reserved, Microsoft Corporation backward compatibility"
+  },
+  {
+   "judge_id": "J074",
+   "text": "S same-document 27 sameness 9 scheme 16, 17 segment 22, 23 segment-nz 23 segment-nz-nc 23 sub-delims 13 suffix 27"
+  },
+  {
+   "judge_id": "J075",
+   "text": "segment_nz_nc = ( unreserved | pct_encoded | sub_delims | '@')+"
+  },
+  {
+   "judge_id": "J076",
+   "text": "URIs include components and subcomponents that are delimited by characters in the \"reserved\" set. These characters are called \"reserved\" because they may (or may not) be defined as delimiters by the generic syntax, by each scheme-specific syntax, or by the implementation-specific syntax of a URI's dereferencing algorithm. If data for a URI component would conflict with a reserved character's purpose as a delimiter, then the conflicting data must be percent-encoded before the URI is formed."
+  },
+  {
+   "judge_id": "J077",
+   "text": "A subset of the reserved characters (gen-delims) is used as delimiters of the generic URI components described in Section 3. A component's ABNF syntax rule will not use the reserved or gen-delims rule names directly; instead, each syntax rule lists the characters allowed within that component (i.e., not delimiting it), and any of those characters that are also in the reserved set are \"reserved\" for use as subcomponent delimiters within the component. Only the most common subcomponents are defined by this specification; other subcomponents may be defined by a URI scheme's specification, or by the implementation-specific syntax of a URI's dereferencing algorithm, provided that such subcomponents are delimited by characters in the reserved set allowed within that component."
+  },
+  {
+   "judge_id": "J078",
+   "text": "IPvFuture = 'v' hexdig+ '.' ( unreserved | sub_delims | ':')+"
+  },
+  {
+   "judge_id": "J079",
+   "text": "The base URI (Base) is established according to the procedure of Section 5.1 and parsed into the five main components described in Section 3. Note that only the scheme component is required to be present in a base URI; the other components may be empty or undefined. A component is undefined if its associated delimiter does not appear in the URI reference; the path component is never undefined, though it may be empty."
+  },
+  {
+   "judge_id": "J080",
+   "text": "userinfo = ( unreserved | pct_encoded | sub_delims | ':')*"
+  },
+  {
+   "judge_id": "J081",
+   "text": "+----------------+--------------------------------------------------+ | obsolete rule | translation | +----------------+--------------------------------------------------+ | absoluteURI | absolute-URI | | relativeURI | relative-part [ \"?\" query ] | | hier_part | ( \"//\" authority path-abempty / | | | path-absolute ) [ \"?\" query ] | | | | | opaque_part | path-rootless [ \"?\" query ] | | net_path | \"//\" authority path-abempty | | abs_path | path-absolute | | rel_path | path-rootless | | rel_segment | segment-nz-nc | | reg_name | reg-name | | server | authority | | hostport | host [ \":\" port ] | | hostname | reg-name | | path_segments | path-abempty | | param | *<pchar excluding \";\"> | | | | | uric | unreserved / pct-encoded / \";\" / \"?\" / \":\" | | | / \"@\" / \"&\" / \"=\" / \"+\" / \"$\" / \",\" / \"/\" | | | | | uric_no_slash | unreserved / pct-encoded / \";\" / \"?\" / \":\" | | | / \"@\" / \"&\" / \"=\" / \"+\" / \"$\" / \",\" | | | | | mark | \"-\" / \"_\" / \".\" / \"!\" / \"~\" / \"*\" / \"'\" | | | / \"(\" / \")\" | | | | | escaped | pct-encoded | | hex | HEXDIG | | alphanum | ALPHA / DIGIT | +----------------+--------------------------------------------------+"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+  "envelope": {
+    "activation_budget_bytes": 268435456,
+    "estimated_activation_bytes": 3244032,
+    "within_budget": true
+  },
+  "limitations": [
+    "one synthetic distribution (uniform unit vectors) on one machine; recall and latency do not transfer to real embeddings",
+    "wall-clock timings on a shared machine; medians and tails over a small query set",
+    "refined recall is measured against exact brute force over the whole population, not a global-exact claim by the organ",
+    "working-set counters are process-wide and include the harness, its scratch buffers and the brute-force reference"
+  ],
+  "recall_at_10_against_exact_bruteforce": {
+    "approximate_mean": 0.8296874999999995,
+    "refined_max_abs_score_error_vs_f32_dot": null,
+    "refined_shortlist_mean": null
+  },
+  "release_database_changed": false,
+  "residency": [
+    {
+      "elapsed_micros": 5,
+      "phase": "start",
+      "private_bytes": 745472,
+      "working_set_bytes": 5013504
+    },
+    {
+      "elapsed_micros": 114586,
+      "phase": "sources_committed",
+      "private_bytes": 1392640,
+      "working_set_bytes": 6930432
+    },
+    {
+      "elapsed_micros": 333138,
+      "phase": "built",
+      "private_bytes": 36769792,
+      "working_set_bytes": 40022016
+    },
+    {
+      "elapsed_micros": 444092,
+      "phase": "published",
+      "private_bytes": 38932480,
+      "working_set_bytes": 42057728
+    },
+    {
+      "elapsed_micros": 521715,
+      "phase": "activated",
+      "private_bytes": 42233856,
+      "working_set_bytes": 45518848
+    },
+    {
+      "elapsed_micros": 3778110,
+      "phase": "acquisitions_measured",
+      "private_bytes": 43216896,
+      "working_set_bytes": 46395392
+    },
+    {
+      "elapsed_micros": 3779824,
+      "phase": "released",
+      "private_bytes": 40071168,
+      "working_set_bytes": 43298816
+    }
+  ],
+  "shape": {
+    "bits": 4,
+    "dimension": 768,
+    "distribution": "uniform unit vectors from a fixed xorshift seed; no model",
+    "profile": "compact",
+    "queries": 64,
+    "retention": "compressed_only",
+    "rows": 4096,
+    "shortlist_depth": 128,
+    "space_id": "f3dc3b963a0aa18aac15fe494803ebed19f5443699eb80b3fbd62eeed8559633",
+    "top_k": 10
+  },
+  "timings_micros": {
+    "activate": 76002,
+    "approximate_acquire_p50": 44383,
+    "approximate_acquire_p95": 76764,
+    "build": 186920,
+    "inspect_single_call": 60409,
+    "inspect_state": "Current",
+    "publish": 110948,
+    "refined_acquire_p50": 0,
+    "refined_acquire_p95": 0
+  }
+}

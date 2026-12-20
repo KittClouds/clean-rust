@@ -1,0 +1,19 @@
+FPI-00 Stage 0A.2R v03 Gate 00 Resource Lifecycle Amendment (R01-R05)
+[note_type=protocol | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=fpi-00, fpi-00-v03, stage-0a2r, gate-00, resource-lifecycle, design-only]
+
+## FPI-00 Stage `0A.2R v03` · Gate 00 — Resource Lifecycle Amendment (`DESIGN_ONLY`)
+
+- **Prospective Campaign:** `fpi-00-frozen-plastic-interface-v03` | **Status:** `design_pending_review` (`execution_authorized = false`, `Qualification = HOLD`)
+- **V3 Design Record:** `research:design:fpi-00-v03:stage0a2r_gate00_lifecycle:20261202T0738Z`
+- **Deliverables (`experiments/fpi-00-frozen-plastic-interface-v03/`):**
+  - [STAGE-0A2R-GATE-00-RESOURCE-LIFECYCLE-AMENDMENT.md](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v03/STAGE-0A2R-GATE-00-RESOURCE-LIFECYCLE-AMENDMENT.md)
+  - [resource-lifecycle-contract-v03.json](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v03/resource-lifecycle-contract-v03.json)
+  - [STAGE-0A2R-DESIGN-SPEC-v03.md](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v03/STAGE-0A2R-DESIGN-SPEC-v03.md)
+  - [authorization-boundary-v03.json](file:///C:/code%20land/clean-rust/experiments/fpi-00-frozen-plastic-interface-v03/authorization-boundary-v03.json)
+
+### Summary of `R01`–`R05` Amendment Rules
+- **`R01` Observer Lifecycle:** Process one surface at a time, retain metrics/evidence and necessary checkpoints, release non-selected probe objects/matrices cleanly, and allow per-surface subprocess isolation if allocator retention keeps private arenas pinned.
+- **`R02` Confirmation Lifecycle:** Load only the selected observer checkpoint and serialize confirmation tasks so training, testing, pairwise, and query-only matrices never overlap simultaneously.
+- **`R03` Numerical Preservation:** First reproduce `v02` (`stage0a2_eval_summary.json`) within `<= 1e-12` (preserving feature dtype, SVD-Newton/MLP solvers, train-only normalization, objectives, ordering, C-grid, seeds, ties, and selection rules) before any subsequent optimization or `0A.2R` model contact.
+- **`R04` Resource Enforcement:** Monitor full process tree (`rss`, `inc_peak_rss`, `private`, `pagefile`, workspace shape, host avail RAM, commit); enforce `2,048 MiB` incremental RSS boundary with pause-and-preserve.
+- **`R05` Optional Mathematical Optimization:** Separately investigate upstream multiplicity-weighted unique-row assembly only if `R01`+`R02` are insufficient, under explicit A/B objective & parity verification.

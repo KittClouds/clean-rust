@@ -1,0 +1,83 @@
+{
+  "schema": "genesis.refinery.rf03-rf04.lifecycle-recovery/v1",
+  "attempt": "genesis-refinery-rf03-rf04-v01",
+  "qualification": "bounded synthetic host fixture",
+  "compiled_open": {
+    "contract": "GNRF v1, expected generation/configuration/manifest digest/whole-artifact digest, caller byte ceiling",
+    "admission_order": [
+      "host checks file length before input-buffer allocation",
+      "core rejects byte slice larger than caller ceiling",
+      "core verifies expected whole-artifact SHA-256",
+      "core verifies framing and section digests",
+      "core verifies generation/configuration/manifest bindings",
+      "core restores persisted query state"
+    ],
+    "source_builder_calls_during_open": 0,
+    "incompatible_or_corrupt_state": "explicit error; host fixture refuses publication"
+  },
+  "host_fixture": {
+    "namespace": "rf03-synthetic-host",
+    "generation_1": [
+      { "doc_id": 6, "revision_id": 1, "resource_id": "resource-6" },
+      { "doc_id": 7, "revision_id": 1, "resource_id": "resource-7" }
+    ],
+    "generation_2": [
+      { "doc_id": 6, "revision_id": 2, "resource_id": "resource-6" },
+      { "doc_id": 8, "revision_id": 1, "resource_id": "resource-8" }
+    ],
+    "change_shape": "doc 6 revision replacement, doc 7 withdrawal, doc 8 addition",
+    "fixture_text_retained_in_receipt": false
+  },
+  "executed_controls": [
+    {
+      "test": "pinned_readers_replacement_permission_and_reclamation_are_host_owned",
+      "result": "passed",
+      "observations": [
+        "new generation query digest equals independent source-build reference",
+        "old pinned reader continues to return its original generation result",
+        "source binding and UTF-8 byte slice are checked",
+        "revoked permission is denied before a subsequent source slice is returned",
+        "dropping old reader releases its in-memory Arc pin"
+      ]
+    },
+    {
+      "test": "interrupted_and_competing_publication_recover_without_replacing_incumbent",
+      "result": "passed",
+      "observations": [
+        "incomplete temporary record leaves prior host current record unchanged after catalog reopen",
+        "corrupt artifact is refused before publication",
+        "lost acknowledgment is recovered by reopening host catalog and observing complete new generation",
+        "stale competing publisher is rejected and cannot replace current record"
+      ]
+    },
+    {
+      "test": "framing_rejects_truncation_identity_changes_and_rehashed_invalid_offsets",
+      "result": "passed",
+      "observations": [
+        "wrong generation, configuration and manifest digest rejected",
+        "truncated header, unsupported version and overflowing section length rejected",
+        "structurally invalid offsets rejected after valid internal section rehash"
+      ]
+    },
+    {
+      "test": "exact_artifact_root_is_required_for_compiled_reopen",
+      "result": "passed",
+      "observations": [
+        "metadata changed and internal section hashes recomputed still fails against original expected artifact root",
+        "caller byte ceiling rejection exercised"
+      ]
+    }
+  ],
+  "independent_correctness_evidence": {
+    "w1h_idx_p1_compiled_open_golden": "7120/7120 exact, zero mismatches",
+    "comparison": "compiled reopen is checked against the frozen golden expectations; lifecycle fixture also compares successor query result to an independently built source-reference index",
+    "provider_or_format_independence_limit": "no separate third-party GNRF decoder was implemented"
+  },
+  "not_established": [
+    "OS process termination at every publication instruction",
+    "power-loss or storage-device-failure durability",
+    "persistent artifact deletion or host garbage-collection policy",
+    "production or Memory Ascent authority integration",
+    "publisher authentication or source permission from digest alone"
+  ]
+}

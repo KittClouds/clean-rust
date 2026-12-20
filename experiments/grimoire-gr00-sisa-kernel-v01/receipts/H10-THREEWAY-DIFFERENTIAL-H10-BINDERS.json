@@ -1,0 +1,302 @@
+{
+  "schema": "grimoire.gr00.hardening.three-way-differential-receipt.v01",
+  "population": "h10-binders-v04",
+  "evaluators": {
+    "A": {
+      "role": "Rust K0 candidate",
+      "output": "h10-binders-A-rust-output.txt",
+      "sha256": "66d8fc5d2bbf3b155987a85818093a04c57a43ae143b8eee5b43c88b9f3ad3aa",
+      "lines": 23
+    },
+    "B": {
+      "role": "existing v03 regression reference",
+      "output": "h10-binders-B-v03-reference-output.txt",
+      "sha256": "66d8fc5d2bbf3b155987a85818093a04c57a43ae143b8eee5b43c88b9f3ad3aa",
+      "lines": 23
+    },
+    "C": {
+      "role": "independently derived clean-room reference",
+      "output": "h10-binders-C-cleanroom-output.txt",
+      "sha256": "b44485e1531778d17b9a0a570835b62e57b57088a92c71216a05addda2bb387f",
+      "lines": 23
+    }
+  },
+  "pairs": [
+    {
+      "pair": "A-B",
+      "counts": {
+        "length_a": 23,
+        "length_b": 23,
+        "length_equal": 1,
+        "identical": 23,
+        "only_in_a": 0,
+        "only_in_b": 0
+      },
+      "differing_fields": {},
+      "examples": []
+    },
+    {
+      "pair": "A-C",
+      "counts": {
+        "length_a": 23,
+        "length_b": 23,
+        "length_equal": 1,
+        "different": 23,
+        "only_in_a": 0,
+        "only_in_b": 0
+      },
+      "differing_fields": {
+        "<payload-order-or-kind>": 5,
+        "instance": 18,
+        "semantic": 12,
+        "snapshot": 18,
+        "source": 12,
+        "steps": 12,
+        "classes": 6,
+        "domain": 6
+      },
+      "examples": [
+        {
+          "line": 1,
+          "a": "h10-binders\tr1\tADMIT\tACCEPTED\t1",
+          "b": "h10-binders\tr1\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 2,
+          "a": "h10-binders\tr2\tADMIT\tACCEPTED\t2",
+          "b": "h10-binders\tr2\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 3,
+          "a": "h10-binders\tr3\tADMIT\tACCEPTED\t3",
+          "b": "h10-binders\tr3\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 4,
+          "a": "h10-binders\tr4\tADMIT\tACCEPTED\t4",
+          "b": "h10-binders\tr4\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 5,
+          "a": "h10-binders\tr5\tADMIT\tACCEPTED\t5",
+          "b": "h10-binders\tr5\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 6,
+          "a": "h10-binders\tq1\tASK\tCOMPLETE\tSUPPORTED\tsteps=21\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=23352c9075657327106a02eba2ba1d5c3d4eef75a5616e856822ce55ace7451d\tsemantic=74cd28067e72c7d2d8655b10262172b44e51348af23dc53e8cea99e008000d67\tinstance=9f9dfeac9b1616ae0654b15ddcf249d3c5f72037dc8c78eef670e705c7e9a664",
+          "b": "h10-binders\tq1\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 7,
+          "a": "h10-binders\tf1\tFIND\tCOMPLETE\tdomain=complete\tsteps=20\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=5f6558fe48367559bc9e8678e2acf2ebe5a1a50ded88883adcc87d1e9467af34\tsemantic=9afca00d60b8a05eafe3800b3cc95da454ae6487da4e235db99f9215978ab9e2\tinstance=d7b57b2b0b111ddbf97651d44e54e291aec4338593540afabb32dd04aef44df9\tclasses=alice=SUPPORTED,bob=UNKNOWN",
+          "b": "h10-binders\tf1\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 8,
+          "a": "h10-binders\tf2\tFIND\tCOMPLETE\tdomain=complete\tsteps=20\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=5105e8526c00d7ae0ee5993d6f9165f970d220208e8965bf431ff509ec713f23\tsemantic=c235443366e2817196f9fa483f5cfec0af8d2f2e93b778f631824b8c747f84c7\tinstance=dee5c2ffafcb72e0cd839166dcb2459d9be7346bde2d4a2808d62995e38205b7\tclasses=alice=REFUTED,bob=REFUTED",
+          "b": "h10-binders\tf2\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 9,
+          "a": "h10-binders\tf3\tFIND\tCOMPLETE\tdomain=complete\tsteps=8\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=e50b7c0b44f8aa2cd46392c716364c7ac764bd1668676fd14f396a84b1e6b44f\tsemantic=9723b09764dd6095378d9454e91042083e04fc577bede455e0fe3fdedc957ff9\tinstance=dafdec52b75598a6c35687b6bc3447473ef81b9bdbd7adafd7db98edb41d5c44\tclasses=bell=REFUTED,key=SUPPORTED,lock=BOTH,pen=UNKNOWN",
+          "b": "h10-binders\tf3\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 10,
+          "a": "h10-binders\tf4\tFIND\tCOMPLETE\tdomain=complete\tsteps=36\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=6daefc1b387ee7109ca599d03259433b3ec8bb37fb068a68ddadf4b9d747163f\tsemantic=b30862a423c11cc81de2da4f31ca90fc0fbc103fe998f02a367949a2c57c20da\tinstance=6a9422ad1cd98b1e715d93fec9ab39008238875fdcc07fe5705f08e00787c3d2\tclasses=alice=SUPPORTED,bob=REFUTED",
+          "b": "h10-binders\tf4\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": "B-C",
+      "counts": {
+        "length_a": 23,
+        "length_b": 23,
+        "length_equal": 1,
+        "different": 23,
+        "only_in_a": 0,
+        "only_in_b": 0
+      },
+      "differing_fields": {
+        "<payload-order-or-kind>": 5,
+        "instance": 18,
+        "semantic": 12,
+        "snapshot": 18,
+        "source": 12,
+        "steps": 12,
+        "classes": 6,
+        "domain": 6
+      },
+      "examples": [
+        {
+          "line": 1,
+          "a": "h10-binders\tr1\tADMIT\tACCEPTED\t1",
+          "b": "h10-binders\tr1\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 2,
+          "a": "h10-binders\tr2\tADMIT\tACCEPTED\t2",
+          "b": "h10-binders\tr2\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 3,
+          "a": "h10-binders\tr3\tADMIT\tACCEPTED\t3",
+          "b": "h10-binders\tr3\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 4,
+          "a": "h10-binders\tr4\tADMIT\tACCEPTED\t4",
+          "b": "h10-binders\tr4\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 5,
+          "a": "h10-binders\tr5\tADMIT\tACCEPTED\t5",
+          "b": "h10-binders\tr5\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "<payload-order-or-kind>"
+          ]
+        },
+        {
+          "line": 6,
+          "a": "h10-binders\tq1\tASK\tCOMPLETE\tSUPPORTED\tsteps=21\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=23352c9075657327106a02eba2ba1d5c3d4eef75a5616e856822ce55ace7451d\tsemantic=74cd28067e72c7d2d8655b10262172b44e51348af23dc53e8cea99e008000d67\tinstance=9f9dfeac9b1616ae0654b15ddcf249d3c5f72037dc8c78eef670e705c7e9a664",
+          "b": "h10-binders\tq1\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 7,
+          "a": "h10-binders\tf1\tFIND\tCOMPLETE\tdomain=complete\tsteps=20\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=5f6558fe48367559bc9e8678e2acf2ebe5a1a50ded88883adcc87d1e9467af34\tsemantic=9afca00d60b8a05eafe3800b3cc95da454ae6487da4e235db99f9215978ab9e2\tinstance=d7b57b2b0b111ddbf97651d44e54e291aec4338593540afabb32dd04aef44df9\tclasses=alice=SUPPORTED,bob=UNKNOWN",
+          "b": "h10-binders\tf1\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 8,
+          "a": "h10-binders\tf2\tFIND\tCOMPLETE\tdomain=complete\tsteps=20\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=5105e8526c00d7ae0ee5993d6f9165f970d220208e8965bf431ff509ec713f23\tsemantic=c235443366e2817196f9fa483f5cfec0af8d2f2e93b778f631824b8c747f84c7\tinstance=dee5c2ffafcb72e0cd839166dcb2459d9be7346bde2d4a2808d62995e38205b7\tclasses=alice=REFUTED,bob=REFUTED",
+          "b": "h10-binders\tf2\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 9,
+          "a": "h10-binders\tf3\tFIND\tCOMPLETE\tdomain=complete\tsteps=8\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=e50b7c0b44f8aa2cd46392c716364c7ac764bd1668676fd14f396a84b1e6b44f\tsemantic=9723b09764dd6095378d9454e91042083e04fc577bede455e0fe3fdedc957ff9\tinstance=dafdec52b75598a6c35687b6bc3447473ef81b9bdbd7adafd7db98edb41d5c44\tclasses=bell=REFUTED,key=SUPPORTED,lock=BOTH,pen=UNKNOWN",
+          "b": "h10-binders\tf3\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        },
+        {
+          "line": 10,
+          "a": "h10-binders\tf4\tFIND\tCOMPLETE\tdomain=complete\tsteps=36\tsnapshot=ctx:ctx;registry:1;evidence:5;domain:1\tsource=6daefc1b387ee7109ca599d03259433b3ec8bb37fb068a68ddadf4b9d747163f\tsemantic=b30862a423c11cc81de2da4f31ca90fc0fbc103fe998f02a367949a2c57c20da\tinstance=6a9422ad1cd98b1e715d93fec9ab39008238875fdcc07fe5705f08e00787c3d2\tclasses=alice=SUPPORTED,bob=REFUTED",
+          "b": "h10-binders\tf4\tOP_ERROR\tUnsupportedInstruction\tproperty",
+          "fields": [
+            "classes",
+            "domain",
+            "instance",
+            "semantic",
+            "snapshot",
+            "source",
+            "steps"
+          ]
+        }
+      ]
+    }
+  ],
+  "classification_status": "NOT CLASSIFIED: see the reconciliation log for each discrepancy"
+}

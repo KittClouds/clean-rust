@@ -1,0 +1,31 @@
+{
+  "schema": "grimoire.gr00.hardening.regression-rerun-receipt.v01",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "phase": "H10-E",
+  "date": "2026-12-07",
+  "purpose": "Fresh rerun of the existing development regressions against the current tree (after A03 discard and H10 changes). Replaces reliance on the V03 receipts for these checks.",
+  "evaluators": {
+    "A": "Rust K0 candidate (workspace grimoire-k0, example k0_fixture_run, cargo --offline)",
+    "B": "existing v03 Python regression reference (reference/gr00_v03_reference.py, python -I)"
+  },
+  "regressions": [
+    {"fixture": "fixtures/h01-direct-v03.gr00", "A_lines": 11, "A_sha256": "c64c70e41a416ed178180f9a6238184c06d73fffbb76243dcf00a8adc79449ec", "B_lines": 11, "B_sha256": "c64c70e41a416ed178180f9a6238184c06d73fffbb76243dcf00a8adc79449ec", "A_equals_B": true},
+    {"fixture": "fixtures/h03-contexts-v03.gr00", "A_lines": 19, "A_sha256": "c1c31090c896d932c3df0daebcd9714fe3ce58e337bf0dac58e1d9eda1fc7f2e", "B_lines": 19, "B_sha256": "c1c31090c896d932c3df0daebcd9714fe3ce58e337bf0dac58e1d9eda1fc7f2e", "A_equals_B": true},
+    {"fixture": "fixtures/dev-population-v03.gr00", "A_lines": 1975, "A_sha256": "af65e961ffe654eaf50931972411baf52c752f80d71e6eabaeb02116ce281f21", "B_lines": 1975, "B_sha256": "af65e961ffe654eaf50931972411baf52c752f80d71e6eabaeb02116ce281f21", "A_equals_B": true},
+    {"fixture": "fixtures/dev-population-v02.gr00", "A_lines": 2052, "A_sha256": "a1da1c99a137c2b5ff18705b2bfeeef33139c1100ee6c349cbfeb01b19d15f0c", "B_lines": 2052, "B_sha256": "a1da1c99a137c2b5ff18705b2bfeeef33139c1100ee6c349cbfeb01b19d15f0c", "A_equals_B": true}
+  ],
+  "exit_codes": {"A": 0, "B": 0},
+  "replay_determinism": [
+    {"fixture": "fixtures/h01-direct-v03.gr00", "run_1_equals_run_2": true, "sha256": "c64c70e41a416ed178180f9a6238184c06d73fffbb76243dcf00a8adc79449ec"},
+    {"fixture": "fixtures/h03-contexts-v03.gr00", "run_1_equals_run_2": true, "sha256": "c1c31090c896d932c3df0daebcd9714fe3ce58e337bf0dac58e1d9eda1fc7f2e"},
+    {"fixture": "fixtures/dev-population-v03.gr00", "run_1_equals_run_2": true, "sha256": "af65e961ffe654eaf50931972411baf52c752f80d71e6eabaeb02116ce281f21"},
+    {"fixture": "fixtures/h10-binders-v04.gr00", "run_1_equals_run_2": true, "sha256": "66d8fc5d2bbf3b155987a85818093a04c57a43ae143b8eee5b43c88b9f3ad3aa"},
+    {"fixture": "fixtures/multictx-v04-population.gr00", "run_1_equals_run_2": true, "sha256": "36b2b61b1607df8c9b2e542dc288d09c668c8304c9d0d606f522c74907df8dff", "lines": 35041}
+  ],
+  "limits_of_this_receipt": [
+    "A and B derive from the same lineage; agreement does not establish mathematical correctness.",
+    "The clean-room reference (C) was not run against the development populations in this receipt; it is not qualified (see GR00-CLEANROOM-REFERENCE-EXPOSURE-RECEIPT.json).",
+    "Output files are scratch artifacts under artifacts/ and are not committed."
+  ],
+  "verdict": "PASS for A equals B on four development populations and for replay determinism on five fixtures. Does not lift HOLD."
+}

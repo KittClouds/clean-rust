@@ -1,0 +1,220 @@
+{
+  "I4_exact_record_transitions": {
+    "definition": "Accepted R13 scorer exact record matcher; compare gold record IDs matched by I0_NATIVE versus I4_EXACT for each document.",
+    "gained_records": [],
+    "lost_records": [],
+    "per_seed": {
+      "101": {
+        "gained_gold_record_ids": 0,
+        "i4_exact_gold_records": 6,
+        "identity_set_transition_check": true,
+        "lost_gold_record_ids": 0,
+        "native_exact_gold_records": 6,
+        "note": "Counts of distinct gold record IDs newly matched or no longer matched; aggregate TP totals can remain unchanged when gains and losses offset."
+      },
+      "202": {
+        "gained_gold_record_ids": 0,
+        "i4_exact_gold_records": 7,
+        "identity_set_transition_check": true,
+        "lost_gold_record_ids": 0,
+        "native_exact_gold_records": 7,
+        "note": "Counts of distinct gold record IDs newly matched or no longer matched; aggregate TP totals can remain unchanged when gains and losses offset."
+      },
+      "303": {
+        "gained_gold_record_ids": 0,
+        "i4_exact_gold_records": 5,
+        "identity_set_transition_check": true,
+        "lost_gold_record_ids": 0,
+        "native_exact_gold_records": 5,
+        "note": "Counts of distinct gold record IDs newly matched or no longer matched; aggregate TP totals can remain unchanged when gains and losses offset."
+      }
+    }
+  },
+  "N0_vs_N1": {
+    "definition": "Same locked IA04-V2 mention inventory. Exact unique byte-span alignment only. Score identity only on mentions native-resolved and gold-resolved; N1 assigns gold partition on that same subset. This is an oracle upper-bound diagnostic, not a callable policy.",
+    "per_seed": {
+      "101": {
+        "N0_exact_partition_documents_on_eligible_occurrences": 550,
+        "N0_native_partition": {
+          "f1": 0.9306666666666666,
+          "fn": 33,
+          "fp": 19,
+          "precision": 0.9483695652173914,
+          "recall": 0.9136125654450262,
+          "tp": 349
+        },
+        "N1_gold_partition_oracle_same_occurrences": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 382
+        },
+        "aligned_identity_status_cross_tab": {
+          "gold_resolved__native_resolved": 1803,
+          "gold_unresolved__native_unresolved": 50
+        },
+        "ambiguous_span_gold_occurrences": 0,
+        "ambiguous_span_prediction_occurrences": 0,
+        "documents": 640,
+        "eligible_documents": 584,
+        "eligible_documents_exact_partition_denominator": 584,
+        "eligible_occurrences": 1803,
+        "gold_mentions": 3620,
+        "prediction_mentions": 2227,
+        "unique_exact_span_aligned_occurrences": 1853
+      },
+      "202": {
+        "N0_exact_partition_documents_on_eligible_occurrences": 494,
+        "N0_native_partition": {
+          "f1": 0.8131241084165478,
+          "fn": 107,
+          "fp": 24,
+          "precision": 0.9223300970873787,
+          "recall": 0.7270408163265306,
+          "tp": 285
+        },
+        "N1_gold_partition_oracle_same_occurrences": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 392
+        },
+        "aligned_identity_status_cross_tab": {
+          "gold_resolved__native_resolved": 1720,
+          "gold_unresolved__native_unresolved": 51
+        },
+        "ambiguous_span_gold_occurrences": 0,
+        "ambiguous_span_prediction_occurrences": 0,
+        "documents": 640,
+        "eligible_documents": 590,
+        "eligible_documents_exact_partition_denominator": 590,
+        "eligible_occurrences": 1720,
+        "gold_mentions": 3620,
+        "prediction_mentions": 2219,
+        "unique_exact_span_aligned_occurrences": 1771
+      },
+      "303": {
+        "N0_exact_partition_documents_on_eligible_occurrences": 507,
+        "N0_native_partition": {
+          "f1": 0.8432267884322678,
+          "fn": 87,
+          "fp": 16,
+          "precision": 0.9453924914675768,
+          "recall": 0.760989010989011,
+          "tp": 277
+        },
+        "N1_gold_partition_oracle_same_occurrences": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 364
+        },
+        "aligned_identity_status_cross_tab": {
+          "gold_resolved__native_resolved": 1729,
+          "gold_unresolved__native_unresolved": 51
+        },
+        "ambiguous_span_gold_occurrences": 0,
+        "ambiguous_span_prediction_occurrences": 0,
+        "documents": 640,
+        "eligible_documents": 593,
+        "eligible_documents_exact_partition_denominator": 593,
+        "eligible_occurrences": 1729,
+        "gold_mentions": 3620,
+        "prediction_mentions": 2177,
+        "unique_exact_span_aligned_occurrences": 1780
+      }
+    },
+    "root_bootstrap": {
+      "ci95_percentile": [
+        0.10791804845335178,
+        0.1705109815333805
+      ],
+      "mean_seed_averaged_f1_delta_N1_minus_N0": 0.13820798179681656,
+      "resamples": 5000,
+      "roots": 160,
+      "seed_repeats_averaged_within_draw": true
+    }
+  },
+  "contracts": {
+    "I4_scoring_contract_v03_sha256": "19b2757fe50a367c3813663a652afc2ec83c48d45424b9b4112a844e2852dedd",
+    "II01_execution_contract_v03_sha256": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8",
+    "R13_scorer_sha256": "56302e8044c841af46d207437457d778479e72624f067c2b24d323bed47cad64"
+  },
+  "development_only": true,
+  "inputs": {
+    "I4_manifest": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I4\\attempt-001\\II01-I4-DOWNSTREAM-MANIFEST.json",
+      "sha256": "84e2e20b007451bc8faf1d195181a27d4adefcd6cade9d113322410c9f26cfc9"
+    },
+    "i4_predictions": {
+      "101": {
+        "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I4\\attempt-001\\seed-101-i4-predictions.jsonl",
+        "sha256": "414459e5c131e9959b84ae53080b595dcea4738205ec41329d2aba8e00617918"
+      },
+      "202": {
+        "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I4\\attempt-001\\seed-202-i4-predictions.jsonl",
+        "sha256": "96050bfd5b315a2c96bf8a55f1c5b60e53a3448f9827e5e2dee6921ff1212e05"
+      },
+      "303": {
+        "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I4\\attempt-001\\seed-303-i4-predictions.jsonl",
+        "sha256": "50020caa8a50b56d7ceab05623f20f7b3d67d7f65b6872c62dd37a762b51d6c2"
+      }
+    },
+    "input": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\input.jsonl",
+      "sha256": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22"
+    },
+    "native_predictions": {
+      "101": {
+        "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-101\\dev-predictions.jsonl",
+        "sha256": "6d4185409de60d496ae3b9f1db81e84cb5dd5a926119b263e14ec5760b20e11b"
+      },
+      "202": {
+        "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-202\\dev-predictions.jsonl",
+        "sha256": "f9d4cc386501abea3ee8ac058a5c66e81dc70f4ababd2356036cfb9fe3f88bdc"
+      },
+      "303": {
+        "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA04\\inference\\dev\\IA04-V2\\seed-303\\dev-predictions.jsonl",
+        "sha256": "3cef8ead11ceb5f52de1014fa6873c0f865d9ceb09da9be4b8cceea1a0262906"
+      }
+    },
+    "source_map": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\source_map.jsonl",
+      "sha256": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b"
+    },
+    "targets": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\targets.jsonl",
+      "sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9"
+    }
+  },
+  "labels_previously_exposed": true,
+  "limitations": [
+    "All rows come from the previously exposed 640-document DEV panel.",
+    "N1 identity metrics are conditional on exact-span aligned occurrences that are resolved in both native and gold annotations; they exclude missed/extra mentions and unresolved identities.",
+    "N1 is perfect on that subset by construction and does not establish that the native system can obtain or consume those identities.",
+    "I4 was selected after DEV-guided identity analysis; record transitions are descriptive, not confirmatory."
+  ],
+  "no_model_execution": true,
+  "population": {
+    "documents": 640,
+    "families": 8,
+    "gold_mentions": 3620,
+    "gold_records_per_seed": 1200,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "seeds_are_repeats": true,
+    "source_roots": 160
+  },
+  "qualification": false,
+  "schema": "kestrel.ii01.n0-n1-i4-record-identity-posthoc.v1",
+  "status": "developmental_posthoc_diagnostic_complete"
+}

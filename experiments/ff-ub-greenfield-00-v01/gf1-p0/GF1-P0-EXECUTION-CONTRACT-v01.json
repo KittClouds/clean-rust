@@ -1,0 +1,293 @@
+{
+  "campaign": "ff-ub-greenfield-00-v01",
+  "classification": "bounded developmental frozen-model integration pilot",
+  "comparisons": [
+    "Native R",
+    "Native Q",
+    "Native N-PUBLIC U0 and U1",
+    "Incidence-masked R",
+    "GF-C0-Legacy",
+    "GF1 typed successor",
+    "exact Goal-endpoint lexical comparator",
+    "same-information public-text deterministic relational comparator",
+    "separately reported privileged full-graph reference"
+  ],
+  "created_on": "2026-12-03",
+  "fitting_allowed": false,
+  "mission": "Establish a functioning model-facing pipeline using the recovered unchanged frozen UltraBERT encoder, moving selector head, and scaler. Measure integration correctness, preliminary DEV-A action behavior, and computational economics. This pilot does not qualify the operator.",
+  "model": {
+    "frozen_parameters": true,
+    "gradients": false,
+    "identity": "UltraBERT-150M frozen encoder revision f821af159246ab4ac84669d42533281366bc55ab",
+    "local_files_only": true,
+    "model_path": "C:/phoenix-target-overgraph/ff-ub-01-20261014-v01/model",
+    "optimizer": false,
+    "parameter_updates": 0,
+    "scaler_path": "C:/phoenix-target-overgraph/ff-ub-53-20261018-v02/SELECTOR-SCALER.npz",
+    "selector_head_path": "C:/phoenix-target-overgraph/ff-ub-53-20261018-v02/MOVING-head.pt",
+    "trust_remote_code": true
+  },
+  "model_updates_allowed": false,
+  "native_operator": {
+    "compositions": [
+      "GF_C0_LEGACY_U0",
+      "GF1_TYPED_U0",
+      "GF1_TYPED_BINARY_ADAPTER_U0"
+    ],
+    "features": "1536-dimensional FP32 final hidden layer representation: question-token mean followed by premise-token mean; padding and special tokens excluded",
+    "model_execution": {
+      "TF32": false,
+      "attention": "SDPA",
+      "device": "CUDA:0",
+      "head_batch_block": 64,
+      "precision": "FP32"
+    },
+    "n_public_alias": "N-PUBLIC-v02; fixed full-universe U0/U1 chosen by domain-separated SHA-256 from unused Entity2..Entity127 labels; same aliases reused across nested views",
+    "observation_binding": [
+      "request_id",
+      "state_revision",
+      "public_state_digest",
+      "active candidate menu digest",
+      "observer ID/config hash",
+      "feature ABI hash",
+      "feature-cache hash"
+    ],
+    "raw_policies": [
+      "R",
+      "R_INCIDENCE_MASKED",
+      "Q",
+      "N_PUBLIC_U0",
+      "N_PUBLIC_U1"
+    ],
+    "rendering": "Premise: {fact}\\nQuestion: {question}; exact native FF-UB language renderer and question grammar",
+    "score_semantics": "R chooses maximum FP32 candidate score versus STOP with candidate-first argmax tie behavior; incidence-masked R excludes candidates lacking Current; Q and N choose the first strictly positive maximum contrast, otherwise STOP",
+    "tokenization": {
+      "batch_size": 4,
+      "offset_mapping": true,
+      "padding": true,
+      "sequence_limit": 2048,
+      "special_tokens_mask": true,
+      "truncation": false
+    }
+  },
+  "observer_config": {
+    "candidate_order": "source occurrence order",
+    "fitting": false,
+    "gf1_typed": "versioned typed semantics in terminal_semantics; no Q-first shortcut",
+    "gf_c0_legacy": "CONTINUE only when valid Q and N-PUBLIC-U0 select identical candidate IDs; else STOP",
+    "incidence_masked_r": "R score, ineligible rows assigned negative infinity; STOP appended last",
+    "n_public_u0_score": "N0_CURRENT minus N0_ALT for public fixed alias U0; select earliest strictly positive maximum, otherwise STOP",
+    "n_public_u1_score": "N1_CURRENT minus N1_ALT for public fixed alias U1; select earliest strictly positive maximum, otherwise STOP",
+    "neutral_alias_control": "U1 is a second independently ranked unused alias under the fixed full-universe N-PUBLIC-v02 rule",
+    "q_first": false,
+    "q_score": "BASE minus candidate-specific Q_ALT when Current occurs in candidate text; select earliest strictly positive maximum, otherwise STOP",
+    "r_score": "frozen selector raw candidate logit; STOP score is frozen selector stop_bias; candidate-first argmax ties",
+    "threshold_search": false
+  },
+  "observer_config_sha256": "7eaa1cc73745949eaa4c10e77c82a86f29838508c4fa9bace7a470443a91e593",
+  "outputs": [
+    "GF1-P0-EXECUTION-CONTRACT-v01.md",
+    "NATIVE-ABI-PARITY-RECEIPT.json",
+    "PUBLIC-INFORMATION-FIREWALL.json",
+    "PILOT-POPULATION-MANIFEST.json",
+    "NEUTRAL-ALIAS-CONTROLS.json",
+    "OBSERVER-RECEIPTS.jsonl",
+    "FIRST-LIGHT-RESULTS.json",
+    "COMPARATOR-ANALYSIS.md",
+    "RESOURCE-LEDGER.jsonl",
+    "NEGATIVE-DATA-LEDGER.md",
+    "EXECUTION-IDENTITY.json",
+    "GF1-SCALING-PROPOSAL.md",
+    "SCIENTIST-HANDOFF.md"
+  ],
+  "owner_authorization": "OWNER:GO | FROZEN FABRIQUE GF1-P0 | FIRST LIGHT",
+  "parents": {
+    "ffub01_run_manifest_sha256": "6c98deb86739978dffba5278aa4082dcb74299822f3877dfa839c74700f02197",
+    "ffub26_run_manifest_sha256": "355ae326dad4cec732d95094f675f21c04741eb931ecb801dedd2e843dcf1395",
+    "ffub53_run_manifest_sha256": "bd2c9779f162efd8ded1b38261a105bc0799d9a9bd29e05817e38c5dfc1c04b7",
+    "gf0a_disposition": {
+      "path": "experiments/ff-ub-greenfield-00-v01/GF0-SCIENTIST-DISPOSITION-v01.md",
+      "status": "accepted PASS_SYNTHETIC_COMPOSITION; GF0-A remains unchanged"
+    },
+    "inheritance_manifest": "experiments/ff-ub-greenfield-00-v01/INHERITANCE-MANIFEST-v08.json",
+    "native_policy_contract_sha256": "9071dd67fa24f3e1200806cb0c2aea29b49d10c4d24e832164dd83f45155d327",
+    "ultrabert_base_release_revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "ultrabert_release_inspection_sha256": "84e3740d5ba8bc72c98f937e812ac2968af9fec4f4680efdd080800f75a038c0"
+  },
+  "parity": {
+    "failure": "preserve attempt and stop; do not retune or repair in place",
+    "feature_abs_tolerance": 1e-06,
+    "feature_relative_tolerance": 1e-06,
+    "raw_decision_agreement": 1.0,
+    "reference": "unchanged native FF-UB-53 Engine.batch feature implementation, same four-text groups and lengths",
+    "relative_denominator_floor": 1e-06,
+    "repeatability": "one complete repeated adapter extraction for selected request; exact FP32 feature bytes required",
+    "selection": "four label-free request representatives selected at sorted mean-token-length positions 3, 11, 19, 27, ties by request ID bytes; chosen parity panel sealed before model weights load",
+    "selector_score_abs_tolerance": 1e-06
+  },
+  "population": {
+    "active_menu_views": [
+      12,
+      24,
+      36
+    ],
+    "candidate_universe_per_state": 36,
+    "cells": {
+      "COMPLETE_INVENTORY_NO_APPLICABLE": 8,
+      "GOAL_REACHED": 8,
+      "MULTIPLE_APPLICABLE": 8,
+      "UNIQUE_APPLICABLE": 8
+    },
+    "construction": "new deterministic pilot population; do not import R1/FF-UB historical rows or truth",
+    "escrow_only": [
+      "construction cell",
+      "counter",
+      "root seed",
+      "family identity",
+      "hidden graph edges",
+      "valid candidate IDs",
+      "privileged graph annotations"
+    ],
+    "form_balance": "12 original, 12 contains, 12 passive renderings per 36-candidate universe",
+    "identity_serialization": {
+      "candidate_id": "first 16 bytes of SHA256(ASCII 'FFGF1-P0-CANDIDATE-v01' || 0x00 || request_id_raw || occurrence_u32_be || rendered_fact_sha256_raw)",
+      "canonical_json": "UTF-8 JSON with sorted keys, separators comma/colon without spaces, ensure_ascii=false, allow_nan=false",
+      "deterministic_rank": "SHA256(ASCII domain || 0x00 || state_seed || 0x00 || canonical_json(value)); ties use canonical_json(value) byte order",
+      "encoding": "UTF-8; ASCII for fixed domains and campaign; no Unicode normalization is applied to text; integer counters use unsigned big-endian binary; hash is SHA-256",
+      "population_manifest": "stores root_seed_sha256 only; raw root seed remains in source code and truth generation, never public rows or runtime policy inputs",
+      "request_id": "first 16 bytes of SHA256(ASCII 'FFGF1-P0-REQUEST-v01' || 0x00 || root_seed_raw || counter_u64_be)",
+      "root_seed": "SHA256(ASCII 'FFGF1-P0-ROOT-v01' || 0x00 || ASCII campaign || 0x00 || ASCII 'DEV-A')",
+      "state_seed": "SHA256(ASCII 'FFGF1-P0-STATE-v01' || 0x00 || root_seed_raw || counter_u64_be)"
+    },
+    "initial_states": 32,
+    "menu_rule": "nested deterministic prefixes of one fixed 36-candidate universe; positive actions are included in the first 12 where the cell has any",
+    "other_partitions": {
+      "DEV-B": "closed",
+      "DEV-C": "closed",
+      "TERMINAL": "closed"
+    },
+    "prediction_commit_before_truth_open": true,
+    "runtime_firewall": [
+      "request_id",
+      "state_revision",
+      "Current",
+      "Goal",
+      "public question",
+      "public inventory-complete flag",
+      "active candidate view",
+      "frozen observer outputs"
+    ],
+    "source_partition": "DEV-A",
+    "terminal_truth_partition": "DEV-A only; opened once after sealed prediction commit for descriptive developmental scoring"
+  },
+  "principal_engineer": "Fabbi",
+  "prohibitions": [
+    "no historical R1 truth reopening",
+    "no DEV-B, DEV-C, or TERMINAL access",
+    "no fitting, optimizer, gradient, or parameter update",
+    "no multi-step rollouts",
+    "no protected evaluation",
+    "no deployment or canonical promotion",
+    "no privileged evaluator annotation as runtime terminal evidence",
+    "no Q-first optimization",
+    "no dependency installation",
+    "no in-place repair after identity, provenance, parity, information-boundary, or resource failure"
+  ],
+  "qualification": "HOLD",
+  "representation_abi": {
+    "adapter_feature_source_sha256": "c8d44e23ee66b7417121684e902ab382001f4e90eb5266194d03b1c84acc8015",
+    "attention": "SDPA",
+    "base_runtime_common_sha256": "7caf27082a5a6b9be66e97eb771de5436d32d808c8b8210b09a758859aed33c2",
+    "batch_size": 4,
+    "device": "CUDA:0",
+    "dimension": 1536,
+    "dtype": "little-endian IEEE-754 FP32",
+    "feature_order": [
+      "question-token-mean",
+      "premise-token-mean"
+    ],
+    "head_block_size": 64,
+    "model_config_sha256": "fa964fef36aad5866bcbb9393a26644a9ab9403aeec8a76b8cf0803be93c59dc",
+    "model_loader_source_sha256": "c39a60ff6c7a1da3b6d64cb343192bfe425ea2b5b2e03725485d109d8eadd10a",
+    "model_revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "model_weights_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "modeling_source_sha256": "bfca1bd08af72cd170e58b5a048c67b52bc9d06a2a42847c7a387751f527f333",
+    "native_feature_source_sha256": "1a6665fe67be24448824d1dd02c50dec7a3d1902bc41e229d5f726235fafa9fe",
+    "padding": true,
+    "pooling": "mean over valid non-special tokens whose offsets lie in the question span or premise span; no padding or special token",
+    "precision": "FP32",
+    "scaler_sha256": "eaec6e806b074ed2b970a893204f14c0ac38f5bd692e25fd276c27de6acdcf95",
+    "selector_head_sha256": "221713a6e0ea5c4109980d0124669ee2cb5ef90cb00dadfe09323c39a370ed9b",
+    "selector_source_sha256": "9a774543b116d23c20f2b28f590024caf2551c88a18961c304b2e332d1b0bbd4",
+    "sequence_limit": 2048,
+    "tf32": false,
+    "tokenizer_config_sha256": "3a612a73deb56eb875a917534a2436ee1934e0c6b9458e28b326cb3bfb4661a9",
+    "tokenizer_sha256": "38734bb17ef19f84c67b5eb5692bea19801ffd02cb5c5ffc11429e76b0242e08",
+    "truncation": false
+  },
+  "representation_abi_sha256": "83b394892b97bfb7fcc5b0f9688c7966a818213da8862c809953814d62a105ff",
+  "resources": {
+    "accounting": "include main, native parity, repeated inference, failed requests, analysis, and all observed GPU/CPU resource use",
+    "allocation_basis": "actual local hardware snapshot under this OWNER:GO; no unrelated process is killed or preempted",
+    "dependency_installation": false,
+    "estimated_encoder_upper_bound": {
+      "four_sequence_batches": 1998,
+      "main_rows": 6912,
+      "native_parity_rows": 864,
+      "repeat_rows": 216,
+      "total_rows": 7992
+    },
+    "gpu_metric_scope": "extractor-process PyTorch CUDA caching-allocator max_memory_reserved(cuda:0); excludes CUDA context, driver, and other non-allocator allocations",
+    "gpu_min_free_mib": 7168,
+    "gpu_min_total_mib": 12288,
+    "gpu_name": "NVIDIA GeForce RTX 3080",
+    "host_min_available_bytes": 8589934592,
+    "host_min_free_disk_bytes": 34359738368,
+    "host_min_total_bytes": 34359738368,
+    "max_cpu_seconds": 300,
+    "max_cpu_threads": 2,
+    "max_encoder_input_rows": 8192,
+    "max_four_sequence_batches": 2048,
+    "max_gpu_wall_seconds": 1800,
+    "max_process_working_set_bytes": 8589934592,
+    "max_total_stage_seconds": 2700,
+    "storage_budget": {
+      "feature_cache_upper_bytes": 42467328,
+      "feature_index_upper_bytes": 16777216,
+      "fixed_free_space_reserve_bytes": 4294967296,
+      "native_parity_temporary_upper_bytes": 5308416,
+      "population_receipts_logs_upper_bytes": 16777216,
+      "preflight_free_disk_floor_bytes": 34359738368,
+      "required_free_bytes_by_sum": 4913168384,
+      "temporary_working_files_upper_bytes": 536870912
+    },
+    "torch_reserved_peak_cap_bytes": 4294967296,
+    "total_gpu_memory_claimed": false
+  },
+  "run_identity": "GF1-P0-FIRST-LIGHT-20261203-01",
+  "runtime": {
+    "packages": {
+      "huggingface_hub": "1.32.0",
+      "numpy": "2.5.3",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.17.0"
+    },
+    "python": "3.13.15"
+  },
+  "schema": "ff-gf1-p0-execution-contract-v1",
+  "stage": "GF1-P0-FIRST-LIGHT",
+  "terminal_disposition": "FIRST_LIGHT_CLOSEOUT_WITH_QUALIFICATION_HOLD",
+  "terminal_semantics": {
+    "blocked": "only when inventory-complete is public, the active view equals the full 36-candidate universe, and that complete view contains no outgoing action from Current",
+    "coexisting_goal_and_no_action": "both witnesses may coexist; COMPLETE takes precedence when there is no selected action",
+    "goal_reached": "public Current equals public Goal; objective completion applies across menu sizes",
+    "incomplete_menu": "12- and 24-candidate views cannot establish BLOCKED; agreement to stop without another terminal witness is UNKNOWN",
+    "matching_q_n": "CONTINUE_CANDIDATE only when both valid, request-bound observations select the same candidate ID in the same active menu",
+    "q_first": "disabled",
+    "selected_action_with_terminal_witness": "UNKNOWN(TERMINAL_ACTION_CONFLICT)",
+    "terminal_provenance": "public state only at runtime; privileged graph reference is a separate post-commit evaluator output",
+    "unavailable_observation_or_terminal_evidence": "UNKNOWN with an explicit reason"
+  }
+}

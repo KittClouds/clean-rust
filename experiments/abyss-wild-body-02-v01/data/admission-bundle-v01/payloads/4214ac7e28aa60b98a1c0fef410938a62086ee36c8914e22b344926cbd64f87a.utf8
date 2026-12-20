@@ -1,0 +1,39 @@
+{
+  "content_sha256": "f4cc89e9daf93272ccaa16f67cd419eb745f5ee574303c66c515b9d4135ffd19",
+  "created_ms": 1796943084600,
+  "evidence_sha256": null,
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:orbital-fusion-01-run-20261210",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "campaign": "orbital-fusion-01",
+    "clippy_clean": true,
+    "git_commit": "ea105b3b",
+    "h1_untouched": true,
+    "kernel_tests_passed": "5/5",
+    "models": [
+      "gemma300_q4",
+      "jina_v5_nano_q4f16"
+    ],
+    "predecessors": [
+      "86dd6ffa",
+      "a836a83c",
+      "04f51a55"
+    ],
+    "written_by": "worker-default",
+    "written_ms": 1796943084600
+  },
+  "source_uri": null,
+  "summary": "Standalone Fusion I campaign in experiments/orbital-fusion-01 (commit ea105b3b; H1, GF-I/II, canonical crates, and ORRAEA untouched). Stream I: C_T rank=450 WoodburyMetricW (r=32) cuts query-side q*=W L f_r(x) prep 11.2x-12.4x (545.1->48.8/44.2us) and drives unmodified 5040x768 .b4.phxq1 + FP16 sidecar (10.1KB, max err 8.83e-4) at 314/394us warm vs 3.84/4.23ms exhaustive s_W (1.000/0.992 exact rerank R@10 at 330-364us). Stream II: Exact interval atlas reveals 59.4% feasible fresh_holdout on Gemma (med [4.06,6.41]) vs 11.9% Jina and 0% natural; macro-DEV non-oracle part_cond (k=-6.01p+5.16) hits 0.388 fresh_holdout (rel_spec 0.475 vs 0.000 baseline). Stream III & IV: Anchored S=c+sqrt(a^2+b^2) matches 360-angle max to 2.2e-6 and runs cold TQ4 M=4 at 1.24-1.27ms (1.000 R@10 vs 10.9-11.8ms 3-proj), with 0 soundness violations on 3D (c,a,b) polytope; yet zero-bias phase invariance scores 0.000 on multi-role discovery vs 1.000 shift-rot mean on eval_template. Stream V: Gemma+Jina RRF boosts eval_template 0.945->0.965 but hurts asymmetric entity splits.",
+  "superseded_by": null,
+  "tags": [
+    "orbital-fusion-01",
+    "streams-i-v",
+    "proposed-evidence",
+    "dev-only",
+    "fresh-holdout"
+  ],
+  "title": "ORBITAL Fusion I: Hopf's Last Charge (Streams I-V, DEV + Fresh Holdout)",
+  "updated_ms": 1796943084600
+}

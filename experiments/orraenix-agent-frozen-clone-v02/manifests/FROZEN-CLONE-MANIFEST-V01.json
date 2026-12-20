@@ -1,0 +1,3058 @@
+{
+  "clone_id": "orraenix-agent-frozen-clone-v01",
+  "base_candidate": "FDR-11-R2",
+  "staged_utc_date": "2026-12-16",
+  "clone_state": "STAGED_NOT_LAUNCHED",
+  "qualification": "HOLD",
+  "authority": "proposed",
+  "review_kind": "exploratory_ai_only",
+  "upstream": {
+    "v01_freeze_manifest_sha256": "f8ca49beefb4def57cf1ee0149fdb680b831e57f9a59f19ea64bcaa76a2f6f2f",
+    "r2_freeze_manifest_sha256": "3887af06fbc9df0480ce9fae60f80f2aa62b2c71642ba8e3822cc1eb0f8cb69e",
+    "r2_host_sha256": "84d6cc139ad0c9819e85a02afa2498e51302c070e4da6c8e2201895e400632ae",
+    "v01_library_run": "research:run:orraenix-foundry:fdr11-v01-a001:c98c162d71c3d0455f82",
+    "r2_library_run": "research:run:orraenix-foundry-fdr11-v02:a001:2bd694303323e5cd67aa",
+    "benchmarks_rerun": false,
+    "r2_open_gates": [
+      "24-hour wall-clock soak",
+      "owner visual GUI sign-off"
+    ]
+  },
+  "interface": {
+    "mcp_tool_count": 14,
+    "includes_live_workbench_tools": false,
+    "stdio_bound_principal": "remote_scientific_agent",
+    "published_tools_are_read_only": true,
+    "maintenance_admin_telemetry_shutdown_exposed": false,
+    "watcher_enabled": false,
+    "state_isolation": "clone-only per MCP process",
+    "embedding_dependency": "pinned local 768D Jina pipe; not bundled"
+  },
+  "source_scope": {
+    "indexed_remote_visible_files": 208,
+    "excluded_modified_or_untracked": true,
+    "excluded_foundry_archive_untracked_files": 12,
+    "benchmark_corpus_note": "R2's reported 267-file owner-visible corpus is not the clone's 208-file remote-agent snapshot.",
+    "original_file_set_parity": "NOT_ESTABLISHED: the R2 release freeze records root revisions and counts, but has no per-file benchmark input manifest",
+    "roots": [
+      {
+        "repo_name": "clean-rust",
+        "original_repo_root": "C:\\code land\\clean-rust",
+        "original_commit": "4667d3288845dd25d4801b3f8658744cb4cbdb51",
+        "original_subroot": "rust",
+        "snapshot_git_commit": "ec7a50761d6fa278cae853a8f34511d371d5a0eb",
+        "file_count": 120,
+        "files": [
+          {
+            "path": "dragonfly/crates/dragonfly-aho/examples/standalone_consumer.rs",
+            "original_blob": "590d51bd2a7c3ca5bafebd663d932aecda5a2af9",
+            "bytes": 5807,
+            "sha256": "50b786e2b73ad49ff41866b7507ec2f6cd041528a7a785a97ff77d1cd660383c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho/src/lib.rs",
+            "original_blob": "f664c80fa6d69213bdc7c74afe074e91b607e297",
+            "bytes": 54700,
+            "sha256": "161ddb46f93a798cab6bdc0604f8d76bb167593fc8e8406bf59c6a2fdd5e652c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho/tests/consumer_transcript.rs",
+            "original_blob": "72593ec83a079c3378943da4724214acb25856c1",
+            "bytes": 536,
+            "sha256": "2ab1f3ec285b53d6a43342d1006083b2de9ca9bd0e3e17224444dede8ca89fee"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/src/build.rs",
+            "original_blob": "fef9f82cbf07d0618ef260e16626741a91eb4b17",
+            "bytes": 16679,
+            "sha256": "e7cfae3d6040be364610273ddfb946d3bfcf766256a4cc47825fad635aa72dc5"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/src/diagnostics.rs",
+            "original_blob": "a3d823616f6d5dd65f2d872bf79b2d845516b167",
+            "bytes": 1918,
+            "sha256": "6d8d0118eb163a99ee2b7cb74c5760d41ba25f4506910b8dcc22615829685b10"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/src/fault.rs",
+            "original_blob": "5c1f49d42529f105831e411a83959ce552f8e19b",
+            "bytes": 1454,
+            "sha256": "87ea4a93f659f8464392c942f4d39cc3b02ce8dc5b84d9616a2b3f89f038516c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/src/lib.rs",
+            "original_blob": "d42356e5bde9da5924eb46f95ebdd7fc33146d63",
+            "bytes": 17750,
+            "sha256": "e0879a2b7646508fcf579798d4964bc14b14a1976a20e25a5689ed5baee85f9e"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/src/scan.rs",
+            "original_blob": "9a4edd4572994a2d9f768c497536765c3e463aff",
+            "bytes": 6415,
+            "sha256": "ccfe9e3d7e8d770065974e16a9d2e8294dab0087c02740a8a5c2ac4857f3da33"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/src/tests.rs",
+            "original_blob": "827938007ab767dde51eef8aed6320d9073787f0",
+            "bytes": 23324,
+            "sha256": "a71ef2796db7d59aa2ccad5ddc4cfa9dce9833de9ca75cf71fdaf3a04a721e17"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/tests/common/mod.rs",
+            "original_blob": "3c63bc8309cc8f0543c0c65aa07e9d920ca031b6",
+            "bytes": 4798,
+            "sha256": "a7a535bea2456bbe2927dd2144326d21e1dc07e2e669cf6fce1b6db9dfc190be"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/tests/faults.rs",
+            "original_blob": "f6355387cc648248f2756459fa6a16d3e21f5cc1",
+            "bytes": 3334,
+            "sha256": "d763e63e885aeb0a4da2b7afe9889aadeb0cecac6032c1c7de5b644952c2dcf2"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-aho-dw/tests/parity.rs",
+            "original_blob": "eb651fe07358251dce34f86dfeda9e33807a54fc",
+            "bytes": 2065,
+            "sha256": "161d999014fcaa0d314fbf406517256d6fa31ababbe832ffb4ca430dd8e0183a"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-alex/src/lib.rs",
+            "original_blob": "bde879fd77259b75b8cd61d996678a9afa5b546d",
+            "bytes": 34504,
+            "sha256": "e975679c8cf48b3e6f0f3f92f4fe837a25afe4182fa1b954d80f50024c4d594e"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/examples/integrated_consumer.rs",
+            "original_blob": "9cf3e1bfc1d9190da0c9031f6472b2c2b7397a46",
+            "bytes": 7855,
+            "sha256": "e3a934c66269c9251d4b9485c1386e26d17e7e699189c615791070c6f10a7a97"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/src/generation.rs",
+            "original_blob": "b9226c3166340dfa0c82b6898aedf4f89d6800cd",
+            "bytes": 26939,
+            "sha256": "4468c13379435471ae8f1dfae18fd2011e19dde7686de380768ef9c327d9d36c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/src/lib.rs",
+            "original_blob": "d9ac4b54fde02274fe905aa302008872dd62d42e",
+            "bytes": 1570,
+            "sha256": "ddf23ea1e6a6b6a0101de92db37b139e6322a993482f5d108172a9565a92a7e6"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/src/store/tests.rs",
+            "original_blob": "9bd5759ef62248438f10554409aa4a70361bbd32",
+            "bytes": 3608,
+            "sha256": "87c24f3ea3339d345229548a7ed2bbf64a30b8f91b870ecdd844379ed5580247"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/src/store.rs",
+            "original_blob": "3fe6eb36c7c65b06f9bcc5efea35aeb3d5147c50",
+            "bytes": 29686,
+            "sha256": "9d064b87d6cc931516613e24556770674a10626c832a88cdce2a83ef41db77f2"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/arena_and_metrics.rs",
+            "original_blob": "4807c5071ca88c5623a981df497d8bdca783a51a",
+            "bytes": 1681,
+            "sha256": "e4587693086c42da5870478522995fbaa563c7ce9575db7fb1e99fa59e517201"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/bulk_finish_failure.rs",
+            "original_blob": "0a0785cabc52c1f9d73a88541965a1d614eceac9",
+            "bytes": 2032,
+            "sha256": "d2ab93132de9a25732426fb2d1a8b6534dd6360decc11f52972436ef0a0ba636"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/cancelled_mutation.rs",
+            "original_blob": "c9a36862f9b390e718472819abd34aa3f2e392d9",
+            "bytes": 1853,
+            "sha256": "652ad97ef4146d298c0e817b28339261f20998843718428ec0d4cf4ff266f3be"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/common/mod.rs",
+            "original_blob": "72cfe6b7768d7b8eb2be6a2df009c0b4e164f334",
+            "bytes": 2864,
+            "sha256": "98551ae683ffdcf215253bef8f32b0fd6e427e918a2caa0d48cbb91b06162edc"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/concurrency.rs",
+            "original_blob": "2c1ae2342001b525f06125680453733d2ba737cf",
+            "bytes": 11502,
+            "sha256": "8aecd8a3f56ee6cc7485f56580c602f5478a0301955bbd4ec62ad3735d295939"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/consumer_transcript.rs",
+            "original_blob": "2a95bf6e689d202c9492b0f665706471826a3b19",
+            "bytes": 521,
+            "sha256": "b5092f5d7aa0b0281c1f044c86cd29f1e0272bbd50f6141673b2f25a254a2fdd"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/golden_digests.rs",
+            "original_blob": "935904568c7cb87900c48ca73275b74ca1f951ee",
+            "bytes": 2527,
+            "sha256": "dd79bc39d09ab3aae2e991d94e4099d8ad5f8f0c9ebd4bde5791ea3e674ae0ca"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/lexical_consistency.rs",
+            "original_blob": "aaa873c1c38029ad85bb1a4f43eb86d5b720a53b",
+            "bytes": 13112,
+            "sha256": "0344558694d0b84032e6a1d6109d8f399fd553c8df8492d378b83324d35ad368"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/publication.rs",
+            "original_blob": "5b9a4bdebf9e1972e1d0134767c834f56867fbd1",
+            "bytes": 9774,
+            "sha256": "e55d7de2e364a6fa12e2a7b021228b40c141a324a7a3114ea5142908508cb180"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/random_sequences.rs",
+            "original_blob": "e5e83f97101c8217831d6437c9b11c2c676c8fb5",
+            "bytes": 10491,
+            "sha256": "08ca2b0efd312320eccb0aa97ae8fcede08955af3ccd8b3888a27575620cbcbe"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/recognition_renewal.rs",
+            "original_blob": "46f7d5c865b1fe6a4d18040fe53ac2e397e6f2cb",
+            "bytes": 15665,
+            "sha256": "5903f7e53587b8d5905d0072246a8a8d968bad5211a09dc1b4eb9d003be92b2f"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-chrysalis/tests/resource_refusal.rs",
+            "original_blob": "c5cdf18ba78309fa92ff1c3f59d8cc3623b44605",
+            "bytes": 9843,
+            "sha256": "635a7c6b16693f01a8963424ece8cc183ec9ad9ea663ed154425bc002fbf8ee3"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/examples/standalone.rs",
+            "original_blob": "ceded464140b506368f2c27d88f461592d5eb3d3",
+            "bytes": 2051,
+            "sha256": "a28b489cdf7e764139844e751324dc1491b8b5c6231dacbeb142d1e87701c796"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/src/alex_profile.rs",
+            "original_blob": "f91f5c7bd80b05cc311a6303a776f6b08a2386a7",
+            "bytes": 4235,
+            "sha256": "f213e77c25c869bdbad879a4adc5154e91eeb226e5b64b9e8111de4de165ea94"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/src/bytes.rs",
+            "original_blob": "2270b32cfa5135ec089e52e088da729235aa6ef1",
+            "bytes": 5390,
+            "sha256": "d7291c531d2367159234ae94f613201aec84f5c20fc9a67a45e22e3b2ea6f2cb"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/src/lib.rs",
+            "original_blob": "83302489be26518301e0a9a9d2943e8b5fb7d494",
+            "bytes": 3069,
+            "sha256": "ef513e035baedca5d37bef062ef999e5214d85aff13ab3d43424dd0ffd605845"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/src/matcher.rs",
+            "original_blob": "30350a95ba5cc8f823b21f16e5b03e11a6551dc5",
+            "bytes": 9423,
+            "sha256": "680952f86ceee05256f5d19f1231699daa5ebd98cc60eca6a370a870f0d67a33"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/src/policy.rs",
+            "original_blob": "c40f7cade7a06ef8d0267bfd71bd7815c138d17b",
+            "bytes": 3276,
+            "sha256": "3b5f071cdaf5a14515c18b57bc15e7e6f245ed7d6597c5a18a4732163c99782a"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/src/verify.rs",
+            "original_blob": "4a1b3510f668929e3c8f5677e15369dbcd869093",
+            "bytes": 4986,
+            "sha256": "19f9e1401e0d6d28926459f24b2a4211fc2aa3adff58c91b184d7bc297ba4a30"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/tests/oracle.rs",
+            "original_blob": "bb69d0d4374e4a89cef2f460370f9352ff012ca4",
+            "bytes": 5977,
+            "sha256": "ab9298b8a0bca7105db7f75f4bb207ae984ebfaf07862ce78bd4aad706245cc1"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev/tests/support/reference.rs",
+            "original_blob": "f4873a0426e7bf5166aabe8b8681da549497932d",
+            "bytes": 12835,
+            "sha256": "7e49469f8bea076a62f960964a22074916160480e27d61357595f02dfd170031"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/examples/chrysalis_search.rs",
+            "original_blob": "cdbb96e2fce63d12922acbad564d2ccec774b659",
+            "bytes": 1847,
+            "sha256": "286ddbf6cebb3f49d45b89c5978b6b5766f632f45a39ea781a1fe42e0bd724fd"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/examples/pharos_candidates.rs",
+            "original_blob": "25f5ac774614b942dcb5831df86e2eef537b23c7",
+            "bytes": 13225,
+            "sha256": "46041e6e854b3111f8e2158767caddb9632f0f7d73fa22262976cc4d5752940e"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/src/automaton.rs",
+            "original_blob": "9a8308292def62c4f05c1c0c4977e1840a2d080d",
+            "bytes": 2346,
+            "sha256": "daf0b85f39ca22c3b51892aa789b90d99b83c06d141cbd47fa1fa9bd7ecfeb1c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/src/dictionary.rs",
+            "original_blob": "856985b34ac6870a01e784889713f4bd1c1b9430",
+            "bytes": 9163,
+            "sha256": "004f33875ec3964eb7ef391782add8db781d9d03d297e357384031dc624f5daf"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/src/error.rs",
+            "original_blob": "8689f371922451572c5c093f06a89a5c3ee1035e",
+            "bytes": 1322,
+            "sha256": "1237e1b5def94ef4055ea20bf4b0a340d273e0b86cb9db674f6651c714c7321e"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/src/lib.rs",
+            "original_blob": "28ffc6e4bbef8258da253119bb11d43f5bc3f7a7",
+            "bytes": 1637,
+            "sha256": "7949b106f055e7300c912e765d0b8f56d3515eb67096bb3ecd8f4fb9e96e670f"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/tests/dictionary.rs",
+            "original_blob": "282673009749a0f4aa5d9d5fc0281c0375483502",
+            "bytes": 6955,
+            "sha256": "f452c129ef722ec6d12e19fa48de0d5b2c2fabfabceca76c4da037c2a54401b5"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-lev-chrysalis/tests/logical_model.rs",
+            "original_blob": "39bdbf3ab73e42a3a3e7651ec8e663fc3b4f4c1c",
+            "bytes": 6959,
+            "sha256": "64d2a6a926f5847f4a108c53f725e020d10de91e4642c324d219a5f428bc158c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/examples/pharos_consumer.rs",
+            "original_blob": "d8a8aaaf59388e6ba8694710c8280abf2ef77dce",
+            "bytes": 3676,
+            "sha256": "8f3489d7400dfc6cc634bb7f71d4ab5314f407f17a6573e2f4acf0e00b1588bf"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/examples/standalone_consumer.rs",
+            "original_blob": "618ea31d1008d8e20080cb212e05b3ebf98d5523",
+            "bytes": 5634,
+            "sha256": "b01e9ae00f712eafa9937b068fc8732d15b07cbe85db430e6c3396f4ac887613"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/error.rs",
+            "original_blob": "cda073ba217c61c19883a99a1166950df46f12d6",
+            "bytes": 3272,
+            "sha256": "33049f46ea54ae2533ed0c94b562a4135413c265e1701583fd5cc642d4349a31"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/exec.rs",
+            "original_blob": "11fc4495bc998e3c8ae96bd413e633545187d50f",
+            "bytes": 13784,
+            "sha256": "53a371fa32724c4661e3afd7c04072ae6b6d959fb53550d79cdafc218e03ed7b"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/input.rs",
+            "original_blob": "058180bfa70cac756faceb64295eabfb3650ebfa",
+            "bytes": 2383,
+            "sha256": "32fd971b69934b84b8c7800c8ba36b70dae66e9977403bd4208c0e4e255c1473"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/lib.rs",
+            "original_blob": "edb7a0a73f64a0f33099d76e676498594d597215",
+            "bytes": 2283,
+            "sha256": "e29527720b2792ef6d5b69258efa8f7838da3547f4db4dbb09cbc5985612247b"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/limits.rs",
+            "original_blob": "5c7efc0b9e55bd3f7f2b51bcbd21940f144faab0",
+            "bytes": 1663,
+            "sha256": "807f88c09767cde2bdc6cb7a2144aa490652945fc93baba465dfa79edb4203b8"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/matches.rs",
+            "original_blob": "3dadd9f577f99d9245dbb93d479aa8ce6c8b7928",
+            "bytes": 4678,
+            "sha256": "5046c8a869cc78eee904f6bf326d27aa494adc2d09de4e5c92312306af8b069c"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/oracle.rs",
+            "original_blob": "9040738be08493db2f0d1064e79dd5fcfc7c045e",
+            "bytes": 7357,
+            "sha256": "52cfce219e6109a51826d03b7f13dff1b8b8c8badc3d60aa5321223f6cf7a8d3"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/pattern.rs",
+            "original_blob": "c81011f2fb3c7b9eee3a0d6c1e9ee90bcc26fab9",
+            "bytes": 8627,
+            "sha256": "08fac96f01ea2670cafc6bfce6eeabfd6373f7e8860d13e67d5ed8f88f806a08"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/program.rs",
+            "original_blob": "143f3d9d898bcb1530a20a2ea086c65ad9215868",
+            "bytes": 10601,
+            "sha256": "07cde480cc1558956b960babb7578ef30a45ae8f99a707eda69d965d7a379110"
+          },
+          {
+            "path": "dragonfly/crates/dragonfly-nfa/src/verify.rs",
+            "original_blob": "be77422e56c465a281a55c78c4de874c9e9d8bb2",
+            "bytes": 31869,
+            "sha256": "7799050ed8cf388a0ab7a296a086a6dcadce3a805b2529ff3259019105cb0996"
+          },
+          {
+            "path": "incremental-fst/examples/bench_trace.rs",
+            "original_blob": "7161c670333940cc023d4f09a603a2b73207cc68",
+            "bytes": 5333,
+            "sha256": "3614dbfbf85784d6707f92e8db42de47a1db75de8d7822efbcfd4a7550a2b92a"
+          },
+          {
+            "path": "incremental-fst/examples/demo.rs",
+            "original_blob": "1bf10c806a0282ddbbb8cb92196976cfc69513df",
+            "bytes": 4599,
+            "sha256": "4822b88bf0095247c5f96430081d2c27b6fd8e02d30e1ef55ebb1da587afdca7"
+          },
+          {
+            "path": "incremental-fst/examples/ff04_qualification.rs",
+            "original_blob": "29c7fd54bbfc59238347dd8c42129c29b183b0e3",
+            "bytes": 16199,
+            "sha256": "7b2b37825a3f17f5a83c4c07e933807b7a3a6a51773c9d9488e6d9435531512b"
+          },
+          {
+            "path": "incremental-fst/examples/ff04_search_stream.rs",
+            "original_blob": "739a456734a17041a0519dc0b17f6e7e6e530d1f",
+            "bytes": 8607,
+            "sha256": "fb92d3a2b68465d08bf1f0cc9162797258bf5d4fa2d552648326cafb07430a32"
+          },
+          {
+            "path": "incremental-fst/src/arena_failure_tests.rs",
+            "original_blob": "57ae4898a24470c541e0bda0b1953d35253c0072",
+            "bytes": 17644,
+            "sha256": "372e4edc5b37b5901bde10a510a2a7f2d2d431b26ea667d02ae5b88a2cbb8510"
+          },
+          {
+            "path": "incremental-fst/src/checkpoint.rs",
+            "original_blob": "df36019dae7ca899c841097f684cc16d11a0dda1",
+            "bytes": 1958,
+            "sha256": "7f1497e548f1018a9f6f8a6c1e112f3dad941485e1f759165b2af899b187efcc"
+          },
+          {
+            "path": "incremental-fst/src/core.rs",
+            "original_blob": "4c51c613bfe71cd194ff210f683b971d0a357f6d",
+            "bytes": 35754,
+            "sha256": "3431b8c3325f80cb3e2ced26c9b332e36bb98920cc633f26b5d1fee0595e1e14"
+          },
+          {
+            "path": "incremental-fst/src/error.rs",
+            "original_blob": "4cae30cfa1f32de8c4e626c964652eaa150b0cfc",
+            "bytes": 3678,
+            "sha256": "6851ae7cd93abfe46168fc7cb7635fa9f8c636d2e45183f27e9a2dd096db85c2"
+          },
+          {
+            "path": "incremental-fst/src/lib.rs",
+            "original_blob": "bf4f8bb40eb6e9080e71d8322422b084bd9e03de",
+            "bytes": 4640,
+            "sha256": "5cf2eccab61db4adee295e7d1b1107932d9550e18852b375f61d94a39c810885"
+          },
+          {
+            "path": "incremental-fst/src/map/arena.rs",
+            "original_blob": "25a872bc31b9959d756bda71a35ef2509631b60d",
+            "bytes": 14578,
+            "sha256": "9aaceca05637116c35100b9d025a62f520d9add746e373bdf3411facd3c509de"
+          },
+          {
+            "path": "incremental-fst/src/map/mod.rs",
+            "original_blob": "073117343438e5d2783f373b2cfbaf538ac5084d",
+            "bytes": 12636,
+            "sha256": "d70d7cb47a73af61c599b909a8d8ae929b776885066880d2f05cf93cf719d71f"
+          },
+          {
+            "path": "incremental-fst/src/map/snapshot.rs",
+            "original_blob": "c6a467d0aad4befeb7a5a53ac369c23a9e5aa799",
+            "bytes": 1353,
+            "sha256": "2e314fe38d9bbaa5363f487c27f50620033bcb041a9f6739acf04b05ee707ecc"
+          },
+          {
+            "path": "incremental-fst/src/map/stream.rs",
+            "original_blob": "c7aec04a9d1c003efd340f8db206fbea696e69aa",
+            "bytes": 1121,
+            "sha256": "1db6f449858a4491711ed3607d2d57c2443b9722c0852357173e364054c6439c"
+          },
+          {
+            "path": "incremental-fst/src/metrics.rs",
+            "original_blob": "0976c76d270b4e6345d85bc3c9f1dcc00f17b1c3",
+            "bytes": 2444,
+            "sha256": "6c1eec7f18d75d1f0d5d8520e333472a948b3d82c3ea4bcf1d875f07ce0e8fbe"
+          },
+          {
+            "path": "incremental-fst/src/predicate_differential_tests.rs",
+            "original_blob": "3c3f19999f412d2a3f308f17f34d73d21f4c296f",
+            "bytes": 3581,
+            "sha256": "0d104055b12dbafeca5f62c8ce85b71437f215fd1ddd8f90f163364be04574b0"
+          },
+          {
+            "path": "incremental-fst/src/pulse.rs",
+            "original_blob": "c02cb3ac3ca9d990d4141227b9ade858865083ea",
+            "bytes": 6777,
+            "sha256": "ad0d7e73300e75f95c597d423241cfd3f231fa7667c441177e12081d0a0ab664"
+          },
+          {
+            "path": "incremental-fst/src/rollback_tests.rs",
+            "original_blob": "2428044226222fac0cb8c3794126664ce6e1ec06",
+            "bytes": 6347,
+            "sha256": "153d84926a047210f5350b15c0b754c39f9a5f748ab32178ef116e86742cc7be"
+          },
+          {
+            "path": "incremental-fst/src/set/arena.rs",
+            "original_blob": "d9f51d4986fffb737d8610ef4cd09669204b634a",
+            "bytes": 14196,
+            "sha256": "255ce5835a8694aa4ed4db3b4363fac95ff3252e480b3b55ccd1d74c8a814e93"
+          },
+          {
+            "path": "incremental-fst/src/set/mod.rs",
+            "original_blob": "5df5cb1725633192d909cf6c451534d6c1d27f9d",
+            "bytes": 12156,
+            "sha256": "da6c54283c373261f0eb871a3c8691fabcc3165328f40c41285cd54550b178d3"
+          },
+          {
+            "path": "incremental-fst/src/set/snapshot.rs",
+            "original_blob": "f0dde9b0c1b3f8b7d49204d601bdad5a5ef3b1d4",
+            "bytes": 1337,
+            "sha256": "53b19c415e5fbb4aed0c407759fa2bdabdcf08c990fdd3b6de56288a72bb0148"
+          },
+          {
+            "path": "incremental-fst/src/set/stream.rs",
+            "original_blob": "a7207cbb456fb2da28b3f3fc84e8c8dc4c7a3392",
+            "bytes": 1157,
+            "sha256": "10d4017380ffe7a0505f5f552d37322483ffd52ad47d3ce056a4b863c19bd055"
+          },
+          {
+            "path": "incremental-fst/src/types.rs",
+            "original_blob": "cd94f1ff30f0decdf77c76a5c2fd22c7d6852740",
+            "bytes": 5299,
+            "sha256": "6582af90430db989f3a72c1cdf3b2bc43b45aef31af41903194abab2af59172b"
+          },
+          {
+            "path": "incremental-fst/tests/e2e.rs",
+            "original_blob": "db6aa8b949c887d593a325e37cbd04a1b2e99f30",
+            "bytes": 22911,
+            "sha256": "a25e043b2c15bfd0a2ece30dc942963933a66b26498f5a7d94200c8471fdf9aa"
+          },
+          {
+            "path": "incremental-fst/tests/ff01_independent_oracle.rs",
+            "original_blob": "88362628b9ae41e2b37585016e42c7be94aa8cc4",
+            "bytes": 13428,
+            "sha256": "5259cbbee78b227440ed54fe7f7324edcb273bfe6917924fa3d8f7ce0c9aa83b"
+          },
+          {
+            "path": "incremental-fst/tests/ff02_malformed_and_persistence.rs",
+            "original_blob": "058a1869534fad60fb24c88b9cf3531251ca62d9",
+            "bytes": 18990,
+            "sha256": "6732df4e4c07584f9ee3866d5838da43673886911bf9642f4a2ddd6c7b799fa6"
+          },
+          {
+            "path": "incremental-fst/tests/ff03_concurrency.rs",
+            "original_blob": "19ab4524590e24521abbbcd1a1ba9938f3887195",
+            "bytes": 15705,
+            "sha256": "d513eab11f903ab996e0bcd62c7cf71904dc9c85030f109b020f0f1916fd3b4a"
+          },
+          {
+            "path": "incremental-fst/tests/ff04_bulk_equivalence.rs",
+            "original_blob": "b3bab2eefd0b3487214c815829e8c658d815a0fd",
+            "bytes": 7637,
+            "sha256": "ea36865ad5c424a09aff87bafc537ce01fe7129d6323eb5a90a96b58cfb62d08"
+          },
+          {
+            "path": "incremental-fst/tests/g4_search_enumeration.rs",
+            "original_blob": "8e18f69e2bfb812608eb5b8c7cd77d5bb49c00e9",
+            "bytes": 12922,
+            "sha256": "8dd06300dfe1624ee62f5b8aa2aad8988e7ade15e2c790fd38261b2d3990b838"
+          },
+          {
+            "path": "incremental-fst/tests/v02_contracts.rs",
+            "original_blob": "613b213e278edf3bec6e9efb97f73869e32fb2bf",
+            "bytes": 11647,
+            "sha256": "5f815b0450f11c671061a649b4175844eed464faf9d38e73da8314a68181d2ab"
+          },
+          {
+            "path": "incremental-fst/tests/v02_differential.rs",
+            "original_blob": "221188badab1d3aabed40f793f80965e49d21f30",
+            "bytes": 9578,
+            "sha256": "fce7ee10148425fe9a0af412f7ea65f775c73289643fbf6f69ed745bae134254"
+          },
+          {
+            "path": "phoenix/crates/phoenix-alex/src/fuzzy.rs",
+            "original_blob": "c1a59e0a9379b9c7c9b68a6296515b18e9229037",
+            "bytes": 2245,
+            "sha256": "66b209f84e887bdad30c201b7e7a89aa841312d9b962d9d2d88ee4d2e4b4a28c"
+          },
+          {
+            "path": "phoenix/crates/phoenix-alex/src/lib.rs",
+            "original_blob": "e4253b3a47dd7bacac2c2e42168d36b5837cfe4b",
+            "bytes": 18930,
+            "sha256": "49f6bc1f06c9face6b5c47f51fe82cb294653434e7b47c62522c64a1d50901d5"
+          },
+          {
+            "path": "phoenix/crates/phoenix-alex/src/normalize.rs",
+            "original_blob": "fa7174e831ec9f1bf991d2ea2906900b06bf03a3",
+            "bytes": 9716,
+            "sha256": "36bf3dbadf8a839f554e914bbcc1870ff074ea3140ce6cc375a866534e0192a6"
+          },
+          {
+            "path": "phoenix/crates/phoenix-alex/src/sentence.rs",
+            "original_blob": "c520fa65d2164cdf04467fafef1cc6116a8d119d",
+            "bytes": 2189,
+            "sha256": "53d48eb8f65d6a0de81c2e0016334cb99939427812a9753ab33a2746e7471af4"
+          },
+          {
+            "path": "phoenix/crates/phoenix-alex/src/surface.rs",
+            "original_blob": "f31a7969a243002fc321778d8506a4c186e3d7f9",
+            "bytes": 7776,
+            "sha256": "0a0e7be4d35a1fb36e4cea6ff59a0c12045dc583def39662da33c930e031ab8d"
+          },
+          {
+            "path": "phoenix/crates/phoenix-analytics/src/lib.rs",
+            "original_blob": "d549d8b122c273980199ffbf25ef42e05573c3d0",
+            "bytes": 39348,
+            "sha256": "a515e1f53f3dcf4a9a13539bc326c8d3c8677710c725c7757edb060df57a64c6"
+          },
+          {
+            "path": "phoenix/crates/phoenix-automata/src/lib.rs",
+            "original_blob": "f5d0882f792143ea31e6dbd2f7a0044bf39f4602",
+            "bytes": 8899,
+            "sha256": "89276fe3901ba94277d933fa925b6eba555a90f13d8ec9a37173d64a51eea1db"
+          },
+          {
+            "path": "phoenix/crates/phoenix-causality/src/lib.rs",
+            "original_blob": "4e41214ee06787555354ba42ec980d6dba637fa2",
+            "bytes": 17664,
+            "sha256": "c74432634a6b050d41601e14ab1ec1e03e846c2d77adb4f180db512dafc0fff0"
+          },
+          {
+            "path": "phoenix/crates/phoenix-chat/src/lib.rs",
+            "original_blob": "4e5f750d9b878dd0a0dd37deef5aac9069250f9b",
+            "bytes": 67058,
+            "sha256": "3439757d0ef6d061b726dc1dd760272d9ce750533a9514c710c2afffec74f16c"
+          },
+          {
+            "path": "phoenix/crates/phoenix-chunker/src/lib.rs",
+            "original_blob": "f0003075b8c969e2ab13eb366c2adf1954117276",
+            "bytes": 6608,
+            "sha256": "68aba3b0e53e40c7aa606b674c2ac8acb877aa486f4bc0ab0d89c7fd3edcbed4"
+          },
+          {
+            "path": "phoenix/crates/phoenix-chunker/src/normalize.rs",
+            "original_blob": "4e73d85c1e03a7a0c350f219ae436ae0ae8ee9be",
+            "bytes": 2099,
+            "sha256": "e295ccd61a71b530de5bd148acc79601f44d56d8955c4204e6fc4547247e99fd"
+          },
+          {
+            "path": "phoenix/crates/phoenix-chunker/src/sentence.rs",
+            "original_blob": "7bdf6ec5483cf0b97c6c4560669c435644f12a0d",
+            "bytes": 2556,
+            "sha256": "3aa46ea93c1438893494f15bad862262f2b189a27b1eb6b8db9dd773ed9d387f"
+          },
+          {
+            "path": "phoenix/crates/phoenix-dynamic-ner/src/lib.rs",
+            "original_blob": "e6006973d75fcc117da62772d7c5787490d3a78a",
+            "bytes": 4007,
+            "sha256": "4a1f040e45829ea539eaf06829126706656e15a046b05eca45eac4e7908d7489"
+          },
+          {
+            "path": "phoenix/crates/phoenix-gldr/src/lib.rs",
+            "original_blob": "9a8fc5928e51e0a2ca157dcc4dcd04ba81a142fe",
+            "bytes": 69224,
+            "sha256": "58632d7022c00fb9da848b38535179a71b47ba8ccd7b0ce9fcee2f98ee29c9e9"
+          },
+          {
+            "path": "phoenix/crates/phoenix-graph/src/lib.rs",
+            "original_blob": "f230f207d0479e9c2b7a1c60cd4e316008fd65a2",
+            "bytes": 8837,
+            "sha256": "4db43725a62cc74b1e78c0a00d8edfae6b9bab8198f9890562a4842a05c3723b"
+          },
+          {
+            "path": "phoenix/crates/phoenix-graph-kernel/src/lib.rs",
+            "original_blob": "741012c6b768b5b0b3e40f2dd1040b69eda5f61e",
+            "bytes": 105566,
+            "sha256": "0c4fdc4a5fed6c318b86717aa1e08694204c31705913f4d37aa988ae3874cfd7"
+          },
+          {
+            "path": "phoenix/crates/phoenix-graph-native/src/lib.rs",
+            "original_blob": "fa07626b4a6012f0d81d9763877a576f69bb210a",
+            "bytes": 13348,
+            "sha256": "4d102c97eaa8c2c96c3ed07fb251a6da9d110d977e9286a9a7025fc5c3af4b0d"
+          },
+          {
+            "path": "phoenix/crates/phoenix-graptor/src/lib.rs",
+            "original_blob": "86a3b7b592d091fd4199380a0c2b4201b520ecdc",
+            "bytes": 190666,
+            "sha256": "e5d0e1e6c996e0d5eda913a81da8b4f44ae2e5b19987559feacb4cdf428d615d"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lib.rs",
+            "original_blob": "5e904ec9d420073721742633fd731a764431c115",
+            "bytes": 28178,
+            "sha256": "841b72022c74f3dc4302d7ae6aa5d9c8b5e097d7d5c66e5fd7df49d6f49f8b92"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/error.rs",
+            "original_blob": "d0744b883c5cb5804849496fedbb472f44c7bfb5",
+            "bytes": 1703,
+            "sha256": "ff4fa030b9c360b32678a3c0e55c146282fa900deaf4cc4927dff93e32e8548a"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/forest.rs",
+            "original_blob": "5f77e84c39adbf66e4e4789205a30eedbb036a86",
+            "bytes": 9257,
+            "sha256": "a81f64adc715793b616ae375663469808159277194e543ae8dd5a9e2c06c7c2c"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/geometry.rs",
+            "original_blob": "58e83aa3135093a2b8470400692c1e29807b1c45",
+            "bytes": 4933,
+            "sha256": "adcc4d3e8145a11965492ddeaeb280e43f9e9135b86c232b257d6e798c0f4e25"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/index.rs",
+            "original_blob": "6c5ac6de04268f7de9ddcbc81eebad05d50da9de",
+            "bytes": 13047,
+            "sha256": "f683f67600ab88c5ff676e41b555b63778233a07c80e6e81bb2414a2f56c90bf"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/mmap.rs",
+            "original_blob": "eb5eed09e13ccdf3d5cc1f260969daca52f9d716",
+            "bytes": 8183,
+            "sha256": "794e4fe173471ef56e207a1221126885a074fb82083d41140a9d29fadf513f97"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/mod.rs",
+            "original_blob": "e00770426221a4be3de926c9ffa07fab928dd80a",
+            "bytes": 879,
+            "sha256": "aecb5a48239c326f283589f9dd7c8cddf32efabf04c05056a3f673cbd714d081"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/model.rs",
+            "original_blob": "12bb101c91e367ff1bdf4f8dfec58bcab0c6722b",
+            "bytes": 7601,
+            "sha256": "5d5ab02eeea64a2909df82ee7bfdd734ef15bdce1faa24b42f952f9fc4ff9fd5"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/score.rs",
+            "original_blob": "35e60cfc93d43596c865c015f94682839df307fd",
+            "bytes": 8365,
+            "sha256": "a1a103f3e5f1e61189bf71301f8af141c64e026eccbc0e17a45f85ff1d4c7601"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/tests.rs",
+            "original_blob": "8c06ab89458309e3278afb27c1ef6ee36e7ea5e3",
+            "bytes": 9389,
+            "sha256": "add1d91b2d1144f8dacfd8292f4d0fb60769b630f9959dd0a7f2c3ded7c2d350"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/poincare.rs",
+            "original_blob": "8c58597bf50f481f91c787e0b4b1033c3fbfc0ac",
+            "bytes": 16304,
+            "sha256": "9574ae997cd19d5604f80d55809d015da30d90881e2056e2850424e78c94d2ae"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/product_manifold.rs",
+            "original_blob": "28ea8dd2ac62b814f397336ba66b283a10dbcb7e",
+            "bytes": 14319,
+            "sha256": "2e2f52bd4524456c44fadc4be732005f7b47a78248192f7c87174ff78d4b7def"
+          },
+          {
+            "path": "phoenix/crates/phoenix-hyperbolic/src/product_manifold_math.rs",
+            "original_blob": "2a5fa826812179199d69bb357f789e22f5876c39",
+            "bytes": 1666,
+            "sha256": "c81c184669f83030a9a1dee81b8ba106f1a57f2a0eceaa2b75ba88583306295c"
+          }
+        ]
+      },
+      {
+        "repo_name": "orraea",
+        "original_repo_root": "C:\\code land\\orraea-grand-foundation-v01",
+        "original_commit": "546bc2cc38bfc3f4963b1ded6c8b7c4127994b8f",
+        "original_subroot": "experiments/orraea-grand-foundation-v01/crates",
+        "snapshot_git_commit": "db9da29399fadd73f0e640cea335e70079173b16",
+        "file_count": 29,
+        "files": [
+          {
+            "path": "orraea-arena/src/bin/orraea_living_mind_arena.rs",
+            "original_blob": "bee95b1e1b84a193908a51a97d47fed5bd14794a",
+            "bytes": 1316,
+            "sha256": "85093ba1e09b4b108d8388b987734ab94c7fb52e31509b3f433a97bcb4e38df8"
+          },
+          {
+            "path": "orraea-arena/src/lib.rs",
+            "original_blob": "c8a5a64c59fffd4fb6b65414495cf1e17757b6d6",
+            "bytes": 63,
+            "sha256": "20a69ab5a2466e3b7c32a6d50c75bf4a8f726466e479c3da059dc708e2d59cf7"
+          },
+          {
+            "path": "orraea-arena/src/living_mind_tours.rs",
+            "original_blob": "3aecec0132e2335e6a107a1bc99a3c531688ca71",
+            "bytes": 49144,
+            "sha256": "1aca87c366efffddabfbe9b3710b1b985ca9508264d558df8cc6dc97043394d3"
+          },
+          {
+            "path": "orraea-arena/src/tours.rs",
+            "original_blob": "864c0f5dba25190ea163da2b2f7bff87b6b7f771",
+            "bytes": 39017,
+            "sha256": "cea1cf42e0c486fd5400c0738f70fcfa55c86bdc3bfe096672dc65d5b6951897"
+          },
+          {
+            "path": "orraea-foundation/src/bedrock_schema.rs",
+            "original_blob": "9984854561ff3e2c3e1b50f4d79073509be78185",
+            "bytes": 3754,
+            "sha256": "584476234b9cc8917c95f348ca9e595b87965338a655f96cb674fbbd411026f2"
+          },
+          {
+            "path": "orraea-foundation/src/bedrock_types.rs",
+            "original_blob": "48dafae1cee9b884de6b44ab7880d56098e6420a",
+            "bytes": 5843,
+            "sha256": "63ee86aacfbcd6240eadc61ac0d90738de540ead7457e7edccedf2156f47106e"
+          },
+          {
+            "path": "orraea-foundation/src/bin/orraea_foundation_tour.rs",
+            "original_blob": "f5699bdd9c9bce1e875d383ec4be8c4edf69aff3",
+            "bytes": 58631,
+            "sha256": "f10be18347d5dfa16090d4247438ee1ec1109cb7faf6d4bac482f68b1923bd51"
+          },
+          {
+            "path": "orraea-foundation/src/continuity.rs",
+            "original_blob": "aadb18ffa99ed5656201926f6514fbadeab08df2",
+            "bytes": 13519,
+            "sha256": "ef3f1e051ecdf1dba65d87fd7ecbb001a9743e26a7ebc7a22d7fcfd4adf742d7"
+          },
+          {
+            "path": "orraea-foundation/src/lib.rs",
+            "original_blob": "660ec16f65c83b119c0fa53ebe7563a39d16e52d",
+            "bytes": 607,
+            "sha256": "77c39026ea02a1880551a620f3cdac2ba67365b90fceb445a7bcff1bfa4445fd"
+          },
+          {
+            "path": "orraea-foundation/src/memory/capsule.rs",
+            "original_blob": "c4c3c66618f57c5c8372694eb700e4c9f297ad3b",
+            "bytes": 37786,
+            "sha256": "c743f28b60900950f82d983547546a6002250ce27703a32f8c74dcbe9dd3eb55"
+          },
+          {
+            "path": "orraea-foundation/src/memory/write.rs",
+            "original_blob": "5e0fcea832b1541d5dbea4b4dd8abe327ad43f1a",
+            "bytes": 25931,
+            "sha256": "771e46df2bb82fa8a81aaa7dfb171d54c19d3246b9a2bff5de747bd6a5fb19ec"
+          },
+          {
+            "path": "orraea-foundation/src/mind_storage.rs",
+            "original_blob": "d35e3a83eb50bd276c5c5ad1dd99ada881091300",
+            "bytes": 39105,
+            "sha256": "62782cbbc859db1239ba3a901d9899e01a78428661b0dab4269be2b4bb5b1aef"
+          },
+          {
+            "path": "orraea-foundation/src/records.rs",
+            "original_blob": "fb9e6b18a70cd0b45dfc1fe5909d8f21b6a447ea",
+            "bytes": 25476,
+            "sha256": "05a12afe8c203d5ec7f02e47e00450358dd46d382cec0ffbb26f2b9c6180094d"
+          },
+          {
+            "path": "orraea-foundation/src/schema.rs",
+            "original_blob": "0093bb3055b8c6f17c62aa479f91c943588751a6",
+            "bytes": 180,
+            "sha256": "ca88e89c8de0f1df410d4142415040d83b26dc1e9fa7bb296af5199ca82e330a"
+          },
+          {
+            "path": "orraea-foundation/src/types.rs",
+            "original_blob": "72272f2633c76a703cbcdd262d871138f5e5cd8c",
+            "bytes": 33,
+            "sha256": "b0753455a3ee02f62ea903208ee8eb5d10d30dd745ad479a3c27ba7161818891"
+          },
+          {
+            "path": "orraea-foundation/tests/bedrock_inheritance.rs",
+            "original_blob": "7f21de683bcb29f73fe96b3614ac2b0a63f6424f",
+            "bytes": 18756,
+            "sha256": "2ff5639e09d4c846309eb46ca8c3af944739992a0b6bfe87d93c58ed3d0bacbb"
+          },
+          {
+            "path": "orraea-foundation/tests/lifeboat_continuity.rs",
+            "original_blob": "b159890b795a9b30de2799b5f15820b964c80224",
+            "bytes": 51169,
+            "sha256": "3d0cf7fa3c7a0b8da43ba0481c1faffa1d6721a48efc0548be110ce0619a0d71"
+          },
+          {
+            "path": "orraea-mind/src/atlas.rs",
+            "original_blob": "45d05532cf3e139ca6b8b89f1c4d036c382b7387",
+            "bytes": 17872,
+            "sha256": "96487a8be3f73895224e1903b33c447c4d0afa3d5c260f07270324fe7b0c63aa"
+          },
+          {
+            "path": "orraea-mind/src/consolidate.rs",
+            "original_blob": "5bbf417d89bf78cf00079194effdddf672e9d856",
+            "bytes": 38239,
+            "sha256": "c05afea99208fa93acd95622d94c2b629d4762375ad11d83534a2e6f46e1aad0"
+          },
+          {
+            "path": "orraea-mind/src/continuity.rs",
+            "original_blob": "a8fa023826addd3d1cb48a5a8b0fa8d986f6ea9d",
+            "bytes": 43148,
+            "sha256": "063e8aa811cc33ebb7ca210384bdf71fa76d6ed3a435214eb9e8fa8ea3f6e204"
+          },
+          {
+            "path": "orraea-mind/src/evidence.rs",
+            "original_blob": "0caec5e874e3dbb8b38b3888212e19ea3284614f",
+            "bytes": 29450,
+            "sha256": "b21a01f716dc92418c2daad3bf1f0d1842a7c39baa0e7ca234e16dac3ccf183f"
+          },
+          {
+            "path": "orraea-mind/src/functional.rs",
+            "original_blob": "0001518993d6009ad4dcdb943cb025bbf0187bab",
+            "bytes": 22770,
+            "sha256": "119b421d906d440b3a15ed1f6042ab323c70d9d5358820c298018537d675155e"
+          },
+          {
+            "path": "orraea-mind/src/lib.rs",
+            "original_blob": "013820125145f1402179df0650c339935fa6fa11",
+            "bytes": 12610,
+            "sha256": "779b90a08af4af5eabfe5d20537b73d83cb3549827b9fa4de0d6e92014b96b66"
+          },
+          {
+            "path": "orraea-mind/src/types.rs",
+            "original_blob": "4cec07b43e2e11f6c4b71e41ae90ddd7d621936c",
+            "bytes": 1190,
+            "sha256": "4c3f658b2cb179f95b7fd44056e841b90a0562b0753b447fe24bec22c72f3208"
+          },
+          {
+            "path": "orraea-mind/tests/living_mind_contract.rs",
+            "original_blob": "19819e758f5f199754da18861f61dc3c5c5411c7",
+            "bytes": 43250,
+            "sha256": "6185d8e4019da95438560f59635b901d2284bc24e591aa91d135330780cbe01f"
+          },
+          {
+            "path": "orraea-recall/src/confluence.rs",
+            "original_blob": "c706f31ecaba161e26b208657846fca181eb1183",
+            "bytes": 5611,
+            "sha256": "997a6c45aa8cf8d1ac05fb09455dabe3c1363fb1df45db28c3e35a48996132cf"
+          },
+          {
+            "path": "orraea-recall/src/contract.rs",
+            "original_blob": "aa8b4ee10390ba6cfdbd2479fa42cccb2f174dea",
+            "bytes": 10774,
+            "sha256": "0388752c76e2c6899acc3e57b90128c1af408101b4f710a91998eee77c820127"
+          },
+          {
+            "path": "orraea-recall/src/environment.rs",
+            "original_blob": "1f3be57ed71b6ea33637747bb808ce9695f89b19",
+            "bytes": 3597,
+            "sha256": "17985582837fe5d8e9557b7b83caf0bc7633b8fe709c2ea0d101ecf5ab878d43"
+          },
+          {
+            "path": "orraea-recall/tests/recall_contract.rs",
+            "original_blob": "9d077bdf4c1c1012245ab2496e29e8f37420b256",
+            "bytes": 36334,
+            "sha256": "8230eed2b412617d0ecfc36b9034959c6b0c50db08c8fe76709cd30c83e535fc"
+          }
+        ]
+      },
+      {
+        "repo_name": "phoenix",
+        "original_repo_root": "C:\\code land\\orraenix-r11-fdr11-v02-rc",
+        "original_commit": "bd2e13c07869987c884b4813080aaa7c91dc131b",
+        "original_subroot": "apps/phoenix-shell-proof/src",
+        "snapshot_git_commit": "1d3a439952147c5d98ae75bf15111c2c0af4e2f4",
+        "file_count": 59,
+        "files": [
+          {
+            "path": "graph_window/manifold.rs",
+            "original_blob": "bee7f631deda8b297ced70e499d39d623e73273e",
+            "bytes": 2192,
+            "sha256": "b0ab16ed4c80247738166a29ab4c3e126401c96dbbb0c0f270dc6d0fa2552d64"
+          },
+          {
+            "path": "graph_window/proof.rs",
+            "original_blob": "5f3ed766b7c5f27f9acc69fbd859baf10bba95a1",
+            "bytes": 24717,
+            "sha256": "6214f564b39362d10fa3c90f457af63b72a40ecf8fe8ba3d5c2be6d241bf85bd"
+          },
+          {
+            "path": "graph_window/viewport.rs",
+            "original_blob": "2ffa910c839766eb587a52d13c305460d995301f",
+            "bytes": 10286,
+            "sha256": "5b7d9f01b9447131bb82dda0a1da5c20b7b79d048220159e9b72748de6754a45"
+          },
+          {
+            "path": "lifecycle.rs",
+            "original_blob": "5f1de01987bd929298fad32a2d454872ebede7fa",
+            "bytes": 6068,
+            "sha256": "9181592c7bbdff2196b5da8ec5b6561ac0657b43fb4e548268a3bd0f5417a846"
+          },
+          {
+            "path": "pipeline_timing.rs",
+            "original_blob": "6ad80e3f59ef038a388e7ee17a8b23c5ed65c8fe",
+            "bytes": 504,
+            "sha256": "5df38d4160f17effee1ed301277950f7b78e65a7525ddfb244d65bbc577ab43e"
+          },
+          {
+            "path": "proof.rs",
+            "original_blob": "f0aeef0607376519ce722193fc681f4b886b5e00",
+            "bytes": 24188,
+            "sha256": "7a31ebfe7664dce51e850a293ed03fcf35eb610a6c4391c2a925eecbd8066be3"
+          },
+          {
+            "path": "reader_assets.rs",
+            "original_blob": "7f89b92af84c63d30bc324c4073d1b53e2ef99c8",
+            "bytes": 9194,
+            "sha256": "757e3e5b353adf194fdaff6cc56733a59051759a6a73f83217f8aea79141c1ad"
+          },
+          {
+            "path": "shell/agent_control.rs",
+            "original_blob": "554ab7bdcd77d4a897cd39e9b1a800bf7009820b",
+            "bytes": 32634,
+            "sha256": "4b25166b1e22e72c1f64aa5cdeb3620e3184af8edf257ab9e1f9abc638a93004"
+          },
+          {
+            "path": "shell/analytics.rs",
+            "original_blob": "8a8fcc65192ddeb530cc21b25e5645c6ba46e280",
+            "bytes": 25694,
+            "sha256": "c3d127a4a08da1547dd0381d92f4c921fad6c1b1b1a84701178e41948dfda1e5"
+          },
+          {
+            "path": "shell/appearances/grid.rs",
+            "original_blob": "721a9a64c0fc342c6b372643f6ffb9a9d1fcf02c",
+            "bytes": 8270,
+            "sha256": "01251a99e75e8b0a81915cc4c8c3e2b0fa445d553b58edadd4b75a75914feee3"
+          },
+          {
+            "path": "shell/atlas_control/context_inspector.rs",
+            "original_blob": "120c70ca0d1c1cc97535a89fe7c07929a2a8fa38",
+            "bytes": 8191,
+            "sha256": "980b6834a6b43dcc2abea7ec996088f3f91e1dc6023e3746443cb457f100cdc5"
+          },
+          {
+            "path": "shell/atlas_control/continuity.rs",
+            "original_blob": "da8d121adc95c8da005038d1ccd4187dcef7cbf0",
+            "bytes": 21808,
+            "sha256": "3e7c7452056b836be357baef021a8e2c8397c40750833fa81f9af6f82c9ce791"
+          },
+          {
+            "path": "shell/atlas_control/history.rs",
+            "original_blob": "923fc5dfab445b8f26d5aafa1702266e4f652b59",
+            "bytes": 8631,
+            "sha256": "fbad4b305def0152a6074659eb5d3f0a1418aac900bac59d1c2cfece3eb831df"
+          },
+          {
+            "path": "shell/atlas_control/overview.rs",
+            "original_blob": "d8091453a053d2d2f7d64ad750a799b73c2e392a",
+            "bytes": 6596,
+            "sha256": "193bc1be0e4aa2b30198cf8121ef73f3c65d92babc21f2121a0d74021a349e1e"
+          },
+          {
+            "path": "shell/atlas_control/pipeline.rs",
+            "original_blob": "b78ffb1251903b5bb60bb189191a92bf5deeadc2",
+            "bytes": 12465,
+            "sha256": "ab4615c4697ebd5f97fc706cc797e2f47a91924f4b14c317ee7994d930225c7d"
+          },
+          {
+            "path": "shell/atlas_control/review.rs",
+            "original_blob": "979580d0513e33c4e2c3ad7da93cdf28fbcc8bf1",
+            "bytes": 23156,
+            "sha256": "d5dc0c9345028bd300d7fcc86c8e2ba8508333b8e6607cc9cfa6462155e94f61"
+          },
+          {
+            "path": "shell/atlas_control/runtime.rs",
+            "original_blob": "6c71bac7f1f41d605d2ae269a79f58a6f98b018a",
+            "bytes": 28111,
+            "sha256": "27046926cb62fd9e0c8ae212b9f3fce4d68937d43c2d122c35bc4dbda503fd3d"
+          },
+          {
+            "path": "shell/atlas_control/timeline.rs",
+            "original_blob": "a7c7afc69dc7ee143aa939d3658569599feb52b8",
+            "bytes": 9630,
+            "sha256": "cd0c691c67a0767df707c9d43eb0b0eeaaa4f09d26216c23e8632cb3e7ab308d"
+          },
+          {
+            "path": "shell/atlas_control.rs",
+            "original_blob": "8a130a5fc18ac391644b873f1906f2336df338ce",
+            "bytes": 25928,
+            "sha256": "cd2199d7aed018ac1717f5ca49babe1ee7a4deedeee65e45d65ea4912c7a8dca"
+          },
+          {
+            "path": "shell/atlas_entities.rs",
+            "original_blob": "8d9354d1b553e1ab645aef462bc75f867782464a",
+            "bytes": 16767,
+            "sha256": "4e8302c6d57973567d24d36eef92210718aefe9a9bbd1cec11e6e8ffc2eade2b"
+          },
+          {
+            "path": "shell/bible/media.rs",
+            "original_blob": "84dd49e32a3750eebaf30c29c7a0834ef99759e4",
+            "bytes": 15517,
+            "sha256": "15ea737e3682345be25195f9adb944c656eb1fe9a6268fd08a54e52262563a88"
+          },
+          {
+            "path": "shell/bible/view/composer.rs",
+            "original_blob": "3294cae6ad5f34cd52e2c1180917459b97b77ccc",
+            "bytes": 11610,
+            "sha256": "50acb14b6e55d448a21c9cb67949a37a3fa56e13941311bf747a89030521e8d8"
+          },
+          {
+            "path": "shell/bible/view/suggestions.rs",
+            "original_blob": "d5f612cd77b788c23d2c1387601ec0a5c5cfc688",
+            "bytes": 4454,
+            "sha256": "358538c6c194223197759237d3f63b6b717e87db074fb05963b85be9b7ad6a98"
+          },
+          {
+            "path": "shell/bible.rs",
+            "original_blob": "d8f650b8ac0c4c4f389245e3f8e1abdd6256aaea",
+            "bytes": 19911,
+            "sha256": "ae63ee4ff29bc033f679be60b031ecc7ab154b58bd698316f71d03ff6249330d"
+          },
+          {
+            "path": "shell/caps_space.rs",
+            "original_blob": "d88fb4b97fa12f739ea1de9a01e7dbe8bfce1aff",
+            "bytes": 3229,
+            "sha256": "6f926415638d2a7405f3b7d596ea5a1b92f77f8013baa352db61c5c788c296a1"
+          },
+          {
+            "path": "shell/drawer.rs",
+            "original_blob": "ea2a9b6857429813eff33b29d69fce1b2a398579",
+            "bytes": 28460,
+            "sha256": "07c26675b2dbf9cdbca22d82b24d4765d46c4159f52f7b4eb24c35483fe2d00f"
+          },
+          {
+            "path": "shell/entity_tags.rs",
+            "original_blob": "b68e77c1dc54e13089ea66f752aca819eec889e6",
+            "bytes": 4743,
+            "sha256": "102917d2cad6fbd26882bc157fe8f936df953000d28c345dfb2a84ebf40e6af3"
+          },
+          {
+            "path": "shell/footer.rs",
+            "original_blob": "33f8e8903324c315759e578f62ad6b9035f45f82",
+            "bytes": 19001,
+            "sha256": "38c3207709da25a16e208c5aec6ab778727f1a6246cc20652e21799e99ff2b71"
+          },
+          {
+            "path": "shell/graph_controls.rs",
+            "original_blob": "d6357f77a5cfe6b83870b212ffdbadca32a4e32f",
+            "bytes": 17257,
+            "sha256": "c4a2e8bc4cdeedb1c31b50ad1a8e5fdd83151055969ba554960e47e429917c9d"
+          },
+          {
+            "path": "shell/graph_viewport.rs",
+            "original_blob": "2df1abc142427304fc98599e5b345b56376b2684",
+            "bytes": 2487,
+            "sha256": "2c4f3ec8adbc839eb3091a58c144a60b6e25b96b37ac3db4512f431456f5f561"
+          },
+          {
+            "path": "shell/highlights.rs",
+            "original_blob": "f293f28c551f3284ce8e6a92633022c40849dc15",
+            "bytes": 11809,
+            "sha256": "6d45c2abdb9e989d313a675412a8865c783c8c0547127eb87f529ad4a082682e"
+          },
+          {
+            "path": "shell/images.rs",
+            "original_blob": "fa678f306c06700daa4c0d322e6fa1aba921f996",
+            "bytes": 21533,
+            "sha256": "08b2c052eab1b2e07d6f643f0a90febd2ac123646fbc226e65fd376a0ca5c6f4"
+          },
+          {
+            "path": "shell/kammi/provider/llama_cpp.rs",
+            "original_blob": "c25c5affedc1bbc1520905818713a7765318180c",
+            "bytes": 10350,
+            "sha256": "9c1b4ce84bc0e154b9d7bab94cc844ba0e2f411729052946a48263d4bfaed88f"
+          },
+          {
+            "path": "shell/kammi/session.rs",
+            "original_blob": "4b8d72c4764750d2ca4d5885548e8aad04299f08",
+            "bytes": 5161,
+            "sha256": "e90a6f2611e1d568a239acb062107a5761472f224c473555edd40a2e4c72de9e"
+          },
+          {
+            "path": "shell/kammi/settings.rs",
+            "original_blob": "58b2d37ea0c43c8540a4f7d45e8b1388cd84d9f8",
+            "bytes": 15283,
+            "sha256": "2adad729587935d518ce1a15fbb3824fa92d6767025640a34742130efd665f3f"
+          },
+          {
+            "path": "shell/kammi/settings_ui.rs",
+            "original_blob": "f0a03efa52bfd306cd5ad71e3043fce4f9025ce0",
+            "bytes": 44335,
+            "sha256": "26dfedd0c4e98d668a082619cae884a5411bb7d2adad3373b0dcc70b884d243d"
+          },
+          {
+            "path": "shell/kammi/store.rs",
+            "original_blob": "a4532c3af1a2eb23e003b727ee127355c2412039",
+            "bytes": 14327,
+            "sha256": "e66eb7b49e50aa4c706a622dfe6b2eb0c38155547dff986c5cd2aa4c806c3e11"
+          },
+          {
+            "path": "shell/layout.rs",
+            "original_blob": "ace5b233794341a2c7e18894f8fd7b872711ecec",
+            "bytes": 5663,
+            "sha256": "f0766a389f5b652173ff1c261f6a030b0db5879ca031b77f2851f420fadecc76"
+          },
+          {
+            "path": "shell/palette_controls.rs",
+            "original_blob": "bbacf8fc1873fe4b79c5ff51e38928bc0d67aee3",
+            "bytes": 3565,
+            "sha256": "46fd0e5ce6a4c7d5b3e7af06265c292f1c152a26175ec7f889f6870d69e6c8eb"
+          },
+          {
+            "path": "shell/plot_threads/view.rs",
+            "original_blob": "74541498064691ba0370e43f3f5f9d04d99fad15",
+            "bytes": 27867,
+            "sha256": "3e782d127361065ef9ba3b2e8fe2b597ae2a8ba0e48f704e63a8486b7721f6b6"
+          },
+          {
+            "path": "shell/plot_threads.rs",
+            "original_blob": "81d937e48ff1235a52474b98a8da5d93b0ceb538",
+            "bytes": 10057,
+            "sha256": "db379d6a78cad050339604adb0c7afc301fe46fc951226c52215b3c64e679a0c"
+          },
+          {
+            "path": "shell/reader/audition.rs",
+            "original_blob": "a77857d6546cd875d64c4bb90af0f18f8062b277",
+            "bytes": 7474,
+            "sha256": "4323fbb3b42cbc612081a146f224739ee4db8ad98fe42a471436470facafa74c"
+          },
+          {
+            "path": "shell/reader/cast_panel.rs",
+            "original_blob": "11034fa91974d54315adab0d8de1f1a3832a8caa",
+            "bytes": 20978,
+            "sha256": "f50bb615a721fbe93bd9a67eda45a836fa752a421f3a688b243435408b01e9a7"
+          },
+          {
+            "path": "shell/reader/engines.rs",
+            "original_blob": "2cd6d33b55d221398ea2ce0032ed5542c1e8b76a",
+            "bytes": 6095,
+            "sha256": "25962fa5b65ce07271628455e1527bb37039e8f4a0d6918413ac6848298bc156"
+          },
+          {
+            "path": "shell/reader/enrollment.rs",
+            "original_blob": "03214d1247394c663e49a11c3c87a2cc4a8dddb5",
+            "bytes": 14502,
+            "sha256": "bc11af73bbac88a5f1dd4bedeaaa960ae61f60498518d957ac24363d387797a8"
+          },
+          {
+            "path": "shell/reader/prefetch.rs",
+            "original_blob": "2c749155d6623aba9733cf2d6088e4a84dde9383",
+            "bytes": 6168,
+            "sha256": "adc9f736da4a2bd436ed46f85ed1c0cd469c29f1144f7ac7e327b2763bbd7fa1"
+          },
+          {
+            "path": "shell/reader/presentation.rs",
+            "original_blob": "0d793deb4d22bf6abc81d067b37f297a2cbd194b",
+            "bytes": 1952,
+            "sha256": "321e9483aca89f646ee7f4f99ee8456557d4c9662a2524edfcbb13d896adc4fe"
+          },
+          {
+            "path": "shell/reader/restart.rs",
+            "original_blob": "7bd5ea956506fc6b9191e222d1752fd4081d3676",
+            "bytes": 1424,
+            "sha256": "9895ca21d92448d41722683a3f85a3450f121c9195101bd2eb59da471118b4d4"
+          },
+          {
+            "path": "shell/reader/startup_buffer.rs",
+            "original_blob": "d529a9bc92013be1ec87bbee6d3eec0ab67510c3",
+            "bytes": 2806,
+            "sha256": "d4946b197b7d79f74a057a05bbc5290dca4a347a3215d05cd49025c8e9b96ee2"
+          },
+          {
+            "path": "shell/reader/timeline.rs",
+            "original_blob": "fae1dcab7dbb0d9bbbf2517f5f70669baec71a23",
+            "bytes": 4322,
+            "sha256": "5e45fbb296d7bc5ef6d657cc55217d6ebaa3182d2643238bbbe8bcea844b47be"
+          },
+          {
+            "path": "shell/reader/voices.rs",
+            "original_blob": "f76c92372171f227e21784cd1b141b63cda9445a",
+            "bytes": 13137,
+            "sha256": "b6075e988e85c936c4223251cd1d361303d1826d5ffa0ba2bd0cfe860f4ed93a"
+          },
+          {
+            "path": "shell/reader/warm.rs",
+            "original_blob": "01e5610423c70bdaa6aabd56ec39abc9f8884caa",
+            "bytes": 7288,
+            "sha256": "c64ca09088c6dc58e9b901f8a229e976fc8dd38519ec8c492c970bf9bf3c3631"
+          },
+          {
+            "path": "shell/registry_editor.rs",
+            "original_blob": "8ecbf912b20e59eb5bebbf129a709444221e426f",
+            "bytes": 14181,
+            "sha256": "fffb2768bf5941fc607c1f5897312d8a84823fa8149ae4bdab7ff4a3bf74f550"
+          },
+          {
+            "path": "shell/route_walk_ui.rs",
+            "original_blob": "cb32ca1a9a0829aacc6f913ab6b9defc05cbb0fa",
+            "bytes": 10247,
+            "sha256": "83391f630a92d60fc5e6fe691d9228f3d5f58df2a812ad347dd23f2f0150595b"
+          },
+          {
+            "path": "shell/shell_state.rs",
+            "original_blob": "9bac0f7123c1f3c04cd89c48fc63e695a4766477",
+            "bytes": 11738,
+            "sha256": "d82d99e14238194d41475fdbd15daafb34aa66004b0797f3610683d19c34d76c"
+          },
+          {
+            "path": "shell/source_local.rs",
+            "original_blob": "fd8e8961a0d1795036a1d6bcfa2bfc76eda394dc",
+            "bytes": 9205,
+            "sha256": "885cef648c98fcbf3ab1d189f0e67934e6f8dd84128aa9e3e4187154c0e8c5b3"
+          },
+          {
+            "path": "shell/story_evidence.rs",
+            "original_blob": "f205d77a1de372ca0d889315e5f307b2bfc12262",
+            "bytes": 2671,
+            "sha256": "dcdfbeb486673f2bae288ee4c01e8e43a3ab5b083606fd969bfc6deed6bdb173"
+          },
+          {
+            "path": "shell/story_ui.rs",
+            "original_blob": "22bd99b7772dc7c630d171799f23bf4724fe1614",
+            "bytes": 10006,
+            "sha256": "287df4a7d353be9c1fb40f2a5f710bf5f08c6bfc5c9cdeec38abf6ffc285d932"
+          },
+          {
+            "path": "shell/style_hub.rs",
+            "original_blob": "430f356007440638ade87f4b4d226fdbb4bfa703",
+            "bytes": 36081,
+            "sha256": "6018a45a7864e7dac8b50faea9a1e1e7655c8a5e4751403276a55f2c5604578f"
+          }
+        ]
+      }
+    ]
+  },
+  "reference_evidence_files": [
+    {
+      "path": "reference/FDR11-v01/crates/foundry-context-v11/src/lib.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-context-v11\\src\\lib.rs",
+      "bytes": 10940,
+      "sha256": "4e719c230ed13c97e40239a1074777d44dcd4d9f9f347dbd9a1a4614098c122e"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-archaeology-v11/src/lib.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-archaeology-v11\\src\\lib.rs",
+      "bytes": 15196,
+      "sha256": "645dbfb039b6309aef8051f8b09cf1dd5e93084f0413c360a89a26f59c2ac837"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/governance.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-authority-v11\\src\\governance.rs",
+      "bytes": 9093,
+      "sha256": "6c1c7c1782d5a8c8367a105f18f67012578944be5787bae694263280c8372173"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/canonical.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-authority-v11\\src\\canonical.rs",
+      "bytes": 38201,
+      "sha256": "ea16f7595d38cbd254f60480a344f85413568c704cb71699a8db704e78556d87"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/pharos_v11.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-authority-v11\\src\\pharos_v11.rs",
+      "bytes": 18673,
+      "sha256": "afd98cec350a1683274895d780c7cbd24771c5fc1b152a27e6ee45173816c3e7"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/runtime.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-authority-v11\\src\\runtime.rs",
+      "bytes": 104226,
+      "sha256": "49b2c53b8fc152979240d003e7a78c22a8bcb73c64a72bcaa2900ee5b23d4010"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/telemetry.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-authority-v11\\src\\telemetry.rs",
+      "bytes": 2596,
+      "sha256": "87aae256f833dcd1b237e27c1f313c397994dc0ffca6bb46adee957f60b2b3b9"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/main.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-authority-v11\\src\\main.rs",
+      "bytes": 9231,
+      "sha256": "918e42cdff42e8e749afbbcfad18d0f5d4c7ee922317ec4eeff0dc698b556216"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-lab11/src/lib.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-lab11\\src\\lib.rs",
+      "bytes": 5674,
+      "sha256": "604bcafa0f524d687bc0ed60deffb443e1a977dcbc7d835710a56ada4bee584b"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-lab11/src/main.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\crates\\foundry-lab11\\src\\main.rs",
+      "bytes": 53719,
+      "sha256": "31f0fc3310156120084b05a1d0ceafb77e828be23b6cb5c9e7f8e5dd834a71b1"
+    },
+    {
+      "path": "reference/FDR11-v01/manifests/LIVE-WORKBENCH-CATALOG-DIFF-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\manifests\\LIVE-WORKBENCH-CATALOG-DIFF-V11.json",
+      "bytes": 3697,
+      "sha256": "12a0545516dcc4f3217e76fe2496dbfe0bb00bd284582d79605e6a8b24ac6c6a"
+    },
+    {
+      "path": "reference/FDR11-v01/manifests/ESTATE-BASELINE-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\manifests\\ESTATE-BASELINE-V11.json",
+      "bytes": 3596,
+      "sha256": "f0d1ef9f9edbfc31b042262c295958bc551d1f20cc7b3634abb438130ac87dbf"
+    },
+    {
+      "path": "reference/FDR11-v01/results/CORRECTNESS-AND-SECURITY-GATES-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\results\\CORRECTNESS-AND-SECURITY-GATES-V11.json",
+      "bytes": 3757,
+      "sha256": "ac0ac71baaadf3438e48a19de10afa375c91b3690a1de02f8a1fefc8c6635e3c"
+    },
+    {
+      "path": "reference/FDR11-v01/results/MAINTENANCE-AND-CRASH-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\results\\MAINTENANCE-AND-CRASH-V11.json",
+      "bytes": 866,
+      "sha256": "e361491c04b838a7e87599128b3638ba2212d423c7a11fb9dc6bb1b548cb9e2b"
+    },
+    {
+      "path": "reference/FDR11-v01/results/OPTIMIZATION-ABLATION-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\results\\OPTIMIZATION-ABLATION-V11.json",
+      "bytes": 1519,
+      "sha256": "2407a40a70d97d314601f38d1c3ad66aadd516bc268f10ec140288f0adf86ec2"
+    },
+    {
+      "path": "reference/FDR11-v01/results/QUALIFICATION-3RUN-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\results\\QUALIFICATION-3RUN-V11.json",
+      "bytes": 7539,
+      "sha256": "08abcfa1abf910cb6d1539e3ebb9924f6bea7d576def66a6fb48bed53e050c5f"
+    },
+    {
+      "path": "reference/FDR11-v01/receipts/ROLLBACK-REHEARSAL-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\receipts\\ROLLBACK-REHEARSAL-V11.json",
+      "bytes": 960,
+      "sha256": "5caae147cc4bc453041af151e60705d5ddd3fafa15823dd241a39252596becb4"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/BASELINE-AND-ESTATE-CENSUS-V11.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\reports\\BASELINE-AND-ESTATE-CENSUS-V11.md",
+      "bytes": 3764,
+      "sha256": "0aab2dadd2c5ab0d206850320cc415ab7060e13335cf9f1055a8c38d1e2fb36e"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/BEFORE-AFTER-OPTIMIZATION-ATLAS-V11.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\reports\\BEFORE-AFTER-OPTIMIZATION-ATLAS-V11.md",
+      "bytes": 4575,
+      "sha256": "35894026bfa6e50d16036d12fa77b205400a47aa378bad793148b3a2483646c0"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/TOOL-AND-PERMISSION-DIFF-V11.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\reports\\TOOL-AND-PERMISSION-DIFF-V11.md",
+      "bytes": 3125,
+      "sha256": "9901de539399d6858470e2c912c636df2357e18a4bea3e1df5333fd15110806b"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/NEGATIVE-LEDGER-V11.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\reports\\NEGATIVE-LEDGER-V11.md",
+      "bytes": 3648,
+      "sha256": "64ec518d542e502c060ff9101a8f6b0fcd92feafc0f97987320355933bea97a3"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/ROLLBACK-AND-RECOVERY-RUNBOOK-V11.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\reports\\ROLLBACK-AND-RECOVERY-RUNBOOK-V11.md",
+      "bytes": 2791,
+      "sha256": "632f1cc6e92b8d7539cca569b094b9a42eebd9980e00f68c7d31ee2a0cf82910"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/CUTOVER-DECISION-V11.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\reports\\CUTOVER-DECISION-V11.md",
+      "bytes": 4028,
+      "sha256": "5697f568687515d9ca075c6c4f488a3c7c5f089df0bb24d9dcaf22a3f7cfc988"
+    },
+    {
+      "path": "reference/FDR11-v01/manifests/RELEASE-FREEZE-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\manifests\\RELEASE-FREEZE-V11.json",
+      "bytes": 9466,
+      "sha256": "f8ca49beefb4def57cf1ee0149fdb680b831e57f9a59f19ea64bcaa76a2f6f2f"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/auth.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\auth.rs",
+      "bytes": 3107,
+      "sha256": "b29c3826db65befa447e953877a7c56edf0418206765791e6c7299050edeb7e1"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/canonical.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\canonical.rs",
+      "bytes": 50107,
+      "sha256": "e52a446418857b6ae34f233cd0e518718f9de8e15c79614e4035016a7d0a741a"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/git_state.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\git_state.rs",
+      "bytes": 8228,
+      "sha256": "5bfa34947d28671e3c534bece7cce48f005260730a0f5eccc70f8d64a73af812"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/governance.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\governance.rs",
+      "bytes": 11414,
+      "sha256": "d855e528c84c7067aaf419e6c33440f20c74d9403322cedabb2338030a84ce31"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/lib.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\lib.rs",
+      "bytes": 1085,
+      "sha256": "c1a0c79badcae692854c1f88db220d200550f8c11532060fa7c4dbed051b72ef"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/main.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\main.rs",
+      "bytes": 14446,
+      "sha256": "298f20ee2b22dba41bc3920cbd61ce2c8b2488f42a5619804a28feb1f405fe0a"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/pharos_v11.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\pharos_v11.rs",
+      "bytes": 18673,
+      "sha256": "afd98cec350a1683274895d780c7cbd24771c5fc1b152a27e6ee45173816c3e7"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/runtime.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\runtime.rs",
+      "bytes": 155152,
+      "sha256": "3c5e906d6a469e6d10e3f0e8015405e07f05d1f0cba58ba94a914a6cc2d9906c"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/telemetry.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-authority-v11\\src\\telemetry.rs",
+      "bytes": 2596,
+      "sha256": "87aae256f833dcd1b237e27c1f313c397994dc0ffca6bb46adee957f60b2b3b9"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-lab11/src/disposable_pipe.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-lab11\\src\\disposable_pipe.rs",
+      "bytes": 10012,
+      "sha256": "24932df0645fdeb7c2acf499366b2a0138439ea8f7677ab31db5a9c5e8a781c4"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-lab11/src/lib.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-lab11\\src\\lib.rs",
+      "bytes": 5700,
+      "sha256": "4f9e02684e8ce2eb6721907dda5b7f69f62ffe2b69b8a72cf3229220dad4aacc"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-lab11/src/main.rs",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\crates\\foundry-lab11\\src\\main.rs",
+      "bytes": 62542,
+      "sha256": "406b5cd7a9072edf04080ff18920afe8d7dd2ee1f34bde68dca82ae8358b68b7"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/DESKTOP-AND-MCP-LIVE-PARITY-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\DESKTOP-AND-MCP-LIVE-PARITY-V11-R2.json",
+      "bytes": 1514,
+      "sha256": "e65e12ebb15385c388c0b1e43ea66cfd5914415ba75885f969149fa74cc52c6c"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/DURABILITY-FAIL-CLOSED-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\DURABILITY-FAIL-CLOSED-V11-R2.json",
+      "bytes": 471,
+      "sha256": "75a59d91e53394bb5475a1159a500d64364a8b8e5bd3dd69c2a65cd177d28a67"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/ROLLBACK-REHEARSAL-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\ROLLBACK-REHEARSAL-V11-R2.json",
+      "bytes": 219,
+      "sha256": "2864c0f631d9f13100ffa7a676ad9228289f10d936f7f3cea6beaad583d6087d"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/SECURITY-HOST-BINDING-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\SECURITY-HOST-BINDING-V11-R2.json",
+      "bytes": 833,
+      "sha256": "07aa27dfc1b1739b24c7c152290393867453fd8ed929d601eabfc0cc337d4673"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/SEMANTIC-UNATTENDED-RECOVERY-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\SEMANTIC-UNATTENDED-RECOVERY-V11-R2.json",
+      "bytes": 633,
+      "sha256": "54a335409e11a86e5a34585948cf1956935c0960074ca10de613800a907efebf"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/WORKING-STATE-ISOLATION-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\WORKING-STATE-ISOLATION-V11-R2.json",
+      "bytes": 2331,
+      "sha256": "eec7f8d4b1d0d5cc2e8a22a212fa995cc8d038217aae10bb910fe91a8a11e114"
+    },
+    {
+      "path": "reference/FDR11-R2/results/FDR11-R2-MASTER-SUMMARY.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\results\\FDR11-R2-MASTER-SUMMARY.json",
+      "bytes": 4621,
+      "sha256": "34f8e4c25c502a538360d89f4b6cf9b83adb80e5f143ae98ee900e17462bf1f3"
+    },
+    {
+      "path": "reference/FDR11-R2/results/QUALIFICATION-3RUN-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\results\\QUALIFICATION-3RUN-V11-R2.json",
+      "bytes": 7238,
+      "sha256": "9ce175574dca3d0a0604d4b20b823f5f021c76e5d501538546d813379eb6c853"
+    },
+    {
+      "path": "reference/FDR11-R2/results/WARM-REOPEN-PROFILE-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\results\\WARM-REOPEN-PROFILE-V11-R2.json",
+      "bytes": 5448,
+      "sha256": "f48617cea241c669d3d4edf99d7a638848836f352f4985a4f13bf885abdca1f1"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/BASELINE-AND-ESTATE-RECONCILIATION-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\BASELINE-AND-ESTATE-RECONCILIATION-V11-R2.md",
+      "bytes": 2852,
+      "sha256": "13541e96eec2c2c06a58c5eb7f0d0fbe8656aeb4d28c6c142a4a847330df14f4"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/BEFORE-AFTER-ATLAS-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\BEFORE-AFTER-ATLAS-V11-R2.md",
+      "bytes": 5675,
+      "sha256": "539338a34c24e34b4c843f183569563c870f702da80537455fd12f92c53b957a"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/CUTOVER-DECISION-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\CUTOVER-DECISION-V11-R2.md",
+      "bytes": 3379,
+      "sha256": "375f8dd0ea7ed7b1603bec57ae143edeb6828f92263a2818db2286134539e70c"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/NEGATIVE-LEDGER-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\NEGATIVE-LEDGER-V11-R2.md",
+      "bytes": 3561,
+      "sha256": "fefee2cc2279b9be662f851e4e86338a5161fdf8efa81a0eecf79abacaee81a5"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/ROLLBACK-AND-RECOVERY-RUNBOOK-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\ROLLBACK-AND-RECOVERY-RUNBOOK-V11-R2.md",
+      "bytes": 3323,
+      "sha256": "504c7d3c5ec581b7defcc450972d991bc54bb8885274268e223557a259b92ba6"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/SECURITY-DURABILITY-AND-RECOVERY-EVIDENCE-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\SECURITY-DURABILITY-AND-RECOVERY-EVIDENCE-V11-R2.md",
+      "bytes": 4655,
+      "sha256": "f18b36e3e5ae4407f275a6c71b23766588a3edef9417399487feeea1eebfbfef"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/TOOL-CATALOG-DIFF-V11-R2.md",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\reports\\TOOL-CATALOG-DIFF-V11-R2.md",
+      "bytes": 2041,
+      "sha256": "2aea8a35949ac07277eb9859f8a3ff450e4e284032b9f48151e78f8290a8940b"
+    },
+    {
+      "path": "reference/FDR11-R2/manifests/ESTATE-RECONCILIATION-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\manifests\\ESTATE-RECONCILIATION-V11-R2.json",
+      "bytes": 1963,
+      "sha256": "c7f8f8d5c32f1b5fe368d1d0069fd0e5ad170f29f3363e4a891d0403b8b02ea8"
+    },
+    {
+      "path": "reference/FDR11-R2/manifests/TOOL-SCHEMA-PARITY-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\manifests\\TOOL-SCHEMA-PARITY-V11-R2.json",
+      "bytes": 112,
+      "sha256": "1d584e279a309a46d4ebc3113c6e37d594f7b64d86e4533e2211fb932b12ee71"
+    },
+    {
+      "path": "reference/FDR11-R2/manifests/RELEASE-FREEZE-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\manifests\\RELEASE-FREEZE-V11-R2.json",
+      "bytes": 11381,
+      "sha256": "3887af06fbc9df0480ce9fae60f80f2aa62b2c71642ba8e3822cc1eb0f8cb69e"
+    },
+    {
+      "path": "reference/FDR11-v01/receipts/LIBRARY-REGISTRATION-RECEIPT-V11.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v01\\receipts\\LIBRARY-REGISTRATION-RECEIPT-V11.json",
+      "bytes": 5127,
+      "sha256": "93a56c5b82824843fce0effa541d16ff0237347d16f6bafde12cac6b687fb8b0"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/LIBRARY-REGISTRATION-RECEIPT-V11-R2.json",
+      "source_path": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr11-v02\\receipts\\LIBRARY-REGISTRATION-RECEIPT-V11-R2.json",
+      "bytes": 6422,
+      "sha256": "45c4695e61d6ea96bad62146e21338fc36d23607d3b46c3e325071b48672e815"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "bin/foundry-host-v11.exe",
+      "bytes": 8638976,
+      "sha256": "84d6cc139ad0c9819e85a02afa2498e51302c070e4da6c8e2201895e400632ae"
+    },
+    {
+      "path": "mcp/agent-config.example.json",
+      "bytes": 256,
+      "sha256": "ee679a6688aaeb10c9c163131f9d43fc750d02726c0f5886385c254a58eeac52"
+    },
+    {
+      "path": "mcp/FOUNDRY-TOOLS-V11-R2.json",
+      "bytes": 8384,
+      "sha256": "a21235219011741e31404e30fabd91f43cbe623049f52268f82805332885e2e3"
+    },
+    {
+      "path": "mcp/foundry_agent_mcp.py",
+      "bytes": 6256,
+      "sha256": "24648b90a0f52284ddf1cd83826911babc1cd9500a2446fb280711c3cf7e71d1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3727,
+      "sha256": "38eaf3db34edb99817c94f6d70be57472c0918440497ea75c72d5a53486345b5"
+    },
+    {
+      "path": "receipts/MATERIALIZATION-ATTEMPT-01.json",
+      "bytes": 514,
+      "sha256": "e234d62c0bc62c5f17efdd726bdfe154625a63029424c2a482ec8a820f1df793"
+    },
+    {
+      "path": "receipts/MATERIALIZATION-ATTEMPT-02.json",
+      "bytes": 510,
+      "sha256": "16ebe0cde61ff6fc09d1aa680dce133c91b9deaef19710e08fd4aa255726062a"
+    },
+    {
+      "path": "receipts/MATERIALIZATION-ATTEMPT-03.json",
+      "bytes": 609,
+      "sha256": "4a699dc1162d4bd1bdbabf5a4a6850537235ac82899c12e3abc6b3b3ed001112"
+    },
+    {
+      "path": "receipts/MATERIALIZATION-ATTEMPT-04.json",
+      "bytes": 620,
+      "sha256": "f1d6cd4a474d6a44cdbc7cb5bbbe50f0b13b3dbc4c46160f271e0307b0f867bc"
+    },
+    {
+      "path": "receipts/MATERIALIZATION-ATTEMPT-05.json",
+      "bytes": 568,
+      "sha256": "ff37b481aa9ec5f95b608fea8b973336ef819f6d10228caa68de229f3da59c61"
+    },
+    {
+      "path": "receipts/MATERIALIZATION-ATTEMPT-06.json",
+      "bytes": 570,
+      "sha256": "36b75d68ecb43720e545adf8c4b5c8bc05c5db137a080bf7885c12f167bc536c"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/auth.rs",
+      "bytes": 3107,
+      "sha256": "b29c3826db65befa447e953877a7c56edf0418206765791e6c7299050edeb7e1"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/canonical.rs",
+      "bytes": 50107,
+      "sha256": "e52a446418857b6ae34f233cd0e518718f9de8e15c79614e4035016a7d0a741a"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/git_state.rs",
+      "bytes": 8228,
+      "sha256": "5bfa34947d28671e3c534bece7cce48f005260730a0f5eccc70f8d64a73af812"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/governance.rs",
+      "bytes": 11414,
+      "sha256": "d855e528c84c7067aaf419e6c33440f20c74d9403322cedabb2338030a84ce31"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/lib.rs",
+      "bytes": 1085,
+      "sha256": "c1a0c79badcae692854c1f88db220d200550f8c11532060fa7c4dbed051b72ef"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/main.rs",
+      "bytes": 14446,
+      "sha256": "298f20ee2b22dba41bc3920cbd61ce2c8b2488f42a5619804a28feb1f405fe0a"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/pharos_v11.rs",
+      "bytes": 18673,
+      "sha256": "afd98cec350a1683274895d780c7cbd24771c5fc1b152a27e6ee45173816c3e7"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/runtime.rs",
+      "bytes": 155152,
+      "sha256": "3c5e906d6a469e6d10e3f0e8015405e07f05d1f0cba58ba94a914a6cc2d9906c"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-authority-v11/src/telemetry.rs",
+      "bytes": 2596,
+      "sha256": "87aae256f833dcd1b237e27c1f313c397994dc0ffca6bb46adee957f60b2b3b9"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-lab11/src/disposable_pipe.rs",
+      "bytes": 10012,
+      "sha256": "24932df0645fdeb7c2acf499366b2a0138439ea8f7677ab31db5a9c5e8a781c4"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-lab11/src/lib.rs",
+      "bytes": 5700,
+      "sha256": "4f9e02684e8ce2eb6721907dda5b7f69f62ffe2b69b8a72cf3229220dad4aacc"
+    },
+    {
+      "path": "reference/FDR11-R2/crates/foundry-lab11/src/main.rs",
+      "bytes": 62542,
+      "sha256": "406b5cd7a9072edf04080ff18920afe8d7dd2ee1f34bde68dca82ae8358b68b7"
+    },
+    {
+      "path": "reference/FDR11-R2/manifests/ESTATE-RECONCILIATION-V11-R2.json",
+      "bytes": 1963,
+      "sha256": "c7f8f8d5c32f1b5fe368d1d0069fd0e5ad170f29f3363e4a891d0403b8b02ea8"
+    },
+    {
+      "path": "reference/FDR11-R2/manifests/RELEASE-FREEZE-V11-R2.json",
+      "bytes": 11381,
+      "sha256": "3887af06fbc9df0480ce9fae60f80f2aa62b2c71642ba8e3822cc1eb0f8cb69e"
+    },
+    {
+      "path": "reference/FDR11-R2/manifests/TOOL-SCHEMA-PARITY-V11-R2.json",
+      "bytes": 112,
+      "sha256": "1d584e279a309a46d4ebc3113c6e37d594f7b64d86e4533e2211fb932b12ee71"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/DESKTOP-AND-MCP-LIVE-PARITY-V11-R2.json",
+      "bytes": 1514,
+      "sha256": "e65e12ebb15385c388c0b1e43ea66cfd5914415ba75885f969149fa74cc52c6c"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/DURABILITY-FAIL-CLOSED-V11-R2.json",
+      "bytes": 471,
+      "sha256": "75a59d91e53394bb5475a1159a500d64364a8b8e5bd3dd69c2a65cd177d28a67"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/LIBRARY-REGISTRATION-RECEIPT-V11-R2.json",
+      "bytes": 6422,
+      "sha256": "45c4695e61d6ea96bad62146e21338fc36d23607d3b46c3e325071b48672e815"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/ROLLBACK-REHEARSAL-V11-R2.json",
+      "bytes": 219,
+      "sha256": "2864c0f631d9f13100ffa7a676ad9228289f10d936f7f3cea6beaad583d6087d"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/SECURITY-HOST-BINDING-V11-R2.json",
+      "bytes": 833,
+      "sha256": "07aa27dfc1b1739b24c7c152290393867453fd8ed929d601eabfc0cc337d4673"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/SEMANTIC-UNATTENDED-RECOVERY-V11-R2.json",
+      "bytes": 633,
+      "sha256": "54a335409e11a86e5a34585948cf1956935c0960074ca10de613800a907efebf"
+    },
+    {
+      "path": "reference/FDR11-R2/receipts/WORKING-STATE-ISOLATION-V11-R2.json",
+      "bytes": 2331,
+      "sha256": "eec7f8d4b1d0d5cc2e8a22a212fa995cc8d038217aae10bb910fe91a8a11e114"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/BASELINE-AND-ESTATE-RECONCILIATION-V11-R2.md",
+      "bytes": 2852,
+      "sha256": "13541e96eec2c2c06a58c5eb7f0d0fbe8656aeb4d28c6c142a4a847330df14f4"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/BEFORE-AFTER-ATLAS-V11-R2.md",
+      "bytes": 5675,
+      "sha256": "539338a34c24e34b4c843f183569563c870f702da80537455fd12f92c53b957a"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/CUTOVER-DECISION-V11-R2.md",
+      "bytes": 3379,
+      "sha256": "375f8dd0ea7ed7b1603bec57ae143edeb6828f92263a2818db2286134539e70c"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/NEGATIVE-LEDGER-V11-R2.md",
+      "bytes": 3561,
+      "sha256": "fefee2cc2279b9be662f851e4e86338a5161fdf8efa81a0eecf79abacaee81a5"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/ROLLBACK-AND-RECOVERY-RUNBOOK-V11-R2.md",
+      "bytes": 3323,
+      "sha256": "504c7d3c5ec581b7defcc450972d991bc54bb8885274268e223557a259b92ba6"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/SECURITY-DURABILITY-AND-RECOVERY-EVIDENCE-V11-R2.md",
+      "bytes": 4655,
+      "sha256": "f18b36e3e5ae4407f275a6c71b23766588a3edef9417399487feeea1eebfbfef"
+    },
+    {
+      "path": "reference/FDR11-R2/reports/TOOL-CATALOG-DIFF-V11-R2.md",
+      "bytes": 2041,
+      "sha256": "2aea8a35949ac07277eb9859f8a3ff450e4e284032b9f48151e78f8290a8940b"
+    },
+    {
+      "path": "reference/FDR11-R2/results/FDR11-R2-MASTER-SUMMARY.json",
+      "bytes": 4621,
+      "sha256": "34f8e4c25c502a538360d89f4b6cf9b83adb80e5f143ae98ee900e17462bf1f3"
+    },
+    {
+      "path": "reference/FDR11-R2/results/QUALIFICATION-3RUN-V11-R2.json",
+      "bytes": 7238,
+      "sha256": "9ce175574dca3d0a0604d4b20b823f5f021c76e5d501538546d813379eb6c853"
+    },
+    {
+      "path": "reference/FDR11-R2/results/WARM-REOPEN-PROFILE-V11-R2.json",
+      "bytes": 5448,
+      "sha256": "f48617cea241c669d3d4edf99d7a638848836f352f4985a4f13bf885abdca1f1"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-archaeology-v11/src/lib.rs",
+      "bytes": 15196,
+      "sha256": "645dbfb039b6309aef8051f8b09cf1dd5e93084f0413c360a89a26f59c2ac837"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/canonical.rs",
+      "bytes": 38201,
+      "sha256": "ea16f7595d38cbd254f60480a344f85413568c704cb71699a8db704e78556d87"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/governance.rs",
+      "bytes": 9093,
+      "sha256": "6c1c7c1782d5a8c8367a105f18f67012578944be5787bae694263280c8372173"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/main.rs",
+      "bytes": 9231,
+      "sha256": "918e42cdff42e8e749afbbcfad18d0f5d4c7ee922317ec4eeff0dc698b556216"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/pharos_v11.rs",
+      "bytes": 18673,
+      "sha256": "afd98cec350a1683274895d780c7cbd24771c5fc1b152a27e6ee45173816c3e7"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/runtime.rs",
+      "bytes": 104226,
+      "sha256": "49b2c53b8fc152979240d003e7a78c22a8bcb73c64a72bcaa2900ee5b23d4010"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-authority-v11/src/telemetry.rs",
+      "bytes": 2596,
+      "sha256": "87aae256f833dcd1b237e27c1f313c397994dc0ffca6bb46adee957f60b2b3b9"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-context-v11/src/lib.rs",
+      "bytes": 10940,
+      "sha256": "4e719c230ed13c97e40239a1074777d44dcd4d9f9f347dbd9a1a4614098c122e"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-lab11/src/lib.rs",
+      "bytes": 5674,
+      "sha256": "604bcafa0f524d687bc0ed60deffb443e1a977dcbc7d835710a56ada4bee584b"
+    },
+    {
+      "path": "reference/FDR11-v01/crates/foundry-lab11/src/main.rs",
+      "bytes": 53719,
+      "sha256": "31f0fc3310156120084b05a1d0ceafb77e828be23b6cb5c9e7f8e5dd834a71b1"
+    },
+    {
+      "path": "reference/FDR11-v01/manifests/ESTATE-BASELINE-V11.json",
+      "bytes": 3596,
+      "sha256": "f0d1ef9f9edbfc31b042262c295958bc551d1f20cc7b3634abb438130ac87dbf"
+    },
+    {
+      "path": "reference/FDR11-v01/manifests/LIVE-WORKBENCH-CATALOG-DIFF-V11.json",
+      "bytes": 3697,
+      "sha256": "12a0545516dcc4f3217e76fe2496dbfe0bb00bd284582d79605e6a8b24ac6c6a"
+    },
+    {
+      "path": "reference/FDR11-v01/manifests/RELEASE-FREEZE-V11.json",
+      "bytes": 9466,
+      "sha256": "f8ca49beefb4def57cf1ee0149fdb680b831e57f9a59f19ea64bcaa76a2f6f2f"
+    },
+    {
+      "path": "reference/FDR11-v01/receipts/LIBRARY-REGISTRATION-RECEIPT-V11.json",
+      "bytes": 5127,
+      "sha256": "93a56c5b82824843fce0effa541d16ff0237347d16f6bafde12cac6b687fb8b0"
+    },
+    {
+      "path": "reference/FDR11-v01/receipts/ROLLBACK-REHEARSAL-V11.json",
+      "bytes": 960,
+      "sha256": "5caae147cc4bc453041af151e60705d5ddd3fafa15823dd241a39252596becb4"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/BASELINE-AND-ESTATE-CENSUS-V11.md",
+      "bytes": 3764,
+      "sha256": "0aab2dadd2c5ab0d206850320cc415ab7060e13335cf9f1055a8c38d1e2fb36e"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/BEFORE-AFTER-OPTIMIZATION-ATLAS-V11.md",
+      "bytes": 4575,
+      "sha256": "35894026bfa6e50d16036d12fa77b205400a47aa378bad793148b3a2483646c0"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/CUTOVER-DECISION-V11.md",
+      "bytes": 4028,
+      "sha256": "5697f568687515d9ca075c6c4f488a3c7c5f089df0bb24d9dcaf22a3f7cfc988"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/NEGATIVE-LEDGER-V11.md",
+      "bytes": 3648,
+      "sha256": "64ec518d542e502c060ff9101a8f6b0fcd92feafc0f97987320355933bea97a3"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/ROLLBACK-AND-RECOVERY-RUNBOOK-V11.md",
+      "bytes": 2791,
+      "sha256": "632f1cc6e92b8d7539cca569b094b9a42eebd9980e00f68c7d31ee2a0cf82910"
+    },
+    {
+      "path": "reference/FDR11-v01/reports/TOOL-AND-PERMISSION-DIFF-V11.md",
+      "bytes": 3125,
+      "sha256": "9901de539399d6858470e2c912c636df2357e18a4bea3e1df5333fd15110806b"
+    },
+    {
+      "path": "reference/FDR11-v01/results/CORRECTNESS-AND-SECURITY-GATES-V11.json",
+      "bytes": 3757,
+      "sha256": "ac0ac71baaadf3438e48a19de10afa375c91b3690a1de02f8a1fefc8c6635e3c"
+    },
+    {
+      "path": "reference/FDR11-v01/results/MAINTENANCE-AND-CRASH-V11.json",
+      "bytes": 866,
+      "sha256": "e361491c04b838a7e87599128b3638ba2212d423c7a11fb9dc6bb1b548cb9e2b"
+    },
+    {
+      "path": "reference/FDR11-v01/results/OPTIMIZATION-ABLATION-V11.json",
+      "bytes": 1519,
+      "sha256": "2407a40a70d97d314601f38d1c3ad66aadd516bc268f10ec140288f0adf86ec2"
+    },
+    {
+      "path": "reference/FDR11-v01/results/QUALIFICATION-3RUN-V11.json",
+      "bytes": 7539,
+      "sha256": "08abcfa1abf910cb6d1539e3ebb9924f6bea7d576def66a6fb48bed53e050c5f"
+    },
+    {
+      "path": "scripts/materialize_frozen_clone.py",
+      "bytes": 19978,
+      "sha256": "2de0218c0f2dd42dc54c566ed584d0bc1deb0a60ff818b1c35f4ef6b26abc291"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho/examples/standalone_consumer.rs",
+      "bytes": 5807,
+      "sha256": "50b786e2b73ad49ff41866b7507ec2f6cd041528a7a785a97ff77d1cd660383c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho/src/lib.rs",
+      "bytes": 54700,
+      "sha256": "161ddb46f93a798cab6bdc0604f8d76bb167593fc8e8406bf59c6a2fdd5e652c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho/tests/consumer_transcript.rs",
+      "bytes": 536,
+      "sha256": "2ab1f3ec285b53d6a43342d1006083b2de9ca9bd0e3e17224444dede8ca89fee"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/src/build.rs",
+      "bytes": 16679,
+      "sha256": "e7cfae3d6040be364610273ddfb946d3bfcf766256a4cc47825fad635aa72dc5"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/src/diagnostics.rs",
+      "bytes": 1918,
+      "sha256": "6d8d0118eb163a99ee2b7cb74c5760d41ba25f4506910b8dcc22615829685b10"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/src/fault.rs",
+      "bytes": 1454,
+      "sha256": "87ea4a93f659f8464392c942f4d39cc3b02ce8dc5b84d9616a2b3f89f038516c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/src/lib.rs",
+      "bytes": 17750,
+      "sha256": "e0879a2b7646508fcf579798d4964bc14b14a1976a20e25a5689ed5baee85f9e"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/src/scan.rs",
+      "bytes": 6415,
+      "sha256": "ccfe9e3d7e8d770065974e16a9d2e8294dab0087c02740a8a5c2ac4857f3da33"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/src/tests.rs",
+      "bytes": 23324,
+      "sha256": "a71ef2796db7d59aa2ccad5ddc4cfa9dce9833de9ca75cf71fdaf3a04a721e17"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/tests/common/mod.rs",
+      "bytes": 4798,
+      "sha256": "a7a535bea2456bbe2927dd2144326d21e1dc07e2e669cf6fce1b6db9dfc190be"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/tests/faults.rs",
+      "bytes": 3334,
+      "sha256": "d763e63e885aeb0a4da2b7afe9889aadeb0cecac6032c1c7de5b644952c2dcf2"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-aho-dw/tests/parity.rs",
+      "bytes": 2065,
+      "sha256": "161d999014fcaa0d314fbf406517256d6fa31ababbe832ffb4ca430dd8e0183a"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-alex/src/lib.rs",
+      "bytes": 34504,
+      "sha256": "e975679c8cf48b3e6f0f3f92f4fe837a25afe4182fa1b954d80f50024c4d594e"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/examples/integrated_consumer.rs",
+      "bytes": 7855,
+      "sha256": "e3a934c66269c9251d4b9485c1386e26d17e7e699189c615791070c6f10a7a97"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs",
+      "bytes": 26939,
+      "sha256": "4468c13379435471ae8f1dfae18fd2011e19dde7686de380768ef9c327d9d36c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/src/lib.rs",
+      "bytes": 1570,
+      "sha256": "ddf23ea1e6a6b6a0101de92db37b139e6322a993482f5d108172a9565a92a7e6"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/src/store/tests.rs",
+      "bytes": 3608,
+      "sha256": "87c24f3ea3339d345229548a7ed2bbf64a30b8f91b870ecdd844379ed5580247"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs",
+      "bytes": 29686,
+      "sha256": "9d064b87d6cc931516613e24556770674a10626c832a88cdce2a83ef41db77f2"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/arena_and_metrics.rs",
+      "bytes": 1681,
+      "sha256": "e4587693086c42da5870478522995fbaa563c7ce9575db7fb1e99fa59e517201"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/bulk_finish_failure.rs",
+      "bytes": 2032,
+      "sha256": "d2ab93132de9a25732426fb2d1a8b6534dd6360decc11f52972436ef0a0ba636"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/cancelled_mutation.rs",
+      "bytes": 1853,
+      "sha256": "652ad97ef4146d298c0e817b28339261f20998843718428ec0d4cf4ff266f3be"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/common/mod.rs",
+      "bytes": 2864,
+      "sha256": "98551ae683ffdcf215253bef8f32b0fd6e427e918a2caa0d48cbb91b06162edc"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/concurrency.rs",
+      "bytes": 11502,
+      "sha256": "8aecd8a3f56ee6cc7485f56580c602f5478a0301955bbd4ec62ad3735d295939"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/consumer_transcript.rs",
+      "bytes": 521,
+      "sha256": "b5092f5d7aa0b0281c1f044c86cd29f1e0272bbd50f6141673b2f25a254a2fdd"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/golden_digests.rs",
+      "bytes": 2527,
+      "sha256": "dd79bc39d09ab3aae2e991d94e4099d8ad5f8f0c9ebd4bde5791ea3e674ae0ca"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/lexical_consistency.rs",
+      "bytes": 13112,
+      "sha256": "0344558694d0b84032e6a1d6109d8f399fd553c8df8492d378b83324d35ad368"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/publication.rs",
+      "bytes": 9774,
+      "sha256": "e55d7de2e364a6fa12e2a7b021228b40c141a324a7a3114ea5142908508cb180"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/random_sequences.rs",
+      "bytes": 10491,
+      "sha256": "08ca2b0efd312320eccb0aa97ae8fcede08955af3ccd8b3888a27575620cbcbe"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/recognition_renewal.rs",
+      "bytes": 15665,
+      "sha256": "5903f7e53587b8d5905d0072246a8a8d968bad5211a09dc1b4eb9d003be92b2f"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-chrysalis/tests/resource_refusal.rs",
+      "bytes": 9843,
+      "sha256": "635a7c6b16693f01a8963424ece8cc183ec9ad9ea663ed154425bc002fbf8ee3"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/examples/standalone.rs",
+      "bytes": 2051,
+      "sha256": "a28b489cdf7e764139844e751324dc1491b8b5c6231dacbeb142d1e87701c796"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/src/alex_profile.rs",
+      "bytes": 4235,
+      "sha256": "f213e77c25c869bdbad879a4adc5154e91eeb226e5b64b9e8111de4de165ea94"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/src/bytes.rs",
+      "bytes": 5390,
+      "sha256": "d7291c531d2367159234ae94f613201aec84f5c20fc9a67a45e22e3b2ea6f2cb"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/src/lib.rs",
+      "bytes": 3069,
+      "sha256": "ef513e035baedca5d37bef062ef999e5214d85aff13ab3d43424dd0ffd605845"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/src/matcher.rs",
+      "bytes": 9423,
+      "sha256": "680952f86ceee05256f5d19f1231699daa5ebd98cc60eca6a370a870f0d67a33"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/src/policy.rs",
+      "bytes": 3276,
+      "sha256": "3b5f071cdaf5a14515c18b57bc15e7e6f245ed7d6597c5a18a4732163c99782a"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/src/verify.rs",
+      "bytes": 4986,
+      "sha256": "19f9e1401e0d6d28926459f24b2a4211fc2aa3adff58c91b184d7bc297ba4a30"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/tests/oracle.rs",
+      "bytes": 5977,
+      "sha256": "ab9298b8a0bca7105db7f75f4bb207ae984ebfaf07862ce78bd4aad706245cc1"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev/tests/support/reference.rs",
+      "bytes": 12835,
+      "sha256": "7e49469f8bea076a62f960964a22074916160480e27d61357595f02dfd170031"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/examples/chrysalis_search.rs",
+      "bytes": 1847,
+      "sha256": "286ddbf6cebb3f49d45b89c5978b6b5766f632f45a39ea781a1fe42e0bd724fd"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/examples/pharos_candidates.rs",
+      "bytes": 13225,
+      "sha256": "46041e6e854b3111f8e2158767caddb9632f0f7d73fa22262976cc4d5752940e"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/src/automaton.rs",
+      "bytes": 2346,
+      "sha256": "daf0b85f39ca22c3b51892aa789b90d99b83c06d141cbd47fa1fa9bd7ecfeb1c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/src/dictionary.rs",
+      "bytes": 9163,
+      "sha256": "004f33875ec3964eb7ef391782add8db781d9d03d297e357384031dc624f5daf"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/src/error.rs",
+      "bytes": 1322,
+      "sha256": "1237e1b5def94ef4055ea20bf4b0a340d273e0b86cb9db674f6651c714c7321e"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/src/lib.rs",
+      "bytes": 1637,
+      "sha256": "7949b106f055e7300c912e765d0b8f56d3515eb67096bb3ecd8f4fb9e96e670f"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/tests/dictionary.rs",
+      "bytes": 6955,
+      "sha256": "f452c129ef722ec6d12e19fa48de0d5b2c2fabfabceca76c4da037c2a54401b5"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-lev-chrysalis/tests/logical_model.rs",
+      "bytes": 6959,
+      "sha256": "64d2a6a926f5847f4a108c53f725e020d10de91e4642c324d219a5f428bc158c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/examples/pharos_consumer.rs",
+      "bytes": 3676,
+      "sha256": "8f3489d7400dfc6cc634bb7f71d4ab5314f407f17a6573e2f4acf0e00b1588bf"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/examples/standalone_consumer.rs",
+      "bytes": 5634,
+      "sha256": "b01e9ae00f712eafa9937b068fc8732d15b07cbe85db430e6c3396f4ac887613"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/error.rs",
+      "bytes": 3272,
+      "sha256": "33049f46ea54ae2533ed0c94b562a4135413c265e1701583fd5cc642d4349a31"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/exec.rs",
+      "bytes": 13784,
+      "sha256": "53a371fa32724c4661e3afd7c04072ae6b6d959fb53550d79cdafc218e03ed7b"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/input.rs",
+      "bytes": 2383,
+      "sha256": "32fd971b69934b84b8c7800c8ba36b70dae66e9977403bd4208c0e4e255c1473"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/lib.rs",
+      "bytes": 2283,
+      "sha256": "e29527720b2792ef6d5b69258efa8f7838da3547f4db4dbb09cbc5985612247b"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/limits.rs",
+      "bytes": 1663,
+      "sha256": "807f88c09767cde2bdc6cb7a2144aa490652945fc93baba465dfa79edb4203b8"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/matches.rs",
+      "bytes": 4678,
+      "sha256": "5046c8a869cc78eee904f6bf326d27aa494adc2d09de4e5c92312306af8b069c"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/oracle.rs",
+      "bytes": 7357,
+      "sha256": "52cfce219e6109a51826d03b7f13dff1b8b8c8badc3d60aa5321223f6cf7a8d3"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/pattern.rs",
+      "bytes": 8627,
+      "sha256": "08fac96f01ea2670cafc6bfce6eeabfd6373f7e8860d13e67d5ed8f88f806a08"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/program.rs",
+      "bytes": 10601,
+      "sha256": "07cde480cc1558956b960babb7578ef30a45ae8f99a707eda69d965d7a379110"
+    },
+    {
+      "path": "snapshots/clean-rust/dragonfly/crates/dragonfly-nfa/src/verify.rs",
+      "bytes": 31869,
+      "sha256": "7799050ed8cf388a0ab7a296a086a6dcadce3a805b2529ff3259019105cb0996"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/examples/bench_trace.rs",
+      "bytes": 5333,
+      "sha256": "3614dbfbf85784d6707f92e8db42de47a1db75de8d7822efbcfd4a7550a2b92a"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/examples/demo.rs",
+      "bytes": 4599,
+      "sha256": "4822b88bf0095247c5f96430081d2c27b6fd8e02d30e1ef55ebb1da587afdca7"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/examples/ff04_qualification.rs",
+      "bytes": 16199,
+      "sha256": "7b2b37825a3f17f5a83c4c07e933807b7a3a6a51773c9d9488e6d9435531512b"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/examples/ff04_search_stream.rs",
+      "bytes": 8607,
+      "sha256": "fb92d3a2b68465d08bf1f0cc9162797258bf5d4fa2d552648326cafb07430a32"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/arena_failure_tests.rs",
+      "bytes": 17644,
+      "sha256": "372e4edc5b37b5901bde10a510a2a7f2d2d431b26ea667d02ae5b88a2cbb8510"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/checkpoint.rs",
+      "bytes": 1958,
+      "sha256": "7f1497e548f1018a9f6f8a6c1e112f3dad941485e1f759165b2af899b187efcc"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/core.rs",
+      "bytes": 35754,
+      "sha256": "3431b8c3325f80cb3e2ced26c9b332e36bb98920cc633f26b5d1fee0595e1e14"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/error.rs",
+      "bytes": 3678,
+      "sha256": "6851ae7cd93abfe46168fc7cb7635fa9f8c636d2e45183f27e9a2dd096db85c2"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/lib.rs",
+      "bytes": 4640,
+      "sha256": "5cf2eccab61db4adee295e7d1b1107932d9550e18852b375f61d94a39c810885"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/map/arena.rs",
+      "bytes": 14578,
+      "sha256": "9aaceca05637116c35100b9d025a62f520d9add746e373bdf3411facd3c509de"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/map/mod.rs",
+      "bytes": 12636,
+      "sha256": "d70d7cb47a73af61c599b909a8d8ae929b776885066880d2f05cf93cf719d71f"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/map/snapshot.rs",
+      "bytes": 1353,
+      "sha256": "2e314fe38d9bbaa5363f487c27f50620033bcb041a9f6739acf04b05ee707ecc"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/map/stream.rs",
+      "bytes": 1121,
+      "sha256": "1db6f449858a4491711ed3607d2d57c2443b9722c0852357173e364054c6439c"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/metrics.rs",
+      "bytes": 2444,
+      "sha256": "6c1eec7f18d75d1f0d5d8520e333472a948b3d82c3ea4bcf1d875f07ce0e8fbe"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/predicate_differential_tests.rs",
+      "bytes": 3581,
+      "sha256": "0d104055b12dbafeca5f62c8ce85b71437f215fd1ddd8f90f163364be04574b0"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/pulse.rs",
+      "bytes": 6777,
+      "sha256": "ad0d7e73300e75f95c597d423241cfd3f231fa7667c441177e12081d0a0ab664"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/rollback_tests.rs",
+      "bytes": 6347,
+      "sha256": "153d84926a047210f5350b15c0b754c39f9a5f748ab32178ef116e86742cc7be"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/set/arena.rs",
+      "bytes": 14196,
+      "sha256": "255ce5835a8694aa4ed4db3b4363fac95ff3252e480b3b55ccd1d74c8a814e93"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/set/mod.rs",
+      "bytes": 12156,
+      "sha256": "da6c54283c373261f0eb871a3c8691fabcc3165328f40c41285cd54550b178d3"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/set/snapshot.rs",
+      "bytes": 1337,
+      "sha256": "53b19c415e5fbb4aed0c407759fa2bdabdcf08c990fdd3b6de56288a72bb0148"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/set/stream.rs",
+      "bytes": 1157,
+      "sha256": "10d4017380ffe7a0505f5f552d37322483ffd52ad47d3ce056a4b863c19bd055"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/src/types.rs",
+      "bytes": 5299,
+      "sha256": "6582af90430db989f3a72c1cdf3b2bc43b45aef31af41903194abab2af59172b"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/e2e.rs",
+      "bytes": 22911,
+      "sha256": "a25e043b2c15bfd0a2ece30dc942963933a66b26498f5a7d94200c8471fdf9aa"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/ff01_independent_oracle.rs",
+      "bytes": 13428,
+      "sha256": "5259cbbee78b227440ed54fe7f7324edcb273bfe6917924fa3d8f7ce0c9aa83b"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/ff02_malformed_and_persistence.rs",
+      "bytes": 18990,
+      "sha256": "6732df4e4c07584f9ee3866d5838da43673886911bf9642f4a2ddd6c7b799fa6"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/ff03_concurrency.rs",
+      "bytes": 15705,
+      "sha256": "d513eab11f903ab996e0bcd62c7cf71904dc9c85030f109b020f0f1916fd3b4a"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/ff04_bulk_equivalence.rs",
+      "bytes": 7637,
+      "sha256": "ea36865ad5c424a09aff87bafc537ce01fe7129d6323eb5a90a96b58cfb62d08"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/g4_search_enumeration.rs",
+      "bytes": 12922,
+      "sha256": "8dd06300dfe1624ee62f5b8aa2aad8988e7ade15e2c790fd38261b2d3990b838"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/v02_contracts.rs",
+      "bytes": 11647,
+      "sha256": "5f815b0450f11c671061a649b4175844eed464faf9d38e73da8314a68181d2ab"
+    },
+    {
+      "path": "snapshots/clean-rust/incremental-fst/tests/v02_differential.rs",
+      "bytes": 9578,
+      "sha256": "fce7ee10148425fe9a0af412f7ea65f775c73289643fbf6f69ed745bae134254"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-alex/src/fuzzy.rs",
+      "bytes": 2245,
+      "sha256": "66b209f84e887bdad30c201b7e7a89aa841312d9b962d9d2d88ee4d2e4b4a28c"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-alex/src/lib.rs",
+      "bytes": 18930,
+      "sha256": "49f6bc1f06c9face6b5c47f51fe82cb294653434e7b47c62522c64a1d50901d5"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-alex/src/normalize.rs",
+      "bytes": 9716,
+      "sha256": "36bf3dbadf8a839f554e914bbcc1870ff074ea3140ce6cc375a866534e0192a6"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-alex/src/sentence.rs",
+      "bytes": 2189,
+      "sha256": "53d48eb8f65d6a0de81c2e0016334cb99939427812a9753ab33a2746e7471af4"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-alex/src/surface.rs",
+      "bytes": 7776,
+      "sha256": "0a0e7be4d35a1fb36e4cea6ff59a0c12045dc583def39662da33c930e031ab8d"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-analytics/src/lib.rs",
+      "bytes": 39348,
+      "sha256": "a515e1f53f3dcf4a9a13539bc326c8d3c8677710c725c7757edb060df57a64c6"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-automata/src/lib.rs",
+      "bytes": 8899,
+      "sha256": "89276fe3901ba94277d933fa925b6eba555a90f13d8ec9a37173d64a51eea1db"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-causality/src/lib.rs",
+      "bytes": 17664,
+      "sha256": "c74432634a6b050d41601e14ab1ec1e03e846c2d77adb4f180db512dafc0fff0"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-chat/src/lib.rs",
+      "bytes": 67058,
+      "sha256": "3439757d0ef6d061b726dc1dd760272d9ce750533a9514c710c2afffec74f16c"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-chunker/src/lib.rs",
+      "bytes": 6608,
+      "sha256": "68aba3b0e53e40c7aa606b674c2ac8acb877aa486f4bc0ab0d89c7fd3edcbed4"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-chunker/src/normalize.rs",
+      "bytes": 2099,
+      "sha256": "e295ccd61a71b530de5bd148acc79601f44d56d8955c4204e6fc4547247e99fd"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-chunker/src/sentence.rs",
+      "bytes": 2556,
+      "sha256": "3aa46ea93c1438893494f15bad862262f2b189a27b1eb6b8db9dd773ed9d387f"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-dynamic-ner/src/lib.rs",
+      "bytes": 4007,
+      "sha256": "4a1f040e45829ea539eaf06829126706656e15a046b05eca45eac4e7908d7489"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-gldr/src/lib.rs",
+      "bytes": 69224,
+      "sha256": "58632d7022c00fb9da848b38535179a71b47ba8ccd7b0ce9fcee2f98ee29c9e9"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-graph/src/lib.rs",
+      "bytes": 8837,
+      "sha256": "4db43725a62cc74b1e78c0a00d8edfae6b9bab8198f9890562a4842a05c3723b"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-graph-kernel/src/lib.rs",
+      "bytes": 105566,
+      "sha256": "0c4fdc4a5fed6c318b86717aa1e08694204c31705913f4d37aa988ae3874cfd7"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-graph-native/src/lib.rs",
+      "bytes": 13348,
+      "sha256": "4d102c97eaa8c2c96c3ed07fb251a6da9d110d977e9286a9a7025fc5c3af4b0d"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-graptor/src/lib.rs",
+      "bytes": 190666,
+      "sha256": "e5d0e1e6c996e0d5eda913a81da8b4f44ae2e5b19987559feacb4cdf428d615d"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lib.rs",
+      "bytes": 28178,
+      "sha256": "841b72022c74f3dc4302d7ae6aa5d9c8b5e097d7d5c66e5fd7df49d6f49f8b92"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/error.rs",
+      "bytes": 1703,
+      "sha256": "ff4fa030b9c360b32678a3c0e55c146282fa900deaf4cc4927dff93e32e8548a"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/forest.rs",
+      "bytes": 9257,
+      "sha256": "a81f64adc715793b616ae375663469808159277194e543ae8dd5a9e2c06c7c2c"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/geometry.rs",
+      "bytes": 4933,
+      "sha256": "adcc4d3e8145a11965492ddeaeb280e43f9e9135b86c232b257d6e798c0f4e25"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/index.rs",
+      "bytes": 13047,
+      "sha256": "f683f67600ab88c5ff676e41b555b63778233a07c80e6e81bb2414a2f56c90bf"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/mmap.rs",
+      "bytes": 8183,
+      "sha256": "794e4fe173471ef56e207a1221126885a074fb82083d41140a9d29fadf513f97"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/mod.rs",
+      "bytes": 879,
+      "sha256": "aecb5a48239c326f283589f9dd7c8cddf32efabf04c05056a3f673cbd714d081"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/model.rs",
+      "bytes": 7601,
+      "sha256": "5d5ab02eeea64a2909df82ee7bfdd734ef15bdce1faa24b42f952f9fc4ff9fd5"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/score.rs",
+      "bytes": 8365,
+      "sha256": "a1a103f3e5f1e61189bf71301f8af141c64e026eccbc0e17a45f85ff1d4c7601"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/lorentz_tree/tests.rs",
+      "bytes": 9389,
+      "sha256": "add1d91b2d1144f8dacfd8292f4d0fb60769b630f9959dd0a7f2c3ded7c2d350"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/poincare.rs",
+      "bytes": 16304,
+      "sha256": "9574ae997cd19d5604f80d55809d015da30d90881e2056e2850424e78c94d2ae"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/product_manifold.rs",
+      "bytes": 14319,
+      "sha256": "2e2f52bd4524456c44fadc4be732005f7b47a78248192f7c87174ff78d4b7def"
+    },
+    {
+      "path": "snapshots/clean-rust/phoenix/crates/phoenix-hyperbolic/src/product_manifold_math.rs",
+      "bytes": 1666,
+      "sha256": "c81c184669f83030a9a1dee81b8ba106f1a57f2a0eceaa2b75ba88583306295c"
+    },
+    {
+      "path": "snapshots/orraea/orraea-arena/src/bin/orraea_living_mind_arena.rs",
+      "bytes": 1316,
+      "sha256": "85093ba1e09b4b108d8388b987734ab94c7fb52e31509b3f433a97bcb4e38df8"
+    },
+    {
+      "path": "snapshots/orraea/orraea-arena/src/lib.rs",
+      "bytes": 63,
+      "sha256": "20a69ab5a2466e3b7c32a6d50c75bf4a8f726466e479c3da059dc708e2d59cf7"
+    },
+    {
+      "path": "snapshots/orraea/orraea-arena/src/living_mind_tours.rs",
+      "bytes": 49144,
+      "sha256": "1aca87c366efffddabfbe9b3710b1b985ca9508264d558df8cc6dc97043394d3"
+    },
+    {
+      "path": "snapshots/orraea/orraea-arena/src/tours.rs",
+      "bytes": 39017,
+      "sha256": "cea1cf42e0c486fd5400c0738f70fcfa55c86bdc3bfe096672dc65d5b6951897"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/bedrock_schema.rs",
+      "bytes": 3754,
+      "sha256": "584476234b9cc8917c95f348ca9e595b87965338a655f96cb674fbbd411026f2"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/bedrock_types.rs",
+      "bytes": 5843,
+      "sha256": "63ee86aacfbcd6240eadc61ac0d90738de540ead7457e7edccedf2156f47106e"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/bin/orraea_foundation_tour.rs",
+      "bytes": 58631,
+      "sha256": "f10be18347d5dfa16090d4247438ee1ec1109cb7faf6d4bac482f68b1923bd51"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/continuity.rs",
+      "bytes": 13519,
+      "sha256": "ef3f1e051ecdf1dba65d87fd7ecbb001a9743e26a7ebc7a22d7fcfd4adf742d7"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/lib.rs",
+      "bytes": 607,
+      "sha256": "77c39026ea02a1880551a620f3cdac2ba67365b90fceb445a7bcff1bfa4445fd"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/memory/capsule.rs",
+      "bytes": 37786,
+      "sha256": "c743f28b60900950f82d983547546a6002250ce27703a32f8c74dcbe9dd3eb55"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/memory/write.rs",
+      "bytes": 25931,
+      "sha256": "771e46df2bb82fa8a81aaa7dfb171d54c19d3246b9a2bff5de747bd6a5fb19ec"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/mind_storage.rs",
+      "bytes": 39105,
+      "sha256": "62782cbbc859db1239ba3a901d9899e01a78428661b0dab4269be2b4bb5b1aef"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/records.rs",
+      "bytes": 25476,
+      "sha256": "05a12afe8c203d5ec7f02e47e00450358dd46d382cec0ffbb26f2b9c6180094d"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/schema.rs",
+      "bytes": 180,
+      "sha256": "ca88e89c8de0f1df410d4142415040d83b26dc1e9fa7bb296af5199ca82e330a"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/src/types.rs",
+      "bytes": 33,
+      "sha256": "b0753455a3ee02f62ea903208ee8eb5d10d30dd745ad479a3c27ba7161818891"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/tests/bedrock_inheritance.rs",
+      "bytes": 18756,
+      "sha256": "2ff5639e09d4c846309eb46ca8c3af944739992a0b6bfe87d93c58ed3d0bacbb"
+    },
+    {
+      "path": "snapshots/orraea/orraea-foundation/tests/lifeboat_continuity.rs",
+      "bytes": 51169,
+      "sha256": "3d0cf7fa3c7a0b8da43ba0481c1faffa1d6721a48efc0548be110ce0619a0d71"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/atlas.rs",
+      "bytes": 17872,
+      "sha256": "96487a8be3f73895224e1903b33c447c4d0afa3d5c260f07270324fe7b0c63aa"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/consolidate.rs",
+      "bytes": 38239,
+      "sha256": "c05afea99208fa93acd95622d94c2b629d4762375ad11d83534a2e6f46e1aad0"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/continuity.rs",
+      "bytes": 43148,
+      "sha256": "063e8aa811cc33ebb7ca210384bdf71fa76d6ed3a435214eb9e8fa8ea3f6e204"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/evidence.rs",
+      "bytes": 29450,
+      "sha256": "b21a01f716dc92418c2daad3bf1f0d1842a7c39baa0e7ca234e16dac3ccf183f"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/functional.rs",
+      "bytes": 22770,
+      "sha256": "119b421d906d440b3a15ed1f6042ab323c70d9d5358820c298018537d675155e"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/lib.rs",
+      "bytes": 12610,
+      "sha256": "779b90a08af4af5eabfe5d20537b73d83cb3549827b9fa4de0d6e92014b96b66"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/src/types.rs",
+      "bytes": 1190,
+      "sha256": "4c3f658b2cb179f95b7fd44056e841b90a0562b0753b447fe24bec22c72f3208"
+    },
+    {
+      "path": "snapshots/orraea/orraea-mind/tests/living_mind_contract.rs",
+      "bytes": 43250,
+      "sha256": "6185d8e4019da95438560f59635b901d2284bc24e591aa91d135330780cbe01f"
+    },
+    {
+      "path": "snapshots/orraea/orraea-recall/src/confluence.rs",
+      "bytes": 5611,
+      "sha256": "997a6c45aa8cf8d1ac05fb09455dabe3c1363fb1df45db28c3e35a48996132cf"
+    },
+    {
+      "path": "snapshots/orraea/orraea-recall/src/contract.rs",
+      "bytes": 10774,
+      "sha256": "0388752c76e2c6899acc3e57b90128c1af408101b4f710a91998eee77c820127"
+    },
+    {
+      "path": "snapshots/orraea/orraea-recall/src/environment.rs",
+      "bytes": 3597,
+      "sha256": "17985582837fe5d8e9557b7b83caf0bc7633b8fe709c2ea0d101ecf5ab878d43"
+    },
+    {
+      "path": "snapshots/orraea/orraea-recall/tests/recall_contract.rs",
+      "bytes": 36334,
+      "sha256": "8230eed2b412617d0ecfc36b9034959c6b0c50db08c8fe76709cd30c83e535fc"
+    },
+    {
+      "path": "snapshots/phoenix/graph_window/manifold.rs",
+      "bytes": 2192,
+      "sha256": "b0ab16ed4c80247738166a29ab4c3e126401c96dbbb0c0f270dc6d0fa2552d64"
+    },
+    {
+      "path": "snapshots/phoenix/graph_window/proof.rs",
+      "bytes": 24717,
+      "sha256": "6214f564b39362d10fa3c90f457af63b72a40ecf8fe8ba3d5c2be6d241bf85bd"
+    },
+    {
+      "path": "snapshots/phoenix/graph_window/viewport.rs",
+      "bytes": 10286,
+      "sha256": "5b7d9f01b9447131bb82dda0a1da5c20b7b79d048220159e9b72748de6754a45"
+    },
+    {
+      "path": "snapshots/phoenix/lifecycle.rs",
+      "bytes": 6068,
+      "sha256": "9181592c7bbdff2196b5da8ec5b6561ac0657b43fb4e548268a3bd0f5417a846"
+    },
+    {
+      "path": "snapshots/phoenix/pipeline_timing.rs",
+      "bytes": 504,
+      "sha256": "5df38d4160f17effee1ed301277950f7b78e65a7525ddfb244d65bbc577ab43e"
+    },
+    {
+      "path": "snapshots/phoenix/proof.rs",
+      "bytes": 24188,
+      "sha256": "7a31ebfe7664dce51e850a293ed03fcf35eb610a6c4391c2a925eecbd8066be3"
+    },
+    {
+      "path": "snapshots/phoenix/reader_assets.rs",
+      "bytes": 9194,
+      "sha256": "757e3e5b353adf194fdaff6cc56733a59051759a6a73f83217f8aea79141c1ad"
+    },
+    {
+      "path": "snapshots/phoenix/shell/agent_control.rs",
+      "bytes": 32634,
+      "sha256": "4b25166b1e22e72c1f64aa5cdeb3620e3184af8edf257ab9e1f9abc638a93004"
+    },
+    {
+      "path": "snapshots/phoenix/shell/analytics.rs",
+      "bytes": 25694,
+      "sha256": "c3d127a4a08da1547dd0381d92f4c921fad6c1b1b1a84701178e41948dfda1e5"
+    },
+    {
+      "path": "snapshots/phoenix/shell/appearances/grid.rs",
+      "bytes": 8270,
+      "sha256": "01251a99e75e8b0a81915cc4c8c3e2b0fa445d553b58edadd4b75a75914feee3"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/context_inspector.rs",
+      "bytes": 8191,
+      "sha256": "980b6834a6b43dcc2abea7ec996088f3f91e1dc6023e3746443cb457f100cdc5"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/continuity.rs",
+      "bytes": 21808,
+      "sha256": "3e7c7452056b836be357baef021a8e2c8397c40750833fa81f9af6f82c9ce791"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/history.rs",
+      "bytes": 8631,
+      "sha256": "fbad4b305def0152a6074659eb5d3f0a1418aac900bac59d1c2cfece3eb831df"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/overview.rs",
+      "bytes": 6596,
+      "sha256": "193bc1be0e4aa2b30198cf8121ef73f3c65d92babc21f2121a0d74021a349e1e"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/pipeline.rs",
+      "bytes": 12465,
+      "sha256": "ab4615c4697ebd5f97fc706cc797e2f47a91924f4b14c317ee7994d930225c7d"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/review.rs",
+      "bytes": 23156,
+      "sha256": "d5dc0c9345028bd300d7fcc86c8e2ba8508333b8e6607cc9cfa6462155e94f61"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/runtime.rs",
+      "bytes": 28111,
+      "sha256": "27046926cb62fd9e0c8ae212b9f3fce4d68937d43c2d122c35bc4dbda503fd3d"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control/timeline.rs",
+      "bytes": 9630,
+      "sha256": "cd0c691c67a0767df707c9d43eb0b0eeaaa4f09d26216c23e8632cb3e7ab308d"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_control.rs",
+      "bytes": 25928,
+      "sha256": "cd2199d7aed018ac1717f5ca49babe1ee7a4deedeee65e45d65ea4912c7a8dca"
+    },
+    {
+      "path": "snapshots/phoenix/shell/atlas_entities.rs",
+      "bytes": 16767,
+      "sha256": "4e8302c6d57973567d24d36eef92210718aefe9a9bbd1cec11e6e8ffc2eade2b"
+    },
+    {
+      "path": "snapshots/phoenix/shell/bible/media.rs",
+      "bytes": 15517,
+      "sha256": "15ea737e3682345be25195f9adb944c656eb1fe9a6268fd08a54e52262563a88"
+    },
+    {
+      "path": "snapshots/phoenix/shell/bible/view/composer.rs",
+      "bytes": 11610,
+      "sha256": "50acb14b6e55d448a21c9cb67949a37a3fa56e13941311bf747a89030521e8d8"
+    },
+    {
+      "path": "snapshots/phoenix/shell/bible/view/suggestions.rs",
+      "bytes": 4454,
+      "sha256": "358538c6c194223197759237d3f63b6b717e87db074fb05963b85be9b7ad6a98"
+    },
+    {
+      "path": "snapshots/phoenix/shell/bible.rs",
+      "bytes": 19911,
+      "sha256": "ae63ee4ff29bc033f679be60b031ecc7ab154b58bd698316f71d03ff6249330d"
+    },
+    {
+      "path": "snapshots/phoenix/shell/caps_space.rs",
+      "bytes": 3229,
+      "sha256": "6f926415638d2a7405f3b7d596ea5a1b92f77f8013baa352db61c5c788c296a1"
+    },
+    {
+      "path": "snapshots/phoenix/shell/drawer.rs",
+      "bytes": 28460,
+      "sha256": "07c26675b2dbf9cdbca22d82b24d4765d46c4159f52f7b4eb24c35483fe2d00f"
+    },
+    {
+      "path": "snapshots/phoenix/shell/entity_tags.rs",
+      "bytes": 4743,
+      "sha256": "102917d2cad6fbd26882bc157fe8f936df953000d28c345dfb2a84ebf40e6af3"
+    },
+    {
+      "path": "snapshots/phoenix/shell/footer.rs",
+      "bytes": 19001,
+      "sha256": "38c3207709da25a16e208c5aec6ab778727f1a6246cc20652e21799e99ff2b71"
+    },
+    {
+      "path": "snapshots/phoenix/shell/graph_controls.rs",
+      "bytes": 17257,
+      "sha256": "c4a2e8bc4cdeedb1c31b50ad1a8e5fdd83151055969ba554960e47e429917c9d"
+    },
+    {
+      "path": "snapshots/phoenix/shell/graph_viewport.rs",
+      "bytes": 2487,
+      "sha256": "2c4f3ec8adbc839eb3091a58c144a60b6e25b96b37ac3db4512f431456f5f561"
+    },
+    {
+      "path": "snapshots/phoenix/shell/highlights.rs",
+      "bytes": 11809,
+      "sha256": "6d45c2abdb9e989d313a675412a8865c783c8c0547127eb87f529ad4a082682e"
+    },
+    {
+      "path": "snapshots/phoenix/shell/images.rs",
+      "bytes": 21533,
+      "sha256": "08b2c052eab1b2e07d6f643f0a90febd2ac123646fbc226e65fd376a0ca5c6f4"
+    },
+    {
+      "path": "snapshots/phoenix/shell/kammi/provider/llama_cpp.rs",
+      "bytes": 10350,
+      "sha256": "9c1b4ce84bc0e154b9d7bab94cc844ba0e2f411729052946a48263d4bfaed88f"
+    },
+    {
+      "path": "snapshots/phoenix/shell/kammi/session.rs",
+      "bytes": 5161,
+      "sha256": "e90a6f2611e1d568a239acb062107a5761472f224c473555edd40a2e4c72de9e"
+    },
+    {
+      "path": "snapshots/phoenix/shell/kammi/settings.rs",
+      "bytes": 15283,
+      "sha256": "2adad729587935d518ce1a15fbb3824fa92d6767025640a34742130efd665f3f"
+    },
+    {
+      "path": "snapshots/phoenix/shell/kammi/settings_ui.rs",
+      "bytes": 44335,
+      "sha256": "26dfedd0c4e98d668a082619cae884a5411bb7d2adad3373b0dcc70b884d243d"
+    },
+    {
+      "path": "snapshots/phoenix/shell/kammi/store.rs",
+      "bytes": 14327,
+      "sha256": "e66eb7b49e50aa4c706a622dfe6b2eb0c38155547dff986c5cd2aa4c806c3e11"
+    },
+    {
+      "path": "snapshots/phoenix/shell/layout.rs",
+      "bytes": 5663,
+      "sha256": "f0766a389f5b652173ff1c261f6a030b0db5879ca031b77f2851f420fadecc76"
+    },
+    {
+      "path": "snapshots/phoenix/shell/palette_controls.rs",
+      "bytes": 3565,
+      "sha256": "46fd0e5ce6a4c7d5b3e7af06265c292f1c152a26175ec7f889f6870d69e6c8eb"
+    },
+    {
+      "path": "snapshots/phoenix/shell/plot_threads/view.rs",
+      "bytes": 27867,
+      "sha256": "3e782d127361065ef9ba3b2e8fe2b597ae2a8ba0e48f704e63a8486b7721f6b6"
+    },
+    {
+      "path": "snapshots/phoenix/shell/plot_threads.rs",
+      "bytes": 10057,
+      "sha256": "db379d6a78cad050339604adb0c7afc301fe46fc951226c52215b3c64e679a0c"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/audition.rs",
+      "bytes": 7474,
+      "sha256": "4323fbb3b42cbc612081a146f224739ee4db8ad98fe42a471436470facafa74c"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/cast_panel.rs",
+      "bytes": 20978,
+      "sha256": "f50bb615a721fbe93bd9a67eda45a836fa752a421f3a688b243435408b01e9a7"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/engines.rs",
+      "bytes": 6095,
+      "sha256": "25962fa5b65ce07271628455e1527bb37039e8f4a0d6918413ac6848298bc156"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/enrollment.rs",
+      "bytes": 14502,
+      "sha256": "bc11af73bbac88a5f1dd4bedeaaa960ae61f60498518d957ac24363d387797a8"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/prefetch.rs",
+      "bytes": 6168,
+      "sha256": "adc9f736da4a2bd436ed46f85ed1c0cd469c29f1144f7ac7e327b2763bbd7fa1"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/presentation.rs",
+      "bytes": 1952,
+      "sha256": "321e9483aca89f646ee7f4f99ee8456557d4c9662a2524edfcbb13d896adc4fe"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/restart.rs",
+      "bytes": 1424,
+      "sha256": "9895ca21d92448d41722683a3f85a3450f121c9195101bd2eb59da471118b4d4"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/startup_buffer.rs",
+      "bytes": 2806,
+      "sha256": "d4946b197b7d79f74a057a05bbc5290dca4a347a3215d05cd49025c8e9b96ee2"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/timeline.rs",
+      "bytes": 4322,
+      "sha256": "5e45fbb296d7bc5ef6d657cc55217d6ebaa3182d2643238bbbe8bcea844b47be"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/voices.rs",
+      "bytes": 13137,
+      "sha256": "b6075e988e85c936c4223251cd1d361303d1826d5ffa0ba2bd0cfe860f4ed93a"
+    },
+    {
+      "path": "snapshots/phoenix/shell/reader/warm.rs",
+      "bytes": 7288,
+      "sha256": "c64ca09088c6dc58e9b901f8a229e976fc8dd38519ec8c492c970bf9bf3c3631"
+    },
+    {
+      "path": "snapshots/phoenix/shell/registry_editor.rs",
+      "bytes": 14181,
+      "sha256": "fffb2768bf5941fc607c1f5897312d8a84823fa8149ae4bdab7ff4a3bf74f550"
+    },
+    {
+      "path": "snapshots/phoenix/shell/route_walk_ui.rs",
+      "bytes": 10247,
+      "sha256": "83391f630a92d60fc5e6fe691d9228f3d5f58df2a812ad347dd23f2f0150595b"
+    },
+    {
+      "path": "snapshots/phoenix/shell/shell_state.rs",
+      "bytes": 11738,
+      "sha256": "d82d99e14238194d41475fdbd15daafb34aa66004b0797f3610683d19c34d76c"
+    },
+    {
+      "path": "snapshots/phoenix/shell/source_local.rs",
+      "bytes": 9205,
+      "sha256": "885cef648c98fcbf3ab1d189f0e67934e6f8dd84128aa9e3e4187154c0e8c5b3"
+    },
+    {
+      "path": "snapshots/phoenix/shell/story_evidence.rs",
+      "bytes": 2671,
+      "sha256": "dcdfbeb486673f2bae288ee4c01e8e43a3ab5b083606fd969bfc6deed6bdb173"
+    },
+    {
+      "path": "snapshots/phoenix/shell/story_ui.rs",
+      "bytes": 10006,
+      "sha256": "287df4a7d353be9c1fb40f2a5f710bf5f08c6bfc5c9cdeec38abf6ffc285d932"
+    },
+    {
+      "path": "snapshots/phoenix/shell/style_hub.rs",
+      "bytes": 36081,
+      "sha256": "6018a45a7864e7dac8b50faea9a1e1e7655c8a5e4751403276a55f2c5604578f"
+    }
+  ],
+  "materialization_failures": [
+    "attempt 01 stopped before copying payload: v01 release manifest uses client_sha256 while R2 uses sha256; verifier corrected and retried",
+    "attempt 02 stopped before copying payload: local R2 manifest pin omitted the final hexadecimal e; digest re-read from the unchanged manifest and corrected",
+    "attempt 03 stopped before copying payload: the live clean-rust worktree HEAD had advanced beyond the R2-pinned commit; source selection changed to the pinned Git tree, while ORRÆA and Phoenix still require exact recorded HEADs",
+    "attempt 04 stopped during v01 evidence copying: v01 entries use rel_path while R2 entries use role; copy logic now accepts both names",
+    "attempt 05 found README and materializer hashes stale after a documentation edit; source payload remained intact and the manifest was regenerated",
+    "attempt 06 found the existing clone manifest listed itself after a regeneration, causing one inevitable hash mismatch; the self-reference is now excluded"
+  ],
+  "manifest_self_hash_excluded": true
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "kestrel-phase-i.ia01-execution-config.v2",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "parent_config_path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01.json",
+  "parent_config_sha256": "0f1b470b8669e918e6809feea4558f94e1a6a304888a9f3b49059a0304e68c2e",
+  "parent_precontact_freeze_sha256": "19cbc12c0ab0cbc289d6e0a438defc2c55c25ee0ac083d850214f78025a8e1f3",
+  "execution_status": "FROZEN_FOR_RESTART_BEFORE_FRESH_FITS",
+  "only_change": "Memory-safe target materialization: discard per-document all_mention_candidates and all_evidence_candidates after target building because the unchanged historical loss reconstructs candidates from offsets and positives.",
+  "scientific_contract_unchanged": true,
+  "training": {
+    "arms": ["uniform_control", "overlap_curriculum"],
+    "seeds": [101, 202, 303],
+    "updates_per_fit": 600,
+    "train_documents": 1957,
+    "optimizer_updates_total": 3600,
+    "backbone_updates": 0,
+    "parameter_limit_exclusive": 10000000,
+    "fit_output_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/{arm}/seed-{seed}",
+    "resume_from_partial_state": false
+  },
+  "memory_safe_runner": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe.py",
+    "sha256": "46c8c4c24bf1719c7aaa52e355f0dd7c7e3b927421f5b431e4bfaa306e6ecb15"
+  },
+  "validation": {
+    "tests_path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_sampler_memory_safe.py",
+    "tests_sha256": "b0e5ec6e94a38e25fa4e883f752121288de751939391f6f062f72140987f97c1",
+    "test_contract": "The intervention sampler is deterministic and keeps its declared 64-overlap quota; the memory-safe helper removes only the two unused candidate lists."
+  },
+  "preserved_incomplete_attempt": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT01.json",
+    "status": "not reused; no checkpoint or prediction exists"
+  },
+  "boundaries": {
+    "dev_targets_used_for_fitting": false,
+    "gold_upstream_diagnostic": false,
+    "qual_or_protected_contact": false,
+    "backbone_weight_modification": false,
+    "production_integration": false
+  }
+}

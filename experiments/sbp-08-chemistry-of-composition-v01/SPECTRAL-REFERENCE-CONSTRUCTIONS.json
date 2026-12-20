@@ -1,0 +1,204 @@
+{
+  "E1_constructions": [
+    {
+      "collinear_024_H_bits": 4.0,
+      "collinear_actual_extra_runtime_bytes": 24,
+      "collinear_spectral_increment_bits": 0.0,
+      "collinear_with_interior_1_H_bits": 4.0,
+      "disjoint_pair_triangle_DIFF_TARGET_bits": 3.0,
+      "equilateral_H_bits": 1.5,
+      "exterior_addition_increment_bits": 0.5811,
+      "q": 2,
+      "steiner_center_cost_bits": 1.7321,
+      "terminal_2hop_tree_bits": 2.0,
+      "wire_H_bits": 1.0
+    },
+    {
+      "collinear_024_H_bits": 8.0,
+      "collinear_actual_extra_runtime_bytes": 24,
+      "collinear_spectral_increment_bits": 0.0,
+      "collinear_with_interior_1_H_bits": 8.0,
+      "disjoint_pair_triangle_DIFF_TARGET_bits": 6.0,
+      "equilateral_H_bits": 3.0,
+      "exterior_addition_increment_bits": 1.1623,
+      "q": 4,
+      "steiner_center_cost_bits": 3.4641,
+      "terminal_2hop_tree_bits": 4.0,
+      "wire_H_bits": 2.0
+    },
+    {
+      "collinear_024_H_bits": 12.0,
+      "collinear_actual_extra_runtime_bytes": 24,
+      "collinear_spectral_increment_bits": 0.0,
+      "collinear_with_interior_1_H_bits": 12.0,
+      "disjoint_pair_triangle_DIFF_TARGET_bits": 9.0,
+      "equilateral_H_bits": 4.5,
+      "exterior_addition_increment_bits": 1.7434,
+      "q": 8,
+      "steiner_center_cost_bits": 5.1962,
+      "terminal_2hop_tree_bits": 6.0,
+      "wire_H_bits": 3.0
+    }
+  ],
+  "E2_factor_vs_shared": {
+    "factor_ab_bc_q4_bits": 4.0,
+    "shared_abc_right_tri_q4_bits": 3.4142
+  },
+  "E4_three_ledgers_implementations": [
+    {
+      "ledger1_spectral_lower_bound_bits": 3.0,
+      "ledger2_acquisition_and_header_bytes": 46,
+      "ledger2_bit_distance_sum": 4.0,
+      "ledger2_hops": 2,
+      "ledger3_known_stale_commits": 0,
+      "ledger3_norm_util": 0.0786,
+      "topology": "path_ID_AUTH_FEAS"
+    },
+    {
+      "ledger1_spectral_lower_bound_bits": 3.0,
+      "ledger2_acquisition_and_header_bytes": 64,
+      "ledger2_bit_distance_sum": 3.4641,
+      "ledger2_hops": 3,
+      "ledger3_known_stale_commits": 0,
+      "ledger3_norm_util": 0.0786,
+      "topology": "steiner_hub_mediator"
+    },
+    {
+      "ledger1_spectral_lower_bound_bits": 3.0,
+      "ledger2_acquisition_and_header_bytes": 64,
+      "ledger2_bit_distance_sum": 6.0,
+      "ledger2_hops": 3,
+      "ledger3_known_stale_commits": 0,
+      "ledger3_norm_util": 0.0786,
+      "topology": "direct_pair_triangle_broadcast"
+    },
+    {
+      "ledger1_spectral_lower_bound_bits": 3.0,
+      "ledger2_acquisition_and_header_bytes": 64,
+      "ledger2_bit_distance_sum": 2.0,
+      "ledger2_hops": 1,
+      "ledger3_known_stale_commits": 0,
+      "ledger3_norm_util": 0.0786,
+      "topology": "cached_reuse_entity_version"
+    }
+  ],
+  "E5_conflict_abstentions": [
+    {
+      "H_assigned": null,
+      "case": "conflicting_entity_versions_ID_vs_AUTH",
+      "exact_agreement": false,
+      "status": "SPECTRAL_PRICE_NOT_ESTABLISHED"
+    },
+    {
+      "H_assigned": null,
+      "case": "entity_reassignment_mid_flight",
+      "exact_agreement": false,
+      "status": "SPECTRAL_PRICE_NOT_ESTABLISHED"
+    },
+    {
+      "H_assigned": null,
+      "case": "unseen_external_invalidation",
+      "exact_agreement": false,
+      "status": "SPECTRAL_PRICE_NOT_ESTABLISHED"
+    },
+    {
+      "H_assigned": null,
+      "case": "partial_noisy_correlation_p_0.7",
+      "exact_agreement": false,
+      "status": "SPECTRAL_PRICE_NOT_ESTABLISHED"
+    }
+  ],
+  "E7_twelve_cautions": [
+    "1. Do not conflate spectral value H(Delta_S(q)) with Shannon entropy, runtime packet traffic, memory state, or physical energy.",
+    "2. All Theorem 1.1 / Prop 5.2 identities require explicit base field (R or F2) and static Euclidean coordinates.",
+    "3. Disjoint-pair triangle Delta_AB x Delta_BC x Delta_CA (3*log2 q) is a DIFFERENT mathematical target from shared Delta_ABC (1.5*log2 q), not a fair baseline.",
+    "4. Collinear interior point addition gives 0 spectral increment while incurring nonzero actual copy hops, headers, and buffer bytes.",
+    "5. For general common-label tensors without proved point-equality, H(T') - H(T) <= increment*log2(q) is ONLY an upper bound.",
+    "6. Naive averaged flattening / cut-rank ignores Euclidean geometry (e.g., 1.5 bits vs 6.0 bits on 3-4-5 triangle).",
+    "7. Factor product Delta_AB(q) x Delta_BC(r) models distinct independent relations, NOT shared 3-way Delta_ABC(q).",
+    "8. Local-linear restriction certificates assume exact basis agreement without hidden correlations; dynamic/noisy settings have NO assigned H.",
+    "9. Label acquisition, initial placement, header bytes, cache memory, and schedule latencies must be billed explicitly in Ledger 2 (no free broadcast).",
+    "10. Conflicting versions, reassignments, and unseen invalidations return SPECTRAL_PRICE_NOT_ESTABLISHED.",
+    "11. Idealized spectral lower bounds never guarantee dynamic composition safety or authority correctness (Ledger 3).",
+    "12. OpenAI preprint (Nov 24, 2026) proofs were NOT independently audited; constructions here serve purely as exploratory formal bounds."
+  ],
+  "basis_certifications": [
+    {
+      "exact_basis_enumeration_match": true,
+      "field": "R",
+      "nonzeros": 2,
+      "q": 2,
+      "tensor_shape": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "exact_basis_enumeration_match": true,
+      "field": "R",
+      "nonzeros": 4,
+      "q": 4,
+      "tensor_shape": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "exact_basis_enumeration_match": true,
+      "field": "R",
+      "nonzeros": 8,
+      "q": 8,
+      "tensor_shape": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "exact_basis_enumeration_match": true,
+      "field": "F2",
+      "nonzeros": 2,
+      "q": 2,
+      "tensor_shape": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "exact_basis_enumeration_match": true,
+      "field": "F2",
+      "nonzeros": 4,
+      "q": 4,
+      "tensor_shape": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "exact_basis_enumeration_match": true,
+      "field": "F2",
+      "nonzeros": 8,
+      "q": 8,
+      "tensor_shape": [
+        8,
+        8,
+        8
+      ]
+    }
+  ],
+  "elapsed_s": 0.0031,
+  "naive_cut_rank_counterexample": {
+    "discrepancy_bits": 4.5,
+    "explanation": "Flattening ranks depend only on local bond dimension q=2 and completely ignore Euclidean site separation distances.",
+    "geometry": "3-4-5 right triangle",
+    "naive_cut_rank_avg_bits": 1.5,
+    "q": 2,
+    "true_spectral_H_bits": 6.0
+  },
+  "stage": "Stage E",
+  "within_15min_budget": true
+}

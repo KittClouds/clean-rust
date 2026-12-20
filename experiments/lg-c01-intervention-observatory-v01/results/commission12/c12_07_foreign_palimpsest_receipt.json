@@ -1,0 +1,96 @@
+{
+  "attempt": "a063",
+  "track": "Commission-12 C12-07: Foreign Universe & PALIMPSEST-00 Integration",
+  "status": "PASS",
+  "scientific_qualification": "HOLD",
+  "hard_gate": {
+    "foreign_streams_beat_baselines": true,
+    "palimpsest_conflict_100pct_zero_melts": true,
+    "three_gen_os_lineage_verified": true
+  },
+  "summary": {
+    "attempt": "a063",
+    "foreign_streams": {
+      "chaotic_tent_symbolic": {
+        "frozen_nll": 0.65761,
+        "frozen_acc": 0.633,
+        "cone_violations": 0,
+        "nodes": 127
+      },
+      "nonbinary_z4_grammar": {
+        "z4_test_nll_nats": 0.8695,
+        "z4_acc": 0.732,
+        "uniform_random_nll": 1.38629
+      },
+      "interleaved_multirate": {
+        "depth2": {
+          "frozen_nll": 0.62264,
+          "frozen_acc": 0.689,
+          "cone_violations": 0,
+          "nodes": 7
+        },
+        "depth12": {
+          "frozen_nll": 0.51843,
+          "frozen_acc": 0.778,
+          "cone_violations": 0,
+          "nodes": 2616
+        }
+      }
+    },
+    "palimpsest_conflict_audit": {
+      "conflicts_caught": 30,
+      "conflict_trials": 30,
+      "conflict_melts": 0,
+      "agree_safe_check": {
+        "status": "TISSUES_AGREE_SAFE",
+        "max_disagreement": 0.04,
+        "safe_certified": true,
+        "worst_T_peak": 36.154,
+        "mean_p1": 0.88
+      }
+    },
+    "three_generation_chain": {
+      "distinct_pids": true,
+      "all_archives_under_64kib": true,
+      "parent_sha_lineage_verified": true,
+      "continuity_gain_init_nll": true,
+      "generations": [
+        {
+          "gen_id": 1,
+          "pid": 16168,
+          "parent_archive_sha256": null,
+          "init_200_nll": 0.69315,
+          "archive_bytes": 736,
+          "file_sha256": "31c6bf203d5a96847599895ca715be848a415185ca069b6dc0cb9b03398bc348",
+          "tracemalloc_peak_heap_bytes": 848976
+        },
+        {
+          "gen_id": 2,
+          "pid": 16536,
+          "parent_archive_sha256": "31c6bf203d5a96847599895ca715be848a415185ca069b6dc0cb9b03398bc348",
+          "init_200_nll": 0.55105,
+          "archive_bytes": 811,
+          "file_sha256": "e28859187c2777701c96bd10488ac75a42f239d5cd3206aa2ca057277ac223a2",
+          "tracemalloc_peak_heap_bytes": 855348
+        },
+        {
+          "gen_id": 3,
+          "pid": 37712,
+          "parent_archive_sha256": "e28859187c2777701c96bd10488ac75a42f239d5cd3206aa2ca057277ac223a2",
+          "init_200_nll": 0.54088,
+          "archive_bytes": 812,
+          "file_sha256": "25ffee7376c645d9d62972c904ed0425a8e32381d15d1ec77e6b4c845e640cb6",
+          "tracemalloc_peak_heap_bytes": 855497
+        }
+      ]
+    }
+  },
+  "resources": {
+    "cpu_seconds": 2.3145,
+    "cpu_core_hours": 0.000643,
+    "cap_core_hours": 0.08,
+    "peak_rss_gib": 0.0376,
+    "host_avail_ram_gib": 9.7654,
+    "tracemalloc_peak_heap_bytes": 1121602
+  }
+}

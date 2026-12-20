@@ -1,0 +1,13 @@
+Phoenix R05 Graph & Snippet Audit -> Pharos-Native Graph Handoff
+[note_type=seam_audit | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=design-commission, design-only, seam-audit, phoenix-r05, pharos-native, graph-snippets]
+
+Audited R05 (commit 5d16cb29b64428ed6534463deeace2426c3bb335) across .pgg2 producers, compile_v2/compile_v3, ProductReferenceRecord, source_scope.rs, NliCandidate.premise, and appearances.rs.
+
+Key findings:
+1. R05 stores zero text snippets in compiled graph artifacts (.phxgg2/.pgg2, .phxs1, .phxi1). compile_v2.rs sets inspector_ref=0 and provenance_ref=0 on every node/edge, writes ProductReferenceRecord only for Document (kind=1) and Evidence (kind=2), and no UI reader calls ProductIndex::references().
+2. Snippets are resolved out-of-band by 4 disconnected consumers: SourceScopeIndex + editor_lease jump (returns Unbound for Events/Episodes/Chapters/Paragraphs/Sentences/243 Midpoints), analysis.nli_candidates[i].premise in context_inspector, appearances.rs slicing active lease.content, and bible/plot_threads/memory-coordinator retrieval.
+3. R05 runs uncoordinated lexical paths (Dynamic NER 2.74 s with known_count=0 vs phoenix-alex 1.64 ms scan in scene_authority_v2.rs).
+4. Pharos-native blueprint: unify lexical authority on Pharos LexicalProfile::v3() + PH-04 IdentityAuthority, populate multi-span inspector ProductReferenceRecord entries for all structural and semantic nodes, keep .phxs1/.phxi1 snippet-free (protecting the 256 MiB Job budget), resolve snippets lazily via Pharos SourceBinding + ReadPolicy::{RequireCurrent, AllowHistorical}, and feed R05 <=512 B chunks/<=64 KiB windows so 159 KB+ documents respect Pharos's 65,536 B cap.
+
+Primary V3 record: research:run:phoenix-r05-graph-snippet-audit-v01:r05-graph-snippet-pharos-handoff-20261209:a001
+Source probe: research:run:phoenix-shortrun-components-r05:shortrun-components-r05-20261205-v01:a001

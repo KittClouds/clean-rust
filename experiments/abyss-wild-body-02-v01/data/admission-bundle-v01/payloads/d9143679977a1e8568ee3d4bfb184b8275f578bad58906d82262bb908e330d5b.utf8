@@ -1,0 +1,91 @@
+{
+  "content_sha256": "ea9cf9be1a8b916748bf915fbe7e4755c5fb6cf975546cabaa9b34a97a8802ac",
+  "created_ms": 1796283560063,
+  "evidence_sha256": null,
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:run:sbp-13r-adaptive-potential-probe-v01:firefly15r-20261203t0740z:a001",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "attempt": 1,
+    "campaign": "sbp-13r-adaptive-potential-probe-v01",
+    "config_sha256": {
+      "FROZEN-EXPERIMENTAL-DESIGN.json": "ef3997f1da031b03fd14271e806ed9f4f6558bcdca603b9864b2c115fe0c35fb"
+    },
+    "finished_ms": null,
+    "provenance": {
+      "gates": {
+        "Gate_RA_Instrument_Validity": true,
+        "Gate_RB_All_Cells": {
+          "relu_adam": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+          "relu_sgd": "INCONCLUSIVE",
+          "tanh_adam": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+          "tanh_sgd": "NO_MEANINGFUL_TERMINAL_DEGRADATION"
+        },
+        "Gate_RB_Primary_ReLU_SGD": "INCONCLUSIVE",
+        "Gate_RC_Restoration": {
+          "relu_adam": false,
+          "relu_sgd": false,
+          "tanh_adam": false,
+          "tanh_sgd": false
+        },
+        "Gate_RD_Nontrivial_Frozen_Joint": false,
+        "Gate_RD_Nontrivial_Shared_Joint": false,
+        "Gate_RE_Isolation_Integrity_Freeze": true,
+        "Gate_RF_Historical_Reconciliation": "COMPLETED_READ_ONLY"
+      },
+      "host": "local-windows",
+      "parent_run": "research:run:sbp-13-memory-of-learning-v01:firefly15-20261203t0658z:a001",
+      "qualification": "HOLD",
+      "repo": "clean-rust",
+      "source_freeze_verified": true
+    },
+    "retry_of": null,
+    "review": {
+      "kind": "ai_only",
+      "reviewers": [
+        "antigravity"
+      ]
+    },
+    "run_slug": "firefly15r-20261203t0740z",
+    "schema": "kammi.v3.research-run/1",
+    "source_sha256": {
+      "build_sbp13r_deliverables.py": "dfe39225e7301e8de483b4d283c817511dd43db76e02aef9e7f48343b681c957",
+      "r_neural_learner.py": "e4d9340d4c2411a3aa93a01fc18bb242cbe9518f9a97a15011f61c7e41c9a736",
+      "sbp13r_common.py": "2c9124e7d4d0db640c3a9b13d2a2d0053945eeefc6ffcb5b8c765398850e1877",
+      "stage_r0_reconcile.py": "7e011b93823195e5463abaa47b2f03f8f817882f2f3cba477d3bededcfb9947c",
+      "stage_r1_r2_verify_and_freeze.py": "51eed0b1a5e93f4298f4eb0be4cc90140750df94bcdd8fd14adbea7a7f5ce465",
+      "stage_r3_r4_r5_eval.py": "25c42589037c5ea4a01e62fd28fc18ca1962715efaa9f557b33371de03626972"
+    },
+    "started_ms": null,
+    "status": "succeeded",
+    "status_history": [
+      {
+        "at_ms": 1796283560062,
+        "by": "worker-default",
+        "status": "succeeded"
+      }
+    ],
+    "submission": {
+      "request_digest": "c06e5d02d0c0dead5042f3831159ebe1ec7d9547ce507d7f9dbdafdc8774f783",
+      "request_id": "sbp13r-firefly15r-20261203t0740z-a001"
+    },
+    "written_by": "worker-default",
+    "written_ms": 1796283560062
+  },
+  "source_uri": null,
+  "summary": "Executed targeted XV-R repair across Stages R0-R5 (36 deliverables + 5,040-row RAW-TRAJECTORIES.jsonl.gz, 0 __pycache__, Pre-EVAL source freeze intact=True drift=0). R0 confirmed parent B2 Age 0 NaN in 4 F4/F5 episodes from DEV standard_normal vs EVAL sample_real_inputs + unclipped SGD 0.10, and confirmed B1 128B replay & D3 threshold seams. Gate R-A=True (finite-diff max rel 1.73e-7 tanh / 2.83e-9 ReLU, Adam 2-step scalar 1.11e-16, 0 stability failures across all 480 R3 cell-eps). Gate R-B: relu_sgd INCONCLUSIVE (-0.02416, CI [-0.09082,+0.04250]); relu_adam (-0.38992), tanh_sgd (-0.02900), tanh_adam (-0.34438) NO_MEANINGFUL_TERMINAL_DEGRADATION. Gate R-C=False across all 4 cells (no prior decline; Adam opt_reset hurt native by -0.08265/-0.09640 with D_old=0.0; SGD reset exact no-op). R5 Shared vs Frozen trunk (ReLU Adam 0.003): initial A<=0.10 rate=0.0167 (mean init_A=0.23387), both Gate R-D=False (0.0000); frozen kept A exact (D_old=0.0, novel=0.88220) while shared improved novel (0.77190) with A drift D_old=0.15996.",
+  "superseded_by": null,
+  "tags": [
+    "research_run",
+    "sbp-13r-adaptive-potential-probe-v01",
+    "firefly-xv-r",
+    "sbp-13r",
+    "camp-vi",
+    "adaptive-potential-repair",
+    "negative-gate-rc",
+    "negative-gate-rd"
+  ],
+  "title": "FIREFLY XV-R / SBP-13R: The Preservation of Plasticity — Repaired Adaptive Potential Probe",
+  "updated_ms": 1796283560063
+}

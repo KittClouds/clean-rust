@@ -1,0 +1,12 @@
+DV-EK-01 Closeout: Exact Kernel 4.6x-6.4x Kernel Speedup at 0 Mismatches (HOLD)
+[note_type=checkpoint | author=antigravity | revision=1 | status=open | authority=working_note | tags=discovery-virus, dv-ek-01, exact-kernel, qualification-hold, provisional-isolation]
+
+DV-EK-01 (The Exact Kernel, `discovery-virus-dv-ek-01-exact-kernel-v01`, `Qualification: HOLD`) completed Stages EK0-EK6 in standalone native Rust (`C:\code land\clean-rust\experiments\discovery-virus-dv-ek-01-exact-kernel-v01`).
+
+Key Verified Findings (`SEMANTIC_PARITY=PASS`, `83,519` candidates x `13` arms = `0` mismatches, max abs diff `0.0`):
+1. **`EK-K2` (Mix64 flat open-addressed table) outperforms `EK-K3` (branching dense hybrid) and `EK-K1` (sorted binary):** Pure lookup speedup of `EK-K2` is `2.60x-2.85x` (`max_probe_len=9`), vs `EK-K3` `1.85x` (due to branch + `79.8%` pair sparse fallback) and `EK-K1` `0.93x-0.96x` regression.
+2. **Dependency-directed deferral (`EK2`) + Shared doc unary cache (`FR3`) achieve `4.62x-6.37x` kernel speedup (`1.71x-3.63x` full-path):** `A9_EK_FINAL_OPENADDR_DEF_FR3_BC0` drops kernel `p50` on `W1_shortrun` `42.818 -> 9.270 ms` (`4.62x`), `NL_HIGH_DENSITY` `54.687 -> 8.580 ms` (`6.37x`), `NL_CROSSNER_TECH` `29.958 -> 4.734 ms` (`6.33x`), `NL_WNUT_UGC_LOWER` `26.826 -> 4.504 ms` (`5.96x`), and entity-bearing `W7B_ENTITY_RUNON_25K` `249.764 -> 45.629 ms` (`5.47x`). `FR1` retained per-candidate `Vec`s regressed (`23,738` allocs, `13.07 MB`, `0.75x`).
+3. **Host CPU Isolation Caveat:** Median host CPU busy was `37.81%` (`PROVISIONAL_PARTIAL_ISOLATION`); quiet-host `<=15%` confirmation recommended prior to gate promotion.
+4. **Portable ABI (`PORTABLE-KERNEL-ABI.md` / `DVEKGEN1`):** Frozen K3 generation persisted to `D:\Kinetic-Kammi\Research-Banks\DV-EK-01\frozen_gen_k3_v1.bin` (`sha256: 875f8916534eafac027e06913b4e0ab815d993f0b8fbd97190c40234f99d6277`). Accepts future `DV VII` composed generations with `parity_verified=false` guard.
+
+Registered V3 run: `research:run:discovery-virus-dv-ek-01-exact-kernel:dv-ek-01-v01:a001`.

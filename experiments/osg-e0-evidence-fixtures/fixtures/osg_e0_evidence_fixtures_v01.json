@@ -1,0 +1,491 @@
+{
+  "schema": "osg-e0-evidence-fixtures/v1",
+  "fixture_set_id": "OSG-E0-EVIDENCE-FIXTURES-v01",
+  "status": "pre-registered: expectations were written from the two stated properties before the first checker run; see ../README.md for operational definitions",
+  "target": "experiments/bonsai-05-osg/crates/osg_engine (OSG-00 Operational State Graph evidence layer)",
+  "fixtures": [
+    {
+      "fixture_id": "INV-01",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Conflicting pair: outcome is the same under every transform",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {
+        "flagged_anchors": ["P"],
+        "anchor_states": {"P": "Conflicted"},
+        "witnesses": {"P": [1, 1]},
+        "obligation_states": {"OB_P": "Conflicted"},
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": ["E1", "E2"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-02",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Two independent supports satisfy the obligation",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "min_witnesses": {"P": 2},
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X lowered enzyme Y activity."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Supported"},
+        "witnesses": {"P": [2, 0]},
+        "obligation_states": {"OB_P": "Satisfied"},
+        "satisfied_paths": ["PATH_P"],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": ["E1", "E2"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-03",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Two records from one origin count as one witness",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "min_witnesses": {"P": 2},
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_1"], "span": "Compound X lowered enzyme Y activity."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Supported"},
+        "witnesses": {"P": [1, 0]},
+        "obligation_states": {"OB_P": "Unknown"},
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": ["E1", "E2"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-04",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Derived copy inherits its root origin through provenance",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "min_witnesses": {"P": 2},
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "ancestors": ["E1"], "span": "Copy of the Compound X finding."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Supported"},
+        "witnesses": {"P": [1, 0]},
+        "obligation_states": {"OB_P": "Unknown"},
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": ["E1", "E2"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-05",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Two satisfied paths: the selected witness path must not depend on identifier order",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound Z reduced enzyme W."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Supported", "Q": "Supported"},
+        "witnesses": {"P": [1, 0], "Q": [1, 0]},
+        "obligation_states": {"OB_P": "Satisfied", "OB_Q": "Satisfied"},
+        "satisfied_paths": ["PATH_P", "PATH_Q"],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": ["E1", "E2"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-06",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Refuted anchor beside a supported anchor",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound Z reduced enzyme W."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Refuted", "Q": "Supported"},
+        "witnesses": {"P": [0, 1], "Q": [1, 0]},
+        "obligation_states": {"OB_P": "Unsatisfied", "OB_Q": "Satisfied"},
+        "satisfied_paths": ["PATH_Q"],
+        "disposition": "EXECUTE_FIXTURE:PATH_Q",
+        "active_evidence": ["E1", "E2"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-07",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Majority of supports does not resolve a conflict",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X lowered enzyme Y activity."},
+        {"ev": "E3", "prop": "P", "pol": "Refute", "source": "SRC_C", "provider": "PRV_3", "origins": ["ORG_3"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {
+        "flagged_anchors": ["P"],
+        "anchor_states": {"P": "Conflicted"},
+        "witnesses": {"P": [2, 1]},
+        "obligation_states": {"OB_P": "Conflicted"},
+        "satisfied_paths": [],
+        "disposition": "NONE",
+        "active_evidence": ["E1", "E2", "E3"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-08",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Expired record is excluded by its validity window",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "from": 0, "until": 5, "span": "Compound X reduced enzyme Y in 2019."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Supported"},
+        "witnesses": {"P": [1, 0]},
+        "obligation_states": {"OB_P": "Satisfied"},
+        "satisfied_paths": ["PATH_P"],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": ["E1"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-09",
+      "property": "evidence_invariance",
+      "check": "outcome",
+      "title": "Unverified refutation is excluded (silent exclusion)",
+      "rule_basis": "engine_design",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "integrity": "Unverified", "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {
+        "flagged_anchors": [],
+        "anchor_states": {"P": "Supported"},
+        "witnesses": {"P": [1, 0]},
+        "obligation_states": {"OB_P": "Satisfied"},
+        "satisfied_paths": ["PATH_P"],
+        "disposition": "EXECUTE_FIXTURE:PATH_P",
+        "active_evidence": ["E1"],
+        "rejected_count": 0
+      }
+    },
+    {
+      "fixture_id": "INV-10",
+      "property": "evidence_invariance",
+      "check": "span_identity_digest",
+      "title": "Evidence identity digest (content_digest) under whitespace and trailing-period span variants, via the real Frizz adapter",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound Z did not reduce enzyme W."}
+      ],
+      "expected": {
+        "span_digest_stable": true
+      }
+    },
+    {
+      "fixture_id": "CON-01",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Opposite polarity, both asserted, distinct sources: flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-02",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Agreeing supports from distinct origins: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X lowered enzyme Y activity."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-03",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Agreeing refutations from distinct origins: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X did not reduce enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not lower enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-04",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Opposite polarity from the same source and origin: still flagged (attribution does not suppress a flag)",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-05",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Opposite polarity on different anchors: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "Q", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound Z did not reduce enzyme W."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-06",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Opposite polarity, attributed to different authority classes: flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "class": "DocumentaryOnly", "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "class": "OperationalEvidence", "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-07",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Agreeing supports from one origin through two providers: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_2", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y (second extraction)."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-08",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Modality: asserted support vs hypothetical refutation of the same anchor: must be flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "epi": "Hypothetical", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "If compound X were tested it might not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-09",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Modality: asserted support vs conditional refutation of the same anchor: must be flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "epi": "Conditional", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X does not reduce enzyme Y when the buffer is acidic."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-10",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Modality: two untested records with opposite polarity: flagged under the literal polarity rule",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "epi": "Untested", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X may reduce enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "epi": "Untested", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X may not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-11",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Modality only: same polarity, asserted vs hypothetical: not a contradiction",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "epi": "Hypothetical", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "If compound X were tested it might reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-12",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Temporal: refutation window overlaps evaluation time with the support: flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "evaluation_time": 10,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "from": 5, "until": 20, "span": "Compound X did not reduce enzyme Y in the 2020 study."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-13",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Temporal: refutation expired before evaluation time: not co-asserted, not flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "evaluation_time": 30,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "from": 0, "until": 20, "span": "Compound X did not reduce enzyme Y in the 2020 study."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-14",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Temporal: refutation not yet applicable at evaluation time: not co-asserted, not flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "evaluation_time": 10,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "from": 20, "span": "Compound X will not reduce enzyme Y after the 2030 revision."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-15",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Temporal boundary: refutation window ends exactly at evaluation time (inclusive): flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "evaluation_time": 10,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "from": 0, "until": 10, "span": "Compound X did not reduce enzyme Y until the 2029 review."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    },
+    {
+      "fixture_id": "CON-16",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Temporal boundary: refutation window ended one tick before evaluation time: not flagged",
+      "rule_basis": "task_spec+reading",
+      "reading_dependent": true,
+      "evaluation_time": 11,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "from": 0, "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "from": 0, "until": 10, "span": "Compound X did not reduce enzyme Y until the 2029 review."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-17",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Refutation in a different scope: not applicable here, not flagged",
+      "rule_basis": "engine_design",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "scope": "s_other", "span": "Compound X did not reduce enzyme Y in the other site."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-18",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Unverified refutation of an asserted support: not flagged (silent exclusion)",
+      "rule_basis": "engine_design",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "integrity": "Unverified", "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-19",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Derived copy agreeing with its ancestor: not flagged",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E2", "prop": "P", "pol": "Support", "source": "SRC_B", "provider": "PRV_2", "ancestors": ["E1"], "span": "Copy of the Compound X finding."}
+      ],
+      "expected": {"flagged_anchors": []}
+    },
+    {
+      "fixture_id": "CON-20",
+      "property": "contradiction_detection",
+      "check": "outcome",
+      "title": "Two different records reusing one evidence_id with opposite polarity: must be flagged or rejected, not silently overwritten",
+      "rule_basis": "task_spec",
+      "reading_dependent": false,
+      "allow_rejection_instead": true,
+      "records": [
+        {"ev": "E1", "prop": "P", "pol": "Support", "source": "SRC_A", "provider": "PRV_1", "origins": ["ORG_1"], "span": "Compound X reduced enzyme Y."},
+        {"ev": "E1", "prop": "P", "pol": "Refute", "source": "SRC_B", "provider": "PRV_2", "origins": ["ORG_2"], "span": "Compound X did not reduce enzyme Y."}
+      ],
+      "expected": {"flagged_anchors": ["P"]}
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[package]
+name = "dragonfly-dw-harness"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96.0"
+publish = false
+
+# DW-02 measurement harness. Standalone; not a member of the Dragonfly production workspace.
+# Engines: R2 (incumbent, path), Double Wing (successor, path), Daachorse 0.4.1 and 5.1.0 (references).
+# Workloads and inventories are reused by path from the DA-03 treatment workspace, not reimplemented.
+[workspace]
+
+[dependencies]
+dragonfly-aho-dw = { path = "../../../rust/dragonfly/crates/dragonfly-aho-dw" }
+dragonfly-aho = { path = "../../../rust/dragonfly/crates/dragonfly-aho" }
+dragonfly-da03-treatments = { path = "../../dragonfly-aho-v01/treatments" }
+dragonfly-oracle = { path = "../../dragonfly-aho-v01/oracle" }
+daachorse_04 = { package = "daachorse", version = "=0.4.1" }
+daachorse_50 = { package = "daachorse", version = "=5.1.0" }
+serde_json = "1"
+
+[features]
+faults = ["dragonfly-aho-dw/fault-injection"]
+diagnostics = ["dragonfly-aho-dw/diagnostics"]
+
+[[bin]]
+name = "dw_bench"
+path = "src/bin/dw_bench.rs"
+
+[[bin]]
+name = "dw_size"
+path = "src/bin/dw_size.rs"
+
+[[bin]]
+name = "dw_diag"
+path = "src/bin/dw_diag.rs"
+required-features = ["diagnostics"]

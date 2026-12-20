@@ -1,0 +1,2512 @@
+{
+  "contract": "orbital.fusion-stream2-intervals/v1",
+  "models": {
+    "gemma300_q4": {
+      "dev_fitted_params": {
+        "best_global_kappa_w": 4.5,
+        "best_global_kappa_raw": 3.75,
+        "per_relation_kappa_w": {
+          "impl": 6.0,
+          "sup": 2.75,
+          "ref": 4.25,
+          "hyp": 6.5,
+          "corr": 4.0
+        },
+        "part_slope": -6.009260890385895,
+        "part_intercept": 5.156716123684567,
+        "abstain_part_floor": 0.034420554033884984
+      },
+      "interval_atlas": {
+        "raw": {
+          "train_dev": {
+            "total_queries": 500,
+            "feasible_count": 471,
+            "feasible_rate": 0.942,
+            "empty_rate": 0.05800000000000005,
+            "narrow_rate_lt1": 0.02,
+            "broad_or_unbounded_rate_ge2": 0.914,
+            "unbounded_upper_rate": 0.63,
+            "median_kmin": 0.589353557858398,
+            "p90_kmin": 1.523166075147296,
+            "median_finite_kmax": 17.465615949476785,
+            "p10_finite_kmax": 3.017327344986523,
+            "lower_blocker_counts": {
+              "source_retention": 402,
+              "wrong_role": 98
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 125,
+              "none": 315,
+              "wrong_role": 57,
+              "source_retention": 3
+            },
+            "corr_part_vs_kmin": -0.11734210369343792
+          },
+          "eval_entity": {
+            "total_queries": 80,
+            "feasible_count": 32,
+            "feasible_rate": 0.4,
+            "empty_rate": 0.6,
+            "narrow_rate_lt1": 0.1,
+            "broad_or_unbounded_rate_ge2": 0.25,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.329140729243149,
+            "p90_kmin": 6.816744092048703,
+            "median_finite_kmax": 6.176159317973723,
+            "p10_finite_kmax": 3.7982902836963177,
+            "lower_blocker_counts": {
+              "wrong_role": 26,
+              "source_retention": 54
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 70,
+              "wrong_role": 10
+            },
+            "corr_part_vs_kmin": 0.2574306885099726
+          },
+          "eval_campaign": {
+            "total_queries": 80,
+            "feasible_count": 54,
+            "feasible_rate": 0.675,
+            "empty_rate": 0.32499999999999996,
+            "narrow_rate_lt1": 0.2,
+            "broad_or_unbounded_rate_ge2": 0.3625,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.0505642026207482,
+            "p90_kmin": 4.387636359302388,
+            "median_finite_kmax": 5.402245059660648,
+            "p10_finite_kmax": 3.263754738392802,
+            "lower_blocker_counts": {
+              "source_retention": 56,
+              "wrong_role": 24
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 67,
+              "wrong_role": 13
+            },
+            "corr_part_vs_kmin": -0.1739806304868293
+          },
+          "eval_template": {
+            "total_queries": 200,
+            "feasible_count": 174,
+            "feasible_rate": 0.87,
+            "empty_rate": 0.13,
+            "narrow_rate_lt1": 0.025,
+            "broad_or_unbounded_rate_ge2": 0.83,
+            "unbounded_upper_rate": 0.53,
+            "median_kmin": 0.7928207798848377,
+            "p90_kmin": 1.8823003401762797,
+            "median_finite_kmax": 18.905313374405623,
+            "p10_finite_kmax": 3.088278837419498,
+            "lower_blocker_counts": {
+              "source_retention": 146,
+              "wrong_role": 52,
+              "none": 2
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 57,
+              "none": 106,
+              "wrong_role": 35,
+              "source_retention": 2
+            },
+            "corr_part_vs_kmin": -0.4060156753355141
+          },
+          "eval_joint": {
+            "total_queries": 160,
+            "feasible_count": 59,
+            "feasible_rate": 0.36875,
+            "empty_rate": 0.63125,
+            "narrow_rate_lt1": 0.11875,
+            "broad_or_unbounded_rate_ge2": 0.1125,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.453272076779432,
+            "p90_kmin": 5.381456974460376,
+            "median_finite_kmax": 5.315378167907387,
+            "p10_finite_kmax": 3.66775360577719,
+            "lower_blocker_counts": {
+              "source_retention": 91,
+              "wrong_role": 69
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 125,
+              "wrong_role": 35
+            },
+            "corr_part_vs_kmin": -0.19936235256861617
+          },
+          "eval_natural": {
+            "total_queries": 20,
+            "feasible_count": 0,
+            "feasible_rate": 0.0,
+            "empty_rate": 1.0,
+            "narrow_rate_lt1": 0.0,
+            "broad_or_unbounded_rate_ge2": 0.0,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": null,
+            "p90_kmin": null,
+            "median_finite_kmax": null,
+            "p10_finite_kmax": null,
+            "lower_blocker_counts": {
+              "source_retention": 5,
+              "wrong_entity": 15
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 19,
+              "source_retention": 1
+            },
+            "corr_part_vs_kmin": 0.0
+          },
+          "eval_final_reserved": {
+            "total_queries": 40,
+            "feasible_count": 12,
+            "feasible_rate": 0.3,
+            "empty_rate": 0.7,
+            "narrow_rate_lt1": 0.05,
+            "broad_or_unbounded_rate_ge2": 0.175,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.685977943734666,
+            "p90_kmin": 4.7276177553900975,
+            "median_finite_kmax": 6.0252714395221165,
+            "p10_finite_kmax": 4.043108126994329,
+            "lower_blocker_counts": {
+              "source_retention": 30,
+              "wrong_role": 10
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 36,
+              "wrong_role": 4
+            },
+            "corr_part_vs_kmin": 0.6160330831888794
+          },
+          "fresh_holdout": {
+            "total_queries": 160,
+            "feasible_count": 96,
+            "feasible_rate": 0.6,
+            "empty_rate": 0.4,
+            "narrow_rate_lt1": 0.18125,
+            "broad_or_unbounded_rate_ge2": 0.2625,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.8908348648261195,
+            "p90_kmin": 6.1572195162651795,
+            "median_finite_kmax": 6.1011563146242915,
+            "p10_finite_kmax": 3.3891622818922444,
+            "lower_blocker_counts": {
+              "source_retention": 148,
+              "wrong_role": 12
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 152,
+              "wrong_role": 8
+            },
+            "corr_part_vs_kmin": -0.30919584799339317
+          }
+        },
+        "w_metric": {
+          "train_dev": {
+            "total_queries": 500,
+            "feasible_count": 479,
+            "feasible_rate": 0.958,
+            "empty_rate": 0.04200000000000004,
+            "narrow_rate_lt1": 0.028,
+            "broad_or_unbounded_rate_ge2": 0.92,
+            "unbounded_upper_rate": 0.642,
+            "median_kmin": 0.5307516026375039,
+            "p90_kmin": 1.3944316604661187,
+            "median_finite_kmax": 17.621063292150243,
+            "p10_finite_kmax": 2.362567397334651,
+            "lower_blocker_counts": {
+              "source_retention": 395,
+              "wrong_role": 104,
+              "none": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 123,
+              "none": 321,
+              "wrong_role": 54,
+              "source_retention": 2
+            },
+            "corr_part_vs_kmin": -0.13788503910159094
+          },
+          "eval_entity": {
+            "total_queries": 80,
+            "feasible_count": 30,
+            "feasible_rate": 0.375,
+            "empty_rate": 0.625,
+            "narrow_rate_lt1": 0.0375,
+            "broad_or_unbounded_rate_ge2": 0.25,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.451832959097823,
+            "p90_kmin": 6.713539458646168,
+            "median_finite_kmax": 6.381240271627064,
+            "p10_finite_kmax": 4.495341913896813,
+            "lower_blocker_counts": {
+              "wrong_role": 27,
+              "source_retention": 53
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 71,
+              "wrong_role": 9
+            },
+            "corr_part_vs_kmin": 0.29592741199689526
+          },
+          "eval_campaign": {
+            "total_queries": 80,
+            "feasible_count": 54,
+            "feasible_rate": 0.675,
+            "empty_rate": 0.32499999999999996,
+            "narrow_rate_lt1": 0.15,
+            "broad_or_unbounded_rate_ge2": 0.3625,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.0518333505723323,
+            "p90_kmin": 4.526438073839561,
+            "median_finite_kmax": 5.285069294320378,
+            "p10_finite_kmax": 3.393567302034976,
+            "lower_blocker_counts": {
+              "source_retention": 55,
+              "wrong_role": 25
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 69,
+              "wrong_role": 11
+            },
+            "corr_part_vs_kmin": -0.17214490999785192
+          },
+          "eval_template": {
+            "total_queries": 200,
+            "feasible_count": 174,
+            "feasible_rate": 0.87,
+            "empty_rate": 0.13,
+            "narrow_rate_lt1": 0.02,
+            "broad_or_unbounded_rate_ge2": 0.83,
+            "unbounded_upper_rate": 0.555,
+            "median_kmin": 0.8052344148313293,
+            "p90_kmin": 1.9237027430817775,
+            "median_finite_kmax": 18.513284322521162,
+            "p10_finite_kmax": 2.7598717520995946,
+            "lower_blocker_counts": {
+              "source_retention": 145,
+              "wrong_role": 53,
+              "none": 2
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 52,
+              "none": 111,
+              "wrong_role": 35,
+              "source_retention": 2
+            },
+            "corr_part_vs_kmin": -0.39736499035442924
+          },
+          "eval_joint": {
+            "total_queries": 160,
+            "feasible_count": 59,
+            "feasible_rate": 0.36875,
+            "empty_rate": 0.63125,
+            "narrow_rate_lt1": 0.125,
+            "broad_or_unbounded_rate_ge2": 0.125,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.5239353408368377,
+            "p90_kmin": 5.223875551332704,
+            "median_finite_kmax": 5.423952235459435,
+            "p10_finite_kmax": 3.738941935104092,
+            "lower_blocker_counts": {
+              "source_retention": 95,
+              "wrong_role": 65
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 126,
+              "wrong_role": 34
+            },
+            "corr_part_vs_kmin": -0.20388420961638612
+          },
+          "eval_natural": {
+            "total_queries": 20,
+            "feasible_count": 0,
+            "feasible_rate": 0.0,
+            "empty_rate": 1.0,
+            "narrow_rate_lt1": 0.0,
+            "broad_or_unbounded_rate_ge2": 0.0,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": null,
+            "p90_kmin": null,
+            "median_finite_kmax": null,
+            "p10_finite_kmax": null,
+            "lower_blocker_counts": {
+              "source_retention": 5,
+              "wrong_entity": 15
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 19,
+              "source_retention": 1
+            },
+            "corr_part_vs_kmin": 0.0
+          },
+          "eval_final_reserved": {
+            "total_queries": 40,
+            "feasible_count": 12,
+            "feasible_rate": 0.3,
+            "empty_rate": 0.7,
+            "narrow_rate_lt1": 0.05,
+            "broad_or_unbounded_rate_ge2": 0.175,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 3.746964098219822,
+            "p90_kmin": 4.6527626877875035,
+            "median_finite_kmax": 6.071660484190723,
+            "p10_finite_kmax": 4.261177016235132,
+            "lower_blocker_counts": {
+              "source_retention": 33,
+              "wrong_role": 7
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 36,
+              "wrong_role": 4
+            },
+            "corr_part_vs_kmin": 0.5865676275069939
+          },
+          "fresh_holdout": {
+            "total_queries": 160,
+            "feasible_count": 95,
+            "feasible_rate": 0.59375,
+            "empty_rate": 0.40625,
+            "narrow_rate_lt1": 0.1875,
+            "broad_or_unbounded_rate_ge2": 0.275,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 4.061092069583815,
+            "p90_kmin": 6.585795203077606,
+            "median_finite_kmax": 6.412481308355671,
+            "p10_finite_kmax": 3.4806774364455695,
+            "lower_blocker_counts": {
+              "source_retention": 148,
+              "wrong_role": 12
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 151,
+              "wrong_role": 9
+            },
+            "corr_part_vs_kmin": -0.2250249320957582
+          }
+        }
+      },
+      "policies": {
+        "w_metric": {
+          "fixed_1_0_baseline": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.292,
+              "hit1_full": 0.852,
+              "hit1_on_executed": 0.852,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.134,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.014,
+              "mean_margin": -0.060294745115244186
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.9,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.0564072700775704
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.7875,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.8596920576429641
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.025,
+              "hit1_full": 0.785,
+              "hit1_on_executed": 0.785,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.2,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.015,
+              "mean_margin": -0.2078330337434891
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.79375,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.0929554281487168
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.05,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.2042333690526283
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.2902173902491327
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.9625,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.0988398874388232
+            }
+          },
+          "fixed_dev_optimal": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.164,
+              "hit1_full": 0.94,
+              "hit1_on_executed": 0.94,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.006,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.054,
+              "mean_margin": -0.25921033094290846
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.425,
+              "hit1_on_executed": 0.425,
+              "hit10_full": 0.8875,
+              "stayed_root_rate": 0.35,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.4417286638565299
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15,
+              "hit1_full": 0.625,
+              "hit1_on_executed": 0.625,
+              "hit10_full": 0.9625,
+              "stayed_root_rate": 0.15,
+              "wrong_entity_rate": 0.1625,
+              "wrong_role_rate": 0.0625,
+              "mean_margin": -0.3042906880263286
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.01,
+              "hit1_full": 0.945,
+              "hit1_on_executed": 0.945,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.005,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.6238266315671674
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0375,
+              "hit1_full": 0.50625,
+              "hit1_on_executed": 0.50625,
+              "hit10_full": 0.91875,
+              "stayed_root_rate": 0.3,
+              "wrong_entity_rate": 0.15625,
+              "wrong_role_rate": 0.0375,
+              "mean_margin": -0.5975416167551423
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.3,
+              "wrong_entity_rate": 0.7,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.1825129653969526
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.2,
+              "hit1_full": 0.375,
+              "hit1_on_executed": 0.375,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 0.375,
+              "wrong_entity_rate": 0.15,
+              "wrong_role_rate": 0.1,
+              "mean_margin": -0.5032763501282227
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.13125,
+              "hit1_full": 0.3625,
+              "hit1_on_executed": 0.3625,
+              "hit10_full": 0.95625,
+              "stayed_root_rate": 0.35625,
+              "wrong_entity_rate": 0.28125,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.3277958026569577
+            }
+          },
+          "producer_specific_safe": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.164,
+              "hit1_full": 0.94,
+              "hit1_on_executed": 0.94,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.006,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.054,
+              "mean_margin": -0.25921033094290846
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.425,
+              "hit1_on_executed": 0.425,
+              "hit10_full": 0.8875,
+              "stayed_root_rate": 0.35,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.4417286638565299
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15,
+              "hit1_full": 0.625,
+              "hit1_on_executed": 0.625,
+              "hit10_full": 0.9625,
+              "stayed_root_rate": 0.15,
+              "wrong_entity_rate": 0.1625,
+              "wrong_role_rate": 0.0625,
+              "mean_margin": -0.3042906880263286
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.01,
+              "hit1_full": 0.945,
+              "hit1_on_executed": 0.945,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.005,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.6238266315671674
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0375,
+              "hit1_full": 0.50625,
+              "hit1_on_executed": 0.50625,
+              "hit10_full": 0.91875,
+              "stayed_root_rate": 0.3,
+              "wrong_entity_rate": 0.15625,
+              "wrong_role_rate": 0.0375,
+              "mean_margin": -0.5975416167551423
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.3,
+              "wrong_entity_rate": 0.7,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.1825129653969526
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.2,
+              "hit1_full": 0.375,
+              "hit1_on_executed": 0.375,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 0.375,
+              "wrong_entity_rate": 0.15,
+              "wrong_role_rate": 0.1,
+              "mean_margin": -0.5032763501282227
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.13125,
+              "hit1_full": 0.3625,
+              "hit1_on_executed": 0.3625,
+              "hit10_full": 0.95625,
+              "stayed_root_rate": 0.35625,
+              "wrong_entity_rate": 0.28125,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.3277958026569577
+            }
+          },
+          "relation_specific_dev": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.166,
+              "hit1_full": 0.94,
+              "hit1_on_executed": 0.94,
+              "hit10_full": 0.996,
+              "stayed_root_rate": 0.006,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.054,
+              "mean_margin": -0.2657253355069174
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.4875,
+              "hit1_on_executed": 0.4875,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 0.275,
+              "wrong_entity_rate": 0.1125,
+              "wrong_role_rate": 0.125,
+              "mean_margin": -0.3833377672170806
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1625,
+              "hit1_full": 0.55,
+              "hit1_on_executed": 0.55,
+              "hit10_full": 0.9,
+              "stayed_root_rate": 0.1375,
+              "wrong_entity_rate": 0.25,
+              "wrong_role_rate": 0.0625,
+              "mean_margin": -0.36048114191422975
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.02,
+              "hit1_full": 0.95,
+              "hit1_on_executed": 0.95,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.005,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.045,
+              "mean_margin": -0.6317632690832116
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.03125,
+              "hit1_full": 0.46875,
+              "hit1_on_executed": 0.46875,
+              "hit10_full": 0.91875,
+              "stayed_root_rate": 0.3125,
+              "wrong_entity_rate": 0.16875,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.5935657709991764
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.3,
+              "wrong_entity_rate": 0.7,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.414435977637857
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.175,
+              "hit1_full": 0.325,
+              "hit1_on_executed": 0.325,
+              "hit10_full": 0.9,
+              "stayed_root_rate": 0.525,
+              "wrong_entity_rate": 0.05,
+              "wrong_role_rate": 0.1,
+              "mean_margin": -0.5179428580099258
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15625,
+              "hit1_full": 0.475,
+              "hit1_on_executed": 0.475,
+              "hit10_full": 0.96875,
+              "stayed_root_rate": 0.3125,
+              "wrong_entity_rate": 0.20625,
+              "wrong_role_rate": 0.00625,
+              "mean_margin": -0.3182031905130202
+            }
+          },
+          "participation_conditioned_dev": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.17,
+              "hit1_full": 0.938,
+              "hit1_on_executed": 0.938,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.008,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.054,
+              "mean_margin": -0.19029167885429263
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.425,
+              "hit1_on_executed": 0.425,
+              "hit10_full": 0.85,
+              "stayed_root_rate": 0.3125,
+              "wrong_entity_rate": 0.1875,
+              "wrong_role_rate": 0.075,
+              "mean_margin": -0.45183041723105377
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15,
+              "hit1_full": 0.625,
+              "hit1_on_executed": 0.625,
+              "hit10_full": 0.9375,
+              "stayed_root_rate": 0.1,
+              "wrong_entity_rate": 0.2,
+              "wrong_role_rate": 0.075,
+              "mean_margin": -0.3136956567128548
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.01,
+              "hit1_full": 0.945,
+              "hit1_on_executed": 0.945,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.005,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.49887512331988865
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0375,
+              "hit1_full": 0.5125,
+              "hit1_on_executed": 0.5125,
+              "hit10_full": 0.9,
+              "stayed_root_rate": 0.275,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.0375,
+              "mean_margin": -0.6100218505572272
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.25,
+              "wrong_entity_rate": 0.75,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.2142570810852247
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.2,
+              "hit1_full": 0.35,
+              "hit1_on_executed": 0.35,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 0.375,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.1,
+              "mean_margin": -0.5040888079787145
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.14375,
+              "hit1_full": 0.3875,
+              "hit1_on_executed": 0.3875,
+              "hit10_full": 0.9375,
+              "stayed_root_rate": 0.275,
+              "wrong_entity_rate": 0.3375,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.33655236154245305
+            }
+          },
+          "margin_conditioned_dev": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.166,
+              "hit1_full": 0.938,
+              "hit1_on_executed": 0.938,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.008,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.054,
+              "mean_margin": -0.23215171486817687
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.3625,
+              "hit1_on_executed": 0.3625,
+              "hit10_full": 0.9,
+              "stayed_root_rate": 0.425,
+              "wrong_entity_rate": 0.15,
+              "wrong_role_rate": 0.0625,
+              "mean_margin": -0.458746317179919
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15,
+              "hit1_full": 0.6,
+              "hit1_on_executed": 0.6,
+              "hit10_full": 0.9875,
+              "stayed_root_rate": 0.2125,
+              "wrong_entity_rate": 0.1,
+              "wrong_role_rate": 0.0875,
+              "mean_margin": -0.29895713830781345
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.01,
+              "hit1_full": 0.945,
+              "hit1_on_executed": 0.945,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.005,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.5770537328127399
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.01875,
+              "hit1_full": 0.46875,
+              "hit1_on_executed": 0.46875,
+              "hit10_full": 0.94375,
+              "stayed_root_rate": 0.4125,
+              "wrong_entity_rate": 0.10625,
+              "wrong_role_rate": 0.0125,
+              "mean_margin": -0.595590609261541
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.35,
+              "wrong_entity_rate": 0.65,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.016500231323133
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15,
+              "hit1_full": 0.275,
+              "hit1_on_executed": 0.275,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.6,
+              "wrong_entity_rate": 0.05,
+              "wrong_role_rate": 0.075,
+              "mean_margin": -0.5841700148595657
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.075,
+              "hit1_full": 0.2625,
+              "hit1_on_executed": 0.2625,
+              "hit10_full": 0.9875,
+              "stayed_root_rate": 0.55625,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.00625,
+              "mean_margin": -0.3633313348399603
+            }
+          },
+          "adaptive_with_abstain_fallback": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.17,
+              "hit1_full": 0.938,
+              "hit1_on_executed": 0.938,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.008,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.054,
+              "mean_margin": -0.19029167885429263
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.425,
+              "hit1_on_executed": 0.425,
+              "hit10_full": 0.85,
+              "stayed_root_rate": 0.3125,
+              "wrong_entity_rate": 0.1875,
+              "wrong_role_rate": 0.075,
+              "mean_margin": -0.45183041723105377
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.15,
+              "hit1_full": 0.625,
+              "hit1_on_executed": 0.625,
+              "hit10_full": 0.9375,
+              "stayed_root_rate": 0.1,
+              "wrong_entity_rate": 0.2,
+              "wrong_role_rate": 0.075,
+              "mean_margin": -0.3136956567128548
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.01,
+              "hit1_full": 0.945,
+              "hit1_on_executed": 0.945,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.005,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -0.49887512331988865
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0375,
+              "hit1_full": 0.5125,
+              "hit1_on_executed": 0.5125,
+              "hit10_full": 0.9,
+              "stayed_root_rate": 0.275,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.0375,
+              "mean_margin": -0.6100218505572272
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.25,
+              "wrong_entity_rate": 0.75,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.2142570810852247
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.2,
+              "hit1_full": 0.35,
+              "hit1_on_executed": 0.35,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 0.375,
+              "wrong_entity_rate": 0.175,
+              "wrong_role_rate": 0.1,
+              "mean_margin": -0.5040888079787145
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.14375,
+              "hit1_full": 0.3875,
+              "hit1_on_executed": 0.3875,
+              "hit10_full": 0.9375,
+              "stayed_root_rate": 0.275,
+              "wrong_entity_rate": 0.3375,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.33655236154245305
+            }
+          }
+        },
+        "raw_fixed_dev": {
+          "train_dev": {
+            "n": 500,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.158,
+            "hit1_full": 0.94,
+            "hit1_on_executed": 0.94,
+            "hit10_full": 1.0,
+            "stayed_root_rate": 0.01,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.05,
+            "mean_margin": -0.050214588782784474
+          },
+          "eval_entity": {
+            "n": 80,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.1125,
+            "hit1_full": 0.35,
+            "hit1_on_executed": 0.35,
+            "hit10_full": 0.9375,
+            "stayed_root_rate": 0.4625,
+            "wrong_entity_rate": 0.1125,
+            "wrong_role_rate": 0.075,
+            "mean_margin": -0.10035694536139565
+          },
+          "eval_campaign": {
+            "n": 80,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.125,
+            "hit1_full": 0.55,
+            "hit1_on_executed": 0.55,
+            "hit10_full": 0.9875,
+            "stayed_root_rate": 0.2375,
+            "wrong_entity_rate": 0.1125,
+            "wrong_role_rate": 0.1,
+            "mean_margin": -0.0658009166979275
+          },
+          "eval_template": {
+            "n": 200,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.01,
+            "hit1_full": 0.945,
+            "hit1_on_executed": 0.945,
+            "hit10_full": 1.0,
+            "stayed_root_rate": 0.01,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.045,
+            "mean_margin": -0.11914235652417028
+          },
+          "eval_joint": {
+            "n": 160,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.03125,
+            "hit1_full": 0.4625,
+            "hit1_on_executed": 0.4625,
+            "hit10_full": 0.9875,
+            "stayed_root_rate": 0.3875,
+            "wrong_entity_rate": 0.10625,
+            "wrong_role_rate": 0.04375,
+            "mean_margin": -0.1284555204187746
+          },
+          "eval_natural": {
+            "n": 20,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.0,
+            "stayed_root_rate": 0.35,
+            "wrong_entity_rate": 0.65,
+            "wrong_role_rate": 0.0,
+            "mean_margin": -0.4432432366917961
+          },
+          "eval_final_reserved": {
+            "n": 40,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.2,
+            "hit1_full": 0.3,
+            "hit1_on_executed": 0.3,
+            "hit10_full": 1.0,
+            "stayed_root_rate": 0.575,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.125,
+            "mean_margin": -0.12797378490430783
+          },
+          "fresh_holdout": {
+            "n": 160,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.10625,
+            "hit1_full": 0.3125,
+            "hit1_on_executed": 0.3125,
+            "hit10_full": 1.0,
+            "stayed_root_rate": 0.55625,
+            "wrong_entity_rate": 0.13125,
+            "wrong_role_rate": 0.0,
+            "mean_margin": -0.07911791874430024
+          }
+        }
+      }
+    },
+    "jina_v5_nano_q4f16": {
+      "dev_fitted_params": {
+        "best_global_kappa_w": 1.75,
+        "best_global_kappa_raw": 1.75,
+        "per_relation_kappa_w": {
+          "impl": 1.0,
+          "sup": 1.5,
+          "ref": 2.0,
+          "hyp": 4.5,
+          "corr": 1.5
+        },
+        "part_slope": -12.262050120385512,
+        "part_intercept": 7.399975919492567,
+        "abstain_part_floor": 0.05895246711263456
+      },
+      "interval_atlas": {
+        "raw": {
+          "train_dev": {
+            "total_queries": 500,
+            "feasible_count": 448,
+            "feasible_rate": 0.896,
+            "empty_rate": 0.10399999999999998,
+            "narrow_rate_lt1": 0.026,
+            "broad_or_unbounded_rate_ge2": 0.834,
+            "unbounded_upper_rate": 0.488,
+            "median_kmin": 0.48450353178090483,
+            "p90_kmin": 1.3029303002487986,
+            "median_finite_kmax": 10.502141099077093,
+            "p10_finite_kmax": 2.043535195410783,
+            "lower_blocker_counts": {
+              "none": 29,
+              "wrong_role": 381,
+              "source_retention": 90
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 141,
+              "wrong_role": 86,
+              "none": 244,
+              "source_retention": 29
+            },
+            "corr_part_vs_kmin": -0.31401257678526695
+          },
+          "eval_entity": {
+            "total_queries": 80,
+            "feasible_count": 16,
+            "feasible_rate": 0.2,
+            "empty_rate": 0.8,
+            "narrow_rate_lt1": 0.025,
+            "broad_or_unbounded_rate_ge2": 0.1375,
+            "unbounded_upper_rate": 0.0125,
+            "median_kmin": 5.385745769370572,
+            "p90_kmin": 9.725997171951429,
+            "median_finite_kmax": 10.941762335288425,
+            "p10_finite_kmax": 5.610650325798888,
+            "lower_blocker_counts": {
+              "source_retention": 21,
+              "wrong_role": 54,
+              "none": 3,
+              "wrong_entity": 2
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 26,
+              "wrong_role": 49,
+              "none": 1,
+              "source_retention": 4
+            },
+            "corr_part_vs_kmin": -0.05110105035311939
+          },
+          "eval_campaign": {
+            "total_queries": 80,
+            "feasible_count": 7,
+            "feasible_rate": 0.0875,
+            "empty_rate": 0.9125,
+            "narrow_rate_lt1": 0.05,
+            "broad_or_unbounded_rate_ge2": 0.0125,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 2.949532841153914,
+            "p90_kmin": 5.935095803207095,
+            "median_finite_kmax": 4.48832422049742,
+            "p10_finite_kmax": 2.9872025645456066,
+            "lower_blocker_counts": {
+              "wrong_role": 58,
+              "source_retention": 15,
+              "none": 6,
+              "wrong_entity": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 24,
+              "wrong_role": 52,
+              "source_retention": 4
+            },
+            "corr_part_vs_kmin": -0.21964656937997845
+          },
+          "eval_template": {
+            "total_queries": 200,
+            "feasible_count": 161,
+            "feasible_rate": 0.805,
+            "empty_rate": 0.19499999999999995,
+            "narrow_rate_lt1": 0.015,
+            "broad_or_unbounded_rate_ge2": 0.77,
+            "unbounded_upper_rate": 0.435,
+            "median_kmin": 0.7031444609328357,
+            "p90_kmin": 2.155851377583854,
+            "median_finite_kmax": 9.61436654288039,
+            "p10_finite_kmax": 2.9963958435539952,
+            "lower_blocker_counts": {
+              "wrong_role": 149,
+              "source_retention": 46,
+              "none": 5
+            },
+            "upper_blocker_counts": {
+              "none": 87,
+              "wrong_role": 48,
+              "wrong_entity": 58,
+              "source_retention": 7
+            },
+            "corr_part_vs_kmin": -0.20676665507991493
+          },
+          "eval_joint": {
+            "total_queries": 160,
+            "feasible_count": 15,
+            "feasible_rate": 0.09375,
+            "empty_rate": 0.90625,
+            "narrow_rate_lt1": 0.01875,
+            "broad_or_unbounded_rate_ge2": 0.06875,
+            "unbounded_upper_rate": 0.01875,
+            "median_kmin": 5.398837739648391,
+            "p90_kmin": 9.08612176479996,
+            "median_finite_kmax": 8.104499156484824,
+            "p10_finite_kmax": 3.5708309398438893,
+            "lower_blocker_counts": {
+              "wrong_role": 117,
+              "source_retention": 34,
+              "none": 6,
+              "wrong_entity": 3
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 53,
+              "wrong_role": 95,
+              "none": 3,
+              "source_retention": 9
+            },
+            "corr_part_vs_kmin": 0.4408196729191935
+          },
+          "eval_natural": {
+            "total_queries": 20,
+            "feasible_count": 0,
+            "feasible_rate": 0.0,
+            "empty_rate": 1.0,
+            "narrow_rate_lt1": 0.0,
+            "broad_or_unbounded_rate_ge2": 0.0,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": null,
+            "p90_kmin": null,
+            "median_finite_kmax": null,
+            "p10_finite_kmax": null,
+            "lower_blocker_counts": {
+              "source_retention": 4,
+              "wrong_entity": 16
+            },
+            "upper_blocker_counts": {
+              "wrong_role": 2,
+              "wrong_entity": 16,
+              "source_retention": 2
+            },
+            "corr_part_vs_kmin": 0.0
+          },
+          "eval_final_reserved": {
+            "total_queries": 40,
+            "feasible_count": 4,
+            "feasible_rate": 0.1,
+            "empty_rate": 0.9,
+            "narrow_rate_lt1": 0.025,
+            "broad_or_unbounded_rate_ge2": 0.075,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 4.730504095487093,
+            "p90_kmin": 5.101834477864857,
+            "median_finite_kmax": 11.345634492747763,
+            "p10_finite_kmax": 6.231140159209398,
+            "lower_blocker_counts": {
+              "source_retention": 22,
+              "wrong_role": 17,
+              "wrong_entity": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_role": 15,
+              "wrong_entity": 24,
+              "source_retention": 1
+            },
+            "corr_part_vs_kmin": 0.0
+          },
+          "fresh_holdout": {
+            "total_queries": 160,
+            "feasible_count": 19,
+            "feasible_rate": 0.11875,
+            "empty_rate": 0.88125,
+            "narrow_rate_lt1": 0.025,
+            "broad_or_unbounded_rate_ge2": 0.06875,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 4.785738336835376,
+            "p90_kmin": 7.348449582650289,
+            "median_finite_kmax": 6.752099026240872,
+            "p10_finite_kmax": 5.440999298332653,
+            "lower_blocker_counts": {
+              "wrong_role": 84,
+              "source_retention": 72,
+              "none": 4
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 77,
+              "wrong_role": 73,
+              "source_retention": 10
+            },
+            "corr_part_vs_kmin": -0.0375582783051775
+          }
+        },
+        "w_metric": {
+          "train_dev": {
+            "total_queries": 500,
+            "feasible_count": 452,
+            "feasible_rate": 0.904,
+            "empty_rate": 0.09599999999999997,
+            "narrow_rate_lt1": 0.028,
+            "broad_or_unbounded_rate_ge2": 0.844,
+            "unbounded_upper_rate": 0.498,
+            "median_kmin": 0.47987334880171484,
+            "p90_kmin": 1.233946695619237,
+            "median_finite_kmax": 10.040849118547035,
+            "p10_finite_kmax": 1.8753524220758573,
+            "lower_blocker_counts": {
+              "none": 30,
+              "wrong_role": 380,
+              "source_retention": 90
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 138,
+              "wrong_role": 84,
+              "none": 249,
+              "source_retention": 29
+            },
+            "corr_part_vs_kmin": -0.31121806755158365
+          },
+          "eval_entity": {
+            "total_queries": 80,
+            "feasible_count": 16,
+            "feasible_rate": 0.2,
+            "empty_rate": 0.8,
+            "narrow_rate_lt1": 0.0375,
+            "broad_or_unbounded_rate_ge2": 0.125,
+            "unbounded_upper_rate": 0.0125,
+            "median_kmin": 5.372212616306598,
+            "p90_kmin": 10.16361646639789,
+            "median_finite_kmax": 10.809649019038353,
+            "p10_finite_kmax": 5.615331784908368,
+            "lower_blocker_counts": {
+              "source_retention": 18,
+              "wrong_role": 58,
+              "none": 3,
+              "wrong_entity": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 27,
+              "wrong_role": 48,
+              "none": 1,
+              "source_retention": 4
+            },
+            "corr_part_vs_kmin": -0.05571054401039607
+          },
+          "eval_campaign": {
+            "total_queries": 80,
+            "feasible_count": 7,
+            "feasible_rate": 0.0875,
+            "empty_rate": 0.9125,
+            "narrow_rate_lt1": 0.05,
+            "broad_or_unbounded_rate_ge2": 0.0125,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 2.965058150783309,
+            "p90_kmin": 4.792450908707164,
+            "median_finite_kmax": 4.472308547749417,
+            "p10_finite_kmax": 2.856636151793274,
+            "lower_blocker_counts": {
+              "wrong_role": 64,
+              "source_retention": 11,
+              "none": 4,
+              "wrong_entity": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 24,
+              "wrong_role": 51,
+              "source_retention": 5
+            },
+            "corr_part_vs_kmin": -0.9247595864413729
+          },
+          "eval_template": {
+            "total_queries": 200,
+            "feasible_count": 161,
+            "feasible_rate": 0.805,
+            "empty_rate": 0.19499999999999995,
+            "narrow_rate_lt1": 0.01,
+            "broad_or_unbounded_rate_ge2": 0.77,
+            "unbounded_upper_rate": 0.44,
+            "median_kmin": 0.6995684221469973,
+            "p90_kmin": 2.0921097673190294,
+            "median_finite_kmax": 9.863700904228228,
+            "p10_finite_kmax": 2.9272393265847096,
+            "lower_blocker_counts": {
+              "wrong_role": 148,
+              "source_retention": 47,
+              "none": 5
+            },
+            "upper_blocker_counts": {
+              "none": 88,
+              "wrong_role": 48,
+              "wrong_entity": 57,
+              "source_retention": 7
+            },
+            "corr_part_vs_kmin": -0.22210697244272218
+          },
+          "eval_joint": {
+            "total_queries": 160,
+            "feasible_count": 15,
+            "feasible_rate": 0.09375,
+            "empty_rate": 0.90625,
+            "narrow_rate_lt1": 0.01875,
+            "broad_or_unbounded_rate_ge2": 0.06875,
+            "unbounded_upper_rate": 0.01875,
+            "median_kmin": 5.395392388497956,
+            "p90_kmin": 9.293005478422243,
+            "median_finite_kmax": 7.792112251915692,
+            "p10_finite_kmax": 3.5695111845129586,
+            "lower_blocker_counts": {
+              "wrong_role": 118,
+              "source_retention": 35,
+              "none": 6,
+              "wrong_entity": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 53,
+              "wrong_role": 97,
+              "none": 3,
+              "source_retention": 7
+            },
+            "corr_part_vs_kmin": 0.44587913716306693
+          },
+          "eval_natural": {
+            "total_queries": 20,
+            "feasible_count": 0,
+            "feasible_rate": 0.0,
+            "empty_rate": 1.0,
+            "narrow_rate_lt1": 0.0,
+            "broad_or_unbounded_rate_ge2": 0.0,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": null,
+            "p90_kmin": null,
+            "median_finite_kmax": null,
+            "p10_finite_kmax": null,
+            "lower_blocker_counts": {
+              "source_retention": 4,
+              "wrong_entity": 16
+            },
+            "upper_blocker_counts": {
+              "wrong_role": 2,
+              "wrong_entity": 17,
+              "source_retention": 1
+            },
+            "corr_part_vs_kmin": 0.0
+          },
+          "eval_final_reserved": {
+            "total_queries": 40,
+            "feasible_count": 5,
+            "feasible_rate": 0.125,
+            "empty_rate": 0.875,
+            "narrow_rate_lt1": 0.05,
+            "broad_or_unbounded_rate_ge2": 0.075,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 4.735280520905769,
+            "p90_kmin": 5.128551403759346,
+            "median_finite_kmax": 8.016597323511787,
+            "p10_finite_kmax": 5.108663599483505,
+            "lower_blocker_counts": {
+              "source_retention": 23,
+              "wrong_role": 16,
+              "wrong_entity": 1
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 25,
+              "source_retention": 1,
+              "wrong_role": 14
+            },
+            "corr_part_vs_kmin": -0.3624291887629243
+          },
+          "fresh_holdout": {
+            "total_queries": 160,
+            "feasible_count": 19,
+            "feasible_rate": 0.11875,
+            "empty_rate": 0.88125,
+            "narrow_rate_lt1": 0.01875,
+            "broad_or_unbounded_rate_ge2": 0.06875,
+            "unbounded_upper_rate": 0.0,
+            "median_kmin": 4.849524053409441,
+            "p90_kmin": 7.398998232251024,
+            "median_finite_kmax": 6.7957836446781235,
+            "p10_finite_kmax": 5.44425536153732,
+            "lower_blocker_counts": {
+              "wrong_role": 84,
+              "source_retention": 72,
+              "none": 4
+            },
+            "upper_blocker_counts": {
+              "wrong_entity": 79,
+              "wrong_role": 72,
+              "source_retention": 9
+            },
+            "corr_part_vs_kmin": -0.03054050611959584
+          }
+        }
+      },
+      "policies": {
+        "w_metric": {
+          "fixed_1_0_baseline": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.162,
+              "hit1_full": 0.88,
+              "hit1_on_executed": 0.88,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.084,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.036,
+              "mean_margin": -0.0855432672085396
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.2875,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.0335052765350483
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.45,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.984431507938152
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.045,
+              "hit1_full": 0.83,
+              "hit1_on_executed": 0.83,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.14,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.03,
+              "mean_margin": -0.19316786439248307
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.3375,
+              "stayed_root_rate": 0.95,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -1.0865587703979425
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.1,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.9592946668075093
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.1571225391680708
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.75,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.1629877433905653
+            }
+          },
+          "fixed_dev_optimal": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.154,
+              "hit1_full": 0.916,
+              "hit1_on_executed": 0.916,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.056,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.028,
+              "mean_margin": -0.10239567739943498
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.3875,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.9595651327810444
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.45,
+              "stayed_root_rate": 0.875,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.125,
+              "mean_margin": -0.9227197506605078
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.05,
+              "hit1_full": 0.895,
+              "hit1_on_executed": 0.895,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.075,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.03,
+              "mean_margin": -0.23516983508751507
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.40625,
+              "stayed_root_rate": 0.8625,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.1375,
+              "mean_margin": -1.0180308620506053
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.1,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.9052278204130981
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.95,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.035340463949335
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.79375,
+              "stayed_root_rate": 0.9875,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0125,
+              "mean_margin": -1.0675005181952741
+            }
+          },
+          "producer_specific_safe": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.112,
+              "hit1_full": 0.906,
+              "hit1_on_executed": 0.906,
+              "hit10_full": 0.998,
+              "stayed_root_rate": 0.036,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.058,
+              "mean_margin": -0.20964081836360532
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0125,
+              "hit1_on_executed": 0.0125,
+              "hit10_full": 0.4125,
+              "stayed_root_rate": 0.6375,
+              "wrong_entity_rate": 0.1125,
+              "wrong_role_rate": 0.2375,
+              "mean_margin": -0.8684159025692914
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0125,
+              "hit1_full": 0.05,
+              "hit1_on_executed": 0.05,
+              "hit10_full": 0.45,
+              "stayed_root_rate": 0.525,
+              "wrong_entity_rate": 0.125,
+              "wrong_role_rate": 0.3,
+              "mean_margin": -0.8855422700496669
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.045,
+              "hit1_full": 0.905,
+              "hit1_on_executed": 0.905,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.04,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.055,
+              "mean_margin": -0.4065818788084003
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.03125,
+              "hit1_on_executed": 0.03125,
+              "hit10_full": 0.44375,
+              "stayed_root_rate": 0.55,
+              "wrong_entity_rate": 0.11875,
+              "wrong_role_rate": 0.3,
+              "mean_margin": -0.9462180223862464
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.05,
+              "stayed_root_rate": 0.75,
+              "wrong_entity_rate": 0.25,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.8670546168895121
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.65,
+              "stayed_root_rate": 0.825,
+              "wrong_entity_rate": 0.15,
+              "wrong_role_rate": 0.025,
+              "mean_margin": -0.8274494666461788
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0125,
+              "hit1_full": 0.0375,
+              "hit1_on_executed": 0.0375,
+              "hit10_full": 0.75,
+              "stayed_root_rate": 0.81875,
+              "wrong_entity_rate": 0.00625,
+              "wrong_role_rate": 0.1375,
+              "mean_margin": -0.8676666381735567
+            }
+          },
+          "relation_specific_dev": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.144,
+              "hit1_full": 0.928,
+              "hit1_on_executed": 0.928,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.048,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.024,
+              "mean_margin": -0.12423331707676318
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.4,
+              "stayed_root_rate": 0.875,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.125,
+              "mean_margin": -0.9712717204965479
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.025,
+              "hit1_on_executed": 0.025,
+              "hit10_full": 0.5625,
+              "stayed_root_rate": 0.8,
+              "wrong_entity_rate": 0.0375,
+              "wrong_role_rate": 0.1375,
+              "mean_margin": -0.9388784038596473
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.065,
+              "hit1_full": 0.905,
+              "hit1_on_executed": 0.905,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.075,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.02,
+              "mean_margin": -0.271305481618502
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0125,
+              "hit1_on_executed": 0.0125,
+              "hit10_full": 0.4375,
+              "stayed_root_rate": 0.7875,
+              "wrong_entity_rate": 0.0125,
+              "wrong_role_rate": 0.1875,
+              "mean_margin": -1.0264873660967473
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.1,
+              "stayed_root_rate": 0.95,
+              "wrong_entity_rate": 0.05,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.8884210306607248
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.8,
+              "stayed_root_rate": 0.925,
+              "wrong_entity_rate": 0.05,
+              "wrong_role_rate": 0.025,
+              "mean_margin": -1.0250772536747437
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.76875,
+              "stayed_root_rate": 0.93125,
+              "wrong_entity_rate": 0.01875,
+              "wrong_role_rate": 0.05,
+              "mean_margin": -1.047847089410043
+            }
+          },
+          "participation_conditioned_dev": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.9,
+              "hit1_on_executed": 0.9,
+              "hit10_full": 0.998,
+              "stayed_root_rate": 0.036,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.064,
+              "mean_margin": -0.20108805533432134
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.05,
+              "hit1_full": 0.125,
+              "hit1_on_executed": 0.125,
+              "hit10_full": 0.3875,
+              "stayed_root_rate": 0.225,
+              "wrong_entity_rate": 0.35,
+              "wrong_role_rate": 0.3,
+              "mean_margin": -1.0725060681503007
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0125,
+              "hit1_full": 0.1125,
+              "hit1_on_executed": 0.1125,
+              "hit10_full": 0.275,
+              "stayed_root_rate": 0.075,
+              "wrong_entity_rate": 0.6875,
+              "wrong_role_rate": 0.125,
+              "mean_margin": -1.3464116512248976
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.045,
+              "hit1_full": 0.91,
+              "hit1_on_executed": 0.91,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.035,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.055,
+              "mean_margin": -0.3912010643457077
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0125,
+              "hit1_full": 0.1125,
+              "hit1_on_executed": 0.1125,
+              "hit10_full": 0.4,
+              "stayed_root_rate": 0.175,
+              "wrong_entity_rate": 0.49375,
+              "wrong_role_rate": 0.21875,
+              "mean_margin": -1.2226595077634772
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.45,
+              "wrong_entity_rate": 0.55,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.2156575695781364
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.05,
+              "hit1_full": 0.15,
+              "hit1_on_executed": 0.15,
+              "hit10_full": 0.475,
+              "stayed_root_rate": 0.175,
+              "wrong_entity_rate": 0.5,
+              "wrong_role_rate": 0.175,
+              "mean_margin": -0.9417085290990705
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.025,
+              "hit1_full": 0.10625,
+              "hit1_on_executed": 0.10625,
+              "hit10_full": 0.55,
+              "stayed_root_rate": 0.3,
+              "wrong_entity_rate": 0.425,
+              "wrong_role_rate": 0.16875,
+              "mean_margin": -0.9099183082893738
+            }
+          },
+          "margin_conditioned_dev": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.148,
+              "hit1_full": 0.914,
+              "hit1_on_executed": 0.914,
+              "hit10_full": 1.0,
+              "stayed_root_rate": 0.05,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.036,
+              "mean_margin": -0.11375160378162169
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.4125,
+              "stayed_root_rate": 0.9625,
+              "wrong_entity_rate": 0.0125,
+              "wrong_role_rate": 0.025,
+              "mean_margin": -0.936590045336351
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.4875,
+              "stayed_root_rate": 0.85,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.15,
+              "mean_margin": -0.9036277417367554
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.055,
+              "hit1_full": 0.9,
+              "hit1_on_executed": 0.9,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.07,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.03,
+              "mean_margin": -0.25561101159790256
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.425,
+              "stayed_root_rate": 0.8625,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.1375,
+              "mean_margin": -0.995859331953709
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.1,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -1.8872055382816277
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.925,
+              "stayed_root_rate": 1.0,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -0.9947464388764231
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.81875,
+              "stayed_root_rate": 0.98125,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.01875,
+              "mean_margin": -1.0357166623684717
+            }
+          },
+          "adaptive_with_abstain_fallback": {
+            "train_dev": {
+              "n": 500,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.1,
+              "hit1_full": 0.9,
+              "hit1_on_executed": 0.9,
+              "hit10_full": 0.998,
+              "stayed_root_rate": 0.036,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.064,
+              "mean_margin": -0.20108805533432134
+            },
+            "eval_entity": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.05,
+              "hit1_full": 0.125,
+              "hit1_on_executed": 0.125,
+              "hit10_full": 0.3875,
+              "stayed_root_rate": 0.225,
+              "wrong_entity_rate": 0.35,
+              "wrong_role_rate": 0.3,
+              "mean_margin": -1.0725060681503007
+            },
+            "eval_campaign": {
+              "n": 80,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0125,
+              "hit1_full": 0.1125,
+              "hit1_on_executed": 0.1125,
+              "hit10_full": 0.275,
+              "stayed_root_rate": 0.075,
+              "wrong_entity_rate": 0.6875,
+              "wrong_role_rate": 0.125,
+              "mean_margin": -1.3464116512248976
+            },
+            "eval_template": {
+              "n": 200,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.045,
+              "hit1_full": 0.91,
+              "hit1_on_executed": 0.91,
+              "hit10_full": 0.995,
+              "stayed_root_rate": 0.035,
+              "wrong_entity_rate": 0.0,
+              "wrong_role_rate": 0.055,
+              "mean_margin": -0.3912010643457077
+            },
+            "eval_joint": {
+              "n": 160,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0125,
+              "hit1_full": 0.1125,
+              "hit1_on_executed": 0.1125,
+              "hit10_full": 0.4,
+              "stayed_root_rate": 0.175,
+              "wrong_entity_rate": 0.49375,
+              "wrong_role_rate": 0.21875,
+              "mean_margin": -1.2226595077634772
+            },
+            "eval_natural": {
+              "n": 20,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.0,
+              "hit1_full": 0.0,
+              "hit1_on_executed": 0.0,
+              "hit10_full": 0.0,
+              "stayed_root_rate": 0.45,
+              "wrong_entity_rate": 0.55,
+              "wrong_role_rate": 0.0,
+              "mean_margin": -2.2156575695781364
+            },
+            "eval_final_reserved": {
+              "n": 40,
+              "abstain_count": 0,
+              "abstain_rate": 0.0,
+              "hit1_exact_item": 0.05,
+              "hit1_full": 0.15,
+              "hit1_on_executed": 0.15,
+              "hit10_full": 0.475,
+              "stayed_root_rate": 0.175,
+              "wrong_entity_rate": 0.5,
+              "wrong_role_rate": 0.175,
+              "mean_margin": -0.9417085290990705
+            },
+            "fresh_holdout": {
+              "n": 160,
+              "abstain_count": 5,
+              "abstain_rate": 0.03125,
+              "hit1_exact_item": 0.025,
+              "hit1_full": 0.10625,
+              "hit1_on_executed": 0.10967741935483871,
+              "hit10_full": 0.525,
+              "stayed_root_rate": 0.31875,
+              "wrong_entity_rate": 0.40625,
+              "wrong_role_rate": 0.16875,
+              "mean_margin": -0.9189325193327211
+            }
+          }
+        },
+        "raw_fixed_dev": {
+          "train_dev": {
+            "n": 500,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.156,
+            "hit1_full": 0.91,
+            "hit1_on_executed": 0.91,
+            "hit10_full": 1.0,
+            "stayed_root_rate": 0.058,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.032,
+            "mean_margin": -0.024317061330939745
+          },
+          "eval_entity": {
+            "n": 80,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.3875,
+            "stayed_root_rate": 1.0,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.0,
+            "mean_margin": -0.2152200137372029
+          },
+          "eval_campaign": {
+            "n": 80,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.4625,
+            "stayed_root_rate": 0.875,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.125,
+            "mean_margin": -0.20667570264044252
+          },
+          "eval_template": {
+            "n": 200,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.05,
+            "hit1_full": 0.895,
+            "hit1_on_executed": 0.895,
+            "hit10_full": 0.995,
+            "stayed_root_rate": 0.075,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.03,
+            "mean_margin": -0.05316539035100117
+          },
+          "eval_joint": {
+            "n": 160,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.425,
+            "stayed_root_rate": 0.8625,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.1375,
+            "mean_margin": -0.22709234949049542
+          },
+          "eval_natural": {
+            "n": 20,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.1,
+            "stayed_root_rate": 1.0,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.0,
+            "mean_margin": -0.4268982685946005
+          },
+          "eval_final_reserved": {
+            "n": 40,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.95,
+            "stayed_root_rate": 1.0,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.0,
+            "mean_margin": -0.23130577406619465
+          },
+          "fresh_holdout": {
+            "n": 160,
+            "abstain_count": 0,
+            "abstain_rate": 0.0,
+            "hit1_exact_item": 0.0,
+            "hit1_full": 0.0,
+            "hit1_on_executed": 0.0,
+            "hit10_full": 0.8,
+            "stayed_root_rate": 0.9875,
+            "wrong_entity_rate": 0.0,
+            "wrong_role_rate": 0.0125,
+            "mean_margin": -0.23913164774829418
+          }
+        }
+      }
+    }
+  }
+}

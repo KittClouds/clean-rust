@@ -1,0 +1,92 @@
+{
+ "base": 9400,
+ "seed": 9547,
+ "names_drawn": [
+  2,
+  6,
+  1,
+  9
+ ],
+ "lockstep_first_divergence": {
+  "step": 2,
+  "task": "(v3 & (v2 & (!v2 & (v1 & v3))))",
+  "task_renamed": "(v9 & (v1 & (!v1 & (v6 & v9))))",
+  "gaps_V4": 2,
+  "gaps_renamed": 2,
+  "gap_steps_before": [
+   1,
+   1
+  ],
+  "laws_V4": 43,
+  "laws_renamed": 43,
+  "gap_records_at_step": {
+   "V4": [
+    {
+     "residual": "(d&(c&(!c&(b&d))))",
+     "improved": "(b&(c&(d&!c)))"
+    }
+   ],
+   "renamed": [
+    {
+     "residual": "(j&(b&(!b&(g&j))))",
+     "improved": "(b&(g&(j&!b)))"
+    }
+   ]
+  },
+  "only_V4": [
+   "((2, (0, 3), (2, (0, 0), (2, (0, 1), (2, (0, 2), (0, 3))))), (2, (0, 2), (2, (0, 0), (2, (0, 1), (0, 3)))))"
+  ],
+  "only_renamed": [
+   "((2, (0, 3), (2, (0, 0), (2, (0, 1), (2, (0, 2), (0, 3))))), (2, (0, 0), (2, (0, 2), (2, (0, 1), (0, 3)))))"
+  ]
+ },
+ "mismatches": [
+  {
+   "index": 302,
+   "family": "resistant",
+   "target": "(v0 | ((v1 & v3) | (!v2 & (v0 | v3))))",
+   "target_renamed": "(v2 | ((v6 & v9) | (!v1 & (v2 | v9))))",
+   "sizes_V4": {
+    "exp": 10,
+    "census": 12
+   },
+   "sizes_renamed": {
+    "exp": 8,
+    "census": 12
+   },
+   "traces": {
+    "V4:exp": [
+     {
+      "at": "(v0 | ((v1 & v3) | (!v2 & (v0 | v3))))",
+      "size_before": 12,
+      "size_after": 10,
+      "out": "((v1 & v3) | (v0 | (v3 & !v2)))",
+      "law": "(v0 | (v1 | (v2 & (v0 | v3)))) -> (v1 | (v0 | (v2 & v3)))",
+      "law_index": 67
+     }
+    ],
+    "V4:census": [],
+    "V12-renamed:exp": [
+     {
+      "at": "(v2 | ((v6 & v9) | (!v1 & (v2 | v9))))",
+      "size_before": 12,
+      "size_after": 10,
+      "out": "(v2 | ((v6 & v9) | (v9 & !v1)))",
+      "law": "(v0 | (v1 | (v2 & (v0 | v3)))) -> (v0 | (v1 | (v2 & v3)))",
+      "law_index": 67
+     },
+     {
+      "at": "((v6 & v9) | (v9 & !v1))",
+      "size_before": 8,
+      "size_after": 6,
+      "out": "(v9 & (v6 | !v1))",
+      "law": "((v0 & v1) | (v0 & v2)) -> (v0 & (v1 | v2))",
+      "law_index": 27
+     }
+    ],
+    "V12-renamed:census": []
+   }
+  }
+ ],
+ "targets": 310
+}

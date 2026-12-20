@@ -1,0 +1,80 @@
+{
+  "schema": "CHIASMA-BCI02-PHASE-F-H10-PRE-REPAIR-RECOVERED-V07",
+  "campaign": "abyss-chiasma-bci-02-receipt-calculus-v01",
+  "warning_overwrite_incident": "The original V06 pre-repair failed run (`runs/phase-f-h10-audit`, 09:35:43Z) wrote `enclosure_mismatches: 7085` to `native/results/PHASE-F-H10-AUDIT-V06.json`. After repairing `autonomous_select_baseline` to enforce min B, `runs/phase-f-h10-audit-20261215T093631Z` overwrote `PHASE-F-H10-AUDIT-V06.json` in place with `enclosure_mismatches: 0`. This archive preserves the verbatim pre-repair JSON captured from `transcript.jsonl` step_index=738 (09:35:52Z) alongside its unchanged Job-Object journal without altering `PHASE-F-H10-AUDIT-V06.json`.",
+  "source_run_dir": "native/runs/phase-f-h10-audit",
+  "source_journal_sha256": "c9753b7a248913bf870889514788d8f14ea0c0961bcfc9e3eb3dc4544100217a",
+  "source_stdout_log": "Phase F RC-H10 Autonomous Audit ok in 341.2883ms",
+  "transcript_step_index": 738,
+  "recovered_raw_json_sha256": "30382a899a63d01731f4353df065ea261d05e0a7d279e3d0e908da5b2a4197d6",
+  "recovered_payload": {
+    "enclosure_mismatches": 7085,
+    "multi_candidate_decisions": 6976,
+    "overflow_or_revoked_fallbacks": 256,
+    "sample_inspected_traces": [
+      {
+        "applicable_candidates": 3,
+        "model": 0,
+        "outcome": "AUTONOMOUS_TIGHTEST_SWITCH",
+        "preferred_gen": 4,
+        "selected_bound_units298": "0",
+        "selected_gen": 16,
+        "selected_idx": 3,
+        "step": 16
+      },
+      {
+        "applicable_candidates": 3,
+        "model": 0,
+        "outcome": "AUTONOMOUS_TIGHTEST_SWITCH",
+        "preferred_gen": 4,
+        "selected_bound_units298": "0",
+        "selected_gen": 16,
+        "selected_idx": 3,
+        "step": 17
+      },
+      {
+        "applicable_candidates": 3,
+        "model": 0,
+        "outcome": "AUTONOMOUS_TIGHTEST_SWITCH",
+        "preferred_gen": 4,
+        "selected_bound_units298": "509258994083621521567111422102344540262867098416484062659035112338595324940834176545849344",
+        "selected_gen": 12,
+        "selected_idx": 2,
+        "step": 18
+      },
+      {
+        "applicable_candidates": 3,
+        "model": 0,
+        "outcome": "AUTONOMOUS_TIGHTEST_SWITCH",
+        "preferred_gen": 4,
+        "selected_bound_units298": "1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688",
+        "selected_gen": 8,
+        "selected_idx": 1,
+        "step": 19
+      },
+      {
+        "applicable_candidates": 0,
+        "model": 0,
+        "outcome": "NEEDS_ACQUISITION_THEN_RESTORED",
+        "reason": "no_applicable_tight_baseline",
+        "step": 24
+      },
+      {
+        "applicable_candidates": 2,
+        "model": 0,
+        "outcome": "AUTONOMOUS_TIGHTEST_SWITCH",
+        "preferred_gen": 20,
+        "selected_bound_units298": "0",
+        "selected_gen": 28,
+        "selected_idx": 3,
+        "step": 28
+      }
+    ],
+    "schema": "CHIASMA-BCI02-RC-H10-AUTONOMOUS-AUDIT-V06",
+    "strict_non_preferred_switches": 3648,
+    "tightness_optimality_verified": 6976,
+    "total_steps": 8192,
+    "zero_oracle_leakage": true
+  },
+  "root_cause": "Pre-repair `autonomous_select_baseline` short-circuited on `preferred_idx` whenever `pref.applicable && r.interval.is_some()`, ignoring strictly smaller exact `bound` values on fresher applicable slots in the 4-slot baseline ring. Re-running `H10_AUDIT` flagged `7,085` bound-suboptimality increments in the multi-candidate optimality loop (`ro.bound < r_chosen.bound`) with `3,648` switches."
+}

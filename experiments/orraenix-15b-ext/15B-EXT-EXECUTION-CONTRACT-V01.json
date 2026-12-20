@@ -1,0 +1,48 @@
+{
+  "schema_version": "15B-EXT-EXECUTION-CONTRACT-v1",
+  "campaign": "ORRAENIX-15B-EXT",
+  "authority": "Owner GO Amendment 01; supplied in-thread 2026-12-16",
+  "mode": "developmental, external Seam 3 grading",
+  "runtime": {
+    "snapshot": "orraenix-agent-frozen-clone-v02",
+    "adapter": "experiments/orraenix-agent-frozen-clone-v02/mcp/foundry_agent_mcp.py",
+    "state_base": "C:/Users/shuga/AppData/Local/ORRAENIX/FDR11-Agent-Frozen-Clone-V02/state/15B-ext",
+    "tool_count": 14,
+    "search_lanes": ["exact", "FST/automata", "lexical positional BM25F", "byte-slice source", "CSR graph"],
+    "semantic_and_jina": "rejected; no semantic or embedding route may be called",
+    "live_workbench_hall_liber_phoenix_calls": 0
+  },
+  "resources": {"cpu_cap_seconds": 360, "combined_amendment_cap_seconds": 486, "peak_rss_cap_bytes": 2147483648, "minimum_free_ram_bytes": 4294967296},
+  "parser": {
+    "system": "Arc-Hybrid transition parser; sparse averaged perceptron; no neural model",
+    "training": "UD English-EWT and English-GUM train partitions only; no benchmark text or labels used for fitting",
+    "validation": "UD dev partitions only; no benchmark-selected thresholds",
+    "test": "Pinned UD test partitions; report UAS/LAS, complete-tree coverage, projective coverage, per-treebank counts",
+    "beam_width": 8,
+    "margin": "Record best-minus-second complete-parse score; no invented threshold",
+    "gate": "BEAM_COVERAGE_INCOMPLETE if no complete parse survives; gated cases return unknown to semantic operators"
+  },
+  "semantic_interfaces": {
+    "robust_action": "A_robust(u,s) is the intersection of labeled dependency actions present in every complete beam parse; empty or incomplete beams abstain.",
+    "morphology": "Finite suffix-rewrite transducer induced from UD train lemma/form pairs; report held-out coverage and exact lemma accuracy; no external lexicon.",
+    "natural_logic": "Four values {up, down, equal, unknown}; exact/morphological identity only is licensed without an independently authorized lexical ontology; unsupported lexical entailments abstain.",
+    "coreference": "Set-valued sieve uses only parser structure, pronoun number agreement, and reflexive locality; multiple compatible antecedents remain unresolved.",
+    "cage_match": {"A1": "strict LIFO punctuated nested clauses", "A2": "strict LIFO zero-relativizer nested clauses", "B": "crossing non-LIFO multi-rate dependencies"}
+  },
+  "evaluation": {
+    "corpora": ["FraCaS", "MED", "WSC273", "SyntaxGym", "Marvin-Linzen"],
+    "train_access": "none; all are held-out evaluation sources",
+    "dependence": "MED's FraCaS-derived subset remains separately tagged; no pooled independence claim",
+    "confidence": "Exact Clopper-Pearson 95% intervals for binary outcomes; include the 3/n upper-bound approximation when zero failures occur.",
+    "reporting": "Per-suite and per-family denominators, coverage, abstentions, false decisions, and exact 3/n values; no single aggregate qualification claim"
+  },
+  "unavailable_input_policy": "Do not fabricate or recreate Luz's 10-seam gauntlet; record it unavailable and do not substitute the three narrative catches.",
+  "authority_boundaries": {
+    "omega_v01_v02_mutation": false,
+    "15B_omega_confirmation_access": false,
+    "clone_v01_v02_mutation": false,
+    "live_system_calls": false,
+    "qualification": "HOLD",
+    "production": "closed"
+  }
+}

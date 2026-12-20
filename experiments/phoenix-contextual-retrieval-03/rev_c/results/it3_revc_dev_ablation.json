@@ -1,0 +1,1830 @@
+{
+  "schema": "phoenix.contextual_retrieval_03.revc_dev_ablation/v1",
+  "candidate_id": "It3_RevC_FastLazy_StrictRevC_T4IdfCov085",
+  "primary_trigger_formula": "l0_len < 10 || top1_idf_cov < 0.85",
+  "primary_trigger_property": "Invariant to positive multiplicative BM25F score rescaling (s -> c*s); NOT claimed corpus-independent",
+  "total_beir_dev_queries": 10363,
+  "all_10363_revc_fast_vs_naive_parity_ok": true,
+  "beir_dev_parity_and_stage3": [
+    {
+      "corpus": "arguana",
+      "queries": 831,
+      "revc_fast_vs_naive_eager_mismatches": 0,
+      "revc_fast_vs_naive_lazy100_mismatches": 0,
+      "revc_fast_vs_naive_lazy10_mismatches": 0,
+      "revc_stage3_naive_lat": {
+        "count": 831,
+        "median_us": 3631.4,
+        "p95_us": 5154.7,
+        "p99_us": 6322.6,
+        "mean_us": 3603.3921780986766
+      },
+      "revc_stage3_lazy100_lat": {
+        "count": 831,
+        "median_us": 20.2,
+        "p95_us": 37.4,
+        "p99_us": 67.19999999999999,
+        "mean_us": 23.481829121540294
+      },
+      "revc_speedup_median": 179.77227722772278,
+      "revc_speedup_p99": 94.08630952380955,
+      "intentional_revb_vs_revc_profile_diffs": 0,
+      "intentional_revb_vs_revc_merged_diffs": 0
+    },
+    {
+      "corpus": "quora",
+      "queries": 8884,
+      "revc_fast_vs_naive_eager_mismatches": 0,
+      "revc_fast_vs_naive_lazy100_mismatches": 0,
+      "revc_fast_vs_naive_lazy10_mismatches": 0,
+      "revc_stage3_naive_lat": {
+        "count": 8884,
+        "median_us": 304.40000000000003,
+        "p95_us": 546.4000000000001,
+        "p99_us": 703.4,
+        "mean_us": 307.94035344439374
+      },
+      "revc_stage3_lazy100_lat": {
+        "count": 8884,
+        "median_us": 11.7,
+        "p95_us": 20.9,
+        "p99_us": 35.800000000000004,
+        "mean_us": 14.152633948671758
+      },
+      "revc_speedup_median": 26.01709401709402,
+      "revc_speedup_p99": 19.64804469273743,
+      "intentional_revb_vs_revc_profile_diffs": 0,
+      "intentional_revb_vs_revc_merged_diffs": 0
+    },
+    {
+      "corpus": "trec-covid",
+      "queries": 30,
+      "revc_fast_vs_naive_eager_mismatches": 0,
+      "revc_fast_vs_naive_lazy100_mismatches": 0,
+      "revc_fast_vs_naive_lazy10_mismatches": 0,
+      "revc_stage3_naive_lat": {
+        "count": 30,
+        "median_us": 6019.6,
+        "p95_us": 9923.599999999999,
+        "p99_us": 12657.2,
+        "mean_us": 6279.826666666667
+      },
+      "revc_stage3_lazy100_lat": {
+        "count": 30,
+        "median_us": 23.5,
+        "p95_us": 37.9,
+        "p99_us": 89.4,
+        "mean_us": 25.939999999999994
+      },
+      "revc_speedup_median": 256.15319148936175,
+      "revc_speedup_p99": 141.579418344519,
+      "intentional_revb_vs_revc_profile_diffs": 0,
+      "intentional_revb_vs_revc_merged_diffs": 0
+    },
+    {
+      "corpus": "scidocs",
+      "queries": 618,
+      "revc_fast_vs_naive_eager_mismatches": 0,
+      "revc_fast_vs_naive_lazy100_mismatches": 0,
+      "revc_fast_vs_naive_lazy10_mismatches": 0,
+      "revc_stage3_naive_lat": {
+        "count": 618,
+        "median_us": 5339.1,
+        "p95_us": 9070.9,
+        "p99_us": 17228.6,
+        "mean_us": 5372.993365695795
+      },
+      "revc_stage3_lazy100_lat": {
+        "count": 618,
+        "median_us": 19.3,
+        "p95_us": 28.2,
+        "p99_us": 59.3,
+        "mean_us": 20.70388349514565
+      },
+      "revc_speedup_median": 276.6373056994819,
+      "revc_speedup_p99": 290.5328836424958,
+      "intentional_revb_vs_revc_profile_diffs": 0,
+      "intentional_revb_vs_revc_merged_diffs": 0
+    }
+  ],
+  "beir_dev_intentional_revb_vs_revc_diffs": [],
+  "beir_dev_2x2_ablation_arms": [
+    {
+      "arm_name": "L0_literal",
+      "trigger_label": "None",
+      "guard_label": "Incumbent_QPS_V2.01",
+      "pooled_micro": {
+        "slice_name": "pooled_micro_all_4_corpora",
+        "queries": 10363,
+        "queries_triggered": 0,
+        "trigger_rate": 0.0,
+        "hit_at_10": 0.7548007333783653,
+        "recall_at_10": 0.6848914410443674,
+        "recall_at_32": 0.7694888383827371,
+        "recall_at_100": 0.8304911243068792,
+        "mrr_at_10": 0.5737536933136638,
+        "rel_hits_at_10": 9586,
+        "rel_hits_at_100": 13489,
+        "recovered_rel_at_10": 0,
+        "displaced_l0_at_10": 0,
+        "net_gain_at_10": 0,
+        "recovered_rel_at_100": 0,
+        "displaced_l0_at_100": 0,
+        "net_gain_at_100": 0,
+        "qnp_pulls_at_10": 0,
+        "qnp_pulls_at_100": 0,
+        "amortized_total_lat": {
+          "count": 10363,
+          "median_us": 15015.199999999999,
+          "p95_us": 29494.4,
+          "p99_us": 36484.5,
+          "mean_us": 15359.48522628586
+        }
+      },
+      "non_quora_combined": {
+        "slice_name": "non_quora_combined_arguana_treccovid_scidocs",
+        "queries": 1479,
+        "queries_triggered": 0,
+        "trigger_rate": 0.0,
+        "hit_at_10": 0.5138607167004733,
+        "recall_at_10": 0.363220120932646,
+        "recall_at_32": 0.5020157427485723,
+        "recall_at_100": 0.6031373085981062,
+        "mrr_at_10": 0.21540213786664067,
+        "rel_hits_at_10": 1051,
+        "rel_hits_at_100": 2794,
+        "recovered_rel_at_10": 0,
+        "displaced_l0_at_10": 0,
+        "net_gain_at_10": 0,
+        "recovered_rel_at_100": 0,
+        "displaced_l0_at_100": 0,
+        "net_gain_at_100": 0,
+        "qnp_pulls_at_10": 0,
+        "qnp_pulls_at_100": 0,
+        "amortized_total_lat": {
+          "count": 1479,
+          "median_us": 5277.2,
+          "p95_us": 8022.599999999999,
+          "p99_us": 15812.699999999999,
+          "mean_us": 4622.89905341447
+        }
+      },
+      "macro_hit_at_10": 0.6971683434423509,
+      "macro_recall_at_100": 0.5239048437743123,
+      "macro_mrr_at_10": 0.46514601316841264,
+      "per_corpus": [
+        {
+          "slice_name": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 831,
+            "median_us": 6163.2,
+            "p95_us": 8022.599999999999,
+            "p99_us": 9569.7,
+            "mean_us": 6192.171239470516
+          }
+        },
+        {
+          "slice_name": "quora",
+          "queries": 8884,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.794912201710941,
+          "recall_at_10": 0.7384429811665286,
+          "recall_at_32": 0.8140175088513302,
+          "recall_at_100": 0.8683407746257903,
+          "mrr_at_10": 0.6334117246628485,
+          "rel_hits_at_10": 8535,
+          "rel_hits_at_100": 10695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 8884,
+            "median_us": 16572.7,
+            "p95_us": 30158.399999999998,
+            "p99_us": 37407.6,
+            "mean_us": 17146.902037370575
+          }
+        },
+        {
+          "slice_name": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.012307517535008803,
+          "recall_at_32": 0.03270945083773545,
+          "recall_at_100": 0.07578042499760815,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 181,
+          "rel_hits_at_100": 1144,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 30,
+            "median_us": 15413.1,
+            "p95_us": 29634.600000000002,
+            "p99_us": 36744.5,
+            "mean_us": 16041.846666666668
+          }
+        },
+        {
+          "slice_name": "scidocs",
+          "queries": 618,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.44983818770226536,
+          "recall_at_10": 0.13727076591154294,
+          "recall_at_32": 0.22411003236245983,
+          "recall_at_100": 0.3151564185544766,
+          "mrr_at_10": 0.25103829557713053,
+          "rel_hits_at_10": 418,
+          "rel_hits_at_100": 955,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 618,
+            "median_us": 1768.1000000000001,
+            "p95_us": 3417.5,
+            "p99_us": 7285.7,
+            "mean_us": 1958.4433656957924
+          }
+        }
+      ]
+    },
+    {
+      "arm_name": "T0_Ref_RevB_Raw30.522",
+      "trigger_label": "RawScoreLt(30.522)",
+      "guard_label": "Existing_RevB",
+      "pooled_micro": {
+        "slice_name": "pooled_micro_all_4_corpora",
+        "queries": 10363,
+        "queries_triggered": 5182,
+        "trigger_rate": 0.500048248576667,
+        "hit_at_10": 0.7736176782784908,
+        "recall_at_10": 0.7042848338294566,
+        "recall_at_32": 0.7895424167210887,
+        "recall_at_100": 0.8494505434077594,
+        "mrr_at_10": 0.5758369596350874,
+        "rel_hits_at_10": 9826,
+        "rel_hits_at_100": 13828,
+        "recovered_rel_at_10": 256,
+        "displaced_l0_at_10": 16,
+        "net_gain_at_10": 240,
+        "recovered_rel_at_100": 387,
+        "displaced_l0_at_100": 48,
+        "net_gain_at_100": 339,
+        "qnp_pulls_at_10": 846,
+        "qnp_pulls_at_100": 11331,
+        "amortized_total_lat": {
+          "count": 10363,
+          "median_us": 15880.500000000002,
+          "p95_us": 31372.399999999998,
+          "p99_us": 41405.5,
+          "mean_us": 16378.993727685047
+        }
+      },
+      "non_quora_combined": {
+        "slice_name": "non_quora_combined_arguana_treccovid_scidocs",
+        "queries": 1479,
+        "queries_triggered": 560,
+        "trigger_rate": 0.3786342123056119,
+        "hit_at_10": 0.5145368492224476,
+        "recall_at_10": 0.3633591782162022,
+        "recall_at_32": 0.5021628973848086,
+        "recall_at_100": 0.6048267121819202,
+        "mrr_at_10": 0.21547726370241557,
+        "rel_hits_at_10": 1054,
+        "rel_hits_at_100": 2845,
+        "recovered_rel_at_10": 6,
+        "displaced_l0_at_10": 3,
+        "net_gain_at_10": 3,
+        "recovered_rel_at_100": 89,
+        "displaced_l0_at_100": 38,
+        "net_gain_at_100": 51,
+        "qnp_pulls_at_10": 34,
+        "qnp_pulls_at_100": 759,
+        "amortized_total_lat": {
+          "count": 1479,
+          "median_us": 5335.900000000001,
+          "p95_us": 8111.4,
+          "p99_us": 20713.5,
+          "mean_us": 5139.19567275186
+        }
+      },
+      "macro_hit_at_10": 0.7030321267756114,
+      "macro_recall_at_100": 0.5311562455088588,
+      "macro_mrr_at_10": 0.46579535594609955,
+      "per_corpus": [
+        {
+          "slice_name": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 831,
+            "median_us": 6163.2,
+            "p95_us": 8022.599999999999,
+            "p99_us": 9569.7,
+            "mean_us": 6192.171239470516
+          }
+        },
+        {
+          "slice_name": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8167492120666366,
+          "recall_at_10": 0.7610418176939376,
+          "recall_at_32": 0.8373850899649443,
+          "recall_at_100": 0.8901752897363215,
+          "mrr_at_10": 0.635829304331669,
+          "rel_hits_at_10": 8772,
+          "rel_hits_at_100": 10983,
+          "recovered_rel_at_10": 250,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 237,
+          "recovered_rel_at_100": 298,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 288,
+          "qnp_pulls_at_10": 812,
+          "qnp_pulls_at_100": 10572,
+          "amortized_total_lat": {
+            "count": 8884,
+            "median_us": 17501.9,
+            "p95_us": 32233.800000000003,
+            "p99_us": 42289.500000000015,
+            "mean_us": 18250.18478162988
+          }
+        },
+        {
+          "slice_name": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.03329750773752462,
+          "recall_at_100": 0.07906802167963163,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1183,
+          "recovered_rel_at_10": 4,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 76,
+          "displaced_l0_at_100": 37,
+          "net_gain_at_100": 39,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 149,
+          "amortized_total_lat": {
+            "count": 30,
+            "median_us": 20713.5,
+            "p95_us": 42958.2,
+            "p99_us": 52551.4,
+            "mean_us": 24140.71
+          }
+        },
+        {
+          "slice_name": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.3190399137001076,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 967,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 13,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 12,
+          "qnp_pulls_at_10": 33,
+          "qnp_pulls_at_100": 610,
+          "amortized_total_lat": {
+            "count": 618,
+            "median_us": 2583.7,
+            "p95_us": 4899.8,
+            "p99_us": 10079.3,
+            "mean_us": 2800.8977346278284
+          }
+        }
+      ]
+    },
+    {
+      "arm_name": "A1_T4_ExistingRevB",
+      "trigger_label": "T4_Top1IdfCovLt(0.85)",
+      "guard_label": "Existing_RevB",
+      "pooled_micro": {
+        "slice_name": "pooled_micro_all_4_corpora",
+        "queries": 10363,
+        "queries_triggered": 6145,
+        "trigger_rate": 0.5929750072372865,
+        "hit_at_10": 0.7738106725851588,
+        "recall_at_10": 0.7039551352222322,
+        "recall_at_32": 0.7890012661451227,
+        "recall_at_100": 0.849583604152574,
+        "mrr_at_10": 0.5758584034469394,
+        "rel_hits_at_10": 9819,
+        "rel_hits_at_100": 13811,
+        "recovered_rel_at_10": 245,
+        "displaced_l0_at_10": 12,
+        "net_gain_at_10": 233,
+        "recovered_rel_at_100": 346,
+        "displaced_l0_at_100": 24,
+        "net_gain_at_100": 322,
+        "qnp_pulls_at_10": 686,
+        "qnp_pulls_at_100": 8736,
+        "amortized_total_lat": {
+          "count": 10363,
+          "median_us": 16071.400000000001,
+          "p95_us": 31950.000000000004,
+          "p99_us": 42166.1,
+          "mean_us": 16582.254588439642
+        }
+      },
+      "non_quora_combined": {
+        "slice_name": "non_quora_combined_arguana_treccovid_scidocs",
+        "queries": 1479,
+        "queries_triggered": 565,
+        "trigger_rate": 0.3820148749154834,
+        "hit_at_10": 0.5145368492224476,
+        "recall_at_10": 0.3633591782162022,
+        "recall_at_32": 0.5027011156642084,
+        "recall_at_100": 0.6049345310149608,
+        "mrr_at_10": 0.21547726370241557,
+        "rel_hits_at_10": 1054,
+        "rel_hits_at_100": 2829,
+        "recovered_rel_at_10": 5,
+        "displaced_l0_at_10": 2,
+        "net_gain_at_10": 3,
+        "recovered_rel_at_100": 50,
+        "displaced_l0_at_100": 15,
+        "net_gain_at_100": 35,
+        "qnp_pulls_at_10": 32,
+        "qnp_pulls_at_100": 578,
+        "amortized_total_lat": {
+          "count": 1479,
+          "median_us": 5349.6,
+          "p95_us": 8111.4,
+          "p99_us": 18512.600000000002,
+          "mean_us": 5078.615889114267
+        }
+      },
+      "macro_hit_at_10": 0.7030884077301364,
+      "macro_recall_at_100": 0.5309336678569472,
+      "macro_mrr_at_10": 0.4658016093854913,
+      "per_corpus": [
+        {
+          "slice_name": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 831,
+            "median_us": 6163.2,
+            "p95_us": 8022.599999999999,
+            "p99_us": 9569.7,
+            "mean_us": 6192.171239470516
+          }
+        },
+        {
+          "slice_name": "quora",
+          "queries": 8884,
+          "queries_triggered": 5580,
+          "trigger_rate": 0.6280954524988743,
+          "hit_at_10": 0.8169743358847366,
+          "recall_at_10": 0.7606572311713501,
+          "recall_at_32": 0.8366642470727822,
+          "recall_at_100": 0.8903125527309687,
+          "mrr_at_10": 0.6358543180892359,
+          "rel_hits_at_10": 8765,
+          "rel_hits_at_100": 10982,
+          "recovered_rel_at_10": 240,
+          "displaced_l0_at_10": 10,
+          "net_gain_at_10": 230,
+          "recovered_rel_at_100": 296,
+          "displaced_l0_at_100": 9,
+          "net_gain_at_100": 287,
+          "qnp_pulls_at_10": 654,
+          "qnp_pulls_at_100": 8158,
+          "amortized_total_lat": {
+            "count": 8884,
+            "median_us": 17739.0,
+            "p95_us": 32819.5,
+            "p99_us": 43243.299999999996,
+            "mean_us": 18497.369585772172
+          }
+        },
+        {
+          "slice_name": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 13,
+          "trigger_rate": 0.43333333333333335,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.033165002245259985,
+          "recall_at_100": 0.07771682348186881,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1166,
+          "recovered_rel_at_10": 3,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 36,
+          "displaced_l0_at_100": 14,
+          "net_gain_at_100": 22,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 89,
+          "amortized_total_lat": {
+            "count": 30,
+            "median_us": 18512.600000000002,
+            "p95_us": 42958.2,
+            "p99_us": 52551.4,
+            "mean_us": 21225.026666666665
+          }
+        },
+        {
+          "slice_name": "scidocs",
+          "queries": 618,
+          "queries_triggered": 552,
+          "trigger_rate": 0.8932038834951457,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.22572815533980614,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 31,
+          "qnp_pulls_at_100": 489,
+          "amortized_total_lat": {
+            "count": 618,
+            "median_us": 2589.8999999999996,
+            "p95_us": 5116.700000000001,
+            "p99_us": 9128.1,
+            "mean_us": 2797.455987055014
+          }
+        }
+      ]
+    },
+    {
+      "arm_name": "A2_T4_RepairedRevC_PRIMARY",
+      "trigger_label": "T4_Top1IdfCovLt(0.85)",
+      "guard_label": "Repaired_RevC",
+      "pooled_micro": {
+        "slice_name": "pooled_micro_all_4_corpora",
+        "queries": 10363,
+        "queries_triggered": 6145,
+        "trigger_rate": 0.5929750072372865,
+        "hit_at_10": 0.7738106725851588,
+        "recall_at_10": 0.7039551352222322,
+        "recall_at_32": 0.7890012661451227,
+        "recall_at_100": 0.849583604152574,
+        "mrr_at_10": 0.5758584034469394,
+        "rel_hits_at_10": 9819,
+        "rel_hits_at_100": 13811,
+        "recovered_rel_at_10": 245,
+        "displaced_l0_at_10": 12,
+        "net_gain_at_10": 233,
+        "recovered_rel_at_100": 346,
+        "displaced_l0_at_100": 24,
+        "net_gain_at_100": 322,
+        "qnp_pulls_at_10": 686,
+        "qnp_pulls_at_100": 8736,
+        "amortized_total_lat": {
+          "count": 10363,
+          "median_us": 16062.4,
+          "p95_us": 31930.900000000005,
+          "p99_us": 42149.99999999999,
+          "mean_us": 16570.84806523205
+        }
+      },
+      "non_quora_combined": {
+        "slice_name": "non_quora_combined_arguana_treccovid_scidocs",
+        "queries": 1479,
+        "queries_triggered": 565,
+        "trigger_rate": 0.3820148749154834,
+        "hit_at_10": 0.5145368492224476,
+        "recall_at_10": 0.3633591782162022,
+        "recall_at_32": 0.5027011156642084,
+        "recall_at_100": 0.6049345310149608,
+        "mrr_at_10": 0.21547726370241557,
+        "rel_hits_at_10": 1054,
+        "rel_hits_at_100": 2829,
+        "recovered_rel_at_10": 5,
+        "displaced_l0_at_10": 2,
+        "net_gain_at_10": 3,
+        "recovered_rel_at_100": 50,
+        "displaced_l0_at_100": 15,
+        "net_gain_at_100": 35,
+        "qnp_pulls_at_10": 32,
+        "qnp_pulls_at_100": 578,
+        "amortized_total_lat": {
+          "count": 1479,
+          "median_us": 5354.900000000001,
+          "p95_us": 8111.500000000001,
+          "p99_us": 18481.3,
+          "mean_us": 5082.473225152134
+        }
+      },
+      "macro_hit_at_10": 0.7030884077301364,
+      "macro_recall_at_100": 0.5309336678569472,
+      "macro_mrr_at_10": 0.4658016093854913,
+      "per_corpus": [
+        {
+          "slice_name": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 831,
+            "median_us": 6163.2,
+            "p95_us": 8022.599999999999,
+            "p99_us": 9569.7,
+            "mean_us": 6192.171239470516
+          }
+        },
+        {
+          "slice_name": "quora",
+          "queries": 8884,
+          "queries_triggered": 5580,
+          "trigger_rate": 0.6280954524988743,
+          "hit_at_10": 0.8169743358847366,
+          "recall_at_10": 0.7606572311713501,
+          "recall_at_32": 0.8366642470727822,
+          "recall_at_100": 0.8903125527309687,
+          "mrr_at_10": 0.6358543180892359,
+          "rel_hits_at_10": 8765,
+          "rel_hits_at_100": 10982,
+          "recovered_rel_at_10": 240,
+          "displaced_l0_at_10": 10,
+          "net_gain_at_10": 230,
+          "recovered_rel_at_100": 296,
+          "displaced_l0_at_100": 9,
+          "net_gain_at_100": 287,
+          "qnp_pulls_at_10": 654,
+          "qnp_pulls_at_100": 8158,
+          "amortized_total_lat": {
+            "count": 8884,
+            "median_us": 17721.600000000002,
+            "p95_us": 32818.3,
+            "p99_us": 43182.799999999996,
+            "mean_us": 18483.421949572235
+          }
+        },
+        {
+          "slice_name": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 13,
+          "trigger_rate": 0.43333333333333335,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.033165002245259985,
+          "recall_at_100": 0.07771682348186881,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1166,
+          "recovered_rel_at_10": 3,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 36,
+          "displaced_l0_at_100": 14,
+          "net_gain_at_100": 22,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 89,
+          "amortized_total_lat": {
+            "count": 30,
+            "median_us": 18481.3,
+            "p95_us": 42927.799999999996,
+            "p99_us": 56069.0,
+            "mean_us": 21339.716666666667
+          }
+        },
+        {
+          "slice_name": "scidocs",
+          "queries": 618,
+          "queries_triggered": 552,
+          "trigger_rate": 0.8932038834951457,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.22572815533980614,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 31,
+          "qnp_pulls_at_100": 489,
+          "amortized_total_lat": {
+            "count": 618,
+            "median_us": 2581.5,
+            "p95_us": 5184.599999999999,
+            "p99_us": 10102.4,
+            "mean_us": 2801.119902912622
+          }
+        }
+      ]
+    },
+    {
+      "arm_name": "A3_T8_ExistingRevB_FROZEN_T8",
+      "trigger_label": "T8_IdfCovLt(0.85)_Or_RatioLt(1.45)",
+      "guard_label": "Existing_RevB",
+      "pooled_micro": {
+        "slice_name": "pooled_micro_all_4_corpora",
+        "queries": 10363,
+        "queries_triggered": 6385,
+        "trigger_rate": 0.616134324037441,
+        "hit_at_10": 0.7740036668918266,
+        "recall_at_10": 0.7041963781055671,
+        "recall_at_32": 0.7898035626671017,
+        "recall_at_100": 0.8506023788870527,
+        "mrr_at_10": 0.575880919449384,
+        "rel_hits_at_10": 9822,
+        "rel_hits_at_100": 13850,
+        "recovered_rel_at_10": 250,
+        "displaced_l0_at_10": 14,
+        "net_gain_at_10": 236,
+        "recovered_rel_at_100": 428,
+        "displaced_l0_at_100": 67,
+        "net_gain_at_100": 361,
+        "qnp_pulls_at_10": 701,
+        "qnp_pulls_at_100": 9627,
+        "amortized_total_lat": {
+          "count": 10363,
+          "median_us": 16125.600000000002,
+          "p95_us": 32088.100000000002,
+          "p99_us": 42289.500000000015,
+          "mean_us": 16642.200173694884
+        }
+      },
+      "non_quora_combined": {
+        "slice_name": "non_quora_combined_arguana_treccovid_scidocs",
+        "queries": 1479,
+        "queries_triggered": 585,
+        "trigger_rate": 0.39553752535496955,
+        "hit_at_10": 0.5145368492224476,
+        "recall_at_10": 0.3633591782162022,
+        "recall_at_32": 0.5027050815356999,
+        "recall_at_100": 0.6049678165052045,
+        "mrr_at_10": 0.21547726370241557,
+        "rel_hits_at_10": 1054,
+        "rel_hits_at_100": 2850,
+        "recovered_rel_at_10": 6,
+        "displaced_l0_at_10": 3,
+        "net_gain_at_10": 3,
+        "recovered_rel_at_100": 114,
+        "displaced_l0_at_100": 58,
+        "net_gain_at_100": 56,
+        "qnp_pulls_at_10": 32,
+        "qnp_pulls_at_100": 624,
+        "amortized_total_lat": {
+          "count": 1479,
+          "median_us": 5349.6,
+          "p95_us": 8111.4,
+          "p99_us": 25474.100000000002,
+          "mean_us": 5199.758823529413
+        }
+      },
+      "macro_hit_at_10": 0.7031446886846614,
+      "macro_recall_at_100": 0.531639621039434,
+      "macro_mrr_at_10": 0.4658081754968525,
+      "per_corpus": [
+        {
+          "slice_name": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 831,
+            "median_us": 6163.2,
+            "p95_us": 8022.599999999999,
+            "p99_us": 9569.7,
+            "mean_us": 6192.171239470516
+          }
+        },
+        {
+          "slice_name": "quora",
+          "queries": 8884,
+          "queries_triggered": 5800,
+          "trigger_rate": 0.6528590724898694,
+          "hit_at_10": 0.8171994597028366,
+          "recall_at_10": 0.760938635943975,
+          "recall_at_32": 0.8375994489338058,
+          "recall_at_100": 0.8914953907919021,
+          "mrr_at_10": 0.6358805825346807,
+          "rel_hits_at_10": 8768,
+          "rel_hits_at_100": 11000,
+          "recovered_rel_at_10": 244,
+          "displaced_l0_at_10": 11,
+          "net_gain_at_10": 233,
+          "recovered_rel_at_100": 314,
+          "displaced_l0_at_100": 9,
+          "net_gain_at_100": 305,
+          "qnp_pulls_at_10": 669,
+          "qnp_pulls_at_100": 9003,
+          "amortized_total_lat": {
+            "count": 8884,
+            "median_us": 17773.7,
+            "p95_us": 32871.299999999996,
+            "p99_us": 43254.200000000004,
+            "mean_us": 18547.127093651514
+          }
+        },
+        {
+          "slice_name": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 27,
+          "trigger_rate": 0.9,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.03336051970979935,
+          "recall_at_100": 0.07935779815088259,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1187,
+          "recovered_rel_at_10": 4,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 100,
+          "displaced_l0_at_100": 57,
+          "net_gain_at_100": 43,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 135,
+          "amortized_total_lat": {
+            "count": 30,
+            "median_us": 26275.4,
+            "p95_us": 42958.2,
+            "p99_us": 52551.4,
+            "mean_us": 26980.32333333333
+          }
+        },
+        {
+          "slice_name": "scidocs",
+          "queries": 618,
+          "queries_triggered": 558,
+          "trigger_rate": 0.9029126213592233,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.22572815533980614,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 31,
+          "qnp_pulls_at_100": 489,
+          "amortized_total_lat": {
+            "count": 618,
+            "median_us": 2609.3,
+            "p95_us": 5116.700000000001,
+            "p99_us": 9128.1,
+            "mean_us": 2807.9923948220044
+          }
+        }
+      ]
+    },
+    {
+      "arm_name": "A4_T8_RepairedRevC",
+      "trigger_label": "T8_IdfCovLt(0.85)_Or_RatioLt(1.45)",
+      "guard_label": "Repaired_RevC",
+      "pooled_micro": {
+        "slice_name": "pooled_micro_all_4_corpora",
+        "queries": 10363,
+        "queries_triggered": 6385,
+        "trigger_rate": 0.616134324037441,
+        "hit_at_10": 0.7740036668918266,
+        "recall_at_10": 0.7041963781055671,
+        "recall_at_32": 0.7898035626671017,
+        "recall_at_100": 0.8506023788870527,
+        "mrr_at_10": 0.575880919449384,
+        "rel_hits_at_10": 9822,
+        "rel_hits_at_100": 13850,
+        "recovered_rel_at_10": 250,
+        "displaced_l0_at_10": 14,
+        "net_gain_at_10": 236,
+        "recovered_rel_at_100": 428,
+        "displaced_l0_at_100": 67,
+        "net_gain_at_100": 361,
+        "qnp_pulls_at_10": 701,
+        "qnp_pulls_at_100": 9627,
+        "amortized_total_lat": {
+          "count": 10363,
+          "median_us": 16115.3,
+          "p95_us": 32067.399999999998,
+          "p99_us": 42354.00000000001,
+          "mean_us": 16630.49503039658
+        }
+      },
+      "non_quora_combined": {
+        "slice_name": "non_quora_combined_arguana_treccovid_scidocs",
+        "queries": 1479,
+        "queries_triggered": 585,
+        "trigger_rate": 0.39553752535496955,
+        "hit_at_10": 0.5145368492224476,
+        "recall_at_10": 0.3633591782162022,
+        "recall_at_32": 0.5027050815356999,
+        "recall_at_100": 0.6049678165052045,
+        "mrr_at_10": 0.21547726370241557,
+        "rel_hits_at_10": 1054,
+        "rel_hits_at_100": 2850,
+        "recovered_rel_at_10": 6,
+        "displaced_l0_at_10": 3,
+        "net_gain_at_10": 3,
+        "recovered_rel_at_100": 114,
+        "displaced_l0_at_100": 58,
+        "net_gain_at_100": 56,
+        "qnp_pulls_at_10": 32,
+        "qnp_pulls_at_100": 624,
+        "amortized_total_lat": {
+          "count": 1479,
+          "median_us": 5354.900000000001,
+          "p95_us": 8111.500000000001,
+          "p99_us": 25438.499999999996,
+          "mean_us": 5204.724746450307
+        }
+      },
+      "macro_hit_at_10": 0.7031446886846614,
+      "macro_recall_at_100": 0.531639621039434,
+      "macro_mrr_at_10": 0.4658081754968525,
+      "per_corpus": [
+        {
+          "slice_name": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0,
+          "amortized_total_lat": {
+            "count": 831,
+            "median_us": 6163.2,
+            "p95_us": 8022.599999999999,
+            "p99_us": 9569.7,
+            "mean_us": 6192.171239470516
+          }
+        },
+        {
+          "slice_name": "quora",
+          "queries": 8884,
+          "queries_triggered": 5800,
+          "trigger_rate": 0.6528590724898694,
+          "hit_at_10": 0.8171994597028366,
+          "recall_at_10": 0.760938635943975,
+          "recall_at_32": 0.8375994489338058,
+          "recall_at_100": 0.8914953907919021,
+          "mrr_at_10": 0.6358805825346807,
+          "rel_hits_at_10": 8768,
+          "rel_hits_at_100": 11000,
+          "recovered_rel_at_10": 244,
+          "displaced_l0_at_10": 11,
+          "net_gain_at_10": 233,
+          "recovered_rel_at_100": 314,
+          "displaced_l0_at_100": 9,
+          "net_gain_at_100": 305,
+          "qnp_pulls_at_10": 669,
+          "qnp_pulls_at_100": 9003,
+          "amortized_total_lat": {
+            "count": 8884,
+            "median_us": 17767.2,
+            "p95_us": 32848.2,
+            "p99_us": 43243.299999999996,
+            "mean_us": 18532.64656686174
+          }
+        },
+        {
+          "slice_name": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 27,
+          "trigger_rate": 0.9,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.03336051970979935,
+          "recall_at_100": 0.07935779815088259,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1187,
+          "recovered_rel_at_10": 4,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 100,
+          "displaced_l0_at_100": 57,
+          "net_gain_at_100": 43,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 135,
+          "amortized_total_lat": {
+            "count": 30,
+            "median_us": 26312.8,
+            "p95_us": 42927.799999999996,
+            "p99_us": 56069.0,
+            "mean_us": 27099.17
+          }
+        },
+        {
+          "slice_name": "scidocs",
+          "queries": 618,
+          "queries_triggered": 558,
+          "trigger_rate": 0.9029126213592233,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.22572815533980614,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 31,
+          "qnp_pulls_at_100": 489,
+          "amortized_total_lat": {
+            "count": 618,
+            "median_us": 2603.8,
+            "p95_us": 5231.7,
+            "p99_us": 10102.4,
+            "mean_us": 2814.107605177994
+          }
+        }
+      ]
+    }
+  ],
+  "revc_20case_repair_suite_pass_count": 20,
+  "revc_20case_repair_suite_parity_mismatches": 0,
+  "revc_20case_repair_suite_old_revb_failures": 12,
+  "revc_20case_repair_suite_details": [
+    {
+      "id": "revc_neg_01",
+      "group": "negative_collision",
+      "query": "Does background compaction supersede checkpoint-seal-v3?",
+      "target_doc": "Module checkpoint-init-v3 verified seal integrity during compaction.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "checkpoint",
+          "seal",
+          "v3"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_02",
+      "group": "negative_collision",
+      "query": "Does background compaction supersede checkpoint-seal-v3?",
+      "target_doc": "Background compaction runs on other-module-v3 without checkpointing.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "checkpoint",
+          "seal",
+          "v3"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_03",
+      "group": "negative_collision",
+      "query": "Inspect shard-worker-01 replay latency.",
+      "target_doc": "Node shard-backup-01 restarted worker threads during replay latency check.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "shard",
+          "worker",
+          "01"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_04",
+      "group": "negative_collision",
+      "query": "Audit release-bundle-v2 manifest signature.",
+      "target_doc": "Release script verified bundle metadata on archive-v2 manifest.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "release",
+          "bundle",
+          "v2"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_05",
+      "group": "negative_collision",
+      "query": "Check policy-v2-gate admission rules.",
+      "target_doc": "Policy router applied v2 admission gate rules across shards.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "policy",
+          "v2",
+          "gate"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_06",
+      "group": "negative_collision",
+      "query": "Verify bonsai-lfm3-09 checkpoint weights.",
+      "target_doc": "Bonsai run 09 exported lfm3 encoder checkpoint weights.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [
+        [
+          "bonsai",
+          "lfm3",
+          "09"
+        ]
+      ],
+      "new_revc_compounds": [
+        [
+          "bonsai",
+          "lfm3",
+          "09"
+        ]
+      ],
+      "old_revb_admits": false,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_07",
+      "group": "negative_collision",
+      "query": "Inspect epoch-ledger-2025 sealing delay.",
+      "target_doc": "Ledger replay sealed epoch snapshot from 2025 delay log.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "epoch",
+          "ledger",
+          "2025"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_neg_08",
+      "group": "negative_collision",
+      "query": "Benchmark kernel-abi-3 syscall overhead.",
+      "target_doc": "Kernel syscall benchmark measured abi latency across 3 cores.",
+      "expected_admit": false,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "kernel",
+          "abi",
+          "3"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": false,
+      "new_revc_fast_admits": false,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_pos_01",
+      "group": "positive_equiv_form",
+      "query": "Why did checkpoint-seal-v3 run out of memory during compaction?",
+      "target_doc": "Compaction invoked checkpoint_seal_v3 and exited with OOM.",
+      "expected_admit": true,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "checkpoint",
+          "seal",
+          "v3"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_pos_02",
+      "group": "positive_equiv_form",
+      "query": "Does background compaction supersede checkpoint-seal-v3?",
+      "target_doc": "Compaction triggers checkpoint-seal-v3 before flush.",
+      "expected_admit": true,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "checkpoint",
+          "seal",
+          "v3"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_pos_03",
+      "group": "positive_equiv_form",
+      "query": "Why did shard-worker-01 shut down cleanly during replay?",
+      "target_doc": "Daemon shard_worker_01 terminated cleanly after replay drain.",
+      "expected_admit": true,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "shard",
+          "worker",
+          "01"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_pos_04",
+      "group": "positive_equiv_form",
+      "query": "Did release-bundle-v2 fall back to baseline ranking?",
+      "target_doc": "Pipeline release_bundle_v2 reverted to baseline ranking on timeout.",
+      "expected_admit": true,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "release",
+          "bundle",
+          "v2"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_pos_05",
+      "group": "positive_equiv_form",
+      "query": "When does policy-v2-gate spin up worker pools?",
+      "target_doc": "Coordinator launches worker pools for policy_v2_gate.",
+      "expected_admit": true,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [
+        [
+          "policy",
+          "v2",
+          "gate"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_pos_06",
+      "group": "positive_equiv_form",
+      "query": "Verify ff-lfm3-09 checkpoint weights.",
+      "target_doc": "Loaded ff_lfm3_09 checkpoint weights on RTX GPU.",
+      "expected_admit": true,
+      "expected_compound_protected": true,
+      "old_revb_compounds": [
+        [
+          "ff",
+          "lfm3",
+          "09"
+        ]
+      ],
+      "new_revc_compounds": [
+        [
+          "ff",
+          "lfm3",
+          "09"
+        ]
+      ],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_prose_01",
+      "group": "ordinary_prose_control",
+      "query": "How can I motivate my 6-year-old child to practice piano?",
+      "target_doc": "Tips to help a 6 year old child practice piano daily.",
+      "expected_admit": true,
+      "expected_compound_protected": false,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_prose_02",
+      "group": "ordinary_prose_control",
+      "query": "Why do some people call 17-year-olds kids?",
+      "target_doc": "Why adults refer to 17 year olds as kids.",
+      "expected_admit": true,
+      "expected_compound_protected": false,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_prose_03",
+      "group": "ordinary_prose_control",
+      "query": "Is a 10-minute-walk after dinner helpful?",
+      "target_doc": "A brief 10 minute walk after dinner improves digestion.",
+      "expected_admit": true,
+      "expected_compound_protected": false,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_prose_04",
+      "group": "ordinary_prose_control",
+      "query": "Tips for 24-hour-a-day customer support.",
+      "target_doc": "Running 24 hour customer support around the clock.",
+      "expected_admit": true,
+      "expected_compound_protected": false,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_prose_05",
+      "group": "ordinary_prose_control",
+      "query": "Results of phase-2-trial on outpatient cohort.",
+      "target_doc": "Outpatient cohort results from phase 2 clinical trial.",
+      "expected_admit": true,
+      "expected_compound_protected": false,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    },
+    {
+      "id": "revc_prose_06",
+      "group": "ordinary_prose_control",
+      "query": "Guide for stage-3-cancer recovery nutrition.",
+      "target_doc": "Nutrition planning during stage 3 cancer recovery.",
+      "expected_admit": true,
+      "expected_compound_protected": false,
+      "old_revb_compounds": [],
+      "new_revc_compounds": [],
+      "old_revb_admits": true,
+      "new_revc_naive_admits": true,
+      "new_revc_fast_admits": true,
+      "revc_parity_ok": true,
+      "revc_matches_expected": true
+    }
+  ],
+  "sealed_48case_it3_regression": {
+    "suite_name": "sealed_48case_it3_suite",
+    "total_cases": 48,
+    "revc_fast_vs_naive_parity_mismatches": 0,
+    "old_revb_unauthorized_beyond_l0": 0,
+    "new_revc_t4_unauthorized_beyond_l0": 0,
+    "old_revb_positive_retrieved": 10,
+    "new_revc_t4_positive_retrieved": 10,
+    "intentional_profile_diffs": [
+      {
+        "scope": "sealed_48case_it3_suite",
+        "query_id": "it3_sem_02",
+        "query_text": "Does background compaction supersede checkpoint-seal-v3?",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "checkpoint",
+            "seal",
+            "v3"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "v3"
+        ],
+        "new_revc_prot_tokens": [
+          "checkpoint",
+          "seal",
+          "v3"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": false
+      }
+    ]
+  },
+  "legacy_36case_it0_regression": {
+    "suite_name": "legacy_36case_it0_suite",
+    "total_cases": 36,
+    "revc_fast_vs_naive_parity_mismatches": 0,
+    "old_revb_unauthorized_beyond_l0": 0,
+    "new_revc_t4_unauthorized_beyond_l0": 0,
+    "old_revb_positive_retrieved": 8,
+    "new_revc_t4_positive_retrieved": 8,
+    "intentional_profile_diffs": []
+  },
+  "real_doc_r1_revc_check": {
+    "corpus_label": "R1_Real_Phoenix_Bonsai_Prose_4_256KB",
+    "n_docs": 894,
+    "raw_mb": 19.701804161071777,
+    "vocab_size": 49100,
+    "guard_ram_mb": 5.429743766784668,
+    "queries": 40,
+    "revc_fast_vs_naive_eager_mismatches": 0,
+    "revc_fast_vs_naive_lazy100_mismatches": 0,
+    "revc_fast_vs_naive_lazy10_mismatches": 0,
+    "revc_stage3_naive_lat": {
+      "count": 40,
+      "median_us": 43698.8,
+      "p95_us": 117085.2,
+      "p99_us": 127138.40000000001,
+      "mean_us": 54369.55500000001
+    },
+    "revc_stage3_lazy100_lat": {
+      "count": 40,
+      "median_us": 21.3,
+      "p95_us": 30.5,
+      "p99_us": 232.6,
+      "mean_us": 26.895
+    },
+    "revc_speedup_median": 2051.586854460094,
+    "revc_speedup_p99": 546.5967325881342,
+    "revc_fallback_queries": 2,
+    "revc_fallback_calls": 3,
+    "revc_checked_cands": 118,
+    "revc_fallback_rate_pct": 2.5423728813559325,
+    "intentional_revb_vs_revc_diffs": [
+      {
+        "scope": "R1_Real_Phoenix_Bonsai_Prose_4_256KB",
+        "query_id": "q30",
+        "query_text": "does background compaction supersede checkpoint-seal-v3 during flush",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "checkpoint",
+            "seal",
+            "v3"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "v3"
+        ],
+        "new_revc_prot_tokens": [
+          "checkpoint",
+          "seal",
+          "v3"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": true
+      },
+      {
+        "scope": "R1_Real_Phoenix_Bonsai_Prose_4_256KB",
+        "query_id": "q31",
+        "query_text": "inspect shard-worker-01 replay latency and memory usage",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "shard",
+            "worker",
+            "01"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "01"
+        ],
+        "new_revc_prot_tokens": [
+          "shard",
+          "worker",
+          "01"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": true
+      },
+      {
+        "scope": "R1_Real_Phoenix_Bonsai_Prose_4_256KB",
+        "query_id": "q32",
+        "query_text": "check policy-v2-gate admission rules for candidate merge",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "policy",
+            "v2",
+            "gate"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "v2"
+        ],
+        "new_revc_prot_tokens": [
+          "policy",
+          "v2",
+          "gate"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": false
+      }
+    ]
+  },
+  "real_doc_r2_revc_check": {
+    "corpus_label": "R2_Real_Phoenix_Bonsai_Prose_Rust_8_256KB",
+    "n_docs": 1400,
+    "raw_mb": 35.91064739227295,
+    "vocab_size": 83628,
+    "guard_ram_mb": 8.480384826660156,
+    "queries": 40,
+    "revc_fast_vs_naive_eager_mismatches": 0,
+    "revc_fast_vs_naive_lazy100_mismatches": 0,
+    "revc_fast_vs_naive_lazy10_mismatches": 0,
+    "revc_stage3_naive_lat": {
+      "count": 40,
+      "median_us": 51729.200000000004,
+      "p95_us": 110024.5,
+      "p99_us": 125492.2,
+      "mean_us": 58209.12250000001
+    },
+    "revc_stage3_lazy100_lat": {
+      "count": 40,
+      "median_us": 17.900000000000002,
+      "p95_us": 30.9,
+      "p99_us": 189.8,
+      "mean_us": 23.014999999999997
+    },
+    "revc_speedup_median": 2889.8994413407822,
+    "revc_speedup_p99": 661.1812434141201,
+    "revc_fallback_queries": 1,
+    "revc_fallback_calls": 6,
+    "revc_checked_cands": 105,
+    "revc_fallback_rate_pct": 5.714285714285714,
+    "intentional_revb_vs_revc_diffs": [
+      {
+        "scope": "R2_Real_Phoenix_Bonsai_Prose_Rust_8_256KB",
+        "query_id": "q30",
+        "query_text": "does background compaction supersede checkpoint-seal-v3 during flush",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "checkpoint",
+            "seal",
+            "v3"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "v3"
+        ],
+        "new_revc_prot_tokens": [
+          "checkpoint",
+          "seal",
+          "v3"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": true
+      },
+      {
+        "scope": "R2_Real_Phoenix_Bonsai_Prose_Rust_8_256KB",
+        "query_id": "q31",
+        "query_text": "inspect shard-worker-01 replay latency and memory usage",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "shard",
+            "worker",
+            "01"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "01"
+        ],
+        "new_revc_prot_tokens": [
+          "shard",
+          "worker",
+          "01"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": true
+      },
+      {
+        "scope": "R2_Real_Phoenix_Bonsai_Prose_Rust_8_256KB",
+        "query_id": "q32",
+        "query_text": "check policy-v2-gate admission rules for candidate merge",
+        "old_revb_compounds": [],
+        "new_revc_compounds": [
+          [
+            "policy",
+            "v2",
+            "gate"
+          ]
+        ],
+        "old_revb_prot_tokens": [
+          "v2"
+        ],
+        "new_revc_prot_tokens": [
+          "policy",
+          "v2",
+          "gate"
+        ],
+        "alternates_differ": false,
+        "merged_top100_differs": false
+      }
+    ]
+  }
+}

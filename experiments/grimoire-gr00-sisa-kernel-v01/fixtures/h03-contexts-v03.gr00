@@ -1,0 +1,32 @@
+# GR-00 hardening H03 multi-context fixture (amendment 02, section 9).
+# Expectations are hand-derived and written in workspace/crates/grimoire-k0/tests/hardening_a02.rs,
+# not read from the output. Two contexts share one registry; evidence in one must not touch the other.
+FIXTURE h03-contexts
+ENTITY alice
+ENTITY bob
+ENTITY key
+CONCEPT Owner
+PREDICATE OWNS 1 owner:entity property:entity
+DOMAIN ctx people entity complete alice bob
+DOMAIN ctx2 people entity complete alice bob
+DOMAIN ctx2 things entity incomplete key
+PUBLISH
+STATE ctx
+STATE ctx2
+ASSERT ctx (rel OWNS@1 (owner (ref alice)) (property (ref key)))
+ASSERT ctx2 (rel OWNS@1 (owner (ref bob)) (property (ref key)))
+ADMIT ctx r1 positive (rel OWNS@1 (owner (ref alice)) (property (ref key))) owner:curator
+ADMIT ctx r1 positive (rel OWNS@1 (owner (ref alice)) (property (ref key))) owner:curator
+ADMIT ctx2 r1 negative (rel OWNS@1 (owner (ref bob)) (property (ref key))) owner:curator
+ASK q1 ctx @1 (rel OWNS@1 (owner (ref alice)) (property (ref key)))
+ASK q2 ctx2 @1 (rel OWNS@1 (owner (ref alice)) (property (ref key)))
+ASK q3 ctx2 @1 (rel OWNS@1 (owner (ref bob)) (property (ref key)))
+STATE ctx
+STATE ctx2
+ADMIT ctx r1 negative (rel OWNS@1 (owner (ref alice)) (property (ref key))) owner:curator
+ADMIT ctx r9 positive (rel OWNS@1 (owner (ref alice)) (property (ref key))) assertion:A9
+ADMIT ctx r10 positive (rel OWNS@1 (owner (ref alice)) (property (ref key))) bogus
+ADMIT ctx r11 positive (and true true) owner:curator
+ADMIT ctx r12 positive (rel OWNS@1 (owner (ref carol)) (property (ref key))) owner:curator
+STATE ctx
+STATE ctx2

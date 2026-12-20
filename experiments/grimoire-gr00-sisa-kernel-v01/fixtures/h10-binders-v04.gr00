@@ -1,0 +1,75 @@
+# GR-00 H10 nested binder fixture (amendment 03, A03-C5). Expectations were derived by hand from
+# contract v02 sections 12 and 13 BEFORE this file was run. They are not copied from any output.
+#
+# Algebra: S=(1,0) R=(0,1) U=(0,0) B=(1,1). EXISTS over a complete domain folds OR from R;
+# FOR_ALL folds AND from S. Incomplete EXISTS: pos = OR of member pos, neg never set; empty -> U.
+# Incomplete FOR_ALL: neg = OR of member neg, pos never set; empty -> U.
+#
+# Admitted evidence in ctx (positive r1, r3; negative r2, r4, r5; r3 and r4 both on OWNS(alice,lock)):
+#   OWNS(alice,key)=S  OWNS(alice,lock)=B  OWNS(alice,bell)=R  OWNS(alice,pen)=U
+#   OWNS(bob,key)=R    OWNS(bob,lock)=U    OWNS(bob,bell)=U    OWNS(bob,pen)=U
+#
+# Hand-derived expectations (status per outer binder value, or the ASK status):
+#   q1  (exists $x people (exists $y things OWNS(owner $x, property $y)))       ASK     SUPPORTED
+#   f1  (find $x people (exists $y things OWNS(owner $x, property $y)))        alice=SUPPORTED bob=UNKNOWN
+#   f2  (find $x people (forall $y things OWNS(owner $x, property $y)))         alice=REFUTED bob=REFUTED
+#   f3  (find $y things OWNS(owner alice, property $y))  four classes:         bell=REFUTED key=SUPPORTED lock=BOTH pen=UNKNOWN
+#   f4  (find $x people (exists $y things (and OWNS(owner $x, property $y) (equal $y (ref key)))))
+#                                                                              alice=SUPPORTED bob=REFUTED
+#   q2  (forall $x people (exists $y things OWNS(owner $x, property $y)))      ASK     UNKNOWN
+#   q3  (forall $y things OWNS(owner (ref alice), property $y))               ASK     REFUTED
+#   q4  (exists $x bobs (forall $y things OWNS(owner $x, property $y)))       ASK     REFUTED
+#   q5  (forall $x nobody (exists $y things true))                            ASK     SUPPORTED (complete empty FOR_ALL)
+#   q6  (exists $x nobody true)                                               ASK     REFUTED   (complete empty EXISTS)
+#   q7  (exists $x ghosts true)                                               ASK     UNKNOWN   (incomplete empty)
+#   q8  (forall $x ghosts true)                                               ASK     UNKNOWN   (incomplete empty)
+#   f5  (find $x people (exists $c crowd (equal $x $c)))  crowd incomplete {alice}
+#                                                                              alice=SUPPORTED bob=UNKNOWN
+#   f6  (find $x people (forall $z crowd OWNS(owner $x, property (ref key))))  incomplete FOR_ALL
+#                                                                              alice=UNKNOWN bob=REFUTED
+#   q9  (exists $x people (equal $x (ref carol)))  carol is a declared entity outside people; both members differ
+#                                                                              ASK REFUTED
+#   q10 (rel OWNS@1 (property (ref key)) (owner (ref alice)))  role order is not meaningful to status
+#                                                                              SUPPORTED, same semantic identity as q10b
+#   q10b (rel OWNS@1 (owner (ref alice)) (property (ref key)))                 SUPPORTED
+#   f7  (find $p people (exists $q things OWNS(owner $p, property $q)))        semantic identity equals f1 (alpha-equivalent)
+FIXTURE h10-binders
+ENTITY alice
+ENTITY bob
+ENTITY key
+ENTITY lock
+ENTITY bell
+ENTITY pen
+ENTITY carol
+CONCEPT Owner
+PREDICATE OWNS 1 owner:entity property:entity
+DOMAIN ctx people entity complete alice bob
+DOMAIN ctx things entity complete bell key lock pen
+DOMAIN ctx bobs entity complete bob
+DOMAIN ctx nobody entity complete
+DOMAIN ctx ghosts entity incomplete
+DOMAIN ctx crowd entity incomplete alice
+PUBLISH
+ADMIT ctx r1 positive (rel OWNS@1 (owner (ref alice)) (property (ref key))) owner:test
+ADMIT ctx r2 negative (rel OWNS@1 (owner (ref bob)) (property (ref key))) owner:test
+ADMIT ctx r3 positive (rel OWNS@1 (owner (ref alice)) (property (ref lock))) owner:test
+ADMIT ctx r4 negative (rel OWNS@1 (owner (ref alice)) (property (ref lock))) owner:test
+ADMIT ctx r5 negative (rel OWNS@1 (owner (ref alice)) (property (ref bell))) owner:test
+ASK q1 ctx @1 (exists $x people (exists $y things (rel OWNS@1 (owner $x) (property $y))))
+FIND f1 ctx @1 (find $x people (exists $y things (rel OWNS@1 (owner $x) (property $y))))
+FIND f2 ctx @1 (find $x people (forall $y things (rel OWNS@1 (owner $x) (property $y))))
+FIND f3 ctx @1 (find $y things (rel OWNS@1 (owner (ref alice)) (property $y)))
+FIND f4 ctx @1 (find $x people (exists $y things (and (rel OWNS@1 (owner $x) (property $y)) (equal $y (ref key)))))
+ASK q2 ctx @1 (forall $x people (exists $y things (rel OWNS@1 (owner $x) (property $y))))
+ASK q3 ctx @1 (forall $y things (rel OWNS@1 (owner (ref alice)) (property $y)))
+ASK q4 ctx @1 (exists $x bobs (forall $y things (rel OWNS@1 (owner $x) (property $y))))
+ASK q5 ctx @1 (forall $x nobody (exists $y things true))
+ASK q6 ctx @1 (exists $x nobody true)
+ASK q7 ctx @1 (exists $x ghosts true)
+ASK q8 ctx @1 (forall $x ghosts true)
+FIND f5 ctx @1 (find $x people (exists $c crowd (equal $x $c)))
+FIND f6 ctx @1 (find $x people (forall $z crowd (rel OWNS@1 (owner $x) (property (ref key)))))
+ASK q9 ctx @1 (exists $x people (equal $x (ref carol)))
+ASK q10 ctx @1 (rel OWNS@1 (property (ref key)) (owner (ref alice)))
+ASK q10b ctx @1 (rel OWNS@1 (owner (ref alice)) (property (ref key)))
+FIND f7 ctx @1 (find $p people (exists $q things (rel OWNS@1 (owner $p) (property $q))))

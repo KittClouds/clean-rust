@@ -1,0 +1,81 @@
+{
+  "campaign": "abyss-aperture-forge-01-v01",
+  "frozen_at_local": "2026-12-13 America/New_York",
+  "host_python": "3.13.15",
+  "schema": "abyss.aperture_forge.frozen_populations.v1",
+  "selection_state": "Frozen before synthetic Rust parity evaluation; the candidate formula was already selected on admitted W1 source, so these are prospective control cohorts, not a blind benchmark holdout.",
+  "splits": [
+    {
+      "dimension": 64,
+      "generation_seed_hex": "0xd3e1",
+      "generator": "SplitMix64 v1; uniform f32 coordinates; row normalization; deterministic construction in this script",
+      "purpose": "development and smoke controls; isotropic independent coordinates",
+      "query_count": 8,
+      "query_file": {
+        "bytes": 2048,
+        "dimension": 64,
+        "path": "data/populations-v01/dev-queries-f32.bin",
+        "rows": 8,
+        "sha256": "a750247a77b010c641974dc58e94b72fa21c3115c56feb60aface368b4cdcc5a"
+      },
+      "rows": 128,
+      "selection_policy": "No SELECT or STRESS inspection was used to choose or modify the candidate after freezing.",
+      "split": "DEV",
+      "vector_file": {
+        "bytes": 32768,
+        "dimension": 64,
+        "path": "data/populations-v01/dev-vectors-f32.bin",
+        "rows": 128,
+        "sha256": "91974e43178ca71937291358238ff2225833c421d4f7bb0c89cdd9fd27a42ef6"
+      }
+    },
+    {
+      "dimension": 64,
+      "generation_seed_hex": "0x5e1ec7",
+      "generator": "SplitMix64 v1; uniform f32 coordinates; row normalization; deterministic construction in this script",
+      "purpose": "frozen held-out clustered population; no refitting after freeze",
+      "query_count": 8,
+      "query_file": {
+        "bytes": 2048,
+        "dimension": 64,
+        "path": "data/populations-v01/select-queries-f32.bin",
+        "rows": 8,
+        "sha256": "f6b6eac446cfefc08f2d0babadffa73c78ce3eea67fa1af54c0d6cc39351c082"
+      },
+      "rows": 256,
+      "selection_policy": "No SELECT or STRESS inspection was used to choose or modify the candidate after freezing.",
+      "split": "SELECT",
+      "vector_file": {
+        "bytes": 65536,
+        "dimension": 64,
+        "path": "data/populations-v01/select-vectors-f32.bin",
+        "rows": 256,
+        "sha256": "6e49435692ac667320cc0bf4da0152983c00346edf467c29a3d7116aced88d5a"
+      }
+    },
+    {
+      "dimension": 64,
+      "generation_seed_hex": "0x57ae55",
+      "generator": "SplitMix64 v1; uniform f32 coordinates; row normalization; deterministic construction in this script",
+      "purpose": "frozen adverse controls: rank-four structure, duplicates, near ties, zero row and zero/positive/negative queries",
+      "query_count": 16,
+      "query_file": {
+        "bytes": 4096,
+        "dimension": 64,
+        "path": "data/populations-v01/stress-queries-f32.bin",
+        "rows": 16,
+        "sha256": "38a4f8e2b80159390dfe1566bd3bcfdac664e7c62b38cf25c15796b057199228"
+      },
+      "rows": 512,
+      "selection_policy": "No SELECT or STRESS inspection was used to choose or modify the candidate after freezing.",
+      "split": "STRESS",
+      "vector_file": {
+        "bytes": 131072,
+        "dimension": 64,
+        "path": "data/populations-v01/stress-vectors-f32.bin",
+        "rows": 512,
+        "sha256": "c092f38efe9de596520aabfc56a23c7604703bc12fffb31af79bf8ef802129eb"
+      }
+    }
+  ]
+}

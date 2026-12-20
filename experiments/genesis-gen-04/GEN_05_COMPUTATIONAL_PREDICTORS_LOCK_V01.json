@@ -1,0 +1,47 @@
+{
+  "schema": "genesis_gen.gen05_computational_predictors_lock/v1",
+  "lock_id": "GEN-05-COMP-PREDICTORS-V01",
+  "status": "FROZEN_BEFORE_PROSPECTIVE_ACCESS",
+  "prospective_consumed": false,
+  "calibration_basis": "Strictly historical GEN-00..GEN-03 exposed dev outcomes (488 dev queries: ORD, TX, G-E, sentinels, unobservables). Zero access to any prospective Tier-1/Tier-2 corpus.",
+  "models": {
+    "completeness_additive": {
+      "formula": "clip(comp(ORD) + sum_{op in S} delta_dev_singleton(op), 0, 1)",
+      "historical_mae_on_gen03_core16": 0.0,
+      "predicted_prospective_track1_nominal_comp": {
+        "OPT-DEV-ORD": 0.645,
+        "OPT-DEV-POOLED": 0.875,
+        "OPT-GEN": 0.875,
+        "OPT-DEV-ORD+META": 0.660,
+        "OPT-DEV-POOLED+META": 0.875,
+        "OPT-GEN+META": 0.875
+      },
+      "predicted_h1_comp_gain_pooled_minus_ord": 0.230
+    },
+    "cvar20_tail_stage_coupled": {
+      "formula": "cvar_floor_switch(M04.1, M06.x, M01.3) + active_passive_tail_lift(M05.2, p_passive_world)",
+      "note": "GEN-03 showed aggregate CVaR_0.20 nonlinearity arises primarily from order-statistic floor switching across families plus M05.2 passive tail lift (~+0.0228 on ORD/TX, ~+0.0442 on G-E).",
+      "predicted_h2_cvar20_gain_gen_minus_pooled_bracket_a": 0.032,
+      "predicted_h2_cvar20_gain_interval_if_un_enriched_20_g2_worlds": [0.015, 0.055],
+      "predicted_h2_cvar20_gain_meta_bracket_b": 0.040
+    },
+    "latency_direct_stage_coupled_p95_us": {
+      "formula": "L_base(DirectDenseScratch) + d(M04.1) + d(M06.x) + I[M01.3]*(d_search + d_pack*scale(M04.1)) + I[M05.2]*d_helper*scale(M04.1)",
+      "historical_mae_on_gen03_core16_us": 11.2237,
+      "historical_mae_m052_inactive_us": 3.7675,
+      "predicted_same_scale_perq_p95_us_under_24_arm_slot_norm": {
+        "OPT-DEV-ORD": 42.0,
+        "OPT-DEV-POOLED": 83.5,
+        "OPT-GEN": 82.0,
+        "OPT-DEV-ORD+META": 42.5,
+        "OPT-DEV-POOLED+META": 81.6,
+        "OPT-GEN+META": 80.5
+      },
+      "predicted_latency_ratio_to_matched_ancestor": {
+        "OPT-DEV-POOLED_over_ORD": 1.99,
+        "OPT-GEN_over_ORD": 1.95,
+        "ceiling_ratio": 3.0
+      }
+    }
+  }
+}

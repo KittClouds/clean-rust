@@ -1,0 +1,35 @@
+{
+  "schema": "bonsai05.osg02r1.statistical_spec.v1",
+  "experiment_id": "OSG-02-R1",
+  "workstream_a_detectors": {
+    "A_EWMA": {
+      "formula": "Exponentially discounted sufficient statistics per (provider, rev, context) with decay factor lambda_ewma = 0.965 (half-life ~20 verified obs); zero change alarms; hierarchical shrinkage kappa = 6.0."
+    },
+    "A3_RandAuditOnly_CUSUM": {
+      "null_hypothesis": "H0: context reliability R(p,c,t) = R0 (stationary Bernoulli stream on unweighted random-audit observations only, w=1).",
+      "alternative_hypothesis": "H1: |R(p,c,t) - R0| >= 0.15.",
+      "standardized_residual": "z_t = (r_ref - y_t) / sqrt(max(r_ref*(1 - r_ref), 0.05)) for degradation; -z_t for recovery.",
+      "cusum_update": "S_neg = max(0, S_neg + z_t - k_cusum), S_pos = max(0, S_pos - z_t - k_cusum), k_cusum = 0.50.",
+      "fwer_threshold_h": "Calibrated strictly on dev threshold-selection streams (n=60) for stream-level FWER < 10% across K=3 contexts over T=250, validated on held-out n=120 dev streams."
+    },
+    "A4_SelCorr_VarNorm_CUSUM": {
+      "null_hypothesis": "H0: selection-corrected context reliability is stationary across monitoring horizon T.",
+      "variance_normalization": "Because IPW weights w_i = 1/pi_i inflate single-step variance by w_i^2, the detector uses a variance-stabilized martingale increment: u_t = (w_t / w_rms) * (r_ref - y_t) / sqrt(max(r_ref*(1 - r_ref), 0.05)) capped by 1/sqrt(w_max) effective step scaling so Var(u_t | H0) <= 1.0.",
+      "cusum_update": "S_neg = max(0, S_neg + u_t - k_cusum), S_pos = max(0, S_pos - u_t - k_cusum), k_cusum = 0.50; min_neff = 10.0."
+    },
+    "A5_RegimeManaged_TwoStage": {
+      "states": ["Stable", "SuspectedDegradation", "ConfirmedDegradation", "SuspectedRecovery", "ConfirmedRecovery", "Unidentifiable"],
+      "stage_1_suspected": "Triggers when variance-normalized CUSUM >= h_suspect; preserves historical sufficient statistics untouched and opens a parallel shadow candidate cell.",
+      "stage_2_confirmed": "Commits regime transition ONLY if candidate cell reaches n_eff >= 6.0 and |R_cand - R_hist| >= 1.96 * sqrt(Var_cand + Var_hist); archives prior regime immutably and activates candidate regime. If unconfirmed within 30 obs, reverts to prior regime with zero history loss."
+    }
+  },
+  "workstream_b_partial_id": {
+    "stratum_weighted_manski": "L_hat = sum_s f_s * p1_hat_s; U_hat = sum_s f_s * (p1_hat_s + 1 - v_hat_s), where f_s = N_s / N is exact observed stratum share.",
+    "finite_sample_band": "[max(0, L_hat - 1.96 * SE_L), min(1, U_hat + 1.96 * SE_U)] using finite-population-corrected stratified variance for SE_L and SE_U."
+  },
+  "workstream_c_rogan_gladen": {
+    "estimator": "R_rg = (R_obs + Sp - 1) / (Se + Sp - 1)",
+    "youden_j": "J = Se + Sp - 1; SE_J = sqrt(Se*(1-Se)/n_pos_cal + Sp*(1-Sp)/n_neg_cal); J_LCB = J - 1.96 * SE_J.",
+    "abstention_floor": "If J_LCB <= 0.20, output Unidentifiable (NO silent clipping to [0, 1])."
+  }
+}

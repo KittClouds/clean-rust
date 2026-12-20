@@ -1,0 +1,548 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "detail": {
+        "tool_count": 26
+      },
+      "name": "compat.default_26_tools",
+      "passed": true
+    },
+    {
+      "detail": {
+        "tool_count": 32
+      },
+      "name": "compat.reality_32_tools",
+      "passed": true
+    },
+    {
+      "detail": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"admission\":{\"admitted_limit_bytes\":50331648,\"budget_bytes\":50331648,\"component\":\"pharos\",\"previous_resident_bytes\":0,\"resident_bytes\":2469376},\"authorities\":[{\"authority\":\"r05-lore\",\"namespace\":\"r05.lore\",\"pinned_revision\":1}],\"estimated_resident_bytes\":2469376,\"generation_digest\":\"5003bd8930f5f193fc073abc639e6452bc64ae9dd732cba092d4902102d24754\",\"generation_seal\":\"891b5e5e28219c956d33eefec6f32782c4cac2b9f6d7deb6768aaed691ac198c\",\"load_reports\":[\"LoadReport { authority: \\\"r05-lore\\\", revision: 1, identities: 87, refusals: [] }\"],\"profile\":\"v3\",\"profile_digest\":\"24cc3ca3dee488288638f26d0c266172c38b0a275e0ad7bc2f3e710799428931\",\"replaced_previous\":false,\"structural\":true,\"structural_ruleset\":\"the-joining.structural.narrative.v1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "admission": {
+                "admitted_limit_bytes": 50331648,
+                "budget_bytes": 50331648,
+                "component": "pharos",
+                "previous_resident_bytes": 0,
+                "resident_bytes": 2469376
+              },
+              "authorities": [
+                {
+                  "authority": "r05-lore",
+                  "namespace": "r05.lore",
+                  "pinned_revision": 1
+                }
+              ],
+              "estimated_resident_bytes": 2469376,
+              "generation_digest": "5003bd8930f5f193fc073abc639e6452bc64ae9dd732cba092d4902102d24754",
+              "generation_seal": "891b5e5e28219c956d33eefec6f32782c4cac2b9f6d7deb6768aaed691ac198c",
+              "load_reports": [
+                "LoadReport { authority: \"r05-lore\", revision: 1, identities: 87, refusals: [] }"
+              ],
+              "profile": "v3",
+              "profile_digest": "24cc3ca3dee488288638f26d0c266172c38b0a275e0ad7bc2f3e710799428931",
+              "replaced_previous": false,
+              "structural": true,
+              "structural_ruleset": "the-joining.structural.narrative.v1"
+            }
+          }
+        }
+      },
+      "name": "pharos.activate_r05_registry",
+      "passed": true
+    },
+    {
+      "detail": {
+        "supported_structural_providers": [
+          "native",
+          "phoenix_r05",
+          "dual"
+        ]
+      },
+      "name": "reunion.describe_advertises_providers",
+      "passed": true
+    },
+    {
+      "detail": {
+        "delta": {
+          "changes": [
+            "StructuralProviderChanged",
+            "StructuralPolicyChanged",
+            "AcquisitionModeChanged"
+          ],
+          "invalidated_domains": [
+            "StructuralGeometry",
+            "ExecutionPartitions",
+            "PartitionRecognition",
+            "GlobalSelection",
+            "ZipperObservations",
+            "CaptureLinks",
+            "SemanticAttributions",
+            "SemanticEventsAndRoles",
+            "SemanticEpisodes",
+            "ContextualPopulation",
+            "ExplicitRelationships",
+            "ImplicitTopology"
+          ],
+          "invalidation_reasons": [
+            "structural provider changed: native.reality.structural/v1 -> phoenix.r05.structural/v1",
+            "structural_policy_digest changed",
+            "acquisition mode changed: Composed(CooperationPolicy { enable_exact: true, enable_structural: true, enable_approximate: true, exact_to_structural: MandatoryAnchorProofOrFallback, structural_to_approx: UnmatchedCaptures { policy: Osa, radius: Radius(1), limits: Limits { work: 20000000, results: 10000 } }, approx_population: AdmittedSurfaces, exact_budget: AcquisitionBudget { max_source_bytes: 65536, max_literal_occurrences: 4096, max_candidates: 16384 }, structural_limits: ScanLimits { max_input_tokens: 1000000, max_active: 65536, max_work: 2000000000, max_matches: 1000000 }, record_receipt: true }) -> Exact"
+          ],
+          "negative_invalidation_triggered": true,
+          "partition_cache_valid": false,
+          "previous_generation_id": "a4c217049fe939c901e59069d3b40c08c1764d496bd2683a7c07af1503867b10",
+          "successor_generation_id": "ac3ac4663eb7b0259a5602fda1a3e9ab2774745e8ad07153069e9e2db1a1e37e",
+          "summary": "StructuralProviderChanged + StructuralPolicyChanged + AcquisitionModeChanged"
+        },
+        "work": {
+          "approx_proposals_rebound": 0,
+          "approx_proposals_reconstructed": 0,
+          "disposition": "Invalidated",
+          "edges_preserved_logical": 243,
+          "edges_rebound": 4,
+          "edges_reconstructed": 5431,
+          "exact_candidates_rebound": 0,
+          "exact_candidates_reconstructed": 3445,
+          "fallback_full_rebuild_reason": "structural provider changed: native.reality.structural/v1 -> phoenix.r05.structural/v1; structural_policy_digest changed; acquisition mode changed: Composed(CooperationPolicy { enable_exact: true, enable_structural: true, enable_approximate: true, exact_to_structural: MandatoryAnchorProofOrFallback, structural_to_approx: UnmatchedCaptures { policy: Osa, radius: Radius(1), limits: Limits { work: 20000000, results: 10000 } }, approx_population: AdmittedSurfaces, exact_budget: AcquisitionBudget { max_source_bytes: 65536, max_literal_occurrences: 4096, max_candidates: 16384 }, structural_limits: ScanLimits { max_input_tokens: 1000000, max_active: 65536, max_work: 2000000000, max_matches: 1000000 }, record_receipt: true }) -> Exact",
+          "global_semantics_rebuilt": true,
+          "graph_rebuilt": true,
+          "nodes_preserved_logical": 122,
+          "nodes_rebound": 0,
+          "nodes_reconstructed": 3893,
+          "partitions_invalidated": 4,
+          "partitions_reconstructed": 4,
+          "partitions_reused_rebound": 0,
+          "partitions_total": 4,
+          "regions_continuity": {
+            "fresh": 394
+          },
+          "structural_witnesses_rebound": 0,
+          "structural_witnesses_reconstructed": 0
+        }
+      },
+      "name": "reunion.provider_swap_invalidates_cache",
+      "passed": true
+    },
+    {
+      "detail": {
+        "approximate_nodes": 4,
+        "attribution_nodes": 917,
+        "capture_obs_links": 159,
+        "causal_edges": 12,
+        "chapters": 10,
+        "coincident_span_pairs": 0,
+        "competing_interpretation_spans": 809,
+        "contextual_edges": 76,
+        "crossings": 340,
+        "episode_diagnostics": {
+          "episodes_built": 111,
+          "naive_transitive_episodes": 105,
+          "overlapping_membership_events": 8,
+          "transitive_chain_merges_prevented": 6
+        },
+        "episode_nodes": 111,
+        "event_nodes": 398,
+        "explicit_edges_total": 5848,
+        "identity_nodes": 86,
+        "implicit_structural_edges_avoided": 7554,
+        "multi_region_observations": 340,
+        "nested_observation_pairs": 60,
+        "neural_candidate_nodes": 0,
+        "nodes_total": 4305,
+        "occurrence_nodes": 2117,
+        "paragraphs": 1014,
+        "quotes": 917,
+        "relationship_edges": 110,
+        "role_bindings": 1768,
+        "sentences": 2361,
+        "structural_regions": 394,
+        "structural_witness_nodes": 231,
+        "temporal_edges": 118,
+        "zipper_observations": 2352
+      },
+      "name": "reunion.arm_d_exact_r05_shortrun_geometry",
+      "passed": true
+    },
+    {
+      "detail": {
+        "id": 306,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"active_pointer_resource_id\":\"reality.graph/active-shortrun-r05\",\"artifact_bytes\":10078070,\"artifact_integrity_blake3\":\"2a9c9324a0e03dc18b2ae2d1cdf516faa324e177aa2868db43ae02113b168a3f\",\"canonical_logical_digest\":\"9e79e87fa5c753f6200f634f0ca546518db3ce51cd76e36e506f1aa0207be79e\",\"chunk_count\":51,\"chunked\":true,\"depends_on\":{\"resource_id\":\"doc-shortrun\",\"revision_id\":\"sr-r1\"},\"durable_schema\":\"memory-ascent.reality.durable-generation/v1\",\"graph_generation_id\":\"575db0b37fee871a344cd119e267b1acb715eccb55ce50edc4871b131180f1d2\",\"published\":true,\"receipt\":{\"receipt\":{\"commit_id\":\"pub-r05-1\",\"committed_unix_ms\":1796886057204,\"idempotency_key\":\"pub-r05-1\",\"relations_created\":0,\"replayed\":false,\"resources_changed\":2,\"revisions_created\":2}},\"stored_schema\":\"memory-ascent.reality.durable-generation-manifest/v1\",\"target_resource_id\":\"reality.graph/shortrun-r05\",\"target_revision_id\":\"sr-r05-g1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "active_pointer_resource_id": "reality.graph/active-shortrun-r05",
+              "artifact_bytes": 10078070,
+              "artifact_integrity_blake3": "2a9c9324a0e03dc18b2ae2d1cdf516faa324e177aa2868db43ae02113b168a3f",
+              "canonical_logical_digest": "9e79e87fa5c753f6200f634f0ca546518db3ce51cd76e36e506f1aa0207be79e",
+              "chunk_count": 51,
+              "chunked": true,
+              "depends_on": {
+                "resource_id": "doc-shortrun",
+                "revision_id": "sr-r1"
+              },
+              "durable_schema": "memory-ascent.reality.durable-generation/v1",
+              "graph_generation_id": "575db0b37fee871a344cd119e267b1acb715eccb55ce50edc4871b131180f1d2",
+              "published": true,
+              "receipt": {
+                "receipt": {
+                  "commit_id": "pub-r05-1",
+                  "committed_unix_ms": 1796886057204,
+                  "idempotency_key": "pub-r05-1",
+                  "relations_created": 0,
+                  "replayed": false,
+                  "resources_changed": 2,
+                  "revisions_created": 2
+                }
+              },
+              "stored_schema": "memory-ascent.reality.durable-generation-manifest/v1",
+              "target_resource_id": "reality.graph/shortrun-r05",
+              "target_revision_id": "sr-r05-g1"
+            }
+          }
+        }
+      },
+      "name": "durable.publish_r05_shortrun",
+      "passed": true
+    },
+    {
+      "detail": {
+        "arm_c_occ": 2117,
+        "arm_e_occ": 2117,
+        "zipper_layers": {
+          "cross_layer_observations": 2352,
+          "layer_region_counts": {
+            "native.reality.structural/v1": 404,
+            "phoenix.r05.structural/v1": 394
+          },
+          "structural_layers": [
+            "native.reality.structural/v1",
+            "phoenix.r05.structural/v1"
+          ]
+        }
+      },
+      "name": "reunion.arm_e_dual_no_duplicate_observations",
+      "passed": true
+    },
+    {
+      "detail": {
+        "id": 397,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"active_pointer_resource_id\":null,\"artifact_bytes\":10711062,\"artifact_integrity_blake3\":\"af3efb09db30370536f39a877d9f2a4073d357688e6f3a9dff7e7ab703bb7a2c\",\"canonical_logical_digest\":\"2f21afa4d4486ea350ba279e1f94d27de61c42a402003202be30af09a1bdd9b8\",\"chunk_count\":54,\"chunked\":true,\"depends_on\":{\"resource_id\":\"doc-shortrun\",\"revision_id\":\"sr-r1\"},\"durable_schema\":\"memory-ascent.reality.durable-generation/v1\",\"graph_generation_id\":\"d6c145baa0c5e62c24694d8d90bd456cda3394a2446b0ca8d5e0ddb1bcca1559\",\"published\":true,\"receipt\":{\"receipt\":{\"commit_id\":\"pub-dual-1\",\"committed_unix_ms\":1796886063792,\"idempotency_key\":\"pub-dual-1\",\"relations_created\":0,\"replayed\":false,\"resources_changed\":1,\"revisions_created\":1}},\"stored_schema\":\"memory-ascent.reality.durable-generation-manifest/v1\",\"target_resource_id\":\"reality.graph/shortrun-dual\",\"target_revision_id\":\"sr-dual-g1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "active_pointer_resource_id": null,
+              "artifact_bytes": 10711062,
+              "artifact_integrity_blake3": "af3efb09db30370536f39a877d9f2a4073d357688e6f3a9dff7e7ab703bb7a2c",
+              "canonical_logical_digest": "2f21afa4d4486ea350ba279e1f94d27de61c42a402003202be30af09a1bdd9b8",
+              "chunk_count": 54,
+              "chunked": true,
+              "depends_on": {
+                "resource_id": "doc-shortrun",
+                "revision_id": "sr-r1"
+              },
+              "durable_schema": "memory-ascent.reality.durable-generation/v1",
+              "graph_generation_id": "d6c145baa0c5e62c24694d8d90bd456cda3394a2446b0ca8d5e0ddb1bcca1559",
+              "published": true,
+              "receipt": {
+                "receipt": {
+                  "commit_id": "pub-dual-1",
+                  "committed_unix_ms": 1796886063792,
+                  "idempotency_key": "pub-dual-1",
+                  "relations_created": 0,
+                  "replayed": false,
+                  "resources_changed": 1,
+                  "revisions_created": 1
+                }
+              },
+              "stored_schema": "memory-ascent.reality.durable-generation-manifest/v1",
+              "target_resource_id": "reality.graph/shortrun-dual",
+              "target_revision_id": "sr-dual-g1"
+            }
+          }
+        }
+      },
+      "name": "durable.publish_dual_shortrun",
+      "passed": true
+    },
+    {
+      "detail": {
+        "continuity": {
+          "edited_preserved": 1,
+          "exact_preserved": 402,
+          "new_born": 1,
+          "split_inherited": 1
+        },
+        "work": {
+          "approx_proposals_rebound": 3,
+          "approx_proposals_reconstructed": 1,
+          "disposition": "Reconstructed",
+          "edges_preserved_logical": 0,
+          "edges_rebound": 2109,
+          "edges_reconstructed": 3734,
+          "exact_candidates_rebound": 2444,
+          "exact_candidates_reconstructed": 1002,
+          "fallback_full_rebuild_reason": null,
+          "global_semantics_rebuilt": true,
+          "graph_rebuilt": true,
+          "nodes_preserved_logical": 85,
+          "nodes_rebound": 1354,
+          "nodes_reconstructed": 2877,
+          "partitions_invalidated": 0,
+          "partitions_reconstructed": 2,
+          "partitions_reused_rebound": 3,
+          "partitions_total": 5,
+          "regions_continuity": {
+            "edited_preserved": 1,
+            "exact_preserved": 402,
+            "new_born": 1,
+            "split_inherited": 1
+          },
+          "structural_witnesses_rebound": 158,
+          "structural_witnesses_reconstructed": 73
+        }
+      },
+      "name": "reactive.native_sr2_clean_parity",
+      "passed": true
+    },
+    {
+      "detail": {
+        "continuity": {
+          "edited_preserved": 1,
+          "exact_preserved": 393
+        },
+        "work": {
+          "approx_proposals_rebound": 3,
+          "approx_proposals_reconstructed": 1,
+          "disposition": "Reconstructed",
+          "edges_preserved_logical": 32,
+          "edges_rebound": 2346,
+          "edges_reconstructed": 3471,
+          "exact_candidates_rebound": 2444,
+          "exact_candidates_reconstructed": 1002,
+          "fallback_full_rebuild_reason": null,
+          "global_semantics_rebuilt": true,
+          "graph_rebuilt": true,
+          "nodes_preserved_logical": 85,
+          "nodes_rebound": 1852,
+          "nodes_reconstructed": 2369,
+          "partitions_invalidated": 0,
+          "partitions_reconstructed": 2,
+          "partitions_reused_rebound": 3,
+          "partitions_total": 5,
+          "regions_continuity": {
+            "edited_preserved": 1,
+            "exact_preserved": 393
+          },
+          "structural_witnesses_rebound": 158,
+          "structural_witnesses_reconstructed": 73
+        }
+      },
+      "name": "reactive.phoenix_r05_sr2_clean_parity_and_reuse",
+      "passed": true
+    },
+    {
+      "detail": {
+        "id": 10,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"context_windows\":[{\"end\":62,\"start\":58,\"text\":\"Ryan\"}],\"display_label\":\"occ:Ryan@58:62\",\"disposition\":\"ConservedObservation\",\"identity\":{\"authority\":\"r05-lore\",\"local_id\":18168781270491801398,\"namespace\":\"r05.lore\"},\"interpretation_note\":\"3 competing interpretations\",\"kind\":\"Occurrence\",\"node_id\":5,\"observed_slices\":[{\"binding\":{\"content_digest_sha256\":\"5ceb2972ccdd95637f88c84828d1cc0f1eb4a1fe7e30b69cbe425c5b314ff9cc\",\"interval\":[58,62],\"resource_id\":\"doc-utf8\",\"revision_id\":\"u8-r1\",\"store_instance\":\"reality-v-store-01\",\"store_namespace\":\"memory-ascent.the-joining.store/v1\"},\"observed_bytes\":\"Ryan\"}],\"provenance_rule\":\"obs:1:exact\",\"read_policy\":\"RequireCurrent\",\"unbound\":false}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "context_windows": [
+                {
+                  "end": 62,
+                  "start": 58,
+                  "text": "Ryan"
+                }
+              ],
+              "display_label": "occ:Ryan@58:62",
+              "disposition": "ConservedObservation",
+              "identity": {
+                "authority": "r05-lore",
+                "local_id": 18168781270491801398,
+                "namespace": "r05.lore"
+              },
+              "interpretation_note": "3 competing interpretations",
+              "kind": "Occurrence",
+              "node_id": 5,
+              "observed_slices": [
+                {
+                  "binding": {
+                    "content_digest_sha256": "5ceb2972ccdd95637f88c84828d1cc0f1eb4a1fe7e30b69cbe425c5b314ff9cc",
+                    "interval": [
+                      58,
+                      62
+                    ],
+                    "resource_id": "doc-utf8",
+                    "revision_id": "u8-r1",
+                    "store_instance": "reality-v-store-01",
+                    "store_namespace": "memory-ascent.the-joining.store/v1"
+                  },
+                  "observed_bytes": "Ryan"
+                }
+              ],
+              "provenance_rule": "obs:1:exact",
+              "read_policy": "RequireCurrent",
+              "unbound": false
+            }
+          }
+        }
+      },
+      "name": "source.phoenix_r05_utf8_resolve_exact",
+      "passed": true
+    },
+    {
+      "detail": {
+        "id": 11,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "the requested evidence is not available under the host authority policy",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "ACCESS_DENIED",
+              "message": "the requested evidence is not available under the host authority policy"
+            }
+          }
+        }
+      },
+      "name": "custody.denied_resource_rejected_under_r05",
+      "passed": true
+    },
+    {
+      "detail": {
+        "counts": {
+          "approximate_nodes": 4,
+          "attribution_nodes": 917,
+          "capture_obs_links": 159,
+          "causal_edges": 12,
+          "chapters": 10,
+          "coincident_span_pairs": 0,
+          "competing_interpretation_spans": 809,
+          "contextual_edges": 76,
+          "crossings": 340,
+          "episode_diagnostics": {
+            "episodes_built": 111,
+            "naive_transitive_episodes": 105,
+            "overlapping_membership_events": 8,
+            "transitive_chain_merges_prevented": 6
+          },
+          "episode_nodes": 111,
+          "event_nodes": 398,
+          "explicit_edges_total": 5848,
+          "identity_nodes": 86,
+          "implicit_structural_edges_avoided": 7554,
+          "multi_region_observations": 340,
+          "nested_observation_pairs": 60,
+          "neural_candidate_nodes": 0,
+          "nodes_total": 4305,
+          "occurrence_nodes": 2117,
+          "paragraphs": 1014,
+          "quotes": 917,
+          "relationship_edges": 110,
+          "role_bindings": 1768,
+          "sentences": 2361,
+          "structural_regions": 394,
+          "structural_witness_nodes": 231,
+          "temporal_edges": 118,
+          "zipper_observations": 2352
+        },
+        "disposition": "ReactivatedFromDurable",
+        "provider": "phoenix.r05.structural/v1"
+      },
+      "name": "durable.fresh_restart_reactivate_r05",
+      "passed": true
+    },
+    {
+      "detail": {
+        "provider": "dual.reality+r05.structural/v1",
+        "zipper_layers": {
+          "cross_layer_observations": 2352,
+          "layer_region_counts": {
+            "native.reality.structural/v1": 404,
+            "phoenix.r05.structural/v1": 394
+          },
+          "structural_layers": [
+            "native.reality.structural/v1",
+            "phoenix.r05.structural/v1"
+          ]
+        }
+      },
+      "name": "durable.fresh_restart_reactivate_dual",
+      "passed": true
+    },
+    {
+      "detail": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "durable generation is not current against live environment (source_current=false, pharos_match=true, auth_match=true); pass policy allow_historical or rebuild",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "NOT_CURRENT",
+              "message": "durable generation is not current against live environment (source_current=false, pharos_match=true, auth_match=true); pass policy allow_historical or rebuild"
+            }
+          }
+        }
+      },
+      "name": "durable.stale_r05_rejected_under_require_current",
+      "passed": true
+    },
+    {
+      "detail": {
+        "stderr_len": 880
+      },
+      "name": "process.clean_shutdown",
+      "passed": true
+    }
+  ],
+  "gateway_sha256": "dc22f5ad75bfa413483ffbf70f0490e775aa60c084d90d533f8fca360f517bb6",
+  "organ_sha256": "8b24154af2dc12f9db1303345324f2ea60f1ea7a87e7b473e4772db144d00407",
+  "passed": 17,
+  "r05_registry_sha256": "d8f8fde2f019a98d34646cd9954015091db2fdf4df4bf08e60d130735ef0c9b7",
+  "schema": "memory-ascent.reality-v-tour-receipt/v1",
+  "shortrun_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+  "total": 17
+}

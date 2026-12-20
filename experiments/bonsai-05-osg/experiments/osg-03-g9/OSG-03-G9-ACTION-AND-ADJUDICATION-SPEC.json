@@ -1,0 +1,83 @@
+{
+  "schema": "bonsai05.osg03.g9.action_and_adjudication_spec.v1",
+  "experiment_id": "BONSAI-05 · OSG-03-G9",
+  "legal_action_catalog": [
+    {
+      "action": "InspectPublicContract",
+      "permitted_inputs": ["public_question", "public_subject", "budget_cap", "token_charge", "combined_source_tokens", "admitted_spans"],
+      "forbidden_inputs": ["gold_spans", "gold_target_ids", "adjudicated_conflict_labels", "hidden_completeness_judgments"],
+      "cost_model": "0 tokens, 0 verification units"
+    },
+    {
+      "action": "RunTempLifecycleOpposition",
+      "permitted_inputs": ["admitted_spans", "secondary_acquired_spans", "revision_id"],
+      "forbidden_inputs": ["gold_spans", "gold_target_ids", "adjudicated_conflict_labels"],
+      "cost_model": "0 acquisition tokens, 0.75-1.0 verification units"
+    },
+    {
+      "action": "TargetedPublicSpanRead",
+      "permitted_inputs": ["public_slot_anchor_keywords", "public_before_text", "public_after_text"],
+      "forbidden_inputs": ["gold_spans", "gold_target_ids", "reference.json"],
+      "cost_model": "Exact bounded tokens read (<=500 tokens/slot) + bytes_inspected logged + 0.5 verification units"
+    },
+    {
+      "action": "EscalateVerification",
+      "permitted_inputs": ["public_coverage_contract", "prg_uncertainty_bounds"],
+      "forbidden_inputs": ["gold_spans", "hidden_labels"],
+      "cost_model": "1.25-2.0 verification units"
+    },
+    {
+      "action": "EmitOperationalDisposition",
+      "permitted_inputs": ["public_contract", "temp_opposition_outcome", "acquired_spans"],
+      "forbidden_inputs": ["gold_spans", "hidden_labels"],
+      "publication_class_ceiling": "ProvisionalObservation (State 3 only)"
+    },
+    {
+      "action": "AbstainUnresolved",
+      "permitted_inputs": ["explicitly_unresolved_obligations"],
+      "forbidden_inputs": ["gold_spans", "hidden_labels"],
+      "publication_class_ceiling": "ProvisionalObservation"
+    },
+    {
+      "action": "AbstainVerificationUnavailable",
+      "permitted_inputs": ["verification_channel_available == false"],
+      "forbidden_inputs": ["gold_spans", "hidden_labels"],
+      "publication_class_ceiling": "ProvisionalObservation"
+    }
+  ],
+  "seven_visibility_stages": [
+    "source_present",
+    "lexical_reachability_estimate",
+    "acquired_visibility_tokens",
+    "admitted_visibility_tokens",
+    "extracted_proposal_count",
+    "interpreted_record_count",
+    "operational_disposition"
+  ],
+  "semantic_adjudication_8_classes": [
+    "SupportedCurrentAssertion",
+    "ContradictedCurrentAssertion",
+    "HistoricallyValidAssertion",
+    "SupersededAssertion",
+    "ConditionalOrProspectiveAssertion",
+    "UnresolvedIdentity",
+    "InsufficientEvidence",
+    "UnavailableVerification"
+  ],
+  "contradiction_vs_supersession_reconciliation": {
+    "ContradictedCurrentAssertion": "Two categorical, current-standing assertions within the SAME revision snapshot attribute mutually incompatible lifecycle states to the SAME operation/subject WITHOUT an explicit controlling amendment or supersession clause reconciling them.",
+    "SupersededAssertion": "An earlier documentary assertion is explicitly replaced, corrected, or overridden by a dated later entry or controlling amendment clause (e.g., 'superseded by', 'amended by', 'this is now the standing result', 'replaces earlier') that establishes a single unambiguous current standing state.",
+    "HistoricallyValidAssertion": "An assertion explicitly scoped to an earlier revision or archived historical period ('previously', 'prior to cutover', 'in an earlier revision', 'before' revision vs 'after' revision).",
+    "ConditionalOrProspectiveAssertion": "An assertion gated on a condition ('if', 'unless', 'provided that') or unmet prerequisite ('waits for', 'until', 'planned').",
+    "UnresolvedIdentity": "Two statements may refer to the same or different entities/operations across a lexical gap where identity binding cannot be established solely from public lexical anchors without human adjudication.",
+    "InsufficientEvidence": "Visible evidence under budget truncation does not contain the spans required to support or refute the public obligation (absence NEVER treated as negation).",
+    "UnavailableVerification": "Required external or cross-document verification channel is explicitly unavailable or inconclusive."
+  },
+  "blinded_review_protocol": {
+    "arm_identities_blinded": true,
+    "minimum_independent_reviewers": 2,
+    "disagreements_preserved_verbatim": true,
+    "post_output_gold_rubric_changes_permitted": false,
+    "role_separation_disclosure_required": true
+  }
+}

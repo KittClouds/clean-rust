@@ -1,0 +1,50 @@
+{
+  "schema": "alpine_ettin.resource_and_custody_plan/1",
+  "measured_host_baseline": {
+    "timestamp": "2026-12-07T03:15:22-05:00",
+    "cpu_model": "AMD Ryzen 7 5800X3D 8-Core Processor (8C/16T)",
+    "ram_total_gib": 31.89,
+    "ram_free_gib": 6.58,
+    "gpu_model": "NVIDIA GeForce RTX 3080",
+    "gpu_vram_gib": 12.00,
+    "cuda_available": true,
+    "torch_version": "2.11.0+cu128",
+    "python_version": "3.13.15",
+    "rustc_version": "1.96.0",
+    "drive_c_free_gib": 148.02,
+    "drive_d_free_gib": 302.03
+  },
+  "prospective_envelope": {
+    "no_unrelated_process_termination": true,
+    "max_concurrent_gpu_trainers": 1,
+    "max_concurrent_cpu_workers": 2,
+    "per_process_ram_cap_mib": 2560,
+    "host_free_ram_reserve_gib": 2.50,
+    "gpu_vram_cap_gib": 4.00,
+    "cumulative_cpu_cap_s": 7200.0,
+    "cumulative_gpu_wall_cap_s": 3600.0,
+    "verification_cpu_reserve_s": 600.0,
+    "max_workspace_disk_mib": 200.0,
+    "max_research_bank_disk_gib": 4.00,
+    "bench_host_cpu_quiet_threshold_pct": 15.0,
+    "bench_timing_contract": "3 independent processes x (5 warmups + 30 measured reps), p50/p95 + raw",
+    "max_json_files_per_leaf_dir": 40
+  },
+  "population_custody": {
+    "workspace_root": "C:\\code land\\clean-rust\\experiments\\alpine-ettin-ae-01-summit-and-descent-v01",
+    "bulk_bank_root": "D:\\Kinetic-Kammi\\Research-Banks\\AE-01",
+    "confirm_custody_dir": "D:\\Kinetic-Kammi\\Research-Banks\\AE-01\\populations\\confirm_custody",
+    "sealed_external_exclusion": [
+      "DA-FRESH",
+      "Atlas-Q",
+      "SciER",
+      "GUM_court_mental",
+      ".parquet",
+      "M1_LLM",
+      "fpi-00-* DEV_CONFIRM",
+      "fpi-seam-* DEV_CONFIRM",
+      "wm-01e"
+    ],
+    "confirm_access_rule": "Training, calibration, and model selection scripts enforce runtime path block preventing any read of confirm_custody prior to STATISTICAL-PRECOMMITMENT.json and SPECIMEN-FREEZE-MANIFEST.json lock."
+  }
+}

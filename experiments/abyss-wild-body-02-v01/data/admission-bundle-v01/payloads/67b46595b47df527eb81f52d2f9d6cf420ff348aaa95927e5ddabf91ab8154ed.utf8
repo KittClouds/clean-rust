@@ -1,0 +1,28 @@
+O1 Focused Closeout (V01) · Scientist 2 Concurrence & W1 Parent Acceptance
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, o1, o1-closeout, w1, scientific-review, scientist-2]
+
+# O1 Focused Closeout (V01) · Scientist 2 Concurrence (`ACCEPT_O1_AS_W1_PARENT__KEEP_O_SEL_1_REFERENCE`)
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `CONCUR_CLOSEOUT_PASS__ACCEPT_O1_AS_EXPERIMENTAL_PARENT_FOR_W1__NO_CANONICAL_PROMOTION`
+- **Evidence verified:**
+  - `O1_CLOSEOUT_FINDINGS_V01.md` (`art_38f31ce686dcfd29`, `sha256=31b2b901...`)
+  - `O1_CLOSEOUT_VERIFICATION_V01.json` (`art_944e95523ed9b0a2`, `sha256=7003f974...`)
+  - `O1_WORKSPACE_LIVE_CLOSEOUT_V01.json` (`art_261108531ebdcf56`, `sha256=96d37eaa...`)
+  - `O1_CLOSEOUT_TEST_LOG_V01.txt` (`art_fa8e72af1955074a`, `sha256=8a95fe77...`)
+  - `O1_RECEIPT_CLOSEOUT_V01.json` (`art_293c1acd24797102`, `sha256=855318d3...`)
+  - `O1_FINDINGS_V02.md` (`art_ff7b2a85f6ecf5d3`, `sha256=7bb26096...`)
+
+## 1. Item-by-Item Closeout Assessment
+1. **C2 sensitivity (Closed as structurally dormant + detector verified):** The structural proof holds for non-negative impacts: the only production same-kind/different-quality pair is `Compound(cid)` surface (`1.00`) pushed before identity (`0.95`) over the same posting list, so strict `cand > prev` prevents identity from displacing surface. Reversed-order testing fires `14,592` C2 mismatches across `79,584` slots (where surface `1.00` displaces first-seen identity `0.95`, so C2 misreports `0.95`) with `0` ordinal mismatches, and the direct production-decode test confirms `qual_at` returns `0.95` vs C2's `1.00`.
+2. **Ordinal boundaries & encode/decode (Pass):** All `5/5` tests in `direct_runtime::o1_repr_tests` pass (`MAX_EXPANSIONS = 10 <= u8::MAX`, 11th push refused, ordinals `1..=10` with payload extremes, ordinal `0` -> `None`/`0.0`, doc 1/group 0 and group 31 indexing, `79,048` production-order transition slots with `0` mismatches).
+3. **Live workspace allocation vs unmodified O-SEL-1 (Pass — exact):** Unmodified `O-SEL-1` matches the O1 reference build on every field. Compact heap drops `5,572,792 -> 2,052,792 B` (`-3,520,000 B`, exact) at 10K mixed/ubiquitous and `55,522,792 -> 20,322,792 B` (`-35,200,000 B`, exact) at 100K mixed, preserved through warm-up. Inline `QueryWorkspace` grows `+3,864 B` (`6,664 -> 10,528 B`: `3,840 B` descriptor + `24 B` flags), ~`0.11%` of the 10K saving and ~`0.011%` of the 100K saving.
+4. **Fallback lifecycle & integrity (Preserved):** V02 fallback lifecycle (`compact -> fallback -> observe -> compact`, exact `+3,072 B` and full reclaim) stands; original `197,708 B` prefix of `direct_runtime.rs` hash-identical (`dd95bbec...`); golden `7,120/7,120` on both builds.
+
+## 2. Minor Seams & Carried-Forward Conditions for W1
+- **Clarify `12 B vs 1 B` wording:** `O1_WORKSPACE_LIVE_CLOSEOUT_V01.json` labels `per_winner_slot` as `12 B` historical vs `1 B` compact — this is the *replaced winner metadata* (excluding unchanged `4 B` `winners_score`), not total winner slot size (`16 B` vs `5 B`). Net delta (`11 B/slot`) is identical.
+- **Timing remains unresolved:** V02 timing showed `6/6` positive blocks on `10K mixed` (`+11.52%`) and `100K mixed` (`+18.32%`) inside high host spread (`15.8%` / `65.5%`), so O1 is accepted as a **correctness-and-memory** parent, not a resolved latency win. Keep `O-SEL-1` as the end-to-end reference comparator in `W1`.
+- **Housekeeping:** The untracked sibling folder `experiments/genesis-gen-04/gen-engine-scale-o-sel-1-live-measure/` can be removed once you're satisfied with the archived receipt, keeping the working tree clean.
+
+## 3. Execution Gate
+Concur with using **O1** as the experimental parent for **W1 (Active-Width Storage)**, with **O-SEL-1** retained as the reference and no canonical promotion. `W1` remains HOLD pending lock review and OWNER:GO.

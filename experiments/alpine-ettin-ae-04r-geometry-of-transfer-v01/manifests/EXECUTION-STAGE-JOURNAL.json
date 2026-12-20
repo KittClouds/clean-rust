@@ -1,0 +1,95 @@
+{
+ "schema": "ae04r.execution_stage_journal/1",
+ "stages": [
+  {
+   "stage": "R00",
+   "scripts": [
+    "runs/r00_adjudication.py",
+    "runs/r00_compiled_reexec.py"
+   ],
+   "result_manifests": [
+    "PREDECESSOR-SOURCE-VERIFICATION.json",
+    "INDEPENDENT-REFERENCE-COVERAGE.json",
+    "SCALE-DEFECT-REGRESSION.json",
+    "POLICY-REEXECUTION-VERIFICATION.json"
+   ],
+   "elapsed_s": 19.6,
+   "status": "executed"
+  },
+  {
+   "stage": "R01",
+   "scripts": [
+    "ae04r/tabular.py",
+    "runs/r01_transport_kill.py"
+   ],
+   "result_manifests": [
+    "R01-TRANSPORT-KILL.json",
+    "SEED-BLOCK-AUDIT.json"
+   ],
+   "elapsed_s": 48.5,
+   "status": "executed; kill rule not triggered"
+  },
+  {
+   "stage": "W1-W5",
+   "scripts": [
+    "runs/witnesses_w1_w5.py"
+   ],
+   "result_manifests": [
+    "ANALYTICAL-WITNESSES-AE04R.json"
+   ],
+   "status": "executed; W2 not reproduced in searched family"
+  },
+  {
+   "stage": "R02-R05",
+   "scripts": [
+    "runs/r02_r05_composition.py"
+   ],
+   "result_manifests": [
+    "R02-R05-COMPOSITION-BOUNDS-NULL.json"
+   ],
+   "elapsed_s": 25.2,
+   "status": "executed"
+  },
+  {
+   "stage": "R09",
+   "scripts": [
+    "ae04r/restore.py",
+    "runs/r09_child.py",
+    "runs/r09_persistence.py"
+   ],
+   "result_manifests": [
+    "R09-PROVENANCE-CONTINUATION.json"
+   ],
+   "elapsed_s": 40.3,
+   "status": "executed"
+  },
+  {
+   "stage": "Verification",
+   "scripts": [
+    "verifier/verify_ae04r.py"
+   ],
+   "result_manifests": [
+    "INDEPENDENT-VERIFICATION-AE04R.json"
+   ],
+   "status": "executed"
+  },
+  {
+   "stage": "Close",
+   "scripts": [
+    "runs/make_closeout_ae04r.py",
+    "runs/make_freeze_ae04r.py"
+   ],
+   "result_manifests": [
+    "EXECUTION-TERMINATION-DISPOSITION.json",
+    "EXECUTION-STAGE-JOURNAL.json",
+    "AE04-OUTSTANDING-OBLIGATIONS-MATRIX.json",
+    "LACEY-PACKETS-AE04R.json",
+    "GATE-DISPOSITION-AE04R.json",
+    "HYPOTHESIS-DISPOSITION-AE04R.json",
+    "SOURCE-AND-GENERATION-FREEZE.json"
+   ],
+   "status": "executed for freeze and manifest; REGISTRATION PENDING (pipe timeout, zero artifacts ingested)"
+  }
+ ],
+ "resource_note": "Wall times are provisional on a busy host. Cumulative envelope (8 h) is far from exhausted; no GPU used."
+}

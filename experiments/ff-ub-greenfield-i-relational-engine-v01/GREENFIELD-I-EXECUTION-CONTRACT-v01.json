@@ -1,0 +1,89 @@
+{
+  "schema": "ff-greenfield-i-execution-contract-v1",
+  "campaign": "ff-ub-greenfield-i-relational-engine-v01",
+  "principal_engineer": "Fabbi",
+  "scientific_collaborator": "Scientist 1",
+  "classification": "explicitly nonblind iterative frozen-backbone engineering development",
+  "qualification": "HOLD",
+  "owner_go_date": "2026-12-04",
+  "history": {
+    "gf0_a": "preserved PASS_SYNTHETIC_COMPOSITION only",
+    "gf1_p0": "preserved stop; do not resume",
+    "gf1_p0r": "preserved preparation incident and CF01 receipt; do not reopen old escrow",
+    "r1_truth_and_p0_escrow": "excluded"
+  },
+  "tier": {
+    "selected": "CORE",
+    "states": 384,
+    "roots": {"DEV-A": 128, "DEV-B": 128, "DEV-C": 128},
+    "cells_per_root": {"GOAL_REACHED": 32, "UNIQUE_APPLICABLE": 32, "MULTIPLE_APPLICABLE": 32, "COMPLETE_INVENTORY_NO_APPLICABLE": 32},
+    "candidates_per_state": 36,
+    "menu_sizes": [12, 24, 36],
+    "rollout_starts": 96,
+    "rollout_starts_per_root": 32,
+    "maximum_decisions_per_trajectory_including_initial": 8,
+    "extended_768_state_tier_selected": false,
+    "selection_basis": "prospective live host/disk/GPU resource snapshot and fixed hard caps, before model outcomes"
+  },
+  "population": {
+    "namespace": "FFG1-REL-ROOT-v01",
+    "root_derivation": "SHA256(UTF8('FFG1-REL-ROOT-v01') || NUL || UTF8(campaign) || NUL || UTF8(root_label))",
+    "request_derivation": "first16(SHA256(UTF8('FFG1-REL-REQUEST-v01') || NUL || root_seed_raw || counter_u64_be))",
+    "state_domain": "FFG1-REL-STATE-v01",
+    "candidate_derivation": "first16(SHA256(UTF8('FFG1-REL-CANDIDATE-v01') || NUL || request_id_raw || occurrence_u32_be || rendered_text_sha256_raw))",
+    "canonical_encoding": "UTF-8 JSON; sorted keys; compact separators; ensure_ascii=false; allow_nan=false; no Unicode normalization",
+    "truth_policy": "Fresh nonblind DEV-A/B/C truth may be read only by the declared evaluator after the corresponding prediction commit; no historical truth is imported.",
+    "runtime_information": "Public request/state/menu, bound observer outputs and independently verified public terminal witnesses only; evaluator labels, roots/cells/families and privileged graph are barred from policy selection.",
+    "terminal_population": "closed"
+  },
+  "policies": ["R_NATIVE", "Q_NATIVE", "N_PUBLIC_U0", "N_PUBLIC_U1", "R_INCIDENCE_MASKED", "GF_C0_LEGACY", "GF_C0_TYPED", "GOAL_ENDPOINT_LEXICAL", "PUBLIC_TEXT_RELATIONAL", "PRIVILEGED_GRAPH_REFERENCE_POSTCOMMIT"],
+  "neutralization": {
+    "asset": "ALIAS-SELECTION.json bound by SOURCE-MAP-v01.json",
+    "candidate_alias_range": [2, 127],
+    "U0": "Label-blind deterministic hash walk selects a neutral Goal alias outside the complete 36-candidate universe and reuses it for nested 12/24/36 views.",
+    "U1": "Label-blind deterministic hash walk selects per displayed menu, outside visible aliases, Current and reserved aliases; omitted-candidate collisions are allowed and reported.",
+    "modes": ["FIXED_FULL_UNIVERSE", "STANDALONE_MENU"],
+    "alias_controls": ["U0", "U1"]
+  },
+  "deterministic_comparators": {
+    "goal_endpoint_lexical": "Reports only public Current=Goal; does not select a relational action.",
+    "public_text_relational": "Exact parser for original/contains/passive, then BFS over public candidate facts; selects the lowest occurrence ID among first edges on a shortest Current-to-Goal path; COMPLETE only for Current=Goal, BLOCKED only when inventory is complete and no path exists, otherwise UNKNOWN on parse ambiguity or incomplete inventory.",
+    "privileged_graph_reference": "Postcommit evaluator only; may read generated evaluator truth and is never importable by runtime policy code."
+  },
+  "stress_arms": ["MENU_SCALING", "CANDIDATE_PERMUTATION", "IDENTITY_SUBSTITUTION", "PREDICATE_ORIENTATION", "AMBIGUOUS_DUPLICATE_TEXT", "MISSING_INFORMATION", "MULTIPLE_VALID_ACTIONS"],
+  "typed_action_rules": {
+    "continue_candidate": "Q and N-PUBLIC U0 select the same validated current-menu candidate occurrence",
+    "complete": "only valid, noncontradicted GOAL_REACHED witness",
+    "blocked": "only valid complete-inventory NO_APPLICABLE_CONTINUATION witness",
+    "unknown": "unavailable observation/evidence, disagreement, stale identity, ambiguity, invalid/contradictory witness or insufficient information",
+    "witness_assisted_analysis": "postcommit evaluator output only; never a runtime policy input"
+  },
+  "rollouts": {"policies": ["R_NATIVE", "Q_NATIVE", "N_PUBLIC_U0", "GF_C0_LEGACY", "GF_C0_TYPED"], "separate_trajectories": true, "splicing": false},
+  "development": {"max_deterministic_revisions": 3, "adaptive_roots": ["DEV-A", "DEV-B"], "confirmation_root": "DEV-C", "dev_c_scored_once_after_freeze": true, "predictions_committed_before_each_version_is_scored": true, "fit_or_optimizer_updates": 0},
+  "limits": {
+    "encoder_input_rows": 1310720,
+    "four_sequence_batches": 327680,
+    "head_scoring_rows": 4194304,
+    "gpu_wall_seconds": 28800,
+    "total_stage_wall_seconds": 32400,
+    "cumulative_cpu_seconds": 3600,
+    "concurrent_cpu_threads": 2,
+    "process_tree_working_set_bytes": 8589934592,
+    "minimum_free_disk_bytes": 34359738368,
+    "total_physical_memory_floor_bytes": 33822867456,
+    "available_physical_memory_floor_bytes": 8589934592,
+    "torch_cuda_reserved_peak_bytes": 4294967296,
+    "minimum_gpu_free_mib_before_load": 7168,
+    "optimizer_updates": 0,
+    "dependency_installation": false
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3080",
+    "uuid": "GPU-e850fbf0-df85-9230-9d82-d284b236261e",
+    "total_mib": 12288,
+    "sharing": "shared; no exclusive lease; no unrelated process termination or interference",
+    "torch_reserved_metric_scope": "process-specific PyTorch caching allocator; not total device memory"
+  },
+  "stage_gate": "No tokenizer/model/CUDA load until exact source/model identities pass and fresh host/disk/GPU pre-load gates pass.",
+  "allocator_baseline": "Fresh process; torch.cuda.is_initialized must be false before model transfer; after CUDA init require allocated/reserved bytes both zero; reset peaks and confirm baselines before loading model/head."
+}

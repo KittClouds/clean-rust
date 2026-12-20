@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BANK-06 Privileged World State Schema v1 (EVALUATOR ONLY)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evaluator_only",
+    "world_id",
+    "dependency_cluster_id",
+    "mechanism_signature_hash",
+    "partition_id",
+    "true_defeater_present",
+    "true_defeater_location",
+    "true_identity_match",
+    "true_temporal_state",
+    "true_verification_channel_reachable",
+    "oracle_complete_info_disposition",
+    "fork_snapshot_digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "bank06.privileged_world.v1" },
+    "evaluator_only": { "const": true },
+    "world_id": { "type": "string" },
+    "dependency_cluster_id": { "type": "string" },
+    "world_template_id": { "type": "string" },
+    "mechanism_signature_hash": { "type": "string" },
+    "partition_id": {
+      "enum": ["TRAIN", "DEV", "P1_PARAM", "P2_REPR", "P3_COMP", "P4_SHIFT"]
+    },
+    "exogenous_rng_seed": { "type": "string" },
+    "true_defeater_present": { "type": "boolean" },
+    "true_defeater_location": {
+      "enum": ["none", "head", "body", "tail_next", "table", "footnote", "cross_doc"]
+    },
+    "true_identity_match": { "type": "boolean" },
+    "true_temporal_state": {
+      "enum": [
+        "StandingSupport",
+        "StandingContradiction",
+        "ExplicitSupersession",
+        "HistoricalEvolution",
+        "ConditionalProspective",
+        "UnidentifiableUnderLegalChannels"
+      ]
+    },
+    "true_verification_channel_reachable": { "type": "boolean" },
+    "oracle_complete_info_disposition": {
+      "enum": ["Supported", "Contradicted", "Superseded", "Unresolved", "VerificationUnavailable"]
+    },
+    "fork_snapshot_digest": { "type": "string" }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "campaign": "sbp-07-pathways-of-influence-v01",
+  "camp": "Camp III",
+  "disposition": "INDEPENDENT_EXPLORATORY_RESEARCH",
+  "qualification": "HOLD",
+  "stage_0": {
+    "campaign": "sbp-07-pathways-of-influence-v01",
+    "stage": "Stage 0",
+    "status": "PASS",
+    "stage_a_unlocked": true,
+    "stage_b_unlocked": true,
+    "stage_c_unlocked": true,
+    "stage_d_unlocked": true
+  },
+  "stage_a_gate": {
+    "gate_name": "Stage_A_Interface_Sufficiency",
+    "a1_static3_dynamic4_both_2bits_and_closure": true,
+    "a2_parity_vs_oneway_vs_interactive_exact": true,
+    "a3_c5_chromatic_3_exact": true,
+    "a4_cut_bounds_exact": true,
+    "a5_multihop_loss_locations_exact": true,
+    "order_invariance_passed": true,
+    "passed": true
+  },
+  "stage_b_gate": {
+    "gate_name": "Stage_B_Propagation_Geography",
+    "dev_selected_strongest_simple_baseline": "P01_Direct_Shortest_4b",
+    "diamond_cut4_leakage_reduction_pct": 100.0,
+    "clears_20pct_leakage_gate_on_convergent": true,
+    "barbell_cut1_bottleneck_separated": true,
+    "chain_L8_deadline_separated": true,
+    "noisy_addr_wrong_recipient_guarded": true,
+    "order_invariance_passed": true,
+    "passed": true
+  },
+  "stage_c_gate": {
+    "gate_name": "Stage_C_Influence_Dynamics",
+    "c1_jacobian_fd_passed": true,
+    "c2_coherent_04_and_rms_00894_verified": true,
+    "c5_coupling_instability_12_verified": true,
+    "c3_local_small_global_blowup_t500": true,
+    "c3_orth_clears_20pct_drift_red_on_persistent_bias": true,
+    "c4_suppression_counterexample_kills_useful_transfer": true,
+    "c3_target_switch_exposes_static_orth_gap": true,
+    "order_invariance_passed": true,
+    "passed": true
+  },
+  "stage_d_gate": {
+    "gate_name": "Stage_D_Temporal_Validity",
+    "t2_t4_t5_zero_known_stale_and_zero_dups": true,
+    "t0_payload_only_fails_known_stale_and_epoch": true,
+    "t1_version_no_dedup_fails_dups": true,
+    "t3_lease_lowers_global_stale_at_coverage_cost": true,
+    "t5_matches_t4_safety_with_over_90pct_smaller_state": true,
+    "d3_unseen_invalidation_distinction_verified": true,
+    "order_invariance_passed": true,
+    "passed": true
+  },
+  "stage_b_diamond_leak_red_pct": 100.0,
+  "stage_c_r3_500_orth_leak_red_pct": 88.89,
+  "stage_d_t5_meta_red_vs_log_pct": 93.75,
+  "total_paired_stochastic_episodes": 4680
+}

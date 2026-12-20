@@ -1,0 +1,30 @@
+{
+  "bound_contract": "gamma_8 butterfly error bound over two exact-power-of-two 256-coordinate Hadamard rounds; center dot gamma bound; score enclosure is qnorm*residual_l2 + scorer finite-arithmetic bound",
+  "campaign": "abyss-aperture-forge-01-v01",
+  "domain": {
+    "dimension": 768,
+    "finite_only": true,
+    "max_abs_coordinate": 2.0
+  },
+  "independent_checks": {
+    "exact_score_interval_containment": 10380,
+    "independent_centroid_f32_matches": 16,
+    "ranking_parity_queries": 12,
+    "residual_norm_enclosures": 865
+  },
+  "independent_reference": "standalone Python implementation; independent SplitMix64/Hadamard, independent Lloyd-Max codebook, PHXTQ001 parser, math.fsum exact score oracle",
+  "limitations": [
+    "Finite parity covers the frozen 865\u00d7768 data and 12 exposed queries; it is not a theorem for arbitrary inputs.",
+    "Optimized TQ4 approximate scorer lacks a deterministic score-error enclosure.",
+    "Arithmetic does not establish source authority or freshness."
+  ],
+  "mismatches": {
+    "centroids": 0,
+    "residual_enclosures": 0,
+    "score_containment": 0,
+    "top_k_order": 0
+  },
+  "schema": "abyss.aperture_forge.arithmetic_ledger.v1",
+  "synthetic_zero_query_tie_refusals": 1,
+  "target": "exact real inner product of stored binary32 values"
+}

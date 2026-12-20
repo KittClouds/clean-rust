@@ -1,0 +1,35 @@
+{
+  "schema": "orraenix-consolidation/source-provenance-binding-v1",
+  "captured_utc": "2026-12-12T23:32:30Z",
+  "deployed_incumbent": {
+    "live_path": "C:\\Users\\shuga\\AppData\\Local\\KammiLinkV01\\bin\\kammi-link-gateway-live-bd9ee4b6242a.exe",
+    "isolated_copy_path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\copy\\bin\\gateway.exe",
+    "size_bytes": 17800192,
+    "sha256": "bd9ee4b6242a317eda86555153f1561dab59046e7de5a64d4166b4b8389452a1",
+    "includes_orraenix_surface": false
+  },
+  "workspace_source_repro": {
+    "git_head": "623ee554",
+    "dirty_files_observed": [
+      "program-infrastructure/kammi-hybrid-runtime/Cargo.lock",
+      "program-infrastructure/kammi-link-v01/Cargo.lock",
+      "program-infrastructure/kammi-link-v01/crates/kammi-link-mcp/src/bin/kammi_link_mcp.rs",
+      "program-infrastructure/kammi-link-v01/crates/kammi-link-mcp/src/lib.rs",
+      "program-infrastructure/kammi-link-v01/crates/kammi-link-mcp/src/bin/orraenix_gemini_bridge.rs"
+    ],
+    "built_exe_path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\target\\release\\kammi-link-gateway.exe",
+    "built_sha256": "8c9d994e053bf508d7270744360db60281649e381205e15d9fe73e42e791cce8",
+    "build_receipt": "C:\\code land\\clean-rust\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\SOURCE-REPRO-BUILD-V02.json",
+    "includes_orraenix_surface": true
+  },
+  "exact_functional_parity": {
+    "receipt": "C:\\code land\\clean-rust\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\PARITY-SOURCE-REPRO-VS-INCUMBENT-V02.json",
+    "queries_compared": 11,
+    "mismatch_count": 0,
+    "exact_parity": true,
+    "all_backends_verified": true,
+    "all_security_controls_passed": true
+  },
+  "disposition": "PROVENANCE_BOUND_BY_SOURCE_AND_EXACT_BITWISE_PARITY",
+  "note": "Binary hashes differ solely due to the uncommitted local Gemini ORRÆNIX bridge additions in kammi-link-mcp/src/lib.rs and 4 Cargo.lock entries; all hybrid retrieval, authorization, revocation, and scoring behavior is 100% bit-for-bit identical across all 11 parity queries and 3 security controls."
+}

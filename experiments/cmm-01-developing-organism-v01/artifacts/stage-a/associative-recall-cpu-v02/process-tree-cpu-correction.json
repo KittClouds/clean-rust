@@ -1,0 +1,84 @@
+{
+  "correction_id": "A3-process-tree-cpu-correction-20261212-01",
+  "attempt_id": "A3-assoc-recall-cmm-vs-ctm-cpu-screen-20261212-01",
+  "reason": "Windows venv launcher exits before its child Python process; the runner read launcher counters after exit and wrote near-zero CPU values.",
+  "authoritative_measurement": "Independent process-tree watcher sampled Win32_Process kernel and user CPU counters every 2 seconds and retained lower bounds per run.",
+  "raw_run_records_path": "experiments\\cmm-01-developing-organism-v01\\artifacts\\stage-a\\associative-recall-cpu-v02\\run-records.jsonl",
+  "raw_run_records_sha256": "75F8B4F6523269E7AAEB262BF5C5BBAA8C2E0F13EDF830A0A0E484DEFCFE6158",
+  "raw_aggregate_summary_sha256": "1BA92E31BAFC1AE15781C0D5A634536B1FAE2DE1B90C163B28A35B270E45AC62",
+  "corrected_receipts_path": "experiments\\cmm-01-developing-organism-v01\\artifacts\\stage-a\\associative-recall-cpu-v02\\process-tree-cpu-receipts.jsonl",
+  "corrected_receipts_sha256": "292F8324EA05830D30E005EBB49D372BE937D22E9F60DE17AC4B4C0731A1D21B",
+  "raw_runner_cpu_seconds": 0.11,
+  "corrected_process_tree_cpu_seconds_lower_bound": 18290.109,
+  "corrected_process_tree_cpu_hours_lower_bound": 5.080585833333333,
+  "per_run": [
+    {
+      "run": "CMM-seed-0",
+      "model": "CMM",
+      "seed": 0,
+      "status": "COMPLETED",
+      "process_tree_cpu_seconds_lower_bound": 4482.0,
+      "process_tree_cpu_hours_lower_bound": 1.245,
+      "summary_json_present": true,
+      "sampling_method": "Sum of Win32_Process KernelModeTime and UserModeTime for the venv launcher and all Python descendants, sampled every 2 seconds; value is a lower bound.",
+      "sampled_utc": "2026-12-12T18:33:49.0535824Z"
+    },
+    {
+      "run": "CMM-seed-1",
+      "model": "CMM",
+      "seed": 1,
+      "status": "COMPLETED",
+      "process_tree_cpu_seconds_lower_bound": 4539.391,
+      "process_tree_cpu_hours_lower_bound": 1.260942,
+      "summary_json_present": true,
+      "sampling_method": "Sum of Win32_Process KernelModeTime and UserModeTime for the venv launcher and all Python descendants, sampled every 2 seconds; value is a lower bound.",
+      "sampled_utc": "2026-12-12T18:50:40.0257524Z"
+    },
+    {
+      "run": "CMM-seed-2",
+      "model": "CMM",
+      "seed": 2,
+      "status": "COMPLETED",
+      "process_tree_cpu_seconds_lower_bound": 4689.406,
+      "process_tree_cpu_hours_lower_bound": 1.302613,
+      "summary_json_present": true,
+      "sampling_method": "Sum of Win32_Process KernelModeTime and UserModeTime for the venv launcher and all Python descendants, sampled every 2 seconds; value is a lower bound.",
+      "sampled_utc": "2026-12-12T19:10:47.4845742Z"
+    },
+    {
+      "run": "CTM-seed-0",
+      "model": "CTM",
+      "seed": 0,
+      "status": "COMPLETED",
+      "process_tree_cpu_seconds_lower_bound": 1442.828,
+      "process_tree_cpu_hours_lower_bound": 0.400786,
+      "summary_json_present": true,
+      "sampling_method": "Sum of Win32_Process KernelModeTime and UserModeTime for the venv launcher and all Python descendants, sampled every 2 seconds; value is a lower bound.",
+      "sampled_utc": "2026-12-12T19:17:11.8087222Z"
+    },
+    {
+      "run": "CTM-seed-1",
+      "model": "CTM",
+      "seed": 1,
+      "status": "COMPLETED",
+      "process_tree_cpu_seconds_lower_bound": 1568.812,
+      "process_tree_cpu_hours_lower_bound": 0.435781,
+      "summary_json_present": true,
+      "sampling_method": "Sum of Win32_Process KernelModeTime and UserModeTime for the venv launcher and all Python descendants, sampled every 2 seconds; value is a lower bound.",
+      "sampled_utc": "2026-12-12T19:24:05.9301497Z"
+    },
+    {
+      "run": "CTM-seed-2",
+      "model": "CTM",
+      "seed": 2,
+      "status": "COMPLETED",
+      "process_tree_cpu_seconds_lower_bound": 1567.672,
+      "process_tree_cpu_hours_lower_bound": 0.435464,
+      "summary_json_present": true,
+      "sampling_method": "Sum of Win32_Process KernelModeTime and UserModeTime for the venv launcher and all Python descendants, sampled every 2 seconds; value is a lower bound.",
+      "sampled_utc": "2026-12-12T19:31:04.7956758Z"
+    }
+  ],
+  "status": "CORRECTED_LOWER_BOUND_AUTHORITATIVE_RAW_RUN_RECORDS_PRESERVED",
+  "created_utc": "2026-12-12T19:37:16.8613433Z"
+}

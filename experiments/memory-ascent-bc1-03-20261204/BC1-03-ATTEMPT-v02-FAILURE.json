@@ -1,0 +1,22 @@
+{
+  "attempt_id": "BC1-03-ATTEMPT-v02-FAILURE",
+  "run_name": "bc1-03-release-v02",
+  "status": "INCOMPLETE_PRESERVED",
+  "failure_class": "measurement_harness_sampler_gate",
+  "gateway_integrity_failure": false,
+  "observed": "All workload phases and both five-second idle/recovery windows completed; sampler yielded 28 periodic samples in each required window, below the frozen >=40 check.",
+  "cause": "The harness performed a Toolhelp thread census on every nominal 100 ms sample; observed p50 cadence was approximately 191 ms.",
+  "workload_run_counted": false,
+  "automatic_retry": false,
+  "preserved_files": [
+    "results/bc1-03-release-v02-failure-run-1.json",
+    "results/bc1-03-release-v02-run-1-memory.jsonl",
+    "results/bc1-03-release-v02-run-1.sqlite",
+    "results/bc1-03-release-v02-progress.json",
+    "results/bc1-03-release-v02-boundary-receipts.json"
+  ],
+  "followup": "A new v03 freeze reduces thread-census frequency to one in ten periodic samples; memory/cpu/handle process and job counters remain sampled each period. The fixed workload and gateway binaries are unchanged.",
+  "v02_failure_receipt_sha256": "80e3e3e32f03e4e95b06f633f78e430f9f5fca9679e5af70ab6349f2e0c818a1",
+  "timeseries_sha256": "69f206065ddba8ba77406440ee1e185005b390ee0051a9ac225288db19e488a2",
+  "created_utc": "2026-12-04T14:30:00+00:00"
+}

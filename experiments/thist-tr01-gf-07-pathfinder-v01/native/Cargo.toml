@@ -1,0 +1,20 @@
+[package]
+name = "thist_gf07"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Greenfield VII, Pathfinder. Isolated research crate; no dependency on any other lab's crate.
+# The First Breath codec is used from a separate crate (../native-fb) so these organs never depend on it.
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = "1.0"
+
+[profile.release]
+debug = false
+codegen-units = 1
+
+[workspace]

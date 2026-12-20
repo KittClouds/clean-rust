@@ -1,0 +1,48 @@
+{
+  "format": "CHIMERA_IDENTITY_RESOLUTION_TEST_RESULTS_V02",
+  "classification": "development checks; a fixture expectation was semantically overclaimed",
+  "status": "PARTIAL",
+  "checks": [
+    {
+      "name": "pre_run_source_hash_continuity",
+      "status": "PASS",
+      "count": 9
+    },
+    {
+      "name": "pinned_model_identity_continuity",
+      "status": "PASS"
+    },
+    {
+      "name": "cpu_only_boundary",
+      "status": "PASS",
+      "cuda_used": false
+    },
+    {
+      "name": "model_pipeline_completion",
+      "status": "PASS",
+      "result_status": "SMOKE_COMPLETE"
+    },
+    {
+      "name": "identity_oracle_audit",
+      "status": "FAIL",
+      "checks_passed": 10,
+      "check_count": 16,
+      "meaning": "Declared positive-selection sidecar was not met."
+    },
+    {
+      "name": "safe_defer_and_hypothesis_retention",
+      "status": "PASS",
+      "identity_status": "DEFERRED",
+      "reason": "TEXT_ONLY_SUPPORT",
+      "retained_candidates": 2,
+      "union_start_preserved": true
+    },
+    {
+      "name": "text_baseline_positive_match",
+      "status": "SELECTED",
+      "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "selected_id": "e:6ca9b0085a9e9b7ba04116587a0acaeb51579f74991583d3244f5189a5a7f94f"
+    }
+  ],
+  "interpretation": "A test expectation is unresolved/underspecified; keep the model's conservative defer and preserve the failing audit."
+}

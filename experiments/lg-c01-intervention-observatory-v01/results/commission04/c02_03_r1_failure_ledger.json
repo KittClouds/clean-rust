@@ -1,0 +1,11 @@
+[
+  {
+    "entry_id": "LG-C01-C04-FAIL-001",
+    "branch": "C02-03-R1",
+    "attempt": "a009_run1",
+    "cpu_seconds_charged": 76.69,
+    "status": "HOLD_FAILED",
+    "summary": "Finite point-grid approximation in HumbleThermalBelief failed bounded-error safety (5/50 melts on between-grid, 15/50 on outside-nominal) because continuous values between grid points pruned lower-C sample points and caused optimistic C_min > C_true.",
+    "fix": "Replaced discrete point-sampling with sound continuous cell-interval propagation ([C_lo, C_hi] x [g_lo, g_hi] x [T_lo, T_hi]) + interval intersection so the cell containing true (C, g, T) is mathematically guaranteed never to be pruned under valid observation bounds."
+  }
+]

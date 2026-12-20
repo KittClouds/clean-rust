@@ -1,0 +1,21 @@
+{
+  "run_id": "first-light-smoke-v03-attempt-01",
+  "status": "NO_ADMITTED_GRAPH_TOPOLOGY",
+  "classification": "synthetic extractor diagnostic",
+  "model_contact": true,
+  "device": "cpu",
+  "cuda_initialized": false,
+  "observed": {
+    "jointie_entities": 4,
+    "jointie_relations": 0,
+    "qwen_loaded": false,
+    "greasoner_loaded": false
+  },
+  "artifacts": [
+    "result.json",
+    "result.jointie-stage.json"
+  ],
+  "interpretation": "The extractor returned a feasible assignment containing four entity mentions but no relation claims for this sentence. This is a useful negative behavior witness, not an accuracy estimate.",
+  "implementation_defect": "The CLI summary accessed ranked_nodes even on this valid no-topology terminal; output JSON was written, then the summary raised KeyError. Fixed in the next source revision.",
+  "disposition": "preserved; no Qwen or graph-model inference was run"
+}

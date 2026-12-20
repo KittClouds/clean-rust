@@ -1,0 +1,20 @@
+{
+  "schema":"abyss.physical_eye.dependency_manifest.v1",
+  "policy":"exact direct versions in Cargo.toml and lockfile; each dependency has an implemented role",
+  "dependencies":[
+    {"crate":"bytemuck","version":"1.25.2","role":"safe POD header-to-byte view"},
+    {"crate":"bitvec","version":"1.0.1","role":"dense closure visited-set bits"},
+    {"crate":"memchr","version":"2.8.4","role":"SIMD-capable newline delimiter scanning"},
+    {"crate":"memmap2","version":"0.9.12","role":"read-only view of frozen generation files; one narrow Windows mapping boundary retains a read-only share handle"},
+    {"crate":"hashbrown","version":"0.15.5","role":"temporary ID, proof-node and state indexes"},
+    {"crate":"serde","version":"1.0.230","role":"typed fixture and receipt data"},
+    {"crate":"serde_json","version":"1.0.157","role":"frozen manifest parsing and results"},
+    {"crate":"sha2","version":"0.10.9","role":"established SHA-256 experimental Merkle instrument"},
+    {"crate":"smallvec","version":"1.15.1","role":"small request page sets without per-request heap allocation"},
+    {"crate":"wide","version":"0.7.33","role":"portable SIMD-lane exact integer dot-product comparator; lowering measured, not assumed"},
+    {"crate":"thiserror","version":"2.0.21","role":"typed source and parser errors"},
+    {"crate":"criterion","version":"0.7.0","role":"statistics-oriented microbenchmarks"},
+    {"crate":"dhat","version":"0.3.3","role":"allocation and heap profile in isolated benchmark target"}
+  ],
+  "exclusions":["No custom cryptography","No target-cpu=native contract","No unmeasured rayon or lock-free path","Mmap is not interpreted as physical disk traffic or controlled-cold I/O"]
+}

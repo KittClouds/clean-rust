@@ -1,0 +1,7 @@
+# GR-00 R3 domain ordering clarification
+
+Proposed owner resolution of R2 reconciliation: supersede member-token ordering in packet sections 6.3, 9.2, 12.5 and 12.6 wherever member ordering is specified. Preserve original packet bytes. Within a homogeneous domain, order by typed value: false before true; i64/u64 numerically; str lexicographically by decoded UTF-8 bytes (empty first); entity by identifier bytes. Store this order at publication and use it consistently in registry digest serialization, quantifier traversal, FIND iteration and output, including partial progress and next member. Member token spelling and signature/canonical program encoding remain unchanged. The ordering can change a registry digest and bounded FIND progress; it does not change the four-valued algebra. No extra logical step charges. No other evaluator changes.
+
+Other proposed decisions for the laboratory: `(not (ref a))` is TypeMismatch:TYPE_TERM with otherwise valid operands; `(not event)` is InvalidExpression:SYNTAX (bare symbol, not an instruction head). R3 already has these behaviors. Single-fault normative diagnostics require exact agreement; multi-fault cases require rejection with a valid applicable diagnostic rather than identical precedence, unless precedence is explicitly normative. Preserve no-mutation and whole-file format-error guarantees. Do not reinterpret a differing success/error or format/operation boundary as harmless precedence.
+
+Owner adoption and actual three-way reconciliation are outstanding. No terminal execution authorized by this package itself.

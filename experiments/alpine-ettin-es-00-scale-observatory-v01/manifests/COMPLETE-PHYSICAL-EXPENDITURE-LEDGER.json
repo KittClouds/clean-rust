@@ -1,0 +1,161 @@
+{
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "review": "AI-only (single agent); no human adjudication",
+ "timing_class": "provisional (shared desktop host; background workload present, see RESOURCE-PREFLIGHT and journal)",
+ "schema": "es00.physical_expenditure/1",
+ "campaign_start_utc": "2026-12-08T18:33:55+00:00",
+ "journal_last_utc": "2026-12-08T21:11:32+00:00",
+ "per_stage": {
+  "smoke": {
+   "cells": 3,
+   "ok": 3,
+   "wall_s": 5.017766400007531,
+   "cpu_user_s": 1.828125,
+   "max_peak_commit_mib": 1408.99609375,
+   "max_peak_ws_mib": 492.828125
+  },
+  "diag": {
+   "cells": 2,
+   "ok": 1,
+   "wall_s": 20.74992790003307,
+   "cpu_user_s": 0.1875,
+   "max_peak_commit_mib": 502.23046875,
+   "max_peak_ws_mib": 33.3125
+  },
+  "C": {
+   "cells": 22,
+   "ok": 22,
+   "wall_s": 549.6303816,
+   "cpu_user_s": 387.296875,
+   "max_peak_commit_mib": 1742.59765625,
+   "max_peak_ws_mib": 1271.63671875
+  },
+  "D": {
+   "cells": 60,
+   "ok": 59,
+   "wall_s": 742.9935868005268,
+   "cpu_user_s": 325.765625,
+   "max_peak_commit_mib": 3206.30859375,
+   "max_peak_ws_mib": 2399.17578125
+  },
+  "B": {
+   "cells": 116,
+   "ok": 107,
+   "wall_s": 3722.1536121000536,
+   "cpu_user_s": 6949.5,
+   "max_peak_commit_mib": 2102.6796875,
+   "max_peak_ws_mib": 1269.14453125
+  },
+  "I": {
+   "cells": 47,
+   "ok": 42,
+   "wall_s": 139.09878580016084,
+   "cpu_user_s": 9.359375,
+   "max_peak_commit_mib": 17.72265625,
+   "max_peak_ws_mib": 26.25390625
+  },
+  "F": {
+   "cells": 120,
+   "ok": 76,
+   "wall_s": 1972.5479865011293,
+   "cpu_user_s": 471.390625,
+   "max_peak_commit_mib": 2011.10546875,
+   "max_peak_ws_mib": 2013.48046875
+  },
+  "G": {
+   "cells": 48,
+   "ok": 36,
+   "wall_s": 30.750094800023362,
+   "cpu_user_s": 22.09375,
+   "max_peak_commit_mib": 35.76953125,
+   "max_peak_ws_mib": 43.84375
+  },
+  "E": {
+   "cells": 120,
+   "ok": 79,
+   "wall_s": 738.4064809004776,
+   "cpu_user_s": 146.203125,
+   "max_peak_commit_mib": 1331.859375,
+   "max_peak_ws_mib": 861.11328125
+  },
+  "H": {
+   "cells": 9,
+   "ok": 6,
+   "wall_s": 714.4630701001734,
+   "cpu_user_s": 518.953125,
+   "max_peak_commit_mib": 2666.54296875,
+   "max_peak_ws_mib": 2667.82421875
+  }
+ },
+ "totals": {
+  "cells": 547,
+  "ok": 431,
+  "cell_wall_s": 8635.811692902585,
+  "cell_cpu_user_s_ok_cells": 8832.578125,
+  "max_cell_peak_commit_mib": 3206.30859375
+ },
+ "gpu": {
+  "used": false,
+  "gpu_seconds": 0.0,
+  "note": "learned proposals A6/A7 ran on CPU (inference only, no training)"
+ },
+ "disk": {
+  "repo_raw_bytes": 5075567,
+  "bank_bytes_at_generation": 0,
+  "inventory_cells": "H writes HMAC artifact files to the bank and deletes them after restore; disk_bytes per R in H rows"
+ },
+ "construction_expenditure_charged": {
+  "AE-03 proposal training (historical, recorded)": {
+   "s31": 51.0,
+   "s32": 51.3,
+   "s33": 51.9,
+   "unit": "s",
+   "charged_in": "B lifecycle"
+  },
+  "H inventory build": {
+   "16": {
+    "ordinary_s": 0.12268719985149801,
+    "canonical_s": 0.11747349984943867,
+    "canonicalise_s": 0.02675060066394508
+   },
+   "64": {
+    "ordinary_s": 0.6158076000865549,
+    "canonical_s": 0.5972776995040476,
+    "canonicalise_s": 0.11628439999185503
+   },
+   "256": {
+    "ordinary_s": 2.3728365977294743,
+    "canonical_s": 2.2023378999438137,
+    "canonicalise_s": 0.391605700366199
+   },
+   "1024": {
+    "ordinary_s": 12.162773202871904,
+    "canonical_s": 12.896739593241364,
+    "canonicalise_s": 2.07159790256992
+   },
+   "4096": {
+    "ordinary_s": 42.74313579732552,
+    "canonical_s": 41.99830729840323,
+    "canonicalise_s": 7.009682698408142
+   },
+   "16384": {
+    "ordinary_s": 136.6305660107173,
+    "canonical_s": 116.3185296151787,
+    "canonicalise_s": 20.56357030943036
+   }
+  },
+  "E P5 compile": "included in P5 plan_s (table build + walk)"
+ },
+ "measurement": {
+  "wall": "time.perf_counter in parent (includes interpreter start, ~0.3-0.6 s/cell)",
+  "memory": "GetProcessMemoryInfo of the child PID polled every 50 ms plus child self-report at exit (PeakPagefileUsage)",
+  "memory_distinction": "observed process commit (MiB) is distinct from logical payload bytes reported by cells",
+  "machine": {
+   "python": "3.13.15",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD"
+  },
+  "background": "desktop session with unrelated applications; one external process committed ~39.5 GB during attempt 2"
+ }
+}

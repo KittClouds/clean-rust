@@ -1,0 +1,59 @@
+{
+  "schema": "cmm-01-developmental-sufficiency-fixture-v1",
+  "instrument": "numpy float64; deterministic CPU; no learned model",
+  "seed": 20261212,
+  "dimensions": {
+    "ambient": 8,
+    "subspace": 3,
+    "teaching_events": 32
+  },
+  "full_vs_projected": {
+    "max_execution_state_abs_error": 2.7755575615628914e-16,
+    "max_developmental_geometry_abs_error": 4.996003610813204e-16,
+    "max_allowed_probe_prediction_abs_error": 5.689893001203927e-16,
+    "pass_tolerance": 1e-11,
+    "pass": true
+  },
+  "continuation_twins": {
+    "same_current_execution": true,
+    "K1": 1.0,
+    "K2": 0.5,
+    "after_same_event_e1": 0.5,
+    "after_same_event_e2": 0.3333333333333333,
+    "post_event_prediction_difference": 0.16666666666666669
+  },
+  "scope_boundary": {
+    "out_of_subspace_event": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "full_model_out_of_subspace_probe_change": 0.5,
+    "interpretation": "The theorem makes no parity claim for this event/probe outside U."
+  },
+  "cmm_denominator_scalar_fixture": {
+    "retention": 0.95,
+    "cases": {
+      "2": {
+        "moment_before": 1.0,
+        "beta_before": 1.95,
+        "moment_after_zero_input": 0.64943032427695,
+        "recurrence_prediction": 0.64943032427695,
+        "absolute_error": 0.0
+      },
+      "20": {
+        "moment_before": 1.0,
+        "beta_before": 12.83028155182915,
+        "moment_after_zero_input": 0.9241779035111998,
+        "recurrence_prediction": 0.9241779035111998,
+        "absolute_error": 0.0
+      }
+    },
+    "interpretation": "Checks the pre-RMSNorm scalar recurrence only; not complete-network causal evidence."
+  },
+  "runtime_seconds": 0.18943369993939996,
+  "initial_state_trace": {
+    "initial_h_sha256": "6bc36e6c96f8a9abb59c5ced5973b4417769d7d29dc3dff0df3db1c3a1a3475d",
+    "initial_b_sha256": "55d4765ff46eb1ad16f5dc6f17f8b5325bc4a006c4a492263cf9c493f221c0b9"
+  }
+}

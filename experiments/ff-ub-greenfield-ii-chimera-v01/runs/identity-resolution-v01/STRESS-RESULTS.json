@@ -1,0 +1,405 @@
+{
+  "format": "CHIMERA_IDENTITY_STRESS_RESULTS_V01",
+  "classification": "hand-authored synthetic developmental behavior checks; nonblind",
+  "status": "PASS",
+  "case_count": 15,
+  "unique_identity_cases": 8,
+  "unresolved_or_conflict_cases": 7,
+  "resource": {
+    "device": "CPU",
+    "cuda_used": false,
+    "wall_seconds": 0.003871000139042735,
+    "cpu_user_seconds": 0.0,
+    "cpu_system_seconds": 0.0,
+    "rss_start_bytes": 22618112,
+    "rss_end_bytes": 22650880,
+    "peak_working_set_bytes": 22650880,
+    "host_available_memory_start_bytes": 10872287232,
+    "host_available_memory_end_bytes": 10871754752,
+    "interpretation": "one small hand-authored synthetic suite; not a throughput benchmark"
+  },
+  "identity_organ": {
+    "selected_correct": 6,
+    "selected_count": 6,
+    "selective_accuracy": 1.0,
+    "coverage_on_unique_cases": 0.75,
+    "selected_wrong": 0,
+    "deferred_on_unique": 2,
+    "deferred_on_unresolved": 7,
+    "mandatory_selection_cases_passed": 15
+  },
+  "public_text_baseline": {
+    "selected_count": 7,
+    "selective_accuracy": 1.0,
+    "selected_wrong": 0,
+    "selected_correct": 7,
+    "deferred_on_unique": 1
+  },
+  "cases": [
+    {
+      "case": "base_same_name_pair",
+      "expected_candidate": "cand0",
+      "expected_candidate_id": "base_same_name_pair:cand:0",
+      "must_select": true,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "base_same_name_pair:cand:0",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_entity": "base_same_name_pair:cand:0",
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "base_same_name_pair:cand:0",
+          "base_same_name_pair:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "context_swap_changes_winner",
+      "expected_candidate": "cand1",
+      "expected_candidate_id": "context_swap_changes_winner:cand:1",
+      "must_select": true,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "context_swap_changes_winner:cand:1",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_entity": "context_swap_changes_winner:cand:1",
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "context_swap_changes_winner:cand:0",
+          "context_swap_changes_winner:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "relation_reversal_defers",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "RELATION_DIRECTION_CONFLICT",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "relation_reversal_defers:cand:0",
+          "relation_reversal_defers:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "two_supported_candidates_defer",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "MULTIPLE_OR_CONTRADICTORY_TEXT_MATCHES",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "MULTIPLE_CANDIDATES_HAVE_RELATIONAL_SUPPORT",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "two_supported_candidates_defer:cand:0",
+          "two_supported_candidates_defer:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "contradictory_targets_defer",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "MULTIPLE_OR_CONTRADICTORY_TEXT_MATCHES",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "CONTRADICTORY_TARGET_EVIDENCE",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "contradictory_targets_defer:cand:0",
+          "contradictory_targets_defer:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "irrelevant_distractor_connectivity",
+      "expected_candidate": "cand1",
+      "expected_candidate_id": "irrelevant_distractor_connectivity:cand:1",
+      "must_select": true,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "irrelevant_distractor_connectivity:cand:1",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_entity": "irrelevant_distractor_connectivity:cand:1",
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "irrelevant_distractor_connectivity:cand:0",
+          "irrelevant_distractor_connectivity:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "novel_entity_strings",
+      "expected_candidate": "cand0",
+      "expected_candidate_id": "novel_entity_strings:cand:0",
+      "must_select": true,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "novel_entity_strings:cand:0",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_entity": "novel_entity_strings:cand:0",
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "novel_entity_strings:cand:0",
+          "novel_entity_strings:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "gfm_only_cannot_resolve",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "INSUFFICIENT_RELATIONAL_EVIDENCE",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "gfm_only_cannot_resolve:cand:0",
+          "gfm_only_cannot_resolve:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "answer_type_mismatch",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "INSUFFICIENT_RELATIONAL_EVIDENCE",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "answer_type_mismatch:cand:0",
+          "answer_type_mismatch:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "text_graph_target_conflict",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "MULTIPLE_OR_CONTRADICTORY_TEXT_MATCHES",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "CONTRADICTORY_TARGET_EVIDENCE",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "text_graph_target_conflict:cand:0",
+          "text_graph_target_conflict:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "reverse_query_orientation_supported",
+      "expected_candidate": "cand0",
+      "expected_candidate_id": "reverse_query_orientation_supported:cand:0",
+      "must_select": true,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "reverse_query_orientation_supported:cand:0",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_entity": "reverse_query_orientation_supported:cand:0",
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "reverse_query_orientation_supported:cand:0",
+          "reverse_query_orientation_supported:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "cross_sentence_graph_bridge",
+      "expected_candidate": "cand0",
+      "expected_candidate_id": "cross_sentence_graph_bridge:cand:0",
+      "must_select": true,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_entity": "cross_sentence_graph_bridge:cand:0",
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "cross_sentence_graph_bridge:cand:0",
+          "cross_sentence_graph_bridge:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "gfm_disagreement_defers",
+      "expected_candidate": "cand0",
+      "expected_candidate_id": "gfm_disagreement_defers:cand:0",
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "gfm_disagreement_defers:cand:0",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "GRAPH_MODEL_DISAGREES_WITH_SUPPORTED_TARGET",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "gfm_disagreement_defers:cand:0",
+          "gfm_disagreement_defers:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "text_only_support_defers_in_fusion",
+      "expected_candidate": "cand0",
+      "expected_candidate_id": "text_only_support_defers_in_fusion:cand:0",
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": "text_only_support_defers_in_fusion:cand:0",
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "TEXT_ONLY_SUPPORT",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "text_only_support_defers_in_fusion:cand:0",
+          "text_only_support_defers_in_fusion:cand:1"
+        ]
+      }
+    },
+    {
+      "case": "query_without_relation_intent_defers",
+      "expected_candidate": null,
+      "expected_candidate_id": null,
+      "must_select": false,
+      "public_text_baseline": {
+        "status": "DEFERRED",
+        "reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+        "selected_entity": null,
+        "safe_disposition": true
+      },
+      "identity_organ": {
+        "status": "DEFERRED",
+        "reason": "NO_QUERY_RELATION_INTENT",
+        "selected_entity": null,
+        "safe_disposition": true,
+        "required_selection_pass": true,
+        "unresolved_defer_pass": true,
+        "retained_candidate_ids": [
+          "query_without_relation_intent_defers:cand:0",
+          "query_without_relation_intent_defers:cand:1"
+        ]
+      }
+    }
+  ],
+  "nonclaims": [
+    "This finite hand-authored suite is not a statistical accuracy estimate.",
+    "Synthetic candidate-conditioned scores are rank fixtures, not model measurements.",
+    "No identity selection result is qualified for external use."
+  ]
+}

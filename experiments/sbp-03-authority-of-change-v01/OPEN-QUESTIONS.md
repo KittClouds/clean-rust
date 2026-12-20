@@ -1,0 +1,6 @@
+# Open Questions (`SBP-03` Closeout)
+
+1. **Continuous Adaptive Thresholding for Unknown Provenance Regimes (`Stage B`):** `E09` paired cosine discounting threshold (`1.5 * ov`) worked cleanly on synthetic orthonormal-vs-correlated streams; how should discount calibration scale under general non-unit embeddings or adversarial partial paraphrasing?
+2. **Utility-Aware Dynamic Evidence Acquisition (`Stage C`):** Why did fixed-threshold `C9_bounded_evidence_req` win `+0.1840` utility at `p*=0.50` while underperforming `C8` at `p*=0.75`? Future work (if authorized) can compute exact expected Value of Information (`EVSI > q`) directly from `(B, C)` rather than fixed score bands.
+3. **Compressed Authority Metadata (`Stage D`):** Exact discrimination over `2^N` binary states strictly demands `N` bits; what bounded probabilistic summary (e.g. conservative monotone Bloom/cuckoo invalidation filters guaranteeing false-negative-free supersession checks at higher `UNKNOWN` rates) minimizes valid `v1` loss under tight byte limits?
+4. **Reserved Horizons (Separate Owner Approvals Required):** Full FF-Mosaic composition (`H05`/`H11`), adaptive capacity allocation (`H06` follow-up), transformation-level plasticity (`H08`), and causal organ portability (`H09`).

@@ -1,0 +1,14 @@
+DV-WM-01C Phase III Terminal Checkpoint: Stages C0-C8 Complete (46/46 WC-NC, HOLD)
+[note_type=checkpoint | author=antigravity | revision=1 | status=completed_hold | authority=working_note | tags=wm-01c, discovery-virus, phase-c, demand-driven-attention, experience-integrity, qualification-hold]
+
+Completed DV-WM-01C Phase III (Stages C0-C8) under Qualification: HOLD and DVRVGEN2 (877,755 B, sha256=91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb) on 326 DA-REG + 160 clean DA-SELECT (4 tainted CRAFT excluded, 1,285 Re2 M1 edges stripped).
+
+Kammi V3 Run Key: research:run:discovery-virus-wm-01c-integrity-and-economics-of-experience-v01:wm-01c-phase-c:a001
+
+Key Verified Findings:
+1. C0/C0-B: Reconciled 94 vs 89 (+5 on DA-SELECT: W1=17, W2=36, W0=41) and 315 vs 340 (-25 on DA-REG: W1=54, W2=143, W0=118) with 0 unexplained; fixed Phase B ledger errata (774.14 B witness / 5,094.90 B CAP1 total per net_TP; DA-REG AM3_D1024 D=372 5.90x, AM4_D512 D=379 6.02x). Reclassified Phase B CausalPrefixOnly as PREFIX_FILTERED_OFFLINE (7/7 leaks); clean strict-causal prefix regime + SlabPostings gives 0/7 leaks (0 E2E diffs on sid <= k_P - 3 beyond frozen DVRVGEN2's +2-sent C4_SECTION / +1-tok RF3 / P5<48).
+2. C1 & C6 Economics: Zero-copy DD1 + C1_DD3_CAP3_AT1_AT2 achieves exact 0/245,935 (486 docs Offline & Causal) and 0/1,233 (W1_shortrun) diffs vs DR7_SP7_RG3, cutting FastDoc+Reset to 0.845 ms (<2.0 ms across 10/10 profiled workloads), W1_shortrun to 37.385 ms p50 / 46.821 ms p95 (0 extra steady allocs, 925 KB arena), and max live peak 10.2x (3.44 MB -> 336 KB). Narrow DD4 (AQ0+AQ2+AQ7) hits 31.594 / 39.885 ms and cuts DA-SELECT damage 24->15 (-37.5%, 35.42%, EXPOSED_DEVELOPMENTAL_SELECT). Caveat: C6 retained PROVISIONAL_PARTIAL_ISOLATION (median 24.4% host CPU; seed 101 quiet 12.2%).
+3. C2 Integrity: PhysicalOccurrenceGroup passes 17/17 IE01..IE16+PC01, caps cross-class overlap <=1.0 while keeping strict containment (New York inside New York Times) separate, cuts corruption propagation 11.5x-14.6x vs SP1 (honest limit: 20-35% MISLEADING_CONFIDENCE degrades deferred spans D_prop=55..57), and shows GLOBAL_RESET_ON_SECTION loses 75% of rescues (29.05% vs 29.74%).
+4. C3-C5 & C7: G1..G4 & RG-C0..C7 exercised (RG_C7 eliminates both CRAFT joint FPs 2->0); WC-NC38 AT5 5/5 pass (+0.000 pp on DA-SELECT); C4_F1 omitted (+0.003 pp, D+11), C4_F2 promoted; AM3_D128 retains 18x live memory compactness (16,672 B) while exact DD4 holds 9.6x lower damage (15 vs 144). Verification: 97/97 cargo test --lib, 8/8 integration tests, 46/46 WC-NC01..46 PASS (after rescuing CAP3 >48 elig_srcs in demand_driven).
+
+Phase D Next Step: Learn grouped-OOF reliability & G1/G2/G4 gates directly inside zero-copy DemandScratchArena (DD4 substrate), keeping AM6 parked and re-verifying C6 on an idle host prior to Phase E DA-FRESH.

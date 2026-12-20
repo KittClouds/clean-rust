@@ -1,0 +1,44 @@
+{
+  "schema": "kestrel.ia02.exposure-reconstruction-contract.v1",
+  "status": "FROZEN_BEFORE_EXPOSURE_RECOMPUTATION",
+  "purpose": "Reconstruct the IA01 mention-span candidate presentation from the already executed deterministic sampling algorithm, fit pack, and receipts; do not infer per-candidate losses or gradients.",
+  "scope": {
+    "training_updates": 0,
+    "encoder_forwards": 0,
+    "model_parameters_read": false,
+    "dev_targets_used": false,
+    "candidate_level_loss_telemetry": false,
+    "developmental_reuse": true
+  },
+  "sources": [
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/input.jsonl","sha256":"54cf7db315ba447939be551ab427ae6199fb0252c4b9e734c6d5364126f587fb"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/target.jsonl","sha256":"afbdbe4da91f90e58452bd114991fdFA4f6c921483f3823debc3bf8db8a791ca"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/source_map.jsonl","sha256":"4633a5c480d5f678b178bc5332621751e2518aa340650670afd54004f96f4c08"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/feature_index.jsonl","sha256":"d319ff01f3b2052fcf58972ce209e45c48a2f34e7dbE70bf6c53de30ca081f1b"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/PACK_RECEIPT.json","sha256":"a07a435b577cb14904f0e6d481e1ac7a4cc034ae715827a20b4df30ff50b5e5b"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V04.json","sha256":"4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115"},
+    {"path":"experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py","sha256":"6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19"},
+    {"path":"experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py","sha256":"570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e"},
+    {"path":"experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/DEV_PILOT_CONFIG_R13_V06.json","sha256":"e1834d185b73856ac73ccf5f46cd999b46566727b8b0b1f84eda2d5dba89b1c9"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/TRAINING_RECEIPT.json","sha256":"7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-202/TRAINING_RECEIPT.json","sha256":"05a256f64f956fd2e32eaf7dbf5252a2cec05ee52e2f624a942fbe3d6117d1bd"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-303/TRAINING_RECEIPT.json","sha256":"e7b88b836c4d7fd623920aa224487d3175c4840c20d12c1681b9882082da121c"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/overlap_curriculum/seed-101/TRAINING_RECEIPT.json","sha256":"dc6e40810db512a703b7d7d414a7f728c3378745273385f0b72b31ff8e7a27b2"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/overlap_curriculum/seed-202/TRAINING_RECEIPT.json","sha256":"d2f2eb751580a101a8e745dc02cc4383e84568b3345dbcd4c35c68dfae205a9a"},
+    {"path":"D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/overlap_curriculum/seed-303/TRAINING_RECEIPT.json","sha256":"27f30a6a45933fbd815113f57e5d13793a1a68821dcba9834bf4b1d7e0ec08af"}
+  ],
+  "reconstruction": {
+    "updates_per_run": 600,
+    "batch_documents": 8,
+    "fit_documents": 1957,
+    "initial_order": "Python random.Random(seed).shuffle(order), where order initially contains 0..n-1",
+    "reshuffle_rule": "Before each batch, if cursor + batch_size > n, shuffle the full index order and reset cursor to zero; any tail smaller than a full batch is discarded.",
+    "positive_spans": "Retain all exact aligned mention token spans from the frozen TRAIN targets.",
+    "uniform_negative_sampler": "Sort all nonpositive spans by SHA256(stable JSON [seed, 'span', SHA256(document text), span tuple]) and take the first configured 128.",
+    "overlap_negative_sampler": "Classify a negative as hard if it overlaps any positive token span; sort hard and easy sets independently by the same stable rank; take up to 64 hard, fill from easy, then remaining hard until quota 128.",
+    "important_scope_note": "The implemented 'hard' predicate is any overlap, so it includes strict contained, containing, and crossing spans; it is broader than the shorthand 'partial-overlap' label.",
+    "reported_exposure": "Document presentations, positive/negative candidate presentations, widths, overlap subtype tags, repeated candidate exposure and family coverage.",
+    "not_reported": "Per-candidate loss, gradient magnitude, or causal contribution; these were not logged and cannot be reconstructed from sampler selection alone."
+  },
+  "outputs": ["IA02-TEACHING-EXPOSURE-COMPARISON.json"]
+}

@@ -1,0 +1,42 @@
+{
+  "ledger": "PH02-BUDGET-LEDGER-V01",
+  "campaign": "pharos-ph02-first-light-v01",
+  "amendment": "PH02-FROZEN-AMENDMENT-V01.md section 10",
+  "ceiling_s": 900,
+  "clock": "monotonic wall-clock, measured by the harness from the first measured segment to the last, as its own aggregate_elapsed_s",
+  "entries": [
+    {
+      "id": "A-measure-1000-25000",
+      "receipt": "receipts-PH02-measure.txt",
+      "populations": [1000, 25000],
+      "aggregate_elapsed_s": 558.858,
+      "includes_defect_segment": "resynchronise at 25,000 took 550.284 s before the atomic refactor (preserved as evidence of the defect, not rerun)",
+      "outcome": "completed; receipt retained"
+    },
+    {
+      "id": "B-resync-only-1000-25000",
+      "receipt": "receipts-PH02-resync-remeasure.txt",
+      "populations": [1000, 25000],
+      "aggregate_elapsed_s": 1.848,
+      "outcome": "completed after the atomic resynchronise refactor"
+    },
+    {
+      "id": "C-resync-only-200000",
+      "receipt": "receipts-PH02-resync-200k-r1.json",
+      "populations": [200000],
+      "aggregate_elapsed_s": 71.429,
+      "outcome": "completed; the store accepted exactly 200,000 live keys at the inherited limit",
+      "decision_basis": "amendment section 10 permits the 200,000 build only if the remaining ceiling allows it; 267.9 s remained after runs A and B"
+    }
+  ],
+  "totals": {
+    "recorded_s": 632.135,
+    "ceiling_s": 900,
+    "remaining_s": 267.865,
+    "arithmetic": "558.858 + 1.848 + 71.429 = 632.135"
+  },
+  "not_recorded": [
+    "Timed attempts that produced no receipt file are not in this ledger. The files available at close-out record only runs A, B and C.",
+    "Setup and compilation time are outside the harness clock and are not counted here."
+  ]
+}

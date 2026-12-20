@@ -1,0 +1,55 @@
+# SCIENTIST HANDOFF · EXPEDITION FIREFLY (`SBP-00`)
+
+**Campaign Identity:** `sbp-00-selective-bounded-propagation-v01`  
+**Assigned Operator:** `Hildi` | **Science Lead:** `Scientist 1`  
+**Execution Scope:** Strictly CPU-only (`CUDA_VISIBLE_DEVICES="-1"`, `cuda_available=False`, `torch_num_threads=2`), zero `CLAUDIA-GF` / FPI / CUDA / pretrained contact, `0` canonical `TRAIN`/`DEV` overlap.
+
+---
+
+## Executive Empirical Synthesis
+
+Across five isolated executable expeditions (`A–E`), **neither selectivity alone nor boundedness alone preserves semantic state under distractor density, deep multi-hop propagation, tensor collisions, or fast associative bursts**:
+- **Boundedness without selectivity (`Sel=0, Bnd=1`)** stabilizes vector norms while drowning true signals under distractors (`A1` `uniform_mean` at $N=1024$: `0.2500`; `D1` graph density: `0.3333`; `C2` tensor collision joint accuracy: `0.0000`; `E` uniform decay core retention: `0.0009`).
+- **Selectivity without boundedness (`Sel=1, Bnd=0`)** solves sparse deterministic graphs (`D1`: `1.0000`), yet breaks under high-noise score calibration (`D1` `distractor_n512_acc = 0.4000`), tensor collisions (`0.7000`), and deep neural chains (`exp_b` `sum_learned_mp` `DEV_DEPTH_18 = 0.6000`).
+- **Coherent Selective Bounded Propagation (`Sel=1, Bnd=1` + directional coherence + dual-polarity + sparse slot guard)** achieves `1.0000` across all `15` zero-shot splits of Expedition B (`3,655` params), `1.0000` on `9/11` adversarial stressors in Expedition D (`0.9500` on `Adv03`, `0.9000` on `Adv01`), and `10000.0` SNR with `1.0000` quiescent retention in Expedition E.
+
+---
+
+## Direct Answers to the 13 Handoff Questions (Section 13)
+
+1. **Q1 — What mathematical laws separate additive distractor accumulation from normalization-induced dilution?**  
+   In `A1` ($N_{\text{irr}}=1024$), `unbounded_sum` grows noise norm as $\mathcal{O}(\sqrt{N}\sigma)$ (`mean_norm = 62.3827`, `acc = 0.4000`, `cosine = 0.0302`), whereas `uniform_mean` divides by $N$ so norm collapses (`mean_norm = 0.0608`, `acc = 0.2500`). Softmax attention (`tau=0.2`) improves signal cosine (`0.5702`) yet still shrinks amplitude (`mean_norm = 0.1450`), failing readout (`0.2500`). Adaptive top-$k$ competitive gating plus bounded norm saturation (`selective_bounded_adaptive_topk_sat`) recovers **`0.8812` accuracy** at **`mean_norm = 0.9962`**.
+2. **Q2 — Why did static-threshold gating still break at $N=1024$, and how was it fixed?**  
+   Even with threshold $\theta=0.45$, $N=1024$ Gaussian distractors ($\sigma=0.25$) leak $N \cdot P(Z > 1.8) \approx 36$ tail items (`selective_bounded_static_gate`: **`0.6438`** in `A1`; `Iter1`: **`0.7667`** in `Adv01`). Competitive top-$k$ gating fixes `A1` to `0.8812` and `Adv01` to `0.9000–0.9333` — leaving a documented ~10% extreme-value floor ($\sigma\sqrt{2\ln N}$) when scores are scalar-only (`CE-11`).
+3. **Q3 — How do depth, cycles, and numeric precision (`fp64`/`fp32`/`fp16`) interact under repeated composition?**  
+   In `A2` (`T=32, float16`), `contractive_rho0_82` vanishes (`mean_norm = 0.0010`), `expansive_rho1_18` (`115.9151`) and `unbounded_residual` (`1383.732`, `mean_cycle_leak = 1096.3171`) blow up, and `layernorm_residual_with_noise` locks cycle noise (`mean_cycle_leak = 1.8543`). Idempotent bounded `selective_bounded_convex` sustains `mean_norm = 0.5000`, `mean_cycle_leak = 0.0000`, `nonfinite_rate = 0.0`, and `1.0000` on `Adv11_FP16QuantizedDepth24`.
+4. **Q4 — In relational graphs, does size or density drive extrapolation failure?**  
+   **Density drives mean-pooling collapse, whereas depth drives unbounded/leaky drift (`exp_b`).** Scaling low-density graphs from $V=16 \to 96$ barely affects `mean_learned_mp` (`0.7167 -> 0.7000`), whereas raising edge density at fixed $V=24$ (`PAIR1_V24_LOW_DENS -> HIGH_DENS`) drops it **`0.6833 -> 0.4833`**, and shared-hub interference drops it to `0.5667`. Meanwhile, `sum_learned_mp` (`DEV_DENSITY = 0.8167`) and `gated_mean_learned_mp` (`DEV_DENSITY = 1.0000`) collapse at long depth (`DEV_DEPTH_18 = 0.6000` and `0.6667`). Only `sbp_learned_dual_bounded` holds **`1.0000` across all 15 splits**.
+5. **Q5 — Why do naive variance-preserving projections fail even at $R^2 \ge 0.97$?**  
+   In `A3_FAS`, rank-16 SVD achieves **`reconstruction_r2 = 0.9954`** (and rank-48 `0.9991`) by capturing rank-12 surface nuisance, yet decision margin collapses to **`0.0011`** (`acc = 0.3325`). Readout survivability depends on preserving task-aligned decision subspaces, not variance reconstruction (`FAS-S07` mechanism reproduced).
+6. **Q6 — How can weak coherent evidence survive without hallucinating on incoherent distractor noise?**  
+   `A4` and `Adv02` show high thresholds (`>0.45`) crush $6$ weak items (`0.5000`). Lowering thresholds (`Iter3`, `>0.25`) solves `Adv02` (`1.0000`) **but immediately fails `Adv03` (`0.5000`)** when $24$ uncorrelated weak items sum to $\|\sum v\| \approx 1.18$. `Iter4` resolves both (`Adv02 = 1.0000`, `Adv03 = 0.9500`) by pairing soft-band admission with directional coherence checking ($\|\sum v_i\| / \sum \|v_i\| > 0.42$).
+7. **Q7 — How are conjunctive preconditions, alternative paths, defeaters, and `UNKNOWN` kept uncollapsed?**  
+   Dual-polarity bounded states `(pos, neg)` in `[0,1]^2` combined with bounded conjunctive `min(u, cond)` aggregation (`exp_b`, `D2`). Ablating dual polarity loses all defeater/conflict worlds (`1.0000 -> 0.6667`); ablating conjunctive `min` loses blocked preconditions (`1.0000 -> 0.8333`). Single-channel `max` (`6_max_monotone_no_defeat`) also scores `0.6667` by hiding defeaters behind strong positive support.
+8. **Q8 — What controls cross-association interference in bilinear tensor memory $M = \sum r_k \otimes f_k$?**  
+   In `C1` ($d_r=32$), orthogonal distinct bindings sustain `1.0000` at $K=32$ across 8 steps, then collapse at $K=40$ (`acc_8step = 0.1575`). Non-orthogonal roles ($\rho=0.25$) already collapse at $K=8$ across 8 steps (`acc_8step = 0.4437`; `0.1727` at $K=32$). Shared fillers across mixed roles degrade 1-step recall immediately (`0.8141` at $K=32$).
+9. **Q9 — What happens during selective state revision under role collisions ($\cos = 0.96$)?**  
+   In `C2` (`colliding_roles_K12`), `1_blind_additive_overwrite` achieves only `0.5000` target accuracy; `2_global_decay_append` erodes uninvolved keys (`0.9545`, norm drift `0.3768`); `4_bounded_delta_eta0_7` fails 1-step target swap (`0.6333`); `3_naive_projection_sub` loses neighbor retention (`0.9803`). Routing collision-flagged updates via an isolated sparse residual slot (`6_selective_gated_residual_slot`) holds **`1.0000` target revision**, **`1.0000` others retention**, and **`0.0004` norm drift**.
+10. **Q10 — Where does fixed-rank tensor capacity collapse relative to expanding sparse slots?**  
+    In `C3` ($d_r=24$), direct bilinear accuracy drops past $K/d_r = 0.67$ (`0.9938` -> `0.9178` at $K=30$ -> `0.8194` at $K=48$), while `expanding_sparse_slot_acc` remains `1.0000`. In `E`, fixed-rank $32 \times 32$ selective bounded covariance fed $48$ keys saturates toward $I$, raising `unseen_noise_probe_energy` to `0.7059` vs stored `1.2436` (`Adv09` fixed by sparse slot expansion `1.0000`).
+11. **Q11 — In `P(t+1) = \lambda P(t) + \eta z z^T`, can uniform decay or trace normalization replace selective gating?**  
+    No (`exp_e`). Over 80 distractor burst writes, $\lambda=0.92$ decay erodes quiescent core keys to `0.0009` (`core_to_distractor_snr = 0.0`) and trace normalization erodes them to `0.0010` (`SNR = 0.0`). `4_selective_bounded_cov` holds **`1.0000` retention**, **`0.0000` distractor leak**, **`0.0000` superseded key-0 energy**, and **`10000.0` SNR** up to $K < d$.
+12. **Q12 — What is the minimal non-redundant component set identified by `D1` and `D2`?**  
+    (i) **Adaptive selective admission + directional coherence** (rejects both flood tails and incoherent weak sums), (ii) **Local bounded saturation / `[0,1]` clamping** (prevents norm drift & cycle blowup without cross-slot normalization bleed), (iii) **Dual-polarity + conjunctive `min` preservation** (separates `TRUE`, `FALSE_CONFLICT`, and `UNKNOWN`), and (iv) **Collision-guarded sparse residual slot expansion** (prevents cross-talk and fixed-rank $K \ge d$ saturation). Removing any single mechanism produces immediate measurable regression (`-0.1667` to `-0.6667` in `D2`, or `0.5000` failure in `D3`).
+13. **Q13 — What remains unresolved / out of scope after `SBP-00`?**  
+    1. Scalar-score extreme-value tail errors at $N \ge 1024$ (`Adv01 = 0.9000` under `Iter4`) require multi-feature / learned signature verification rather than single scalar thresholds.
+    2. Scaling competitive sparse slot allocation in end-to-end differentiable neural backbones under noisy high-$K$ key distributions remains untested here beyond synthetic CPU baselines (`3,655`-param relational nets and bilinear numpy bindings).
+    3. All findings are strictly exploratory (`proposed`) on synthetic CPU-only instruments and authorize zero canonical promotion or external runtime modification.
+
+---
+
+## Primary Artifact & Script Index
+
+- Data results: [RESULTS.json](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/RESULTS.json), [MECHANISM-REGISTRY.json](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/MECHANISM-REGISTRY.json), [REPRODUCTION-RECEIPTS.json](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/REPRODUCTION-RECEIPTS.json)
+- Ledgers: [CAPABILITY-LEDGER.md](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/CAPABILITY-LEDGER.md), [NEGATIVE-DATA-LEDGER.md](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/NEGATIVE-DATA-LEDGER.md), [COUNTEREXAMPLE-LEDGER.md](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/COUNTEREXAMPLE-LEDGER.md)
+- Instruments (`src/`): [sbp_common.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/sbp_common.py), [exp_a_analytical.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/exp_a_analytical.py), [exp_b_relational.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/exp_b_relational.py), [exp_c_tensor_binding.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/exp_c_tensor_binding.py), [exp_d_hillclimb.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/exp_d_hillclimb.py), [exp_e_associative.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/exp_e_associative.py), [test_instruments.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/test_instruments.py), [build_deliverables.py](file:///C:/code%20land/clean-rust/experiments/sbp-00-selective-bounded-propagation-v01/src/build_deliverables.py)

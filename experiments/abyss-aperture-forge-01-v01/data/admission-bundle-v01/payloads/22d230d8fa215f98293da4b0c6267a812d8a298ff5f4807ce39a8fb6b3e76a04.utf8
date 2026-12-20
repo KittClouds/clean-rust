@@ -1,0 +1,12 @@
+FPI-00 Stage 0B.1 Complete Results & Mechanism Attribution (Qualification: HOLD)
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, stage-0b1, plastic-ctm, closeout, hold]
+
+Completed Stage 0B.1 (fpi-00-plastic-interface-0b-v01, FULL_DEVELOPMENTAL_EXPERIMENT, Qualification: HOLD).
+
+- **Compute & Integrity:** 8,670.845 / 10,800.0 CPU-s total (incl. 119.875s Pilot, 18.219s Gate 00, 7,229.40s 34 fresh checkpoint trains, 344.453s Gate 03 tune, 305.0s aborted Gate 04 telemetry KeyError attempt, and 653.875s Gate 04 DEV_CONFIRM + CI + Anatomy); 2,129.155s unused. Pilot handoff SCI-HANDOFF.md preserved byte-identical (SHA ae032bea...). Selection frozen prior to single-shot DEV_CONFIRM (1,152 worlds / 73,728 events / 12 clusters).
+- **Headline Mechanism Result:** PlasticCTM_FastP_T4 beat all matched controls in both seeds (s20261204, s20261205) and both widths (W64, W32):
+  - W64: acc 0.90097 / 0.89697, clipped NLL 0.28342 / 0.29340 (-0.04151 / -0.03433 nats vs CMM_Ctrl; -0.03870 / -0.03661 nats vs CMM_MatchedFixedP; -0.19607 / -0.18609 nats vs B8_PublicBayesFilter).
+  - W32: acc 0.88505 / 0.88097, clipped NLL 0.32574 / 0.32872 (-0.05121 / -0.03608 nats vs CMM_Ctrl).
+- **Causal & Anatomical Verification:** CI-01 ZeroP drops -5.29/-5.43 pp (ctx1_late 0.9965/0.9972 -> 0.9093/0.9001); CI-02 freeze at t=24 drops back to CMM_Ctrl (0.8852/0.8839); CI-05 matched sham drops -10.52/-10.86 pp (0.7958/0.7884); CI-10 RETURN slope is +3.56 pp at steps 8..15 vs CMM_Ctrl -2.17 pp; P_63 effective rank is 2.65/2.56 (CYCLIC 3.10/3.07) with <=0.048% clip hits.
+- **Open Limitations:** W64 acc margin over CMM (+0.94..+1.42 pp) is below +2.0 pp stretch ref; DELAYED8 7/8 recovery (0.652) remains below ceiling (0.891); CTM_Base_T4 underperforms T1 without M_t.
+- **V3 Reference:** research:run:fpi-00-v01-0b1:full:20261202T1415Z (Qualification: HOLD; zero Stage 0B.2 execution).

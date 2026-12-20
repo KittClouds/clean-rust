@@ -1,0 +1,61 @@
+{
+  "contract_id": "FPI00_SENSOR_SELECTION_V02",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "status": "RECONCILED_STAGE_0A2_PRECONTACT",
+  "execution_authorized": true,
+  "model_contact_authorized": true,
+  "model_contact_gated_by": "Gate_0A2_00_precontact_reconciliation",
+  "frozen_backbone": {
+    "model_id": "LiquidAI/LFM3-1.7B-Base",
+    "local_snapshot_dir": "C:\\code land\\clean-rust\\experiments\\ff-lfm3-00\\model",
+    "model_safetensors_sha256": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59",
+    "num_hidden_layers": 24,
+    "hidden_dim": 2048,
+    "delta_theta": 0,
+    "use_cache": false,
+    "batch_size": 1,
+    "padding": false,
+    "stored_weight_dtype": "bfloat16",
+    "actual_forward_dtype": "bfloat16",
+    "exported_feature_dtype": "float32",
+    "one_based_hook_map": {
+      "L14_conv": {"zero_based_layer_idx": 13, "type": "conv"},
+      "L15_global": {"zero_based_layer_idx": 14, "type": "full_attention"},
+      "final_norm": {"zero_based_layer_idx": 23, "post_module": "embedding_norm", "post_norm": true}
+    }
+  },
+  "candidate_observation_surfaces": [
+    {"id": "Sensor_M_final", "formula": "mean_pool(H^{(final_norm)})", "dim": 2048, "kind": "single"},
+    {"id": "Sensor_F_final", "formula": "H^{(final_norm)}_{final}", "dim": 2048, "kind": "single"},
+    {"id": "Sensor_L14F", "formula": "H^{(L14_conv)}_{final}", "dim": 2048, "kind": "single"},
+    {"id": "Sensor_L14Q", "formula": "mean(H^{(L14_conv)}_{query_span})", "dim": 2048, "kind": "single"},
+    {"id": "Sensor_L15F", "formula": "H^{(L15_global)}_{final}", "dim": 2048, "kind": "single"},
+    {"id": "Sensor_L15Q", "formula": "mean(H^{(L15_global)}_{query_span})", "dim": 2048, "kind": "single"},
+    {"id": "Sensor_MF_final", "formula": "[Sensor_M_final ; Sensor_F_final]", "dim": 4096, "kind": "composite", "constituents": ["Sensor_M_final", "Sensor_F_final"]},
+    {"id": "Sensor_L14F_L15Q", "formula": "[Sensor_L14F ; Sensor_L15Q]", "dim": 4096, "kind": "composite", "constituents": ["Sensor_L14F", "Sensor_L15Q"]},
+    {"id": "Sensor_L15F_L15Q", "formula": "[Sensor_L15F ; Sensor_L15Q]", "dim": 4096, "kind": "composite", "constituents": ["Sensor_L15F", "Sensor_L15Q"]},
+    {"id": "Sensor_L14Q_L15Q", "formula": "[Sensor_L14Q ; Sensor_L15Q]", "dim": 4096, "kind": "composite", "constituents": ["Sensor_L14Q", "Sensor_L15Q"]}
+  ],
+  "matched_width_controls": [
+    {"id": "Control_MM_final", "base": "Sensor_M_final", "dim": 4096, "scaling": "1/sqrt(2) feature scale or 2x L2"},
+    {"id": "Control_FF_final", "base": "Sensor_F_final", "dim": 4096, "scaling": "1/sqrt(2) feature scale or 2x L2"},
+    {"id": "Control_L14F_L14F", "base": "Sensor_L14F", "dim": 4096, "scaling": "1/sqrt(2) feature scale or 2x L2"},
+    {"id": "Control_L14Q_L14Q", "base": "Sensor_L14Q", "dim": 4096, "scaling": "1/sqrt(2) feature scale or 2x L2"},
+    {"id": "Control_L15F_L15F", "base": "Sensor_L15F", "dim": 4096, "scaling": "1/sqrt(2) feature scale or 2x L2"},
+    {"id": "Control_L15Q_L15Q", "base": "Sensor_L15Q", "dim": 4096, "scaling": "1/sqrt(2) feature scale or 2x L2"}
+  ],
+  "query_only_leakage_gate": {
+    "target_ba_max": 0.40,
+    "upper_ci95_max": 0.45,
+    "rule": "Must run before accepting any observation surface; zero oracle spans permitted."
+  },
+  "factor_gates": {
+    "heldout_context_ba_min": 0.60,
+    "heldout_context_ba_target": 0.75,
+    "heldout_entity_ba_min": 0.60,
+    "heldout_entity_ba_target": 0.75,
+    "observed_state_context_entity_relation_ba_min": 0.90,
+    "distinguish_observed_vs_noobs": "Score observed-state acquisition separately from current latent truth (UNKNOWN/NO_OBS not forced as observed)."
+  },
+  "selection_protocol": "Normalize on DEV_TRAIN, select on DEV_TUNE, confirm ONCE untouched on DEV_SENSOR_TEST; any failure stops and requires a new versioned design rather than retuning SENSOR_TEST."
+}

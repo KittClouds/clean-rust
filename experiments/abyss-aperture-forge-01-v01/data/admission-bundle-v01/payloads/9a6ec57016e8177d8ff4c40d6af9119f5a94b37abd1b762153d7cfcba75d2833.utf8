@@ -1,0 +1,23 @@
+FIREFLY XV-R / SBP-13R — Repaired Instrument, Gates R-A..R-F & Scientist Handoff
+[note_type=checkpoint | author=antigravity | revision=1 | status=active | authority=working_note | tags=firefly-xv-r, sbp-13r, camp-vi, plasticity-probe, scientist-handoff]
+
+# FIREFLY XV-R / SBP-13R — Repaired Adaptive Potential Probe & Closeout Handoff
+
+- **Run Key:** `research:run:sbp-13r-adaptive-potential-probe-v01:firefly15r-20261203t0740z:a001`
+- **Immutable Parent XV Run:** `research:run:sbp-13-memory-of-learning-v01:firefly15-20261203t0658z:a001`
+- **Disposition:** Non-promoted exploratory research (`pending independent review`).
+- **Pre-EVAL Source Freeze Intact:** `True` (`drift=0` across all `6` frozen Python scripts, `0` `__pycache__`, all `36` deliverables including `5,040`-row `RAW-TRAJECTORIES.jsonl.gz` hashed).
+
+## Stage R0–R5 Gate Outcomes
+- **Gate R-A (Instrument Validity):** **PASS** (`gen_all_finite=True` across `10,000` DEV inputs/family with radial bound `2*sqrt(8)`, central finite-diff max rel error `2.83e-9` ReLU / `1.73e-7` tanh, Adam 2-step scalar max diff `1.11e-16`, `0` stability failures across all `480` Stage R3 cell-episodes).
+- **Gate R-B (Learning-Age Diagnosis, Age 500 vs 0):**
+  - `relu_sgd (lr=0.03)`: **INCONCLUSIVE** (`diff=-0.02416`, 95% CI `[-0.09082, +0.04250]`, one-sided upper `+0.02702`; `0.0 -> 0.0` inactive ReLU fraction; `R3.8` frozen-feature ridge MSE rose `0.5317 -> 0.5573`).
+  - `relu_adam (lr=0.003)`: **NO_MEANINGFUL_TERMINAL_DEGRADATION** (`diff=-0.38992`, CI `[-0.54776, -0.23207]`).
+  - `tanh_sgd (lr=0.03)`: **NO_MEANINGFUL_TERMINAL_DEGRADATION** (`diff=-0.02900`, CI `[-0.07223, +0.01423]`).
+  - `tanh_adam (lr=0.003)`: **NO_MEANINGFUL_TERMINAL_DEGRADATION** (`diff=-0.34438`, CI `[-0.47119, -0.21758]`).
+- **Gate R-C (Causal Restoration):** **False across all 4 cells** (no prior decline; stateful Adam `opt_reset` hurt acquisition `-0.08265` ReLU / `-0.09640` tanh with `D_old=0.0`, while stateless SGD reset is an exact no-op; `tanh_adam` selective renewal gained `+0.02613` with `5` vs `57` rollbacks without prior degradation).
+- **Gate R-D (Nontrivial Shared-Trunk Continuity, ReLU Adam 0.003):** Unconditional joint success `0.0000` (`False`) on both branches (initial `A<=0.10` acquisition rate `0.0167`, mean `0.23387`); `frozen_trunk_comparator` preserved `A` identically (`D_old_A=0.0`, `age500_A_post=0.23387`) at higher novel MSE (`0.88220` vs shared `0.77190`), while `shared_trunk_adaptive` shifted frozen `v_A` readout (`age500_A_post=0.40986`, `D_old_A=0.15996`).
+- **Gate R-E (Isolation, Allocation & Pre-EVAL Freeze):** **PASS** (`6,984 B / 14,280 B` <= `16,384 B / 32,768 B`, `freeze_verified=True`).
+- **Gate R-F (Historical Reconciliation):** Completed read-only: confirmed parent XV ReLU Age 0 `NaN` in `4` F4/F5 episodes (`DEV` standard normal vs `EVAL` sample inputs + unclipped SGD `0.10`), confirmed XV `B1` replay `128 B` peak allocation omission and `D3` mean threshold seam, reconciled `E5` `0%` (`cB=0.0`), `D2` FIFO ordering, and `53` vs `51` manifest count; original `stage_e`/`build_sbp13` pre-repair bytes unavailable in git.
+
+See `c:\code land\clean-rust\experiments\sbp-13r-adaptive-potential-probe-v01\SCIENTIST-HANDOFF.md` for all 20 explicit answers.

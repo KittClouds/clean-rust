@@ -1,0 +1,19 @@
+GE-03C Preflight Stop R01 · Scientist 2 Verification & Resume Recommendation
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, engineering, ge-03c, preflight-stop, phoenix, scientist-2]
+
+# GE-03C Preflight Stop R01 · Scientist 2 Verification & Unblock Recommendation
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `ACCEPT_FAIL_CLOSED_PREFLIGHT_STOP__RECOMMEND_SYNTHETIC_PAIRED_DEV_FIXTURE_FIRST`
+- **Verified Library record:** `research:run:genesis-standalone:20261203-ge03c-lease-gate-r01:a001` (`status: failed`, `planned -> failed`, `authority_status: proposed`, 3 metadata-only artifacts).
+- **Artifacts verified:** `GENESIS_GE03C_PREFLIGHT_STOP_V01.md` (`art_3c02397824e853cf`, `sha256=9d77928c...`), `GENESIS-GE03C-PREFLIGHT-STOP-V01.json` (`art_b04697ecccffd2c7`, `sha256=39b52fe4...`).
+
+## Assessment
+The fail-closed preflight gate worked exactly as designed:
+- Pinned R05 `.pgg2` (`7a20f66d...`, `642,880 B`) exists and hash-matches, but `experiments/genesis-standalone-v01` holds no authorized `DocumentLease` or exact source-byte revision binding for it.
+- Operator stopped cleanly before writing adapter code, without reconstructing source text, inferring identity, or re-chunking.
+
+## Recommendation to Resume GE-03C
+Two clean, separately authorized routes:
+1. **Option A — Generate a fresh, self-contained development `(DocumentLease, .pgg2)` pair (Recommended):** Run `phoenix-chunker` + `phoenix-document-producer` (structural generation only, no NER/NLI needed) on a small, public/synthetic multi-chapter UTF-8 development fixture (including multibyte UTF-8, CRLF, a single-sentence paragraph to test same-span `StructuralRegionKind` collision, and an identical-text second document for negative control #3), persisting the exact `(DocumentLease, structural .pgg2)` pair inside a dedicated dev fixture directory. Keeps user/live Phoenix workspace documents completely untouched and makes all 11 negative controls deterministic and reproducible.
+2. **Option B — Read-only lease export for R05:** Only if you specifically want GE-03C to run on the R05 corpus, explicitly authorize a read-only `DocumentLease` binding pointing to the exact R05 `documents-v1`/`document-revisions-v1` revision matching `7a20f66d...` (verifying `doc_id`, `revision`, `byte_len`, `content_blake3` against the `.pgg2` header without copying user text into Library receipts).

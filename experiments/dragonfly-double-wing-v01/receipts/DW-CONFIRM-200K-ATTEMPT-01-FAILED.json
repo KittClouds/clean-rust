@@ -1,0 +1,20 @@
+{
+  "schema": "dragonfly-double-wing-attempt/v01",
+  "directive": "DRAGONFLY-I-DW-01-V01",
+  "attempt": "DW-CONFIRM-200K-ATTEMPT-01",
+  "status": "failed",
+  "stage": "construction, before any scan (dw_bench build of the Double Wing automaton)",
+  "patterns": 200000,
+  "workloads_requested": ["W0", "W2"],
+  "error": "PackingExhausted { blocks: 524290, max_blocks: 524289 }",
+  "process_seconds": 5.263,
+  "budget_ledger": "counted under the final confirmation allowance (DW-BUDGET-LEDGER-V01.json)",
+  "code_state": "placement with OPEN_PROBES = 16 and the cursor not moved to fresh blocks (before the cursor correction)",
+  "retained": false,
+  "superseded_by": "receipts/DW-CONFIRM-200K-V01.json",
+  "notes": [
+    "A second attempt, after a close-when-exhausted rule in commit, gave the same refusal in the same count. That rule was a no-op: every used base in a block has at least one occupied slot in that block, so a block with all bases used is already full. It was reverted; it is not part of the qualified code.",
+    "The cause is in the placement probe window. Probing only 16 blocks from the rotating cursor, and never moving the cursor to a fresh tail block, left stalled blocks in front. Each wide parent then opened a new nearly empty block. Measured growth is in DW-SIZE-SWEEP-V01.txt.",
+    "Failed attempt registered as evidence; not overwritten."
+  ]
+}

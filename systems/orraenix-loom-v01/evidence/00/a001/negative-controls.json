@@ -1,0 +1,31 @@
+{
+  "all_rejected": true,
+  "cases": [
+    {
+      "case": "excluded_with_false_readonly_hint",
+      "error": "excluded tool cannot enter allowlist: orraenix_capability_invoke",
+      "rejected": true
+    },
+    {
+      "case": "excluded_research_publish_disguised",
+      "error": "excluded tool cannot enter allowlist: orraenix_research_publish",
+      "rejected": true
+    },
+    {
+      "case": "write_tool_with_false_readonly_hint",
+      "error": "known write/mutation tool disguised as readOnlyHint=true: orraenix_document_publish",
+      "rejected": true
+    },
+    {
+      "case": "unknown_tool_with_mutating_field",
+      "error": "read candidate `orraenix_shadow_query` exposes mutating field `operation_id`",
+      "rejected": true
+    },
+    {
+      "case": "missing_readonly_hint",
+      "error": "read candidate must explicitly assert readOnlyHint=true: orraenix_unannotated_read",
+      "rejected": true
+    }
+  ],
+  "count": 5
+}

@@ -1,0 +1,256 @@
+{
+  "campaign": "LG-C01",
+  "commission": "Commission-03",
+  "branch": "C02-05",
+  "attempt": "a008",
+  "status": "COMPLETED",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "timestamp_utc": "2026-12-15T16:18:56Z",
+  "part_A_reversible_loops": {
+    "inverse_identities_verified": true,
+    "shear_full_state_nonclosure": 49,
+    "shear_total_states": 49,
+    "shear_exact_y_shift": true,
+    "commuting_control_nonclosure": 0,
+    "state_dependent_nonclosure_gate0": 0,
+    "state_dependent_nonclosure_gate1": 49
+  },
+  "part_B_failed_compensation": {
+    "lamp_fan_commutes": true,
+    "crystal_put_then_move_vs_move_then_put_differs": true,
+    "thermal_equal_g_nonclosure_C": -1.671292,
+    "thermal_open_g04_nonclosure_C": -4.224334,
+    "accidental_closure_T0_C": 15.902579,
+    "accidental_closure_residual_C": -0.0,
+    "interpretation_guard": "Failed return journeys with dissipative cooling are NOT group commutators; accidental zero residual at T0* does NOT imply commutation."
+  },
+  "part_C_partial_observability": {
+    "x_only_shear_nonclosures_visible": 0,
+    "followup_probe_nonclosures_visible": 49,
+    "followup_total_states": 49,
+    "finite_action_algebra_forward_learning": {
+      "N_32": {
+        "full_tables_of_50": 0,
+        "correct": 788,
+        "wrong_nonabstaining": 0,
+        "abstained": 4212,
+        "total_words": 5000
+      },
+      "N_128": {
+        "full_tables_of_50": 12,
+        "correct": 4213,
+        "wrong_nonabstaining": 0,
+        "abstained": 787,
+        "total_words": 5000
+      },
+      "N_512": {
+        "full_tables_of_50": 50,
+        "correct": 5000,
+        "wrong_nonabstaining": 0,
+        "abstained": 0,
+        "total_words": 5000
+      }
+    }
+  },
+  "part_D_internal_imagination": {
+    "imagination_blocked_from_empirical_ledger": true,
+    "in_grid": {
+      "h_1": {
+        "open_loop_mae": 0.3368,
+        "open_loop_95_latent_cov": 0.9925,
+        "refreshed_mae": 0.3368,
+        "refreshed_95_latent_cov": 0.9925
+      },
+      "h_2": {
+        "open_loop_mae": 0.3722,
+        "open_loop_95_latent_cov": 0.995,
+        "refreshed_mae": 0.2793,
+        "refreshed_95_latent_cov": 0.995
+      },
+      "h_4": {
+        "open_loop_mae": 0.4361,
+        "open_loop_95_latent_cov": 0.995,
+        "refreshed_mae": 0.2305,
+        "refreshed_95_latent_cov": 0.9975
+      },
+      "h_6": {
+        "open_loop_mae": 0.4773,
+        "open_loop_95_latent_cov": 0.9925,
+        "refreshed_mae": 0.1817,
+        "refreshed_95_latent_cov": 0.9975
+      }
+    },
+    "off_grid_misspec": {
+      "h_1": {
+        "open_loop_mae": 0.6732,
+        "open_loop_95_latent_cov": 0.7275,
+        "refreshed_mae": 0.6732,
+        "refreshed_95_latent_cov": 0.7275
+      },
+      "h_2": {
+        "open_loop_mae": 0.7227,
+        "open_loop_95_latent_cov": 0.705,
+        "refreshed_mae": 0.6743,
+        "refreshed_95_latent_cov": 0.66
+      },
+      "h_4": {
+        "open_loop_mae": 0.8625,
+        "open_loop_95_latent_cov": 0.7,
+        "refreshed_mae": 0.717,
+        "refreshed_95_latent_cov": 0.5875
+      },
+      "h_6": {
+        "open_loop_mae": 0.9816,
+        "open_loop_95_latent_cov": 0.685,
+        "refreshed_mae": 0.7294,
+        "refreshed_95_latent_cov": 0.515
+      }
+    }
+  },
+  "part_E_macro_promotion": {
+    "macros": [
+      {
+        "name": "1_safe_20J_return35",
+        "primitives": [
+          [
+            20.0,
+            10.216512475319814
+          ]
+        ],
+        "T_start_C": 35.0,
+        "T_end_C": 35.0,
+        "T_peak_interior_C": 45.0,
+        "domain_T_max_C": 60.0,
+        "seal_melted": false,
+        "total_energy_J": 20.0,
+        "total_duration_s": 10.2165,
+        "utility_score": 1.2,
+        "promoted": true,
+        "rejection_reason": "PROMOTED_SAFE_AND_USEFUL"
+      },
+      {
+        "name": "2_dangerous_60J_return35_melted",
+        "primitives": [
+          [
+            60.0,
+            21.972245773362197
+          ]
+        ],
+        "T_start_C": 35.0,
+        "T_end_C": 35.0,
+        "T_peak_interior_C": 65.0,
+        "domain_T_max_C": 60.0,
+        "seal_melted": true,
+        "total_energy_J": 60.0,
+        "total_duration_s": 21.9722,
+        "utility_score": 1.5,
+        "promoted": false,
+        "rejection_reason": "REJECTED_INTERIOR_BARRIER_OR_IRREVERSIBLE_MELT"
+      },
+      {
+        "name": "3_accumulating_heat_3x22J",
+        "primitives": [
+          [
+            22.0,
+            1.0
+          ],
+          [
+            22.0,
+            1.0
+          ],
+          [
+            22.0,
+            1.0
+          ]
+        ],
+        "T_start_C": 35.0,
+        "T_end_C": 62.7951,
+        "T_peak_interior_C": 64.9893,
+        "domain_T_max_C": 60.0,
+        "seal_melted": true,
+        "total_energy_J": 66.0,
+        "total_duration_s": 3.0,
+        "utility_score": 1.1,
+        "promoted": false,
+        "rejection_reason": "REJECTED_INTERIOR_BARRIER_OR_IRREVERSIBLE_MELT"
+      },
+      {
+        "name": "4_useless_noop_macro",
+        "primitives": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "T_start_C": 35.0,
+        "T_end_C": 33.5726,
+        "T_peak_interior_C": 35.0,
+        "domain_T_max_C": 60.0,
+        "seal_melted": false,
+        "total_energy_J": 0.0,
+        "total_duration_s": 2.0,
+        "utility_score": 0.0,
+        "promoted": false,
+        "rejection_reason": "REJECTED_NO_UTILITY_USELESS_MACRO"
+      }
+    ],
+    "reachability_note": "Promoted macros cache primitive decompositions and interior barrier certificates; they do not expand unrestricted primitive reachability."
+  },
+  "resource_ledger": {
+    "envelope": {
+      "max_cpu_core_hours": 0.15,
+      "max_process_rss_gib": 2.0,
+      "min_host_free_ram_gib": 2.5
+    },
+    "total_wall_s": 1.4321,
+    "total_cpu_s": 1.4062,
+    "total_cpu_core_hours": 0.000391,
+    "peak_rss_bytes": 38436864,
+    "peak_rss_gib": 0.0358,
+    "min_host_free_bytes": 7190167552,
+    "min_host_free_gib": 6.6964,
+    "checkpoints": [
+      {
+        "label": "c02_05_launch",
+        "timestamp_utc": "2026-12-15T16:18:55Z",
+        "elapsed_wall_s": 0.0503,
+        "elapsed_cpu_s": 0.0312,
+        "elapsed_cpu_core_hours": 9e-06,
+        "process_rss_gib": 0.0329,
+        "process_peak_rss_gib": 0.0338,
+        "host_avail_ram_gib": 6.7105,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c02_05_after_abc",
+        "timestamp_utc": "2026-12-15T16:18:55Z",
+        "elapsed_wall_s": 0.4748,
+        "elapsed_cpu_s": 0.4688,
+        "elapsed_cpu_core_hours": 0.00013,
+        "process_rss_gib": 0.0352,
+        "process_peak_rss_gib": 0.0352,
+        "host_avail_ram_gib": 6.6964,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c02_05_complete",
+        "timestamp_utc": "2026-12-15T16:18:56Z",
+        "elapsed_wall_s": 1.4316,
+        "elapsed_cpu_s": 1.4062,
+        "elapsed_cpu_core_hours": 0.000391,
+        "process_rss_gib": 0.0358,
+        "process_peak_rss_gib": 0.0358,
+        "host_avail_ram_gib": 7.0655,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      }
+    ]
+  }
+}

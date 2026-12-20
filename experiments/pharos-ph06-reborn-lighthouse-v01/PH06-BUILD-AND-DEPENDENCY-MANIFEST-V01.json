@@ -1,0 +1,45 @@
+{
+  "manifest_id": "PH06-BUILD-AND-DEPENDENCY-MANIFEST-V01",
+  "campaign": "pharos-ph06-reborn-lighthouse-v01",
+  "directive": "PHAROS-PH06-REBORN-LIGHTHOUSE-V01",
+  "protected_directories_diff": {
+    "checked": [
+      "rust/",
+      "experiments/pharos-ph01*",
+      "experiments/pharos-ph02*",
+      "experiments/pharos-ph03*",
+      "experiments/pharos-ph04*",
+      "experiments/pharos-ph05*",
+      "experiments/memory-ascent-bc1-02*",
+      "experiments/memory-ascent-bc1-03*",
+      "experiments/memory-ascent-ii-02d*"
+    ],
+    "modified_files": 0,
+    "status": "CLEAN_ZERO_EDITS"
+  },
+  "worker_environment_custody": {
+    "host_workspace": {
+      "path": "workspace/",
+      "blake3_pin": "=1.8.9",
+      "unsafe_code_policy": "#![forbid(unsafe_code)] workspace-wide"
+    },
+    "companion_numerical_worker": {
+      "path": "worker-fb/",
+      "blake3_pin": "=1.8.2",
+      "wire_max_frame_bytes": 1048576,
+      "release_binary_path": "worker-fb/target/release/ph05-numerical-worker.exe",
+      "release_binary_sha256": "b4d8a5e54d7affb8d57008cde6141e21fe6148706d7f239abcd9db9d2ecbe154"
+    },
+    "representative_assembly_binary": {
+      "path": "workspace/target/release/ph06-assembly.exe",
+      "release_binary_sha256": "9c4f563cd90397bc138fb98b5ad3d9da8112fc5ba226003b5639f986abce2c32",
+      "win32_job_runner": "workspace/harnesses/ph06-assembly/Run-Ph06AssemblyInWin32Job.ps1"
+    }
+  },
+  "source_manifest_file": "PH06-SOURCE-MANIFEST-V01.sha256",
+  "source_files_hashed": 54,
+  "discovery_virus_lane": {
+    "status": "Omitted",
+    "reason": "HOLD preserved cleanly"
+  }
+}

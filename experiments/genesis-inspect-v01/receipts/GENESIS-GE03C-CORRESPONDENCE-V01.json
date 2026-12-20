@@ -1,0 +1,194 @@
+{
+  "schema": "genesis-ge03c-correspondence-receipt/v1",
+  "campaign": "genesis-standalone",
+  "run_slug": "20261203-ge03c-option-a",
+  "status": "succeeded",
+  "authority": "proposed",
+  "retention": "metadata_only",
+  "parent_run_key": "research:run:genesis-standalone:20261203-ge03-composition-v01:a001",
+  "authorization": {
+    "option": "A",
+    "basis": "Owner authorization to generate a fresh paired synthetic development fixture",
+    "live_r05_touched": false,
+    "production_touched": false
+  },
+  "prior_preflight_stop": "research:run:genesis-standalone:20261203-ge03c-lease-gate-r01:a001",
+  "fixture": {
+    "manifest_path": "fixtures/ge03c/paired-r04/GE03C-FIXTURE-MANIFEST.json",
+    "manifest_sha256": "bae89bd9a7efa2a07f68db843cb9b6e60a5fbd0aa35bb3b205d9eb5aafb10845",
+    "namespace": 78362486981377,
+    "document_count": 2,
+    "identical_text_distinct_documents": true,
+    "documents": [
+      {
+        "doc_id": 6,
+        "revision": 1,
+        "byte_len": 9747,
+        "content_blake3": "845069318db6b6763d940286f16fb793fbe19fc5fb57503a4adc91ab69c04ff6",
+        "generation_blake3": "023165614e356f61851b34a1db3fdee3f53397d85534b37e48ecf4b8eff50fd0",
+        "pgg2_sha256": "6746f86ed9b188b7e344611cf7771248592f3f8614de40dffd7f4f5a3b551c0e",
+        "source_coordinate_hash": "261ab1497d791f6d2150ea2bf12033cea33b1087c35426e35b92d14f728691ef",
+        "structural_page_blake3": "b17652ed99786f525e1bf356b3a4e069a6c77aa356ee0a106ef98f3d274c047a",
+        "pgg2_bytes": 30336,
+        "nodes": 248,
+        "edges": 239,
+        "regions": 239,
+        "chapters": 2,
+        "paragraphs": 6,
+        "sentences": 205,
+        "chunks": 26,
+        "sidecar_sha256": "dcbfdc1571968fb868a631c8f140f19a03ed0c89bdbaed5833e10297b51a74b0"
+      },
+      {
+        "doc_id": 7,
+        "revision": 1,
+        "byte_len": 9747,
+        "content_blake3": "845069318db6b6763d940286f16fb793fbe19fc5fb57503a4adc91ab69c04ff6",
+        "generation_blake3": "a49c01da80349475c6d11172ba75afd26e77127d8f3b3a111bb60ed2f7b70c1f",
+        "pgg2_sha256": "f139136b07f99c36c6a39c045b566d375c2af13474e03482e091691d4482ff89",
+        "source_coordinate_hash": "90e1da538da3e0b6ea8fc8bdb1ae309689072c5aec540f227f34dfa630143cd1",
+        "structural_page_blake3": "6b77d2e26f2c97a2ab97aef2a0808895eaa6f3d4f46a9acca55851e856aed31e",
+        "pgg2_bytes": 30336,
+        "nodes": 248,
+        "edges": 239,
+        "regions": 239,
+        "chapters": 2,
+        "paragraphs": 6,
+        "sentences": 205,
+        "chunks": 26,
+        "sidecar_sha256": "7b4412ead580e67c9c4b467f6c89586782b9d72cdebab22ead4c1548e73446f3"
+      }
+    ],
+    "ner": "NotRun",
+    "nli": "NotRun",
+    "source_text_persisted_locally": true
+  },
+  "result": {
+    "forward_and_reverse_correspondence": "passed",
+    "exact_byte_slice_round_trip": true,
+    "topology_oracle": {
+      "exact_match": true,
+      "expected_edges": 239,
+      "observed_edges": 239
+    },
+    "transient_csr_and_parent_bound_mmap_sidecar": {
+      "parity": true,
+      "ordering": "canonical BFS",
+      "outputs": "same status, edges examined, ordered visits"
+    },
+    "negative_controls": {
+      "passed": 11,
+      "failed": 0,
+      "total": 11
+    }
+  },
+  "verification": {
+    "workspace_tests": {
+      "passed": 95,
+      "failed": 0,
+      "total": 95
+    },
+    "ge03c_controls": {
+      "passed": 11,
+      "failed": 0,
+      "total": 11
+    },
+    "scoped_clippy": "passed: genesis-compose --all-targets --no-deps -- -D warnings",
+    "frozen_source_modules": {
+      "passed": 13,
+      "mismatches": 0
+    },
+    "w1_h_idx_p1_goldens": {
+      "checked": 7120,
+      "mismatches": 0
+    },
+    "w1_e_idx_p1_goldens": {
+      "checked": 7120,
+      "mismatches": 0
+    },
+    "target_directory": "D:/phoenix-target-overgraph/genesis-standalone-v01"
+  },
+  "attempts": [
+    {
+      "run_key": "research:run:genesis-standalone:20261203-ge03c-option-a:a001",
+      "status": "failed",
+      "controls": {
+        "passed": 9,
+        "failed": 2,
+        "total": 11
+      },
+      "receipt_path": "receipts/GENESIS-GE03C-OPTION-A-01.json",
+      "retry_of": null,
+      "superseded_by": "a004"
+    },
+    {
+      "run_key": "research:run:genesis-standalone:20261203-ge03c-option-a:a002",
+      "status": "succeeded",
+      "controls": {
+        "passed": 11,
+        "failed": 0,
+        "total": 11
+      },
+      "receipt_path": "receipts/GENESIS-GE03C-OPTION-A-02.json",
+      "retry_of": "research:run:genesis-standalone:20261203-ge03c-option-a:a001",
+      "superseded_by": "a004"
+    },
+    {
+      "run_key": "research:run:genesis-standalone:20261203-ge03c-option-a:a003",
+      "status": "failed",
+      "controls": {
+        "passed": 0,
+        "failed": 11,
+        "total": 11
+      },
+      "receipt_path": "receipts/GENESIS-GE03C-OPTION-A-03.json",
+      "retry_of": "research:run:genesis-standalone:20261203-ge03c-option-a:a002",
+      "superseded_by": "a004"
+    },
+    {
+      "run_key": "research:run:genesis-standalone:20261203-ge03c-option-a:a004",
+      "status": "succeeded",
+      "controls": {
+        "passed": 11,
+        "failed": 0,
+        "total": 11
+      },
+      "receipt_path": "receipts/GENESIS-GE03C-OPTION-A-04.json",
+      "retry_of": "research:run:genesis-standalone:20261203-ge03c-option-a:a003",
+      "superseded_by": null
+    }
+  ],
+  "scope_limits": [
+    "synthetic development fixture only",
+    "no semantic or relationship-accuracy claim",
+    "no live R05 coverage",
+    "no production authority integration",
+    "no performance or memory qualification",
+    "genesis-inspect CLI remains deferred pending dual-scientist review"
+  ],
+  "registration_retention": {
+    "source_text_uploaded": false,
+    "parsed_document_payload_uploaded": false,
+    "pgg2_payload_uploaded": false,
+    "sidecar_payload_uploaded": false,
+    "local_source_and_graph_payloads_excluded": true
+  },
+  "report": {
+    "path": "GENESIS_GE03C_CORRESPONDENCE_V01.md",
+    "sha256": "72b4726416156d94f15e174c8df8448af76e661ff979a06b46d689aa50c840c0"
+  },
+  "source_sha256": {
+    "Cargo_toml": "405de4cf38f996e749c4f307171a6083b22a2c2f302db7d7d925376488449f11",
+    "Cargo_lock": "6a9fda7c88b97d10b25947366c4105ab2fed1446b94162ea2f556eebebc6e5d9",
+    "crates_genesis-compose_Cargo_toml": "4775a6422b56f45505cbedf881a3495b001e4e0c441f5d47d02e779e818e614a",
+    "crates_genesis-compose_src_lib_rs": "7f49f4fc8c232016955305089816660ba72131fce7a0d6946f52bb0ae006ce54",
+    "crates_genesis-compose_src_correspondence_rs": "b939a16673c3b2a3a7f5e967c548dfab1fbe57976e3bce656ed0405f2fae2754",
+    "crates_genesis-compose_src_correspondence_oracle_rs": "83c93416803f286f456c3a80bcd92561bfb8a96b339c99ad465e64742e9fa7a9",
+    "crates_genesis-compose_tests_ge03c_correspondence_rs": "92e554d8c5e847f4da3504b97d1aaf866f67006be0d97fa402bca3127df17539",
+    "crates_genesis-compose_tests_common_ge03c_fixture_rs": "630e83fc6cf58640f05bf7497475c6f105732ed91ff7baa6b2080efbdfcd0255",
+    "crates_genesis-phoenix-adapter_Cargo_toml": "51b5f2a06489bd86f05d7e86b1c0ba3e63360bc6bbaabbc1a86f7fa544a4e076",
+    "crates_genesis-phoenix-adapter_src_pgg2_rs": "115aa11faf45df0c541041dedad0b080f2d9223755835870e2927304f79eaadc",
+    "FREEZE_MANIFEST_V01_json": "3e4f64e114703104679248f986ca4b8b15572dc7eee315aec5958ec5a69a1ea7"
+  },
+  "recorded_utc": "2026-12-04T04:33:22.4803087Z"
+}

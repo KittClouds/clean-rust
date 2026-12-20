@@ -1,0 +1,131 @@
+{
+  "schema": "orraenix.foundry.fdr01.interface-audit/v1",
+  "generated_utc": "2026-12-14T06:45:00Z",
+  "authority": "proposed_audit_only",
+  "components": [
+    {
+      "responsibility": "Metadata & revision-bound persistence",
+      "candidate": "orraea-foundation",
+      "source_paths": [
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-foundation\\src\\records.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-foundation\\src\\bedrock_types.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-foundation\\src\\extension_schema.sql"
+      ],
+      "disposition": "REUSE_WITH_EXTENSION",
+      "observed_contracts": {
+        "schema_version": 5,
+        "domain_kind_enum": ["ScientificLibrary", "ScientistNotebook", "Foxglove", "AgentMemory", "Generic"],
+        "domain_kind_check_constraint": "domain_kind IN ('scientific_library','scientist_notebook','foxglove','agent_memory','generic')",
+        "supports_source_binding_utf8_bytes": true,
+        "supports_memory_relation_1_to_128_chars": true,
+        "families_count": 18,
+        "includes_source_and_computational_families": true
+      },
+      "foundry_gap": "Use domain_kind='generic' (domain_id='foundry') immediately for zero-migration prototyping, OR add DomainKind::Foundry + bump SCHEMA_VERSION=6 to make 'foundry' first-class in SQLite CHECK constraint."
+    },
+    {
+      "responsibility": "Exact identifier & symbol lookup",
+      "candidate": "incremental-fst / orraea-recall::chrysalis::ExactLexicon",
+      "source_paths": [
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\chrysalis.rs",
+        "C:\\code land\\clean-rust\\rust\\incremental-fst\\src\\lib.rs"
+      ],
+      "disposition": "ADAPT_OR_SHARD",
+      "observed_contracts": {
+        "max_keys": 200000,
+        "max_key_bytes": 256,
+        "bulk_limit": 4096,
+        "requires_sorted_unique_keys": true,
+        "mmap_opt_in_feature": true
+      },
+      "foundry_gap": "Global symbol FQNs across 29 unique repos (~8,593 Rust + 15,731 Python unique files) will exceed 200,000 keys and can exceed 256 bytes, and non-unique symbol names cannot map 1:1 to scalar T without posting lists. Use sharded IncrementalFstMap (per-repo or per-generation) + posting-list IDs or hash/truncation keys."
+    },
+    {
+      "responsibility": "Lexical BM25 retrieval",
+      "candidate": "GENESIS / orraea-recall::lexical_index::GenerationInvertedIndex",
+      "source_paths": [
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\lexical_index.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\planner.rs"
+      ],
+      "disposition": "EXTEND_TOKENIZER",
+      "observed_contracts": {
+        "sidecar_magic": "ORRXLEX3",
+        "tokenizer_version": "bm25f-compound-v2",
+        "min_docs_for_sidecar": 256,
+        "max_cached_generations": 6,
+        "splits_hyphen_underscore": true,
+        "splits_camel_case": false,
+        "enforces_acl_branch_temporal_filters": true
+      },
+      "foundry_gap": "for_each_bm25_token splits '-' and '_' but does NOT split camelCase/PascalCase or strip '::' uniformly without glomming, and hardcoded max_cached_generations=6 / 50_000 scan limit. Add opt-in tokenizer version 'bm25f-code-v1' for Foundry without altering prose domains."
+    },
+    {
+      "responsibility": "Semantic retrieval & embeddings",
+      "candidate": "First Breath + The Plug (orraea-recall::{backend, index, plug})",
+      "source_paths": [
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\backend.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\index.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\plug.rs"
+      ],
+      "disposition": "REUSE_WITH_CODE_EVAL",
+      "observed_contracts": {
+        "vector_cache_key_sha256": true,
+        "quantization": "TQ4 (4-bit) + optional exact_f32 slab",
+        "default_producer": "phoenix-embed/jina-embeddings-v5-text-nano-retrieval",
+        "supported_dimensions": [768, 512, 256],
+        "compatibility_policy_default": "strict (fail-closed cross-space reads)"
+      },
+      "foundry_gap": "Content-addressed vector cache & TQ4 infrastructure are ready to reuse (55.7 MiB for 256-d vs 163.9 MiB for 768-d TQ4 across non-JSON files). Keep JSON out of semantic embeddings and run FDR-05 retrieval eval on Jina v5 nano at 256-d vs 768-d before locking dimension."
+    },
+    {
+      "responsibility": "Code relationships & structural partitions",
+      "candidate": "Pharos Reality + ORRÆA memory_relation / dependency_edge",
+      "source_paths": [
+        "C:\\mafp\\experiments\\memory-ascent-ii-06-the-joining-v01\\organ\\crates\\pharos-reality\\src\\lib.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\organs.rs"
+      ],
+      "disposition": "REUSE_GRAPH_PLUS_NEW_CODE_PARSER",
+      "observed_contracts": {
+        "pharos_reality_partition_bytes": 65536,
+        "pharos_world_model": "structural document geometry (chapters/paragraphs/sentences) + zipper multigraph",
+        "orraea_relation_kinds": "memory_relation 1..128 char open strings; bedrock RelationKind has 4 variants; dependency_edge supports dep_role + pin_mode"
+      },
+      "foundry_gap": "Pharos Reality is prose/story structural geometry (chapters/sentences/dialogue), NOT an AST parser. Reuse Reality's reactive dependency/invalidation model and ORRÆA memory_relation/dependency_edge tables, paired with a NEW native Rust/Python language parser (tree-sitter + cargo metadata / rust-analyzer tiering)."
+    },
+    {
+      "responsibility": "Fusion, context packing & token budgeting",
+      "candidate": "orraea-recall::{confluence, weaver, execute_recall}",
+      "source_paths": [
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\confluence.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\weaver.rs",
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraea-grand-foundation-v01\\crates\\orraea-recall\\src\\contract.rs"
+      ],
+      "disposition": "REUSE_DIRECT_ADD_PROFILE",
+      "observed_contracts": {
+        "rrf_dedup_key": "(domain, local_id, revision_id, span_start, span_end)",
+        "output_profiles": ["AgentContext", "LibraryEvidence", "NotebookContinuity", "FoxglovePerspective", "LifeboatResume", "StructuredEnvironment", "Inspection"],
+        "weaver_lazy_acl_revalidation": true
+      },
+      "foundry_gap": "Add OutputProfile::FoundryEvidence / code-span formatting so returned ContextBlocks prioritize symbol signatures, caller/callee edges, and bounded line ranges instead of prose summaries."
+    },
+    {
+      "responsibility": "Workbench MCP exposure & tunnel security",
+      "candidate": "ORRÆNIX Workbench R02 / R03",
+      "source_paths": [
+        "C:\\code land\\orraea-grand-foundation-v01\\experiments\\orraenix-workbench-r02\\src\\main.rs",
+        "D:\\orraenix-workbench-r02\\workbench.py",
+        "D:\\orraenix-workbench-r02\\serve-workbench-tunnel.py"
+      ],
+      "disposition": "REUSE_VIA_PINNED_RELEASE",
+      "observed_contracts": {
+        "advertised_domains": ["library", "notebook", "foxglove", "agent"],
+        "website_writable_domains": ["notebook"],
+        "max_frame_bytes": 262144,
+        "max_resume_bytes": 12000,
+        "tunnel_enforces_sha256_pins": true,
+        "tunnel_enforces_tool_count": 44
+      },
+      "foundry_gap": "Live tunnel verifies SHA-256 hashes of all scripts/binaries and checks len(adapter.tools) == 44. Foundry tools & read-only Foundry grants must roll out as an owner-signed release update in FDR-10 rather than ad-hoc edits to D:\\orraenix-workbench-r02."
+    }
+  ]
+}

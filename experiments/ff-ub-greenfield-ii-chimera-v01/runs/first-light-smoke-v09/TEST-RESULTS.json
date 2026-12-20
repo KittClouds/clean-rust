@@ -1,0 +1,28 @@
+{
+  "format": "CHIMERA_TEST_RESULTS_V01",
+  "run_id": "chimera-first-light-ambiguous-v09",
+  "status": "PASS_SYNTHETIC_ENGINEERING_CHECKS",
+  "qualification": "HOLD",
+  "checks": [
+    {"check": "graph_adapter synthetic self-test", "status": "PASS", "detail": "Two candidate start masks produce separate raw vectors and rankings."},
+    {"check": "first_light pure adapter self-test", "status": "PASS", "detail": "Public start matching and deterministic graph helpers pass."},
+    {"check": "Python compilation", "status": "PASS", "detail": "Changed adapter, First Light, identity writer and audit script compile."},
+    {"check": "invalid candidate index sets rejected", "status": "PASS", "detail": "Duplicate candidate indices and a candidate set incomplete relative to the union mask raise ValueError."},
+    {"check": "duplicate public surface retained", "status": "PASS", "detail": "Pure matcher returns both distinct Acme graph nodes for one extracted Acme query mention."},
+    {"check": "synthetic model smoke", "status": "PASS", "detail": "Pinned local models completed once on CPU; no CUDA use."},
+    {"check": "independent result audit", "status": "PASS", "detail": "18 structural and score-reconstruction checks passed in IDENTITY-AUDIT.json."},
+    {"check": "ambiguity preserved", "status": "PASS", "detail": "Two distinct Acme node IDs retained; resolution NONE; selected_entity null."},
+    {"check": "candidate-conditioned vectors", "status": "PASS", "detail": "Both candidates have finite raw score vectors and reproducible rankings over all five graph nodes."},
+    {"check": "no capability or accuracy claim", "status": "PASS", "detail": "Synthetic implementation evidence only; qualification remains HOLD."}
+  ],
+  "model_revision": {
+    "gliner": "fastino/gliner2.5-small-v1@b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+    "qwen": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "greasoner": "rmanluo/G-reasoner-34M@a3a4ed2c62281e1c3e0551bd42f2072d9204674f"
+  },
+  "nonclaims": [
+    "No entity-resolution correctness or task accuracy measured.",
+    "Conditional G-reasoner scores are not identity probabilities and do not select a candidate.",
+    "One synthetic document/query does not establish generalization or relational understanding."
+  ]
+}

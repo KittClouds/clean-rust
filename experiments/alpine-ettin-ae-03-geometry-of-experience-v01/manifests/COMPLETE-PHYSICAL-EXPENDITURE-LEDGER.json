@@ -1,0 +1,39 @@
+{
+ "schema": "ae03.expenditure/1",
+ "status": "PROVISIONAL_BUSY_HOST",
+ "wall_hours_ae02r_and_ae03_to_this_receipt": 1.39,
+ "wall_ceiling_hours": 8,
+ "device": "CPU (4 torch threads) for all AE-03 fitting and evaluation",
+ "gpu_use": "AE-02R R4 latency measurements only, a few minutes; peak allocation under 15 MiB",
+ "fit_seconds": {
+  "edge_scorer_9_models_s": 181.0,
+  "proposal_3_models_s": 154.2,
+  "developmental_v1_6_models_s": 502.1,
+  "developmental_v2_6_models_s": 505.1,
+  "recruitment_gates_2_s": 11.8
+ },
+ "fit_seconds_total": 1354.2,
+ "disk_bytes": {
+  "ae03_bank": 438445947,
+  "ae02r_bank": 96381080,
+  "ae03_repo": 744680,
+  "ae02r_repo_including_cargo_target": 82796936
+ },
+ "disk_ceiling_bytes": 21474836480,
+ "host_memory": "not instrumented for AE-03 runs; AE-02R R4 workers peaked at 0.5-1.1 GiB",
+ "planning_and_observation_costs": "per policy in ACQUISITION-POLICY-COMPARISON.json (observations, plan_ms_per_decision, deferred episodes)",
+ "restoration_costs": "AE-02R R4 receipt (serialise, restore, cold process start)",
+ "not_measured": [
+  "energy",
+  "failed physical experiments (none are physical)",
+  "revalidation after generation change"
+ ],
+ "failed_or_superseded_runs": [
+  "edge scorer empty-history crash",
+  "T4 exhausted-pool crash",
+  "developmental v1 (schedule shortcut)",
+  "T4 original (selector defect)",
+  "two AE-02R cost runs",
+  "first AE-02R continuity comparison"
+ ]
+}

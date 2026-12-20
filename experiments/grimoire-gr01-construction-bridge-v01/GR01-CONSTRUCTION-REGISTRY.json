@@ -1,0 +1,1044 @@
+[
+ {
+  "construction_id": "vp.active",
+  "version": 2,
+  "family": "relational",
+  "pattern": [
+   {
+    "slot": {
+     "name": "R",
+     "category": "predicate"
+    }
+   },
+   {
+    "sub": {
+     "name": "o",
+     "category": "subject"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "give": {
+      "subject": "o",
+      "var": "k",
+      "body": {
+       "rel": {
+        "pred": "R",
+        "first": {
+         "var": "s"
+        },
+        "second": {
+         "var": "k"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "role_type"
+  ],
+  "support": [
+   "Alice owns Key ."
+  ],
+  "form": {
+   "of": [
+    "R"
+   ]
+  }
+ },
+ {
+  "construction_id": "vp.passive",
+  "version": 2,
+  "family": "passive",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "be"
+    }
+   },
+   {
+    "slot": {
+     "name": "R",
+     "category": "predicate",
+     "form": "participle"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "by"
+    }
+   },
+   {
+    "sub": {
+     "name": "a",
+     "category": "subject"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "give": {
+      "subject": "a",
+      "var": "k",
+      "body": {
+       "rel": {
+        "pred": "R",
+        "first": {
+         "var": "k"
+        },
+        "second": {
+         "var": "s"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "role_type"
+  ],
+  "support": [
+   "Key is owned by Alice ."
+  ],
+  "form": {
+   "fixed": "finite"
+  }
+ },
+ {
+  "construction_id": "vp.category",
+  "version": 2,
+  "family": "category",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "be"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "a"
+    }
+   },
+   {
+    "slot": {
+     "name": "c",
+     "category": "concept"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "type": {
+      "term": {
+       "var": "s"
+      },
+      "concept": "c"
+     }
+    }
+   }
+  },
+  "guards": [
+   "concept_exists"
+  ],
+  "support": [
+   "Alice is a Courier ."
+  ],
+  "form": {
+   "fixed": "finite"
+  }
+ },
+ {
+  "construction_id": "vp.neg",
+  "version": 2,
+  "family": "negation",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "do"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "not"
+    }
+   },
+   {
+    "sub": {
+     "name": "P",
+     "category": "property",
+     "form": "base"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "not": {
+      "apply": {
+       "property": "P",
+       "arg": {
+        "var": "s"
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice does not own Key ."
+  ],
+  "form": {
+   "fixed": "finite"
+  }
+ },
+ {
+  "construction_id": "vp.neg.be",
+  "version": 2,
+  "family": "negation",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "be"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "not"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "a"
+    }
+   },
+   {
+    "slot": {
+     "name": "c",
+     "category": "concept"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "not": {
+      "type": {
+       "term": {
+        "var": "s"
+       },
+       "concept": "c"
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "concept_exists"
+  ],
+  "support": [
+   "Alice is not a Courier ."
+  ],
+  "form": {
+   "fixed": "finite"
+  }
+ },
+ {
+  "construction_id": "vp.and",
+  "version": 2,
+  "family": "composition",
+  "pattern": [
+   {
+    "sub": {
+     "name": "P",
+     "category": "property"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "and"
+    }
+   },
+   {
+    "sub": {
+     "name": "Q",
+     "category": "property"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "and": [
+      {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "var": "s"
+        }
+       }
+      },
+      {
+       "apply": {
+        "property": "Q",
+        "arg": {
+         "var": "s"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key and owns Box ."
+  ],
+  "form": {
+   "of": [
+    "P",
+    "Q"
+   ]
+  }
+ },
+ {
+  "construction_id": "obj.and",
+  "version": 1,
+  "family": "composition",
+  "pattern": [
+   {
+    "slot": {
+     "name": "a",
+     "category": "entity"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "and"
+    }
+   },
+   {
+    "slot": {
+     "name": "b",
+     "category": "entity"
+    }
+   }
+  ],
+  "template": {
+   "subject": {
+    "var": "P",
+    "body": {
+     "and": [
+      {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "capture": "a"
+        }
+       }
+      },
+      {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "capture": "b"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key and Box ."
+  ]
+ },
+ {
+  "construction_id": "s.and",
+  "version": 1,
+  "family": "composition",
+  "pattern": [
+   {
+    "sub": {
+     "name": "S",
+     "category": "proposition"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "and"
+    }
+   },
+   {
+    "sub": {
+     "name": "T",
+     "category": "proposition"
+    }
+   }
+  ],
+  "template": {
+   "prop": {
+    "and": [
+     {
+      "use": "S"
+     },
+     {
+      "use": "T"
+     }
+    ]
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key and Bob owns Box ."
+  ]
+ },
+ {
+  "construction_id": "vp.or",
+  "version": 2,
+  "family": "composition",
+  "pattern": [
+   {
+    "sub": {
+     "name": "P",
+     "category": "property"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "or"
+    }
+   },
+   {
+    "sub": {
+     "name": "Q",
+     "category": "property"
+    }
+   }
+  ],
+  "template": {
+   "property": {
+    "var": "s",
+    "body": {
+     "or": [
+      {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "var": "s"
+        }
+       }
+      },
+      {
+       "apply": {
+        "property": "Q",
+        "arg": {
+         "var": "s"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key or owns Box ."
+  ],
+  "form": {
+   "of": [
+    "P",
+    "Q"
+   ]
+  }
+ },
+ {
+  "construction_id": "obj.or",
+  "version": 1,
+  "family": "composition",
+  "pattern": [
+   {
+    "slot": {
+     "name": "a",
+     "category": "entity"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "or"
+    }
+   },
+   {
+    "slot": {
+     "name": "b",
+     "category": "entity"
+    }
+   }
+  ],
+  "template": {
+   "subject": {
+    "var": "P",
+    "body": {
+     "or": [
+      {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "capture": "a"
+        }
+       }
+      },
+      {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "capture": "b"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key or Box ."
+  ]
+ },
+ {
+  "construction_id": "s.or",
+  "version": 1,
+  "family": "composition",
+  "pattern": [
+   {
+    "sub": {
+     "name": "S",
+     "category": "proposition"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "or"
+    }
+   },
+   {
+    "sub": {
+     "name": "T",
+     "category": "proposition"
+    }
+   }
+  ],
+  "template": {
+   "prop": {
+    "or": [
+     {
+      "use": "S"
+     },
+     {
+      "use": "T"
+     }
+    ]
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key or Bob owns Box ."
+  ]
+ },
+ {
+  "construction_id": "np.entity",
+  "version": 1,
+  "family": "relational",
+  "pattern": [
+   {
+    "slot": {
+     "name": "a",
+     "category": "entity"
+    }
+   }
+  ],
+  "template": {
+   "subject": {
+    "var": "P",
+    "body": {
+     "apply": {
+      "property": "P",
+      "arg": {
+       "capture": "a"
+      }
+     }
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice"
+  ]
+ },
+ {
+  "construction_id": "np.every",
+  "version": 1,
+  "family": "quantification",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "every"
+    }
+   },
+   {
+    "slot": {
+     "name": "n",
+     "category": "concept"
+    }
+   }
+  ],
+  "template": {
+   "subject": {
+    "var": "P",
+    "body": {
+     "quant": {
+      "q": "forall",
+      "noun": "n",
+      "var": "x",
+      "body": {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "var": "x"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "concept_exists"
+  ],
+  "support": [
+   "every Courier"
+  ]
+ },
+ {
+  "construction_id": "np.some",
+  "version": 1,
+  "family": "quantification",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "a"
+    }
+   },
+   {
+    "slot": {
+     "name": "n",
+     "category": "concept"
+    }
+   }
+  ],
+  "template": {
+   "subject": {
+    "var": "P",
+    "body": {
+     "quant": {
+      "q": "exists",
+      "noun": "n",
+      "var": "x",
+      "body": {
+       "apply": {
+        "property": "P",
+        "arg": {
+         "var": "x"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "concept_exists"
+  ],
+  "support": [
+   "a Key"
+  ]
+ },
+ {
+  "construction_id": "s.clause",
+  "version": 2,
+  "family": "relational",
+  "pattern": [
+   {
+    "sub": {
+     "name": "sj",
+     "category": "subject"
+    }
+   },
+   {
+    "sub": {
+     "name": "P",
+     "category": "property",
+     "form": "finite"
+    }
+   }
+  ],
+  "template": {
+   "prop": {
+    "give": {
+     "subject": "sj",
+     "var": "x",
+     "body": {
+      "apply": {
+       "property": "P",
+       "arg": {
+        "var": "x"
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key ."
+  ]
+ },
+ {
+  "construction_id": "s.identity",
+  "version": 1,
+  "family": "identity",
+  "pattern": [
+   {
+    "slot": {
+     "name": "a",
+     "category": "entity"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "and"
+    }
+   },
+   {
+    "slot": {
+     "name": "b",
+     "category": "entity"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "refer"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "to"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "the"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "same"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "registered"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "identity"
+    }
+   }
+  ],
+  "template": {
+   "prop": {
+    "equal": [
+     {
+      "capture": "a"
+     },
+     {
+      "capture": "b"
+     }
+    ]
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice and Agent7 refer to the same registered identity ."
+  ]
+ },
+ {
+  "construction_id": "s.passive.inverse",
+  "version": 1,
+  "family": "passive",
+  "pattern": [
+   {
+    "sub": {
+     "name": "sj",
+     "category": "subject"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "be"
+    }
+   },
+   {
+    "slot": {
+     "name": "R",
+     "category": "predicate",
+     "form": "participle"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "by"
+    }
+   },
+   {
+    "sub": {
+     "name": "a",
+     "category": "subject"
+    }
+   }
+  ],
+  "template": {
+   "prop": {
+    "give": {
+     "subject": "a",
+     "var": "s",
+     "body": {
+      "give": {
+       "subject": "sj",
+       "var": "k",
+       "body": {
+        "rel": {
+         "pred": "R",
+         "first": {
+          "var": "s"
+         },
+         "second": {
+          "var": "k"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "role_type"
+  ],
+  "support": [
+   "A Key is owned by every Courier ."
+  ]
+ },
+ {
+  "construction_id": "s.wide-exists",
+  "version": 2,
+  "family": "quantification",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "there"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "be"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "a"
+    }
+   },
+   {
+    "slot": {
+     "name": "n",
+     "category": "concept"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "that"
+    }
+   },
+   {
+    "sub": {
+     "name": "sj",
+     "category": "subject"
+    }
+   },
+   {
+    "slot": {
+     "name": "R",
+     "category": "predicate",
+     "form": "finite"
+    }
+   }
+  ],
+  "template": {
+   "prop": {
+    "quant": {
+     "q": "exists",
+     "noun": "n",
+     "var": "x",
+     "body": {
+      "give": {
+       "subject": "sj",
+       "var": "s",
+       "body": {
+        "rel": {
+         "pred": "R",
+         "first": {
+          "var": "s"
+         },
+         "second": {
+          "var": "x"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [
+   "concept_exists",
+   "role_type"
+  ],
+  "support": [
+   "There is a Key that every Courier owns ."
+  ]
+ },
+ {
+  "construction_id": "act.assert",
+  "version": 1,
+  "family": "assertion",
+  "pattern": [
+   {
+    "sub": {
+     "name": "S",
+     "category": "proposition"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "."
+    }
+   }
+  ],
+  "template": {
+   "assert": {
+    "use": "S"
+   }
+  },
+  "guards": [],
+  "support": [
+   "Alice owns Key ."
+  ]
+ },
+ {
+  "construction_id": "act.ask.yn",
+  "version": 2,
+  "family": "interrogative",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "do"
+    }
+   },
+   {
+    "sub": {
+     "name": "sj",
+     "category": "subject"
+    }
+   },
+   {
+    "sub": {
+     "name": "P",
+     "category": "property",
+     "form": "base"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "?"
+    }
+   }
+  ],
+  "template": {
+   "ask": {
+    "give": {
+     "subject": "sj",
+     "var": "x",
+     "body": {
+      "apply": {
+       "property": "P",
+       "arg": {
+        "var": "x"
+       }
+      }
+     }
+    }
+   }
+  },
+  "guards": [],
+  "support": [
+   "Does Alice own Key ?"
+  ]
+ },
+ {
+  "construction_id": "act.find.who",
+  "version": 2,
+  "family": "interrogative",
+  "pattern": [
+   {
+    "lex": {
+     "lemma": "who"
+    }
+   },
+   {
+    "sub": {
+     "name": "P",
+     "category": "property",
+     "form": "finite"
+    }
+   },
+   {
+    "lex": {
+     "lemma": "?"
+    }
+   }
+  ],
+  "template": {
+   "find": "P"
+  },
+  "guards": [],
+  "support": [
+   "Who owns Key ?"
+  ]
+ }
+]

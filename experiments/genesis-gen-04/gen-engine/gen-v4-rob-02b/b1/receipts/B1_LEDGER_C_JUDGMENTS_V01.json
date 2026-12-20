@@ -1,0 +1,232 @@
+{
+ "schema": "rob02b.b1_ledger_C_judgments/v01",
+ "recorded_utc": "2026-12-03T19:37:54Z",
+ "independence_note": "All judgments are single-reviewer AI labels from subagents in this session, blind to queries and to each other's outputs. None is human-adjudicated.",
+ "pilot_grades": {
+  "D1": {
+   "root_candidate_id": "B1-SRC-rfc2000-const-generics",
+   "text_file": "text/rfc2000-const-generics.txt",
+   "text_sha256": "48b8423581763a11e3ae432c15c160c490f10a412f5abc023bb9f5af2b1026e1",
+   "passage_count": 57,
+   "input_sha256": "3248491aed8617b6777f00de564e042f4b68a7bd6370bf6cf4dd4e6a6040a652",
+   "output_sha256": "217723ec124e0a7ba1f8294f09ed9fad18a08b64d82cbb401a88edf0139288f3",
+   "order_verified": true,
+   "grade_counts": {
+    "D1-N1": {
+     "1": 54,
+     "2": 2,
+     "3": 1
+    },
+    "D1-N2": {
+     "0": 51,
+     "1": 4,
+     "2": 1,
+     "3": 1
+    }
+   }
+  },
+  "D2": {
+   "root_candidate_id": "B1-SRC-arxiv-2409.15472v1",
+   "text_file": "text/arxiv-2409.15472v1.txt",
+   "text_sha256": "d3d3e4e8bf76db2f017203c7ffe2cfbe9a0825a1eb9755ea9550aee42c7512b4",
+   "passage_count": 143,
+   "input_sha256": "ffced1ac2bef89908816626f92bf60f0c309a55d400fbae4f4c113794e100321",
+   "output_sha256": "a4e2f7cb62989c43ed7d11d475f42656ffcdb8e7da51cf403360109a6e9ee304",
+   "order_verified": true,
+   "grade_counts": {
+    "D2-N1": {
+     "0": 107,
+     "1": 28,
+     "2": 8
+    },
+    "D2-N2": {
+     "0": 128,
+     "1": 12,
+     "2": 2,
+     "3": 1
+    }
+   }
+  }
+ },
+ "calibration": {
+  "C1_reassessment": {
+   "n": 15,
+   "agreement_with_first_pass": 14,
+   "disagreement": {
+    "item": "R13",
+    "passage_id": "D1-P050",
+    "first_pass": 1,
+    "reassessment": 2
+   },
+   "file": "grading/calibration/C1_scored.json",
+   "sha256": "145828a6aa5eccde6b5d0caa6bd0ac813badef684897fa32baecd61030c34b57"
+  },
+  "C2_contrast_pairs": {
+   "n": 16,
+   "pass": 14,
+   "rank_correct": 16,
+   "failures": [
+    {
+     "pair": "K10",
+     "reason": "topical passage graded 2 by assessor; first pass 1"
+    },
+    {
+     "pair": "K15",
+     "reason": "topical passage graded 2 by assessor; first pass 1"
+    }
+   ],
+   "file": "grading/calibration/C2_scored.json",
+   "sha256": "a44c45b1a587fd4851659731e296ec211fdd9b0cd478d4bd2a2cbd5946c365ef"
+  }
+ },
+ "typed_annotation": {
+  "D1": {
+   "file": "annotation/D1_typed.json",
+   "sha256": "b7024fe24ca4fedd0689be3121f2e3e7de91a8e2f8e274635d30f3d24620263f",
+   "observations": 95,
+   "invalid_groundings": 0
+  },
+  "D2": {
+   "file": "annotation/D2_typed.json",
+   "sha256": "4601ca9302b7b33cc86b73855ec0f5d802dfd53f8423c73671e9295980f5e5fa",
+   "observations": 159,
+   "invalid_groundings": 0
+  }
+ },
+ "pilot_evidence_coverage_predicate_level": {
+  "D1-N1": {
+   "relevant_passages_grade_ge_2": 3,
+   "predicates_present": [
+    "CAUSES",
+    "ENABLES",
+    "FORBIDS",
+    "PERMITS",
+    "REQUIRES"
+   ],
+   "alt_satisfied": [
+    true,
+    true
+   ],
+   "any_bundle_satisfied": true
+  },
+  "D1-N2": {
+   "relevant_passages_grade_ge_2": 2,
+   "predicates_present": [
+    "CAUSES",
+    "COMPARES",
+    "FORBIDS",
+    "LIMITS"
+   ],
+   "alt_satisfied": [
+    true,
+    true
+   ],
+   "any_bundle_satisfied": true
+  },
+  "D2-N1": {
+   "relevant_passages_grade_ge_2": 8,
+   "predicates_present": [
+    "CAUSES",
+    "DEFINES",
+    "ENABLES",
+    "LIMITS",
+    "PREVENTS",
+    "PROPOSES",
+    "REQUIRES",
+    "STATES_RISK"
+   ],
+   "alt_satisfied": [
+    true,
+    true
+   ],
+   "any_bundle_satisfied": true
+  },
+  "D2-N2": {
+   "relevant_passages_grade_ge_2": 3,
+   "predicates_present": [
+    "CAUSES",
+    "COMPARES",
+    "ENABLES",
+    "PROPOSES",
+    "REQUIRES",
+    "STATES_RISK"
+   ],
+   "alt_satisfied": [
+    true,
+    false
+   ],
+   "any_bundle_satisfied": true
+  }
+ },
+ "audit_grading": {
+  "summary_file": "receipts/B1_AUDIT_GRADING_SUMMARY_V01.json",
+  "roots": 16,
+  "passages": 5504,
+  "grade_files": {
+   "arxiv-2005.14165": {
+    "file": "grading/audit/arxiv-2005.14165_grades.json",
+    "sha256": "6dcf606ca849dba1172aa18ca72ea425093bef2e23576526b31e48ace4136c00"
+   },
+   "arxiv-2107.03374": {
+    "file": "grading/audit/arxiv-2107.03374_grades.json",
+    "sha256": "c213883abcbf68295e53996cf17e7b79c0af6cd48af3a0906d6a512d76ad8262"
+   },
+   "calver": {
+    "file": "grading/audit/calver_grades.json",
+    "sha256": "cebb4b573c0ca9cac8767b927811979b1bb05e3a7f4361603c535664abccfc2b"
+   },
+   "cargo-resolver": {
+    "file": "grading/audit/cargo-resolver_grades.json",
+    "sha256": "2c1b3124caf379bd3c45db89e0636bc29d8379ad1fc4566368d879e9e2bf3089"
+   },
+   "cargo-semver-compat": {
+    "file": "grading/audit/cargo-semver-compat_grades.json",
+    "sha256": "85922b6d91242aa52c1e6cbbbcdfe55d898cc15149983721727e00ba8218fe5d"
+   },
+   "cargo-specifying-dependencies": {
+    "file": "grading/audit/cargo-specifying-dependencies_grades.json",
+    "sha256": "f32511ed73d405b6da9c915d422cba936aeb59217aa5e1d1905b9d572e71d97a"
+   },
+   "pep0518": {
+    "file": "grading/audit/pep0518_grades.json",
+    "sha256": "82df1ce9ec4281a52cc338b67f163fb5d26b5e6c737e33cb0e0bd7e9b2b0558f"
+   },
+   "pep0594": {
+    "file": "grading/audit/pep0594_grades.json",
+    "sha256": "572cb21e2b58d8e3f6960aaae648e4d8466d8758fa6861a57256b5d1f1929edb"
+   },
+   "pep0621": {
+    "file": "grading/audit/pep0621_grades.json",
+    "sha256": "6b0f059957c65d01c84866ddec3f5c8e3afd30d8f2533f5485d88ab957e112bf"
+   },
+   "pep0632": {
+    "file": "grading/audit/pep0632_grades.json",
+    "sha256": "26faf4849d22a23d39f71af019dd43d650ffda9f28b46980814b87e289c84d62"
+   },
+   "python-whatsnew311": {
+    "file": "grading/audit/python-whatsnew311_grades.json",
+    "sha256": "c29504fd771b7da36f49d99f521ecbbad03ca2fa5894485362c41eebd1396929"
+   },
+   "rfc1210-impl-specialization": {
+    "file": "grading/audit/rfc1210-impl-specialization_grades.json",
+    "sha256": "e45e22d0dd49d8ce01b383bb4b532a2356af31d04ae6ef1b5d31ac4db660bda7"
+   },
+   "rfc1598-gats": {
+    "file": "grading/audit/rfc1598-gats_grades.json",
+    "sha256": "2bc81c8a5a58c3a5080f1f8697c320857b38f9566181013cb3a00bb7ca66fe5f"
+   },
+   "rfc2071-impl-trait-existential": {
+    "file": "grading/audit/rfc2071-impl-trait-existential_grades.json",
+    "sha256": "77c8410d288eaafa59c461125dcfd245968a0a2b6530870e9ca480ea2eae9092"
+   },
+   "rfc3986": {
+    "file": "grading/audit/rfc3986_grades.json",
+    "sha256": "25de574f52e9b7f10bef722f2fb134c2a48ae38d376c23e74ca56e68b7dc5129"
+   },
+   "whatsnew312-deprecated": {
+    "file": "grading/audit/whatsnew312-deprecated_grades.json",
+    "sha256": "d606ea5c8b72c3dcacb7de5033a5335da06526bc6da938733df915a81d3280e9"
+   }
+  }
+ }
+}

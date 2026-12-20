@@ -1,0 +1,12 @@
+FPI-00 Stage 0B.1 Preflight Amendment (Locks 01-09, DESIGN_ONLY)
+[note_type=design_doc | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=fpi-00, stage-0b1, preflight-amendment, design-commission, design-only]
+
+Completed versioned Stage 0B.1 Preflight Amendment (`research:design:fpi-00-v01-0b1:preflight_amendment:20261202T1144Z`, `DESIGN_ONLY`, `execution_authorized=false`, `Qualification=HOLD`), preserving all 9 original Stage 0B artifacts intact and addressing all nine Scientist 1 locks (`note_efcbc5173d9243a9`):
+
+- **Lock 01 (`FAST-WEIGHT-MATHEMATICAL-LOCKS.json`):** Collapses read/write coords to unified source operand `z = a = k` (dim 16, final tick `tau=T_within`), explicit pre-decay `(1-0.02)P` -> normalized delta -> Frobenius clip `P_max=4.0`, with step norm & clip-frequency telemetry.
+- **Lock 02:** Exact no-mutation bypass in `CI-01` (`eta_0=0`) and `CI-02` (`freeze-P`) skipping decay/delta/clip for zero-state parity `<= 1e-5` and bitwise nonzero-P preservation.
+- **Lock 03:** Removes unused `gamma_c` and `h_fb` width-mismatch term; locks clean source-only error projection `e_post = clip(2*tanh(W_e @ delta_err))` and explicit M/P ordering with duplicate/tail exclusion.
+- **Lock 04:** Full 64-step out-of-place differentiable episode unroll in `DEV_TRAIN` with gradient flow verification into `W_e, w_g, Proj_z`; frozen slow weights in `DEV_TUNE`/`DEV_CONFIRM`.
+- **Lock 05 (`MATCHED-CONTROL-ROSTER-v02.json`):** Identical-param `CTM_Base` at `T=1` & `T=4` (`41,931` W64 / `15,211` W32), unified `CMM_Ctrl_T4` (`43,387`), `CMM_MatchedFixedP_W64_T4` (`43,899`), `PlasticCTM_FastP_W64_T4` (`43,457` fixed + `96 M` + `512 P` = `44,065 <= 50k`), `Exact_B6_Frozen_Control` (`6,491`, `lr=0`), and `B6b_KeyDeltaSGD`.
+- **Locks 06-08:** Measures functional `Context 1` protection leakage across shared `h/M/OutHead`; post-clip matched sham; fixed-t24 vs switch-triggered timing; genuine/withheld/sham `CI-07` probes; 8-part byte ABI; `12`/`21` vs `6,561` reachable states; `547/73,728` A0 raw inf check; and `PublicHistorySolver_Diag` framed as stronger-prior diagnostic reference.
+- **Lock 09 (`PILOT-EXECUTION-CONTRACT.json`, `REVISED-RESOURCE-FEASIBILITY.md`):** Prepares expanded **`10,800` CPU-second** option (`8,855 s` recalculated cost -> `+1,945 s` headroom, `<450 MiB` peak RSS, `<=1,800 s`/phase wall) paired with a bounded **`DEV_TRAIN`-only 7-check Pilot** (`~230 CPU-s`) prior to any full Stage `0B.1` authorization.

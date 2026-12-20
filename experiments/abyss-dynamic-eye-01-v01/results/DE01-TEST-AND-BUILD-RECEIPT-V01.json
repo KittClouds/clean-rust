@@ -1,0 +1,45 @@
+{
+  "schema": "abyss.dynamic_eye.test_build_receipt.v1",
+  "campaign": "abyss-dynamic-eye-01-v01",
+  "status": "PASS",
+  "workspace": "C:/code land/clean-rust/experiments/abyss-dynamic-eye-01-v01",
+  "target_dir": "D:/abyss-dynamic-eye-01-target-20261212",
+  "commands": [
+    {
+      "command": "cargo test --workspace",
+      "exit_code": 0,
+      "eye_core_tests_passed": 15,
+      "failed": 0,
+      "ignored": 0,
+      "eye_lab_tests": 0,
+      "doc_tests": 0
+    },
+    {
+      "command": "cargo check -p eye-lab",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "cargo build --release -p eye-lab",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "python -m py_compile scripts/independent_de01_reference.py",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "python -m py_compile scripts/assemble_de01_atlas_v01.py",
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ],
+  "release_executable": {
+    "path": "D:/abyss-dynamic-eye-01-target-20261212/release/eye-lab.exe",
+    "bytes": 906240,
+    "sha256": "155a14e95cbcf0e3fb929b58f27966eaf1df2f6281ff13f487b53903dfaf2e6f"
+  },
+  "build_target_note": "D: used because G: had 245760 free bytes and was reserved by another campaign; see DE01-RESOURCE-ADMISSION-V01.json.",
+  "qualification": "HOLD"
+}

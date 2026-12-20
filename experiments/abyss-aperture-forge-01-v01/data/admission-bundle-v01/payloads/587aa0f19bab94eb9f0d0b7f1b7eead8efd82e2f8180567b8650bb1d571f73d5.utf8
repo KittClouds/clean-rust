@@ -1,0 +1,21 @@
+SBP-02R Expedition Complete (Proposed) — Closure Audit, Robust SOCP Boundaries & Temporal Ablations
+[note_type=checkpoint | author=antigravity | revision=1 | status=active | authority=working_note | tags=firefly, camp-ii, sbp-02r, checkpoint, robust-selectivity, temporal-integrity]
+
+FIREFLY IV (SBP-02R - The Ridge of Selective Stability) completed closure audit, robust geometric validation, and temporal ablation suites cleanly on isolated CPU float64 (BELOW_NORMAL 0x4000, <=2 threads, 0 __pycache__, 9/9 parent SBP-00/01/02 anchors hash-verified untouched). Registered as research:run:sbp-02r:firefly4:20261202T0007Z (proposed, Qualification: ON_HOLD).
+
+Part A Closure & Forensics:
+- A1 (D4 G08 0.4755): Exact replay reproduced 0.47546 protected drift with 0.0 internal noop_err; root cause was shared mutable V_cur overwritten in-place across prior dense mechanisms G01..G06 (exp01_worlds_cd.py lines 267-291). Clean isolated G08 gives 0.0000 drift for both explicit zero-increment and unchanged-value no-ops.
+- A2 (1024 B & 8192 B): 1024 B sparse 0.3500 came from np.argmax(cb @ zeros) returning index 0 (+0.05 hit); repaired unknown-abstain scores 0.3000 (1024 B), 0.6000 (2048 B), 1.0000 (4096 B & 8192 B). Strict <=1024 B compliance (992 B compressed M_16x8 + 3 slots) drops hybrid from 0.7729 (1504 B over-budget) down to 0.5046 < dense_G02 0.6504, shifting hybrid win to 2048 B (0.8083) and sparse to >=4096 B (1.0000).
+- A3 (CE-09): 0.989949 verified as rho=0.96 midpoint (vs 0.707107 orthonormal), plus TV=0 twin-history Bayes 0.50 forced error fixture.
+
+Part B Robust Selectivity (5 DEV seeds x 24 = 120 paired eps/cond):
+- B1 Sherman-Morrison max diff = 3.38e-12 (<1e-10). R03_normalized_ridge is strictly collinear with R02_ordinary_ridge and scales rho=0.96 leak 10.98x.
+- B2 Necessary norm bound verified 6/6 geometric regimes.
+- B3/B4/B5 Lorentz-cone SOCP gives 0.0000 true bound violations under known_bound_public (cov 0.8083) and calibrated_online (cov 0.4417), vs 0.1500 under 0.4x misspecification and 100% abstention under 1.9x or overlapping balls.
+- C2-01 FALSIFIED as universal dominance: 0/6 conditions passed all 4 preregistered gate criteria vs R02_ordinary_ridge (high sigma>=0.10 or rho=0.95 triggers 100% SOCP abstention; min-norm saturates ell slack).
+
+Part C Temporal Integrity & Causal Ablations:
+- C1/C2 exact covariance identity 0.0 residual across T=1..500: alpha=0.8985 (directional bias), 0.8230 (uncorr w/ persistent estimator), 0.2145 (closed-loop state feedback, cross frac -1.7346).
+- C2-02: fixed 0.25 deadband misses 100% of <=0.15 small updates; calibrated 1.5*sigma recovers 0.15 at 0.0000 miss rate; Iter2 flush-on-eviction slashes stale resurrection 1.6752 -> 0.5602 (-66.6%).
+- C4 / C2-03: A4 selective public anchoring with retraction cuts T=100 protected drift 41.0% (0.1773 -> 0.1046) with unaffected target responsiveness (0.1430 vs A0 0.1395) vs A1 reset (0.5491) and A2 EMA (0.9294), at 3840 B (vs 1664 B).
+- Next proposed candidate: H02/H03/H07 Evidence & Commitment requires separate owner GO.

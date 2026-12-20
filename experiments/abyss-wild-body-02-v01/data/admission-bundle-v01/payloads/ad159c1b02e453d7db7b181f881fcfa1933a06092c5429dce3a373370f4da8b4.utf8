@@ -1,0 +1,12 @@
+FPI-00 Stage 0B.1 TRAIN-Only Pilot Complete: All 7 Gates PASS (119.88s CPU, HOLD)
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, stage-0b1, train-pilot, hold]
+
+Completed Stage 0B.1 TRAIN-Only Plastic Interface Implementation Pilot (`research:run:fpi-00-v01-0b1:train_pilot:20261202T1222Z`, `Qualification=HOLD`; ZERO TUNE/CONFIRM/QUAL/EVAL contact).
+
+Summary (`119.875 s` / `600 s` cumulative CPU, `94.348 s` wall, `191.32 MiB` inc RSS, `0x4000` BelowNormal, 2 threads):
+- `PlasticCTM_FastP_W64_T4` (43,457 fixed + 96 M + 512 P = 44,065 total <= 50k) trained 3 epochs on 384 fresh DEV_TRAIN worlds (`train_cpu=50.562s`, loss `[0.96075, 0.59888, 0.46143]`).
+- `PILOT-01/02`: `0` nonfinite events; `1,920` updates (`||z||_2 = 1.0`, `||e_post|| in [1.98, 4.0]`, `||Delta P||_F in [0.059, 1.204]`); algebraic delta contraction max err `4.8e-07`; synthetic `z={0, 1e-6, NaN, Inf}` edge fixtures skipped bit-for-bit; non-target block `(1-c)` preserved 100%; SVD eff rank evolved cleanly (`2.54 -> 2.11`).
+- `PILOT-03` (Matched `detach_P`): Exact forward loss identity (`diff < 1e-6`), `w_e` & `w_g` grad L2 `2.526e-02 / 0.0` and `1.526e-02 / 0.0` (`proj_z` P-mediated grad diff `1.510e-01`).
+- `PILOT-04/05`: `CI-01` (`eta_0=0` vs `force_zero_u_p`) diff = `0.0`; `CI-02` nonzero freeze-P at tick 24 (`||P||_F = 2.4464 / 2.6086`) yielded 1 identical byte SHA-256 across steps `24..63`; `Exact_B6_Frozen_Control` matched `StaticClassifier` within `2.38e-08 <= 1e-5`; `CTM_Base` T1/T4 exact `41,931` params (`0.094s / 0.219s` per batch32).
+- `PILOT-06`: Full 56-delivery `DELAYED8` bijection (`sources 0..55 -> arrivals 8..63`), zero tail `56..63`, early/dup/misassociated aborts passed; max `9` live trace entries (`573 B`/entry Python actual).
+- `PILOT-07` & Revised Feasibility (`REVISED-FULL-EXECUTION-FEASIBILITY.md`): Full `1` seed `W64_T4` `12ep` BPTT scales to `~606.7 s` CPU (`~1,213.5 s` for 2 seeds); `10,680.125 CPU-s` remain of proposed `10,800s` full allocation awaiting Owner GO.

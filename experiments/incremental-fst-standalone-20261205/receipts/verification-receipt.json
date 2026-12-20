@@ -1,0 +1,88 @@
+{
+  "schema": "kammi.rust-crate.verification-receipt/v1",
+  "retention": "metadata_only",
+  "subject": {
+    "crate_path": "rust/incremental-fst",
+    "package_name": "incremental-fst",
+    "package_version": "0.1.0",
+    "rust_version_declared": "1.85",
+    "git_state": "untracked; not committed; root .gitignore excludes target/ (line 73, **/target/)",
+    "repo_head_commit_at_verification": "bf00cfb006c47d7e8bf15ca46ebd4cbb4e55f089",
+    "build_author": "not identified (completion report pasted into session on 2026-12-05)"
+  },
+  "verifier": {
+    "agent": "Claude Code, claude-haiku-5-5",
+    "scope": "re-ran the commands below on this machine; no human review and no independent review"
+  },
+  "verified_at_utc": "2026-12-05T22:03:13Z",
+  "toolchain": "cargo 1.96.0 (30a34c682 2026-05-25), Windows",
+  "commands": [
+    {
+      "command": "cargo test --all-features",
+      "exit_code": 0,
+      "result": "19 end-to-end tests passed; 2 doctests passed; 0 failed",
+      "log": "receipts/cargo-test-all-features.log",
+      "log_sha256": "1352734736a21e32f811aef26a2fd20c3ff6141ea3a4aead9be8311a06fa1f7f"
+    },
+    {
+      "command": "cargo test --no-default-features",
+      "exit_code": 0,
+      "result": "16 end-to-end tests passed; 2 doctests passed; 0 failed",
+      "log": "receipts/cargo-test-no-default-features.log",
+      "log_sha256": "63c0a647fbe94d53cbaf22a7615aa5b9271f74c706490923098ac1bf3bc3cbe0"
+    },
+    {
+      "command": "cargo clippy --all-features --all-targets",
+      "exit_code": 0,
+      "result": "no warnings or errors in log (source touched before run so the check was not served from cache)",
+      "log": "receipts/cargo-clippy.log",
+      "log_sha256": "20f85d0de55acf93b1c1d17f745ec271a383079f9448f9b419f95e064c89e655"
+    },
+    {
+      "command": "cargo run --example demo",
+      "exit_code": 0,
+      "result": "set: 50000 inserts, 12 rebuilds; 16667 removes, live=33333; force_rebuild and mmap reload verified; map: 18000 live entries, 22 rebuilds, rebuild and reload verified",
+      "log": "receipts/demo.log",
+      "log_sha256": "99d96470e23923391fc060c34b01321aa947c5c78a756bf032d425eeec6bd469"
+    }
+  ],
+  "timings_debug_build_observed": {
+    "note": "two demo runs on this machine, debug profile; the pasted report quoted set 763 ms and map 586 ms. Timings are machine- and profile-dependent.",
+    "set_50000_inserts_ms": [903, 662],
+    "map_18000_live_ms": [513, 444]
+  },
+  "dependency_check": {
+    "required": ["fst 0.4"],
+    "optional": ["serde (feature serde)", "memmap2 0.9 (feature mmap)"],
+    "dev_only": ["serde_json 1"],
+    "default_features": ["serde", "mmap"],
+    "publish": false
+  },
+  "source_sha256": {
+    "Cargo.toml": "cb8155565ea4188df6f096d5c7f219a4389e83c716b43b36c22feb8d1d1d4da6",
+    "Cargo.lock": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93",
+    "README.md": "4acbba4e114571fe295a0386e94afc2fa6af0c701ff388ff9fdf82345e8b3cae",
+    "examples/demo.rs": "d88de00540fd4ba3c158698405580e866c08598452498225223f021f23242f83",
+    "src/lib.rs": "9832107e54abf632253fbbd59e1f4b79aabf3dde2f6eaac8e92cc6e761bea896",
+    "src/core.rs": "43d8477cbcf71c73b71169501019d780dc7bef7c1991a1813fd2f2b19fe3625d",
+    "src/error.rs": "655ffb58f29087e1d2dbb7e34db6f22ad7eca836c188825bd4469eecc3688dff",
+    "src/metrics.rs": "0bbe378548d2ce878404f52f11446ac09f881616397511c91d259920efb043c1",
+    "src/types.rs": "54e9dbdf5842d6455f18b53a039d71f4973e3772fb6471dfedc2fdb9a4782fb1",
+    "src/map/arena.rs": "0c3bd508f0afb08160de4507e0096f9c4f284122eba5747c7a139dccbe8fb929",
+    "src/map/mod.rs": "d689aa28b1f7808e0c24c50ac362f6bd543d5c91b6f44b2b95e96ac201656218",
+    "src/map/snapshot.rs": "2e314fe38d9bbaa5363f487c27f50620033bcb041a9f6739acf04b05ee707ecc",
+    "src/map/stream.rs": "fd4f43ac50683de5eddd5c7f8c742da9816d45204e892be9102aac8a26f96ef7",
+    "src/set/arena.rs": "3435cb10611d6c928e9912665f42f826abe2190fddc14de671c9cd76241f2606",
+    "src/set/mod.rs": "801de10d067bd207e462bc634f8036910abe848762ecfe6280349a8e007d27f0",
+    "src/set/snapshot.rs": "53b19c415e5fbb4aed0c407759fa2bdabdcf08c990fdd3b6de56288a72bb0148",
+    "src/set/stream.rs": "9d32969159097ac2fff0be8a141d0e17d0830c7ea6441842e591901fbfb7d9eb",
+    "tests/e2e.rs": "9ba4e77f4cca8827fb29658ef3f43025e9b0b38bd3e21646b4b5bc003e4be565"
+  },
+  "boundaries": {
+    "source_text_registered": false,
+    "parsed_payloads_registered": false,
+    "credentials_read_or_printed": false,
+    "custody_or_phoenix_writes": false,
+    "repository_files_changed": "none in the crate; this receipt folder is new"
+  }
+}

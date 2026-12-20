@@ -1,0 +1,16 @@
+# OSG-E0 v02 checker. Standalone workspace, so it does not join the bonsai-05-osg workspace.
+# The engine is used read-only by path and is not modified.
+[package]
+name = "osg_e0_v02_checker"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "OSG-E0 v02: owner rulings (a)-(d) as contract layer over the unchanged osg_engine."
+
+[workspace]
+
+[dependencies]
+osg_engine = { path = "../../../bonsai-05-osg/crates/osg_engine" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+blake3 = "1.8"

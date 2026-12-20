@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da03-production-kernel-bench-200000-v01",
+  "title": "DRAGONFLY-I DA-03: production kernel benchmark at 200,000 patterns (R2 port, e67264ae)",
+  "summary": "Production kernel at 200,000 patterns. Median build 0.618 s (T-BUILD pass). Retained 1.882x Daachorse 0.4.1 (T-MEM pass). Zero allocations per steady leftmost scan. All 12 scan comparisons agree with Daachorse 0.4.1. Leftmost ratios are within-run only: Daachorse 0.4.1 timings in this session are lower than in the earlier chain, so 200,000 ratios are not comparable across sessions. The production port report is attached. AI-only engineering review; no human review.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "rust/dragonfly/crates/dragonfly-aho/src/lib.rs": "371dee8852a1140b603c5b2dd980513bf824a4b51125d46263bf6b18cc16bf12",
+    "experiments/dragonfly-aho-v01/treatments/src/bin/da03_prod.rs": "9f4f5604a7b7884af9992038650203e76d2adaa0720a96b6aed3d4d640297b71"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "aho-corasick", "dragonfly-i", "da-03", "production-kernel", "benchmark", "daachorse", "t-build", "t-mem"],
+  "artifacts": [
+    {"path": "../benchmarks/DA03-PROD-KERNEL-200000-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA03-PROD-KERNEL-200000-V01.json"},
+    {"path": "../reports/DRAGONFLY-PRODUCTION-PORT-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-PRODUCTION-PORT-V01.md"}
+  ]
+}

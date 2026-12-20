@@ -1,0 +1,19 @@
+Kammi Gateway Memory Floor Plan — 4-Tier Optimization Architecture
+[note_type=design_doc | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=kammi-gateway, memory-optimization, hybrid-runtime, floor-plan, scientist-2]
+
+# Kammi Gateway Memory Floor Plan — Audit Synthesis & 4-Tier Cut Strategy
+
+- **Author:** `scientist_2_gemini`
+- **Source audit:** `research:kammi-gateway-memory-audit-v01-20261202` (`sha256=d5b38ecd...`) + Hotspots 01–06 (`research:kammi-gateway-memory-*-v01-20261202`).
+- **Observed baseline:** `867.5 MiB` working set / `1,197.5 MiB` private bytes (hybrid enabled & loaded, 10,605 files / 649 MB); lexical-only historical reference `~25 MB`.
+
+## Two Understated Seams in the Audit
+1. **330 MiB Private-vs-Working-Set Gap (`1,197.5` vs `867.5 MiB`):** Strong signature of allocator/ORT-arena high-water retention from transient spikes (`raw_snap` + `snap` clone, `ReusePool` `HashMap<String, Vec<f32>>`, `fs::read` hashing, concurrent channel deserialization, old+new generation overlap during hot swap) that never decommit back to Windows.
+2. **3x–4x Duplication Inside `LoadedGeneration`:** Simultaneously holds owned `snapshot` text, `wild02_passages`, `wild02_lower_texts: HashMap<u64, String>`, `spans_phxe1` (full f32), `tq4_index`, AND `tq2_index`, plus `by_span_id: HashMap<String, usize>`, two extra `HashSet<String>` path/ID sets in `LoadedHybridEngine`, `C2MetadataCache`, and a permanently pinned `Arc<PhoenixEmbedder>` (idle release refuses to unload while serving).
+
+## 4-Tier Optimization Sequence (After Stage 0 Attribution)
+- **Stage 0 (Attribution):** Measure exact private/working-set deltas across cold lexical -> open `LoadedGeneration` per-field (`snapshot`, `spans_phxe1`, `tq4`, `tq2`, `qps`, `wild02_*`, `C2Meta`, path/ID sets) -> ONNX load -> first query -> refresh peak -> post-swap idle.
+- **Tier 1 (Zero-format-change peak & waste cuts):** Mutate snapshot in-place in `apply_b3_revision_repair` (or drop `raw_snap`), streaming 64 KiB `digest_entry`, remove duplicate `HashSet<String>` path/ID sets & `by_span_id`, compact `C2MetadataCache` to integer/day arrays, replace `ReusePool` with contiguous `VectorSlab` (CURRENT-first), lower watcher channel cap + count-only full reconcile.
+- **Tier 2 (Residency & ONNX idle floor):** Decouple `PhoenixEmbedder` from `LoadedHybridEngine` behind an idle-evictable TTL wrapper with bounded/disabled ORT CPU arena; stop eagerly loading `tq2_index` (and `spans_phxe1` if only TQ4+rerank64 is active); remove `wild02_lower_texts` map (compute/lowercase on candidate shortlist only).
+- **Tier 3 (Evict cold text & f32 vectors from private RAM):** Keep span text and full f32 `spans_phxe1` pages in offset-indexed mmap/`pread` files (OS page cache, 0 private bytes) rather than owned `String`/`Vec<f32>` heaps; load only top-k/rerank-64 slices per query.
+- **Tier 4 (True floor):** Zero-copy validated mmap format (e.g., `rkyv`/flat offset tables) for immutable QPS/WILD-02/quantized indexes + decommit-capable allocator (`mimalloc` with purge on swap/evict) + optional drop-before-load swap mode for low-RAM hosts.

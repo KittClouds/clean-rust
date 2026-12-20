@@ -1,0 +1,77 @@
+{
+  "contract": "linguistic-atlas.annotation-contract-registry/v1",
+  "contracts": [
+    {
+      "annotation_contract_id": "contract:few-nerd:supervised:v1",
+      "source_id": "atlas:source:few-nerd:v1",
+      "mention_categories": ["named_entity"],
+      "excluded_categories": ["common_nominal", "pronominal_mention", "numerical_time_cardinal"],
+      "nested_spans": false,
+      "crossing_spans": false,
+      "discontinuous_spans": false,
+      "determiner_policy": "Exclude leading definite/indefinite articles unless integral to official title (e.g., The Seven Year Itch).",
+      "possessive_policy": "Exclude trailing 's possessive clitics (tokenized separately).",
+      "coverage_scope": "COMPLETE_WITHIN_DECLARED_SCOPE for named entities in 8 coarse / 66 fine categories; common nominals EXPLICITLY_EXCLUDED."
+    },
+    {
+      "annotation_contract_id": "contract:gum:v12.2.0",
+      "source_id": "atlas:source:gum:v12.2.0",
+      "mention_categories": ["named_entity", "common_nominal", "pronominal_mention", "semantic_concept"],
+      "excluded_categories": [],
+      "nested_spans": true,
+      "crossing_spans": false,
+      "discontinuous_spans": false,
+      "determiner_policy": "Include leading determiners, possessives, and pre/post-modifiers forming maximal NP referent span (minspan recorded separately).",
+      "possessive_policy": "Embedded possessor annotated as nested inner entity inside outer maximal NP.",
+      "coverage_scope": "COMPLETE_WITHIN_DECLARED_SCOPE for all referring expressions across 10 entity types."
+    },
+    {
+      "annotation_contract_id": "contract:wnut17:v1",
+      "source_id": "atlas:source:wnut17:v1",
+      "mention_categories": ["named_entity"],
+      "excluded_categories": ["common_nominal", "pronominal_mention", "at_mentions_as_handles"],
+      "nested_spans": false,
+      "crossing_spans": false,
+      "discontinuous_spans": false,
+      "determiner_policy": "Exclude leading determiners unless part of proper creative-work/product name.",
+      "possessive_policy": "Exclude possessive 's.",
+      "coverage_scope": "COMPLETE_WITHIN_DECLARED_SCOPE for emerging named entities in 6 categories; common nominals EXPLICITLY_EXCLUDED."
+    },
+    {
+      "annotation_contract_id": "contract:litbank:ace2005_lit:v1",
+      "source_id": "atlas:source:litbank:v1",
+      "mention_categories": ["named_entity", "common_nominal"],
+      "excluded_categories": ["pronominal_mention_in_entity_layer", "abstract_concepts", "time_expressions"],
+      "nested_spans": true,
+      "crossing_spans": false,
+      "discontinuous_spans": false,
+      "determiner_policy": "Include leading determiners and modifiers for common nominals (e.g. 'the boy', 'the house') per ACE-2005.",
+      "possessive_policy": "Nested inner possessor annotated independently (e.g. '[the cook]' inside '[the cook's sister]').",
+      "coverage_scope": "COMPLETE_WITHIN_DECLARED_SCOPE for 6 ACE literary categories (PER, ORG, GPE, LOC, FAC, VEH)."
+    },
+    {
+      "annotation_contract_id": "contract:crossner:v1",
+      "source_id": "atlas:source:crossner:v1",
+      "mention_categories": ["named_entity", "technical_identifier", "semantic_concept"],
+      "excluded_categories": ["common_nominal", "pronominal_mention"],
+      "nested_spans": false,
+      "crossing_spans": false,
+      "discontinuous_spans": false,
+      "determiner_policy": "Exclude leading determiners unless part of title.",
+      "possessive_policy": "Exclude possessive 's.",
+      "coverage_scope": "COMPLETE_WITHIN_DECLARED_SCOPE per domain-specific schema (ai, science, music, literature, politics)."
+    },
+    {
+      "annotation_contract_id": "contract:multiconer-v2:en:v1",
+      "source_id": "atlas:source:multiconer-v2:en:v1",
+      "mention_categories": ["named_entity"],
+      "excluded_categories": ["common_nominal", "pronominal_mention"],
+      "nested_spans": false,
+      "crossing_spans": false,
+      "discontinuous_spans": false,
+      "determiner_policy": "Exclude leading determiners unless integral to official title.",
+      "possessive_policy": "Possessive 's included inside title when integral (e.g., billy rose 's jumbo), otherwise excluded.",
+      "coverage_scope": "COMPLETE_WITHIN_DECLARED_SCOPE for 33 fine-grained entity types."
+    }
+  ]
+}

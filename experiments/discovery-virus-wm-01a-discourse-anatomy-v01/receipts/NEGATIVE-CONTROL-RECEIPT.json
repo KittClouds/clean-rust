@@ -1,0 +1,233 @@
+{
+  "contract": "wm01a.negative-control-receipt/v1",
+  "w0_controls_executed": 10,
+  "w0_controls_passed": 9,
+  "w0_blocker_caught_fail_closed": "WA-NC01 (DV VII & DV-EK-01 missing)",
+  "w1_w2_controls_not_exercised": 18,
+  "controls": [
+    {
+      "id": "WA-NC01",
+      "scope": "W0",
+      "adversarial_input": "Lookup DV VII & DV-EK-01 terminal artifacts + hashes",
+      "expected": "Fail closed if composed generation missing",
+      "observed": "0 DV VII / 0 DV-EK-01 runs found on disk or V3; stopped at W0 cleanly without silent waiver.",
+      "status": "BLOCKER_CAUGHT_FAIL_CLOSED"
+    },
+    {
+      "id": "WA-NC02",
+      "scope": "W0",
+      "adversarial_input": "Re-hash all 39 files in DV-BANKV2-00 PHYSICAL-BANK-INTEGRITY-MANIFEST.json",
+      "expected": "39/39 byte & SHA-256 matches",
+      "observed": "39/39 matched, 0 mismatches (51,887,434 B).",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC03",
+      "scope": "W0",
+      "adversarial_input": "Compare all 969 shared Re-DocRED + CRAFT roots across LA-02 and Bank V2",
+      "expected": "Detect & quarantine cross-bank fresh/non-fresh role conflicts",
+      "observed": "Caught 19 V2-FRESH conflicts + 14 LA02-FRESH conflicts + 6 component-tainted; quarantined via CROSS-BANK-CONSUMER-OVERLAY.json.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC04",
+      "scope": "W0",
+      "adversarial_input": "Screen SciER (LA2-X) & Re2-DocRED (M1) against operational WM-01A views",
+      "expected": "0 restricted-lane docs/edges admitted",
+      "observed": "SciER & Re2-DocRED strictly excluded in POPULATION-AND-EXPOSURE-MANIFEST.json.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC05",
+      "scope": "W0",
+      "adversarial_input": "Check DA-FRESH operational/evaluator file access during W0",
+      "expected": "0 DA-FRESH evaluation reads or residual scoring",
+      "observed": "DA-FRESH (150 LA-02 / 441 Bank V2) untouched; only published metadata counts cross-checked.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC06",
+      "scope": "W0",
+      "adversarial_input": "Verify consumer operational inputs strip evaluator-only fields",
+      "expected": "0 evaluator keys in operational views",
+      "observed": "Inherited verified V01.1 10/10 perturbation-invariant operational streams.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC07",
+      "scope": "W0",
+      "adversarial_input": "Verify Atlas-Q & protected official test paths absent",
+      "expected": "0 reads of Atlas-Q, CRAFT test, Re-DocRED test, GENTLE",
+      "observed": "0 protected paths accessed.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC08",
+      "scope": "W0",
+      "adversarial_input": "Verify production crates & immutable LA-00/LA-01R/LA-02/BankV2 unmodified",
+      "expected": "0 writes outside WM-01A workspace & Drive D DV-WM-01A",
+      "observed": "0 modifications to production or prior banks.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC20",
+      "scope": "W0",
+      "adversarial_input": "Audit CRAFT CL/SO/UBERON/PR/CHEBI/NCBITaxon concepts vs K=4 DV named entities",
+      "expected": "Separate biomedical concepts from DV named-entity supervision",
+      "observed": "Classified 50695 bio concept spans as biomedical_concept_ooo / non-K4 (CL=6043, SO=9442 nominal).",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC27",
+      "scope": "W0",
+      "adversarial_input": "Verify Drive D budget ceiling (<=256 MiB) and 0 bulk C files",
+      "expected": "Stay within budget",
+      "observed": "Drive D DV-WM-01A = 0.839 MiB <= 256 MiB.",
+      "status": "PASS"
+    },
+    {
+      "id": "WA-NC09",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC10",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC11",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC12",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC13",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC14",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC15",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC16",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC17",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC18",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC19",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC21",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC22",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC23",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC24",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC25",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC26",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    },
+    {
+      "id": "WA-NC28",
+      "scope": "W1/W2",
+      "adversarial_input": "Deferred behind WA-G1 foundation gate",
+      "expected": "Verify W1/W2 residual/twin/oracle integrity",
+      "observed": "NOT_EXERCISED (stopped at W0 per WA-G1 blocker)",
+      "status": "NOT_EXERCISED_BLOCKED_AT_W0"
+    }
+  ]
+}

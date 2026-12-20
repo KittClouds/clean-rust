@@ -1,0 +1,123 @@
+{
+    "schema":  "kammi-v3-custody-v02-disposable-qualification/v1",
+    "generated_utc":  "2026-11-26T21:01:26.9833895Z",
+    "host_identity":  "DESKTOP-N8K3I16\\shuga",
+    "interactive_hello":  false,
+    "disposable_all_pass":  true,
+    "release_binaries":  {
+                             "kammid.exe":  {
+                                                "size_bytes":  4103168,
+                                                "sha256":  "7bfddb765b43fdd80cc50e3883b787c73e7ada4feea7da371d73576044634366"
+                                            },
+                             "kammi-mcp.exe":  {
+                                                   "size_bytes":  726016,
+                                                   "sha256":  "1b561636af308f8f8f2a29d88616aaad6896b1c4340dbe1c95aeceabd063f677"
+                                               },
+                             "kammi-owner-sign.exe":  {
+                                                          "size_bytes":  1129472,
+                                                          "sha256":  "49b32b7bb168cad9089d766b846fa31453e3bc49be08d4b89f1df9323dca0160"
+                                                      }
+                         },
+    "gates":  [
+                  {
+                      "gate":  "G1",
+                      "title":  "Identity isolation",
+                      "predicate":  "Worker cannot read Custody/Scorer credentials, protected data, or open live daemon VM; production split Scorer/Custody ACLs verified post-cutover.",
+                      "positive_test":  "Current non-admin probe PID denied access cleanly (live_pid=0)",
+                      "negative_test":  "tokens_json=ACCESS_DENIED, d_data=ACCESS_DENIED, vm_read=NO_LIVE_DAEMON",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Non-admin host denial PASS; new custody-v02 Scorer/Custody ACL deployment requires Admin cutover."
+                  },
+                  {
+                      "gate":  "G2",
+                      "title":  "Token migration",
+                      "predicate":  "Split script resolves target user profile (not Admin %LOCALAPPDATA%), preserves Reader Gateway, and avoids invalid Restart-ScheduledTask.",
+                      "positive_test":  "AST errors=0, resolved_dir=C:\\Users\\shuga\\AppData\\Local\\KammiV3, no Restart-ScheduledTask=True, ReaderGateway4194=True",
+                      "negative_test":  "Actual Admin split execution not run in non-admin session",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Script/profile validation PASS; elevated Admin run of Split-KammiV3TrustBoundaryTokens-v01.ps1 pending Owner execution."
+                  },
+                  {
+                      "gate":  "G3",
+                      "title":  "Owner consent",
+                      "predicate":  "Trusted signer renders exact payload summary, rejects non-interactive bypass, verifies RS256/ES256 Windows Hello UP+UV+contract, and rejects TestKeypairOnly/replay/tamper/expired.",
+                      "positive_test":  "Strict prod WebAuthn promote passed (live_rs256_ran=False, live_rs256_ok=False)",
+                      "negative_test":  "non_tty_rejected=True, test_signer_rejected=True, uv0_rejected=True, bad_origin_rejected=True, expired_rejected=True, tamper_rejected=True, replay_rejected=True",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Release P-256 strict-policy \u0026 unit RS256 PASS; run with -InteractiveHello as human Owner to record live interactive RS256 sign-hello-promote PASS."
+                  },
+                  {
+                      "gate":  "G4",
+                      "title":  "Authority enforcement",
+                      "predicate":  "All 5 roles enforced across HTTP /mcp and stdio kammi-mcp; unauthenticated/bad tokens 401; Host/Origin 403; forbidden RPCs -32003.",
+                      "positive_test":  "Reviewer note ok, Custody promote governing ok, kammi-mcp stdio graph_stats ok",
+                      "negative_test":  "no_auth=401, bad_auth=401, bad_host=403, bad_origin=403, reader_write=-32003, worker_custody=-32003, scorer_upsert=-32003",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "PASS",
+                      "note":  "Full release HTTP + stdio matrix exercised cleanly."
+                  },
+                  {
+                      "gate":  "G5",
+                      "title":  "Scorer containment",
+                      "predicate":  "ScoreSealed binds full 6-tuple (panel, dataset, scorer, scorecard, config, authorized_target_keys); synthetic scorer runs in Win32 Job Object and mismatches fail.",
+                      "positive_test":  "Job Object exit=0 (IsProcessInJob=True), full 6-tuple scorer_record_receipt succeeded once",
+                      "negative_test":  "bad_bin=True, bad_scorecard=True, bad_config=True, bad_target=True, hijack_link=True",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Synthetic 6-tuple \u0026 Job Object isolation PASS; dedicated multi-account Scorer OS credential ACL isolation pending Admin cutover (zero 128 JEV holdouts touched)."
+                  },
+                  {
+                      "gate":  "G6",
+                      "title":  "Transaction integrity",
+                      "predicate":  "Duplicate grants/receipts blocked; Sealed -\u003e Consumed -\u003e Finalized tracked; aborted scoring remains Consumed across restarts; WAL recovery \u0026 consistency pass.",
+                      "positive_test":  "Lifecycle transitions (sealed-\u003econsumed-\u003efinalized), consistency=True",
+                      "negative_test":  "dup_receipt=True, abort_after_restart=consumed, rerun_blocked=True",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "PASS",
+                      "note":  "Combined with 5-boundary CrashPoint WAL recovery + aborted-scoring Rust tests passing."
+                  },
+                  {
+                      "gate":  "G7",
+                      "title":  "Evidence integrity",
+                      "predicate":  "Allowlisted regular files hash cleanly; outside paths, .. traversal, NTFS junctions, and post-proposal mutations fail.",
+                      "positive_test":  "research_hash_artifact matched sha256=3ffbbd4151be...",
+                      "negative_test":  "outside_err=True, traversal_err=True, junction_err=True, mut_digest_err=True",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "PASS",
+                      "note":  "Release binary HTTP verification + unit concurrent-race test passed."
+                  },
+                  {
+                      "gate":  "G8",
+                      "title":  "Migration and rollback",
+                      "predicate":  "Disposable copy of existing graph storage migrates cleanly, preserves provenance, and supports tested rollback.",
+                      "positive_test":  "Synthetic disposable store copy migrated (authority=verified, consistent=True) \u0026 rollback backup verified",
+                      "negative_test":  "Live D:\\kammi-v3-data is Admin/KammiV3Worker-ACL protected (ACCESS_DENIED to shuga)",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Synthetic migration+rollback PASS; actual copy of D:\\kammi-v3-data requires Admin elevation."
+                  },
+                  {
+                      "gate":  "G9",
+                      "title":  "Production hardening",
+                      "predicate":  "Release binaries verified; protected owner pubkey file supported; test signing disabled by default; loopback-only bind; zero secrets in CLI args or logs.",
+                      "positive_test":  "Release binaries hashed; --owner-pubkey-file + --*-token-file verified; Win32_Process.CommandLine clean=True; log_leak=False",
+                      "negative_test":  "raw_kammid_cli_rejected=True, raw_mcp_cli_rejected=True, non_loopback_rejected=True",
+                      "disposable_subchecks":  "PASS",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Release binary \u0026 CLI/log hardening PASS; production C:\\ProgramData ACL placement of binaries and owner-pubkey.txt awaits Admin deployment."
+                  },
+                  {
+                      "gate":  "G10",
+                      "title":  "Operational acceptance",
+                      "predicate":  "Non-admin research works without elevation, Owner Hello promotion works end-to-end, graph consistency passes, existing clients work.",
+                      "positive_test":  "Pending cutover",
+                      "negative_test":  "N/A",
+                      "disposable_subchecks":  "NOT TESTED",
+                      "disposition":  "NOT TESTED",
+                      "note":  "Post-cutover gate; held until Admin Phase 1 \u0026 custody-v02 deployment."
+                  }
+              ]
+}

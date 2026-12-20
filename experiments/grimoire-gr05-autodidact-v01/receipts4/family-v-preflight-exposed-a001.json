@@ -1,0 +1,2032 @@
+{
+ "stage": "AD-DF-04 Family V design preflight (exposed, no fresh seed, no freeze, no sweep)",
+ "seed": 30800,
+ "parent": "((a&b)&(c&(a|d))) -> (b&(a&c))",
+ "summary": {
+  "accepted": 60,
+  "requested": 60,
+  "distinct_T2": 60,
+  "distinct_T3": 60,
+  "distinct_D0": 60,
+  "acceptance_rate": 0.0020248380129589635,
+  "funnel": {
+   "proposed": 29632,
+   "operands_minimal": 5292,
+   "S_reducible_by_Local8": 3428,
+   "G6": 797,
+   "distinct_D0": 725,
+   "V_minimal": 351,
+   "G1": 137,
+   "G2": 133,
+   "G3": 112,
+   "G4": 112,
+   "G5": 112,
+   "G7": 112,
+   "G8": 60
+  },
+  "D0_sound_all_worlds": 60,
+  "census7_recheck": {
+   "T2": {
+    "saved": 0.0,
+    "unsound": 0,
+    "matches": 4330
+   },
+   "T3": {
+    "saved": 0.0,
+    "unsound": 0,
+    "matches": 4555
+   },
+   "T3_bare": {
+    "saved": 0.0,
+    "unsound": 0,
+    "matches": 3926
+   },
+   "decoy": {
+    "saved": 0.0,
+    "unsound": 0,
+    "matches": 4330
+   }
+  },
+  "literal_P_gap_open": 1,
+  "R2_key_hits_T2": 60,
+  "R2_key_hits_decoy": 0,
+  "mean_sizes": {
+   "T2": 23.65,
+   "after_P": 15.25,
+   "after_gap": 11.766666666666667,
+   "T3": 20.75,
+   "T3_after_D0": 14.866666666666667,
+   "S": 10.65,
+   "S_star": 7.166666666666667
+  },
+  "T3_D0_saving_distribution": {
+   "1": 3,
+   "2": 12,
+   "3": 4,
+   "4": 8,
+   "5": 4,
+   "6": 9,
+   "7": 4,
+   "8": 2,
+   "9": 3,
+   "10": 1,
+   "11": 3,
+   "12": 1,
+   "13": 5,
+   "17": 1
+  }
+ },
+ "learnability_outcome_not_a_gate": {
+  "acquired_descendant": 60,
+  "sound": true,
+  "acquired_with_P_blocked": 0,
+  "T3_helped": 60,
+  "T3_bare_helped": 0,
+  "T3_saved_mean": 5.883333333333334,
+  "T3_saved_without_D_mean": 0.0,
+  "T3_saved_without_P_mean": 5.883333333333334,
+  "T3_saved_distribution": {
+   "1.0": 3,
+   "2.0": 12,
+   "3.0": 4,
+   "4.0": 8,
+   "5.0": 4,
+   "6.0": 9,
+   "7.0": 4,
+   "8.0": 2,
+   "9.0": 3,
+   "10.0": 1,
+   "11.0": 3,
+   "12.0": 1,
+   "13.0": 5,
+   "17.0": 1
+  },
+  "unsound": 0,
+  "distinct_learned_laws": 38,
+  "learned_laws_shared_by_shapes": 8
+ },
+ "generate_seconds": 5.3,
+ "seconds": 12.2,
+ "shapes": [
+  {
+   "U": "(c&(a&!b))",
+   "V": "(d|e)",
+   "X": "(a|!c)",
+   "T2": "(((e&(f&!d))&(a|b))&((c|(e&(f&!d)))&(f|!e)))",
+   "T3": "(a&(((c&d)&(!b&(e|(f&g))))&(!(c&d)|(e|(f&g)))))",
+   "T3_bare": "(((b&!a)&(c&(d&e)))&(b|!(c&(d&e))))",
+   "decoy": "(((e&(f&!d))&(a|b))&((c|(f&(d&!e)))&(f|!e)))",
+   "D0": "((c&(a&!b))&(a|!c)) -> (a&(c&!b))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 10,
+    "T3": 25,
+    "T3_after_D0": 14,
+    "S": 11,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|e))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 11.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 11.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!d&(a|d))",
+   "V": "(e&f)",
+   "X": "(a|c)",
+   "T2": "(((a&b)&(!f&(e|f)))&((c|e)&(d|(!f&(e|f)))))",
+   "T3": "(a&((!c&(c|(d|e)))&(b|(d|e))))",
+   "T3_bare": "((!(b&(c|d))&(e|(b&(c|d))))&(a|e))",
+   "decoy": "(((a&b)&(!e&(e|f)))&((c|f)&(d|(!f&(e|f)))))",
+   "D0": "((!d&(a|d))&(a|c)) -> (!d&(a|(c&d)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 16,
+    "T3_after_D0": 12,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|e))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a|c))",
+   "V": "(d|e)",
+   "X": "(c|!c)",
+   "T2": "(((d&(e|f))&(a|b))&((c|(d&(e|f)))&(f|!f)))",
+   "T3": "(a&(((b&c)&(d|(e|f)))&(!(e|f)|(e|f))))",
+   "T3_bare": "(((a|(b|c))&((d&e)|(f|(g&h))))&(!(f|(g&h))|(f|(g&h))))",
+   "decoy": "(((d&(e|f))&(a|b))&((c|(f&(d|e)))&(f|!f)))",
+   "D0": "((b&(a|c))&(c|!c)) -> (b&(c|(a&!c)))",
+   "sizes": {
+    "T2": 22,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 20,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|e))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&(a|d))",
+   "V": "(e&f)",
+   "X": "(a|!d)",
+   "T2": "(((a&b)&(d&(e|f)))&((c|(d&(e|f)))&(e|!f)))",
+   "T3": "(a&(((b&c)&(d|(e|(f&g))))&(!d|(e|(f&g)))))",
+   "T3_bare": "((a&(b|(c|d)))&(b|!(c|d)))",
+   "decoy": "(((a&b)&(d&(e|f)))&((c|(e&(d|f)))&(e|!f)))",
+   "D0": "((c&(a|d))&(a|!d)) -> (c&(a|(d&!d)))",
+   "sizes": {
+    "T2": 22,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 22,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|e))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&!c)",
+   "V": "(d&e)",
+   "X": "(c&!a)",
+   "T2": "(((a&b)&(e&!f))&((f&!c)&(d|(e&!f))))",
+   "T3": "(a&((b&!(f&(g|h)))&(!(c&(d&e))&(f&(g|h)))))",
+   "T3_bare": "((a&!e)&(e&!(b&(c&d))))",
+   "decoy": "(((a&b)&(e&!f))&((f&!c)&(d|(f&!e))))",
+   "D0": "((b&!c)&(c&!a)) -> (b&(c&!(a|c)))",
+   "sizes": {
+    "T2": 20,
+    "after_P": 13,
+    "after_gap": 12,
+    "T3": 23,
+    "T3_after_D0": 22,
+    "S": 9,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&!c)&(c&!d))) -> (a&(b&(c&!(c|d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 1.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 1.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b|(a|c))",
+   "V": "(e|f)",
+   "X": "(a|d)",
+   "T2": "(((a|b)&(e|(f|g)))&((c|g)&(d|(e|(f|g)))))",
+   "T3": "(a&((b|(c|(e|f)))&(d|(e|f))))",
+   "T3_bare": "((h|(a|(b|c)))&((d&(e|f))|(g|h)))",
+   "decoy": "(((a|b)&(e|(f|g)))&((c|g)&(d|(f|(e|g)))))",
+   "D0": "((a|d)&(b|(a|c))) -> (a|(d&(b|c)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 13,
+    "after_gap": 11,
+    "T3": 15,
+    "T3_after_D0": 11,
+    "S": 9,
+    "S_star": 7
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|c)&(d|(b|e)))) -> (a&(b|(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b|!a)",
+   "V": "(e|!f)",
+   "X": "!(a&c)",
+   "T2": "((!(a&f)&(b|(e|!f)))&((c|!d)&(e|!f)))",
+   "T3": "(a&(!(f&(b&(c|d)))&(e|!f)))",
+   "T3_bare": "(!(a&e)&(!e|(b&(c&d))))",
+   "decoy": "((!(a&f)&(b|(f|!e)))&((c|!d)&(e|!f)))",
+   "D0": "(!(a&c)&(b|!a)) -> !(a&(c|!b))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 15,
+    "T3_after_D0": 13,
+    "S": 9,
+    "S_star": 7
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&(!(b&c)&(d|!b))) -> (a&!(b&(c|!d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&!d)",
+   "V": "(g|!f)",
+   "X": "(c&!c)",
+   "T2": "(((d&!d)&(a|(e&!f)))&((e&!f)&(b|!c)))",
+   "T3": "(a&((b&!(c|d))&(e&!e)))",
+   "T3_bare": "((e&!e)&(!(a&b)&(c&d)))",
+   "decoy": "(((d&!d)&(a|(e&!f)))&((f&!e)&(b|!c)))",
+   "D0": "((b&!d)&(c&!c)) -> (b&(c&!(c|d)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 14,
+    "after_gap": 13,
+    "T3": 13,
+    "T3_after_D0": 12,
+    "S": 9,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&!b)&(c&!d))) -> (a&(b&(c&!(b|d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 1.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 1.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&!b)",
+   "V": "(e|!f)",
+   "X": "(d&(a&c))",
+   "T2": "(((a&(b&g))&(c|(g&!f)))&((g&!f)&(d|!e)))",
+   "T3": "(a&((!(b|c)&(g|h))&((d&(g|h))&(e|f))))",
+   "T3_bare": "((a&((b&c)&(f|g)))&(!(d|e)&(f|g)))",
+   "decoy": "(((a&(b&g))&(c|(f&!g)))&((g&!f)&(d|!e)))",
+   "D0": "((c&!b)&(d&(a&c))) -> (a&(c&(d&!b)))",
+   "sizes": {
+    "T2": 22,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 20,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(e&(b&c))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!c|(d&!a))",
+   "V": "(e&!f)",
+   "X": "(a&d)",
+   "T2": "(((a&!b)&(!d|(e&!f)))&((e&f)&(c|(!d|(e&!f)))))",
+   "T3": "(a&((d&(e|f))&(!(b|c)|(!d&(e|f)))))",
+   "T3_bare": "((d&(e&(f&g)))&(!(a&(b|c))|(!d&(e&(f&g)))))",
+   "decoy": "(((a&!b)&(!d|(e&!f)))&((e&f)&(c|(!d|(f&!e)))))",
+   "D0": "((a&d)&(!c|(d&!a))) -> (a&(d&!(a&c)))",
+   "sizes": {
+    "T2": 26,
+    "after_P": 16,
+    "after_gap": 13,
+    "T3": 19,
+    "T3_after_D0": 14,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(!d|(b&!c)))) -> (a&(b&(c&!(c&d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 5.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 5.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&(c&!a))",
+   "V": "(g|(e&f))",
+   "X": "!(a&d)",
+   "T2": "((!(f&g)&(a|(f&(e&!g))))&((f&(e&!g))&(b|(c&d))))",
+   "T3": "(a&(!((c&(d&e))&(f|(g&h)))&((b&!(f|(g&h)))&(c&(d&e)))))",
+   "T3_bare": "(!(c&(d&e))&(c&(!(d&e)&(a&b))))",
+   "decoy": "((!(f&g)&(a|(f&(g&!e))))&((g&(e&!f))&(b|(c&d))))",
+   "D0": "(!(a&d)&(d&(c&!a))) -> (c&(d&!a))",
+   "sizes": {
+    "T2": 26,
+    "after_P": 17,
+    "after_gap": 12,
+    "T3": 29,
+    "T3_after_D0": 16,
+    "S": 11,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&(!(b&c)&(b&(d&!c)))) -> (a&(d&(b&!c)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 13.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 13.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&!b)",
+   "V": "(e|g)",
+   "X": "(c&!a)",
+   "T2": "(((a&!b)&(c|(f&!g)))&((f&!g)&(d|e)))",
+   "T3": "(a&((b&!(c|d))&(e&!(f|(g|h)))))",
+   "T3_bare": "((a&!b)&(!(c&(d&e))&(f&(g|h))))",
+   "decoy": "(((a&!b)&(c|(f&!g)))&((g&!f)&(d|e)))",
+   "D0": "((c&!a)&(d&!b)) -> (c&(d&!(a|b)))",
+   "sizes": {
+    "T2": 20,
+    "after_P": 13,
+    "after_gap": 12,
+    "T3": 17,
+    "T3_after_D0": 16,
+    "S": 9,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&!c)&(d&!e))) -> (a&(b&(d&!(c|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 1.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 1.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b|!a)",
+   "V": "(f&g)",
+   "X": "(a|(b|d))",
+   "T2": "(((a&b)&(e|!f))&((c|(e|!f))&(f|(d|e))))",
+   "T3": "(a&((!(c&d)|(e&f))&((c&d)|(b|(e&f)))))",
+   "T3_bare": "((b|!(c&(d|e)))&((c&(d|e))|(a|b)))",
+   "decoy": "(((a&b)&(e|!f))&((c|(f|!e))&(f|(d|e))))",
+   "D0": "((a|(b|d))&(b|!a)) -> (b|(!a&(a|d)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 20,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|c)&(d|(b|e)))) -> (a&(b|(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c|(a|!b))",
+   "V": "(f|!d)",
+   "X": "(a|b)",
+   "T2": "(((a|!b)&(d|(e|!f)))&((c|(d|(e|!f)))&(e|f)))",
+   "T3": "(a&((b|(!c|(d|e)))&(c|(d|e))))",
+   "T3_bare": "((d|(e&f))&((a|(b&c))|(d|!(e&f))))",
+   "decoy": "(((a|!b)&(d|(e|!f)))&((c|(e|(d|!f)))&(e|f)))",
+   "D0": "((a|b)&(c|(a|!b))) -> (a|(b&(c|!b)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 16,
+    "T3_after_D0": 12,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|c)&(d|(b|e)))) -> (a&(b|(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!a|(c&d))",
+   "V": "(e|g)",
+   "X": "(b&c)",
+   "T2": "(((a&g)&(b|(!e|(f&g))))&((c|d)&(!e|(f&g))))",
+   "T3": "(a&((h&(b|c))&(!d|(h&(e&(f&g))))))",
+   "T3_bare": "((g&(a&(b&c)))&(!d|(g&(e&f))))",
+   "decoy": "(((a&g)&(b|(!g|(e&f))))&((c|d)&(!e|(f&g))))",
+   "D0": "((b&c)&(!a|(c&d))) -> (b&(c&(d|!a)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 18,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(b&e)))) -> (a&(c&(b&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!a|(b&c))",
+   "V": "(e&!d)",
+   "X": "(a&b)",
+   "T2": "(((a&!b)&(!e|(d&f)))&((e&f)&(c|(!e|(d&f)))))",
+   "T3": "(a&((d&(e&(f&g)))&(!d|((e&(f&g))&(b|c)))))",
+   "T3_bare": "(((d&e)&(f&(g&h)))&(!(d&e)|((a&(b|c))&(f&(g&h)))))",
+   "decoy": "(((a&!b)&(!e|(d&f)))&((e&f)&(c|(!f|(d&e)))))",
+   "D0": "((a&b)&(!a|(b&c))) -> (a&(b&(c|!a)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 22,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(b&e)))) -> (a&(c&(b&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b|!a)",
+   "V": "(e|!f)",
+   "X": "(c|(d|!a))",
+   "T2": "(((a|!b)&(f|!g))&((c|(d|!g))&(e|(f|!g))))",
+   "T3": "(a&((b|!(g|h))&((c|!(g|h))|(d|(e&f)))))",
+   "T3_bare": "((a|(!g|(b|(c&d))))&(!g|(e&f)))",
+   "decoy": "(((a|!b)&(f|!g))&((c|(d|!g))&(e|(g|!f))))",
+   "D0": "((b|!a)&(c|(d|!a))) -> (!a|(b&(c|d)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 16,
+    "after_gap": 13,
+    "T3": 21,
+    "T3_after_D0": 16,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|c)&(d|(b|e)))) -> (a&(b|(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 5.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 5.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&(a&c))",
+   "V": "(e|f)",
+   "X": "(b|(d|!a))",
+   "T2": "(((f&(e&g))&(a|b))&((c|(f&(e&g)))&(d|(f|!g))))",
+   "T3": "(a&(((b&(e|f))&(g&h))&((c|d)|(!(e|f)|(g&h)))))",
+   "T3_bare": "(((d&(a&b))&(e|f))&(c|(!d|(e|f))))",
+   "decoy": "(((f&(e&g))&(a|b))&((c|(e&(f&g)))&(d|(f|!g))))",
+   "D0": "((d&(a&c))&(b|(d|!a))) -> (a&(c&d))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 16,
+    "after_gap": 9,
+    "T3": 24,
+    "T3_after_D0": 11,
+    "S": 12,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(b|f)))) -> (a&(c&(b&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 13.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 13.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&(d|!a))",
+   "V": "(e&g)",
+   "X": "(!c&(a&d))",
+   "T2": "(((a&b)&(d&(e|!f)))&((!d&(e&f))&(c|(d&(e|!f)))))",
+   "T3": "(a&((b&(!c|(d&e)))&(!b&(c&(d&e)))))",
+   "T3_bare": "((a&(!b|(c|(d|e))))&(!a&(b&(c|(d|e)))))",
+   "decoy": "(((a&b)&(d&(e|!f)))&((!d&(e&f))&(c|(f&(d|!e)))))",
+   "D0": "((c&(d|!a))&(!c&(a&d))) -> (a&(c&(d&!c)))",
+   "sizes": {
+    "T2": 26,
+    "after_P": 17,
+    "after_gap": 12,
+    "T3": 19,
+    "T3_after_D0": 12,
+    "S": 13,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(e&(c&f)))) -> (a&(b&(c&(e&f))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 7.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 7.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a&!d))",
+   "V": "(e&!f)",
+   "X": "(!c|(a&b))",
+   "T2": "(((a&!b)&(f&(g&!e)))&((c|(f&(g&!e)))&(!d|(f&g))))",
+   "T3": "(a&((d&(!b&(e&(f|g))))&(!c|(d&(e&(f|g))))))",
+   "T3_bare": "(((f&g)&(h&!(a|b)))&(!(c&(d|e))|(h&(f&g))))",
+   "decoy": "(((a&!b)&(f&(g&!e)))&((c|(e&(f&!g)))&(!d|(f&g))))",
+   "D0": "((b&(a&!d))&(!c|(a&b))) -> (a&(b&!d))",
+   "sizes": {
+    "T2": 27,
+    "after_P": 18,
+    "after_gap": 11,
+    "T3": 23,
+    "T3_after_D0": 12,
+    "S": 13,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(b&c)))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 11.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 11.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&(c|!a))",
+   "V": "(f|g)",
+   "X": "!(a|(b|d))",
+   "T2": "((!(f|(a|g))&(b|(g&(e|!f))))&((g&(e|!f))&(c|d)))",
+   "T3": "(a&(!((f&g)|(h|(b|(c&d))))&(h&(e|!(f&g)))))",
+   "T3_bare": "(!((d&e)|(a|(f&(g&h))))&((f&(g&h))&(!(d&e)|(b&c))))",
+   "decoy": "((!(f|(a|g))&(b|(f&(e|!g))))&((g&(e|!f))&(c|d)))",
+   "D0": "(!(a|(b|d))&(d&(c|!a))) -> (d&!(a|(b|d)))",
+   "sizes": {
+    "T2": 26,
+    "after_P": 17,
+    "after_gap": 12,
+    "T3": 23,
+    "T3_after_D0": 16,
+    "S": 13,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&(!(b|(c|d))&(c&(e|!b)))) -> (a&(c&!(d|(b|c))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 7.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 7.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a&(b|!c))",
+   "V": "(e&g)",
+   "X": "(b|!a)",
+   "T2": "(((a&b)&(e&(f|!d)))&((c|(e&(f|!d)))&(f|!e)))",
+   "T3": "(a&(((e|f)&(g|!(b|(c&d))))&(g|!(e|f))))",
+   "T3_bare": "((d&(e|!(a|(b|c))))&(e|!d))",
+   "decoy": "(((a&b)&(e&(f|!d)))&((c|(e&(d|!f)))&(f|!e)))",
+   "D0": "((a&(b|!c))&(b|!a)) -> (a&(b|!(a|c)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 12,
+    "T3": 21,
+    "T3_after_D0": 18,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|!d))&(c|!b))) -> (a&(b&(c|!(b|d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 3.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 3.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&(c&!b))",
+   "V": "(e|f)",
+   "X": "(b&c)",
+   "T2": "(((d&(e&!f))&(a|b))&((e&f)&(c|(d&(e&!f)))))",
+   "T3": "(a&((e&(f|(g|h)))&((b&(c|d))&(!e&(f|(g|h))))))",
+   "T3_bare": "((d&(e&(f|g)))&((a&(b&c))&(!d&(e&(f|g)))))",
+   "decoy": "(((d&(e&!f))&(a|b))&((e&f)&(c|(d&(f&!e)))))",
+   "D0": "((b&c)&(d&(c&!b))) -> (b&(c&(d&!b)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 24,
+    "T3_after_D0": 18,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(b&(c&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!d&(b|c))",
+   "V": "(e&g)",
+   "X": "(a|c)",
+   "T2": "(((a&b)&(!e&(f|g)))&((c|g)&(d|(!e&(f|g)))))",
+   "T3": "(a&((!(b&c)&(d|h))&(h|(e&(f|g)))))",
+   "T3_bare": "((!(a|(b|c))&(d|(g&h)))&((e&f)|(g&h)))",
+   "decoy": "(((a&b)&(!e&(f|g)))&((c|g)&(d|(!g&(e|f)))))",
+   "D0": "((!d&(b|c))&(a|c)) -> (!d&(c|(a&b)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 18,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|e))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&(b&d))",
+   "V": "(e&!f)",
+   "X": "(!d|(b|d))",
+   "T2": "(((a&!b)&(d&(e&f)))&((c|(d&(e&f)))&(!f|(e|f))))",
+   "T3": "(a&(((b&c)&((d&e)&(f|g)))&(!(f|g)|((d&e)|(f|g)))))",
+   "T3_bare": "(((a&b)&(f&(c|(d&e))))&(!f|(f|(c|(d&e)))))",
+   "decoy": "(((a&!b)&(d&(e&f)))&((c|(f&(d&e)))&(!f|(e|f))))",
+   "D0": "((c&(b&d))&(!d|(b|d))) -> (b&(c&d))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 17,
+    "after_gap": 10,
+    "T3": 26,
+    "T3_after_D0": 13,
+    "S": 12,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(c|d)))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 13.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 13.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&!a)",
+   "V": "(d|e)",
+   "X": "(b|(a&c))",
+   "T2": "(((e&!f)&(a|b))&((c|(e&f))&(d|(e&!f))))",
+   "T3": "(a&((!c&(d&e))&(b|(c&(d&e)))))",
+   "T3_bare": "((b&!(c&(d|e)))&(a|(b&(c&(d|e)))))",
+   "decoy": "(((e&!f)&(a|b))&((c|(e&f))&(d|(f&!e))))",
+   "D0": "((c&!a)&(b|(a&c))) -> (c&(!a&(a|b)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 16,
+    "T3_after_D0": 12,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(b&e)))) -> (a&(b&(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a&(d&!c))",
+   "V": "(e|!e)",
+   "X": "(b&!c)",
+   "T2": "(((a&!f)&(b|(c&(d&!f))))&((c&(d&!f))&(e|!e)))",
+   "T3": "(a&((b&(c&!f))&(!f&(d&e))))",
+   "T3_bare": "((a&!(g|h))&((!(g|h)&(b|c))&(d|(e&f))))",
+   "decoy": "(((a&!f)&(b|(f&(c&!d))))&((c&(d&!f))&(e|!e)))",
+   "D0": "((a&(d&!c))&(b&!c)) -> (a&(b&(d&!c)))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 16,
+    "after_gap": 13,
+    "T3": 15,
+    "T3_after_D0": 12,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(c&(d&(b&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 3.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 3.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!b|(a|d))",
+   "V": "(e&!f)",
+   "X": "(c|d)",
+   "T2": "(((a&!b)&(!e|(f|g)))&((c|g)&(d|(!e|(f|g)))))",
+   "T3": "(a&((b|(g|h))&(!(c&(d|e))|(f|(g|h)))))",
+   "T3_bare": "((f|(a|(b&c)))&(!d|(e|f)))",
+   "decoy": "(((a&!b)&(!e|(f|g)))&((c|g)&(d|(!f|(e|g)))))",
+   "D0": "((c|d)&(!b|(a|d))) -> (d|(c&(a|!b)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 20,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|c)&(d|(b|e)))) -> (a&(b|(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 4.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 4.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!b&(a|c))",
+   "V": "(d|!e)",
+   "X": "(a|b)",
+   "T2": "(((!e&(d|f))&(a|!b))&((c|(!e&(d|f)))&(e|f)))",
+   "T3": "(a&((!e&(f|(b|(c|d))))&(e|f)))",
+   "T3_bare": "((!(d|(e&f))&(g|(a|(b|c))))&(g|(d|(e&f))))",
+   "decoy": "(((!e&(d|f))&(a|!b))&((c|(!f&(d|e)))&(e|f)))",
+   "D0": "((!b&(a|c))&(a|b)) -> (!b&(a|(b&c)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 16,
+    "T3_after_D0": 14,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|e))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!a&(b|!d))",
+   "V": "(e&f)",
+   "X": "(d&(a&b))",
+   "T2": "(((a&b)&(!d&(e|!f)))&((f&(d&e))&(c|(!d&(e|!f)))))",
+   "T3": "(a&((!b&(!(c|(d|e))|(f|(g|h))))&((b&(f|(g|h)))&(c|(d|e)))))",
+   "T3_bare": "((a&(b&(c&(d|e))))&(!b&(!a|(c&(d|e)))))",
+   "decoy": "(((a&b)&(!d&(e|!f)))&((f&(d&e))&(c|(!f&(e|!d)))))",
+   "D0": "((d&(a&b))&(!a&(b|!d))) -> (a&(b&(d&!a)))",
+   "sizes": {
+    "T2": 27,
+    "after_P": 17,
+    "after_gap": 12,
+    "T3": 31,
+    "T3_after_D0": 18,
+    "S": 13,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e&(d|f)))) -> (a&(c&(d&(b&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 13.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 13.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!c&(b&d))",
+   "V": "(e|!f)",
+   "X": "(b|!b)",
+   "T2": "(((!d&(e&f))&(a|!b))&((c|(!d&(e&f)))&(f|!f)))",
+   "T3": "(a&((!(b&(c|d))&(e&f))&(f|!f)))",
+   "T3_bare": "((!a&(b&(c|(d&e))))&(!(c|(d&e))|(c|(d&e))))",
+   "decoy": "(((!d&(e&f))&(a|!b))&((c|(!e&(d&f)))&(f|!f)))",
+   "D0": "((!c&(b&d))&(b|!b)) -> (b&(d&!c))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 16,
+    "after_gap": 11,
+    "T3": 17,
+    "T3_after_D0": 12,
+    "S": 11,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|e))) -> (a&(d&(b&c)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 5.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 5.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a&c))",
+   "V": "(e|!f)",
+   "X": "(!b|(b&c))",
+   "T2": "(((f&(d&e))&(a|!b))&((c|(f&(d&e)))&(!f|(e&f))))",
+   "T3": "(a&(((b&(c|d))&(e&(f&g)))&(!(e&(f&g))|((e&(f&g))&(c|d)))))",
+   "T3_bare": "((((d&(e|f))&(a|(b|c)))&(g|h))&(!(g|h)|((d&(e|f))&(g|h))))",
+   "decoy": "(((f&(d&e))&(a|!b))&((c|(e&(d&f)))&(!f|(e&f))))",
+   "D0": "((b&(a&c))&(!b|(b&c))) -> (a&(b&c))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 17,
+    "after_gap": 10,
+    "T3": 30,
+    "T3_after_D0": 13,
+    "S": 12,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(b&c)))) -> (a&(d&(b&c)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 17.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 17.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(c&!d))",
+   "V": "(e&g)",
+   "X": "(d|(c|!a))",
+   "T2": "(((a&b)&(e&(f&!g)))&((c|(e&(f&!g)))&(g|(f|!d))))",
+   "T3": "(a&((b&(!e&(f&(g|h))))&(e|(!(c|d)|(f&(g|h))))))",
+   "T3_bare": "((a&(!(d|e)&(f&g)))&((d|e)|(!(b|c)|(f&g))))",
+   "decoy": "(((a&b)&(e&(f&!g)))&((c|(f&(e&!g)))&(g|(f|!d))))",
+   "D0": "((b&(c&!d))&(d|(c|!a))) -> (b&(c&!d))",
+   "sizes": {
+    "T2": 26,
+    "after_P": 17,
+    "after_gap": 10,
+    "T3": 25,
+    "T3_after_D0": 12,
+    "S": 13,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(c|f)))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 13.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 13.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a&c))",
+   "V": "!(e|f)",
+   "X": "(d|(c|!d))",
+   "T2": "((!(a|b)&(d&(e&g)))&((c|(d&(e&g)))&(f|(g|!f))))",
+   "T3": "(a&((b&((c&(d|e))&(f|g)))&(h|(!h|(f|g)))))",
+   "T3_bare": "(((f&(a|b))&(c|(d|e)))&((g&h)|(f|!(g&h))))",
+   "decoy": "((!(a|b)&(d&(e&g)))&((c|(e&(d&g)))&(f|(g|!f))))",
+   "D0": "((b&(a&c))&(d|(c|!d))) -> (a&(b&c))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 17,
+    "after_gap": 10,
+    "T3": 22,
+    "T3_after_D0": 13,
+    "S": 12,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(d|f)))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 9.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 9.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c|(b&!d))",
+   "V": "(f&!g)",
+   "X": "(!d|(a|c))",
+   "T2": "(((a&!b)&(f|(e&!g)))&((c|(f|(e&!g)))&(!g|(d|f))))",
+   "T3": "(a&((!f|((g&h)|(b|c)))&((g&h)|(!f&(d&e)))))",
+   "T3_bare": "((d|(!(e&(f&g))&(a&b)))&(!(e&(f&g))|(c|d)))",
+   "decoy": "(((a&!b)&(f|(e&!g)))&((c|(e|(f&!g)))&(!g|(d|f))))",
+   "D0": "((c|(b&!d))&(!d|(a|c))) -> (c|(b&!d))",
+   "sizes": {
+    "T2": 27,
+    "after_P": 18,
+    "after_gap": 11,
+    "T3": 23,
+    "T3_after_D0": 12,
+    "S": 13,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|(c&d))&(c|(b|e)))) -> (a&(b|(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 11.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 11.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "!(c|(a|d))",
+   "V": "(f|!e)",
+   "X": "(b|!d)",
+   "T2": "((!(e|(f|g))&(a|!b))&((c|!g)&(d|!(e|(f|g)))))",
+   "T3": "(a&(!((b|c)|((d&e)|(g&h)))&(f|!(g&h))))",
+   "T3_bare": "(!((a&b)|(c|(e&f)))&(d|!(e&f)))",
+   "decoy": "((!(e|(f|g))&(a|!b))&((c|!g)&(d|!(f|(e|g)))))",
+   "D0": "(!(c|(a|d))&(b|!d)) -> !(a|(c|d))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 16,
+    "after_gap": 11,
+    "T3": 21,
+    "T3_after_D0": 14,
+    "S": 11,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&(!(b|(c|d))&(e|!c))) -> (a&!(b|(c|d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 7.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 7.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c|(b&(a|d)))",
+   "V": "(e&f)",
+   "X": "(a&d)",
+   "T2": "(((a&b)&(d|(e&(f|g))))&((f&g)&(c|(d|(e&(f|g))))))",
+   "T3": "(a&((e&(f&(g&h)))&(b|((c&d)&(e|(f&(g&h)))))))",
+   "T3_bare": "((d&(e|(f|g)))&(a|((b|c)&(d|(e|(f|g))))))",
+   "decoy": "(((a&b)&(d|(e&(f|g))))&((f&g)&(c|(e|(d&(f|g))))))",
+   "D0": "((a&d)&(c|(b&(a|d)))) -> (a&(d&(b|c)))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 15,
+    "after_gap": 11,
+    "T3": 23,
+    "T3_after_D0": 15,
+    "S": 11,
+    "S_star": 7
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(e&(b|c))))) -> (a&(b&(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 8.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 8.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c|(a&b))",
+   "V": "(g|!g)",
+   "X": "(a&d)",
+   "T2": "(((a&f)&(b|(c|(d&f))))&((c|(d&f))&(e|!e)))",
+   "T3": "(a&((h&(b&c))&((d&h)|(e&(f&g)))))",
+   "T3_bare": "((a&e)&((b&c)|(d&e)))",
+   "decoy": "(((a&f)&(b|(c|(d&f))))&((d|(c&f))&(e|!e)))",
+   "D0": "((a&d)&(c|(a&b))) -> (a&(d&(b|c)))",
+   "sizes": {
+    "T2": 22,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 17,
+    "T3_after_D0": 15,
+    "S": 9,
+    "S_star": 7
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(b&e)))) -> (a&(c&(b&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!a&(c&d))",
+   "V": "(e|!f)",
+   "X": "(a&c)",
+   "T2": "(((e&f)&(a|(!e&(d&f))))&((!e&(d&f))&(b|!c)))",
+   "T3": "(a&((c&(d|e))&(!(d|e)&(b&c))))",
+   "T3_bare": "((c&d)&(!c&(d&(a&b))))",
+   "decoy": "(((e&f)&(a|(!e&(d&f))))&((!f&(d&e))&(b|!c)))",
+   "D0": "((a&c)&(!a&(c&d))) -> (a&(c&(d&!a)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 16,
+    "T3_after_D0": 14,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(e&(c&(b&d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!a&(a&c))",
+   "V": "(f&!e)",
+   "X": "(c&d)",
+   "T2": "(((a&e)&(b|(!f&(e&f))))&((c&!d)&(!f&(e&f))))",
+   "T3": "(a&((b&(c|(d&e)))&(!(f&g)&((f&g)&(c|(d&e))))))",
+   "T3_bare": "((a&b)&(!(c&(d|e))&(b&(c&(d|e)))))",
+   "decoy": "(((a&f)&(b|(!f&(e&f))))&((c&!d)&(!e&(e&f))))",
+   "D0": "((c&d)&(!a&(a&c))) -> (a&(c&(d&!a)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 24,
+    "T3_after_D0": 18,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(c&(b&(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a&c))",
+   "V": "(d&!e)",
+   "X": "(a&!a)",
+   "T2": "(((a&!b)&(d&(e&f)))&((f&!f)&(c|(d&(e&f)))))",
+   "T3": "(a&((b&((c|d)&(e|(f&g))))&(!(e|(f&g))&(e|(f&g)))))",
+   "T3_bare": "((a&(b&(c&(d|e))))&(!(c&(d|e))&(c&(d|e))))",
+   "decoy": "(((a&!b)&(d&(e&f)))&((f&!f)&(c|(f&(d&e)))))",
+   "D0": "((a&!a)&(b&(a&c))) -> (a&(b&(c&!a)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 26,
+    "T3_after_D0": 20,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": true,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(e&(b&c))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(c&!a))",
+   "V": "!(d|e)",
+   "X": "(a&c)",
+   "T2": "((!(a|b)&(d&(e&!f)))&((e&f)&(c|(d&(e&!f)))))",
+   "T3": "(a&((e&(f&g))&((e&!(f&g))&(b|(c&d)))))",
+   "T3_bare": "((a&(b&!(c&(d|e))))&(b&(c&(d|e))))",
+   "decoy": "((!(a|b)&(d&(e&!f)))&((e&f)&(c|(d&(f&!e)))))",
+   "D0": "((a&c)&(b&(c&!a))) -> (a&(b&(c&!a)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 20,
+    "T3_after_D0": 18,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(b&(c&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&!b)",
+   "V": "(e|f)",
+   "X": "(c&(b&d))",
+   "T2": "(((a&(e&f))&(b|(e&!f)))&((e&!f)&(c|d)))",
+   "T3": "(a&((!d&(e&(f&g)))&((d&(e&(f&g)))&(b|c))))",
+   "T3_bare": "((a&((b|c)&(d|e)))&(!(b|c)&(d|e)))",
+   "decoy": "(((a&(e&f))&(b|(e&!f)))&((f&!e)&(c|d)))",
+   "D0": "((c&(b&d))&(d&!b)) -> (b&(c&(d&!b)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 22,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(b&(c&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&(b&d))",
+   "V": "(f|g)",
+   "X": "(b|d)",
+   "T2": "(((d&(e&f))&(a|b))&((c|(d&(e&f)))&(e|f)))",
+   "T3": "(a&(((d&(e|f))&(b|c))&(d|(e|f))))",
+   "T3_bare": "(((d&e)&(a|(b|c)))&(d|e))",
+   "decoy": "(((d&(e&f))&(a|b))&((c|(e&(d&f)))&(e|f)))",
+   "D0": "((c&(b&d))&(b|d)) -> (b&(c&d))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 13,
+    "after_gap": 9,
+    "T3": 17,
+    "T3_after_D0": 11,
+    "S": 9,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|d))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c&(a&b))",
+   "V": "(e&g)",
+   "X": "(d|(b|c))",
+   "T2": "(((a&b)&(f&(e&g)))&((c|(f&(e&g)))&(d|(f|g))))",
+   "T3": "(a&(((e&(b|c))&(f&(g|h)))&(d|(e|(f&(g|h))))))",
+   "T3_bare": "((c&(a&(d|(e|f))))&(b|(c|(d|(e|f)))))",
+   "decoy": "(((a&b)&(f&(e&g)))&((c|(e&(f&g)))&(d|(f|g))))",
+   "D0": "((c&(a&b))&(d|(b|c))) -> (a&(b&c))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 15,
+    "after_gap": 9,
+    "T3": 23,
+    "T3_after_D0": 13,
+    "S": 11,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(e|(b|c)))) -> (a&(d&(b&c)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 10.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 10.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(c|!a)",
+   "V": "(e|(f&g))",
+   "X": "!(a&c)",
+   "T2": "((!(e&f)&(a|(e|!f)))&((b|(c&d))&(e|!f)))",
+   "T3": "(a&(!(b&(c|(d|e)))&(!b|(c|(d|e)))))",
+   "T3_bare": "(!(a&(b|c))&(!a|(b|c)))",
+   "decoy": "((!(e&f)&(a|(e|!f)))&((b|(c&d))&(f|!e)))",
+   "D0": "(!(a&c)&(c|!a)) -> !(a&(c|!c))",
+   "sizes": {
+    "T2": 22,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 19,
+    "T3_after_D0": 17,
+    "S": 9,
+    "S_star": 7
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&(!(b&c)&(b|!c))) -> (a&!(c&(b|!b)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a|(b&c))",
+   "V": "(d|!e)",
+   "X": "(c&!c)",
+   "T2": "(((f&!f)&(a|(d|(e&f))))&((b|!c)&(d|(e&f))))",
+   "T3": "(a&((g&!g)&((g&(b&c))|(d|(e|f)))))",
+   "T3_bare": "((!(d|(e&f))&(d|(e&f)))&((a&(d|(e&f)))|(b|c)))",
+   "decoy": "(((f&!f)&(a|(d|(e&f))))&((b|!c)&(e|(d&f))))",
+   "D0": "((c&!c)&(a|(b&c))) -> (c&(!c&(a|b)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 18,
+    "T3_after_D0": 16,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(b&e)))) -> (a&(b&(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a&(b&!c))",
+   "V": "(e&f)",
+   "X": "(c&!c)",
+   "T2": "(((a&b)&(d&(e&!f)))&((f&!f)&(c|(d&(e&!f)))))",
+   "T3": "(a&((b&(!f&(c&(d|e))))&(f&!f)))",
+   "T3_bare": "((a&(!(e|(f|g))&(b|(c&d))))&(!(e|(f|g))&(e|(f|g))))",
+   "decoy": "(((a&b)&(d&(e&!f)))&((f&!f)&(c|(e&(f&!d)))))",
+   "D0": "((a&(b&!c))&(c&!c)) -> (a&(b&(c&!c)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 12,
+    "T3": 17,
+    "T3_after_D0": 14,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(e&(b&c))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 3.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 3.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a&(b|!c))",
+   "V": "(d|e)",
+   "X": "(b|!b)",
+   "T2": "(((d&(f|!e))&(a|b))&((c|(d&(f|!e)))&(f|!f)))",
+   "T3": "(a&((b&(!(c&d)|(e&f)))&(!(e&f)|(e&f))))",
+   "T3_bare": "(((a|(b&c))&(!d|(e|f)))&(!(e|f)|(e|f)))",
+   "decoy": "(((d&(f|!e))&(a|b))&((c|(f&(d|!e)))&(f|!f)))",
+   "D0": "((a&(b|!c))&(b|!b)) -> (a&(b|!(b|c)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 12,
+    "T3": 21,
+    "T3_after_D0": 16,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|!d))&(c|!c))) -> (a&(b&(c|!(c|d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 5.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 5.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b|(a|d))",
+   "V": "(f|!e)",
+   "X": "(d|!a)",
+   "T2": "(((a|!b)&(d|(e|f)))&((c|(d|(e|f)))&(e|!f)))",
+   "T3": "(a&((b|(c|(d&e)))&(c|!(d&e))))",
+   "T3_bare": "((!(c|d)|(e&f))&((a&b)|((e&f)|(c|d))))",
+   "decoy": "(((a|!b)&(d|(e|f)))&((c|(e|(d|f)))&(e|!f)))",
+   "D0": "((b|(a|d))&(d|!a)) -> (d|(!a&(a|b)))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 15,
+    "after_gap": 13,
+    "T3": 16,
+    "T3_after_D0": 14,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b|c)&(d|(b|e)))) -> (a&(b|(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a&(b&c))",
+   "V": "(d|(e|f))",
+   "X": "(c&!c)",
+   "T2": "(((e&(f&g))&(a|(b|c)))&((g&!g)&(d|(e&(f&g)))))",
+   "T3": "(a&((b&((c&(d&e))&(f&(g&h))))&(!(f&(g&h))&(f&(g&h)))))",
+   "T3_bare": "((a&((e&(f|g))&(b|(c&d))))&(!(e&(f|g))&(e&(f|g))))",
+   "decoy": "(((e&(f&g))&(a|(b|c)))&((g&!g)&(d|(f&(e&g)))))",
+   "D0": "((a&(b&c))&(c&!c)) -> (a&(b&(c&!c)))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 16,
+    "after_gap": 14,
+    "T3": 28,
+    "T3_after_D0": 22,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d&(b&e)))) -> (a&(d&(e&(b&c))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!d&(a&c))",
+   "V": "(f|!e)",
+   "X": "(c|(a|!b))",
+   "T2": "(((!e&(f&g))&(a|!b))&((c|(!e&(f&g)))&(f|(g|!d))))",
+   "T3": "(a&((!(b&(c&d))&(g&h))&(g|(h|!(e|f)))))",
+   "T3_bare": "((!a&(c&(d|(e&f))))&((c|!b)|(d|(e&f))))",
+   "decoy": "(((!e&(f&g))&(a|!b))&((c|(!f&(e&g)))&(g|(f|!d))))",
+   "D0": "((!d&(a&c))&(c|(a|!b))) -> (a&(c&!d))",
+   "sizes": {
+    "T2": 27,
+    "after_P": 18,
+    "after_gap": 11,
+    "T3": 21,
+    "T3_after_D0": 12,
+    "S": 13,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|e))) -> (a&(c&(b&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 9.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 9.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b|(a&c))",
+   "V": "(f&!d)",
+   "X": "(!c&(b|c))",
+   "T2": "(((a&!b)&(e|(d&f)))&((!f&(e|f))&(c|(e|(d&f)))))",
+   "T3": "(a&((!(d&(e|f))&(c|(d&(e|f))))&(c|(b&(d&(e|f))))))",
+   "T3_bare": "((!(e&f)&(d|(e&f)))&(d|((e&f)&(a|(b&c)))))",
+   "decoy": "(((a&!b)&(e|(d&f)))&((!f&(e|f))&(c|(d|(e&f)))))",
+   "D0": "((!c&(b|c))&(b|(a&c))) -> (!c&(b|(a&c)))",
+   "sizes": {
+    "T2": 25,
+    "after_P": 17,
+    "after_gap": 13,
+    "T3": 26,
+    "T3_after_D0": 18,
+    "S": 12,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|(d&e)))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 8.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 8.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!b|(a&!c))",
+   "V": "(d&!e)",
+   "X": "(a&b)",
+   "T2": "(((a&!b)&(!e|(f&!d)))&((e&f)&(c|(!e|(f&!d)))))",
+   "T3": "(a&((d&(e&(f|g)))&(!(e&(f|g))|(d&!(b&c)))))",
+   "T3_bare": "(((d|e)&(f|(g|h)))&(!(d|e)|(!(a|(b|c))&(f|(g|h)))))",
+   "decoy": "(((a&!b)&(!e|(f&!d)))&((e&f)&(c|(!e|(d&!f)))))",
+   "D0": "((a&b)&(!b|(a&!c))) -> (a&(b&!(b&c)))",
+   "sizes": {
+    "T2": 26,
+    "after_P": 16,
+    "after_gap": 13,
+    "T3": 23,
+    "T3_after_D0": 20,
+    "S": 11,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(!b|(c&!d)))) -> (a&(b&(c&!(b&d))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 3.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 3.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(d&(a&b))",
+   "V": "(e&!g)",
+   "X": "(a|!c)",
+   "T2": "(((a&!b)&(e&(f&g)))&((c|(e&(f&g)))&(g|!d)))",
+   "T3": "(a&(((b&(g|h))&(c|(d|e)))&(!f|(g|h))))",
+   "T3_bare": "(((a&(f&(g&h)))&(b|(c|d)))&(!e|(f&(g&h))))",
+   "decoy": "(((a&!b)&(e&(f&g)))&((c|(f&(e&g)))&(g|!d)))",
+   "D0": "((d&(a&b))&(a|!c)) -> (a&(b&d))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 15,
+    "after_gap": 10,
+    "T3": 20,
+    "T3_after_D0": 13,
+    "S": 10,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|e))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 7.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 7.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a&!c))",
+   "V": "(e&f)",
+   "X": "!(c&(a|!c))",
+   "T2": "((!(f&(e|!f))&(a|(d&(e&!f))))&((b&c)&(d&(e&!f))))",
+   "T3": "(a&(!(h&(!h|(e&(f|g))))&((b&(c&d))&(!h&(e&(f|g))))))",
+   "T3_bare": "(!((c|!(d|e))&(d|e))&((c&!(d|e))&(a|b)))",
+   "decoy": "((!(f&(e|!f))&(a|(f&(e&!d))))&((b&c)&(d&(e&!f))))",
+   "D0": "(!(c&(a|!c))&(b&(a&!c))) -> (a&(b&!c))",
+   "sizes": {
+    "T2": 27,
+    "after_P": 18,
+    "after_gap": 10,
+    "T3": 28,
+    "T3_after_D0": 16,
+    "S": 14,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&(!(b&c)&(d&(e&!b)))) -> (a&(d&(e&!b)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 12.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 12.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(!d&(a&b))",
+   "V": "(f|!e)",
+   "X": "(a|b)",
+   "T2": "(((!d&(e&f))&(a|!b))&((c|(!d&(e&f)))&(e|f)))",
+   "T3": "(a&((!(b&c)&(d&(e|f)))&(d|(e|f))))",
+   "T3_bare": "((!(a|b)&(c&(d&(e|f))))&(c|(d&(e|f))))",
+   "decoy": "(((!d&(e&f))&(a|!b))&((c|(!e&(d&f)))&(e|f)))",
+   "D0": "((!d&(a&b))&(a|b)) -> (a&(b&!d))",
+   "sizes": {
+    "T2": 24,
+    "after_P": 15,
+    "after_gap": 11,
+    "T3": 18,
+    "T3_after_D0": 12,
+    "S": 10,
+    "S_star": 6
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|d))) -> (a&(c&(b&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 6.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 6.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(a&(c&d))",
+   "V": "(e|!f)",
+   "X": "(d|!c)",
+   "T2": "(((d&(e&f))&(a|!b))&((c|(d&(e&f)))&(e|!f)))",
+   "T3": "(a&((((e&f)&(g|h))&(b|(c&d)))&(!(e&f)|(g|h))))",
+   "T3_bare": "((a&((b&c)&(d&(e|f))))&(!(b&c)|(d&(e|f))))",
+   "decoy": "(((d&(e&f))&(a|!b))&((c|(e&(d&f)))&(e|!f)))",
+   "D0": "((a&(c&d))&(d|!c)) -> (a&(c&d))",
+   "sizes": {
+    "T2": 23,
+    "after_P": 15,
+    "after_gap": 10,
+    "T3": 24,
+    "T3_after_D0": 15,
+    "S": 10,
+    "S_star": 5
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c&d))&(c|e))) -> (a&(b&(c&d)))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 9.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 9.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&!a)",
+   "V": "(e&f)",
+   "X": "(d|(b&c))",
+   "T2": "(((a&b)&(g&!f))&((c|(d&g))&(e|(g&!f))))",
+   "T3": "(a&((g&!(b|(c&d)))&(e|(f&g))))",
+   "T3_bare": "((f&!a)&((b&c)|(f&(d&e))))",
+   "decoy": "(((a&b)&(g&!f))&((c|(d&g))&(e|(f&!g))))",
+   "D0": "((b&!a)&(d|(b&c))) -> (b&(!a&(c|d)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 14,
+    "after_gap": 12,
+    "T3": 16,
+    "T3_after_D0": 14,
+    "S": 10,
+    "S_star": 8
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&c)&(d|(b&e)))) -> (a&(b&(c&(d|e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  },
+  {
+   "U": "(b&(a|c))",
+   "V": "(e&f)",
+   "X": "(c|d)",
+   "T2": "(((a&b)&(e&(f|g)))&((c|g)&(d|(e&(f|g)))))",
+   "T3": "(a&((b&(h|(c&d)))&(h|(e&(f|g)))))",
+   "T3_bare": "((a&((b|c)|(f|g)))&((d&e)|(f|g)))",
+   "decoy": "(((a&b)&(e&(f|g)))&((c|g)&(d|(f&(e|g)))))",
+   "D0": "((b&(a|c))&(c|d)) -> (b&(c|(a&d)))",
+   "sizes": {
+    "T2": 21,
+    "after_P": 13,
+    "after_gap": 11,
+    "T3": 17,
+    "T3_after_D0": 15,
+    "S": 9,
+    "S_star": 7
+   },
+   "literal_P_gap_open": false,
+   "learn": {
+    "descendants": [
+     "(a&((b&(c|d))&(c|e))) -> (a&(b&(c|(d&e))))"
+    ],
+    "sound": true,
+    "blocked_arm_new_laws": 0,
+    "T3_saved": 2.0,
+    "T3_bare_saved": 0.0,
+    "T3_saved_without_D": 0.0,
+    "T3_saved_without_P": 2.0,
+    "unsound": 0
+   }
+  }
+ ]
+}

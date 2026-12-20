@@ -1,0 +1,2443 @@
+{
+ "root": "python-whatsnew311",
+ "information_needs": [
+  {
+   "id": "python-whatsnew311-N1",
+   "need": "How much faster was Python 3.11 than Python 3.10 on the standard benchmarks?"
+  },
+  {
+   "id": "python-whatsnew311-N2",
+   "need": "How do enhanced tracebacks in Python 3.11 show which expression caused an error?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "python-whatsnew311-P0000",
+   "text": "What’s New In Python 3.11 — Python 3.15.2 documentation"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0001",
+   "text": "This article explains the new features in Python 3.11, compared to 3.10."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0002",
+   "text": "Python 3.11 was released on October 24, 2022."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0003",
+   "text": "Python 3.11 is between 10-60% faster than Python 3.10."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0004",
+   "text": "On average, we measured a 1.25x speedup on the standard benchmark suite."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0005",
+   "text": "PEP 678: Exceptions can be enriched with notes"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0006",
+   "text": "Support for parsing TOML in the Standard Library"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0007",
+   "text": "New -P command line option and PYTHONSAFEPATH environment"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0008",
+   "text": "variable to disable automatically prepending potentially unsafe paths to sys.path"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0009",
+   "text": "PEP 655: Marking individual TypedDict items as required or not-required"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0010",
+   "text": "Many legacy standard library modules have been deprecated and will be removed in Python 3.13"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0011",
+   "text": "When printing tracebacks, the interpreter will now point to the exact expression"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0012",
+   "text": "that caused the error, instead of just the line. For example:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0013",
+   "text": "return abs(point_1.x - point_2.x) + abs(point_1.y - point_2.y)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0014",
+   "text": "Previous versions of the interpreter would point to just the line, making it"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0015",
+   "text": "ambiguous which object was None. These enhanced errors can also be helpful"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0016",
+   "text": "when dealing with deeply nested dict objects and multiple function calls:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0017",
+   "text": "result = (x / y / z) * (a / b / c)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0018",
+   "text": "Additionally, the information used by the enhanced traceback feature"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0019",
+   "text": "is made available via a general API, that can be used to correlate"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0020",
+   "text": "See PEP 657 for more details. (Contributed by Pablo Galindo, Batuhan Taskaya"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0021",
+   "text": "This feature requires storing column positions in Code Objects,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0022",
+   "text": "which may result in a small increase in interpreter memory usage"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0023",
+   "text": "PEP 654 introduces language features that enable a program"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0024",
+   "text": "to raise and handle multiple unrelated exceptions simultaneously."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0025",
+   "text": "make it possible to group exceptions and raise them together,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0026",
+   "text": "(Contributed by Irit Katriel in bpo-45292. PEP written by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0027",
+   "text": "Irit Katriel, Yury Selivanov and Guido van Rossum.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0028",
+   "text": "PEP 678: Exceptions can be enriched with notes¶"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0029",
+   "text": "It can be used to enrich exceptions with context information"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0030",
+   "text": "that is not available at the time when the exception is raised."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0031",
+   "text": "The added notes appear in the default traceback."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0032",
+   "text": "The copy of the Python install manager included with Python 3.11 has been significantly"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0033",
+   "text": "updated. It now supports company/tag syntax as defined in PEP 514 using the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0034",
+   "text": "When using -V: selectors, either company or tag can be omitted, but all"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0035",
+   "text": "installs will be searched. For example, -V:OtherPython/ will select the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0036",
+   "text": "“best” tag registered for OtherPython, while -V:3.11 or -V:/3.11"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0037",
+   "text": "will select the “best” distribution with tag 3.11."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0038",
+   "text": "all existing behaviour should be preserved from past versions,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0039",
+   "text": "and only releases from PythonCore will be selected."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0040",
+   "text": "However, the -64 suffix now implies “not 32-bit” (not necessarily x86-64),"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0041",
+   "text": "32-bit runtimes are detected by checking the runtime’s tag for a -32 suffix."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0042",
+   "text": "All releases of Python since 3.5 have included this in their 32-bit builds."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0043",
+   "text": "This section covers major changes affecting PEP 484 type hints and"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0044",
+   "text": "of generics parameterised with a single type. PEP 646 adds"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0045",
+   "text": "with an arbitrary number of types. In other words,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0046",
+   "text": "This enables a wide variety of use cases."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0047",
+   "text": "In particular, it allows the type of array-like structures"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0048",
+   "text": "in numerical computing libraries such as NumPy and TensorFlow to be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0049",
+   "text": "parameterised with the array shape. Static type checkers will now"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0050",
+   "text": "be able to catch shape-related bugs in code that uses these libraries."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0051",
+   "text": "(Contributed by Matthew Rahtz in bpo-43224, with contributions by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0052",
+   "text": "Serhiy Storchaka and Jelle Zijlstra. PEP written by Mark Mendoza, Matthew"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0053",
+   "text": "PEP 655: Marking individual TypedDict items as required or not-required¶"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0054",
+   "text": "straightforward way to mark whether individual items in a"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0055",
+   "text": "TypedDict must be present. Previously, this was only possible"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0056",
+   "text": "unless the total parameter is set to False,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0057",
+   "text": "in which case all fields are still not-required by default."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0058",
+   "text": "m1: Movie = {\"title\": \"Black Panther\", \"year\": 2018} # OK"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0059",
+   "text": "m2: Movie = {\"title\": \"Star Wars\"} # OK (year is not required)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0060",
+   "text": "m3: Movie = {\"year\": 2022} # ERROR (missing required field title)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0061",
+   "text": "(Contributed by David Foster and Jelle Zijlstra in bpo-47087. PEP"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0062",
+   "text": "The new Self annotation provides a simple and intuitive"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0063",
+   "text": "way to annotate methods that return an instance of their class. This"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0064",
+   "text": "but is more concise and easier to follow."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0065",
+   "text": "Common use cases include alternative constructors provided as"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0066",
+   "text": "Self can also be used to annotate method parameters"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0067",
+   "text": "or attributes of the same type as their enclosing class."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0068",
+   "text": "(Contributed by James Hilton-Balfe in bpo-46534. PEP written by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0069",
+   "text": "The new LiteralString annotation may be used to indicate"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0070",
+   "text": "that a function parameter can be of any literal string type. This allows"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0071",
+   "text": "a function to accept arbitrary literal string types, as well as strings"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0072",
+   "text": "created from other literal strings. Type checkers can then"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0073",
+   "text": "enforce that sensitive functions, such as those that execute SQL"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0074",
+   "text": "statements or shell commands, are called only with static arguments,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0075",
+   "text": "For example, a SQL query function could be annotated as follows:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0076",
+   "text": "run_query(\"SELECT * FROM \" + table_name) # ok"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0077",
+   "text": "f\"SELECT * FROM students WHERE name = {arbitrary_string}\""
+  },
+  {
+   "passage_id": "python-whatsnew311-P0078",
+   "text": "(Contributed by Jelle Zijlstra in bpo-47088. PEP written by Pradeep"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0079",
+   "text": "decorate a class, metaclass, or a function that is itself a decorator."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0080",
+   "text": "The presence of @dataclass_transform() tells a static type checker that the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0081",
+   "text": "decorated object performs runtime “magic” that transforms a class,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0082",
+   "text": "# The create_model decorator is defined by a library."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0083",
+   "text": "# The create_model decorator can now be used to create new model classes:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0084",
+   "text": "(Contributed by Jelle Zijlstra in gh-91860. PEP written by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0085",
+   "text": "that was originally planned for release in Python 3.10"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0086",
+   "text": "Starred unpacking expressions can now be used in for statements."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0087",
+   "text": "Outer comprehensions implicitly become asynchronous in this case."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0088",
+   "text": "A TypeError is now raised instead of an AttributeError in"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0089",
+   "text": "for objects that do not support the context manager protocol,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0090",
+   "text": "for objects not supporting the asynchronous context manager protocol."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0091",
+   "text": "(Contributed by Serhiy Storchaka in bpo-12022 and bpo-44471.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0092",
+   "text": "and pickleing instances of subclasses of builtin types"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0093",
+   "text": "This change has an unintended side effect: It trips up a small minority"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0094",
+   "text": "of existing Python projects not expecting object.__getstate__() to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0095",
+   "text": "exist. See the later comments on gh-70766 for discussions of what"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0096",
+   "text": "of the script’s directory when running a script,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0097",
+   "text": "or the current directory when using -c and -m."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0098",
+   "text": "with those in a local (and typically user-writable) directory."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0099",
+   "text": "A \"z\" option was added to the Format specification mini-language that"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0100",
+   "text": "coerces negative to positive zero after rounding to the format precision."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0101",
+   "text": "Bytes are no longer accepted on sys.path. Support broke sometime"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0102",
+   "text": "between Python 3.2 and 3.6, with no one noticing until after Python 3.10.0"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0103",
+   "text": "was released. In addition, bringing back support would be problematic due to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0104",
+   "text": "there is a mixture of str and bytes keys."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0105",
+   "text": "and __bytes__() for bytes are implemented to support"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0106",
+   "text": "(Contributed by Mark Dickinson and Donghee Na in bpo-24234.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0107",
+   "text": "siphash13 is added as a new internal hashing algorithm."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0108",
+   "text": "but it is slightly faster for long inputs."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0109",
+   "text": "now use it as the default algorithm for hash()."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0110",
+   "text": "When an active exception is re-raised by a raise statement with no parameters,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0111",
+   "text": "the traceback attached to this exception is now always sys.exc_info()[1].__traceback__."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0112",
+   "text": "This means that changes made to the traceback in the current except clause are"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0113",
+   "text": "now only has the exc_value field; exc_type and exc_traceback"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0114",
+   "text": "have been removed, as they can be derived from exc_value."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0115",
+   "text": "but appends the install and scripts directories instead of prepending them."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0116",
+   "text": "The PyConfig.module_search_paths_set field must now be set to 1 for"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0117",
+   "text": "sys.path. Otherwise, initialization will recalculate the path and replace"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0118",
+   "text": "The output of the --help option now fits in 50 lines/80 columns."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0119",
+   "text": "and -X options is now available using the respective"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0120",
+   "text": "Converting between int and str in bases other than 2"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0121",
+   "text": "(binary), 4, 8 (octal), 16 (hexadecimal), or 32 such as base 10 (decimal)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0122",
+   "text": "now raises a ValueError if the number of digits in string form is"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0123",
+   "text": "above a limit to avoid potential denial of service attacks due to the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0124",
+   "text": "algorithmic complexity. This is a mitigation for CVE 2020-10735."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0125",
+   "text": "This limit can be configured or disabled by environment variable, command"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0126",
+   "text": "line flag, or sys APIs. See the integer string conversion"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0127",
+   "text": "holding a group of tasks that will wait for all of them upon exit."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0128",
+   "text": "For new code this is recommended over using"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0129",
+   "text": "(Contributed by Yury Selivanov and others in gh-90908.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0130",
+   "text": "setting a timeout on asynchronous operations. For new code this is"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0131",
+   "text": "Added the Runner class, which exposes the machinery"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0132",
+   "text": "primitives in the asyncio library, and the related"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0133",
+   "text": "(Contributed by Yves Duprat and Andrew Svetlov in gh-87518.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0134",
+   "text": "so that multiple connection errors can be raised as an ExceptionGroup."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0135",
+   "text": "Added raw datagram socket functions to the event loop:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0136",
+   "text": "Added non parallel-safe chdir() context manager to change"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0137",
+   "text": "the current working directory and then restore it on exit. Simple wrapper"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0138",
+   "text": "around chdir(). (Contributed by Filipe Laíns in bpo-25625)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0139",
+   "text": "Change field default mutability check, allowing only defaults which are"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0140",
+   "text": "hashable instead of any object which is not an instance of"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0141",
+   "text": "dict, list or set. (Contributed by Eric V. Smith in"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0142",
+   "text": "datetime.datetime.fromisoformat() can now be used to parse most ISO 8601"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0143",
+   "text": "formats (barring only those that support fractional hours and minutes)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0144",
+   "text": "with members that can be used as (and must be) strings."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0145",
+   "text": "while returning their literal values (rather than names)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0146",
+   "text": "the same result as Enum.__str__(): for enums inheriting from"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0147",
+   "text": "ReprEnum it will be the member’s value; for all other enums"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0148",
+   "text": "it will be the enum and member name (e.g. Color.RED)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0149",
+   "text": "Added a new boundary class parameter to Flag enums"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0150",
+   "text": "to control how to handle out-of-range flag values."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0151",
+   "text": "to check enum classes against several specific constraints."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0152",
+   "text": "to ensure the decorated object is/is not converted to an enum member."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0153",
+   "text": "to show values as members of their module rather than the enum class."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0154",
+   "text": "len(), iteration and in/not in on its members."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0155",
+   "text": "len(AFlag(3)) == 2 and list(AFlag(3)) == (AFlag.ONE, AFlag.TWO)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0156",
+   "text": "dir() now includes methods, etc., from mixed-in data types."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0157",
+   "text": "to only consider primary values (power of two) canonical"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0158",
+   "text": "while composite values (3, 6, 10, etc.) are considered aliases;"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0159",
+   "text": "inverted flags are coerced to their positive equivalent."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0160",
+   "text": "On FreeBSD, the F_DUP2FD and F_DUP2FD_CLOEXEC flags respectively"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0161",
+   "text": "are supported, the former equals to dup2 usage while the latter set"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0162",
+   "text": "string. (Contributed by Sergey B Kirpichev in bpo-44258.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0163",
+   "text": "and typing.Union as annotations to the dispatch argument.:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0164",
+   "text": "The gzip.compress() function is now faster when used with the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0165",
+   "text": "mtime=0 argument as it delegates the compression entirely to a single"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0166",
+   "text": "zlib.compress() operation. There is one side effect of this change: The"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0167",
+   "text": "gzip file header contains an “OS” byte in its header. That was traditionally"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0168",
+   "text": "always set to a value of 255 representing “unknown” by the gzip"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0169",
+   "text": "module. Now, when using compress() with mtime=0, it may be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0170",
+   "text": "set to a different value by the underlying zlib C library Python was linked"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0171",
+   "text": "(See gh-112346 for details on the side effect.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0172",
+   "text": "The internal _sha3 module with SHA3 and SHAKE algorithms now uses"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0173",
+   "text": "tiny_sha3 instead of the Keccak Code Package to reduce code and binary"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0174",
+   "text": "size. The hashlib module prefers optimized SHA3 and SHAKE"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0175",
+   "text": "implementations from OpenSSL. The change affects only installations without"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0176",
+   "text": "Add hashlib.file_digest(), a helper function for efficient hashing"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0177",
+   "text": "Apply syntax highlighting to .pyi files. (Contributed by Alex"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0178",
+   "text": "Include prompts when saving Shell with inputs and outputs."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0179",
+   "text": "triggering dynamic lookup via the descriptor protocol. (Contributed by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0180",
+   "text": "for checking if the type of an object is a MethodWrapperType."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0181",
+   "text": "Change the frame-related functions in the inspect module to return new"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0182",
+   "text": "(backwards compatible with the previous named tuple-like interfaces)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0183",
+   "text": "that includes the extended PEP 657 position information (end"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0184",
+   "text": "line number, column and end column). The affected functions are:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0185",
+   "text": "Add locale.getencoding() to get the current locale encoding. It is similar to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0186",
+   "text": "to return a mapping from logging level names (e.g. 'CRITICAL')"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0187",
+   "text": "to the values of their corresponding Logging Levels (e.g. 50, by default)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0188",
+   "text": "and when emitting an event, if there is no active socket."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0189",
+   "text": "Add math.exp2(): return 2 raised to the power of x."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0190",
+   "text": "Add math.cbrt(): return the cube root of x."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0191",
+   "text": "The behaviour of two math.pow() corner cases was changed, for"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0192",
+   "text": "consistency with the IEEE 754 specification. The operations"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0193",
+   "text": "inf. Previously they raised ValueError. (Contributed by Mark"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0194",
+   "text": "A new function operator.call has been added, such that"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0195",
+   "text": "directories if pattern ends with a pathname components separator:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0196",
+   "text": "(Contributed by Eisuke Kawasima in bpo-22276 and bpo-33392.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0197",
+   "text": "Atomic grouping ((?>...)) and possessive quantifiers (*+, ++,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0198",
+   "text": "?+, {m,n}+) are now supported in regular expressions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0199",
+   "text": "(Contributed by Jeffrey C. Jacobs and Serhiy Storchaka in bpo-433030.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0200",
+   "text": "create_connection() has an option to raise, in case of"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0201",
+   "text": "failure to connect, an ExceptionGroup containing all errors"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0202",
+   "text": "You can now disable the authorizer by passing None to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0203",
+   "text": "contain any Unicode character. Collation names with invalid characters"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0204",
+   "text": "sqlite3 exceptions now include the SQLite extended error code as"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0205",
+   "text": "(Contributed by Aviv Palivoda, Daniel Shahaf, and Erlend E. Aasland in"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0206",
+   "text": "setting and getting SQLite limits by connection basis."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0207",
+   "text": "sqlite3 now sets sqlite3.threadsafety based on the default"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0208",
+   "text": "threading mode the underlying SQLite library has been compiled with."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0209",
+   "text": "sqlite3 C callbacks now use unraisable exceptions if callback"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0210",
+   "text": "tracebacks are enabled. Users can now register an"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0211",
+   "text": "Instead we leave it to the SQLite library to handle these cases."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0212",
+   "text": "(Contributed by Aviv Palivoda and Erlend E. Aasland in bpo-24905.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0213",
+   "text": "sys.exc_info() now derives the type and traceback fields"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0214",
+   "text": "from the value (the exception instance), so when an exception is"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0215",
+   "text": "modified while it is being handled, the changes are reflected in"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0216",
+   "text": "Add sys.exception() which returns the active exception instance"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0217",
+   "text": "(posix_venv, nt_venv and venv) were added and are used when Python"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0218",
+   "text": "creates new virtual environments or when it is running from a virtual"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0219",
+   "text": "The first two schemes (posix_venv and nt_venv) are OS-specific"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0220",
+   "text": "for non-Windows and Windows, the venv is essentially an alias to one of"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0221",
+   "text": "them according to the OS Python runs on."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0222",
+   "text": "This is useful for downstream distributors who modify"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0223",
+   "text": "Third party code that creates new virtual environments should use the new"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0224",
+   "text": "venv installation scheme to determine the paths, as does venv."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0225",
+   "text": "This lets them work correctly with APIs that expect file-like objects,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0226",
+   "text": "On Unix, if the sem_clockwait() function is available in the C library"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0227",
+   "text": "(glibc 2.30 and newer), the threading.Lock.acquire() method now uses"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0228",
+   "text": "the monotonic clock (time.CLOCK_MONOTONIC) for the timeout, rather"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0229",
+   "text": "than using the system clock (time.CLOCK_REALTIME), to not be affected"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0230",
+   "text": "On Unix, time.sleep() now uses the clock_nanosleep() or"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0231",
+   "text": "nanosleep() function, if available, which has a resolution of 1 nanosecond"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0232",
+   "text": "(10-9 seconds), rather than using select() which has a resolution"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0233",
+   "text": "(Contributed by Benjamin Szőke and Victor Stinner in bpo-21302.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0234",
+   "text": "On Windows 8.1 and newer, time.sleep() now uses a waitable timer based"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0235",
+   "text": "which has a resolution of 100 nanoseconds (10-7 seconds). Previously,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0236",
+   "text": "it had a resolution of 1 millisecond (10-3 seconds)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0237",
+   "text": "(Contributed by Benjamin Szőke, Donghee Na, Eryk Sun and Victor Stinner in bpo-21302 and bpo-45429.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0238",
+   "text": "Added method info_patchlevel() which returns the exact version of"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0239",
+   "text": "the Tcl library as a named tuple similar to sys.version_info."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0240",
+   "text": "to override which frames appear in the traceback, and how they are"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0241",
+   "text": "For major changes, see New Features Related to Type Hints."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0242",
+   "text": "typing.assert_never() is useful for asking a type checker to confirm"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0243",
+   "text": "that a line of code is not reachable. At runtime, it raises an"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0244",
+   "text": "Add typing.reveal_type(). This is useful for asking a type checker"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0245",
+   "text": "what type it has inferred for a given expression. At runtime it prints"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0246",
+   "text": "Add typing.assert_type(). This is useful for asking a type checker"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0247",
+   "text": "to confirm that the type it has inferred for a given expression matches"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0248",
+   "text": "the given type. At runtime it simply returns the received value."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0249",
+   "text": "typing.TypedDict types can now be generic. (Contributed by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0250",
+   "text": "Allow subclassing of typing.Any. This is useful for avoiding"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0251",
+   "text": "type checker errors related to highly dynamic class, such as mocks."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0252",
+   "text": "The @typing.final decorator now sets the __final__ attributed on"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0253",
+   "text": "The typing.get_overloads() function can be used for introspecting"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0254",
+   "text": "the overloads of a function. typing.clear_overloads() can be used"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0255",
+   "text": "to clear all registered overloads of a function."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0256",
+   "text": "is now preserved. (Contributed by Adrian Garcia Badarasco in gh-88970.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0257",
+   "text": "The representation of empty tuple types (Tuple[()]) is simplified."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0258",
+   "text": "Loosen runtime requirements for type annotations by removing the callable"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0259",
+   "text": "check in the private typing._type_check function. (Contributed by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0260",
+   "text": "to parameters with None as a default. (Contributed by Nikita Sobolev"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0261",
+   "text": "@typing.no_type_check no longer modifies external classes and functions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0262",
+   "text": "It also now correctly marks classmethods as not to be type checked. (Contributed"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0263",
+   "text": "The Unicode database has been updated to version 14.0.0."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0264",
+   "text": "When new Python virtual environments are created, the venv"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0265",
+   "text": "When Python runs in a virtual environment, the same installation scheme"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0266",
+   "text": "That means that downstream distributors can change the default sysconfig install"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0267",
+   "text": "Third party code that also creates new virtual environments should do the same."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0268",
+   "text": "providing a more concise way to locally ignore warnings or convert them to errors."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0269",
+   "text": "Added support for specifying member name encoding for reading metadata"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0270",
+   "text": "(Contributed by Stephen J. Turnbull and Serhiy Storchaka in bpo-28080.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0271",
+   "text": "This section covers specific optimizations independent of the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0272",
+   "text": "Faster CPython project, which is covered in its own section."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0273",
+   "text": "containing only the format codes %s, %r and %a and makes it as"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0274",
+   "text": "Integer division (//) is better tuned for optimization by compilers."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0275",
+   "text": "It is now around 20% faster on x86-64 when dividing an int"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0276",
+   "text": "(Contributed by Gregory P. Smith and Tim Peters in gh-90564.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0277",
+   "text": "sum() is now nearly 30% faster for integers smaller than 2**30."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0278",
+   "text": "Resizing lists is streamlined for the common case,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0279",
+   "text": "and simple list comprehensions by up to 20-30%"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0280",
+   "text": "Dictionaries don’t store hash values when all keys are Unicode objects,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0281",
+   "text": "is reduced from 352 bytes to 272 bytes (23% smaller) on 64-bit platforms."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0282",
+   "text": "Using asyncio.DatagramProtocol is now orders of magnitude faster"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0283",
+   "text": "with speeds over 100 times higher for a ≈60 MiB file."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0284",
+   "text": "≈10 times faster for large arguments (with a larger speedup for larger k)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0285",
+   "text": "iterators in one pass rather than converting them to a list first."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0286",
+   "text": "This is twice as fast and can save substantial memory."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0287",
+   "text": "Depending on your workload, the overall speedup could be 10-60%."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0288",
+   "text": "This project focuses on two major areas in Python:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0289",
+   "text": "Optimizations not covered by this project are listed separately under"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0290",
+   "text": "Previously in 3.10, Python module execution looked like this:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0291",
+   "text": "Read __pycache__ -> Unmarshal -> Heap allocated code object -> Evaluate"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0292",
+   "text": "In Python 3.11, the core modules essential for Python startup are “frozen”."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0293",
+   "text": "This means that their Code Objects (and bytecode)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0294",
+   "text": "This reduces the steps in module execution process to:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0295",
+   "text": "Interpreter startup is now 10-15% faster in Python 3.11. This has a big"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0296",
+   "text": "(Contributed by Eric Snow, Guido van Rossum and Kumar Aditya in many issues.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0297",
+   "text": "are created whenever Python calls a Python function."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0298",
+   "text": "Avoided memory allocation by generously re-using frame space on the C stack."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0299",
+   "text": "Streamlined the internal frame struct to contain only essential information."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0300",
+   "text": "Frames previously held extra debugging and memory management information."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0301",
+   "text": "are now created only when requested by debuggers"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0302",
+   "text": "or by Python introspection functions such as sys._getframe() and"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0303",
+   "text": "inspect.currentframe(). For most user code, no frame objects are"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0304",
+   "text": "created at all. As a result, nearly all Python functions calls have sped"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0305",
+   "text": "up significantly. We measured a 3-7% speedup in pyperformance."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0306",
+   "text": "During a Python function call, Python will call an evaluating C function to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0307",
+   "text": "interpret that function’s code. This effectively limits pure Python recursion to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0308",
+   "text": "In 3.11, when CPython detects Python code calling another Python function,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0309",
+   "text": "it sets up a new frame, and “jumps” to the new code inside the new frame. This"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0310",
+   "text": "Most Python function calls now consume no C stack space, speeding them up."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0311",
+   "text": "factorial, we observed a 1.7x speedup. This also means recursive functions"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0312",
+   "text": "(if the user increases the recursion limit with sys.setrecursionlimit())."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0313",
+   "text": "(Contributed by Pablo Galindo and Mark Shannon in bpo-45256.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0314",
+   "text": "PEP 659 is one of the key parts of the Faster CPython project. The general"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0315",
+   "text": "idea is that while Python is a dynamic language, most code has regions where"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0316",
+   "text": "objects and types rarely change. This concept is known as type stability."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0317",
+   "text": "At runtime, Python will try to look for common patterns and type stability"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0318",
+   "text": "in the executing code. Python will then replace the current operation with a"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0319",
+   "text": "more specialized one. This specialized operation uses fast paths available only"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0320",
+   "text": "to those use cases/types, which generally outperform their generic"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0321",
+   "text": "counterparts. This also brings in another concept called inline caching, where"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0322",
+   "text": "Python caches the results of expensive operations directly in the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0323",
+   "text": "The specializer will also combine certain common instruction pairs into one"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0324",
+   "text": "when it sees code that is “hot” (executed multiple times). This prevents Python"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0325",
+   "text": "from wasting time on run-once code. Python can also de-specialize when code is"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0326",
+   "text": "too dynamic or when the use changes. Specialization is attempted periodically,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0327",
+   "text": "(PEP written by Mark Shannon, with ideas inspired by Stefan Brunthaler."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0328",
+   "text": "See PEP 659 for more information. Implementation by Mark Shannon and Brandt"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0329",
+   "text": "Bucher, with additional help from Irit Katriel and Dennis Sweeney.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0330",
+   "text": "Binary add, multiply and subtract for common types"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0331",
+   "text": "take custom fast paths for their underlying types."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0332",
+   "text": "is also inlined similar to Inlined Python function calls."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0333",
+   "text": "Calls to common builtin (C) functions and types such"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0334",
+   "text": "underlying C version. This avoids going through the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0335",
+   "text": "In most cases, attribute loading will require zero"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0336",
+   "text": "The actual address of the method is cached. Method"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0337",
+   "text": "loading now has no namespace lookups – even for"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0338",
+   "text": "A similar optimization already existed since Python 3.8."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0339",
+   "text": "3.11 specializes for more forms and reduces some overhead."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0340",
+   "text": "A similar optimization already existed since Python 3.10."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0341",
+   "text": "3.11 specializes for more forms. Furthermore, all attribute loads should"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0342",
+   "text": "Objects now require less memory due to lazily created object namespaces."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0343",
+   "text": "Their namespace dictionaries now also share keys more freely."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0344",
+   "text": "of try statements when no exception is raised."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0345",
+   "text": "A more concise representation of exceptions in the interpreter reduced the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0346",
+   "text": "time required for catching an exception by about 10%."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0347",
+   "text": "re’s regular expression matching engine has been partially refactored,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0348",
+   "text": "and now uses computed gotos (or “threaded code”) on supported platforms. As a"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0349",
+   "text": "result, Python 3.11 executes the pyperformance regular expression benchmarks up to 10%"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0350",
+   "text": "How should I write my code to utilize these speedups?¶"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0351",
+   "text": "Write Pythonic code that follows common best practices;"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0352",
+   "text": "The Faster CPython project optimizes for common code patterns we observe."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0353",
+   "text": "Maybe not; we don’t expect memory use to exceed 20% higher than 3.10."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0354",
+   "text": "This is offset by memory optimizations for frame objects and object"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0355",
+   "text": "I don’t see any speedups in my workload. Why?¶"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0356",
+   "text": "Certain code won’t have noticeable benefits. If your code spends most of"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0357",
+   "text": "its time on I/O operations, or already does most of its"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0358",
+   "text": "computation in a C extension library like NumPy, there won’t be significant"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0359",
+   "text": "speedups. This project currently benefits pure-Python workloads the most."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0360",
+   "text": "Furthermore, the pyperformance figures are a geometric mean. Even within the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0361",
+   "text": "pyperformance benchmarks, certain benchmarks have slowed down slightly, while"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0362",
+   "text": "Faster CPython explores optimizations for CPython. The main team is"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0363",
+   "text": "funded by Microsoft to work on this full-time. Pablo Galindo Salgado is also"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0364",
+   "text": "funded by Bloomberg LP to work on the project part-time. Finally, many"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0365",
+   "text": "which take the form of the newly-added CACHE instructions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0366",
+   "text": "Many opcodes expect to be followed by an exact number of caches,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0367",
+   "text": "and instruct the interpreter to skip over them at runtime."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0368",
+   "text": "so great care should be taken when reading or modifying"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0369",
+   "text": "which avoids needing special caller-side code for closures."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0370",
+   "text": "for use in certain loops where handling interrupts is undesirable."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0371",
+   "text": "to handle the new exception groups and except*"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0372",
+   "text": "All jump opcodes are now relative, including the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0373",
+   "text": "The argument is now an offset from the current instruction"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0374",
+   "text": "to no longer push an additional boolean value to indicate success/failure."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0375",
+   "text": "in place of the tuple of extracted values."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0376",
+   "text": "Changed opcodes that work with exceptions to reflect them"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0377",
+   "text": "now being represented as one item on the stack instead of three"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0378",
+   "text": "This section lists Python APIs that have been deprecated in Python 3.11."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0379",
+   "text": "is now deprecated. It can no longer be used to wrap other descriptors"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0380",
+   "text": "such as property. The core design of this feature was flawed"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0381",
+   "text": "and caused a number of downstream problems. To “pass-through” a"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0382",
+   "text": "Octal escapes in string and bytes literals with values larger than 0o377"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0383",
+   "text": "In a future Python version, they will raise a SyntaxWarning and"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0384",
+   "text": "The delegation of int() to __trunc__() is now deprecated."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0385",
+   "text": "Calling int(a) when type(a) implements __trunc__() but not"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0386",
+   "text": "PEP 594 led to the deprecations of the following modules"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0387",
+   "text": "(Contributed by Brett Cannon in bpo-47061 and Victor Stinner in"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0388",
+   "text": "The asynchat, asyncore and smtpd modules have been"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0389",
+   "text": "deprecated since at least Python 3.6. Their documentation and deprecation"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0390",
+   "text": "warnings have now been updated to note they will be removed in Python 3.12."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0391",
+   "text": "are now deprecated and may not be able to parse Python 3.10 or newer."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0392",
+   "text": "See PEP 617, introducing the new PEG parser, for details."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0393",
+   "text": "The following have been deprecated in configparser since Python 3.2."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0394",
+   "text": "Their deprecation warnings have now been updated to note they will be removed"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0395",
+   "text": "since Python 3.2, and is not listed in the configparser documentation."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0396",
+   "text": "It now emits a DeprecationWarning and will be removed"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0397",
+   "text": "The older set of importlib.resources functions were deprecated"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0398",
+   "text": "in favor of the replacements added in Python 3.9"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0399",
+   "text": "and will be removed in a future Python version,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0400",
+   "text": "due to not supporting resources located within package subdirectories:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0401",
+   "text": "The locale.getdefaultlocale() function is deprecated and will be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0402",
+   "text": "The locale.resetlocale() function is deprecated and will be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0403",
+   "text": "removed in Python 3.13. Use locale.setlocale(locale.LC_ALL, \"\") instead."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0404",
+   "text": "Stricter rules will now be applied for numerical group references"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0405",
+   "text": "Only sequences of ASCII digits will now be accepted as a numerical reference,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0406",
+   "text": "and the group name in bytes patterns and replacement strings"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0407",
+   "text": "can only contain ASCII letters, digits and underscores."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0408",
+   "text": "For now, a deprecation warning is raised for syntax violating these rules."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0409",
+   "text": "are deprecated, as they were undocumented and lacked an obvious purpose."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0410",
+   "text": "(Contributed by Serhiy Storchaka and Miro Hrončok in gh-92728.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0411",
+   "text": "it now emits a deprecation warning and will be removed in Python 3.13. Use"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0412",
+   "text": "as deprecated, and its docstring is now corrected)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0413",
+   "text": "typing.Text, which exists solely to provide compatibility support"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0414",
+   "text": "between Python 2 and Python 3 code, is now deprecated. Its removal is"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0415",
+   "text": "currently unplanned, but users are encouraged to use str instead"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0416",
+   "text": "The keyword argument syntax for constructing typing.TypedDict types"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0417",
+   "text": "is now deprecated. Support will be removed in Python 3.13. (Contributed by"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0418",
+   "text": "webbrowser.MacOSX is deprecated and will be removed in Python 3.13."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0419",
+   "text": "It is untested, undocumented, and not used by webbrowser itself."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0420",
+   "text": "The behavior of returning a value from a TestCase and"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0421",
+   "text": "The following Python APIs have been deprecated in earlier Python releases,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0422",
+   "text": "This section lists Python APIs that have been removed in Python 3.11."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0423",
+   "text": "enabling legacy generator-based coroutines to be compatible with"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0424",
+   "text": "The function has been deprecated since Python 3.8 and the removal was"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0425",
+   "text": "initially scheduled for Python 3.10. Use async def instead."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0426",
+   "text": "Due to significant security concerns, the reuse_address parameter of"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0427",
+   "text": "now entirely removed. This is because of the behavior of the socket option"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0428",
+   "text": "Removed the binhex module, deprecated in Python 3.9."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0429",
+   "text": "Removed the distutils bdist_msi command deprecated in Python 3.9."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0430",
+   "text": "and the codeset parameter of translation() and install(),"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0431",
+   "text": "since they are only used for the l*gettext() functions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0432",
+   "text": "(Contributed by Donghee Na and Serhiy Storchaka in bpo-44235.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0433",
+   "text": "because it was not used and added by mistake in previous versions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0434",
+   "text": "Removed the MailmanProxy class in the smtpd module,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0435",
+   "text": "as it is unusable without the external mailman package."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0436",
+   "text": "It was introduced in Python 3.4 but has been broken since Python 3.7."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0437",
+   "text": "Its docstring said: “You probably don’t want to use this function."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0438",
+   "text": "It exists mainly to be used in Python’s test suite.”"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0439",
+   "text": "— The Pythonically Natural Color and Hue Editor — has been moved out"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0440",
+   "text": "of Tools/scripts and is being developed independently from the Python source tree."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0441",
+   "text": "This section lists previously described changes and other bugfixes"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0442",
+   "text": "in the Python API that may require changes to your Python code."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0443",
+   "text": "in the file mode. In Python 3, “universal newline” mode is used by default"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0444",
+   "text": "whenever a file is opened in text mode,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0445",
+   "text": "and the 'U' flag has been deprecated since Python 3.3."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0446",
+   "text": "to these functions controls how universal newlines work."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0447",
+   "text": "ast.AST node positions are now validated when provided to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0448",
+   "text": "compile() and other related functions. If invalid positions are detected,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0449",
+   "text": "a ValueError will be raised. (Contributed by Pablo Galindo in gh-93351)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0450",
+   "text": "The pdb module now reads the .pdbrc configuration file with"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0451",
+   "text": "(Contributed by Srinivas Reddy Thatiparthy (శ్రీనివాస్ రెడ్డి తాటిపర్తి) in bpo-41137.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0452",
+   "text": "The population parameter of random.sample() must be a sequence,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0453",
+   "text": "is no longer supported. Also, if the sample size"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0454",
+   "text": "is larger than the population size, a ValueError is raised."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0455",
+   "text": "The random optional parameter of random.shuffle() was removed."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0456",
+   "text": "It was previously an arbitrary random function to use for the shuffle;"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0457",
+   "text": "now, random.random() (its previous default) will always be used."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0458",
+   "text": "In re Regular expression syntax, global inline flags (e.g. (?i))"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0459",
+   "text": "can now only be used at the start of regular expressions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0460",
+   "text": "Using them elsewhere has been deprecated since Python 3.6."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0461",
+   "text": "In the re module, several long-standing bugs where fixed that,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0462",
+   "text": "in rare cases, could cause capture groups to get the wrong result."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0463",
+   "text": "Therefore, this could change the captured output in these cases."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0464",
+   "text": "CPython now has PEP 11 Tier 3 support for"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0465",
+   "text": "The effort is inspired by previous work like Pyodide."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0466",
+   "text": "These platforms provide a limited subset of POSIX APIs; Python standard"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0467",
+   "text": "libraries features and modules related to networking, processes, threading,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0468",
+   "text": "signals, mmap, and users/groups are not available or don’t work."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0469",
+   "text": "(Emscripten contributed by Christian Heimes and Ethan Smith in gh-84461"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0470",
+   "text": "and WASI contributed by Christian Heimes in gh-90473;"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0471",
+   "text": "Since CPython now requires IEEE 754 floats, NaN values are always available."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0472",
+   "text": "Build dependencies, compiler flags, and linker flags for most stdlib"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0473",
+   "text": "extension modules are now detected by configure. libffi, libnsl,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0474",
+   "text": "libsqlite3, zlib, bzip2, liblzma, libcrypt, Tcl/Tk, and uuid flags"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0475",
+   "text": "to detect development settings for Tcl/Tk headers and libraries."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0476",
+   "text": "(Contributed by Christian Heimes and Erlend Egeberg Aasland in"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0477",
+   "text": "(Contributed by Donghee Na and Brett Holman in bpo-44340.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0478",
+   "text": "Freelists for object structs can now be disabled. A new configure"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0479",
+   "text": "option --without-freelists can be used to disable all freelists"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0480",
+   "text": "Modules/Setup and Modules/makesetup have been improved and tied up."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0481",
+   "text": "Extension modules can now be built through makesetup. All except some"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0482",
+   "text": "test modules can be linked statically into a main binary or library."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0483",
+   "text": "(Contributed by Brett Cannon and Christian Heimes in bpo-45548,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0484",
+   "text": "TCLTK_LIBS to manually specify the location of Tcl/Tk headers"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0485",
+   "text": "On RHEL 7 and CentOS 7 the development packages do not provide tcl.pc"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0486",
+   "text": "The directory Misc/rhel7 contains .pc files and instructions"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0487",
+   "text": "on how to build Python with RHEL 7’s and CentOS 7’s Tcl/Tk and OpenSSL."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0488",
+   "text": "CPython will now use 30-bit digits by default for the Python int"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0489",
+   "text": "implementation. Previously, the default was to use 30-bit digits on platforms"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0490",
+   "text": "with SIZEOF_VOID_P >= 8, and 15-bit digits otherwise. It’s still possible"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0491",
+   "text": "to explicitly request use of 15-bit digits via either the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0492",
+   "text": "or (for Windows) the PYLONG_BITS_IN_DIGIT variable in PC/pyconfig.h,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0493",
+   "text": "but this option may be removed at some point in the future."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0494",
+   "text": "Add a new PyType_GetName() function to get type’s short name."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0495",
+   "text": "Add a new PyType_GetQualName() function to get type’s qualified name."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0496",
+   "text": "PyThreadState_LeaveTracing() functions to the limited C API to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0497",
+   "text": "Added the Py_Version constant which bears the same value as"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0498",
+   "text": "Py_buffer and APIs are now part of the limited API and the stable"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0499",
+   "text": "Added the PyType_GetModuleByDef() function, used to get the module"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0500",
+   "text": "in which a method was defined, in cases where this information is not"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0501",
+   "text": "Add new functions to pack and unpack C double (serialize and deserialize):"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0502",
+   "text": "Add new functions to get frame object attributes:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0503",
+   "text": "Added two new functions to get and set the active exception instance:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0504",
+   "text": "Some macros have been converted to static inline functions to avoid"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0505",
+   "text": "The change should be mostly transparent to users,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0506",
+   "text": "as the replacement functions will cast their arguments to the expected types"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0507",
+   "text": "to avoid compiler warnings due to static type checks."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0508",
+   "text": "However, when the limited C API is set to >=3.11,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0509",
+   "text": "and callers will need to cast arguments to their expected types."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0510",
+   "text": "(Contributed by Victor Stinner and Erlend E. Aasland in gh-89653.)"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0511",
+   "text": "PyErr_SetExcInfo() no longer uses the type and traceback"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0512",
+   "text": "arguments, the interpreter now derives those values from the exception"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0513",
+   "text": "instance (the value argument). The function still steals references"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0514",
+   "text": "fields of the result from the exception instance (the value field)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0515",
+   "text": "_frozen has a new is_package field to indicate whether"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0516",
+   "text": "or not the frozen module is a package. Previously, a negative value"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0517",
+   "text": "in the size field was the indicator. Now only non-negative values"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0518",
+   "text": "See PEP 523 for more details of how to use this function pointer type."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0519",
+   "text": "Using these functions should be avoided, if at all possible."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0520",
+   "text": "To get a custom code object: create a code object using the compiler,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0521",
+   "text": "then get a modified version with the replace method."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0522",
+   "text": "(Contributed by Brandt Bucher in bpo-46841 and Ken Jin in gh-92154"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0523",
+   "text": "are now deprecated. They should be replaced by the new macros"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0524",
+   "text": "A tp_dealloc function that has the old macros, such as:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0525",
+   "text": "should migrate to the new macros as follows:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0526",
+   "text": "Note that Py_TRASHCAN_BEGIN has a second argument which"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0527",
+   "text": "should be the deallocation function it is in."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0528",
+   "text": "To support older Python versions in the same codebase, you"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0529",
+   "text": "can define the following macros and use them throughout"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0530",
+   "text": "the code (credit: these were copied from the mypy codebase):"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0531",
+   "text": "The PyType_Ready() function now raises an error if a type is defined"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0532",
+   "text": "with the Py_TPFLAGS_HAVE_GC flag set but has no traverse function"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0533",
+   "text": "Heap types with the Py_TPFLAGS_IMMUTABLETYPE flag can now inherit"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0534",
+   "text": "the PEP 590 vectorcall protocol. Previously, this was only possible for"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0535",
+   "text": "Since Py_TYPE() is changed to a inline static function,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0536",
+   "text": "(available since Python 3.9). For backward compatibility, this macro can be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0537",
+   "text": "Since Py_SIZE() is changed to a inline static function,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0538",
+   "text": "(available since Python 3.9). For backward compatibility, this macro can be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0539",
+   "text": "<Python.h> no longer includes the header files <stdlib.h>,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0540",
+   "text": "macro is set to 0x030b0000 (Python 3.11) or higher. C extensions should"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0541",
+   "text": "explicitly include the header files after #include <Python.h>."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0542",
+   "text": "The non-limited API files cellobject.h, classobject.h, code.h, context.h,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0543",
+   "text": "funcobject.h, genobject.h and longintrepr.h have been moved to"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0544",
+   "text": "the Include/cpython directory. Moreover, the eval.h header file was"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0545",
+   "text": "removed. These files must not be included directly, as they are already"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0546",
+   "text": "included in Python.h: Include Files. If they have"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0547",
+   "text": "The PyUnicode_CHECK_INTERNED() macro has been excluded from the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0548",
+   "text": "limited C API. It was never usable there, because it used internal structures"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0549",
+   "text": "which are not available in the limited C API."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0550",
+   "text": "The following frame functions and type are now directly available with"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0551",
+   "text": "#include <Python.h>, it’s no longer needed to add"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0552",
+   "text": "The PyFrameObject structure members have been removed from the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0553",
+   "text": "While the documentation notes that the PyFrameObject fields are"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0554",
+   "text": "subject to change at any time, they have been stable for a long time and were"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0555",
+   "text": "In Python 3.11, the frame struct was reorganized to allow performance"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0556",
+   "text": "optimizations. Some fields were removed entirely, as they were details of the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0557",
+   "text": "The Python frame object is now created lazily. A side effect is that the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0558",
+   "text": "computed lazily. The PyFrame_GetBack() function must be called"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0559",
+   "text": "Debuggers that accessed the f_locals directly must call"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0560",
+   "text": "PyFrame_GetLocals() instead. They no longer need to call"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0561",
+   "text": "in fact they should not call those functions. The necessary updating of the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0562",
+   "text": "frame is now managed by the virtual machine."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0563",
+   "text": "Code defining PyFrame_GetCode() on Python 3.8 and older:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0564",
+   "text": "Code defining PyFrame_GetBack() on Python 3.8 and older:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0565",
+   "text": "Or use the pythoncapi_compat project to get these two"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0566",
+   "text": "Warning: the function returns a strong reference, need to call"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0567",
+   "text": "Code defining PyThreadState_GetFrame() on Python 3.8 and older:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0568",
+   "text": "int use_tracing = (tstate->c_tracefunc != NULL || tstate->c_profilefunc != NULL);"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0569",
+   "text": "Or use the pythoncapi-compat project to get these functions"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0570",
+   "text": "Distributors are encouraged to build Python with the optimized Blake2"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0571",
+   "text": "The PyConfig.module_search_paths_set field must now be set to 1 for"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0572",
+   "text": "sys.path. Otherwise, initialization will recalculate the path and replace"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0573",
+   "text": "PyConfig_Read() no longer calculates the initial search path, and will not"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0574",
+   "text": "fill any values into PyConfig.module_search_paths. To calculate default"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0575",
+   "text": "paths and then modify them, finish initialization and use PySys_GetObject()"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0576",
+   "text": "to retrieve sys.path as a Python list object and modify it directly."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0577",
+   "text": "Deprecate the following functions to configure the Python initialization:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0578",
+   "text": "Use the new PyConfig API of the Python Initialization Configuration instead (PEP 587)."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0579",
+   "text": "Deprecate the ob_shash member of the PyBytesObject. Use PyObject_Hash() instead."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0580",
+   "text": "The following C APIs have been deprecated in earlier Python releases,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0581",
+   "text": "Remove the following math macros using the errno variable:"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0582",
+   "text": "Remove the pystrhex.h header file. It only contains private functions."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0583",
+   "text": "C extensions should only include the main <Python.h> header file."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0584",
+   "text": "Remove the Py_FORCE_DOUBLE() macro. It was used by the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0585",
+   "text": "The following items are no longer available when Py_LIMITED_API"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0586",
+   "text": "These are not part of the limited API."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0587",
+   "text": "Exclude PyWeakref_GET_OBJECT() from the limited C API. It never"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0588",
+   "text": "worked since the PyWeakReference structure is opaque in the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0589",
+   "text": "Remove the PyHeapType_GET_MEMBERS() macro. It was exposed in the"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0590",
+   "text": "public C API by mistake, it must only be used by Python internally."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0591",
+   "text": "Remove the HAVE_PY_SET_53BIT_PRECISION macro (moved to the internal C"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0592",
+   "text": "as they have been deprecated since Python 3.3,"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0593",
+   "text": "and are inefficient relative to the recommended alternatives."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0594",
+   "text": "have a new a filter argument that allows limiting tar features than may be"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0595",
+   "text": "surprising or dangerous, such as creating files outside the destination"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0596",
+   "text": "In Python 3.12, use without the filter argument will show a"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0597",
+   "text": "In Python 3.14, the default will switch to 'data'."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0598",
+   "text": "Windows builds and macOS installers from python.org now use OpenSSL 3.0."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0599",
+   "text": "PEP 678: Exceptions can be enriched with notes"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0600",
+   "text": "PEP 655: Marking individual TypedDict items as required or not-required"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0601",
+   "text": "How should I write my code to utilize these speedups?"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0602",
+   "text": "I don’t see any speedups in my workload. Why?"
+  },
+  {
+   "passage_id": "python-whatsnew311-P0603",
+   "text": "This page is licensed under the Python Software Foundation License Version 2."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0604",
+   "text": "Examples, recipes, and other code in the documentation are additionally licensed under the Zero Clause BSD License."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0605",
+   "text": "The Python Software Foundation is a non-profit corporation."
+  },
+  {
+   "passage_id": "python-whatsnew311-P0606",
+   "text": "Last updated on Dec 03, 2026 (17:47 UTC)."
+  }
+ ]
+}

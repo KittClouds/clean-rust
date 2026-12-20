@@ -1,0 +1,71 @@
+{
+ "steps": [
+  {
+   "cmd": "cargo build --release --offline -j 3",
+   "exit": 0,
+   "tail": "warning: unused import: `num_integer::Roots`\n --> src\\exact.rs:4:5\n  |\n4 | use num_integer::Roots;\n  |     ^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `Roots`\n --> src\\frames.rs:8:28\n  |\n8 | use num_integer::{Integer, Roots};\n  |                            ^^^^^\n\nwarning: `thist_gf06` (lib) generated 2 warnings\n    Finished `release` profile [optimized] target(s) in 0.11s\n"
+  },
+  {
+   "cmd": "cargo build --release --offline -j 3",
+   "exit": 0,
+   "tail": "    Finished `release` profile [optimized] target(s) in 0.19s\n"
+  },
+  {
+   "cmd": "cargo test --release --offline -j 3",
+   "exit": 0,
+   "tail": "the_exact_enclosure ... ok\ntest every_sound_engine_equals_recomputation_under_fresh_edits ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nwarning: unused import: `num_integer::Roots`\n --> src\\exact.rs:4:5\n  |\n4 | use num_integer::Roots;\n  |     ^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `Roots`\n --> src\\frames.rs:8:28\n  |\n8 | use num_integer::{Integer, Roots};\n  |                            ^^^^^\n\nwarning: `thist_gf06` (lib) generated 2 warnings\nwarning: `thist_gf06` (lib test) generated 2 warnings (2 duplicates)\n    Finished `release` profile [optimized] target(s) in 0.09s\n     Running unittests src\\lib.rs (target\\release\\deps\\thist_gf06-1534ac9e3cf926bc.exe)\n     Running unittests src\\bin\\e_forest.rs (target\\release\\deps\\e_forest-21ebbd9eacc7c86b.exe)\n     Running unittests src\\bin\\e_life.rs (target\\release\\deps\\e_life-66a8cdd3bb9ba992.exe)\n     Running unittests src\\bin\\e_numeric.rs (target\\release\\deps\\e_numeric-7edb0db64d9294a7.exe)\n     Running unittests src\\bin\\e_real.rs (target\\release\\deps\\e_real-7cc4feefe493110e.exe)\n     Running unittests src\\bin\\e_validity.rs (target\\release\\deps\\e_validity-f674055fb569bb94.exe)\n     Running tests\\controls.rs (target\\release\\deps\\controls-4ed5c4efac23e232.exe)\n   Doc-tests thist_gf06\n"
+  },
+  {
+   "cmd": "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\native\\target\\release\\e_numeric.exe C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05a.json C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\ref-numeric.json",
+   "exit": 0,
+   "tail": "ok\n"
+  },
+  {
+   "cmd": "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\native\\target\\release\\e_forest.exe C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05b.json C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\ref-forest.json",
+   "exit": 0,
+   "tail": "ok\n"
+  },
+  {
+   "cmd": "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\native\\target\\release\\e_validity.exe C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05c.json C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\ref-validity.json",
+   "exit": 0,
+   "tail": "ok\n"
+  },
+  {
+   "cmd": "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\native\\target\\release\\e_life.exe C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05d.json C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\durable",
+   "exit": 0,
+   "tail": "ok\nlifecycle n=10000 wells=32\nlifecycle n=10000 wells=32\nlifecycle n=10000 wells=32\nlifecycle n=10000 wells=1000\nlifecycle n=10000 wells=1000\nlifecycle n=10000 wells=1000\nlifecycle n=100000 wells=32\nlifecycle n=100000 wells=32\nlifecycle n=100000 wells=32\nlifecycle n=100000 wells=1000\nlifecycle n=100000 wells=1000\nlifecycle n=100000 wells=1000\nlifecycle n=100000 wells=32\nlifecycle n=100000 wells=32\nlifecycle n=100000 wells=32\n"
+  },
+  {
+   "cmd": "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\native\\target\\release\\e_real.exe D:/thist-tr01-gf-02-data/r01/h0scale-tree.json D:/thist-tr01-gf-02-data/r00/h0scale-hybrid-docs.f32 C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05e-real.json",
+   "exit": 0,
+   "tail": "ok\n"
+  },
+  {
+   "cmd": "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\native-tq4\\target\\release\\thist_gf06_tq4.exe D:/thist-living-atlas-gf-01-v01-data D:/thist-living-atlas-gf-01-v01-data/queries.query-role.f32 D:/thist-living-atlas-gf-01-v01-data/queries.json C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05e-tq4.json",
+   "exit": 0,
+   "tail": "ions\": 0,\n    \"queries\": 200,\n    \"raw_f32_bytes_per_row\": 3072,\n    \"residual_norm\": {\n      \"max\": 0.1351186307040932,\n      \"median\": 0.09644955141667899\n    },\n    \"residual_sidecar_bytes_per_row\": 4,\n    \"residual_sidecar_seconds\": 0.2231807,\n    \"rows\": 15932,\n    \"scale_bytes_per_row\": 4\n  },\n  {\n    \"artifact_bytes\": 3251456,\n    \"bits\": 2,\n    \"bound_checks\": 3186400,\n    \"code_bytes_per_row\": 192,\n    \"codec_scan_top64_ms_median\": 0.3766,\n    \"codec_top64_recall_of_exact_top10\": 0.9990000000000001,\n    \"empirical_band_not_a_certificate\": {\n      \"median_survivor_fraction\": 0.01506402209389907,\n      \"of\": 1000,\n      \"true_top10_excluded\": 0\n    },\n    \"encode_seconds\": 0.0364153,\n    \"exact_f32_scan_top10_ms_median\": 1.7738999999999998,\n    \"max_abs_residual_dot_x\": 2.0573667765579615e-7,\n    \"median_orthogonal_bound_width\": 0.6796516679159167,\n    \"median_rank10_margin\": 0.0019542088208044928,\n    \"median_top10_survivor_fraction\": {\n      \"orthogonal_bound\": 1.0,\n      \"plain_bound\": 1.0\n    },\n    \"observed_abs_score_error\": {\n      \"p50\": 0.008779872411329478,\n      \"p999\": 0.04318631364702699\n    },\n    \"orthogonal_bound_violations\": 0,\n    \"plain_cauchy_bound_violations\": 0,\n    \"queries\": 200,\n    \"raw_f32_bytes_per_row\": 3072,\n    \"residual_norm\": {\n      \"max\": 0.4179779291141395,\n      \"median\": 0.3635585230553986\n    },\n    \"residual_sidecar_bytes_per_row\": 4,\n    \"residual_sidecar_seconds\": 0.346106,\n    \"rows\": 15932,\n    \"scale_bytes_per_row\": 4\n  }\n]\n"
+  },
+  {
+   "cmd": "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -I -B C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\scripts\\e_quality.py D:/thist-living-atlas-gf-01-v01-data C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\r05e-quality.json",
+   "exit": 0,
+   "tail": "_bootstrap_95\": [\n      0.0,\n      0.0\n     ]\n    }\n   }\n  },\n  \"library\": {\n   \"rows\": 512,\n   \"resources\": 512,\n   \"queries_dev\": 61,\n   \"queries_selection\": 23,\n   \"queries_without_indexed_target\": 0,\n   \"target_rows_agree_with_identity\": true,\n   \"arms\": {\n    \"cosine\": {\n     \"weight_chosen_on_dev\": 0.0,\n     \"dev_mrr10\": 0.9357923497267758,\n     \"selection_mrr10\": 0.9029503105590062,\n     \"selection_success_at_1\": 0.8695652173913043,\n     \"selection_mrr10_minus_cosine\": 0.0,\n     \"paired_bootstrap_95\": [\n      0.0,\n      0.0\n     ]\n    },\n    \"resource_context_product\": {\n     \"weight_chosen_on_dev\": 0.03,\n     \"dev_mrr10\": 0.9357923497267758,\n     \"selection_mrr10\": 0.9029503105590062,\n     \"selection_success_at_1\": 0.8695652173913043,\n     \"selection_mrr10_minus_cosine\": 0.0,\n     \"paired_bootstrap_95\": [\n      0.0,\n      0.0\n     ]\n    },\n    \"recruited_anchor_tree_product\": {\n     \"weight_chosen_on_dev\": 1.0,\n     \"dev_mrr10\": 0.9357923497267758,\n     \"selection_mrr10\": 0.9029503105590062,\n     \"selection_success_at_1\": 0.8695652173913043,\n     \"selection_mrr10_minus_cosine\": 0.0,\n     \"paired_bootstrap_95\": [\n      0.0,\n      0.0\n     ]\n    },\n    \"recruited_anchor_linear_bonus\": {\n     \"weight_chosen_on_dev\": 0.02,\n     \"dev_mrr10\": 0.9357923497267758,\n     \"selection_mrr10\": 0.9029503105590062,\n     \"selection_success_at_1\": 0.8695652173913043,\n     \"selection_mrr10_minus_cosine\": 0.0,\n     \"paired_bootstrap_95\": [\n      0.0,\n      0.0\n     ]\n    }\n   }\n  }\n }\n}\n"
+  },
+  {
+   "cmd": "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -I -B C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-06-warped-world-v01\\scripts\\ref_independent.py C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\repro\\reference-independent.json",
+   "exit": 0,
+   "tail": "{\n \"numeric\": {\n  \"worst_errors\": {\n   \"transport_rel\": 7.498824193081144e-16,\n   \"cosh_abs\": 1.1182264904789173e-13,\n   \"angle_rel\": 7.847989056486067e-17\n  },\n  \"certified_word_intervals_checked\": 4,\n  \"outside_interval\": 0\n },\n \"forest\": {\n  \"values_checked\": 127,\n  \"max_relative_difference\": 0.0,\n  \"discretised_paths_below_formula\": 0,\n  \"dijkstra_mean_relative_gap\": {\n   \"24\": 0.002482934669504613,\n   \"96\": 0.00014493942334719326\n  },\n  \"dijkstra_max_relative_gap\": {\n   \"24\": 0.007033053213694722,\n   \"96\": 0.0005014127413280645\n  }\n },\n \"validity\": {\n  \"rankings_checked\": 960,\n  \"differing\": 0\n }\n}\n"
+  }
+ ],
+ "non_timing_fields_identical": {
+  "r05a": true,
+  "r05b": true,
+  "r05c": true,
+  "r05d": true,
+  "r05e-real": true,
+  "r05e-tq4": true,
+  "r05e-quality": true,
+  "reference-independent": true
+ },
+ "all_steps_ok": true,
+ "all_identical": true
+}

@@ -1,0 +1,180 @@
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\algebra.rs:9:
+ }
+ 
+ impl Evidence {
+[31m-    pub const UNKNOWN: Evidence = Evidence { pos: false, neg: false };
+[0m[31m-    pub const SUPPORTED: Evidence = Evidence { pos: true, neg: false };
+[0m[31m-    pub const REFUTED: Evidence = Evidence { pos: false, neg: true };
+[0m[31m-    pub const BOTH: Evidence = Evidence { pos: true, neg: true };
+[0m[32m+    pub const UNKNOWN: Evidence = Evidence {
+[0m[32m+        pos: false,
+[0m[32m+        neg: false,
+[0m[32m+    };
+[0m[32m+    pub const SUPPORTED: Evidence = Evidence {
+[0m[32m+        pos: true,
+[0m[32m+        neg: false,
+[0m[32m+    };
+[0m[32m+    pub const REFUTED: Evidence = Evidence {
+[0m[32m+        pos: false,
+[0m[32m+        neg: true,
+[0m[32m+    };
+[0m[32m+    pub const BOTH: Evidence = Evidence {
+[0m[32m+        pos: true,
+[0m[32m+        neg: true,
+[0m[32m+    };
+[0m 
+     pub const fn new(pos: bool, neg: bool) -> Self {
+         Evidence { pos, neg }
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\eval.rs:77:
+             variable,
+             domain,
+             body,
+[31m-        } => quantify(model, context, Quantifier::Exists, variable, domain, body, env),
+[0m[32m+        } => quantify(
+[0m[32m+            model,
+[0m[32m+            context,
+[0m[32m+            Quantifier::Exists,
+[0m[32m+            variable,
+[0m[32m+            domain,
+[0m[32m+            body,
+[0m[32m+            env,
+[0m[32m+        ),
+[0m         Formula::ForAll {
+             variable,
+             domain,
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\eval.rs:84:
+             body,
+[31m-        } => quantify(model, context, Quantifier::ForAll, variable, domain, body, env),
+[0m[32m+        } => quantify(
+[0m[32m+            model,
+[0m[32m+            context,
+[0m[32m+            Quantifier::ForAll,
+[0m[32m+            variable,
+[0m[32m+            domain,
+[0m[32m+            body,
+[0m[32m+            env,
+[0m[32m+        ),
+[0m     }
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\fixture.rs:90:
+                     .parse()
+                     .map_err(|_| format_error(line_no, "arity out of range"))?;
+                 if let Err(e) = model.registry.register(parts[0], arity) {
+[31m-                    out.push(format!("{fixture_id}\tline{line_no}\tOP_ERROR\t{}", e.code()));
+[0m[32m+                    out.push(format!(
+[0m[32m+                        "{fixture_id}\tline{line_no}\tOP_ERROR\t{}",
+[0m[32m+                        e.code()
+[0m[32m+                    ));
+[0m                 }
+             }
+             "DOMAIN" => {
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\fixture.rs:97:
+                 let parts = words(rest);
+                 if parts.len() < 2 {
+[31m-                    return Err(format_error(line_no, "DOMAIN needs a name and completeness"));
+[0m[32m+                    return Err(format_error(
+[0m[32m+                        line_no,
+[0m[32m+                        "DOMAIN needs a name and completeness",
+[0m[32m+                    ));
+[0m                 }
+                 let complete = match parts[1] {
+                     "complete" => true,
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\fixture.rs:110:
+                 };
+                 let members: Vec<String> = parts[2..].iter().map(|m| m.to_string()).collect();
+                 if let Err(e) = model.declare_domain(parts[0], complete, &members) {
+[31m-                    out.push(format!("{fixture_id}\tline{line_no}\tOP_ERROR\t{}", e.code()));
+[0m[32m+                    out.push(format!(
+[0m[32m+                        "{fixture_id}\tline{line_no}\tOP_ERROR\t{}",
+[0m[32m+                        e.code()
+[0m[32m+                    ));
+[0m                 }
+             }
+             "ASSERT" => {
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\fixture.rs:124:
+                 let polarity = match parts[1] {
+                     "positive" => Polarity::Positive,
+                     "negative" => Polarity::Negative,
+[31m-                    _ => return Err(format_error(line_no, "polarity must be positive or negative")),
+[0m[32m+                    _ => {
+[0m[32m+                        return Err(format_error(
+[0m[32m+                            line_no,
+[0m[32m+                            "polarity must be positive or negative",
+[0m[32m+                        ))
+[0m[32m+                    }
+[0m                 };
+                 let args: Vec<String> = parts[3..].iter().map(|a| a.to_string()).collect();
+                 if let Err(e) = model.assert_fact(parts[0], polarity, parts[2], &args) {
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\fixture.rs:131:
+[31m-                    out.push(format!("{fixture_id}\tline{line_no}\tOP_ERROR\t{}", e.code()));
+[0m[32m+                    out.push(format!(
+[0m[32m+                        "{fixture_id}\tline{line_no}\tOP_ERROR\t{}",
+[0m[32m+                        e.code()
+[0m[32m+                    ));
+[0m                 }
+             }
+             "QUERY" => {
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\src\ledger.rs:49:
+             predicate.to_string(),
+             arguments.to_vec(),
+         );
+[31m-        let current = self.admitted.get(&key).copied().unwrap_or(Evidence::UNKNOWN);
+[0m[32m+        let current = self
+[0m[32m+            .admitted
+[0m[32m+            .get(&key)
+[0m[32m+            .copied()
+[0m[32m+            .unwrap_or(Evidence::UNKNOWN);
+[0m         let updated = match polarity {
+             Polarity::Positive => Evidence::new(true, current.neg),
+             Polarity::Negative => Evidence::new(current.pos, true),
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\tests\kernel.rs:52:
+     }
+     // Belnap known values.
+     assert_eq!(Evidence::BOTH.and(Evidence::UNKNOWN), Evidence::REFUTED);
+[31m-    assert_eq!(Evidence::SUPPORTED.and(Evidence::UNKNOWN), Evidence::UNKNOWN);
+[0m[32m+    assert_eq!(
+[0m[32m+        Evidence::SUPPORTED.and(Evidence::UNKNOWN),
+[0m[32m+        Evidence::UNKNOWN
+[0m[32m+    );
+[0m     assert_eq!(Evidence::REFUTED.or(Evidence::UNKNOWN), Evidence::UNKNOWN);
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\tests\kernel.rs:114:
+ #[test]
+ fn absent_is_unknown_not_refuted() {
+     let m = base_model(&["e0", "e1"]);
+[31m-    assert_eq!(eval_str(&m, "c", "(apply p1 e0)").unwrap(), Evidence::UNKNOWN);
+[0m     assert_eq!(
+[32m+        eval_str(&m, "c", "(apply p1 e0)").unwrap(),
+[0m[32m+        Evidence::UNKNOWN
+[0m[32m+    );
+[0m[32m+    assert_eq!(
+[0m         eval_str(&m, "c", "(not (apply p1 e0))").unwrap(),
+         Evidence::UNKNOWN
+     );
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\tests\kernel.rs:184:
+     assert_eq!(code(eval_str(&m, "c", "(apply p1 e0) x")), "SYNTAX");
+     assert_eq!(code(eval_str(&m, "c", "(exists x dAll true)")), "SYNTAX");
+     assert_eq!(code(eval_str(&m, "c", "(apply p1 $)")), "BAD_IDENTIFIER");
+[31m-    assert_eq!(code(eval_str(&m, "c", "(apply nope e0)")), "UNKNOWN_PREDICATE");
+[0m[32m+    assert_eq!(
+[0m[32m+        code(eval_str(&m, "c", "(apply nope e0)")),
+[0m[32m+        "UNKNOWN_PREDICATE"
+[0m[32m+    );
+[0m     assert_eq!(code(eval_str(&m, "c", "(apply p2 e0)")), "ARITY_MISMATCH");
+     assert_eq!(code(eval_str(&m, "c", "(apply p1 $x)")), "UNBOUND_VARIABLE");
+     assert_eq!(
+Diff in \\?\C:\code land\clean-rust\experiments\grimoire-gr00-sisa-kernel-v01\workspace\crates\grimoire-kernel\tests\kernel.rs:278:
+ #[test]
+ fn operation_errors_recorded_format_errors_stop() {
+     let lines = run_text("FIXTURE f\nPRED p1 1\nPRED p1 2\n").unwrap();
+[31m-    assert_eq!(lines, vec!["f\tline3\tOP_ERROR\tARITY_CONFLICT".to_string()]);
+[0m[32m+    assert_eq!(
+[0m[32m+        lines,
+[0m[32m+        vec!["f\tline3\tOP_ERROR\tARITY_CONFLICT".to_string()]
+[0m[32m+    );
+[0m     let err = run_text("FIXTURE f\nFROBNICATE p1\n").unwrap_err();
+     assert_eq!(err.line, 2);
+ }
+fmt_exit=1

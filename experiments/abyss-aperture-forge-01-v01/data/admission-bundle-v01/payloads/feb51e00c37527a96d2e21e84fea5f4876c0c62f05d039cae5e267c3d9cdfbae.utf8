@@ -1,0 +1,36 @@
+{
+  "content_sha256": "a969d8909dfaf76024c7240575d058f2d1f90329cd829773eac00ec09af6f0b5",
+  "created_ms": 1796940877192,
+  "evidence_sha256": null,
+  "kammi_active": true,
+  "kammi_authority_status": "proposed",
+  "kammi_key": "research:orbital-greenfield-02-observatory-run-20261210",
+  "kammi_kind": "experiment",
+  "metadata": {
+    "campaign": "orbital-greenfield-02",
+    "clippy_clean": true,
+    "execution_disposition": "PASS_WITH_MIXED_AND_NEGATIVE_FINDINGS",
+    "git_commit": "04f51a55",
+    "h1_untouched": true,
+    "kernel_tests_passed": "5/5",
+    "models": [
+      "gemma300_q4",
+      "jina_v5_nano_q4f16"
+    ],
+    "predecessor_commit": "86dd6ffa",
+    "written_by": "worker-default",
+    "written_ms": 1796941557679
+  },
+  "source_uri": null,
+  "summary": "Standalone DEV successor to orbital-greenfield-01@86dd6ffa (local commit 04f51a55; H1, GF-I, canonical crates, and ORRAEA untouched). Stream A: Cold vs precomputed audit proved solver-only greedy polygon (1.52/1.59ms) turns into 23.62/23.00ms under cold F32 scans (3.1x slower than exhaustive FP32), while TQ4-backed cold greedy (polygon_greedy_tq4_cold_empirical) hits 2.00/1.87ms (0.9875/0.9917 R@10, 45.5/43.8 refined), and deterministic TQ4 r_d p50=0.097/p95=0.107 still fails certification economics. Stream B: Zero-retraining autopsy showed Jina b1=-0.266 flipped Term B=-0.1005 over Term A=+0.0814 (train-only centering rescued Jina 8.3%->91.7%, hurt Gemma 95.8%->66.7%), while general claim-polarity swaps failed for B3 (0.31-0.50) vs cosine_subspace (0.938/0.875). Stream C: Resolved GF-I t2/t3 naming, timed rank6/8/16 (6.54/6.44/9.79us), diagnosed 94/96 t2 misses, showed T=10 + ord_shift_rot+W_metric hit 0.995 same6 and 0.900/0.838 ex_root, and verified two-band (2.0..2.5, 0.4..0.5) lifts unexcluded Gemma full_hit1 0.025->0.713 / 0.063->0.813 / 0.000->0.475 (eval_natural max 0.150, Jina 0.213). Stream D: Spherical log trailed projected Euclidean, and ast_sibling+v3 filtering cut 1-hop fan-out 3.8x-4.7x at 0.6250 Jina R@10 and 0.6045 Gemma MRR.",
+  "superseded_by": null,
+  "tags": [
+    "orbital-greenfield-02",
+    "streams-a-d",
+    "proposed-evidence",
+    "dev-only",
+    "negative-results-preserved"
+  ],
+  "title": "ORBITAL Greenfield II: The Geometry Beneath Language (Streams A-D, DEV)",
+  "updated_ms": 1796941557679
+}

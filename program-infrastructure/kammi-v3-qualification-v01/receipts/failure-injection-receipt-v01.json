@@ -1,0 +1,109 @@
+{
+  "schema": "kammi.v3.phase1_5.qualification/v01",
+  "generated_ms": 1795426417509,
+  "total_injections": 10,
+  "passed_injections": 10,
+  "injections": [
+    {
+      "id": "FI-01",
+      "priority": "B",
+      "fault_injected": "Abrupt TerminateProcess on live kammid.exe after 160 concurrent node writes & 19 edge writes with zero checkpoint",
+      "expected_behavior": "WAL and edges.jsonl replay on reopen with 0 lost records and identical identity_sha256",
+      "observed_behavior": "Recovered 160 nodes and 19 edges; identity_sha256 matched bit-for-bit (9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817)",
+      "pre_fault_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "post_recovery_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "passed": true
+    },
+    {
+      "id": "FI-02",
+      "priority": "B",
+      "fault_injected": "Injected orphan AddNode record + torn mid-write JSON tail into graph/edges.jsonl",
+      "expected_behavior": "Drop torn final log line, prune orphan graph node against storage WAL, preserve exact identity_sha256",
+      "observed_behavior": "Torn tail dropped, orphan node pruned (orphan_graph_nodes=0), identity_sha256=9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "pre_fault_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "post_recovery_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "passed": true
+    },
+    {
+      "id": "FI-03",
+      "priority": "B",
+      "fault_injected": "Corrupted storage/records_map.bin locator snapshot to simulate mid-checkpoint crash",
+      "expected_behavior": "StorageEngine falls back to 512-byte extent-chain scan and rebuilds locator table with 0 data loss",
+      "observed_behavior": "Extent chain scanned, 160/160 records & 19/19 edges recovered, identity_sha256=9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "pre_fault_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "post_recovery_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+      "passed": true
+    },
+    {
+      "id": "FI-04",
+      "priority": "C",
+      "fault_injected": "Attempted in-place mutation of bound evidence_sha256 on research:claim-v1 and bogus VerifiedBy link to unhashed Note",
+      "expected_behavior": "Reject with EvidenceHashMismatch and AuthorityViolation without mutating graph state",
+      "observed_behavior": "Both rejected; graph identity_sha256 unchanged",
+      "pre_fault_identity_sha256": "9b52d4159d3e5e2d32ca3efafdfed96289398fa70bee094ec90179084d54a0ae",
+      "post_recovery_identity_sha256": "9b52d4159d3e5e2d32ca3efafdfed96289398fa70bee094ec90179084d54a0ae",
+      "passed": true
+    },
+    {
+      "id": "FI-05",
+      "priority": "C",
+      "fault_injected": "Injected 1-node, 2-node, and 3-node transitive supersession cycles via graph_supersede and graph_link",
+      "expected_behavior": "Detect transitive reachability and reject all cycles with SupersessionCycle error",
+      "observed_behavior": "All 4 cycle injections rejected; supersession_cycles=0",
+      "pre_fault_identity_sha256": "7689021cf9299c98467ff90efd2c72a23171f51007b1a10414547f3577019a7b",
+      "post_recovery_identity_sha256": "7689021cf9299c98467ff90efd2c72a23171f51007b1a10414547f3577019a7b",
+      "passed": true
+    },
+    {
+      "id": "FI-06",
+      "priority": "C",
+      "fault_injected": "Worker attempted direct Verified upsert, metadata authority smuggling, promote_claim_authority, and unilateral supersession of Governing claim",
+      "expected_behavior": "All 4 unauthorized authority escalations rejected; Contradicts edge recorded without altering Governing authority",
+      "observed_behavior": "All 4 escalations denied; research:claim-v3 remained Governing and research:claim-v4-challenger remained Proposed",
+      "pre_fault_identity_sha256": null,
+      "post_recovery_identity_sha256": "4d1b08316f4b0e8bead88f9b39358750e39e76b18359b6ebd00f932ad8ae3c97",
+      "passed": true
+    },
+    {
+      "id": "FI-07",
+      "priority": "D",
+      "fault_injected": "Injected Phoenix endpoint descriptors with wrong schema, remote UNC pipe name, and dead PID (u32::MAX)",
+      "expected_behavior": "Fail closed with IncompatibleSchema, InvalidDescriptor, and StaleDescriptor without deleting descriptor file",
+      "observed_behavior": "All 3 invalid/stale descriptors rejected; descriptor file left untouched on disk",
+      "pre_fault_identity_sha256": null,
+      "post_recovery_identity_sha256": null,
+      "passed": true
+    },
+    {
+      "id": "FI-08",
+      "priority": "D",
+      "fault_injected": "Passed parent-traversal ('..\\escape\\workspace.json'), remote UNC share, and illegal path characters to Phoenix bridge and kammid.exe",
+      "expected_behavior": "Reject all malformed workspace paths with MalformedWorkspacePath before filesystem access",
+      "observed_behavior": "All 5 malformed paths rejected in library and kammid CLI exited non-zero",
+      "pre_fault_identity_sha256": null,
+      "post_recovery_identity_sha256": null,
+      "passed": true
+    },
+    {
+      "id": "FI-09",
+      "priority": "D",
+      "fault_injected": "Injected 11 Phoenix mutation commands (block insert/delete, note create/delete, workspace write, app quit) and shell metacharacter payloads",
+      "expected_behavior": "Reject 100% of mutation and shell-operator payloads with ReadOnlyViolation before opening named pipe",
+      "observed_behavior": "11/11 mutation & shell-injection payloads blocked pre-transport",
+      "pre_fault_identity_sha256": null,
+      "post_recovery_identity_sha256": null,
+      "passed": true
+    },
+    {
+      "id": "FI-10",
+      "priority": "D",
+      "fault_injected": "Live Windows named-pipe Phoenix mock server injected regressed workspace_revision (10 -> 8) and sub-floor revision (12 < required 20)",
+      "expected_behavior": "Detect non-monotonic and sub-floor Phoenix revisions and reject with StaleRevision",
+      "observed_behavior": "Both stale revision responses rejected with PhoenixBridgeError::StaleRevision",
+      "pre_fault_identity_sha256": null,
+      "post_recovery_identity_sha256": null,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

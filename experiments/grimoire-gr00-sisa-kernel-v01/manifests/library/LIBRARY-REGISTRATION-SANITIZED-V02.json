@@ -1,0 +1,201 @@
+{
+  "schema": "grimoire.gr00.v02.library-registration-sanitized.v01",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "route": "local V03 CLI (library register / library receipt), research namespace, proposed_research_only, metadata_only",
+  "note": "Machine identity and local path fields omitted by design. Failed and incomplete attempts are kept; none is overwritten.",
+  "all_complete_hashes_match_local_files": true,
+  "runs": [
+    {
+      "run_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-defect-injection-a001:a001",
+      "manifest": "manifests/library/LIBRARY-MANIFEST-V02-DEFECT-A001-FAILED.json",
+      "attempt_status": "failed",
+      "note": "control failed on a shared target directory; kept as evidence",
+      "readback_exit": 0,
+      "retry_of": [],
+      "attempts_in_series": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-defect-injection-a001:a001"
+      ],
+      "artifact_count": 0,
+      "artifacts": []
+    },
+    {
+      "run_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-defect-injection-a002:a001",
+      "manifest": "manifests/library/LIBRARY-MANIFEST-V02-DEFECT-A002-FAILED.json",
+      "attempt_status": "failed",
+      "note": "D04 not detected before the negation test was added; kept as evidence",
+      "readback_exit": 0,
+      "retry_of": [],
+      "attempts_in_series": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-defect-injection-a002:a001"
+      ],
+      "artifact_count": 0,
+      "artifacts": []
+    },
+    {
+      "run_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a001",
+      "manifest": "manifests/library/LIBRARY-MANIFEST-V02-GATE-E-A001-SUCCEEDED.json",
+      "attempt_status": "incomplete",
+      "note": "call failed with an invalid artifact class after three of ten artifacts were linked; the record is retained unchanged and its title says SUCCEEDED, which is wrong for this partial record",
+      "readback_exit": 0,
+      "retry_of": [],
+      "attempts_in_series": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a001",
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a002"
+      ],
+      "artifact_count": 3,
+      "artifacts": [
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 1082,
+          "sha256": "20411317b008426dc9ca2c65e0a0f07f08c0b94c735106b706fad06ce398bdb6",
+          "label": "GR-00 v02 differential receipt: byte-equal, 181 metamorphic pairs, 0 failed"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 1417,
+          "sha256": "8e23466c000f666b3365300c6e7d9df14c54f46cba27490e57e22c8c300a9749",
+          "label": "GR-00 v02 gate E checks (all pass)"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 6477,
+          "sha256": "de3bac15b5c4ee957eaa997c89677b72a1f5fb134f407496aaa243d7465f5034",
+          "label": "GR-00 v02 defect injection receipt: control pass, 12 of 12 detected"
+        }
+      ]
+    },
+    {
+      "run_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a002",
+      "manifest": "manifests/library/LIBRARY-MANIFEST-V02-GATE-E-A001-SUCCEEDED.json",
+      "attempt_status": "succeeded",
+      "note": "complete registration, retry of attempt 1",
+      "readback_exit": 0,
+      "retry_of": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a001"
+      ],
+      "attempts_in_series": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a001",
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-v02-development-gate-a001:a002"
+      ],
+      "artifact_count": 10,
+      "artifacts": [
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 152871,
+          "sha256": "160403930abe92329a8966e36fbc2fe6553336183a6978a949a254c652d7c4e6",
+          "label": "GR-00 completeness matrix with v02 status fields"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 1082,
+          "sha256": "20411317b008426dc9ca2c65e0a0f07f08c0b94c735106b706fad06ce398bdb6",
+          "label": "GR-00 v02 differential receipt: byte-equal, 181 metamorphic pairs, 0 failed"
+        },
+        {
+          "artifact_class": "artifact",
+          "media_type": "application/json",
+          "bytes": 6261,
+          "sha256": "4f04548c256b6d9edbb0f92516c823d7e4ac22fa6f649015bbe9bf8ed6d035fc",
+          "label": "GR-00 v02 dependency manifest (sha2 0.10 closure)"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 1474,
+          "sha256": "6552c5010cf23bc166fd21ce9cc8a37d9bf6f15055b75dffe49c4d162ed4d2e0",
+          "label": "GR-00 v02 exposure ledger"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 282,
+          "sha256": "6c353c9af22b28b4119fa52abb98e79b8b0a9a1954567b00a827d7a7cea5d01f",
+          "label": "GR-00 v02 source manifest recomputation (pass)"
+        },
+        {
+          "artifact_class": "artifact",
+          "media_type": "application/json",
+          "bytes": 11360,
+          "sha256": "73aae0c503be51cd6adb9c26c9f215cd3a03fb8b6aa27bd81f5b9f147cd714a2",
+          "label": "GR-00 v02 source manifest"
+        },
+        {
+          "artifact_class": "artifact",
+          "media_type": "application/json",
+          "bytes": 606,
+          "sha256": "7a6b60685e11579bd9436046d147a2fe7705124037c30cf2d17e2e027b96f90a",
+          "label": "GR-00 v02 development fixture manifest"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 1417,
+          "sha256": "8e23466c000f666b3365300c6e7d9df14c54f46cba27490e57e22c8c300a9749",
+          "label": "GR-00 v02 gate E checks (all pass)"
+        },
+        {
+          "artifact_class": "summary",
+          "media_type": "text/markdown",
+          "bytes": 5130,
+          "sha256": "af1316447ea5c81f2a893c088f05c755e73c7a94d5b6505b4aa7631fab58b231",
+          "label": "GR-00 v02 terminal readiness reconciliation (HOLD)"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 6477,
+          "sha256": "de3bac15b5c4ee957eaa997c89677b72a1f5fb134f407496aaa243d7465f5034",
+          "label": "GR-00 v02 defect injection receipt: control pass, 12 of 12 detected"
+        }
+      ],
+      "hash_check": [
+        {
+          "label": "GR-00 v02 gate E checks (all pass)",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 differential receipt: byte-equal, 181 metamorphic pairs, 0 failed",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 defect injection receipt: control pass, 12 of 12 detected",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 source manifest",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 source manifest recomputation (pass)",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 development fixture manifest",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 dependency manifest (sha2 0.10 closure)",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 exposure ledger",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 completeness matrix with v02 status fields",
+          "local_sha256_matches_library": true
+        },
+        {
+          "label": "GR-00 v02 terminal readiness reconciliation (HOLD)",
+          "local_sha256_matches_library": true
+        }
+      ]
+    }
+  ],
+  "ledger_note": "The exposure ledger registered as an artifact of attempt 2 is the pre-registration version (library_writes read pending). The on-disk ledger was updated afterwards to record these registrations."
+}

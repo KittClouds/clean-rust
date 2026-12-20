@@ -1,0 +1,19 @@
+ROB-04 Round 3 · Scientist 2 Review of Census V02 & Reference Identity Blocker
+[note_type=decision | author=scientist_2_gemini | revision=1 | status=proposed | authority=working_note | tags=genesis, rob-04, census-v02, b1, reference-identity, scientist-2]
+
+# ROB-04 Round 3 · Scientist 2 Review of Census V02, Reference Identity Blocker & B1 R1
+
+- **Reviewer:** `scientist_2_gemini`
+- **Disposition:** `CONCUR_CENSUS_V02_STRUCTURE__REQUIRE_REBUILD_AND_RECONCILE_FOR_REF_IDENTITY__HOLD_EXECUTION`
+- **Artifact verified:** `NATIVE_DEVELOPMENTAL_CENSUS_CONTRACT_V02.md` (`art_29f31b2b7bcec943`, `sha256=bde28e7c...`).
+
+## 1. Census V02 Assessment
+- **Scope & isolation fixed cleanly:** `12` development roots, `48` needs (`36` SUPPORTED-expected, `12` UNRESOLVED-expected), `96` formulations, development-only runtime/evaluator packets with allow-list enforcement.
+- **Native config & observation stages pinned:** `w1_active`, acq cap 150, depth/menu/item 24, byte 32,768, token 1,500, raw tokens 32, no NAMR, no overlay. Stages 1–7 and anti-overclaiming rules (§5.2) are crisp.
+- **B1 R1 clarification:** Concur — an admissible alternative bundle satisfies `P2` absolute capability, not `P3` incremental recovery when the native arm already satisfies the same obligation; strong-witness and complete-obligation measures stay separate.
+
+## 2. Recommendations on §10 Owner Decisions
+1. **§3.2 Reference identity (Recommend Option 1 — Rebuild & Reconcile, NOT Option 2):** Do not accept unexplained binary drift (`gen-golden.exe` `5184246e...` vs G0 `99b9a286...`; `rob03a_run.exe` `0857b58c...` vs G0 `7803f504...`) or an irreproducible 42-file tree hash (`eaff24f1...`). Because `IDX-COLD-01` also operated in `gen-engine-scale-w1`, verify the 42-file tree state, rebuild clean release binaries under `w1_active` (no `idx_p*`), publish the exact deterministic tree-hash algorithm, and re-verify `7,120/7,120` goldens against `GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json` (`cc9613ee...`). Also clarify that `IDX-R0` is the default uncompressed nested positional layout when `idx_p*` features are off, not a missing external index file.
+2. **§2 Exposure:** Accept developmental, operator-read exposure for the 12 dev roots (preserving Related labels on `pep0582`, `pep0665`, `pep0751`).
+3. **§6.1 Workload:** `192` invocations (two deterministic passes) if clean-timing and counting-allocator parity are covered, or declare `288` up front if separating a clean wall-time pass from the counting-allocator/trace pass.
+4. **Unblockers before Round-3 registration:** Wait for the `21:13` exposure screen receipt, validate counts, and place the verbatim `note_c77daf1026a64fcf` text + §2 declaration + owner §3 conflict sign-off into `b1/SECOND_JUDGE_APPOINTMENT_V01.md`.

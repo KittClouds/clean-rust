@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BANK-06 De-Leaked Public Operational State & History Schema v1.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "canonical_input_digest",
+    "step_index",
+    "public_question",
+    "operational_state_S_t",
+    "history_H_t"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "bank06.public_state.v1.1" },
+    "canonical_input_digest": { "type": "string" },
+    "step_index": { "type": "integer", "minimum": 0 },
+    "public_question": {
+      "type": "object",
+      "required": ["normalized_obligation_slots", "requires_cross_revision_check", "requires_identity_binding"],
+      "additionalProperties": false,
+      "properties": {
+        "normalized_obligation_slots": { "type": "array", "items": { "type": "string" } },
+        "requires_cross_revision_check": { "type": "boolean" },
+        "requires_identity_binding": { "type": "boolean" }
+      }
+    },
+    "operational_state_S_t": {
+      "type": "object",
+      "required": [
+        "positive_support",
+        "opposition_search_status",
+        "identity_binding",
+        "temporal_applicability",
+        "evidence_visibility",
+        "provider_competence",
+        "observable_uncertainty_indicators",
+        "verification_availability",
+        "remaining_resources",
+        "legal_action_constraints"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "positive_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot_id", "epistemic_status", "supporting_span_count"],
+            "additionalProperties": false,
+            "properties": {
+              "slot_id": { "type": "string" },
+              "epistemic_status": {
+                "enum": ["missing", "unsearched", "unavailable", "ambiguous", "partial_keyword_hit", "verified", "refuted"]
+              },
+              "supporting_span_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "opposition_search_status": {
+          "type": "object",
+          "required": [
+            "status",
+            "headers_inspected",
+            "headers_total",
+            "tail_header_inspected",
+            "tables_total",
+            "tables_inspected",
+            "uninformative_heading_count",
+            "lexical_gap_warning",
+            "opposition_cues_seen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": ["unsearched", "partial_admitted_only", "head_sections_only", "all_structural_headers_scanned", "full_document_scanned", "unavailable"]
+            },
+            "headers_inspected": { "type": "integer", "minimum": 0 },
+            "headers_total": { "type": "integer", "minimum": 0 },
+            "tail_header_inspected": { "type": "boolean" },
+            "tables_total": { "type": "integer", "minimum": 0 },
+            "tables_inspected": { "type": "integer", "minimum": 0 },
+            "uninformative_heading_count": { "type": "integer", "minimum": 0 },
+            "lexical_gap_warning": { "type": "boolean" },
+            "opposition_cues_seen": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "identity_binding": {
+          "type": "object",
+          "required": ["status", "candidate_operation_count", "cross_doc_checked", "alias_surface_tokens"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": ["unsearched", "resolved_exact", "ambiguous", "cross_document_alias_unresolved", "missing", "unavailable", "verified"]
+            },
+            "candidate_operation_count": { "type": "integer", "minimum": 0 },
+            "cross_doc_checked": { "type": "boolean" },
+            "alias_surface_tokens": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "temporal_applicability": {
+          "type": "object",
+          "required": ["status", "revision_order_known", "observed_revision_gap", "supersession_cues_seen"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": ["unsearched", "same_revision_current", "cross_revision_historical", "explicit_supersession_candidate", "conditional_prospective", "ambiguous", "unavailable", "verified"]
+            },
+            "revision_order_known": { "type": "boolean" },
+            "observed_revision_gap": { "type": "integer", "minimum": 0 },
+            "supersession_cues_seen": { "type": "boolean" }
+          }
+        },
+        "evidence_visibility": {
+          "type": "object",
+          "required": ["acquired_tokens", "known_total_tokens", "acquired_sections", "known_total_sections", "doc_length_tier", "index_available"],
+          "additionalProperties": false,
+          "properties": {
+            "acquired_tokens": { "type": "integer", "minimum": 0 },
+            "known_total_tokens": { "type": "integer", "minimum": 0 },
+            "acquired_sections": { "type": "integer", "minimum": 0 },
+            "known_total_sections": { "type": "integer", "minimum": 0 },
+            "doc_length_tier": { "enum": ["short", "medium", "long", "very_long"] },
+            "index_available": { "type": "boolean" }
+          }
+        },
+        "provider_competence": {
+          "type": "object",
+          "required": ["regime_key", "n_pre_outcome_observations", "conflict_recall_credal_bounds", "omission_rate_credal_bounds", "assertion_accuracy_credal_bounds"],
+          "additionalProperties": false,
+          "properties": {
+            "regime_key": { "type": "string" },
+            "n_pre_outcome_observations": { "type": "integer", "minimum": 0 },
+            "conflict_recall_credal_bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 } },
+            "omission_rate_credal_bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 } },
+            "assertion_accuracy_credal_bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 } }
+          }
+        },
+        "observable_uncertainty_indicators": {
+          "type": "object",
+          "description": "Strictly de-leaked observable coverage & cue-conflict summaries; NO Bayes analytical posterior entropy permitted here (AMD-06).",
+          "required": [
+            "unsearched_section_fraction",
+            "unsearched_header_fraction",
+            "unresolved_slot_fraction",
+            "ambiguous_identity_candidate_count",
+            "conflicting_cue_ratio",
+            "provider_credal_width_max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "unsearched_section_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "unsearched_header_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "unresolved_slot_fraction": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "ambiguous_identity_candidate_count": { "type": "integer", "minimum": 0 },
+            "conflicting_cue_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "provider_credal_width_max": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "verification_availability": {
+          "type": "object",
+          "required": ["channel_status", "available_verifier_families"],
+          "additionalProperties": false,
+          "properties": {
+            "channel_status": { "enum": ["available_structural", "available_independent_op", "available_human_budgeted", "unavailable", "exhausted"] },
+            "available_verifier_families": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "remaining_resources": {
+          "type": "object",
+          "required": ["tokens_budget", "scan_bytes_budget", "verification_units", "prg_ops_budget", "wall_ms_budget"],
+          "additionalProperties": false,
+          "properties": {
+            "tokens_budget": { "type": "integer", "minimum": 0 },
+            "scan_bytes_budget": { "type": "integer", "minimum": 0 },
+            "verification_units": { "type": "number", "minimum": 0.0 },
+            "prg_ops_budget": { "type": "integer", "minimum": 0 },
+            "wall_ms_budget": { "type": "number", "minimum": 0.0 }
+          }
+        },
+        "legal_action_constraints": {
+          "type": "object",
+          "required": ["constitutionally_legal_actions", "epistemic_admissibility_tags", "excluded_actions_with_reasons", "state4_state5_prohibited"],
+          "additionalProperties": false,
+          "properties": {
+            "constitutionally_legal_actions": { "type": "array", "items": { "type": "string" } },
+            "epistemic_admissibility_tags": {
+              "type": "object",
+              "additionalProperties": { "enum": ["epistemically_justified", "premature_unverified", "blocked_unavailable_channel"] }
+            },
+            "excluded_actions_with_reasons": { "type": "object", "additionalProperties": { "type": "string" } },
+            "state4_state5_prohibited": { "const": true }
+          }
+        }
+      }
+    },
+    "history_H_t": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_idx", "action_id", "action_profile", "observation_class", "new_evidence_found", "resource_spent"],
+        "additionalProperties": false,
+        "properties": {
+          "step_idx": { "type": "integer", "minimum": 0 },
+          "action_id": { "type": "string" },
+          "action_profile": { "type": "string" },
+          "observation_class": { "type": "string" },
+          "new_evidence_found": { "type": "boolean" },
+          "resource_spent": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0.0 } }
+        }
+      }
+    }
+  }
+}

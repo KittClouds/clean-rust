@@ -1,0 +1,105 @@
+{
+  "campaign": "LG-C01",
+  "commission": "Commission-04",
+  "branch": "C03-02",
+  "substrate": "CHLADNI-02",
+  "attempt": "a012",
+  "status": "PASS",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "timestamp_utc": "2026-12-15T17:08:53Z",
+  "checks": {
+    "undamped_energy_conserved_lt_1e3": true,
+    "damped_wave_monotone_decay": true,
+    "deliberately_unstable_cfl_preserved_blowup": true,
+    "spatial_temporal_refinement_converges": true,
+    "finite_propagation_light_cone": true,
+    "sponge_dissipates_boundary_vs_periodic": true,
+    "linear_superposition_and_phase_interference": true,
+    "nonlinear_beta_creates_mixing_residual": true,
+    "velocity_inclusive_restore_exact": true
+  },
+  "metrics": {
+    "undamped_rel_energy_drift": 0.00020911107600692655,
+    "damped_energy_start_end": [
+      1.532173,
+      0.043462
+    ],
+    "unstable_cfl": 1.131371,
+    "unstable_max_abs": 1017397734397.0818,
+    "refinement_probe_vals": [
+      0.13958251849663952,
+      0.13810316711550738,
+      0.1366134632127525
+    ],
+    "refinement_errs_vs_128": [
+      0.002969,
+      0.00149
+    ],
+    "far_light_cone_amp": 3.7313986490820555e-15,
+    "linear_superposition_residual": 8.118066119607723e-16,
+    "nonlinear_beta08_residual": 0.02899,
+    "inphase_vs_antiphase_power": [
+      0.00179,
+      1e-12
+    ],
+    "restore_err_with_vel": 0.0,
+    "restore_err_without_vel": 0.114636
+  },
+  "plasticity_ablation_2way_parity": {
+    "frozen_coupling": {
+      "held_out_acc": 1.0,
+      "kappa_l2_norm": 0.0,
+      "plasticity_updates": 0,
+      "unstable_failures": 0,
+      "memory_bytes": 44008
+    },
+    "local_adaptive_coupling": {
+      "held_out_acc": 0.95,
+      "kappa_l2_norm": 0.200368,
+      "plasticity_updates": 180,
+      "unstable_failures": 0,
+      "memory_bytes": 44008
+    }
+  },
+  "resource_ledger": {
+    "envelope": {
+      "max_cpu_core_hours": 0.25,
+      "max_process_rss_gib": 2.0,
+      "min_host_free_ram_gib": 2.5
+    },
+    "total_wall_s": 23.975,
+    "total_cpu_s": 23.6094,
+    "total_cpu_core_hours": 0.006558,
+    "peak_rss_bytes": 40095744,
+    "peak_rss_gib": 0.0373,
+    "min_host_free_bytes": 7768080384,
+    "min_host_free_gib": 7.2346,
+    "checkpoints": [
+      {
+        "label": "c03_02_launch",
+        "timestamp_utc": "2026-12-15T17:08:43Z",
+        "elapsed_wall_s": 13.2497,
+        "elapsed_cpu_s": 13.0,
+        "elapsed_cpu_core_hours": 0.003611,
+        "process_rss_gib": 0.0311,
+        "process_peak_rss_gib": 0.0319,
+        "host_avail_ram_gib": 7.2715,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      },
+      {
+        "label": "c03_02_complete",
+        "timestamp_utc": "2026-12-15T17:08:53Z",
+        "elapsed_wall_s": 23.9749,
+        "elapsed_cpu_s": 23.6094,
+        "elapsed_cpu_core_hours": 0.006558,
+        "process_rss_gib": 0.0373,
+        "process_peak_rss_gib": 0.0373,
+        "host_avail_ram_gib": 7.2346,
+        "host_total_ram_gib": 31.8882,
+        "python_version": "3.13.15"
+      }
+    ]
+  }
+}

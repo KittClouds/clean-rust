@@ -1,0 +1,157 @@
+{
+  "schema": "phoenix-hybrid-01.corpus-exclusions/v1",
+  "exclusions": [
+    {
+      "category": "credentials_and_tokens",
+      "pattern": "C:\\ProgramData\\KammiV3\\server\\*; %LOCALAPPDATA%\\KammiV3\\worker.token; program-infrastructure\\kammi-ledger\\.kammi-dev\\cleanroom-env",
+      "reason": "Credential & token boundary isolation; never indexed or logged."
+    },
+    {
+      "category": "unrestricted_preservation_directories",
+      "pattern": "D:\\kammi-preservation\\*; D:\\app-source-20261120\\*; D:\\codex-runs\\*; D:\\Kammi-StageB-*",
+      "reason": "Workstream A forbids unrestricted preservation/repo traversal."
+    },
+    {
+      "category": "sealed_or_consumed_evaluation_panels",
+      "pattern": "experiments/phoenix-wild-*/artifacts/*; experiments/phoenix-contextual-retrieval-03/rev_c/cache/*; experiments/e012-*; experiments/ff-*; experiments/fas-*; experiments/jev-*; phoenix-native/apps/phoenix-memory-lock/fixtures/qps-residual-map/flight-01-*",
+      "reason": "Consumed/sealed BEIR, WILD, Flight 01, E012, JEV, and WTNS panels excluded from H0 indexing/evaluation."
+    },
+    {
+      "category": "non_research_or_oversized_raw_logs",
+      "pattern": "docs/a story/*; docs/perfect_run*.md; docs/reborn*.md; docs/tor.md; docs/endrun.md",
+      "reason": "Excluded non-research fiction & raw debug session transcripts."
+    },
+    {
+      "category": "unsupported_binary_formats",
+      "extensions": [
+        ".onnx",
+        ".onnx_data",
+        ".exe",
+        ".dll",
+        ".pdb",
+        ".zip",
+        ".psa",
+        ".lbdb",
+        ".phxe1",
+        ".phxq1",
+        ".bin",
+        ".svg",
+        ".png",
+        ".html"
+      ],
+      "reason": "Binary weights, compiled artifacts, archives, or non-text assets unsupported for text span extraction."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:grant:custody-v02-live-accept-20261126T211334Z",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v03-admission-grant-build-dev-panel",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v03-attempt01-stop-receipt",
+      "namespace": "custody",
+      "kind": "receipt",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v03-grant-extract-features",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v04-attempt02-grant-build-dev-panel",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v04-attempt02-grant-extract-features",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v04-attempt02-grant-predict-only",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v04-attempt02-stop-receipt",
+      "namespace": "custody",
+      "kind": "receipt",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v05-attempt03-grant-build-dev-panel",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v05-attempt03-grant-extract-features",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v05-attempt03-grant-predict-only",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v05-final-flight-closeout",
+      "namespace": "custody",
+      "kind": "receipt",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:jev-l1-stage-b-v05-final-score-grant",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:lane-0a-workspace-intake-receipt-v01",
+      "namespace": "custody",
+      "kind": "receipt",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:v1-ledgerd-retired-receipt-v01",
+      "namespace": "custody",
+      "kind": "receipt",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    },
+    {
+      "category": "custody_namespace_node",
+      "key": "custody:v1-terminal-freeze-grant-v01",
+      "namespace": "custody",
+      "kind": "grant",
+      "reason": "Custody namespace nodes are excluded per Workstream A custody boundary."
+    }
+  ]
+}

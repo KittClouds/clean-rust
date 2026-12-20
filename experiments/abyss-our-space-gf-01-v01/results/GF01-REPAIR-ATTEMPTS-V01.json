@@ -1,0 +1,39 @@
+{
+  "schema": "abyss.gf01.repair-attempts.v1",
+  "campaign": "abyss-our-space-gf-01-v01",
+  "preservation_note": "Early compiler diagnostics are preserved here from the execution notes; full terminal transcripts and exact diffs were not retained. No scientific oracle or expected result was changed.",
+  "attempts": [
+    {
+      "stage": "implementation compilation",
+      "diagnostics_observed": [
+        "E0774: derive attribute placed on an unsupported item",
+        "trait-bound mismatch involving Eq",
+        "unresolved imports",
+        "temporary value did not live long enough"
+      ],
+      "source_location": null,
+      "repair_detail": "corrected item/trait wiring, imports and ownership lifetime during implementation",
+      "final_status": "resolved; workspace compiled and tests passed",
+      "transcript_retained": false
+    },
+    {
+      "stage": "strict Clippy after fixture identity separation",
+      "diagnostic": "clippy::too_many_arguments at crates/abyss-lab/src/lib.rs:54",
+      "repair_detail": "grouped population seed and identity offsets into PopulationIdentity",
+      "final_status": "resolved; strict workspace Clippy passed",
+      "transcript_retained": true
+    },
+    {
+      "stage": "reference implementation lint and compatibility repairs",
+      "diagnostics_observed": [
+        "clippy::needless_range_loop",
+        "compiler-version compatibility issue using f64::from_bits in a const context"
+      ],
+      "source_location": null,
+      "repair_detail": "used iterator enumeration and a local subnormal test value",
+      "final_status": "resolved; strict workspace Clippy passed and five independent exact-dyadic cases matched",
+      "transcript_retained": false
+    }
+  ],
+  "final_runner_status": "pass"
+}

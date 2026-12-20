@@ -1,0 +1,7 @@
+# DISCOVERY-LEDGER · `CLAUDIA-GF-A02 / A02-CS`
+
+- **D-01 (`S4 x S4` Channel Gauge Symmetry Verified):** Gate CS-00 verifies coherent gather permutation invariance (`W_new = W[:, perm]`) across all 6 generators and non-involutive 3/4-cycles (`0.0` intermediate diff, `<= 4.77e-6` 1,024-root logit diff), while falsifying `O(4)` (`5.49`) and positive scaling (`9.81`).
+- **D-02 (Random `ORG-01` Structural Source):** Parameter-free binary transitive TP algebra (`S3b`, 0 weights) achieves `0.9453 DEV_IN / 0.9961 D / 0.9609 S`, proving random `ORG-01`'s `0.9580` utility stems from positive multi-hop TP algebra rather than unary `0:39` (`0.4160`) or mere variance (`S4a: 0.1885`).
+- **D-03 (Cross-Lineage Compositional Synergy on `DEV_FRESH`):** Transplanting standalone `TPv2` (`0.4453` standalone) into frozen `E1` via `T4_ridge`/`T5_mlp` lifts `DEV_FRESH` by `+19.14 pp` to `0.6367` (`+0.39 pp` above native `E1`), outperforming `CTRL_PublicOnly_T5` (`0.5039`) by `+13.28 pp`.
+- **D-04 (Teacher-State Ridge Pareto Optimal):** Closed-form `1,514`-parameter `T4_ridge` (`0` gradient steps, zero task labels) matches `7,094`-param `T5_mlp` at peak `DEV_FRESH = 0.6367` while cleanly accommodating `TPv3`'s `2x` logits and raised Frobenius caps.
+- **D-05 (Active vs Unused Seam Parameter Discovery):** Audited exact split in `E1._TPCore`: `4,537` active composer parameters drive all `step_compose` computation; `364` parameters (`gate_summary_net`) are unused at the `E1` seam.

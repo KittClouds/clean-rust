@@ -1,0 +1,104 @@
+{
+  "schema": "genesis_gen.gen04_h2_wild_bootstrap_candidate_audit/v01",
+  "audit_id": "GEN04-H2-WILD-BOOTSTRAP-CANDIDATE-001",
+  "status": "REJECTED_SYNTHETIC_CALIBRATION_FAILURE",
+  "scope": "Synthetic null fixtures only; no benchmark, custody, protected, or prospective inputs.",
+  "method": "Paired studentized Mammen wild multiplier over candidate CVaR influence values; 999 draws per test.",
+  "nominal_alpha": 0.05,
+  "null_replicates_per_fixture": 1000,
+  "wild_draws_per_test": 999,
+  "prospective_consumed": false,
+  "canonical_v02_1_modified": false,
+  "fixtures": [
+    {
+      "test_name": "H1_EQUAL_MEAN_BERNOULLI_VS_TRI_POINT_NONEXCHANGEABLE",
+      "endpoint": "H1_FAMILY_MACRO_MEAN",
+      "n_null_replicates": 1000,
+      "n_clusters_resampled": 120,
+      "n_wild_draws": 999,
+      "rejections_at_alpha_0p05": 39,
+      "empirical_rejection_rate_alpha_0p05": 0.039,
+      "rejection_rate_wilson_ci95": [
+        0.028659,
+        0.052869
+      ],
+      "target_nominal_alpha": 0.05,
+      "calibration_pass": true
+    },
+    {
+      "test_name": "H2_EQUAL_CVAR20_UNIFORM_MARGINS_INDEPENDENT",
+      "endpoint": "H2_DYNAMIC_CVAR20",
+      "n_null_replicates": 1000,
+      "n_clusters_resampled": 120,
+      "n_wild_draws": 999,
+      "rejections_at_alpha_0p05": 32,
+      "empirical_rejection_rate_alpha_0p05": 0.032,
+      "rejection_rate_wilson_ci95": [
+        0.022757,
+        0.044825
+      ],
+      "target_nominal_alpha": 0.05,
+      "calibration_pass": true
+    },
+    {
+      "test_name": "H2_EQUAL_CVAR20_UNIFORM_POSITIVELY_PAIRED",
+      "endpoint": "H2_DYNAMIC_CVAR20",
+      "n_null_replicates": 1000,
+      "n_clusters_resampled": 120,
+      "n_wild_draws": 999,
+      "rejections_at_alpha_0p05": 31,
+      "empirical_rejection_rate_alpha_0p05": 0.031,
+      "rejection_rate_wilson_ci95": [
+        0.021924,
+        0.043665
+      ],
+      "target_nominal_alpha": 0.05,
+      "calibration_pass": true
+    },
+    {
+      "test_name": "H2_EQUAL_CVAR20_UNIFORM_NEGATIVELY_PAIRED",
+      "endpoint": "H2_DYNAMIC_CVAR20",
+      "n_null_replicates": 1000,
+      "n_clusters_resampled": 120,
+      "n_wild_draws": 999,
+      "rejections_at_alpha_0p05": 37,
+      "empirical_rejection_rate_alpha_0p05": 0.037,
+      "rejection_rate_wilson_ci95": [
+        0.026961,
+        0.050582
+      ],
+      "target_nominal_alpha": 0.05,
+      "calibration_pass": true
+    },
+    {
+      "test_name": "H2_EQUAL_CVAR20_DISCRETE_TIED_TAILS_PAIRED",
+      "endpoint": "H2_DYNAMIC_CVAR20",
+      "n_null_replicates": 1000,
+      "n_clusters_resampled": 120,
+      "n_wild_draws": 999,
+      "rejections_at_alpha_0p05": 127,
+      "empirical_rejection_rate_alpha_0p05": 0.127,
+      "rejection_rate_wilson_ci95": [
+        0.10778,
+        0.149075
+      ],
+      "target_nominal_alpha": 0.05,
+      "calibration_pass": false
+    },
+    {
+      "test_name": "H2_EQUAL_CVAR20_VOLATILE_MIXTURE_VS_CONSTANT",
+      "endpoint": "H2_DYNAMIC_CVAR20",
+      "n_null_replicates": 1000,
+      "n_clusters_resampled": 120,
+      "n_wild_draws": 999,
+      "rejections_at_alpha_0p05": 87,
+      "empirical_rejection_rate_alpha_0p05": 0.087,
+      "rejection_rate_wilson_ci95": [
+        0.071074,
+        0.106086
+      ],
+      "target_nominal_alpha": 0.05,
+      "calibration_pass": false
+    }
+  ]
+}

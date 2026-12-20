@@ -1,0 +1,35 @@
+{
+  "schema":"genesis.ig01.distribution-atlas/v1",
+  "status":"partial_source_and_historical_only",
+  "current_checkout_measurements":null,
+  "historical_population":{"id":"100K mixed","observations":[
+    {"kind":"retained_engine_allocation","layout":"R0","reported_value":249.74,"reported_unit":"MB","units_note":"rounded published value; exact bytes not inferred"},
+    {"kind":"retained_engine_allocation","layout":"P0","reported_value":211.65,"reported_unit":"MB","units_note":"rounded published value; exact bytes not inferred"},
+    {"kind":"retained_engine_allocation","layout":"P1","reported_value":179.58,"reported_unit":"MB","units_note":"rounded published value; exact bytes not inferred"},
+    {"kind":"retained_engine_allocation","layout":"P2","reported_value":124.93,"reported_unit":"MB","units_note":"rounded published value; exact bytes not inferred"},
+    {"kind":"posting_logical_payload_bytes","layout":"P2","value":49157552},
+    {"kind":"posting_capacity_bytes","layout":"P2","value":70282112},
+    {"kind":"posting_capacity_slack_bytes","layout":"P2","value":21124560},
+    {"kind":"aggregate_capacity_slack_bytes","layout":"P2","value":22572520},
+    {"kind":"modeled_capacity_bytes","layout":"P2","value":124934786},
+    {"kind":"measured_engine_live_bytes","layout":"P2","value":124934874},
+    {"kind":"model_residual_bytes","layout":"P2","value":88}
+  ]},
+  "distribution_dimensions":[
+    {"name":"posting list lengths/document frequencies","status":"not_measured_in_this_flight","reason":"observation file not emitted; no hidden rerun"},
+    {"name":"posting density and doc-ID gaps/clustering","status":"not_measured_in_this_flight"},
+    {"name":"exact impact f32 bit-pattern census and frequencies","status":"not_measured_in_this_flight"},
+    {"name":"cross-channel score-pattern repetition","status":"not_measured_in_this_flight"},
+    {"name":"occurrence counts per incidence and position deltas","status":"bounded_synthetic_only_for_roundtrip_not_distribution_census"},
+    {"name":"field/segment transitions and multiplicity","status":"bounded_synthetic_fixture_exercised; corpus_distribution_unavailable"},
+    {"name":"document/region exact repeated content","status":"not_measured; no new operational Library document bodies accessed"},
+    {"name":"source offsets and monotonicity","status":"not_measured_in_this_flight"}
+  ],
+  "source_layout_facts":[
+    "DensePosting stores a u32 internal document ID and f32 impact.",
+    "DensePos stores u16 field, u32 position, u16 segment.",
+    "P2 stream navigation walks encoded headers and currently materializes span descriptors in a temporary Vec during for_each_span.",
+    "P2 historical mixed-workload directory probes were 2003 versus 640 for R0/P0/P1; not LONGPROSE-specific."
+  ],
+  "interpretation":"No data-dependent codec recommendation is justified by the available distribution census. The next useful measurements are exact bit/value/gap distributions on the already-authorized historical development workloads, under a separately authorized later gate."
+}

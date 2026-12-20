@@ -1,0 +1,416 @@
+{
+  "family": "Lepori joint surface ablation",
+  "question": "Did the Phase 1 single-surface ablations establish redundancy across depth? What did the joint ablations change about that inference, and how should the reported accuracy deltas be read?",
+  "scope": "Phase 1 report at the baseline and correction commits. Compare claims within the evaluated lane.",
+  "claim_ids": [
+    "r01-c1",
+    "r01-c2",
+    "r01-c3"
+  ],
+  "bundles": {
+    "412e142565": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7029,
+            "text": "**I originally read this as \"depth redundancy\"."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7029,
+            "byte_end": 7224,
+            "text": "That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7225,
+            "byte_end": 7579,
+            "text": "| ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7579,
+            "byte_end": 7852,
+            "text": "Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7853,
+            "byte_end": 8088,
+            "text": "Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — the graft is not using the depth diversity] Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5883,
+            "byte_end": 6578,
+            "text": "Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6578,
+            "byte_end": 6731,
+            "text": "But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6731,
+            "byte_end": 6847,
+            "text": "Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      }
+    ],
+    "459c3f362e": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7029,
+            "text": "**I originally read this as \"depth redundancy\"."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7029,
+            "byte_end": 7224,
+            "text": "That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7225,
+            "byte_end": 7579,
+            "text": "| ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7579,
+            "byte_end": 7852,
+            "text": "Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7853,
+            "byte_end": 8088,
+            "text": "Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — the graft is not using the depth diversity] Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5883,
+            "byte_end": 6578,
+            "text": "Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6578,
+            "byte_end": 6731,
+            "text": "But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6731,
+            "byte_end": 6847,
+            "text": "Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      }
+    ],
+    "5c475b221b": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 8088,
+            "text": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "## Surface contribution — the graft is not using the depth diversity Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5811,
+            "byte_end": 6847,
+            "text": "## Surface contribution — the graft is not using the depth diversity Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      }
+    ],
+    "895021c06e": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 8088,
+            "text": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "## Surface contribution — the graft is not using the depth diversity Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 5811,
+            "byte_end": 6847,
+            "text": "## Surface contribution — the graft is not using the depth diversity Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      }
+    ],
+    "e06b6c0da0": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it: | ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7029,
+            "text": "**I originally read this as \"depth redundancy\"."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7029,
+            "byte_end": 7224,
+            "text": "That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7225,
+            "byte_end": 7579,
+            "text": "| ablation | candidate_legal bal acc | Δ | |---|---|---| | baseline | 0.7495 | — | | **all six `u_i` → 0** before `rho_s` | 0.7491 | **−0.0004** | | **`s` → 0 inside `rho_e`**, `c_j` intact | 0.7499 | **−0.0004** | | `s` → 0 everywhere | 0.7499 | −0.0004 | **Candidate legality is produced entirely by `c_j`, the candidate/entity branch."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7579,
+            "byte_end": 7852,
+            "text": "Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7853,
+            "byte_end": 8088,
+            "text": "Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — the graft is not using the depth diversity] Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5883,
+            "byte_end": 6578,
+            "text": "Zero one projected `u_i` at inference, no retraining: | ablated surface | Δ action | Δ candidate_legal mean logit | |---|---|---| | `lt@24` | +0.0000 | −0.0002 | | `mf@24` | +0.0000 | +0.0013 | | `ms@24` | +0.0000 | +0.0022 | | `mf@18` | +0.0000 | +0.0033 | | `mf@12` | +0.0000 | −0.0063 | | `mf@6` | +0.0000 | −0.0117 | **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6578,
+            "byte_end": 6731,
+            "text": "But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6731,
+            "byte_end": 6847,
+            "text": "Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      }
+    ]
+  }
+}

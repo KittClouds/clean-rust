@@ -1,0 +1,11 @@
+FPI-00 Stage 0B.2B-I-D Verdict (Decision E): S2 Retention & Exposure Work, Zero OOD Acquisition; Q2 h-Reset Rescues P0 L4
+[note_type=lesson | author=antigravity | revision=1 | status=active | authority=working_note | tags=fpi-00, stage-0b2b-id, decision-e, q0-q4, hold]
+
+Executed FPI-00 Stage 0B.2B-I-D (FPI-00-0B2BI-DIVERSITY-V01, BOUNDED_RULE_DIVERSITY_AND_CURRICULUM_DEVELOPMENT_ONLY) cleanly in 1,927.485 / 2,400.0 CPU-s (1,607.485s measured + 320.0s billed killed task-3582; DEV_CONFIRM strictly sealed).
+
+Verified empirical verdicts -> Decision E (HOLD):
+1. Gate 01 Q0-Q4 Causal Query Audit on L4 P0/P1: Refuted M-write-only cause on P0! Q1_M_readonly fails to rescue P0 (0.669->0.629 s20261204, 0.563->0.578 s20261205), whereas Q2_h_reset restores ALL P0 performance (0.92708 and 0.68316, beating Q4_indep_ref) because sequential h drift + single-step 0.5*M+obs_v dependence governed P0 sequential decay.
+2. Nested Diversity S2 c S6 c S18 c S54 c S135 (DEV_TRAIN): Full GF(3) slope span rank 4 reached at S6; support-free Bayes ceiling drops 0.5000 -> 0.5185 -> 0.4486 -> 0.3992 -> 0.3603.
+3. Matched 6 x 600-update runs (PlasticCTM_FastP_T4_W64 across D0 progressive, D1 exact shuffled multiset, D2 direct S135):
+   - Retention works & high-frequency exposure drives L4 selection: D0 retains L4 (0.9948 / 0.9792) through S135 u600 and D1 matches (0.9965 / 0.9965, ~3,223-3,255 eps/rule on r81/r83), while uniform D2 (~123-196 eps/rule) scores 0.3507 / 0.5946.
+   - Zero novel-operation acquisition: ALL 6 runs stay at chance on unseen E1 (0.326-0.348) and opened TUNE (r5 0.3158-0.3327, TUNE_fullrank 0.3061-0.3414 vs exact GF(3) 1.0000), with P slightly hurting TUNE_orig CLL (+0.006 to +0.093 nat over CI-B) despite hitting numerical rank_P=8/8 and eff_rank_2=2.11-2.42.

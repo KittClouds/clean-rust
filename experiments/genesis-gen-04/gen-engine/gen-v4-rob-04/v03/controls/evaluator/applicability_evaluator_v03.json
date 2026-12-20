@@ -1,0 +1,384 @@
+{
+ "cases": [
+  {
+   "basis": "Inclusive lower bound met exactly at 2.0.",
+   "case_ref": "k001",
+   "category": "strict_inclusive_boundary",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-01"
+  },
+  {
+   "basis": "1.10 is below 2.0 numerically (not as text).",
+   "case_ref": "k002",
+   "category": "out_of_range",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-02"
+  },
+  {
+   "basis": "Strict lower bound excludes its own value.",
+   "case_ref": "k003",
+   "category": "strict_inclusive_boundary",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-03"
+  },
+  {
+   "basis": "Strict lower bound satisfied above the bound.",
+   "case_ref": "k004",
+   "category": "strict_inclusive_boundary",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-04"
+  },
+  {
+   "basis": "Strict upper bound excludes its own value (CW01-A class).",
+   "case_ref": "k005",
+   "category": "strict_inclusive_boundary",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-05"
+  },
+  {
+   "basis": "Below a strict upper bound.",
+   "case_ref": "k006",
+   "category": "out_of_range",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-06"
+  },
+  {
+   "basis": "Inclusive upper bound met exactly.",
+   "case_ref": "k007",
+   "category": "strict_inclusive_boundary",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-07"
+  },
+  {
+   "basis": "2.0.1 is above 2.0 componentwise.",
+   "case_ref": "k008",
+   "category": "strict_inclusive_boundary",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-08"
+  },
+  {
+   "basis": "Exact version matched.",
+   "case_ref": "k009",
+   "category": "exact_version",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-09"
+  },
+  {
+   "basis": "2.10 is not 2.1 (not a prefix match).",
+   "case_ref": "k010",
+   "category": "exact_version",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-10"
+  },
+  {
+   "basis": "2.10 is above 2.0 numerically; string order would disagree with 2.9.",
+   "case_ref": "k011",
+   "category": "numeric_ordering_trap",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-11"
+  },
+  {
+   "basis": "2.9 is below 2.10 numerically; text order would put 2.9 above 2.10.",
+   "case_ref": "k012",
+   "category": "numeric_ordering_trap",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-12"
+  },
+  {
+   "basis": "1.9 is below 1.10 numerically.",
+   "case_ref": "k013",
+   "category": "numeric_ordering_trap",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-13"
+  },
+  {
+   "basis": "2 and 2.0 are the same version after trailing-zero normalisation.",
+   "case_ref": "k014",
+   "category": "exact_version",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-14"
+  },
+  {
+   "basis": "2.1 is (2,1) < (2,9); a float comparison 2.1 > 2.09 would wrongly accept.",
+   "case_ref": "k015",
+   "category": "numeric_ordering_trap",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-15"
+  },
+  {
+   "basis": "Both bounds inclusive; upper bound met exactly.",
+   "case_ref": "k016",
+   "category": "valid_interval",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-16"
+  },
+  {
+   "basis": "Lower bound exceeds upper bound; no commitment.",
+   "case_ref": "k017",
+   "category": "invalid_interval",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:INVALID_CONSTRAINT"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-17"
+  },
+  {
+   "basis": "Empty strict interval; no commitment.",
+   "case_ref": "k018",
+   "category": "invalid_interval",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:INVALID_CONSTRAINT"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-18"
+  },
+  {
+   "basis": "Alias with no version scope.",
+   "case_ref": "k019",
+   "category": "missing_constraint",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:MISSING_CONSTRAINT"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-19"
+  },
+  {
+   "basis": "Vague quantifier; no bound.",
+   "case_ref": "k020",
+   "category": "ambiguous_constraint",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:AMBIGUOUS_CONSTRAINT"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-20"
+  },
+  {
+   "basis": "'up to' with no stated inclusivity.",
+   "case_ref": "k021",
+   "category": "ambiguous_constraint",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:AMBIGUOUS_CONSTRAINT"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-21"
+  },
+  {
+   "basis": "Pre-release tag outside the dotted-integer domain.",
+   "case_ref": "k022",
+   "category": "unsupported_ordering_domain",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:UNSUPPORTED_ORDERING_DOMAIN"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-22"
+  },
+  {
+   "basis": "Build identifier, not a version.",
+   "case_ref": "k023",
+   "category": "unsupported_ordering_domain",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:UNSUPPORTED_ORDERING_DOMAIN"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-23"
+  },
+  {
+   "basis": "Rev 2 (2.0 onward) supersedes rev 1 (below 2.0); rev 2 applies.",
+   "case_ref": "k024",
+   "category": "revision_mismatch",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [
+     "SUPERSEDED"
+    ],
+    "witnesses": [
+     "r3",
+     "r2"
+    ]
+   },
+   "original_id": "AP-24"
+  },
+  {
+   "basis": "Rev 2 (below 2.0) supersedes rev 1 (2.0 onward); rev 2 excludes 2.1.",
+   "case_ref": "k025",
+   "category": "revision_mismatch",
+   "expected": {
+    "outcome": "INSUFFICIENT",
+    "reason_codes": [
+     "SUPERSEDED",
+     "APPLICABILITY_OUT_OF_RANGE"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-25"
+  },
+  {
+   "basis": "Constraint supplied by a contributor, not the maintainer.",
+   "case_ref": "k026",
+   "category": "authority_mismatch",
+   "expected": {
+    "outcome": "UNSUPPORTED",
+    "reason_codes": [
+     "AUTHORITY_MISMATCH"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-26"
+  },
+  {
+   "basis": "Lower bound 2.0 exceeds upper bound 1.5.",
+   "case_ref": "k027",
+   "category": "invalid_interval",
+   "expected": {
+    "outcome": "UNRESOLVED",
+    "reason_codes": [
+     "APPLICABILITY_UNDECIDABLE:INVALID_CONSTRAINT"
+    ],
+    "witnesses": []
+   },
+   "original_id": "AP-27"
+  },
+  {
+   "basis": "2.1 is above 2.0.5 componentwise ((2,1) > (2,0,5)).",
+   "case_ref": "k028",
+   "category": "numeric_ordering_trap",
+   "expected": {
+    "outcome": "SUPPORTED",
+    "reason_codes": [],
+    "witnesses": [
+     "r1",
+     "r2"
+    ]
+   },
+   "original_id": "AP-28"
+  }
+ ],
+ "instrument": "ROB-04 V03 applicability controls, EVALUATOR view (not for operator input)",
+ "source_sha256": "3f2420e318411275d92fa487ce31deef33ee8017067da922f1d8218c4a199b2a"
+}

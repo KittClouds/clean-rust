@@ -1,0 +1,11 @@
+275c275,276
+<     cluster_exact=cluster_members(gold)==cluster_members(pred)
+---
+>     # v04 correction: compare partitions (sets of member-span blocks), not raw identifier strings.
+>     cluster_exact=set(cluster_members(gold).values())==set(cluster_members(pred).values())
+284c285,287
+<     correct_singletons=sum(1 for s in resolved if gm[s]["entity_cluster_id"]==pm[s]["entity_cluster_id"] and
+---
+>     # v04 correction: a gold singleton is correct when the prediction also leaves it alone (partition agreement);
+>     # raw identifier equality between gold and predicted labels is not required.
+>     correct_singletons=sum(1 for s in resolved if

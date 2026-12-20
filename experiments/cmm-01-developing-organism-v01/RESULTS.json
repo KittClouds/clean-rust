@@ -1,0 +1,82 @@
+{
+  "schema": "cmm-01-results-v1",
+  "campaign": "cmm-01-developing-organism-v01",
+  "status": "ACTIVE_STAGE_A_PARTIAL",
+  "disposition": null,
+  "qualification": "HOLD",
+  "phase": "STAGE_A_ASSOCIATIVE_RECALL_REDUCED_REFERENCE_COMPLETE",
+  "source_commits_pinned": 3,
+  "prior_source_blob_crosschecks_passed": 3,
+  "parity_checks": "CPU_CELL_SMOKE_AND_SYNCHRONIZER_EQUATION_CHECKS_PASS; CROSS_IMPLEMENTATION_PARITY_PENDING",
+  "reference_benchmarks": "REDUCED_ASSOCIATIVE_RECALL_SCREEN_COMPLETE; COPY, PRIORITY_SORT, AND FEW_SHOT_REGRESSION_NOT_RUN",
+  "exact_mathematical_reference": "D3 restricted-RLS and CMM scalar denominator fixtures PASS; see DEVELOPMENTAL-SUFFICIENCY-ATLAS.md",
+  "hypotheses": {
+    "H1": "NOT_TESTED",
+    "H2": "NOT_TESTED",
+    "H3": "NOT_TESTED",
+    "H4": "NOT_TESTED",
+    "H5": "NOT_TESTED",
+    "H6": "NOT_TESTED"
+  },
+  "resource_blocker": "The RTX 3080 is actively used by an existing CUDA embedding service; do not begin GPU workload until it is idle and a fresh preflight clears resource limits.",
+  "notes": [
+    "The active global Torch environment (2.11.0+cu128) differs from both pinned upstream lockfiles.",
+    "Source pinning is provenance preparation, not source parity or reproduction.",
+    "Five pinned source-family cell/model smokes passed on CPU with deterministic replay and finite states; this does not reproduce paper benchmarks.",
+    "A3 completed six CPU-only reduced associative-recall runs: CMM and CMM-repository CTM, three seeds each; see the per-seed result atlas.",
+    "The upstream runner undercounted process CPU at child exit; independent process-tree receipts provide corrected lower bounds. Original records remain preserved.",
+    "No GPU training was run; the warm Phoenix CUDA embedding service remained active.",
+    "The owner identified Google Colab Pro as an option for heavier future runs; this A3 screen stayed local and CPU-only.",
+    "Metadata-only Library registration manifests are prepared for both the aborted A2 calibration and completed A3 screen; registration remains pending because the local V03 Library pipe is unavailable."
+  ],
+  "active_attempt_id": null,
+  "completed_reference_benchmark": {
+    "attempt_id": "A3-assoc-recall-cmm-vs-ctm-cpu-screen-20261212-01",
+    "status": "COMPLETE_REDUCED_SCALE_SCREEN",
+    "results_atlas": "experiments\\cmm-01-developing-organism-v01\\artifacts\\stage-a\\associative-recall-cpu-v02\\results-atlas.md",
+    "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+    "source_commit": "2bdb6a4d9720aa5014cdb13fc9edcea701952fc7",
+    "process_tree_cpu_hours_lower_bound": 5.080585833333333,
+    "models": [
+      "CMM",
+      "CTM"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "task": "AssociativeRecall",
+    "interpretation": "CTM had modestly better mean task metrics and lower model runtime in this reduced screen; descriptive only.",
+    "artifact_manifest": "experiments/cmm-01-developing-organism-v01/artifacts/stage-a/associative-recall-cpu-v02/artifact-manifest.json",
+    "artifact_manifest_sha256": "51ba5f817af3249a4fb16d89eebe1cb9efc826b097db5fc8fa5bf7cc20451458",
+    "execution_provenance": "experiments/cmm-01-developing-organism-v01/artifacts/stage-a/associative-recall-cpu-v02/execution-provenance.json",
+    "execution_provenance_sha256": "08132de6b182b64f4612943d2a262ba5f4856289f45a79f958a96f9de686b772",
+    "artifact_file_count_including_manifest": 127,
+    "retained_attempt_bytes_including_manifest": 7039366.0
+  },
+  "resource_use": {
+    "A2_partial_process_tree_cpu_hours_lower_bound": 0.25634,
+    "A3_reduced_screen_process_tree_cpu_hours_lower_bound": 5.080586,
+    "preflight_and_smoke_reserve_hours": 0.25,
+    "aggregate_CPU_ceiling_hours": 12,
+    "estimated_remaining_hours": 6.413074,
+    "A3_peak_observed_host_RAM_used_percent": 72.0,
+    "GPU_used_by_A3": false,
+    "Colab_Pro_available_for_future_heavier_runs": true
+  },
+  "library_registration": {
+    "status": "PREPARED_DRY_RUN; NOT_REGISTERED",
+    "manifests": [
+      {
+        "path": "experiments/cmm-01-developing-organism-v01/registrations/a2-assoc-recall-resource-calibration-20261212-01.json",
+        "sha256": "aefb8e0a32c1f13fcf36b0a39951eba40e0959de6f0e1afb56e9e757b6192f53"
+      },
+      {
+        "path": "experiments/cmm-01-developing-organism-v01/registrations/a3-associative-recall-reduced-screen-20261212-01.json",
+        "sha256": "e7103b4a83a9379d15d037763f7fc8ccd794a940242ff425c76f3e1aa6e662c0"
+      }
+    ],
+    "reason": "Local V03 library doctor could not connect to the local Library pipe. No registration write was attempted."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "kammi.fpi00.0b1.zero_plasticity_and_freeze_receipts.v1",
+  "gate": "PILOT-04 & PILOT-05",
+  "ci01_zero_plasticity_parity": {
+    "checkpoint": "3d98eec9afc4d43855e1342e64c65093ef763638c8ac2a3bb0e73950b18593a5",
+    "max_logit_diff_eta0_vs_zero_u_p": 0.0,
+    "max_prob_diff_eta0_vs_zero_u_p": 0.0,
+    "runtime_eta0_all_p_sha_identical_to_zero": true,
+    "passed": true
+  },
+  "ci02_nonzero_freeze_P": {
+    "freeze_tick": 24,
+    "immediate_warmup_P_frobenius_at_freeze": 2.44636,
+    "immediate_steps_24_to_63_distinct_p_shas": 1,
+    "delayed8_warmup_P_frobenius_at_freeze": 2.6086,
+    "delayed8_steps_24_to_63_distinct_p_shas": 1,
+    "decay_without_bypass_after_40_steps_counterfactual": 1.09035,
+    "passed": true
+  },
+  "exact_b6_frozen_control_parity": {
+    "max_prob_diff_vs_static_classifier_16w": 2.3813807981110102e-08,
+    "tolerance": 1e-05,
+    "passed": true
+  },
+  "ctm_base_T1_vs_T4_param_parity": {
+    "T1_params": 41931,
+    "T4_params": 41931,
+    "param_diff": 0,
+    "batch32_cpu_s_T1": 0.094,
+    "batch32_cpu_s_T4": 0.219
+  }
+}

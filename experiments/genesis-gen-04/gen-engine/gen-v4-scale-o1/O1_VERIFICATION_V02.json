@@ -1,0 +1,127 @@
+{
+ "schema": "genesis_o1.verification/v2",
+ "overall_status": "QUALIFIED_CORRECTNESS_PASS; DEFECT_C2_NOT_DETECTED_HISTORICAL; TIMING_NO_RESOLVED_CHANGE; NO_PROMOTION",
+ "qualification": {
+  "identity_repaired_build_rs": true,
+  "retrieval_source_unchanged": {
+   "direct_runtime_rs_sha256": "dd95bbecd4e8350fceafd75bfc7fa316afc60daf57df1497d571bf9cd46df9bf",
+   "pipeline_rs_sha256": "8fa75162e43af90c67d6d3e1c9ecb5c86ea01105f81783f456ce31355b31ca5e"
+  },
+  "final_source_tree_sha256": "3b8121c9d05ad8370a352d2d0d5176b9843c086b23def2e9d4ee14bbec86c3c4",
+  "historical_v1_status": "O1_HISTORICAL_V1_STATUS.md"
+ },
+ "qualified_correctness": {
+  "fixture_v2_final": {
+   "receipts": 6,
+   "digest_fields_vs_earlier_v02": 378,
+   "mismatches": 0,
+   "receipt_fields": [
+    "build_features",
+    "executable_path",
+    "executable_sha256",
+    "manifest_sha256",
+    "lockfile_sha256",
+    "source_tree_sha256"
+   ]
+  },
+  "lifecycle_v3": {
+   "configs": 4,
+   "retrieval_digests_match_reference": true,
+   "observation_digests_match_reference": true,
+   "fallback_steps": [
+    "fallback_compound",
+    "fallback_again",
+    "mixed_width"
+   ],
+   "compact_steps": [
+    "compact_plain",
+    "compact_after_fallback",
+    "compact_final"
+   ],
+   "observation_only_steps": [
+    "observe_only_after_fallback"
+   ]
+  },
+  "authoritative_parity_timing_matrix": {
+   "fields": 210000,
+   "mismatches": 0,
+   "paired_process_blocks": 30,
+   "admission": "continuous"
+  },
+  "golden": {
+   "reference": {
+    "checked": 7120,
+    "mismatches": 0
+   },
+   "compact": {
+    "checked": 7120,
+    "mismatches": 0
+   }
+  }
+ },
+ "resources": {
+  "allocation_per_query_identical": true,
+  "fallback_live_increase_bytes": 3072,
+  "fallback_live_increase_predicted_bytes": 3072,
+  "compact_reclaim_returns_to_baseline": true,
+  "resident_saving_fixture_bytes": 2816,
+  "resident_saving_fixture_predicted_bytes": 2816
+ },
+ "timing_v2": {
+  "scale10k_moderate": {
+   "median_reduction_pct": -0.29,
+   "positive_blocks": 3,
+   "negative_blocks": 3,
+   "reference_spread_pct": 9.1,
+   "compact_spread_pct": 11.5,
+   "disposition": "NO_RESOLVABLE_REGRESSION"
+  },
+  "scale10k_ubiquitous": {
+   "median_reduction_pct": 13.1,
+   "positive_blocks": 5,
+   "negative_blocks": 1,
+   "reference_spread_pct": 17.9,
+   "compact_spread_pct": 36.7,
+   "disposition": "MEASUREMENT_INCONCLUSIVE"
+  },
+  "scale10k_mixed": {
+   "median_reduction_pct": 11.52,
+   "positive_blocks": 6,
+   "negative_blocks": 0,
+   "reference_spread_pct": 11.9,
+   "compact_spread_pct": 15.8,
+   "disposition": "NO_RESOLVABLE_IMPROVEMENT"
+  },
+  "scale10k_rare": {
+   "median_reduction_pct": -11.08,
+   "positive_blocks": 2,
+   "negative_blocks": 4,
+   "reference_spread_pct": 37.4,
+   "compact_spread_pct": 43.6,
+   "disposition": "MEASUREMENT_INCONCLUSIVE"
+  },
+  "scale100k_mixed": {
+   "median_reduction_pct": 18.32,
+   "positive_blocks": 6,
+   "negative_blocks": 0,
+   "reference_spread_pct": 65.5,
+   "compact_spread_pct": 31.0,
+   "disposition": "NO_RESOLVABLE_IMPROVEMENT"
+  }
+ },
+ "historical_unqualified_v1": {
+  "shadow_checks": 782128360,
+  "shadow_mismatches": 0,
+  "defect_C1_detected": "14/14",
+  "defect_C2_detected": "0/14",
+  "feature_suites": "67/67 x4 (pre-repair)"
+ },
+ "canonical_identity": "25 of 25 (pre-run manifest); verified in the earlier pass and unaffected: no canonical file was edited in this pass",
+ "not_performed": [
+  "defect C2 engine trigger",
+  "rule-level encode/decode fixtures",
+  "fallback on SCALE populations (no additive groups)",
+  "feature-suite rerun after repair (not repeated per owner instruction)",
+  "tiered admission in V02 timing"
+ ]
+}

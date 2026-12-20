@@ -1,0 +1,74 @@
+{
+  "schema": "memory-ascent-ii-02c-retention-economics/v1",
+  "status": "MEASURED_DEVELOPMENT",
+  "population": {
+    "vectors": 4096,
+    "dimensions": 768,
+    "geometries": ["isotropic", "clustered", "anisotropic", "near_tied"],
+    "precision_modes": ["Q2", "Q4"],
+    "queries_per_geometry_precision": 32
+  },
+  "per_generation_bytes": {
+    "exact_numeric_slab": 12582912,
+    "exact_phxem001_page": 12976512,
+    "q2_payload": 836096,
+    "q4_payload": 1622528,
+    "per_vector_integrity_directory": 131242,
+    "q2_as_fraction_of_exact_page": 0.06444,
+    "q4_as_fraction_of_exact_page": 0.12504
+  },
+  "compressed_only_sqlite": {
+    "quantized_payload_bytes_all_eight_indexes": 9834496,
+    "passport_payload_bytes": 8791,
+    "database_payload_bytes": 9843287,
+    "database_file_bytes": 9936896,
+    "wal_bytes_before_close": 10065192,
+    "wal_bytes_after_close": 0,
+    "backup_file_bytes": 9936896,
+    "resource_count": 9,
+    "revision_count": 9,
+    "typed_dependency_relation_count": 8,
+    "exact_backing_absent": {"count": 8, "denominator": 8},
+    "file_trace_search_parity": {"count": 512, "denominator": 512},
+    "publication_us": 173658,
+    "metadata_activation_us": 180,
+    "reopen_us": 3624,
+    "idempotent_replay": true,
+    "sqlite_integrity_check": "PASS",
+    "backup_restore_parity": "PASS"
+  },
+  "per_case_activation_and_query_observations": [
+    {"geometry": "isotropic", "bits": 2, "activation_us": 2651, "search_p50_us": 223.0, "search_p95_us": 337.0, "session_64_queries_activation_plus_search_us": 18172},
+    {"geometry": "clustered", "bits": 2, "activation_us": 2813, "search_p50_us": 297.0, "search_p95_us": 331.0, "session_64_queries_activation_plus_search_us": 21231},
+    {"geometry": "anisotropic", "bits": 2, "activation_us": 2671, "search_p50_us": 184.0, "search_p95_us": 234.0, "session_64_queries_activation_plus_search_us": 15331},
+    {"geometry": "near_tied", "bits": 2, "activation_us": 2944, "search_p50_us": 229.0, "search_p95_us": 299.0, "session_64_queries_activation_plus_search_us": 18194},
+    {"geometry": "isotropic", "bits": 4, "activation_us": 5493, "search_p50_us": 306.0, "search_p95_us": 445.0, "session_64_queries_activation_plus_search_us": 25724},
+    {"geometry": "clustered", "bits": 4, "activation_us": 5028, "search_p50_us": 318.5, "search_p95_us": 473.0, "session_64_queries_activation_plus_search_us": 26415},
+    {"geometry": "anisotropic", "bits": 4, "activation_us": 4979, "search_p50_us": 280.0, "search_p95_us": 402.0, "session_64_queries_activation_plus_search_us": 23836},
+    {"geometry": "near_tied", "bits": 4, "activation_us": 5344, "search_p50_us": 291.5, "search_p95_us": 452.0, "session_64_queries_activation_plus_search_us": 25304}
+  ],
+  "memory_samples": [
+    {"phase": "dormant_after_reopen", "working_set_bytes": 13221888, "private_bytes": 7376896, "activated_quantized_payload_bytes": 0},
+    {"phase": "after_all_quantized_activations", "working_set_bytes": 22994944, "private_bytes": 16887808, "activated_quantized_payload_bytes": 9834496},
+    {"phase": "after_index_retirement", "working_set_bytes": 13131776, "private_bytes": 7008256, "activated_quantized_payload_bytes": 0}
+  ],
+  "policy_accounting_per_geometry_precision": {
+    "R0_exact_persistent_bytes": 12976512,
+    "R1_Q2_compressed_persistent_bytes": 836096,
+    "R1_Q4_compressed_persistent_bytes": 1622528,
+    "R2_exact_plus_Q2_persistent_bytes": 13812608,
+    "R2_exact_plus_Q4_persistent_bytes": 14599040,
+    "R3_exact_plus_Q2_plus_directory_persistent_bytes": 13943850,
+    "R3_exact_plus_Q4_plus_directory_persistent_bytes": 14730282,
+    "R3_64_candidate_numeric_slab_bytes": 196608
+  },
+  "interpretation": [
+    "R1 shows that approximate query execution can persist and operate without retaining the original exact vector payload; it cannot refine exactly, run a complete exact scan, or recover the original vectors.",
+    "The exact input digest in a compressed passport is provenance only and is not an execution or reconstruction dependency.",
+    "R2 and R3 byte values are payload accounting. They do not include all SQLite overhead, shared history, backups, passports or unrelated metadata unless separately listed.",
+    "The memory observations are whole-process Windows working-set/private-byte snapshots, not isolated allocation measurements. The process also retained precision traces and kernels.",
+    "R3 keeps exact backing persistently; its 64-row slab describes a bounded acquired batch, not capability to reconstruct or scan all exact vectors.",
+    "No old exact payloads were deleted; compressed-only persistence used an isolated synthetic database."
+  ],
+  "source_receipt": "runs/ii-02c-dev-v04/II-02C-RETENTION-RECEIPT.json"
+}

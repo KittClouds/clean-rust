@@ -1,0 +1,124 @@
+{
+  "artifact": "BC1-03-DEPENDENCY-AND-MODULE-CENSUS",
+  "candidate": "BC1-03-RELEASE-QUALIFICATION-v04",
+  "normal_tree": {
+    "path": "results/cargo-tree-normal.txt",
+    "sha256": "7b7dca336155d755b822955d5ef1afafa1899e94dc2273cb867329f1b5bbd718",
+    "deps": [
+      "rusqlite 0.43.0",
+      "serde 1.0.228",
+      "serde_json 1.0.145",
+      "sha2 0.10.9",
+      "thiserror 2.0.21",
+      "windows-sys 0.61.2"
+    ],
+    "hashbrown": "transitive via rusqlite/hashlink"
+  },
+  "allocation_feature_tree": {
+    "path": "results/cargo-tree-features-allocation.txt",
+    "sha256": "204e716e099f1d2161343d0ee2716ef774bc0e90546e9079ad41e9a92deed7e5",
+    "scope": "instrumented probe only"
+  },
+  "model_runtime_matches": [],
+  "pe_imports": {
+    "executable": "G:\\memory-ascent-bc1-02-target\\release\\bc1-03-gateway.exe",
+    "sha256": "1caf74d9b307600d3eef970e7aff5130284e80f5d592af1bab7c6d3edf453c0f",
+    "bytes": 2631680,
+    "pe_magic": "PE32+",
+    "import_directory_rva": 2511628,
+    "import_directory_bytes": 280,
+    "imports": [
+      "KERNEL32.dll",
+      "VCRUNTIME140.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "bcryptprimitives.dll",
+      "ntdll.dll"
+    ]
+  },
+  "loaded_modules_by_run": {
+    "1": [
+      "bc1-03-gateway.exe",
+      "bcryptprimitives.dll",
+      "KERNEL32.DLL",
+      "KERNELBASE.dll",
+      "ntdll.dll",
+      "ucrtbase.dll",
+      "VCRUNTIME140.dll"
+    ],
+    "2": [
+      "bc1-03-gateway.exe",
+      "bcryptprimitives.dll",
+      "KERNEL32.DLL",
+      "KERNELBASE.dll",
+      "ntdll.dll",
+      "ucrtbase.dll",
+      "VCRUNTIME140.dll"
+    ],
+    "3": [
+      "bc1-03-gateway.exe",
+      "bcryptprimitives.dll",
+      "KERNEL32.DLL",
+      "KERNELBASE.dll",
+      "ntdll.dll",
+      "ucrtbase.dll",
+      "VCRUNTIME140.dll"
+    ]
+  },
+  "process_children_by_run": {
+    "1": {
+      "application": [],
+      "conhost_in_job": [
+        {
+          "pid": 35352,
+          "parent_pid": 16564,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ]
+    },
+    "2": {
+      "application": [],
+      "conhost_in_job": [
+        {
+          "pid": 52156,
+          "parent_pid": 9432,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ]
+    },
+    "3": {
+      "application": [],
+      "conhost_in_job": [
+        {
+          "pid": 6544,
+          "parent_pid": 28996,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ]
+    }
+  },
+  "job_boundary": {
+    "assigned_before_resume": true,
+    "commit_cap_bytes": 268435456,
+    "kill_on_close": true,
+    "supervisor_outside_job": true
+  },
+  "post_workload_conclusion": {
+    "model_provider_or_tokenizer_observed": false,
+    "application_child_process_observed": false,
+    "HTTP_or_async_runtime_dependency_observed": false
+  }
+}

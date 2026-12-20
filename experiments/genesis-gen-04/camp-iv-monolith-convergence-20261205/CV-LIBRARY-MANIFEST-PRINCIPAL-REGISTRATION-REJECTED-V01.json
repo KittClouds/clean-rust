@@ -1,0 +1,23 @@
+{
+  "campaign": "genesis-camp-iv-monolith-convergence",
+  "run_slug": "principal-registration-rejected-invalid-protocol-digest-20261205-a001",
+  "title": "Principal result registration rejected before Library run creation",
+  "summary": "The initial metadata-only registration request was rejected before a research run was created because the supplied clean_timing_protocol configuration digest had 65 hexadecimal characters and was not a valid SHA-256. The rejected manifest and local request sidecar are preserved. This record preserves the failed registration attempt; no evidence was uploaded or overwritten. The corrected result registration is separate and uses a new run identity.",
+  "status": "failed",
+  "source_sha256": {
+    "frozen_source_tree": "5040e20630da6f49ec55dcba25497703703f5be71394ccf4ed522220484ccd8a"
+  },
+  "config_sha256": {
+    "rejected_manifest": "d0a668b992e2c5da0aac8275db6358d7cbeac54b38f3a83effa22ee274b0b378"
+  },
+  "provenance": {
+    "produced_by": {"label": "Phae (Codex)", "basis": "manifest_declared"},
+    "retention": "metadata_only"
+  },
+  "review": {"kind": "ai_only", "reviewers": ["Phae"]},
+  "tags": ["MONOLITH", "Camp IV", "registration-failure", "metadata-only", "proposed-evidence"],
+  "artifacts": [
+    {"path": "CV-LIBRARY-MANIFEST-PRINCIPAL-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Rejected manifest containing malformed digest"},
+    {"path": "CV-LIBRARY-MANIFEST-PRINCIPAL-V01.json.kammi-request.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Local request attempt sidecar; no Library run key was returned"}
+  ]
+}

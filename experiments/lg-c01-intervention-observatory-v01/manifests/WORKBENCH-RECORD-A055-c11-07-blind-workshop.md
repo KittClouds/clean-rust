@@ -1,0 +1,17 @@
+[record=research_run | campaign=lg-c01 | run=c11-07-blind-workshop | attempt=a055 | status=completed | authority=proposed | retention=metadata_only | review=ai_only, no independent human adjudication | produced_by=antigravity_maeris (self-declared)]
+
+Registered 2026-12-15T22:13:50Z. Root: C:/code land/clean-rust. Disposition: exploratory, qualification HOLD, C01-02+/ARIADNE/VELARI HOLD, AMPHORA SEALED.
+
+Summary: C11-07 WORKSHOP-00 PASSED across all 9 comparators on disjoint blind suite (seed=2341000). VESPER-LG-v3-experimental achieves net_U=+0.2161 (masked_nll=0.4796, ent_nll=1.7266, beyond_fp=0/5, iid_fp=0/5, melts=0, <=24.9KiB) beating FIXED (-0.0035), RANDOM (+0.1137), NO_ADMIT (-0.0186), NO_EXPAND (+0.0057), and ABL_NO_FACTORED (+0.1954), while reporting honestly that online ABL_NO_JOINT_MEMORY avoids bundle mem penalty in-session (+0.2190). Comm11 CPU=40.9688s (0.011380h <= 0.550h); Cumul=2.297183h (reserve=1.702817h >= 1.164197h); 17/17 frozen + v2 unchanged. Qualification=HOLD.
+
+Artifacts:
+- c11_07_workshop_receipt.json: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission11\c11_07_workshop_receipt.json | 3947 bytes | sha256 6e5f24490f8078e4a1e01bc9fe896fe33d24dd7c54d5c6f5b63f5a7679f009da (client-computed)
+- C11-BLIND-EVALUATION-MATRIX.json: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission11\C11-BLIND-EVALUATION-MATRIX.json | 7139 bytes | sha256 df9332426129403d24b21a28c1693e52d30b0a1e2b3fecab84c0c0f44705a30a (client-computed)
+- C11-WORKSHOP-DEVELOPMENTAL-TRACES.jsonl: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission11\C11-WORKSHOP-DEVELOPMENTAL-TRACES.jsonl | 966 bytes | sha256 44fb4549344dccce850573c78f64914f24ed23de0db19d2c7b878762a04b8576 (client-computed)
+- C11-RESOURCE-LEDGER.json: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\results\commission11\C11-RESOURCE-LEDGER.json | 3259 bytes | sha256 3de7b8bc16f86f400da4bf7a0238f8142e575c7018c03143424f819fc66310df (client-computed)
+- LG-C01-COMMISSION-11-REPORT.md: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\reports\LG-C01-COMMISSION-11-REPORT.md | 4628 bytes | sha256 9c42edb6b326aa0d5fdc95aa0b56138e3ece49c691213476e96a57f77e617f01 (client-computed)
+- C11-NEGATIVE-RESULTS.md: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\reports\C11-NEGATIVE-RESULTS.md | 2401 bytes | sha256 5a5093d63c619228c1b6ac0e142fa29242936d682a46a14df6ec1dd8dda61c8e (client-computed)
+- C11-MATHEMATICAL-FOUNDATIONS.md: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\reports\C11-MATHEMATICAL-FOUNDATIONS.md | 2073 bytes | sha256 1ad4b3bfd900a30cee63e8ff78ba66fc0eab362381e41c2b9e1bba7e0bf1bb9e (client-computed)
+- C11-QUALIFICATION-BOUNDARY.md: C:\code land\clean-rust\experiments\lg-c01-intervention-observatory-v01\reports\C11-QUALIFICATION-BOUNDARY.md | 1475 bytes | sha256 d338dfecebbb1963de6a66aba2b4886a41bc784a65e44f7c05122f023390dbd7 (client-computed)
+
+Related runs: research-run-lg-c01-c11-01-spectral-a049, research-run-lg-c01-c11-04-parallax2-a052, research-run-lg-c01-c11-05-joint-memory-a053, research-run-lg-c01-c11-06-psrf-a054

@@ -1,0 +1,9 @@
+FPI-SEAM-02 & Streaming Incremental Geometry Design (DESIGN_ONLY)
+[note_type=design_doc | author=antigravity | revision=1 | status=design_pending_review | authority=working_note | tags=fpi-00, fpi-seam-02, streaming-frame, design-commission, design-only]
+
+`DESIGN_ONLY` prospective plans derived from `FPI-SEAM-01G-GEOMETRY-V01` (`execution_authorized: false`, `0` neural fits authorized):
+
+1. **Prospective Streaming Incremental Frame Builder (`Gate 14`):** Assign $t = x_0$ cleanly on step 0 and allocate basis columns $B_{:, r} = \Delta_k$ lazily whenever incoming $x_k - t$ raises rank, noting unresolved bottlenecks (pre-basis redundant arrival requires hold-buffer; querying prior to rank 4 cannot construct $B^{-1}$; runtime rebasing of `e` is invalid without covariant factor transformations).
+2. **`FPI-SEAM-02` Preservation & Developmental Memory Design:** Train `F0` (`d=0`, `48,451` params) under matched `P` (`F-KP` & `F-P`) objectives and conduct **same-posterior `d` exchange** across equivalent Lex vs Arrival trajectories (`Gate 10` measured `||d_G03 - d_G05||_2 = 3.7316` despite `0.9948/1.0000` execution parity) under resolving, redundant, and adversarial histories.
+
+V3 Key: `research:fpi-seam-02-and-streaming-design-v01`.

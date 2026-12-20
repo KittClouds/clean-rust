@@ -1,0 +1,18 @@
+[package]
+name = "dv00a-r05-verifier"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+dv00a = { package = "discovery-virus-dv00a", path = "../.." }
+phoenix-alex = { path = "C:/code land/phoenix-library-shell-integrated-20261203/crates/phoenix-alex" }
+phoenix-analysis-contract = { path = "C:/code land/phoenix-library-shell-integrated-20261203/crates/phoenix-analysis-contract" }
+phoenix-scene-contract = { path = "C:/code land/phoenix-library-shell-integrated-20261203/crates/phoenix-scene-contract" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

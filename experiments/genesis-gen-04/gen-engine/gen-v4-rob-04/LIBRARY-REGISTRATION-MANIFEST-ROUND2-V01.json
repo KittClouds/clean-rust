@@ -1,0 +1,103 @@
+{
+  "campaign": "genesis-gen-04-rob-04",
+  "run_slug": "20261203-g1-v02-b1-prereg-v01",
+  "title": "ROB-04 round 2: G1 V01 FAIL preserved; V02 successor G1 FAIL (1 governance commitment, in-sample); B1 prospective contract drafted, not ratified",
+  "summary": "Round 2. V01 G1 FAIL preserved (14/47 outcome, 11 commitments, 4 governance). V02 successor (51 cases, 4 added controls, change ledger, operator_v02): integrity 11/11 PASS; 26/51 outcome agreement; 1 unsupported commitment (CW01-A, governance); pre-declared disposition FAIL. Operator v02 was developed in-sample on this fixture; results are not generalisation evidence. Earlier V02 PASS withdrawn (defect). B1: prospective execution contract drafted; not ratified; G2 and G3 not passed; audit roots were operator-read before the contract; no audit root has blind status. No GENESIS run. Exploratory; AI-only; metadata-only retention.",
+  "status": "succeeded",
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code agent (ROB-04 round 2: G1 finding, V02 successor, B1 contract)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "tags": [
+    "genesis",
+    "rob-04",
+    "g1",
+    "v02",
+    "successor",
+    "b1",
+    "preregistration",
+    "exploratory",
+    "ai-only"
+  ],
+  "artifacts": [
+    {
+      "path": "findings/G1_FINDING_V01.md",
+      "label": "G1 finding V01: intervention FAIL, 11 commitments, causal categories",
+      "media_type": "text/markdown",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "findings/G1_V02_SUCCESSOR_FINDING.md",
+      "label": "G1 successor finding V02: FAIL under pre-declared rule, disclosure, dimension question",
+      "media_type": "text/markdown",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "workbench/CHANGE_LEDGER_V02.json",
+      "label": "V02 change ledger: restatements, instrument repairs, added controls",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "workbench/cwb_v02.json",
+      "label": "B0 workbench successor v02, 51 synthetic cases (V01 unchanged)",
+      "media_type": "application/json",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "workbench/build_cwb_v02.py",
+      "label": "V02 workbench builder (reads frozen V01)",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "workbench/split_feasible_v02.py",
+      "label": "V02 feasible/evaluator split",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "workbench/validate_cwb_v02.py",
+      "label": "V02 structural validator",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "workbench/harness/operator_v02.py",
+      "label": "B0 reference decision contract v02 (lexical, same author)",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "workbench/harness/g1_eval_v02.py",
+      "label": "G1 V02 evaluation: integrity checks separated from agreement",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "receipts/CWB_VALIDATION_V02.json",
+      "label": "V02 structural validation receipt (PASS)",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "receipts/G1_EVALUATION_V02.json",
+      "label": "G1 V02 receipt: integrity 11/11 PASS; disposition FAIL (CW01-A)",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "b1/PREREGISTRATION_B1_V01.md",
+      "label": "B1 prospective execution contract v01 (draft; not ratified; G2 and G3 not passed)",
+      "media_type": "text/markdown",
+      "artifact_class": "design"
+    }
+  ]
+}

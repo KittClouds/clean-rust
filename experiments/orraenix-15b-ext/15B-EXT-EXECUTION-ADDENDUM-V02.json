@@ -1,0 +1,34 @@
+{
+  "schema_version": "15B-EXT-EXECUTION-ADDENDUM-v2",
+  "parent": "15B-EXT-EXECUTION-CONTRACT-V01.json",
+  "created_before_training_and_benchmark_scoring": true,
+  "attempt": "15B-ext-a005",
+  "reason": "Lock the actual pinned source schemas and avoid claiming LM-surprisal benchmarks from a transition parser.",
+  "wsc273": {
+    "actual_pinned_schema": {"text": "string", "pronoun": "string", "pronoun_loc": "int32", "options": "list[string]", "label": "int64"},
+    "operator": "training-derived form-to-Number sets from UD train; test only whether exactly one candidate option's final token shares a Number value with the pronoun; otherwise abstain. No gender list, semantic lexicon, or supplied gold antecedent.",
+    "limitation": "Agreement component only; parser structure and reflexive locality are not credited on WSC273."
+  },
+  "raw_text_parser_inputs": {
+    "tokenization": "deterministic regex over words and punctuation",
+    "upos": "train-derived majority form-to-UPOS table; unknown forms X; punctuation PUNCT; no external tagger",
+    "reporting": "UD gold-UPOS test remains parser-only diagnostic; raw-text runs report coverage and beam margins separately."
+  },
+  "syntaxgym_and_marvin_linzen": {
+    "readout": "parse completeness and margin distribution only",
+    "official_benchmark_accuracy": "not claimed; these suites' canonical targets use LM surprisal or paired grammaticality scoring, which the dependency parser does not provide",
+    "no_result_based_condition_selection": true
+  },
+  "fracas_med": {
+    "four_value_rule": "normalized exact or train-morphology-normalized identity with an explicit premise predicts EQUAL/entailed; all other pairs return UNKNOWN/abstain; no contradiction or upward/downward lexical entailment is inferred",
+    "med_frascas_overlap": "report separately by available source tags; no independence claim"
+  },
+  "cage_match": {
+    "scope": "deterministic algorithmic mechanism check, not natural-language benchmark evidence",
+    "A1": "explicit LIFO stack vs clause-gated delayed-event ring on generated punctuated nesting schedules",
+    "A2": "same comparison on generated zero-relativizer LIFO schedules",
+    "B": "delay ring vs explicit event queue on generated crossing multi-rate schedules",
+    "repetitions": 10000 per regime, fixed seed 1505, compare exact event bindings and operation counts"
+  },
+  "status": "execution specification frozen before fitting and output scoring"
+}
