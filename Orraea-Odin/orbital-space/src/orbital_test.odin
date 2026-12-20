@@ -30,3 +30,17 @@ test_o5_attractors_pack_and_warm_allocation :: proc(t: ^testing.T) {
 	testing.expect(t, warm == 0, "O5 zero warm allocations")
 }
 
+@(test)
+test_o6_astrolabe_sextant_exactness_and_warm_allocation :: proc(t: ^testing.T) {
+	r := run_o6()
+	testing.expect(t, r.quotient_exact, "O6 train-only quotient math and dense whitening parity")
+	testing.expect(t, r.role_lift_exact, "O6 entity-centered role subspace and strict B4 lift")
+	testing.expect(t, r.astrolabe_exact, "O6 antipode-safe probes, unframed cosine floor, and full-pool weight gate")
+	testing.expect(t, r.sextant_exact, "O6 exact Sextant top-10 parity on structured and isotropic DEV-shaped fixtures")
+	testing.expect(t, r.u1_exact, "O6 exact U(1) top-10 on five phase/radius distributions")
+	testing.expect(t, r.consensus_exact, "O6 multi-path attractor keeps coherent and contested evidence distinct")
+	testing.expect(t, r.warm_allocations == 0 && r.bad_frees == 0, "O6 zero warm allocations and bad frees across five search entry points")
+	testing.expect(t, r.false_exclusions == 0, "O6 no false exclusions")
+	testing.expect(t, r.structured_skipped*2 >= r.structured_total, "O6 structured item skip ratio at least 0.50")
+}
+

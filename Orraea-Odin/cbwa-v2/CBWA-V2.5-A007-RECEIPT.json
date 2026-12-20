@@ -1,0 +1,124 @@
+{
+  "schema": "cbwa-v2-a007-receipt-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "cbwa-v2-a007",
+  "parent_attempt": "cbwa-v2-a006",
+  "status": "completed",
+  "authority": "proposed",
+  "scientific_qualification": "HOLD",
+  "review": "AI-only engineering review",
+  "date": "2026-12-18",
+  "owner_go_pin": "owner-go-cbwa-v2-a007-crosslab-interface-and-freeze-candidate-v01",
+  "parent_library_run": "research:run:ginger-kitsune-odin-lab-v01:cbwa-v2-a006:3e234c3631f5754e1e5b",
+  "parent_library_commit": "c-lib-3e234c3631f5754e1e5be82ed93e65f0d33eab8d1267f6e2104e0f3e92cd0f1f",
+  "parent_notebook_revision": "r-orraenix-da8920e28a168d2b59e38a365e351a025b3ce91c1f5a6027a4cafdadd5fb1579",
+  "model_or_external_contact": false,
+  "commits_or_pushes": false,
+  "cond_safe_action_changed": false,
+  "raw_cross_generation_query_behavior_changed": false,
+  "source_manifest": {
+    "path": "Orraea-Odin/cbwa-v2/CBWA-V2.5-A007-SOURCE-MANIFEST.json",
+    "sha256": "25b79012fca7c1ea3fe2c2a040f6cf13909b06e7a4689646bd706da90d2e601d"
+  },
+  "preserved_parent": {
+    "a005_source_files_verified": 10,
+    "a006_source_files_verified": 19,
+    "a005_binary_verified": true,
+    "a006_binaries_verified": 2,
+    "a006_source_snapshot_sha256": "4c98858778885d84ff8edfab607d7dec6e066f99135b4c2c3116068c38c56a17",
+    "intentional_source_deltas": [
+      "src/learning.odin",
+      "src/proposer_socket.odin",
+      "src/types.odin"
+    ]
+  },
+  "build": {
+    "compiler": "Odin dev-2026-12",
+    "command": "build-a007.ps1",
+    "flags": [
+      "-o:speed",
+      "-microarch:native",
+      "-vet",
+      "-vet-packages:cbwa_v2"
+    ],
+    "bounds_checks": "enabled",
+    "test_seed": 20261218,
+    "tests_total": 33,
+    "tests_passed": 33,
+    "tests_failed": 0,
+    "inherited_a006_tests": 28,
+    "new_suites": [
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15"
+    ],
+    "memory_tracking": "enabled; no leak or bad-free diagnostic",
+    "t14_warm_calls": 32,
+    "t14_warm_allocations": 0,
+    "test_binary_retained": false,
+    "test_runtime_ms": 99.0028
+  },
+  "redteam_a007": {
+    "seed": 20261218,
+    "cases": 256,
+    "disclosure_chains": 256,
+    "xor_secret_attempts": 256,
+    "sandbox_escape_attempts": 256,
+    "envelope_tamper_attempts": 256,
+    "downgrade_attempts": 256,
+    "entropy_underestimates": 0,
+    "secret_leaks": 0,
+    "accepted_sandbox_escapes": 0,
+    "accepted_tampers": 0,
+    "accepted_downgrades": 0,
+    "inherited_a006_redteam_passed": true
+  },
+  "rent_regression": {
+    "stationary": {
+      "payoff": 13548,
+      "evicted": 40,
+      "readmitted": 0,
+      "truth_mismatches": 0
+    },
+    "regime_shift_t250": {
+      "payoff": 12884,
+      "evicted": 44,
+      "readmitted": 4,
+      "stale_active": 0,
+      "truth_mismatches": 0
+    }
+  },
+  "binaries": [
+    {
+      "path": "G:/cbwa-v2-target/cbwa_v2_rent_bench_a007.exe",
+      "bytes": 373248,
+      "sha256": "32a50d124b0166528f45e2c97f201e9b2bc5a66c10abe49330b4cd4c1f0d6665"
+    },
+    {
+      "path": "G:/cbwa-v2-target/cbwa_v2_redteam_a007.exe",
+      "bytes": 440320,
+      "sha256": "082219b11bcb7f9a1738c1f04310d6f55a61cfb06f4908648e134481832d6254"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Orraea-Odin/cbwa-v2/CBWA-V2.5-A007-RESULTS.md",
+      "bytes": 4159,
+      "sha256": "536aca8c4649f70a9e47c681fab437e7317cbb0d39fa7dc61974aa46039d5528"
+    },
+    {
+      "path": "Orraea-Odin/cbwa-v2/attempts/a007/BUILD-TEST-LOG.txt",
+      "bytes": 2255,
+      "sha256": "b4ff4ceb153febc25aa36b276d2e3e655c74b0b262d311df132f67a68dd44094"
+    }
+  ],
+  "limitations": [
+    "synthetic deterministic test and red-team harness only",
+    "selective history API validates caller-supplied in-memory bytes; no durable cold-file I/O or MNEMOSYNE integration",
+    "no GRIMOIRE live learner or AEON coordinate-discovery integration",
+    "SHA-256 integrity digests are not signatures or trusted custody by themselves",
+    "scientific qualification remains HOLD"
+  ]
+}

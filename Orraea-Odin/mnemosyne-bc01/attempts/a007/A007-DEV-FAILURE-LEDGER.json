@@ -1,0 +1,57 @@
+{
+  "schema": "mnemosyne-bc01-a007-development-failure-ledger-v1",
+  "attempt": "mnemosyne-bc01-a007",
+  "classification": "engineering and harness defects; no scientific gates or frozen data changed",
+  "entries": [
+    {
+      "id": "DEV-01",
+      "stage": "first compiler invocation",
+      "result": "failed",
+      "cause": "The invocation ran from the package directory without the repository kitsune collection; the newly added test also contained Odin-incompatible var declarations.",
+      "repair": "Compile from the repository root with -collection:kitsune=Orraea-Odin/kitsune-fst/src and use Odin typed declarations."
+    },
+    {
+      "id": "DEV-02",
+      "stage": "test-helper compilation",
+      "result": "failed",
+      "cause": "Odin rejects taking an address of a by-value procedure parameter and rejects slicing non-addressable array literals.",
+      "repair": "Copy the record into a local variable and bind byte arrays to locals before slicing."
+    },
+    {
+      "id": "DEV-03",
+      "stage": "test invocation from package directory",
+      "result": "failed",
+      "cause": "Five inherited tests could not resolve the repository-relative frozen a009 fixtures; a002 parity/open/tamper and a003 replay assertions failed with missing input paths.",
+      "repair": "Run Odin tests from the repository root. The same inherited suite passed from the corrected working directory."
+    },
+    {
+      "id": "DEV-04",
+      "stage": "scale and recovery test authoring",
+      "result": "failed",
+      "cause": "Additional Odin parser/type errors involved array literals in range expressions, var declarations, and signed/unsigned counter comparison.",
+      "repair": "Use named typed arrays, Odin declaration syntax, and explicit counter casts."
+    },
+    {
+      "id": "DEV-05",
+      "stage": "paged KAIROS cross-generation retraction control",
+      "result": "failed",
+      "cause": "The initial synthetic fixture put another informative HMM observation in G1, so retracting the informative G0 record correctly left the safe probability above the viability threshold.",
+      "repair": "Keep the informative likelihood only in G0; make later-generation HMM observations neutral, then verify the retraction changes Allow to Deny against both the paged gate and exact replay."
+    },
+    {
+      "id": "DEV-06",
+      "stage": "final script preflight",
+      "result": "failed before build or experiment execution",
+      "cause": "G0 stores absolute frozen paths, but the preflight verifier joined them to the repository root and reported a false missing-file error.",
+      "repair": "Resolve rooted manifest paths directly and join only relative paths to the workspace; no gates or frozen files were modified."
+    },
+    {
+      "id": "DEV-07",
+      "stage": "C-junction replay during first complete script pass",
+      "result": "independent and canonical tests passed; closeout stopped before results and artifact manifest",
+      "cause": "Odin test removes its generated executable after passing unless -keep-executable is supplied, so the required C: junction replay could not launch the canonical binary.",
+      "repair": "Pass -keep-executable to every final test build, preserve all partial receipt/log artifacts and the successful benchmark binary under failed-finalize-01, then rerun the complete seal."
+    }
+  ],
+  "disposition": "all listed defects were corrected before the final a007 build; failed intermediate binaries remain on G: under unique iterNNN names"
+}

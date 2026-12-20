@@ -2,7 +2,14 @@ package orbital_space
 
 import "core:math"
 
-Recruitment_Hit :: struct { node: Node_ID, fiber_index: u32, score: f64, hops: u32 }
+Recruitment_Hit :: struct {
+	node: Node_ID,
+	fiber_index: u32,
+	score: f64,
+	hops: u32,
+	transported: Quat,
+	support_mass: f64,
+}
 Recruit_State :: struct { node: Node_ID, carried: Quat, hops: u32, support: f64 }
 MAX_RECRUIT_STATES :: 4096
 
@@ -91,7 +98,14 @@ recruit_transported_facets :: proc "contextless" (bundle: ^Orbital_Bundle, seed:
 				if f.entity != bundle.anchors[state.node].entity do continue
 				sc := fiber_score(state.carried, f.z)
 				if sc.status != .Present do continue
-				candidate := Recruitment_Hit{state.node, u32(fi), sc.score*state.support, state.hops}
+				candidate := Recruitment_Hit{
+					node=state.node,
+					fiber_index=u32(fi),
+					score=sc.score*state.support,
+					hops=state.hops,
+					transported=state.carried,
+					support_mass=state.support,
+				}
 				insert_recruitment_hit(top, &count, candidate)
 			}
 		}

@@ -1,0 +1,35 @@
+{
+  "schema": "syve_resolve.k3_preregistration/v1",
+  "attempt": "ginger-kitsune-odin-lab-v01/syve-resolve/a022",
+  "frozen_utc": "2026-12-17T19:05:00Z",
+  "frozen_before": "first R4-K3 run; written after R4-K1/K2 passed, before any real-corpus output was produced",
+  "thresholds": {
+    "K_P": 64, "T_q": "max(eps, 0.10*M_vis)", "G_rare_df_frac": 0.15, "eps": 1e-6,
+    "router": {"INS": "zero_visible OR hits==0 OR (c_full<0.20 AND s_vis_hat<0.15) OR (u_oov>0.60 AND u_rare>0.70)",
+               "SUF": "c_full>=0.65 AND u_rare<=0.25 AND (delta_12>=0.15 OR clarity_1>=0.45)"},
+    "rm3": {"k_fb": "min(hits,5)", "m_max": 8, "df_min": 2, "df_frac_max": 0.25, "anchor": 0.70, "exp_scorer": "ZF_SPL_F_Plus (prior_scale 0)", "long_doc_Q": 3},
+    "assembly": {"K_M": 32, "sketch_k": 32, "shingle": 3, "pairs_P": 12, "weights": [0.35, 0.40, 0.25], "novelty_floor": 0.25, "cost_floor_bytes": 64, "adaptive_stop_U": 0.10},
+    "tie": {"rel": 1e-4, "max_cluster": 8, "window": 10},
+    "default_budget": {"items": 24, "bytes": 32768, "tokens": 1500}
+  },
+  "profiles": {"primary": "R2_E_ZFBXQ_RIDF", "secondary": "R2_B_OLXQ"},
+  "bootstrap": {"resamples": 10000, "seed": "0x2202B00757A92026", "ci": "2.5/97.5 percentiles of resampled mean paired difference"},
+  "definitions": {
+    "ranking": "nDCG@10 (2^g-1 gain), Recall@10, MRR@10 over graded qrels or witness passages (grade 1)",
+    "complete_at_budget_witness": "selection within item/byte/token budgets AND some witness alternative fully delivered, attachment-requiring witnesses only counted when atomic_objects",
+    "complete_at_budget_qrels": "selection within budgets AND at least one maximum-grade document delivered (S01, R2.3, long-doc have no witness sets)",
+    "controls": {"TopK10": "first 10 Ring 2 items, no budget enforcement", "SameItem": "Ring 2 prefix with R4-A's item count", "SameByte": "Ring 2 rank order, stop before exceeding R4-A delivered bytes", "RankPack": "Ring 2 rank order, skip items that do not fit item/byte/token budgets"},
+    "auroc_primary": "router ordinal INSUFFICIENT=2 > PARTIAL_GAP=1 > SUFFICIENT=0", "auroc_secondary": "1 - c_full",
+    "A2_Lex_positives": "R2.3 Q24/Q27/Q52/Q53 + GEN-00 diag_unobservable_v02 24 zero-overlap + 40 missing-entity partial-overlap battery (rarest-df query token replaced by a corpus-absent token) on diagnostic_ge_v02",
+    "A2_Lex_negatives": "R2.3 56 answerable + diagnostic_ge_v02 144 answerable",
+    "A2_Neg": "diag_unobservable_v02 16 DIAG_CORPUS_INSUFFICIENT_A2 'without stating' queries, logged LEXICALLY_INDISTINGUISHABLE_NEGATION_RESIDUAL, no special handling",
+    "long_doc_fixture": "LONGPROSE_DEV_V01 sections concatenated 3 at a time (non-repeated text); 36 smoke queries; relevance proxy = document containing the query's section_hint (NOT a human judgment)"
+  },
+  "dispositions": {
+    "R4-D": "EARNED iff K1/K2 pass AND primary A2-Lex AUROC >= 0.80 with CI lower > 0.50 AND <= 5% of answerable S01/R2.3/diagnostic_ge_v02 queries routed INSUFFICIENT; else HOLD",
+    "R4-R": "EARNED iff primary R4-R vs R4-0 nDCG@10 CI lower > 0 on >= 1 dataset AND CI upper >= 0 on every dataset; else HOLD",
+    "R4-A": "EARNED iff primary R4-A(fixed, atomic) vs RankPack AND vs SameByte Complete@Budget CI lower > 0 on >= 1 dataset with no significant regression on any dataset, AND Irrelevant_Attachment_Bytes <= RankPack; else HOLD",
+    "R4-Full": "EARNED iff R4-D EARNED AND (R4-R OR R4-A) EARNED AND 0 nDCG regressions on SUFFICIENT-routed queries AND no significant nDCG@10 regression vs R4-0 on S01/R2.3/GEN-00 AND tie trigger 32/32; else HOLD",
+    "freeze": "RING-4-FREEZE-V01.md only if >= 1 arm EARNED and R4-Full not regressing; otherwise HOLD, no freeze"
+  }
+}

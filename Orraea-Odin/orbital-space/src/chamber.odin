@@ -324,17 +324,19 @@ run_o5 :: proc() -> (pass: bool, corruption_count: int, warm_allocations: int) {
 	append(&b.edges,Hopf_Fiber_Edge{src=Node_ID(2),dst=Node_ID(0),rotor=quat_one,strength=1,traversal_cost=1,reverse_index=0})
 	sheaf:=Sheaf_Edge{src=Node_ID(0),dst=Node_ID(1),dim=2}; sheaf.a[0][0],sheaf.a[1][1]=1,1; sheaf.b[0][0],sheaf.b[1][1]=1,1; append(&b.sheaves,sheaf)
 	_ = os.make_directory_all("C:\\orbital-space-target")
-	file_status:=bundle_write_verified(&b,"C:\\orbital-space-target\\ORBP01-SPRINT1.orbp")
+	test_pack_path:="C:\\orbital-space-target\\orbital-space-a002-o5-test.orbp"
+	file_status:=bundle_write_verified(&b,test_pack_path)
 	packed,pst:=bundle_pack_bytes(&b); defer delete(packed)
 	loaded:=Orbital_Bundle{}
 	pack_ok:=pst==.Present && file_status==.Present && bundle_open_verified(packed,&loaded)==.Present && loaded.id==b.id && len(loaded.anchors)==3 && len(loaded.fibers)==1 && len(loaded.edges)==3 && len(loaded.sheaves)==1 && loaded.stamp==b.stamp
 	if len(loaded.anchors)>0 { for i in 0..<4 { if loaded.anchors[0].base[i]!=b.anchors[0].base[i] do pack_ok=false } }
-	file_bytes,file_err:=os.read_entire_file("C:\\orbital-space-target\\ORBP01-SPRINT1.orbp",context.allocator)
+	file_bytes,file_err:=os.read_entire_file(test_pack_path,context.allocator)
 	file_loaded:=Orbital_Bundle{}
 	if file_err!=nil || !bytes_equal(file_bytes,packed) || bundle_open_verified(file_bytes,&file_loaded)!=.Present do pack_ok=false
 	if len(file_loaded.edges)!=3 || len(file_loaded.sheaves)!=1 || file_loaded.stamp!=b.stamp do pack_ok=false
 	defer delete(file_loaded.anchors); defer delete(file_loaded.fibers); defer delete(file_loaded.edges); defer delete(file_loaded.sheaves)
 	defer delete(file_bytes)
+	defer os.remove(test_pack_path)
 	defer delete(loaded.anchors); defer delete(loaded.fibers); defer delete(loaded.edges); defer delete(loaded.sheaves)
 	corruption_count=0
 	if len(packed)>0 {
