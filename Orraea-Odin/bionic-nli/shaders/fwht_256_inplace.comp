@@ -1,0 +1,30 @@
+#version 450
+#include "common.glsl"
+
+// Standalone SignedBlockHadamard(256) used on attn_out [T, 768] before O projection.
+// Dispatch: (D / 256, T, 1).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t in_addr;    // [T, D] float32
+    uint64_t signs_addr; // [D] float32
+    uint64_t out_addr;   // [T, D] float32 (may alias in_addr)
+    uint     t_tokens;
+    uint     dim;
+} pc;
+
+shared float s_blk[256];
+
+void main() {
+    uint blk = gl_WorkGroupID.x;
+    uint t   = gl_WorkGroupID.y;
+    uint tid = gl_LocalInvocationID.x;
+    if (t >= pc.t_tokens) return;
+
+    uint d = blk * 256u + tid;
+    uint idx = t * pc.dim + d;
+    s_blk[tid] = CBufF32(pc.in_addr).v[idx] * CBufF32(pc.signs_addr).v[d];
+    barrier();
+    FWHT_256_SHARED_INPLACE(s_blk, tid);
+    BufF32(pc.out_addr).v[idx] = s_blk[tid];
+}

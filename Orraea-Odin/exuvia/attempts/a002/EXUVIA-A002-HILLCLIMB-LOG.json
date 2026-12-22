@@ -1,0 +1,13 @@
+{
+  "schema": "exuvia-a002-hillclimb-log-v1",
+  "attempt": "exuvia-a002",
+  "optimizations": [
+    {"id": "HC-01", "target": "EBCH(64,51,6) k<=5 exhaust", "baseline": "8303632 5-nested XOR checks", "optimized": "Odd-parity theorem (bit 12=1 precheck) + 637392 even-weight checks", "factor": "13.0x fewer checks, identical 0-cancellation proof"},
+    {"id": "HC-02", "target": "k<=2 & Bilinear pair decoding", "baseline": "O(2016) linear pair scan", "optimized": "16 KiB flat pair_lut[8192] O(1) lookup", "factor": "2016x fewer comparisons per decode (2016/2016 exact)"},
+    {"id": "HC-03", "target": "Bilinear 13x13 matrix M", "baseline": "676 naive derivative oracle calls (169*4)", "optimized": "Symmetric upper-triangle reuse f(x0)+f(x0^mr)+f(x0^mr^mc)", "factor": "92 probes exact (7.35x fewer oracle calls)"},
+    {"id": "HC-04", "target": "NOCTILUCA posterior check", "baseline": "O(r) u128 exponentiation (overflows at 85^19)", "optimized": "gcd-reduced precomputed monotone r* = 5 -> O(1) compare", "factor": "Zero overflow at r=1_000_000+"},
+    {"id": "HC-05", "target": "EXUVIA-a001 Meta_Overfitting_Detected", "baseline": "D_0=22.0 / D_1=25.0 on 50/50 mix", "optimized": "AP-04 Lag-Billed Polymath passive-first tripwire (C_route=0, C_lag=2)", "factor": "27.0 net (+2.0 over D_1, +5.0 over D_0)"},
+    {"id": "HC-06", "target": "EBCH(64,51,6) d_min>=6 proof", "baseline": "637,392 even-weight checks (1.36 ms da_g2 total)", "optimized": "Theorem-backed disjoint-pair injectivity (2,080 checks; cross-checked vs exhaustive)", "factor": "3,992x fewer checks vs 8,303,632 (measured post-HC06 timing in TIMING-SIDECAR)"},
+    {"id": "HC-07", "target": "Triangle_3Latch bilinear decode", "baseline": "Single edge pair only", "optimized": "Full 3-vertex sorted recovery {a, b, c} via edge-syndrome intersection", "factor": "Exact {5, 21, 50} 1-shot recovery"}
+  ]
+}

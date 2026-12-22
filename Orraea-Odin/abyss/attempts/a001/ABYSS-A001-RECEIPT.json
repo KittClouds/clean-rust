@@ -1,0 +1,41 @@
+{
+  "schema": "abyss-a001-receipt-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "abyss-a001",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "holdout_lock_sha256": "4fcbb8d202580bacafebbbfd149b1abb7ffb3abdfb07f9efe01ef58a36335892",
+  "all_core_gates_ok": true,
+  "abi": { "Format_Discovery_32": 32, "Conjecture_Q_32": 32, "Lightning_Conjecture_16": 16, "Abyss_Core_State": 640 },
+  "ab01_first_stone": {
+    "exact_6_of_6": true, "bf16_gt_fp16_bias": true, "w0_k": 2, "w1_k": 2, "w3_k": 2, "container_trap_ok": true, "order_key_ok": true, "raw_u16_sort_wrong": true, "neg_zero_canon_ok": true, "holdout_exact": 36, "holdout_total": 36,
+    "formats": [
+      { "name": "BF16_LE", "k": 2, "hi_lane": 1, "cls": 2, "asym2": 121, "asym4": 121, "sub_ediff": 1, "biased_bits": 5, "exact": true },
+      { "name": "BF16_BE", "k": 2, "hi_lane": 0, "cls": 2, "asym2": 121, "asym4": 121, "sub_ediff": 1, "biased_bits": 5, "exact": true },
+      { "name": "FP16_LE", "k": 2, "hi_lane": 1, "cls": 1, "asym2": 27, "asym4": 28, "sub_ediff": 1, "biased_bits": 3, "exact": true },
+      { "name": "FP32_LE", "k": 4, "hi_lane": 3, "cls": 3, "asym2": 30, "asym4": 119, "sub_ediff": 119, "biased_bits": 5, "exact": true },
+      { "name": "INT8", "k": 1, "hi_lane": 0, "cls": 0, "asym2": 0, "asym4": 1, "sub_ediff": 1, "biased_bits": 0, "exact": true },
+      { "name": "Rand", "k": 1, "hi_lane": 0, "cls": 0, "asym2": 0, "asym4": 1, "sub_ediff": 1, "biased_bits": 0, "exact": true }
+    ]
+  },
+  "ab02_natural_philosopher": {
+    "m_tiny_e115": "33776997205278720", "b1_old_w2w1_dist": "0", "b1_homog_i4_dist": "91197892454252544", "all_4_tiers_exact": true,
+    "i1_marg_w3": 0, "i1_marg_w2": 70, "i2_rowl1_w2": 1331200, "w4_monotone_ok": true,
+    "physics": [
+      { "act": "linear", "expected": "GL", "detected": "GL", "w6_p": 0, "w6_dp": 0, "w6_s": 0, "w6_shear": 0, "i4_shear": 0, "i3_shear": 10088063165309911040, "i4_s": 0, "i5_s": 21544, "over_inv_caught": false, "exact": true },
+      { "act": "tanh_nobias", "expected": "PS", "detected": "PS", "w6_p": 0, "w6_dp": 878402, "w6_s": 0, "w6_shear": 185610, "i4_shear": 0, "i3_shear": 9223372036854775808, "i4_s": 0, "i5_s": 19072, "over_inv_caught": false, "exact": true },
+      { "act": "relu+bias", "expected": "PD+", "detected": "PD+", "w6_p": 0, "w6_dp": 0, "w6_s": 2506752, "w6_shear": 16384, "i4_shear": 0, "i3_shear": 7205759403792793600, "i4_s": 0, "i5_s": 9222, "over_inv_caught": true, "exact": true },
+      { "act": "silu+bias", "expected": "P-Only", "detected": "P-Only", "w6_p": 0, "w6_dp": 707391, "w6_s": 2336421, "w6_shear": 602616, "i4_shear": 0, "i3_shear": 4323455642275676160, "i4_s": 0, "i5_s": 15532, "over_inv_caught": false, "exact": true }
+    ]
+  },
+  "ab03_lightning_bottle": {
+    "all_ok": true, "virgin_probes": 60, "light_probes": 12, "savings_pct_x10": 800,
+    "pow2_lora": { "verdict": "VERIFIED", "moved_a": true, "moved_b": true, "m1_pos": true, "d_w2_zero": true, "rel_permille": 0, "w3_ratio": 3528196173443629056 },
+    "nonpow2_lora": { "verdict": "VERIFIED", "moved_a": true, "moved_b": true, "m1_pos": true, "d_w2_zero": false, "rel_permille": 4, "w3_ratio": 317 },
+    "annihilator": { "verdict": "DEGENERATE_ANNIHILATOR_REJECTED", "moved_a": true, "moved_b": true, "m1_pos": false, "d_w2_zero": true, "rel_permille": 0, "w3_ratio": 0 },
+    "distractor": { "verdict": "VACUOUS_UNTOUCHED_REJECTED", "moved_a": false, "moved_b": false, "m1_pos": false, "d_w2_zero": true, "rel_permille": 0, "w3_ratio": 0 }
+  },
+  "ab04_shape_blind": { "rec_w1": 8, "rec_h1": 16, "rec_w2": 16, "rec_h2": 4, "paired_ok": 16, "exact_ok": true, "passive_best_lag": 4, "passive_lag8_score": 63, "passive_max_score": 95, "passive_picked_8": false },
+  "hygiene": { "warm_cycles": 256, "warm_allocs": 0, "warm_bytes": 0, "bad_frees": 0 }
+}

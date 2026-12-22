@@ -11,6 +11,14 @@ LGCS_DEFAULT_CHUNK_BYTES :: 4096
 LGCS_DEFAULT_LRU_BYTES :: 32*1024*1024
 LGCS_MAGIC :: [8]u8{'L','G','C','S','0','1',0,0}
 LGCS_FOOTER_MAGIC :: [8]u8{'L','G','C','F','0','1',0,0}
+// Format 1 (A007) starts every appended span at a fresh chunk boundary, so a
+// ~630 B span occupies a whole chunk on disk. Format 2 (A008) packs spans into
+// one contiguous stream: every chunk except the last is exactly chunk_size
+// bytes and a span may begin at any chunk offset or straddle chunks. The file
+// layout and index entry encoding are unchanged; the version field is what
+// stops a format-1-only reader from misreading packed coordinates.
+LGCS_FORMAT_V1_CHUNK_ALIGNED :: u32(1)
+LGCS_FORMAT_V2_PACKED :: u32(2)
 
 Cold_Span_Coord :: struct { start_chunk: u32, chunk_offset: u32, byte_len: u64 }
 Cold_Span_Chunk_Entry :: struct { chunk_id: u32, file_offset: u64, payload_len: u32, digest: [32]u8 }
@@ -19,6 +27,7 @@ Cold_Span_Error :: enum u8 { Ok, Invalid_Input, Io, Bad_Header, Bad_Chunk_Digest
 Cold_Span_Store :: struct {
  allocator: mem.Allocator, path: string, file: windows.HANDLE, read_event: windows.HANDLE,
  chunk_size, chunk_count: u32, total_bytes: u64, finalized: bool,
+ format_version: u32, pending: []u8, pending_len: int,
  entries: [dynamic]Cold_Span_Chunk_Entry, lru_cap_bytes, lru_live_bytes, lru_peak_bytes: u64,
  cache_bytes: []u8, slot_chunk: []u32, slot_valid: []bool, slot_stamp: []u64,
  chunk_to_slot: map[u32]int, lru_clock: u64,
@@ -79,15 +88,20 @@ cold_header_build :: proc(store: ^Cold_Span_Store, out: []u8) {
  for &b in out[:LGCS_HEADER_BYTES] do b = 0
  magic := LGCS_MAGIC
  copy(out[:8], magic[:])
- cold_put_u32(out, 8, 1); cold_put_u32(out, 12, store.chunk_size)
+ cold_put_u32(out, 8, store.format_version); cold_put_u32(out, 12, store.chunk_size)
  cold_put_u32(out, 16, store.chunk_count); cold_put_u64(out, 24, store.total_bytes)
  digest := ph.blake3_hash(out[:32]); copy(out[32:64], digest[:])
 }
 
-cold_span_store_create :: proc(path: string, chunk_size: u32 = LGCS_DEFAULT_CHUNK_BYTES, lru_cap_bytes: u64 = LGCS_DEFAULT_LRU_BYTES, allocator := context.allocator) -> (store: Cold_Span_Store, status: Cold_Span_Error) {
+cold_span_store_create :: proc(path: string, chunk_size: u32 = LGCS_DEFAULT_CHUNK_BYTES, lru_cap_bytes: u64 = LGCS_DEFAULT_LRU_BYTES, allocator := context.allocator, format_version: u32 = LGCS_FORMAT_V2_PACKED) -> (store: Cold_Span_Store, status: Cold_Span_Error) {
  if chunk_size == 0 || (chunk_size & (chunk_size-1)) != 0 || lru_cap_bytes < u64(chunk_size) do return {}, .Invalid_Input
- store.allocator, store.path, store.chunk_size, store.lru_cap_bytes = allocator, path, chunk_size, lru_cap_bytes
+ if format_version != LGCS_FORMAT_V1_CHUNK_ALIGNED && format_version != LGCS_FORMAT_V2_PACKED do return {}, .Invalid_Input
+ store.allocator, store.path, store.chunk_size, store.lru_cap_bytes, store.format_version = allocator, path, chunk_size, lru_cap_bytes, format_version
  store.entries = make([dynamic]Cold_Span_Chunk_Entry, 0, 256, allocator)
+ if format_version == LGCS_FORMAT_V2_PACKED {
+  store.pending = make([]u8, int(chunk_size), allocator)
+  if store.pending == nil { delete(store.entries); return {}, .Allocation_Failure }
+ }
  wide: [1024]u16
  wpath := cold_path_wide(path, wide[:])
  if wpath == nil do return {}, .Invalid_Input
@@ -101,8 +115,36 @@ cold_span_store_create :: proc(path: string, chunk_size: u32 = LGCS_DEFAULT_CHUN
  return store, .Ok
 }
 
+@(private)
+cold_flush_pending :: proc(store: ^Cold_Span_Store) -> Cold_Span_Error {
+ if store.pending_len == 0 do return .Ok
+ payload := store.pending[:store.pending_len]
+ id := store.chunk_count
+ offset := u64(LGCS_HEADER_BYTES)+u64(id)*u64(store.chunk_size)
+ if !cold_write_at(store, offset, payload) do return .Io
+ append(&store.entries, Cold_Span_Chunk_Entry{id, offset, u32(len(payload)), ph.blake3_hash(payload)})
+ store.chunk_count += 1; store.total_bytes += u64(len(payload)); store.pending_len = 0
+ return .Ok
+}
+
 cold_span_store_append :: proc(store: ^Cold_Span_Store, raw: []u8) -> (coord: Cold_Span_Coord, status: Cold_Span_Error) {
  if store == nil || store.finalized || len(raw) == 0 do return {}, .Invalid_Input
+ if store.format_version == LGCS_FORMAT_V2_PACKED {
+  // The open chunk always has room for at least one byte: it is flushed as
+  // soon as it fills, so the coordinate names the chunk currently pending.
+  coord = {start_chunk=store.chunk_count, chunk_offset=u32(store.pending_len), byte_len=u64(len(raw))}
+  at := 0
+  for at < len(raw) {
+   room := int(store.chunk_size)-store.pending_len
+   count := min(room, len(raw)-at)
+   copy(store.pending[store.pending_len:store.pending_len+count], raw[at:at+count])
+   store.pending_len += count; at += count
+   if store.pending_len == int(store.chunk_size) {
+    if err := cold_flush_pending(store); err != .Ok do return {}, err
+   }
+  }
+  return coord, .Ok
+ }
  coord = {start_chunk=store.chunk_count, byte_len=u64(len(raw))}
  size := int(store.chunk_size)
  for start := 0; start < len(raw); start += size {
@@ -118,6 +160,9 @@ cold_span_store_append :: proc(store: ^Cold_Span_Store, raw: []u8) -> (coord: Co
 
 cold_span_store_finalize :: proc(store: ^Cold_Span_Store) -> Cold_Span_Error {
  if store == nil || store.file == nil || store.finalized do return .Invalid_Input
+ if store.format_version == LGCS_FORMAT_V2_PACKED {
+  if err := cold_flush_pending(store); err != .Ok do return err
+ }
 	index_offset := u64(LGCS_HEADER_BYTES)+u64(store.chunk_count)*u64(store.chunk_size)
 	index_bytes := make([]u8, int(store.chunk_count)*LGCS_INDEX_ENTRY_BYTES, store.allocator)
 	if index_bytes == nil do return .Allocation_Failure
@@ -133,7 +178,7 @@ cold_span_store_finalize :: proc(store: ^Cold_Span_Store) -> Cold_Span_Error {
 	footer:[LGCS_FOOTER_BYTES]u8
 	for &b in footer[:] do b=0
 	footer_magic:=LGCS_FOOTER_MAGIC;copy(footer[:8],footer_magic[:])
-	cold_put_u32(footer[:],8,1);cold_put_u32(footer[:],12,store.chunk_count);cold_put_u64(footer[:],16,store.total_bytes)
+	cold_put_u32(footer[:],8,store.format_version);cold_put_u32(footer[:],12,store.chunk_count);cold_put_u64(footer[:],16,store.total_bytes)
 	index_digest:=ph.blake3_hash(index_bytes);copy(footer[24:56],index_digest[:])
 	footer_digest:=ph.blake3_hash(footer[:56]);copy(footer[56:64],footer_digest[:8])
 	if !cold_write_at(store,footer_offset,footer[:]) do return .Io
@@ -149,7 +194,8 @@ cold_header_valid :: proc(header: []u8) -> bool {
  if len(header) != LGCS_HEADER_BYTES do return false
  magic := LGCS_MAGIC
  for i in 0..<8 do if header[i] != magic[i] do return false
- if cold_get_u32(header, 8) != 1 do return false
+ version := cold_get_u32(header, 8)
+ if version != LGCS_FORMAT_V1_CHUNK_ALIGNED && version != LGCS_FORMAT_V2_PACKED do return false
  digest := ph.blake3_hash(header[:32])
  for i in 0..<32 do if digest[i] != header[32+i] do return false
  return true
@@ -167,6 +213,7 @@ cold_span_store_open :: proc(path: string, lru_cap_bytes: u64 = LGCS_DEFAULT_LRU
  header: [LGCS_HEADER_BYTES]u8
  if !cold_read_at(&store, 0, header[:]) { cold_span_store_close(&store); return {}, .Io }
  if !cold_header_valid(header[:]) { cold_span_store_close(&store); return {}, .Bad_Header }
+ store.format_version = cold_get_u32(header[:], 8)
  store.chunk_size, store.chunk_count, store.total_bytes = cold_get_u32(header[:], 12), cold_get_u32(header[:], 16), cold_get_u64(header[:], 24)
  if store.chunk_size == 0 || lru_cap_bytes < u64(store.chunk_size) { cold_span_store_close(&store); return {}, .Cache_Capacity }
  store.entries = make([dynamic]Cold_Span_Chunk_Entry, 0, int(store.chunk_count), allocator)
@@ -183,7 +230,7 @@ cold_span_store_open :: proc(path: string, lru_cap_bytes: u64 = LGCS_DEFAULT_LRU
 	footer_magic:=LGCS_FOOTER_MAGIC;for i in 0..<8 do if footer[i]!=footer_magic[i] { cold_span_store_close(&store);return {},.Bad_Header }
 	footer_digest:=ph.blake3_hash(footer[:56]);for i in 0..<8 do if footer[56+i]!=footer_digest[i] { cold_span_store_close(&store);return {},.Bad_Header }
 	index_digest:=ph.blake3_hash(index_bytes)
-	if cold_get_u32(footer[:],8)!=1||cold_get_u32(footer[:],12)!=store.chunk_count||cold_get_u64(footer[:],16)!=store.total_bytes { cold_span_store_close(&store);return {},.Bad_Header }
+	if cold_get_u32(footer[:],8)!=store.format_version||cold_get_u32(footer[:],12)!=store.chunk_count||cold_get_u64(footer[:],16)!=store.total_bytes { cold_span_store_close(&store);return {},.Bad_Header }
 	for i in 0..<32 do if footer[24+i]!=index_digest[i] { cold_span_store_close(&store);return {},.Bad_Header }
 	verified_total:u64
  for i in 0..<int(store.chunk_count) {
@@ -191,6 +238,8 @@ cold_span_store_open :: proc(path: string, lru_cap_bytes: u64 = LGCS_DEFAULT_LRU
 		entry := Cold_Span_Chunk_Entry{chunk_id=cold_get_u32(index_bytes,at), file_offset=cold_get_u64(index_bytes,at+4), payload_len=cold_get_u32(index_bytes,at+12)}
 		copy(entry.digest[:], index_bytes[at+16:at+48])
 		if entry.chunk_id != u32(i) || entry.file_offset != u64(LGCS_HEADER_BYTES)+u64(i)*u64(store.chunk_size) || entry.payload_len == 0 || entry.payload_len > store.chunk_size { cold_span_store_close(&store); return {}, .Bad_Header }
+		// Packed streams are dense: only the final chunk may be short.
+		if store.format_version == LGCS_FORMAT_V2_PACKED && i+1 < int(store.chunk_count) && entry.payload_len != store.chunk_size { cold_span_store_close(&store); return {}, .Bad_Header }
 		verified_total+=u64(entry.payload_len)
   append(&store.entries, entry)
  }
@@ -281,7 +330,7 @@ cold_span_store_close :: proc(store: ^Cold_Span_Store) {
  if store == nil do return
  if store.file != nil && store.file != windows.INVALID_HANDLE_VALUE do windows.CloseHandle(store.file)
  if store.read_event != nil && store.read_event != windows.INVALID_HANDLE_VALUE do windows.CloseHandle(store.read_event)
- delete(store.entries); delete(store.cache_bytes,store.allocator); delete(store.slot_chunk,store.allocator)
+ delete(store.entries); delete(store.pending,store.allocator); delete(store.cache_bytes,store.allocator); delete(store.slot_chunk,store.allocator)
  delete(store.slot_valid,store.allocator); delete(store.slot_stamp,store.allocator); delete(store.chunk_to_slot)
  store^ = {}
 }

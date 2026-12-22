@@ -1,0 +1,80 @@
+#version 450
+#include "common.glsl"
+
+// Token embedding row lookup & dequantization into F32 vector.
+// Supports qtype: 0=F32, 1=F16, 2=Q4_0, 8=Q8_0, 12=Q4_K, 14=Q6_K.
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t table_addr;
+    uint64_t out_addr;
+    uint64_t token_addr; // if non-zero, read token id from GPU buffer (for autonomous decode)
+    uint     token_id;
+    uint     dim;
+    uint     qtype;
+} pc;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.dim) return;
+    uint tok = (pc.token_addr != 0ul) ? uint(BufI32(pc.token_addr).v[0]) : pc.token_id;
+    BufF32 op = BufF32(pc.out_addr);
+
+    if (pc.qtype == 0u) {
+        uint64_t row = pc.table_addr + uint64_t(tok) * uint64_t(pc.dim) * 4ul;
+        op.v[i] = CBufF32(row).v[i];
+    } else if (pc.qtype == 1u) {
+        uint64_t row = pc.table_addr + uint64_t(tok) * uint64_t(pc.dim) * 2ul;
+        op.v[i] = float(CBufF16(row).v[i]);
+    } else if (pc.qtype == 8u) {
+        uint64_t row_bytes = uint64_t(pc.dim / 32u) * 34ul;
+        uint64_t blk = pc.table_addr + uint64_t(tok) * row_bytes + uint64_t(i / 32u) * 34ul;
+        float d = float(CBufQ8_0(blk).d);
+        int8_t q = CBufI8(blk + 2ul).v[i & 31u];
+        op.v[i] = d * float(q);
+    } else if (pc.qtype == 2u) {
+        uint64_t row_bytes = uint64_t(pc.dim / 32u) * 18ul;
+        uint64_t blk = pc.table_addr + uint64_t(tok) * row_bytes + uint64_t(i / 32u) * 18ul;
+        float d = float(CBufQ4_0(blk).d);
+        uint r = i & 31u;
+        uint byte_v = uint(CBufU8(blk + 2ul).v[r & 15u]);
+        uint q = (r < 16u) ? (byte_v & 0x0Fu) : (byte_v >> 4);
+        op.v[i] = d * float(int(q) - 8);
+    } else if (pc.qtype == 12u) {
+        uint64_t row_bytes = uint64_t(pc.dim / 256u) * 144ul;
+        uint64_t blk = pc.table_addr + uint64_t(tok) * row_bytes + uint64_t(i / 256u) * 144ul;
+        uint r = i & 255u;
+        uint is = r / 64u;
+        uint sub = r & 63u;
+        uint j = is * 2u + (sub >> 5);
+        uint sc, m;
+        get_scale_min_k4(j, blk + 4ul, sc, m);
+        float d = float(CBufQ4_K(blk).d);
+        float dmin = float(CBufQ4_K(blk).dmin);
+        uint byte_v = uint(CBufU8(blk + 16ul).v[is * 32u + (sub & 31u)]);
+        uint q = (sub < 32u) ? (byte_v & 0x0Fu) : (byte_v >> 4);
+        op.v[i] = d * float(sc) * float(q) - dmin * float(m);
+    } else if (pc.qtype == 14u) {
+        uint64_t row_bytes = uint64_t(pc.dim / 256u) * 210ul;
+        uint64_t blk = pc.table_addr + uint64_t(tok) * row_bytes + uint64_t(i / 256u) * 210ul;
+        uint r = i & 255u;
+        uint h = r / 128u;
+        uint rem = r & 127u;
+        uint quad = rem / 32u;
+        uint l = rem & 31u;
+        uint is = l / 16u;
+        uint ql_idx = h * 64u + ((quad & 1u) * 32u) + l;
+        uint qh_idx = h * 32u + l;
+        uint sc_idx = h * 8u + is + quad * 2u;
+        uint ql_b = uint(CBufU8(blk).v[ql_idx]);
+        uint qh_b = uint(CBufU8(blk + 128ul).v[qh_idx]);
+        uint low4 = (quad < 2u) ? (ql_b & 0x0Fu) : (ql_b >> 4);
+        uint hi2  = (qh_b >> (quad * 2u)) & 3u;
+        int q = int(low4 | (hi2 << 4)) - 32;
+        int sc = int(CBufI8(blk + 192ul).v[sc_idx]);
+        float d = float(CBufQ6_K(blk).d);
+        op.v[i] = d * float(sc) * float(q);
+    } else {
+        op.v[i] = 0.0;
+    }
+}

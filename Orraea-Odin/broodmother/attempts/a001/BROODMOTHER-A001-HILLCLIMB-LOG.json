@@ -1,0 +1,16 @@
+{
+  "schema": "broodmother-a001-hillclimb-log-v1",
+  "holdout_lock_sha256": "d88bf0b7ea8ad03bcf0ad5d772ff632dcb2409dece893afe4210dc7c91bfab4c",
+  "arena_a_real_organ_holdout": { "frozen": 11821, "random": 10840, "engineer": 10617, "warper_static": 12160, "loom_add": 11851, "loom_sat_or": 11607 },
+  "arena_b_self_dropout": { "edges": 9, "worst_5cond": 1879, "discovery_calls": 15195, "hold_double_glitch": 1819, "hold_flicker": 694, "hold_fy_mc": 1689, "hold_both_missing": 999, "single_twin_worst": 1026 },
+  "arena_c_10knob": { "space": 1048576, "global_opt": 2035, "local_only": 1620, "local_calls": 512, "sentinel_cone": 2035, "sentinel_calls": 540, "caught_k9_partner": 2 },
+  "arena_d_pareto_switch": { "static": 9630, "engineer": 11420, "single_loom": 11510, "pareto_switch": 11213, "switch_cost_paid": 72 },
+  "entries": [
+    { "arena": "A_HC-RealOrgan-Brood", "name": "a1_static_coord_loom", "verdict": "SWAM", "dev_score": 4438, "hold_score": 12160, "rival_score": 10617, "billed_ops": 588, "edges_used": 0, "note": "vs Competent_Adaptive_Engineer on 12 unseen BM-01 seeds" },
+    { "arena": "A_HC-RealOrgan-Brood", "name": "a2_sparse_add_loom", "verdict": "SWAM", "dev_score": 4313, "hold_score": 11851, "rival_score": 10617, "billed_ops": 324, "edges_used": 4, "note": "phase-decomposed sparse ADD edges discovered on dev" },
+    { "arena": "A_HC-RealOrgan-Brood", "name": "a3_sat_or_redun_loom", "verdict": "SWAM", "dev_score": 4244, "hold_score": 11607, "rival_score": 10617, "billed_ops": 324, "edges_used": 6, "note": "SAT_OR_MAX (s0 OR s2) shock wiring discovered on dev" },
+    { "arena": "B_HC-SelfDropout", "name": "b1_self_mask_or_loom", "verdict": "SWAM", "dev_score": 1879, "hold_score": 1689, "rival_score": 1026, "billed_ops": 15195, "edges_used": 9, "note": "zero oracle labels; matches 1879 oracle; both_missing=999 ceiling" },
+    { "arena": "C_HC-NinthKnob-ActiveCone", "name": "c1_10knob_sentinel_cone", "verdict": "SWAM", "dev_score": 1620, "hold_score": 2035, "rival_score": 2035, "billed_ops": 540, "edges_used": 2, "note": "4^10=1,048,576 exact opt; catches distant k9<->k2 hinge" },
+    { "arena": "D_HC-Pareto-Phenotype-Switch", "name": "d1_3daughter_meta_switch", "verdict": "MIXED", "dev_score": 11510, "hold_score": 11213, "rival_score": 11420, "billed_ops": 60, "edges_used": 3, "note": "3 unseen 5-phase orders; -6 switch cost + -9 routing/phase" }
+  ]
+}

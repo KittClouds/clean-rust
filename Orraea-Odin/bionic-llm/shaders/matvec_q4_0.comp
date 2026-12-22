@@ -1,0 +1,49 @@
+#version 450
+#include "common.glsl"
+
+// Q4_0 x Q8_1 dp4a GEMV: one subgroup per output row (dynamic gl_SubgroupSize).
+// Q4_0 block (18 B): f16 d, uint8 qs[16]. low nibble -> 0..15, high nibble -> 16..31.
+// dot = d * (d_x * sum(q * x_q) - 8 * s_x)
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_addr;
+    uint64_t x_addr; // Q8_1 blocks (36 B stride)
+    uint64_t out_addr;
+    uint     cols;   // multiple of 32
+    uint     rows;
+} pc;
+
+void main() {
+    uint row = gl_WorkGroupID.x * gl_NumSubgroups + gl_SubgroupID;
+    if (row >= pc.rows) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg = gl_SubgroupSize;
+    uint n_blks = pc.cols >> 5;
+    uint64_t row_addr = pc.w_addr + uint64_t(row) * uint64_t(n_blks) * 18ul;
+
+    float acc = 0.0;
+    for (uint b = lane; b < n_blks; b += sg) {
+        uint64_t wa = row_addr + uint64_t(b) * 18ul;
+        uint64_t xa = pc.x_addr + uint64_t(b) * 36ul;
+        float dw = float(CBufQ4_0(wa).d);
+        float dx = float(BufQ8_1(xa).d);
+        float sx = float(BufQ8_1(xa).s);
+        CBufU32 xp = CBufU32(xa + 4ul);
+
+        int sum_i = 0;
+        for (uint j = 0u; j < 4u; ++j) {
+            uint q4 = load_u32_a2(wa + 2ul + uint64_t(j) * 4ul);
+            int q_lo = int(q4 & 0x0F0F0F0Fu);
+            int q_hi = int((q4 >> 4) & 0x0F0F0F0Fu);
+            sum_i += dotPacked4x8EXT(q_lo, int(xp.v[j]));
+            sum_i += dotPacked4x8EXT(q_hi, int(xp.v[j + 4u]));
+        }
+        acc += dw * (dx * float(sum_i) - 8.0 * sx);
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        BufF32(pc.out_addr).v[row] = acc;
+    }
+}

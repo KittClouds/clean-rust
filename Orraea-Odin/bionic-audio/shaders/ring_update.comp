@@ -1,0 +1,39 @@
+#version 450
+#include "common.glsl"
+
+// Updates a causal left-context ring buffer [L, C] after consuming x [T, C].
+// phase == 0: gather last L rows of [ring | x] into dst_addr (ring if T>=L, else scratch).
+// phase == 1: copy scratch -> ring (only dispatched when T < L).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t ring_addr;
+    uint64_t x_addr;
+    uint64_t dst_addr;
+    uint     left_ctx;
+    uint     t_frames;
+    uint     channels;
+    uint     phase; // 0 = build new ring in dst, 1 = copy src(x_addr) to dst
+    uint     _pad;
+} pc;
+
+void main() {
+    uint total = pc.left_ctx * pc.channels;
+    uint idx = gl_GlobalInvocationID.x;
+    if (idx >= total) return;
+
+    BufF32 dst = BufF32(pc.dst_addr);
+    if (pc.phase == 1u) {
+        dst.v[idx] = CBufF32(pc.x_addr).v[idx];
+        return;
+    }
+
+    uint row = idx / pc.channels;
+    uint ch  = idx - row * pc.channels;
+    uint vpos = pc.t_frames + row; // position inside virtual [ring(0..L-1) | x(L..L+T-1)]
+    if (vpos < pc.left_ctx) {
+        dst.v[idx] = CBufF32(pc.ring_addr).v[vpos * pc.channels + ch];
+    } else {
+        dst.v[idx] = CBufF32(pc.x_addr).v[(vpos - pc.left_ctx) * pc.channels + ch];
+    }
+}

@@ -1,0 +1,133 @@
+#version 450
+#include "common.glsl"
+
+// Batched causal sliding-window attention reading from a circular KV ring.
+// Wave32, Wave64, and narrow-subgroup safe (dynamic gl_SubgroupSize + wave loop).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;      // [T, n_heads * head_dim]
+    uint64_t k_ring_addr; // [ring, n_kv_heads * head_dim]
+    uint64_t v_ring_addr; // [ring, n_kv_heads * head_dim]
+    uint64_t out_addr;    // [T, n_heads * head_dim]
+    uint     t_frames;
+    uint     n_heads;
+    uint     n_kv_heads;
+    uint     head_dim;
+    uint     pos0;
+    uint     window;      // 72 for Qwen3-TTS-Tokenizer-12Hz
+    uint     ring;        // >= window + max_chunk_frames
+    float    scale;       // 1 / sqrt(head_dim)
+} pc;
+
+shared float s_q[128];
+shared float s_scores[128];
+shared float s_red[16];
+shared float s_vpart[4][128];
+shared float s_m;
+shared float s_l;
+shared float s_alpha;
+
+void main() {
+    uint qh = gl_WorkGroupID.x;
+    uint t  = gl_WorkGroupID.y;
+    if (qh >= pc.n_heads || t >= pc.t_frames) return;
+
+    uint tid   = gl_LocalInvocationID.x;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg  = gl_NumSubgroups;
+    uint lane  = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+
+    uint hd = pc.head_dim;
+    uint q_dim = pc.n_heads * hd;
+    uint kv_dim = pc.n_kv_heads * hd;
+    uint kvh = qh / (pc.n_heads / pc.n_kv_heads);
+    uint kv_col = kvh * hd;
+
+    uint pos_q = pc.pos0 + t;
+    uint p_start = (pos_q + 1u > pc.window) ? (pos_q + 1u - pc.window) : 0u;
+    uint n_keys = pos_q - p_start + 1u;
+
+    CBufF32 qp = CBufF32(pc.q_addr + uint64_t(t * q_dim + qh * hd) * 4ul);
+    for (uint d = tid; d < hd; d += 128u) s_q[d] = qp.v[d];
+    if (tid == 0u) {
+        s_m = -1.0e30;
+        s_l = 0.0;
+    }
+    barrier();
+
+    float o0 = 0.0;
+    CBufF32 kc = CBufF32(pc.k_ring_addr);
+    CBufF32 vc = CBufF32(pc.v_ring_addr);
+    uint sg_grp = sg_id & 3u;
+    uint n_part = min(n_sg, 4u);
+
+    for (uint base = 0u; base < n_keys; base += 128u) {
+        uint count = min(128u, n_keys - base);
+
+        for (uint j = sg_id; j < count; j += n_sg) {
+            uint slot = (p_start + base + j) % pc.ring;
+            uint off = slot * kv_dim + kv_col;
+            float dot = 0.0;
+            for (uint d = lane; d < hd; d += sg_sz) dot += s_q[d] * kc.v[off + d];
+            dot = subgroupAdd(dot);
+            if (lane == 0u) s_scores[j] = dot * pc.scale;
+        }
+        barrier();
+
+        float local_m = (tid < count) ? s_scores[tid] : -1.0e30;
+        float sg_m = subgroupMax(local_m);
+        if (lane == 0u) s_red[sg_id] = sg_m;
+        barrier();
+        if (tid == 0u) {
+            float m_new = s_m;
+            for (uint k = 0u; k < n_sg; ++k) m_new = max(m_new, s_red[k]);
+            s_alpha = exp(s_m - m_new);
+            s_m = m_new;
+        }
+        barrier();
+
+        float w = 0.0;
+        if (tid < count) {
+            w = exp(s_scores[tid] - s_m);
+            s_scores[tid] = w;
+        }
+        float sg_l = subgroupAdd(w);
+        if (lane == 0u) s_red[sg_id] = sg_l;
+        barrier();
+        if (tid == 0u) {
+            float l_tile = 0.0;
+            for (uint k = 0u; k < n_sg; ++k) l_tile += s_red[k];
+            s_l = s_l * s_alpha + l_tile;
+        }
+        barrier();
+
+        for (uint wave = 0u; wave < n_sg; wave += 4u) {
+            if (sg_id >= wave && sg_id < wave + 4u) {
+                for (uint d = lane; d < hd; d += sg_sz) {
+                    float acc = 0.0;
+                    for (uint j = sg_id; j < count; j += n_sg) {
+                        uint slot = (p_start + base + j) % pc.ring;
+                        acc += s_scores[j] * vc.v[slot * kv_dim + kv_col + d];
+                    }
+                    if (wave == 0u) s_vpart[sg_grp][d] = acc;
+                    else            s_vpart[sg_grp][d] += acc;
+                }
+            }
+            barrier();
+        }
+
+        if (tid < hd) {
+            float vsum = 0.0;
+            for (uint k = 0u; k < n_part; ++k) vsum += s_vpart[k][tid];
+            o0 = o0 * s_alpha + vsum;
+        }
+        barrier();
+    }
+
+    if (tid < hd) {
+        BufF32 op = BufF32(pc.out_addr + uint64_t(t * q_dim + qh * hd) * 4ul);
+        op.v[tid] = o0 / s_l;
+    }
+}

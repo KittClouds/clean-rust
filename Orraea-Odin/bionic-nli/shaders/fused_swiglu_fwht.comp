@@ -1,0 +1,36 @@
+#version 450
+#include "common.glsl"
+
+// Fused SwiGLU (silu(gate) * up) + SignedBlockHadamard(256) (signs_1024).
+// GateUp output is packed [T, 2 * F] with [gate | up] per token.
+// Dispatch: (F / 256, T, 1).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t gate_up_addr; // [T, 2 * F] float32
+    uint64_t signs_addr;   // [F] float32 Hadamard signs
+    uint64_t out_addr;     // [T, F] float32 rotated output
+    uint     t_tokens;
+    uint     f_dim;
+} pc;
+
+shared float s_blk[256];
+
+void main() {
+    uint blk = gl_WorkGroupID.x;
+    uint t   = gl_WorkGroupID.y;
+    uint tid = gl_LocalInvocationID.x;
+    if (t >= pc.t_tokens) return;
+
+    uint F = pc.f_dim;
+    uint d = blk * 256u + tid;
+    uint base = t * (2u * F);
+    float g = CBufF32(pc.gate_up_addr).v[base + d];
+    float u = CBufF32(pc.gate_up_addr).v[base + F + d];
+    float sg = CBufF32(pc.signs_addr).v[d];
+    float act = (g / (1.0 + exp(-g))) * u;
+    s_blk[tid] = act * sg;
+    barrier();
+    FWHT_256_SHARED_INPLACE(s_blk, tid);
+    BufF32(pc.out_addr).v[t * F + d] = s_blk[tid];
+}

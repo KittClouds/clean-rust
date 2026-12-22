@@ -1,0 +1,51 @@
+#version 450
+#include "common.glsl"
+
+// Single-workgroup parallel argmax over logits[n] -> out_idx[0] (int32).
+// Tie-break: lowest index wins deterministically.
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t logits_addr;
+    uint64_t out_idx_addr;
+    uint     n;
+} pc;
+
+shared float s_val[256];
+shared uint  s_idx[256];
+
+void main() {
+    uint tid = gl_LocalInvocationID.x;
+    CBufF32 lp = CBufF32(pc.logits_addr);
+
+    float best_v = -3.4e38;
+    uint  best_i = 0u;
+    bool  have = false;
+    for (uint i = tid; i < pc.n; i += 256u) {
+        float v = lp.v[i];
+        if (!have || v > best_v) {
+            best_v = v;
+            best_i = i;
+            have = true;
+        }
+    }
+    s_val[tid] = best_v;
+    s_idx[tid] = have ? best_i : 0xFFFFFFFFu;
+    barrier();
+
+    for (uint step = 128u; step > 0u; step >>= 1) {
+        if (tid < step) {
+            float ov = s_val[tid + step];
+            uint  oi = s_idx[tid + step];
+            uint  ci = s_idx[tid];
+            if (oi != 0xFFFFFFFFu && (ci == 0xFFFFFFFFu || ov > s_val[tid] || (ov == s_val[tid] && oi < ci))) {
+                s_val[tid] = ov;
+                s_idx[tid] = oi;
+            }
+        }
+        barrier();
+    }
+    if (tid == 0u) {
+        BufI32(pc.out_idx_addr).v[0] = int32_t(s_idx[0]);
+    }
+}

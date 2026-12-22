@@ -1,0 +1,67 @@
+#version 450
+#include "common.glsl"
+
+// Dequantizes active Q8_Row token embeddings -> residual x[T, D] (F32),
+// computes Pre-RMSNorm (w_f16, eps), and fuses SignedBlockHadamard(256) -> h_rot[T, D] (F32).
+// D must be a multiple of 256 and <= 1024 (UltraBERT: D = 768).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q8_rows_addr;   // [T, D] int8 gathered active token rows
+    uint64_t q8_scales_addr; // [T] float16 row scales
+    uint64_t norm_w_addr;    // [D] float16 RMSNorm weights
+    uint64_t signs_addr;     // [D] float32 Hadamard signs (+1 / -1)
+    uint64_t x_out_addr;     // [T, D] float32 residual output
+    uint64_t h_rot_addr;     // [T, D] float32 rotated normed output
+    uint     t_tokens;
+    uint     dim;
+    float    eps;
+} pc;
+
+shared float s_blk[256];
+shared float s_red[256];
+shared float s_inv_rms;
+
+void main() {
+    uint t = gl_WorkGroupID.x;
+    uint tid = gl_LocalInvocationID.x;
+    if (t >= pc.t_tokens) return;
+
+    uint D = pc.dim;
+    uint base = t * D;
+    float sc = float(CBufF16(pc.q8_scales_addr).v[t]);
+    CBufI8 qin = CBufI8(pc.q8_rows_addr);
+    BufF32 xout = BufF32(pc.x_out_addr);
+
+    float ss = 0.0;
+    for (uint d = tid; d < D; d += 256u) {
+        float v = sc * float(qin.v[base + d]);
+        xout.v[base + d] = v;
+        ss += v * v;
+    }
+    s_red[tid] = ss;
+    barrier();
+    for (uint stride = 128u; stride > 0u; stride >>= 1) {
+        if (tid < stride) s_red[tid] += s_red[tid + stride];
+        barrier();
+    }
+    if (tid == 0u) {
+        s_inv_rms = inversesqrt(s_red[0] / float(D) + pc.eps);
+    }
+    barrier();
+
+    float ir = s_inv_rms;
+    CBufF16 nw = CBufF16(pc.norm_w_addr);
+    CBufF32 sg = CBufF32(pc.signs_addr);
+    BufF32 ho = BufF32(pc.h_rot_addr);
+
+    for (uint off = 0u; off < D; off += 256u) {
+        uint d = off + tid;
+        float nv = xout.v[base + d] * ir * float(nw.v[d]);
+        s_blk[tid] = nv * sg.v[d];
+        barrier();
+        FWHT_256_SHARED_INPLACE(s_blk, tid);
+        ho.v[base + d] = s_blk[tid];
+        barrier();
+    }
+}

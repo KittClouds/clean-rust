@@ -1,0 +1,65 @@
+#version 450
+#include "common.glsl"
+
+// Q4_K x Q8_1 dp4a GEMV: one subgroup per output row (dynamic gl_SubgroupSize).
+// Q4_K block (144 B, 256 weights): f16 d, f16 dmin, uint8 scales[12], uint8 qs[128].
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_addr;
+    uint64_t x_addr; // Q8_1 blocks (8 blocks of 32 per Q4_K super-block)
+    uint64_t out_addr;
+    uint     cols;   // multiple of 256
+    uint     rows;
+} pc;
+
+void main() {
+    uint row = gl_WorkGroupID.x * gl_NumSubgroups + gl_SubgroupID;
+    if (row >= pc.rows) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg = gl_SubgroupSize;
+    uint n_blks = pc.cols >> 8;
+    uint64_t row_addr = pc.w_addr + uint64_t(row) * uint64_t(n_blks) * 144ul;
+
+    float acc = 0.0;
+    for (uint b = lane; b < n_blks; b += sg) {
+        uint64_t wa = row_addr + uint64_t(b) * 144ul;
+        float d    = float(CBufQ4_K(wa).d);
+        float dmin = float(CBufQ4_K(wa).dmin);
+        uint64_t sc_addr = wa + 4ul;
+        uint64_t qs_addr = wa + 16ul;
+
+        float blk_acc = 0.0;
+        for (uint is = 0u; is < 4u; ++is) {
+            uint sc0, m0, sc1, m1;
+            get_scale_min_k4(is * 2u,      sc_addr, sc0, m0);
+            get_scale_min_k4(is * 2u + 1u, sc_addr, sc1, m1);
+
+            uint64_t x0a = pc.x_addr + uint64_t(b * 8u + is * 2u) * 36ul;
+            uint64_t x1a = x0a + 36ul;
+            float dx0 = float(BufQ8_1(x0a).d);
+            float sx0 = float(BufQ8_1(x0a).s);
+            float dx1 = float(BufQ8_1(x1a).d);
+            float sx1 = float(BufQ8_1(x1a).s);
+            CBufU32 x0p = CBufU32(x0a + 4ul);
+            CBufU32 x1p = CBufU32(x1a + 4ul);
+
+            int sum0 = 0;
+            int sum1 = 0;
+            uint64_t qbase = qs_addr + uint64_t(is) * 32ul;
+            for (uint j = 0u; j < 8u; ++j) {
+                uint q4 = load_u32_a2(qbase + uint64_t(j) * 4ul);
+                sum0 += dotPacked4x8EXT(int(q4 & 0x0F0F0F0Fu),        int(x0p.v[j]));
+                sum1 += dotPacked4x8EXT(int((q4 >> 4) & 0x0F0F0F0Fu), int(x1p.v[j]));
+            }
+            blk_acc += d * (float(sc0) * dx0 * float(sum0) + float(sc1) * dx1 * float(sum1))
+                     - dmin * (float(m0) * sx0 + float(m1) * sx1);
+        }
+        acc += blk_acc;
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        BufF32(pc.out_addr).v[row] = acc;
+    }
+}

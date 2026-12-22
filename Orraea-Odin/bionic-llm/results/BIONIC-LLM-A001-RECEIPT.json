@@ -1,0 +1,224 @@
+{
+  "schema": "bionic-llm.receipt.v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "bionic-llm-a001",
+  "attempt": "a001",
+  "status": "completed",
+  "authority": "proposed",
+  "scientific_qualification": "HOLD",
+  "retention": "metadata_only",
+  "review_kind": "ai_only",
+  "reviewers": [],
+  "produced_by": "antigravity_agent (self-declared)",
+  "recorded_at_utc": "2026-12-21T09:03:51Z",
+  "git_head": "6ecf6337031c722f21bc61762341699e713b1387",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "vulkan_api": "1.4.341",
+    "vulkan_sdk_glslc": "1.4.370.0",
+    "subgroup_size": 32,
+    "coop_matrix": true,
+    "vram_gib": 11.81
+  },
+  "model": {
+    "path": "D:/phoenix-models/candidates/minicpm5-2b/2079a22f3beaa4e306449978533478fe0522f4b3/MiniCPM5-2B-Q8_0.gguf",
+    "bytes": 2679710688,
+    "name": "MiniCPM5 2.6B",
+    "arch": "llama",
+    "uploaded_bytes": 2674565120,
+    "slabs": 3
+  },
+  "tests": {
+    "command": "build.ps1 (odin test src -o:speed -microarch:native -vet -vet-packages:bionic_llm)",
+    "passed": 5,
+    "total": 5,
+    "duration_s": 2.619,
+    "memory_tracking_leaks": 0,
+    "validation_errors": 0,
+    "decode_allocs_per_token": 0,
+    "quantize_q8_1_max_err": 0.0,
+    "matvec_parity_max_abs_and_cos": {
+      "F32": {
+        "max_abs": 1e-06,
+        "cos": 1.0
+      },
+      "F16": {
+        "max_abs": 1e-06,
+        "cos": 1.0
+      },
+      "Q8_0": {
+        "max_abs": 1.5e-05,
+        "cos": 0.999995
+      },
+      "Q4_0": {
+        "max_abs": 4e-06,
+        "cos": 0.999995
+      },
+      "Q4_K": {
+        "max_abs": 8e-06,
+        "cos": 0.999988
+      },
+      "Q6_K": {
+        "max_abs": 2.3e-05,
+        "cos": 0.999995
+      }
+    },
+    "rope_and_flash_decode_parity": {
+      "seq_len": 160,
+      "rope_dim": 48,
+      "head_dim": 64,
+      "n_heads": 4,
+      "n_kv_heads": 2,
+      "mode_0_neox": {
+        "max_rope_err": 2.3e-05,
+        "max_att_err": 0.0
+      },
+      "mode_1_interleaved": {
+        "max_rope_err": 2.6e-05,
+        "max_att_err": 1e-06
+      }
+    },
+    "minicpm5_tracked_1tok_gpu_ms": 4.991
+  },
+  "benchmarks": {
+    "bionic_llm_48": {
+      "load_total_ms": 1435.34,
+      "header_ms": 248.097,
+      "upload_ms": 1187.243,
+      "load_peak_ws_mib": 137.87,
+      "run_peak_ws_mib": 138.49,
+      "prefill_ms": 33.518,
+      "decode_ms": 282.026,
+      "tok_per_s": 166.651,
+      "ms_per_tok": 6.001,
+      "gpu_total_ms": 5.055,
+      "gpu_tok_per_s": 197.82,
+      "validation_errors": 0
+    },
+    "bionic_llm_128": {
+      "load_total_ms": 1164.087,
+      "header_ms": 44.042,
+      "upload_ms": 1120.045,
+      "load_peak_ws_mib": 137.96,
+      "run_peak_ws_mib": 138.59,
+      "prefill_ms": 36.124,
+      "decode_ms": 874.863,
+      "tok_per_s": 145.166,
+      "ms_per_tok": 6.889,
+      "gpu_total_ms": 5.803,
+      "gpu_tok_per_s": 172.32,
+      "gpu_stages_ms": {
+        "embed": 0.0016,
+        "attn_norm": 0.2738,
+        "qkv_proj": 0.4043,
+        "qk_norm": 0.0051,
+        "rope_kv": 0.0932,
+        "attention": 1.4329,
+        "o_proj_add": 0.4282,
+        "ffn_norm": 0.2708,
+        "ffn_gate_up_swiglu": 1.5393,
+        "ffn_down_add": 0.9758,
+        "final_norm": 0.0064,
+        "lm_head": 0.328,
+        "argmax": 0.0432
+      },
+      "validation_errors": 0
+    },
+    "prism_llama_cuda_128": {
+      "load_ms": 2837.91,
+      "prefill_ms": 21.74,
+      "prefill_tok_per_s": 229.95,
+      "eval_ms": 729.46,
+      "eval_runs": 127,
+      "eval_ms_per_tok": 5.74,
+      "eval_tok_per_s": 174.1,
+      "cuda_dlls_bytes": 1459382784,
+      "cuda_dlls": [
+        {
+          "path": "D:/tools/prism-llama-b12368/ggml-cuda.dll",
+          "bytes": 885797888,
+          "sha256": "efcbabd8cbe15f14d5096477fac0611e1e2939255614c040ba7830dc3c2fff27"
+        },
+        {
+          "path": "D:/tools/prism-llama-b12368/cublasLt64_12.dll",
+          "bytes": 473551360,
+          "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+        },
+        {
+          "path": "D:/tools/prism-llama-b12368/cublas64_12.dll",
+          "bytes": 100033536,
+          "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
+        }
+      ]
+    },
+    "exact_128_token_text_match": true,
+    "prefix_48_match": true
+  },
+  "limitations": [
+    "Single paired run per configuration (not multi-rep statistical benchmark).",
+    "Cold OS metadata paging produced header_ms=248.1 on 48-tok run vs 44.0 ms on 128-tok run.",
+    "Per-token CPU command-buffer recording adds ~1.09 ms/tok overhead vs raw GPU time (5.803 ms vs 6.889 ms).",
+    "Attention is single-workgroup per head (16/68 SMs on MiniCPM5); split-KV deferred to Sprint 2.",
+    "Prefill steps token-by-token; VK_KHR_cooperative_matrix prefill, Q5_K/IQ4_XS, quantized KV cache, and sampling deferred to Sprint 2.",
+    "End-to-end live GGUF parity verified on MiniCPM5-2B-Q8_0 (llama, pure Q8_0+F32) only; Q4_0/Q4_K/Q6_K/F16 and NeoX RoPE verified via unit tests."
+  ],
+  "source_manifest": {
+    "path": "Orraea-Odin/bionic-llm/results/BIONIC-LLM-SOURCE-MANIFEST-A001.json",
+    "bytes": 8033,
+    "sha256": "87ec2b7f0e5b35da29e51b33dc223b0b7a7c66d67b6382a98a87679b366c5101"
+  },
+  "evidence_files": [
+    {
+      "path": "Orraea-Odin/bionic-llm/results/build-log-a001.txt",
+      "bytes": 2695,
+      "sha256": "04c3235b079d32cef485ce76f0d90fac605ad11d4009a486ca16d4eaa50c7f18"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/probe-a001.txt",
+      "bytes": 341,
+      "sha256": "e60960d06399fabd78f8f6bc91a864db0bb363aae11a2a59634fadee5ed8e6f8"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/bench-48-a001.txt",
+      "bytes": 1336,
+      "sha256": "0d2e96848f223f6c75a2d49d4019340302f558eea8d1254ec0784483d374015f"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/bench-128-a001.txt",
+      "bytes": 2015,
+      "sha256": "3b516ba706bcc3d5a7485445c637a86954140fb9dd40f7d12811ea79687d8f3f"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/minicpm5-a001-48.json",
+      "bytes": 1345,
+      "sha256": "ef936d2b511b17e430fcfb79069411c7700f350ece41317339da89afc11e9649"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/minicpm5-a001-128.json",
+      "bytes": 2024,
+      "sha256": "23f2e2923e4d4593f2ba20de26b2d8dc0ea35f9827acd6a7fae0c32aaa802418"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/llama-cpp-minicpm5-128.txt",
+      "bytes": 2653,
+      "sha256": "ee7257a6885a3870e3e2a6f413f9260b93905ef929550c1d7e49c6919f524fd0"
+    },
+    {
+      "path": "Orraea-Odin/bionic-llm/results/BIONIC-LLM-SOURCE-MANIFEST-A001.json",
+      "bytes": 8033,
+      "sha256": "87ec2b7f0e5b35da29e51b33dc223b0b7a7c66d67b6382a98a87679b366c5101"
+    }
+  ],
+  "binaries_external": [
+    {
+      "path": "C:/bionic-llm-target/bionic-llm.exe",
+      "bytes": 606720,
+      "sha256": "5e4c1a4db4d31f60a4d01520b799366ad5056ae98b84fc61c925b717cdef8df7"
+    },
+    {
+      "path": "C:/bionic-llm-target/bionic-llm-tests.exe",
+      "bytes": 785920,
+      "sha256": "1369d471eb63bfdfd93cc261dfbf69a90392edc2508714605c9ec716dd456aee"
+    }
+  ]
+}

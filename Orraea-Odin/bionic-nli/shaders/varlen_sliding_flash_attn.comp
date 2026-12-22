@@ -1,0 +1,143 @@
+#version 450
+#include "common.glsl"
+
+// Unpadded varlen bidirectional FlashAttention for UltraBERT-150M-nli (head_dim = 128).
+// Supports BOTH global attention (sliding_window == 0) AND exact local sliding window
+// matching modeling_ultrabert.py line 388 tril(W).triu(-W): |q_pos - k_pos| <= W!
+// Online softmax in shared memory/registers; zero N x N materialization; dynamic gl_SubgroupSize.
+// Dispatch: (n_heads, T, 1).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t qkv_addr;        // [T, 3 * D] float32 (Q=[0..D), K=[D..2D), V=[2D..3D))
+    uint64_t out_addr;        // [T, D] float32
+    uint64_t cu_seqlens_addr; // [B + 1] uint32
+    uint64_t seq_of_tok_addr; // [T] uint32
+    uint     t_tokens;
+    uint     n_heads;
+    uint     head_dim;        // 128
+    uint     sliding_window;  // 0 = full bidirectional, >0 = |q-k| <= sliding_window
+    float    scale;           // 1 / sqrt(head_dim)
+} pc;
+
+shared float s_q[128];
+shared float s_scores[128];
+shared float s_red[16];
+shared float s_vpart[4][128];
+shared float s_m;
+shared float s_l;
+shared float s_alpha;
+
+void main() {
+    uint h = gl_WorkGroupID.x;
+    uint t = gl_WorkGroupID.y;
+    if (h >= pc.n_heads || t >= pc.t_tokens) return;
+
+    uint tid   = gl_LocalInvocationID.x;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg  = gl_NumSubgroups;
+    uint lane  = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+
+    uint hd = pc.head_dim; // 128
+    uint D = pc.n_heads * hd;
+    uint qkv_stride = 3u * D;
+
+    uint seq_id = CBufU32(pc.seq_of_tok_addr).v[t];
+    uint s0 = CBufU32(pc.cu_seqlens_addr).v[seq_id];
+    uint s1 = CBufU32(pc.cu_seqlens_addr).v[seq_id + 1u];
+
+    uint p_start = s0;
+    uint p_end   = s1;
+    if (pc.sliding_window > 0u) {
+        int lo = max(int(s0), int(t) - int(pc.sliding_window));
+        int hi = min(int(s1), int(t) + int(pc.sliding_window) + 1);
+        p_start = uint(lo);
+        p_end   = uint(max(hi, lo));
+    }
+    uint n_keys = p_end - p_start;
+
+    CBufF32 qkv = CBufF32(pc.qkv_addr);
+    if (tid < hd) {
+        s_q[tid] = qkv.v[t * qkv_stride + h * hd + tid];
+    }
+    if (tid == 0u) {
+        s_m = -1.0e30;
+        s_l = 0.0;
+    }
+    barrier();
+
+    float o_acc = 0.0;
+    uint sg_grp = sg_id & 3u;
+    uint n_part = min(n_sg, 4u);
+
+    for (uint base = 0u; base < n_keys; base += 128u) {
+        uint count = min(128u, n_keys - base);
+
+        for (uint j = sg_id; j < count; j += n_sg) {
+            uint kp = p_start + base + j;
+            uint k_off = kp * qkv_stride + D + h * hd;
+            float dot = 0.0;
+            for (uint d = lane; d < hd; d += sg_sz) {
+                dot += s_q[d] * qkv.v[k_off + d];
+            }
+            dot = subgroupAdd(dot);
+            if (lane == 0u) s_scores[j] = dot * pc.scale;
+        }
+        barrier();
+
+        float lm = (tid < count) ? s_scores[tid] : -1.0e30;
+        float sm = subgroupMax(lm);
+        if (lane == 0u) s_red[sg_id] = sm;
+        barrier();
+        if (tid == 0u) {
+            float m_new = s_m;
+            for (uint k = 0u; k < n_sg; ++k) m_new = max(m_new, s_red[k]);
+            s_alpha = exp(s_m - m_new);
+            s_m = m_new;
+        }
+        barrier();
+
+        float w = 0.0;
+        if (tid < count) {
+            w = exp(s_scores[tid] - s_m);
+            s_scores[tid] = w;
+        }
+        float sl = subgroupAdd(w);
+        if (lane == 0u) s_red[sg_id] = sl;
+        barrier();
+        if (tid == 0u) {
+            float lt = 0.0;
+            for (uint k = 0u; k < n_sg; ++k) lt += s_red[k];
+            s_l = s_l * s_alpha + lt;
+        }
+        barrier();
+
+        for (uint wave = 0u; wave < n_sg; wave += 4u) {
+            if (sg_id >= wave && sg_id < wave + 4u) {
+                for (uint d = lane; d < hd; d += sg_sz) {
+                    float acc = 0.0;
+                    for (uint j = sg_id; j < count; j += n_sg) {
+                        uint kp = p_start + base + j;
+                        uint v_off = kp * qkv_stride + 2u * D + h * hd + d;
+                        acc += s_scores[j] * qkv.v[v_off];
+                    }
+                    if (wave == 0u) s_vpart[sg_grp][d] = acc;
+                    else            s_vpart[sg_grp][d] += acc;
+                }
+            }
+            barrier();
+        }
+
+        if (tid < hd) {
+            float vs = 0.0;
+            for (uint k = 0u; k < n_part; ++k) vs += s_vpart[k][tid];
+            o_acc = o_acc * s_alpha + vs;
+        }
+        barrier();
+    }
+
+    if (tid < hd) {
+        BufF32(pc.out_addr).v[t * D + h * hd + tid] = o_acc / s_l;
+    }
+}

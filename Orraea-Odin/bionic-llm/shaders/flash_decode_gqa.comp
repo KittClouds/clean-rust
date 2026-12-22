@@ -1,0 +1,144 @@
+#version 450
+#include "common.glsl"
+
+// Parallel Flash-Decode GQA attention for single-token decode (M = 1).
+// One workgroup (128 threads, dynamic subgroups) per query head.
+// All subgroups compute QK dot products AND V weighted accumulation in parallel across positions.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;       // [n_heads * head_dim]
+    uint64_t k_cache_addr; // [max_seq, n_kv_heads * head_dim]
+    uint64_t v_cache_addr; // [max_seq, n_kv_heads * head_dim]
+    uint64_t out_addr;     // [n_heads * head_dim]
+    uint     n_heads;
+    uint     n_kv_heads;
+    uint     head_dim;
+    uint     seq_len;      // inclusive count (pos + 1)
+    float    scale;        // 1.0 / sqrt(head_dim)
+} pc;
+
+shared float s_q[256];
+shared float s_scores[128];
+shared float s_red[16];
+shared float s_vpart[4][256]; // partial V sums across up to 4 subgroup waves
+shared float s_m;
+shared float s_l;
+shared float s_alpha;
+
+void main() {
+    uint qh = gl_WorkGroupID.x;
+    if (qh >= pc.n_heads) return;
+
+    uint tid = gl_LocalInvocationID.x;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg = gl_NumSubgroups;
+    uint lane = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+
+    uint hd = pc.head_dim;
+    uint kv_dim = pc.n_kv_heads * hd;
+    uint gqa = pc.n_heads / pc.n_kv_heads;
+    uint kvh = qh / gqa;
+    uint kv_col = kvh * hd;
+
+    CBufF32 qp = CBufF32(pc.q_addr + uint64_t(qh) * uint64_t(hd) * 4ul);
+    for (uint d = tid; d < hd; d += 128u) {
+        s_q[d] = qp.v[d];
+    }
+    if (tid == 0u) {
+        s_m = -1.0e30;
+        s_l = 0.0;
+    }
+    barrier();
+
+    float o0 = 0.0;
+    float o1 = 0.0;
+    CBufF32 kc = CBufF32(pc.k_cache_addr);
+    CBufF32 vc = CBufF32(pc.v_cache_addr);
+
+    uint sg_grp = sg_id & 3u;
+    for (uint base = 0u; base < pc.seq_len; base += 128u) {
+        uint count = min(128u, pc.seq_len - base);
+
+        // Parallel QK dot products across subgroups (strided positions, coalesced d across lanes)
+        for (uint j = sg_id; j < count; j += n_sg) {
+            uint off = (base + j) * kv_dim + kv_col;
+            float dot = 0.0;
+            for (uint d = lane; d < hd; d += sg_sz) {
+                dot += s_q[d] * kc.v[off + d];
+            }
+            dot = subgroupAdd(dot);
+            if (lane == 0u) {
+                s_scores[j] = dot * pc.scale;
+            }
+        }
+        barrier();
+
+        // Parallel tile max
+        float local_m = (tid < count) ? s_scores[tid] : -1.0e30;
+        float sg_m = subgroupMax(local_m);
+        if (lane == 0u) s_red[sg_id] = sg_m;
+        barrier();
+        if (tid == 0u) {
+            float m_new = s_m;
+            for (uint k = 0u; k < n_sg; ++k) m_new = max(m_new, s_red[k]);
+            s_alpha = exp(s_m - m_new);
+            s_m = m_new;
+        }
+        barrier();
+
+        // Parallel exp & tile sum
+        float m_cur = s_m;
+        float w = 0.0;
+        if (tid < count) {
+            w = exp(s_scores[tid] - m_cur);
+            s_scores[tid] = w;
+        }
+        float sg_l = subgroupAdd(w);
+        if (lane == 0u) s_red[sg_id] = sg_l;
+        barrier();
+        if (tid == 0u) {
+            float l_tile = 0.0;
+            for (uint k = 0u; k < n_sg; ++k) l_tile += s_red[k];
+            s_l = s_l * s_alpha + l_tile;
+        }
+        barrier();
+
+        // Parallel V accumulation: split positions across subgroups, d across lanes (coalesced!).
+        // Process in waves of 4 subgroups so n_sg > 4 never races on s_vpart[sg_grp].
+        for (uint wave = 0u; wave < n_sg; wave += 4u) {
+            if (sg_id >= wave && sg_id < wave + 4u) {
+                for (uint d = lane; d < hd; d += sg_sz) {
+                    float acc = 0.0;
+                    for (uint j = sg_id; j < count; j += n_sg) {
+                        acc += s_scores[j] * vc.v[(base + j) * kv_dim + kv_col + d];
+                    }
+                    if (wave == 0u) s_vpart[sg_grp][d] = acc;
+                    else s_vpart[sg_grp][d] += acc;
+                }
+            }
+            barrier();
+        }
+
+        float alpha = s_alpha;
+        uint n_part = min(n_sg, 4u);
+        if (tid < hd) {
+            float vsum = 0.0;
+            for (uint k = 0u; k < n_part; ++k) vsum += s_vpart[k][tid];
+            o0 = o0 * alpha + vsum;
+        }
+        if (tid + 128u < hd) {
+            uint d = tid + 128u;
+            float vsum = 0.0;
+            for (uint k = 0u; k < n_part; ++k) vsum += s_vpart[k][d];
+            o1 = o1 * alpha + vsum;
+        }
+        barrier();
+    }
+
+    float inv_l = 1.0 / s_l;
+    BufF32 op = BufF32(pc.out_addr + uint64_t(qh) * uint64_t(hd) * 4ul);
+    if (tid < hd) op.v[tid] = o0 * inv_l;
+    if (tid + 128u < hd) op.v[tid + 128u] = o1 * inv_l;
+}

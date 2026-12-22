@@ -1,0 +1,32 @@
+#version 450
+#include "common.glsl"
+
+// F32 GEMV: one subgroup per output row (dynamic gl_SubgroupSize).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_addr;
+    uint64_t x_addr;
+    uint64_t out_addr;
+    uint     cols;
+    uint     rows;
+} pc;
+
+void main() {
+    uint row = gl_WorkGroupID.x * gl_NumSubgroups + gl_SubgroupID;
+    if (row >= pc.rows) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg = gl_SubgroupSize;
+    CBufF32 wp = CBufF32(pc.w_addr + uint64_t(row) * uint64_t(pc.cols) * 4ul);
+    CBufF32 xp = CBufF32(pc.x_addr);
+
+    float acc = 0.0;
+    for (uint c = lane; c < pc.cols; c += sg) {
+        acc += wp.v[c] * xp.v[c];
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        BufF32(pc.out_addr).v[row] = acc;
+    }
+}

@@ -1,0 +1,225 @@
+{
+  "schema": "seekertype.receipt.v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "seekertype-a005",
+  "date": "2026-12-21",
+  "status": "completed",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review": {
+    "kind": "ai-only",
+    "reviewers": [
+      "Claude Code (Opus 5.5)"
+    ],
+    "human_review": false,
+    "note": "The owner asked for the slice and for registration; no human review of the evidence is recorded."
+  },
+  "produced_by": "Claude Code session on the owner workstation (edge/parity audit, then R08 parity slice 1).",
+  "parent": "seekertype-a004",
+  "related": [
+    "research:run:ginger-kitsune-odin-lab-v01:seekertype-a004:221e5f01cb153a46d260"
+  ],
+  "goal": "Fix the graph edge appearance reported by the owner, then build R08 parity slice 1: Atlas control with OVERVIEW, PIPELINE, REVIEW (accept/reject/defer/undo/publish), HISTORY and the context inspector, wired to the frozen pharos-ingest review contract without editing any frozen package.",
+  "toolchain": "Odin dev-2026-12, -o:speed -microarch:native -vet, bounds checks on",
+  "source_manifest": {
+    "path": "Orraea-Odin/seekertype/results/SEEKERTYPE-SOURCE-MANIFEST-A005.json",
+    "bytes": 7651,
+    "sha256": "4923843343f70f4a185700d73245dd9f67f722fa8a6d67591a59b33d4817401d"
+  },
+  "odin_source": {
+    "files": 40,
+    "lines": 15806
+  },
+  "frozen_packages_modified": false,
+  "changes": [
+    "scene/verify.odin: reads a written PHXG2 archive back and checks every edge; edge data verified exact (104/104 in all six spaces), so the reported askew edges were a drawing fault, not data.",
+    "app/graph_panel.odin: 2x supersampled render target plus a box-filter resolve pass in the host (frozen WGSL shaders untouched); scene edge alpha raised.",
+    "backend: untitled chapter labels render as one clean line; the label overlay follows window moves (WM_MOVE).",
+    "backend/review.odin: deterministic co-presence proposer (seekertype.co-presence v1: two tagged entities in one paragraph, evidence = smallest span widened to sentence bounds); hash-chained BLAKE3 review ledger <ws>/.seekertype/atlas-review.log (STRV1), verified on open, corrupt ledger refuses writes; compare-and-set on the relation head; undo before publish; decisions belong to the relation key and carry over edits (PRESERVED).",
+    "Pharos wiring: a relation is submitted through ingest_external_proposal (source Agent_Proposed, producer seekertype.co-presence) on its first decision; publish sends all staged decisions as one ingest_apply_mutations cohort (one generation step) with BC1_Authority and the ledger receipt id as bc1_commit_id; published accepts become Accepted scene edges.",
+    "app/atlas_control.odin: the four R08 sections, nav rail, inspector, keyboard (1-4, arrows, A/R/D/U/P, Esc) and wheel handling."
+  ],
+  "design_iteration": [
+    "First version quarantined every co-presence candidate in Pharos on every refresh. AtlasBench showed 20K save scene p50 4.96 -> 36.8 ms (16,836 proposals re-sent per save) and slower cold/tag/untag/compact (candidate edges in the Pharos graph).",
+    "Fix 1: per-relation proposal cache keyed by coordinator epoch (also replaced a pointer-identity check that could alias a reallocated coordinator).",
+    "Fix 2: scene refresh rebuilds the review list only while Atlas control is on screen, on a new coordinator, or after a decision; the scene takes published accepts from a cached entity-id list.",
+    "Fix 3: candidates enter Pharos quarantine on first decision instead of up front, so Pharos carries no edge per undecided pair."
+  ],
+  "gates": {
+    "core_tests": "PASS 14/14",
+    "scene_tests": "PASS 4/4 (includes archive read-back of every edge)",
+    "backend_tests": "PASS 4/4 (review: propose, no Pharos traffic before a decision, decide, stale head refused, undo, unchanged refresh re-sends nothing, publish = one generation step, Accepted scene edge, reopen with edited text -> PRESERVED and promoted again, tampered ledger refused)",
+    "app_build": "PASS (built to C:/seekertype-target/seekertype-next.exe because seekertype.exe was held open by the owner's window)",
+    "atlas_bench_2k": "PASS exit 0, gpu_errors 0",
+    "atlas_bench_20k": "PASS exit 0, gpu_errors 0",
+    "ui_walkthrough": "Screenshots of Overview, Pipeline, Review (decisions), History (ledger), inspector and the graph's accepted edges on a copied workspace C:/seekertype-target/a005-ws."
+  },
+  "measurements": {
+    "two_k": {
+      "notes": 50,
+      "paragraphs": 2000,
+      "cold_apply_ms": 70.771,
+      "cold_story_ms": 7.63,
+      "cold_scene_active_ms": 13.039,
+      "cold_archives_six_ms": 24.878,
+      "save_refresh_total_p50_ms": 6.797,
+      "save_refresh_total_p99_ms": 8.979,
+      "save_scene_p50_ms": 1.481,
+      "tag_apply_ms": 40.07,
+      "untag_refresh_ms": 4.212,
+      "untag_compact_ms": 58.133,
+      "scene_edges": 27978,
+      "pharos_live_edges": 14092,
+      "gpu_errors": 0,
+      "review_with_atlas_control_open": {
+        "candidates_p50": 11940,
+        "refresh_p50": 8.646,
+        "refresh_p99": 9.701,
+        "pairs_p50": 2.324,
+        "ingest_p50": 2.597,
+        "fold_sort_p50": 3.613
+      }
+    },
+    "twenty_k": {
+      "notes": 400,
+      "paragraphs": 20000,
+      "cold_apply_ms": 579.609,
+      "cold_story_ms": 59.278,
+      "cold_scene_active_ms": 37.924,
+      "cold_archives_six_ms": 69.498,
+      "save_refresh_total_p50_ms": 14.522,
+      "save_refresh_total_p99_ms": 20.336,
+      "save_scene_p50_ms": 5.239,
+      "tag_apply_ms": 390.368,
+      "untag_refresh_ms": 12.364,
+      "untag_compact_ms": 496.28,
+      "scene_edges": 176621,
+      "pharos_live_edges": 139748,
+      "gpu_errors": 0,
+      "review_with_atlas_control_open": {
+        "candidates_p50": 16836,
+        "refresh_p50": 21.704,
+        "refresh_p99": 23.322,
+        "pairs_p50": 13.816,
+        "ingest_p50": 3.19,
+        "fold_sort_p50": 4.423
+      }
+    },
+    "a004_reference": {
+      "two_k": {
+        "notes": 50,
+        "paragraphs": 2000,
+        "cold_apply_ms": 70.978,
+        "cold_story_ms": 7.732,
+        "cold_scene_active_ms": 1.786,
+        "cold_archives_six_ms": 17.363,
+        "save_refresh_total_p50_ms": 5.312,
+        "save_refresh_total_p99_ms": 7.92,
+        "save_scene_p50_ms": 1.3,
+        "tag_apply_ms": 54.212,
+        "untag_refresh_ms": 3.678,
+        "untag_compact_ms": 55.535,
+        "scene_edges": 27978,
+        "pharos_live_edges": 14092,
+        "gpu_errors": 0
+      },
+      "twenty_k": {
+        "notes": 400,
+        "paragraphs": 20000,
+        "cold_apply_ms": 543.56,
+        "cold_story_ms": 44.584,
+        "cold_scene_active_ms": 6.372,
+        "cold_archives_six_ms": 53.564,
+        "save_refresh_total_p50_ms": 12.615,
+        "save_refresh_total_p99_ms": 18.97,
+        "save_scene_p50_ms": 4.961,
+        "tag_apply_ms": 378.575,
+        "untag_refresh_ms": 9.572,
+        "untag_compact_ms": 502.697,
+        "scene_edges": 176621,
+        "pharos_live_edges": 139748,
+        "gpu_errors": 0
+      }
+    },
+    "caveat": "Single recorded run per size for the final build; two extra 20K repeats during the iteration showed cold apply varying 579-763 ms on code this slice does not touch, so differences of 10-20% against a004 are within run-to-run noise on this machine. Cold scene includes the one review refresh a new coordinator needs (about 25-35 ms at 20K)."
+  },
+  "artifacts": [
+    {
+      "path": "Orraea-Odin/seekertype/results/atlas-bench-2k-a005.json",
+      "bytes": 3316,
+      "sha256": "318e1d706e4dde408192968bf6cd5eb0fbf7516c43dc654669d0d14c679b8da8"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/atlas-bench-20k-a005.json",
+      "bytes": 3340,
+      "sha256": "cac206192fea9ecf62d70418393dc98910ebe21085bfa6268800ac76c7a43211"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/build-log-a005.txt",
+      "bytes": 779,
+      "sha256": "f4010123c3bb8239683cd22b9ab4d6c2e91e6950e676f4121773e50e3d068235"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-ctl-history.png",
+      "bytes": 292481,
+      "sha256": "dbaabaa03afb6315dd4a13c36fae6cc51a689ac30a02e3e1ebf892e5f153f3aa"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-ctl-overview.png",
+      "bytes": 235286,
+      "sha256": "9c9abd42e0d36cf637fce208ddd1c489ec0c146ac10a731995c7c386bfa1a270"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-ctl-pipeline.png",
+      "bytes": 299136,
+      "sha256": "b17b319eb3a96a6147f0a897d7179fa0d0a97c16db5ec619ebe006532e608e78"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-ctl-review.png",
+      "bytes": 338819,
+      "sha256": "0c70f43e489d9987bc0ad34e5dae5004634932e671c17014d4f708f4c5ca8afd"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-ctl-review2-insp.png",
+      "bytes": 55123,
+      "sha256": "35760e935c16a811edad0868b55d4b37ffaaa4066ba36a584c3e7e7e15e1513d"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-ctl-review3-top.png",
+      "bytes": 120386,
+      "sha256": "3ac5e9fb2ea73d553b4114bfd1370d23c7a620084986c842399f66fb29dc080b"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-edges-after.png",
+      "bytes": 41149,
+      "sha256": "4ce5fce191f680bee0ac6738932a2e3f3258dfca9f4bbabb7bdb3bdb417a933d"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-edges-before.png",
+      "bytes": 37407,
+      "sha256": "eadd5e5c8567dd6b7ab1a965f667302890dc8bfb56df1e40bb0402a3f5f760e8"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a005-graph-accepted-crop.png",
+      "bytes": 199288,
+      "sha256": "8f3cdad4394c051a96a561a03e469b2b74b7f783ab606e3f50c450049e0d9ff2"
+    }
+  ],
+  "build_output": {
+    "path": "C:/seekertype-target/seekertype-next.exe",
+    "bytes": 3408896,
+    "sha256": "77cdcb7db78ceac106e379d4f06a9bb3b3448298e1702a60e4381e2cbb94187b"
+  },
+  "limitations": [
+    "Candidates are deterministic co-presence, not NLI or a model; Pharos has no deterministic source slot, so they enter as Agent_Proposed with their own producer name.",
+    "Published decisions are final: Pharos decisions are append-only, so undo only works before publishing.",
+    "With Atlas control open, each refresh rebuilds the review list: 21.7 ms p50 at 20K (pair scan 13.8 ms over ~139K mentions), on the worker thread. A per-note pair cache would remove it; not done.",
+    "Pharos keeps superseded candidate records when decided evidence moves to a new revision; bounded by decisions x edits, cleared on the next coordinator rebuild.",
+    "After reopening, published decisions are restored in Review and in the graph at once; the generation number advances at the next edit.",
+    "Accepted edges are drawn 1 px by the frozen shader, so they are faint.",
+    "Evidence screenshots a005-ctl-review.png and a005-ctl-history.png were taken with the first (quarantine-everything) build; a005-ctl-review2-insp.png and a005-ctl-review3-top.png show the final build.",
+    "seekertype.exe in C:/seekertype-target is still the a004-era build until the owner closes the open window and build.ps1 runs.",
+    "Qualification remains HOLD; evidence review is AI-only and no human review is recorded."
+  ],
+  "commit": null
+}

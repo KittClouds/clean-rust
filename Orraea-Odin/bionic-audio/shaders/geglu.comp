@@ -1,0 +1,29 @@
+#version 450
+#include "common.glsl"
+
+// GeGLU activation matching ggml_gelu (tanh approximation):
+//   y = (0.5 * g * (1 + tanh(sqrt(2/pi) * (g + 0.044715 * g^3)))) * u
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t gate_addr;
+    uint64_t up_addr;
+    uint64_t out_addr;
+    uint     n;
+    uint     _pad;
+} pc;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.n) return;
+    float g = CBufF32(pc.gate_addr).v[i];
+    float u = CBufF32(pc.up_addr).v[i];
+    const float k0 = 0.7978845608028654; // sqrt(2 / pi)
+    const float k1 = 0.044715;
+    float inner = k0 * (g + k1 * g * g * g);
+    // Clamp inner to avoid NaN in tanh on extreme magnitudes
+    inner = clamp(inner, -15.0, 15.0);
+    float e2 = exp(2.0 * inner);
+    float th = (e2 - 1.0) / (e2 + 1.0);
+    BufF32(pc.out_addr).v[i] = (0.5 * g * (1.0 + th)) * u;
+}

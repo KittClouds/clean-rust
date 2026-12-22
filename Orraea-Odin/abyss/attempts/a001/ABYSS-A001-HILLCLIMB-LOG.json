@@ -1,0 +1,14 @@
+{
+  "schema": "abyss-a001-hillclimb-log-v1",
+  "holdout_lock_sha256": "4fcbb8d202580bacafebbbfd149b1abb7ffb3abdfb07f9efe01ef58a36335892",
+  "arena_a_zerobit_shapeblind": { "strict_0_10_25": [true,false,false], "ztol_0_10_25": [true,true,true], "ztol_pair": [16,16,16], "one_probe_w1": 8, "one_probe_w2": 16, "one_probe_paired": 16 },
+  "arena_b_shear_ulp": { "gl_shear_rel_pm": 0, "gl_hadam_rel_pm": 1, "relu_shear_rel_pm": 128, "tau2_gl_shear": true, "tau2_gl_hadam": true, "tau2_relu_rej": true, "tau2_tanh_rej": true, "tau2_silu_rej": true, "tau0_gl_shear": true, "tau4_gl_shear": true },
+  "arena_c_w4_trajectory": { "opt_monotone_wins": 4, "walk_monotone_wins": 0, "opt_d0": "601230550253961216", "opt_d3": "211528444998057984", "walk_d0": "601230550253961216", "walk_d3": "621496748577128448" },
+  "arena_d_dead_split": { "split_w6": 0, "split_i4": "0", "split_raw_i5": 1023, "split_active_i5": 0, "dead_w6": 0, "dead_i4": "83105486873821184", "dead_raw_i5": 1909, "dead_active_i5": 0, "true_sdp_active_i5": 1288140 },
+  "entries": [
+    { "arena": "A_HC-ZeroBit-ShapeBlind", "name": "a1_zero_tolerant_gcd", "verdict": "SWAM", "metric": 16, "rival": 16, "note": "0/10/25% zero-pruned BF16 checkpoints vs strict GCD" },
+    { "arena": "B_HC-General-Shear-ULP", "name": "b1_nondyadic_shear_hadamard", "verdict": "SWAM", "metric": 0, "rival": 128, "note": "non-dyadic Shear & Hadamard under tau_ulp=2/64" },
+    { "arena": "C_HC-W4-Trajectory-Anatomy", "name": "c1_opt_vs_brownian", "verdict": "SWAM", "metric": 4, "rival": 0, "note": "4/4 monotone convergent W4 vs 0/4 Brownian walk" },
+    { "arena": "D_HC-DeadNeuron-Split", "name": "d1_i5_active_ray_dedup", "verdict": "SWAM", "metric": 0, "rival": 1288140, "note": "merges parallel clones & ignores dead neurons; still catches S*D*P" }
+  ]
+}

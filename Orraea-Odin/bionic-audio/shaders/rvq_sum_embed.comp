@@ -1,0 +1,51 @@
+#version 450
+#include "common.glsl"
+
+// Split RVQ embedding lookup & sum:
+//   codes:   [T, n_sem + n_aco] int32 (canonical frame-major)
+//   tables:  [n_sem + n_aco] uint64_t BDA pointers to F32 [codebook_size, dim] tables
+//   sem_out: [T, dim] F32 sum over semantic codebooks [0, n_sem)
+//   aco_out: [T, dim] F32 sum over acoustic codebooks [n_sem, n_sem + n_aco)
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t codes_addr;
+    uint64_t tables_addr;
+    uint64_t sem_out_addr;
+    uint64_t aco_out_addr;
+    uint     t_frames;
+    uint     dim;
+    uint     n_sem;
+    uint     n_aco;
+} pc;
+
+void main() {
+    uint t = gl_WorkGroupID.y;
+    uint d = gl_WorkGroupID.x * 128u + gl_LocalInvocationID.x;
+    if (t >= pc.t_frames || d >= pc.dim) return;
+
+    uint n_total = pc.n_sem + pc.n_aco;
+    CBufI32 codes = CBufI32(pc.codes_addr);
+    CBufU64 tables = CBufU64(pc.tables_addr);
+    uint c_base = t * n_total;
+
+    float s_acc = 0.0;
+    for (uint k = 0u; k < pc.n_sem; ++k) {
+        uint idx = uint(codes.v[c_base + k]);
+        CBufF32 tbl = CBufF32(tables.v[k]);
+        s_acc += tbl.v[idx * pc.dim + d];
+    }
+
+    float a_acc = 0.0;
+    for (uint k = 0u; k < pc.n_aco; ++k) {
+        uint idx = uint(codes.v[c_base + pc.n_sem + k]);
+        CBufF32 tbl = CBufF32(tables.v[pc.n_sem + k]);
+        a_acc += tbl.v[idx * pc.dim + d];
+    }
+
+    uint out_i = t * pc.dim + d;
+    BufF32 so = BufF32(pc.sem_out_addr);
+    BufF32 ao = BufF32(pc.aco_out_addr);
+    so.v[out_i] = s_acc;
+    ao.v[out_i] = a_acc;
+}

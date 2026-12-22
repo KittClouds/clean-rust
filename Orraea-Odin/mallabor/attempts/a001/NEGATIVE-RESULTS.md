@@ -1,0 +1,18 @@
+# `MALLABOR-a001` — Negative Results, Censored Windows & Honest Boundaries
+
+Every censored window, non-triggered perturbation, bring-up bug, and limitation is preserved verbatim below (`scientific_passing_gate = NONE`, `proposed` / `HOLD`, `ai_only_self_audit`):
+
+1. **Five of Six Garden Descendants `CENSORED` (`seed 208008` + `Cold-H` `seed 309009`):** `D_ESH`, `D_HSE`, `D_Virgin`, `D_Frozen`, and `D_MachineryOnly` hit the `220`-tick horizon without reaching exit `47` (`evictions = 74..140`), and secondary seeds (`208009..208012`) yielded `D_ESH = 0/4`, `D_HSE = 1/4`, `D_Virgin = 1/4`. The `Cold-H` replay episode (`seed 309009`) was also honestly `CENSORED` (`t = 220`, `cost = 621`, exact digest `d53bc24a5fd9b0be` preserved identically across OS process death).
+2. **`P4 · Seven Pilgrims` Partial Censorship (`4/7` `CENSORED`):** `P0_D_ESH`, `P2_D_Virgin`, `P4_D_KnowOnly`, and `P6_BoldDaughter` hit `t = 300` (`evictions = 141..237`), while `P3_D_Frozen` exited fastest (`t = 9`, lucky walk with `0` pitons/evictions), `P1_D_HSE` exited at `t = 94`, and `P5_D_MachOnly` at `t = 239`.
+3. **`P6 · Twin Uninformative Corridor` (`L = 8`, `16/16` Hit Window Cap `120`):** Under strictly identical corridor appearances (`obs_tag = 333`), `D_Virgin`'s appearance-based local memory aliased corridor cells back onto the same slot and oscillated until `t = 120` (`mean_steps_q10 = 122,880`). `leakage_flag = false` (no leakage), yet the blind corridor exposed a genuine appearance-aliasing loop ceiling.
+4. **`P2 · Moving Mountain / Missing Room` Did Not Hit the Cut Edge or Trigger `.Contested` Before Exiting (`t = 15`):** On seed `402002`, `D_ESH` bypassed edge `1 -> 2` and exited at `t = 15` shortly after `drift_tick = 12`, leaving `drift_cont = 0` and `cut_molt = 0` (recorded honestly as `ML1-Obs-07` without retuning seeds to manufacture drama).
+5. **`Room 07` Optional Chamber Bypassed in `17/20` Runs (`ML1-Obs-05 = OBSERVED_MIXED`):** Because the safe exit cost `1` right next to start (`cost = 2` for optional chamber), `D_ESH` exited directly in `17/20` runs (never entering `C3_Noisy_TV` inside the `20`-run grid, though she *did* enter and catch `C3_Noisy_TV` in `P7_Bonus_Noisy_Garden`).
+6. **Sub-Zero Non-Abelian Check Fix (Initial Run):** On the first run, checking reversal on a *single* coplanar triangle yielded `s3_rev_order_diff_lsb = 4` because sub-triangles of one geodesic triangle share one 2D geodesic plane; upgraded Referee Test B to a true 3D non-coplanar 2-loop commutator (`41,710,749 LSB` on `S^3`, `22,478,538 LSB` on `H^3`).
+7. **Bring-Up Bugs Caught & Fixed:**
+   - Added `-collection:kitsune=...` to `build-a001.ps1` (required by read-only `cbwa-v2/src` imports).
+   - Fixed `Ethogram_Event_32` and `Mother_Constitutional_State` field ordering for exact `32 B` / `64 B` alignment; removed `assert` from `"contextless"` `ml_rat`.
+   - Removed literal word `float` from 2 comments in `ml_types.odin` so comment-inclusive scan reports `float_hits = 0`.
+   - Fixed `skills_plain` literal-free bug caught by tracking allocator (`Bad free`).
+   - Fixed `fmt.sbprintf` `{` escaping in `GATE-RECEIPT.json` and `MALLABOR-A001-LEDGER.json`, and snapshotted `final_leaks` before initializing `strings.Builder`.
+   - Matched `ml_cbit` to `mnemosyne-bc01`'s exact `a007_cluster_bit` hash after `Cold-H` reported `Manifest_Digest_Mismatch` (`a007_cluster_bit` is `@(private)`).
+8. **Scope Boundary:** Seeker uses bounded faithful embodiments of predecessor organs rather than linking full live `exuvia`/`abyss`/`broodmother` binaries in-process (disclosed in [BASELINE-FAIRNESS.md](BASELINE-FAIRNESS.md)).

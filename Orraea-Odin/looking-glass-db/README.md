@@ -142,3 +142,216 @@ exchangeability. The real H0-SCALE results remain those of a004: exact top-10
 parity against exhaustive f32 on the pinned 24-query-per-model DEV panel, not a
 judged-relevance advantage claim. No protected evaluation, scientific
 qualification, canonical promotion, or production integration is authorized.
+
+## a008 · Path A: Active Lawvere–Fermat Optical Space
+
+**Disposition:** `A8-G1..A8-G7 PASS` on the default `1 MiB` Windows PE stack (`1,048,576` B, zero `/STACK:` override). Evidence is `proposed / HOLD`. Existing `a002`–`a007` (`35` tests) and earlier streaming-import `a008` (`5` tests) remain untouched; Path A adds `4` modules, `cli-a008-alpf`, `build-a008.ps1`, and `7` new tests (**`47/47` passing in `1.7048144s`**, `0` leaks, `0` bad frees, `0` warm query allocations).
+
+### Added Modules
+- `src/metric_plasticity.odin` — centered spherical dispersion `R_bar_mu(h)` on `S^767` using `bridge.mean`, zero-stoplist refractive impedance `delta_optics(h)`, automatic coherent conceptual well discovery (`ACTIVE_MAX_WELLS = 16`), bounded `Active_Metric_Overlay`, plasticity circuit breaker, and exact reverse-replay `plasticity_rewind_at_clock`.
+- `src/active_lawvere_csr.odin` — paired forward/reverse CSR + binary min-heap, exact `thist-space` `C^1` convex warped geodesic kernel (`active_well_geodesic`), precomputed `Active_Query_Workspace`, change-driven bounded contraction/expansion wavefronts, and asymmetric bidirectional interference (`F+ ∩ B+` `cbwa.Double_Double` flux `Phi+`, `F+ ∩ B-` opposition, and real interference-weighted `bridge_vectors`).
+- `src/a008_ablation_runtime.odin` — deterministic 5-Arm `H0-SCALE` diagnostic (`5,040` spans, `24` judged DEV + `4` abstention probes; zero `H1`, zero `docs/` novels; exact Jina-v5-Nano `"Query: "` / `"Document: "` prefixes from `phoenix-embed/src/config.rs:5-6`).
+- `src/a008_active_space_test.odin`, `cli-a008-alpf/main.odin`, `build-a008.ps1` targeting `G:\looking-glass-db-a008-target\`.
+
+### A8-G1 through A8-G7 Summary
+| Gate | Result | Measured Evidence |
+| --- | --- | --- |
+| **A8-G1 · Custody & `1 MiB` stack** | **PASS** | `STAGE2-FROZEN-LOCK-V01.json` (68 files), `dependency-source-baseline.json` (70 entries), `bionic-jina` & `thist-space` sources, and `A002`–`A007-V04` receipts matched pre/post (`0` mismatches). PE stack reserve `1,048,576` B on test & CLI exes. `47/47` tests passed. |
+| **A8-G2 · Optical dispersion** | **PASS** | Zero stoplist 768D cone separation: noise hub `R=0.2492, d=1953` vs coherent lens `R=0.7475, d=220` (`8.88×` wall ratio); only coherent lens promoted (`wells=1`). |
+| **A8-G3 · Asymmetric CSR + `C^1` kernel** | **PASS** | Exact parity with `thist-space::well_geodesic`; `a009` forward `5`/`6` & backward `15`; `64` asymmetric queries `0` mismatches vs brute force; One-Sided Certificate Asymmetry `0` violations. |
+| **A8-G4 · Bounded wavefronts & rewind** | **PASS** | `100` mixed pulses on `512`-vertex directed graph: `0` distance mismatches vs fresh Dijkstra, **`0.88%` of `V`** mean vertices touched, `0` heap allocs, `16/16` exact curvature rewinds. |
+| **A8-G5 · Bidirectional interference & RDR** | **PASS** | Asymmetric exact match (`4000`), refractive wall routes onto 2-path (4-cycle) coherent bridge (`6000`, higher `Phi+`), `F+ ∩ B-` opposition triggers friction, real `bridge_vectors` rescue multi-hop gold into top-5. |
+| **A8-G6 · Circuit breaker & 5-Arm `H0-SCALE`** | **PASS** | Bounds `m_w in [250, 1000]`, `edge_friction <= delta_c_max`, truth mismatch blocks deepening. All `28` queries succeeded across all `5` arms on `cuda_sm86` with `0` active exactness mismatches. |
+| **A8-G7 · Zero warm allocs & determinism** | **PASS** | `1,000` warm active cycles: `0` allocs, `0` resizes, `0` live bytes, `0` bad frees. Static hygiene clean. Two CLI runs produced byte-identical `LOOKING-GLASS-DB-A008-RECEIPT.json` (`sha256: 2b4597e583aab444e9eba78f8c69a83c8e6698c652cdd2b360ce4e6f437cc210`). |
+
+### 5-Arm Real `H0-SCALE` Diagnostic (`5,040` spans, `14,901` nodes, `69,099` raw → `129,427` directed CSR edges, `59` judged golds)
+Frozen `h0_scale_jina_v5_nano_q4f16` dense reference: **`31 / 59`**.
+
+| Arm | Dense R@10 | Active Graph R@10 | Matched Root R@10 | Matched RDR R@10 | Gold in Union | Exactness MM | Mean Hub Deg | Mean Bridges | Abstention Max Sup (`<0.25` Unk) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Arm 0** (`raw_unprefixed`) | `15/59` | — | — | — | — | `0` | — | — | `0.7882` (`0/4`) |
+| **Arm 1** (`clean_prefix_ctrl`) | **`33/59`** | — | — | — | — | `0` | — | — | `0.5431` (`0/4`) |
+| **Arm 2** (`passive_69k`) | `33/59` | `28/59` | `33/59` | **`34/59`** | `37/59` | `0` | `180.83` | `50.18` | `0.2355` (`4/4`) |
+| **Arm 3a** (`degree_idf_only`) | `33/59` | `28/59` | `33/59` | **`34/59`** | **`40/59`** | `0` | `131.44` | `6.39` | `0.2395` (`4/4`) |
+| **Arm 3b** (`optical_active`) | `33/59` | `28/59` | `33/59` | `33/59` | **`40/59`** | `0` | **`47.61`** | **`437.57`** | `0.6517` (`0/4`) |
+
+- **Top Optical Walls (zero stoplist, `R_bar_mu → 0`):** `"The"` (`deg=1478, R=0.1071, d_opt=10402`), `"This"` (`416, R=0.1258, 7549`), `"All"` (`262, R=0.1366, 6501`), `"DEV"` (`341, R=0.2351, 5489`), `"Exact"` (`175, R=0.1637, 5394`), `"Every"` (`162, R=0.1686, 5198`), `"Frozen"` (`291, R=0.2400, 5189`), `"Phoenix"` (`385, R=0.2802, 5017`), `"Full"` (`123, R=0.1557, 4869`), `"IDs"` (`171, R=0.2157, 4709`).
+- **Top Promoted Optical Wells (`R_bar_mu >= 0.45`):** `"Cargo"` (`75, R=0.5157`), `"ProseMirror"` (`14, R=0.7754, d_opt=70`), `"BONSAI-05"` (`31, R=0.6041`), `"RTX"` (`29, R=0.6154`), `"SAME_AS"` (`10, R=0.8686, d_opt=9`), `"Angular-build"`, `"Tauri"`, `"CARGO_TARGET_DIR"`, `"G_FactorizedPred"`, `"Angular"`, `"UltraBERT-150M"`, `"Hit"`, `"P3a"`, `"AdamW"`, `"OPFS"`, `"Candle"`.
+- **Timings (`TIMING-SIDECAR-A008.json`, `cuda_sm86`):** total `29.82s` (Arm 0/1 dense `0.22s` ea, Arm 2 `1.11s`, Arm 3a `0.87s`, Arm 3b `1.50s`).
+
+### Honest Scope Limits (`HOLD`)
+- Jina-v5-Nano prefixes (`"Query: "` / `"Document: "`) accounted for the bulk of the `H0-SCALE` recall jump (`15/59 → 33/59`, exceeding the frozen `31/59` reference).
+- On `H0-SCALE` (predominantly 1-hop DEV queries), Arm 3b matched `33/59` RDR R@10 (1 below Arm 2/3a's `34/59`) while cutting mean hub degree traversed **`3.80×`** (`180.83 → 47.61`), raising `gold_in_union` `37 → 40/59`, and preserving `437.57` multi-path bridges (vs. `6.39` when blind Degree-IDF choked bridges).
+- Injecting real `bridge_vectors` shifted abstention-probe RDR support upward (`0.6517` vs `0.2355`/`0.2395`), showing fixed uncalibrated `0.25` abstention thresholds are invalid across different readout regimes.
+- Qualification remains **`HOLD`**; no production promotion or `H1` access occurred.
+
+## a009 · Vacuum-Gated Optical Flux Readout, LOO Calibration & Streaming Plasticity
+
+**Disposition:** `A9-G1..A9-G6 PASS` on the default `1 MiB` Windows PE stack (`1,048,576` B, zero `/STACK:` override). Evidence is `proposed / HOLD`. All `47/47` inherited `a002`–`a008` tests and `build-a008.ps1` remain untouched; `a009` adds `3` source modules, `cli-a009-hill`, `build-a009.ps1`, and `7` new tests (**`54/54` passing in `2.1373975s`**, `0` leaks, `0` bad frees, `0` warm query/wavefront allocations).
+
+### Added Modules
+- `src/optical_flux_readout.odin` — Ground-State Vacuum channel (`theta_vac`) in `cbwa.Double_Double` depth-balanced softmax (`rdr_vacuum_depth_balanced_readout`), smooth semantic floor gate (`theta_floor = 0.42`, ramp `0.15`), semantic-floored optical flux / shared well / reciprocal-bridge fusion (`optical_fused_rdr_scores`), Belnap `.Unknown` clearing on abstention, and lower-quantile LOO helper (`opt_flux_lower_quantile`).
+- `src/a009_hill_runtime.odin` — predeclared `4`-row `H0-SCALE` sensitivity grid with zero-peeking Leave-One-Out (LOO) `(theta_vac, lambda_hat_plus)` calibration, real `32`-pair cross-doc/cross-heading masked-edge `2`-hop lens benchmark, and `200`-query online streaming active plasticity crucible (regime shift at `100`, partial shift-back at `160`, `cbwa-v2` rent ledger + bounded wavefronts).
+- `src/a009_hill_test.odin`, `cli-a009-hill/main.odin`, `build-a009.ps1` targeting `G:\looking-glass-db-a009-target\`.
+
+### A9-G1 through A9-G6 Summary
+| Gate | Result | Measured Evidence |
+| --- | --- | --- |
+| **A9-G1 · Custody & `1 MiB` stack** | **PASS** | `STAGE2` (68 files), dep baseline (70 entries), `bionic-jina`, `thist-space`, and `A002`–`A008` receipts matched pre/post (`0` mismatches). PE stack reserve `1,048,576` B on test & CLI exes. `54/54` tests passed. |
+| **A9-G2 · Vacuum conservation & scale rejection** | **PASS** | Exact conservation `cons_err=4.44e-16` (`<= 1e-12`). Sharp-relative OOD (`max_logit = theta_vac - 0.10`) passed `p_vac > 0.70`, `max_r < 0.25` (uniform-20 boundary check: `p_vac=0.2698`, `max_r=0.1175`). In-domain `p_vac < 0.05` and identical top-k ordering vs un-vacuumed RDR. |
+| **A9-G3 · Semantic-floored optical rescue** | **PASS** | Rescues indirect gold (`cos=0.50`, `score=0.2457`, `opt=0.0862`) above surface twin (`cos=0.62`, `score=0.1594`); unrelated high-flux neighbor (`cos=0.15 < 0.42`) receives strictly `opt=0.0000` (`score=0.0003`). |
+| **A9-G4 · `200`-query streaming plasticity** | **PASS** | Static frozen `R@5 = 0.00` throughout; live active climbs `0.288 → 0.800` (Regime A, `-11.5%` items), `0.288 → 0.800` (Regime B), `0.560` (shift-back). Wavefront locality **`0.33%` of `V`**, `0` Dijkstra mismatches, `rent_ledger_lifetime == rent_cash_flow == 11672` (`diff=0`), `truth_mismatches=0`, `circuit_breaker_clamps=32`, `warm_wavefront_allocs=0`. |
+| **A9-G5 · `H0-SCALE` `4`-row grid & `32` masked-edge pairs** | **PASS** | All `28` queries succeeded across all `4` predeclared grid points on `cuda_sm86` (`0` exactness mismatches, `loo_zero_peeking_ok=true`, frozen Jina `31/59`, live Dense `33/59`, `promoted_well_count=16`). `32`-pair real masked-edge 2-hop lens suite completed. |
+| **A9-G6 · Zero warm allocs & determinism** | **PASS** | `1,000` warm fused Vacuum-Optical-RDR cycles: `0` allocs, `0` resizes, `0` live bytes, `0` bad frees. Belnap `.Unknown` cleared on abstention. Static hygiene clean. Byte-identical double-run `LOOKING-GLASS-DB-A009-RECEIPT.json` (`6,333` B · `eda590588b9a19ef610bd29d3c5498fc8a8eebb49c61fa1422a266f9e568db17`). |
+
+### Predeclared `4`-Row `H0-SCALE` Vacuum-Optical Grid (LOO Calibrated, Zero Peeking)
+`theta_vac_all24 = 0.4481`, `theta_floor = 0.42`, `Dense@10 = 33/59`, `Active Graph@10 = 28/59`, `Gold in Union = 40/59`.
+
+| Grid Row | `(α_flux, α_well, α_recip)` | `λ_hat+` (all-24) | Matched RDR@10 | Full RDR@10 | Rescued / Displaced | MRR@10 | nDCG@10 | Abst Unk (`/4`) | Abst Mean `P_vac` | Abst Max Sup | Judged Mean `P_vac` | False Abst (`/24`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `grid_0_vacuum_only` | `(0.00, 0.00, 0.00)` | `0.4010` | `33/59` | `29/59` | `+1 / -1` | `0.5137` | `0.4464` | `0/4` | `0.0292` | `0.6463` | `0.0110` | `2/24` |
+| `grid_1_conservative` | `(0.08, 0.04, 0.04)` | `0.2066` | `33/59` | `31/59` | `+2 / -2` | `0.4599` | `0.4156` | `0/4` | `0.0269` | `0.7486` | `0.0080` | `2/24` |
+| `grid_2_moderate` | `(0.14, 0.07, 0.06)` | `0.2393` | **`34/59`** | **`32/59`** | `+2 / -1` | `0.4426` | `0.4098` | `0/4` | `0.0257` | `0.7506` | `0.0065` | `2/24` |
+| `grid_3_strong` | `(0.22, 0.10, 0.08)` | `0.2003` | `33/59` | `31/59` | `+1 / -1` | `0.4363` | `0.4012` | `0/4` | `0.0242` | `0.7451` | `0.0052` | `2/24` |
+
+### Real `H0-SCALE` `32`-Pair Cross-Doc / Cross-Heading Masked-Edge `2`-Hop Lens Suite
+`mean_shared_lenses = 3.78125`, `mean_target_dense_cos = 0.4396` (zero tuning; `arm_c_optical_rdr` uses predeclared `grid_2_moderate`).
+
+| Arm | R@5 | R@10 | MRR@10 | Gold in Union |
+| --- | ---: | ---: | ---: | ---: |
+| `arm_a_dense_only` | `0/32` | `1/32` | `0.0052` | `1/32` |
+| `arm_b_passive_69k` | `0/32` | `5/32` | `0.0213` | `5/32` |
+| **`arm_c_optical_graph`** | **`3/32`** | **`13/32`** | **`0.0739`** | **`13/32`** |
+| `arm_c_optical_flux_rdr` | `3/32` | `6/32` | `0.0398` | `13/32` |
+
+### `200`-Query Online Streaming Active Plasticity Curve (`A9-G4`)
+| Window | Static Frozen R@5 | Live Active R@5 | Static Mean Items | Live Mean Items |
+| --- | ---: | ---: | ---: | ---: |
+| `early_0_24` | `0.000` | `0.288` | `481.20` | `444.56` |
+| `late_a_75_99` | `0.000` | **`0.800`** | `481.08` | **`425.76`** |
+| `post_shift_100_124` | `0.000` | `0.288` | `481.44` | `480.96` |
+| `adapted_b_135_159` | `0.000` | **`0.800`** | `481.64` | `480.00` |
+| `shift_back_160_199` | `0.000` | `0.560` | `481.25` | `423.50` |
+
+- **Timings (`TIMING-SIDECAR-A009.json`, `cuda_sm86`):** total `18.01s` (`h0_prep=16.23s`, `grid=0.02s`, `masked_edge=1.41s`, `plasticity=0.34s`).
+
+### Honest Negative Findings & Scope Limits (`HOLD`)
+- **Why LOO `theta_vac` gave `0/4` abstention on live `H0-SCALE`:** `p10(judged top-1 cos) - 0.03 = 0.4481`, which sits *below* the `4` abstention probes' raw Jina-v5-Nano top-1 cosine (`0.5431` max in `a008`). Thus 1D root-cosine `theta_vac` calibrated without peeking at abstention probes cannot separate those `4` probes from the hardest judged queries (`abst_mean_p_vac = 0.0242–0.0292`, `2/24` judged false abstentions from LOO `lambda_hat_plus`).
+- **Optical graph vs. cosine-floored RDR on 2-hop lenses:** `arm_c_optical_graph` jumped **`1/32 → 13/32`** (`13×` Dense, `2.6×` Passive 69k). Because `mean_target_dense_cos = 0.4396` sat barely above `theta_floor = 0.42`, `arm_c_optical_flux_rdr` dropped `7` of those `13` discoveries back below rank 10 (`6/32`) once fused with RDR's cosine backbone.
+- **1-hop `H0-SCALE` trade-off:** `grid_2_moderate` lifted `matched_rdr_hits_at10` from `33/59 → 34/59` (`+2` rescued, `-1` displaced), while reducing `MRR@10` (`0.5137 → 0.4426`) and `nDCG@10` (`0.4464 → 0.4098`) relative to `grid_0_vacuum_only`.
+- Qualification remains **`HOLD`**; AI-only review; no `H1` access or production promotion occurred.
+
+## a010 · 3-Branch Direct · Dwell · Vacuum Optical Router & Relay-Coherence Gate
+
+**Disposition:** **`PARTIAL`** (`A10-G1..A10-G4, A10-G6 PASS`; **`A10-G5 PARTIAL`**: `MRR@10 = 0.5317 / 0.5335 >= 0.50` **PASS**, `2D` abstention telemetry logged verbatim **`2/4`** vs `0/4` in `a009`, `32`-pair masked-edge `2`-hop `R@10 = 6/32 < 13/32` **NOT MET** while `R@5` improved `3/32 → 4/32` and `MRR@10` improved `0.0398 → 0.0639`). Evidence is `proposed / HOLD`. All `54/54` inherited `a002`–`a009` tests and `build-a009.ps1` remain untouched; `a010` adds `3` source modules, `cli-a010-router`, `build-a010.ps1`, and `6` new tests (**`60/60` passing in `1.7860995s`**, `0` leaks, `0` bad frees, `0` warm routed allocations). *(Note: `build-a010.ps1`'s printed banner `A10-G1..A10-G6 PASS` reflected exit code `0` for compilation, unit tests, custody, and receipt determinism—it did not assert the `R@10 >= 13/32` criterion inside `A10-G5`.)*
+
+### Added Modules
+- `src/optical_branch_router.odin` — centered 2D query geometry telemetry (`Z_peak`, `R_bar_cloud`, `margin_1_10`, `V_conf` in `bridge.mean`-centered space), zero-peeking LOO calibration (`router_calibrate_thresholds`), precomputed unit lens centroids (`Optical_Lens_Centroids`, `9,072` coherent hubs on `H0-SCALE`), `Direct` top-3 MRR Shield, `Dwell` Relay-Coherence Floor (`max(s0, min(<z0, e_h>, <e_h, e_c>))`), and `Vacuum` probability-conserving abstention (`P_vac + sum_c R+(c) == 1.0`).
+- `src/a010_router_runtime.odin` — live `H0-SCALE` 3-mode comparison (`mode_a` reproducing `a009` `grid_2_moderate` verbatim, `mode_b` conservative, `mode_c` balanced), per-query telemetry for all `4` abstention probes + bottom `4` judged queries, and the `32`-pair real cross-doc/cross-heading masked-edge `2`-hop suite.
+- `src/a010_router_test.odin`, `cli-a010-router/main.odin`, `build-a010.ps1` targeting `G:\looking-glass-db-a010-target\`.
+
+### A10-G1 through A10-G6 Summary
+| Gate | Result | Measured Evidence |
+| --- | --- | --- |
+| **A10-G1 · Custody & `1 MiB` stack** | **PASS** | `STAGE2` (68 files), dep baseline (70 entries), `bionic-jina`, `thist-space`, and `A002`–`A009` receipts matched pre/post (`0` mismatches). PE stack reserve `1,048,576` B on test & CLI exes. `60/60` tests passed. |
+| **A10-G2 · 2D Vacuum on anisotropic cone** | **PASS** | `raw_c0(in=0.519, ood=0.650)`, `ood(Z=1.147, R=0.210)`: 1D `theta_vac` caught **`0/4`**, 2D `Z_peak + R_bar_cloud` caught **`4/4`** with **`0/8`** false abstentions and exact conservation (`<= 1e-12`). |
+| **A10-G3 · Direct-Branch MRR Shield** | **PASS** | `top3=[0, 1, 2]` strictly locked (`0.0000` MRR loss despite high-flux distractor at index 7); companion gold index 13 rescued into tail (`rank 8`). |
+| **A10-G4 · Dwell Relay-Coherence Gate** | **PASS** | Low-direct-cosine 2-hop target (`s0=0.38 < 0.42`, `relay_cos=0.66`) unlocked (`opt=0.5232`, `winner=0`, vs `0.0000` under `a009` 1-hop floor); unrelated high-flux neighbor (`s0=0.18, t_leg=0.16`) stayed strictly `opt=0.0000`. |
+| **A10-G5 · Live `H0-SCALE` & `32` masked-edge pairs** | **PARTIAL** | All `28` queries + `32` pairs completed on `cuda_sm86` (`0` exactness MM, `loo_zero_peeking_ok=true`). **`MRR@10 >= 0.50` PASS** (`0.5317` / `0.5335` vs `0.4426` `a009`). 2D abstention `0/4 → 2/4` logged verbatim. **`R@10 >= 13/32` NOT MET**: `arm_d` reached `6/32` R@10 (while lifting `R@5: 3 → 4/32` and `MRR@10: 0.0398 → 0.0639`). |
+| **A10-G6 · Zero warm allocs & determinism** | **PASS** | `1,000` warm 3-Branch routed cycles: `0` allocs, `0` resizes, `0` live bytes, `0` bad frees. Static hygiene clean. Byte-identical double-run `LOOKING-GLASS-DB-A010-RECEIPT.json` (`6,895` B · `72c4ee10cfed4d1a0d211c31c54d05bfabd7afce8d0948f231330f10fca8f358`). |
+
+### Live `H0-SCALE` 3-Branch Comparison (`5,040` spans, `24` judged + `4` abstention, LOO zero-peeking)
+All-24 calibration: `z_vac_hat=3.4644`, `r_cloud_vac_hat=0.5681`, `c0_vac_hat=0.3458`, `v_conf_vac_hat=0.7474`, `z_direct_hat=4.8321`. `Dense@10=33/59`, `Active Graph@10=28/59`, `Gold in Union=40/59`, `coherent_lens_count=9072`, `promoted_well_count=16`, frozen Jina `31/59`.
+
+| Mode | Matched R@10 | Full R@10 | `+Resc / -Disp` | MRR@10 | nDCG@10 | Judged `Dir/Dwl/Vac` | Abst `Dir/Dwl/Vac` | Abst Unk (`/4`) | Abst Mean `P_vac` | False Abst (`/24`) |
+| --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: | ---: | ---: | ---: |
+| `mode_a_a009_flat_baseline` | **`34/59`** | **`34/59`** | `+2 / -1` | `0.4426` | `0.4098` | `0 / 24 / 0` | `0 / 4 / 0` | `0/4` | `0.0257` | `0/24` |
+| `mode_b_router_conservative` | `32/59` | `30/59` | `+2 / -3` | `0.5317` | `0.4536` | `12 / 10 / 2` | `2 / 0 / 2` | **`2/4`** | `0.2599` | `2/24` |
+| `mode_c_router_balanced` | `32/59` | `30/59` | `+2 / -3` | **`0.5335`** | **`0.4540`** | `12 / 10 / 2` | `2 / 0 / 2` | **`2/4`** | `0.2585` | `2/24` |
+
+### 2D Geometric Telemetry (`mode_c_router_balanced`, Zero Peeking)
+| Query ID | Type | `c0` | `Z_peak` | `margin_1_10` | `R_bar_cloud` | `V_conf` | Routed Branch | `P_vac` |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| `QS25` | Abstention | `0.3932` | `5.2388` | `0.1269` | `0.6776` | `0.8388` | `Direct` | `0.0096` |
+| `QS26` | Abstention | `0.4519` | `5.6180` | `0.1504` | `0.7336` | `0.8668` | `Direct` | `0.0044` |
+| `QS27` | Abstention | `0.2696` | `3.1412` | `0.0604` | `0.5006` | `0.6430` | **`Vacuum`** | `0.5100` |
+| `QS28` | Abstention | `0.2567` | `2.3007` | `0.0328` | `0.6038` | `0.5895` | **`Vacuum`** | `0.5100` |
+| `QS18` | Judged (bot-1) | `0.3124` | `2.0890` | `0.0375` | `0.6040` | `0.5631` | `Vacuum` | `0.5100` |
+| `QS16` | Judged (bot-2) | `0.3894` | `3.7071` | `0.0991` | `0.5681` | `0.7474` | `Vacuum` | `0.5100` |
+| `QS09` | Judged (bot-3) | `0.4175` | `3.4644` | `0.1171` | `0.6553` | `0.7607` | `Dwell` | `0.0003` |
+| `QS17` | Judged (bot-4) | `0.3815` | `6.2938` | `0.1411` | `0.5222` | `0.7611` | `Direct` | `0.0077` |
+
+### Real `H0-SCALE` `32`-Pair Cross-Doc / Cross-Heading Masked-Edge `2`-Hop Lenses
+`mean_shared_lenses=3.78125`, `mean_target_dense_cos=0.4396`; natural branch split under `th_all`: `Direct=8, Dwell=20, Vacuum=4`.
+
+| Arm | R@5 | R@10 | MRR@10 | Gold in Union |
+| --- | ---: | ---: | ---: | ---: |
+| `arm_a_dense_only` | `0/32` | `1/32` | `0.0052` | `1/32` |
+| `arm_b_passive_69k` | `0/32` | `5/32` | `0.0213` | `5/32` |
+| `arm_c_a009_flat_rdr` | `3/32` | `6/32` | `0.0398` | `13/32` |
+| **`arm_c_optical_graph`** | `3/32` | **`13/32`** | **`0.0739`** | **`13/32`** |
+| `arm_d_a010_cons_rdr` | **`4/32`** | `6/32` | `0.0639` | `13/32` |
+| `arm_d_a010_bal_rdr` | **`4/32`** | `6/32` | `0.0467` | `13/32` |
+
+- **Timings (`TIMING-SIDECAR-A010.json`, `cuda_sm86`):** total `17.95s` (`prep=16.61s`, `modes=0.01s`, `masked_edge=1.33s`).
+
+### Honest Negative Findings & Scope Limits (`HOLD`)
+- **Why `QS25` and `QS26` defeated 2D centered geometry:** On real Jina-v5-Nano embeddings, `QS25` (`Z_peak=5.24, R_bar_cloud=0.678, V_conf=0.839`) and `QS26` (`Z_peak=5.62, R_bar_cloud=0.734, V_conf=0.867`) both form genuinely sharp, tightly clustered near-neighbor matches in `H0-SCALE`—stronger on every 2D axis than judged queries `QS18`, `QS16`, and `QS09`. Separately catching `QS25`/`QS26` requires lexical/entity-grounding or non-vector evidence beyond centered cosine cloud geometry.
+- **Why `arm_d_a010` stayed at `6/32` R@10 despite lifting `R@5` (`3 → 4/32`) and `MRR@10` (`0.0398 → 0.0639`):** Additive optical terms on top of raw cosine `s0` still give high-cosine Dense distractors (`s0 ≈ 0.70–0.85`) any shared-lens bonus, leaving `2`-hop targets (`mean s0 = 0.4396`) below the `~0.35` cosine cliff, while `8/32` pairs routed to `Direct` (locking top-3 dense distractors). Reaching `>= 13/32` without tuning requires **rank-space fusion (e.g. RRF) or optical-geodesic ranking inside `Dwell`**, not additive cosine logits.
+- **Qualification remains `HOLD`**; AI-only review; zero `H1` access or production promotion occurred.
+
+## a011 · Fovea+Periphery Spectral Quantizer, Razor QJL, Compressed RDR, Multi-Space Belnap Join & Rank-Space Dwell RRF
+
+**Disposition:** **`COMPLETED`** (`A11-G1..A11-G4` & Section 0/2 obligations verified; note the `OWNER:GO` prompt truncated after the `A11-G4` table row, so `A11-G5..A11-G7` were executed directly from Sections 0 & 2). Evidence is `proposed / HOLD`. All `60/60` inherited `a002`–`a010` tests, `Orraea-Odin/bionic-quant/`, and `build-a010.ps1` remain untouched; `a011` adds `4` source modules, `cli-a011-spectral`, `build-a011.ps1`, and `8` new tests (**`68/68` passing in `35.0557201s`**, `0` leaks, `0` bad frees, `0` warm spectral/RRF allocations).
+
+### Added Modules
+- `src/spectral_fovea_quant.odin` — orthogonal Fovea (`32` × `i8` + `f16` round-strictly-UP bound) + Periphery (`3×256` signed block Hadamard + `4`-bit TQ4 + `f16` round-strictly-UP `e_perp_i` + `96 B` 1-bit QJL sign plane), Per-Block outward-bounded `u8` LUT (`Per_Block_LUT`), Iron Gear `0`-flip early stop, Razor Gear unbiased QJL+CRN estimator, and matched Flat Had-TQ4 control.
+- `src/compressed_domain_algebra.odin` — exact-isometry compressed-domain `4`-state RDR Continuation/Gram-Schmidt algebra (`0` raw `f32` row reads) and `pairwise_cancel_margin` over agreeing peripheral nibble codes.
+- `src/multispace_belnap_join.odin` — disjoint `Frozen Gemma-300M Q4 × Live Bionic-Jina Q8V` Belnap `4`-valued rank/set join (`0` cross-space dot products), LOO zero-peeking cross-model abstention diagnostics, Rank-Space `Dwell` RRF Closure (`k_rrf = 20`), and live `a011_run_full_suite`.
+- `src/a011_spectral_test.odin`, `cli-a011-spectral/main.odin`, `build-a011.ps1` targeting `G:\looking-glass-db-a011-target\`.
+
+### Fovea+Periphery Iron Gear & Razor Gear QJL on Real `H0-SCALE` (`5,040 × 28` queries each)
+| Model | `mean(e_fovea)` | `mean(e_perp)` | `mean(e_flat)` | Shrinkage | Iron Reads (Fov / Flat) | Reads Saved | Bracket Viol / Flips | Flat / Fov TQ4 / QJL Bias | Flat / Fov TQ4 / QJL RMSE | Top-10 Overlap (Flat / Fov / QJL) |
+| --- | ---: | ---: | ---: | ---: | :---: | ---: | :---: | :---: | :---: | :---: |
+| `h0_gemma300_q4` | `0.00174` | **`0.06747`** | `0.09970` | **`0.677×`** | **`193.9`** / `732.0` | **`73.5%`** | `0 / 0` | `-0.00349` / `-0.00002` / **`-6.16e-7`** | `0.00549` / `0.00237` / **`0.00180`** | `93.9%` / `95.4%` / **`96.8%`** |
+| `h0_bionic_jina_live` | `0.00192` | **`0.07345`** | `0.09981` | **`0.736×`** | **`167.5`** / `482.5` | **`65.3%`** | `0 / 0` | `-0.00309` / `+0.00002` / `+0.00003` | `0.00510` / `0.00258` / **`0.00195`** | `93.2%` / `93.9%` / **`97.1%`** |
+
+### Compressed-Domain RDR Algebra & Pairwise Residual Cancellation
+- **Unit (`A11-G4`):** `ov10=0.90`, `raw_f32_reads=0`, `pairwise(tighter=1000/1000, flips=0)` (plus `A11-G2` `ratio=0.486, saved=3.8%`, `A11-G3` `bias=-0.00004, rmse 0.00342 → 0.00268`).
+- **Real `H0-SCALE` (`24` judged queries, `1,000` top-10 close pairs):** `raw_f32_reads=0`, **`top10_overlap_vs_f32 = 87.1%`**, **`pairwise_tighter = 1,000 / 1,000` (`100%`)**, **`pairwise_sign_flips = 0`**, `mean_indiv_lut_bound = 0.04344` → **`mean_pair_lut_bound = 0.02210` (`1.97×` tighter)**.
+
+### Disjoint Multi-Space Belnap Join (`Frozen Gemma-300M Q4 × Live Bionic-Jina Q8V`, `0` cross-space dots)
+- **Judged Recall@10:** Gemma alone **`33/59`**, Jina alone **`33/59`**, **Joined Belnap RRF: `35/59`** (`+2` gold spans over both single encoders).
+- **LOO Cross-Model Consensus:** `mean_rbo_judged=0.4791` vs. `mean_rbo_abst=0.2519` (`1.90×` lower); `rbo_vac_hat_all24=0.1361`, `comb_vac_hat_all24=0.4418`; `abst_caught_rbo=2/4`, `abst_caught_comb=2/4`, `false_abst_rbo=2/24`, `false_abst_comb=2/24`.
+
+| Query ID | Type | `jaccard_top10` | `overlap_top20` | `rbo_top20` | `jina_v_conf` | `comb_score` | `abstain_rbo` | `abstain_comb` |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| `QS25` | Abstention | `0.3333` | `7` | `0.6741` | `0.8388` | `0.7565` | `false` | `false` |
+| `QS26` | Abstention | `0.1765` | `7` | **`0.1143`** | `0.8668` | `0.4905` | **`true`** | `false` |
+| `QS27` | Abstention | `0.1111` | `4` | `0.1620` | `0.6430` | **`0.4025`** | `false` | **`true`** |
+| `QS28` | Abstention | `0.0526` | `3` | **`0.0570`** | `0.5895` | **`0.3233`** | **`true`** | **`true`** |
+| `QS09` | Judged (bot-1) | `0.1111` | `6` | `0.1273` | `0.7607` | `0.4440` | `true` | `false` |
+| `QS16` | Judged (bot-2) | `0.0526` | `5` | `0.1361` | `0.7474` | `0.4418` | `false` | `false` |
+| `QS18` | Judged (bot-3) | `0.3333` | `8` | `0.2139` | `0.5631` | `0.3885` | `false` | `true` |
+| `QS06` | Judged (bot-4) | `0.0526` | `6` | `0.2248` | `0.8378` | `0.5313` | `false` | `false` |
+
+### Rank-Space `Dwell` RRF Closure (`k_rrf = 20`)
+- **1-hop `H0-SCALE` (`24` judged):** **`MRR@10 = 0.5514`** (up from `0.4426` `a009`, `0.5137` `grid_0`, `0.5335` `a010`), `nDCG@10 = 0.4507`, `matched_r10 = 31/59`, `Dir/Dwl/Vac = 12 / 10 / 2`.
+- **`32`-Pair Real `H0-SCALE` Masked-Edge `2`-Hop Lenses:**
+
+| Arm | R@5 | R@10 | MRR@10 |
+| --- | ---: | ---: | ---: |
+| `dense_only` | — | `1/32` | — |
+| `passive_69k` | — | `5/32` | — |
+| `opt_graph` (`a009`/`a010` ref) | `3/32` | `13/32` | `0.0739` |
+| `a011_natural_dwell_rrf` | `2/32` | **`11/32`** | `0.0559` |
+| **`a011_explicit_dwell_rrf`** | **`3/32`** | **`13/32`** | **`0.0776`** |
+
+- **Receipt & Timings:** Byte-identical double-run `LOOKING-GLASS-DB-A011-RECEIPT.json` (`5,487` B · `6e1f37d9d41cf7a2a7e7b2f03d5b633ad673cf64a67ababb145f03fa4d68ec39`), `TIMING-SIDECAR-A011.json` (`110` B · `4a2b444ae7a5f3a49fa19a9c47150b9d52c9e15dff099e4a1b47cfb8bae3a1a3`, `cuda_sm86`, `22.03s`). PE stack reserve `1,048,576` B on test & CLI exes; `STAGE2` (`68`), dep baseline (`70` incl. `bionic-quant`), `bionic-jina`, `thist-space`, and `A002`–`A010` unchanged pre/post.
+
+### Honest Scope Limits (`HOLD`)
+- Cross-model RBO caught **`QS26`** (which fooled single-model Jina at `V_conf=0.8668`) and **`QS28`**, while combined `rbo + V_conf` caught `QS27` & `QS28`; **`QS25`** still passed BOTH encoders (`jaccard=0.3333, overlap20=7, rbo=0.6741, V_conf=0.8388`), reflecting genuine shared cross-model semantic overlap in `H0-SCALE`.
+- `a011_natural_dwell_rrf` raised masked-edge `2`-hop `R@10` from `6/32 → 11/32` while setting a new `1`-hop `MRR@10` high (`0.5514`, `matched_r10 = 31/59` vs `33/59` Dense); explicit multi-hop `Dwell` RRF hit **`13/32`** (`MRR@10 = 0.0776`).
+- An earlier `stage 6` Gemma read failure did not reproduce after switching the read path to `A006_H0_VECTORS_GEMMA` with explicit stderr diagnostics.
+- Qualification remains **`HOLD`**; AI-only review; zero `H1` access or production promotion occurred.
+

@@ -1,0 +1,82 @@
+{
+  "schema": "broodmother-a001-receipt-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "broodmother-a001",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "holdout_lock_sha256": "d88bf0b7ea8ad03bcf0ad5d772ff632dcb2409dece893afe4210dc7c91bfab4c",
+  "all_core_gates_ok": true,
+  "mother_immutability": { "sha256_before": "5de4eecb549d3f493f50deb29a8d637616e315b4cda77ed8d3ce972b9c15cfec", "sha256_after": "5de4eecb549d3f493f50deb29a8d637616e315b4cda77ed8d3ce972b9c15cfec", "immutable_ok": true },
+  "abi": { "Reg_Edge_4": 4, "Genome_State_64": 64, "Pareto_Entry_32": 32, "Broodmother_Core_State": 1344 },
+  "bm01_organs_dev": { "mother_net": 4321, "bad_net": 1982, "engineer_net": 3698, "safety_violations": 0, "billed_calls": 36 },
+  "bm02_false_nervous_system": {
+    "static_oracle_score": 1710, "static_oracle_theta": [2,2,0,0,2,2,0,0],
+    "loom_discovery_calls": 223, "loom_edge_count": 6, "loom_clean_score": 2136, "loom_noisy_mean_x10": 20760,
+    "twin_c_clean": 2136, "twin_y_clean": 2136, "twin_c_false_c": 1886, "twin_y_false_c": 2136, "twin_c_miss_c": 1026, "twin_y_miss_c": 2136, "twin_c_miss_y": 2136, "twin_y_miss_y": 1026,
+    "robust_1024_worst": { "cap6": 1636, "cap7": 1687, "cap8": 1828, "cap9": 1879, "cap10": 1879, "cap11": 1879 },
+    "best9_profile": { "edges": 9, "clean": 2109, "false_c": 1899, "false_y": 1879, "miss_c": 2049, "miss_y": 1899, "both_missing": 999 },
+    "real_organ_dropout": { "single_clean": 3989, "single_drop_s0": 3985, "or_clean": 3881, "or_drop_s0": 3881, "or_drop_s2": 3881, "or_both_drop": 3877, "eval_calls": 72 }
+  },
+  "bm03_mothers_loom": {
+    "worlds": {
+      "WORLD_A": {
+        "opt_long": 1795, "opt_theta": [2,2,2,2,3,2,0,0],
+        "short_peak": 765, "short_peak_long": -470, "local_optima_cnt": 8,
+        "naive_warper_sc": 1795, "naive_warper_used": 256, "multi_warper_sc": 1795, "multi_warper_used": 256,
+        "rivals": [
+          { "name": "1_Frozen_Mother", "mean_long_x10": 4600, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 40 },
+          { "name": "2_Random_Brood", "mean_long_x10": 15768, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "3_Single_Hillclimber", "mean_long_x10": 16825, "opt_hits": 13, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "4_Population_Search", "mean_long_x10": 17250, "opt_hits": 16, "n_seeds": 32, "mean_units_x10": 10080 },
+          { "name": "5_Jester_ShortOnly", "mean_long_x10": -3995, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "6_Dev_Brood_Long", "mean_long_x10": 17234, "opt_hits": 16, "n_seeds": 32, "mean_units_x10": 10120 },
+          { "name": "7_MultiStride_Inward_Warper", "mean_long_x10": 17950, "opt_hits": 32, "n_seeds": 32, "mean_units_x10": 10240 }
+        ]
+      },
+      "UNFAMILIAR_WORLD_B": {
+        "opt_long": 1995, "opt_theta": [0,1,3,0,0,1,3,2],
+        "short_peak": 698, "short_peak_long": 615, "local_optima_cnt": 4,
+        "naive_warper_sc": 1995, "naive_warper_used": 256, "multi_warper_sc": 1995, "multi_warper_used": 256,
+        "rivals": [
+          { "name": "1_Frozen_Mother", "mean_long_x10": 9100, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 40 },
+          { "name": "2_Random_Brood", "mean_long_x10": 17764, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "3_Single_Hillclimber", "mean_long_x10": 18848, "opt_hits": 20, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "4_Population_Search", "mean_long_x10": 19723, "opt_hits": 22, "n_seeds": 32, "mean_units_x10": 10080 },
+          { "name": "5_Jester_ShortOnly", "mean_long_x10": 3339, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "6_Dev_Brood_Long", "mean_long_x10": 19695, "opt_hits": 24, "n_seeds": 32, "mean_units_x10": 10120 },
+          { "name": "7_MultiStride_Inward_Warper", "mean_long_x10": 19950, "opt_hits": 32, "n_seeds": 32, "mean_units_x10": 10240 }
+        ]
+      },
+      "ADVERSARIAL_WORLD_C": {
+        "opt_long": 1905, "opt_theta": [0,3,0,0,3,2,3,0],
+        "short_peak": 2053, "short_peak_long": 1905, "local_optima_cnt": 2,
+        "naive_warper_sc": 1465, "naive_warper_used": 256, "multi_warper_sc": 1905, "multi_warper_used": 256,
+        "rivals": [
+          { "name": "1_Frozen_Mother", "mean_long_x10": 4950, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 40 },
+          { "name": "2_Random_Brood", "mean_long_x10": 15507, "opt_hits": 0, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "3_Single_Hillclimber", "mean_long_x10": 16896, "opt_hits": 16, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "4_Population_Search", "mean_long_x10": 17045, "opt_hits": 13, "n_seeds": 32, "mean_units_x10": 10080 },
+          { "name": "5_Jester_ShortOnly", "mean_long_x10": 17093, "opt_hits": 2, "n_seeds": 32, "mean_units_x10": 10240 },
+          { "name": "6_Dev_Brood_Long", "mean_long_x10": 16598, "opt_hits": 9, "n_seeds": 32, "mean_units_x10": 10120 },
+          { "name": "7_MultiStride_Inward_Warper", "mean_long_x10": 19050, "opt_hits": 32, "n_seeds": 32, "mean_units_x10": 10240 }
+        ]
+      }
+    },
+    "pareto_count": 8,
+    "pareto_extremes": {
+      "explorer": { "theta": 2986, "comp": 2200, "rec": 260, "rent": 405, "long": 1795 },
+      "conservator": { "theta": 2986, "comp": 2200, "rec": 260, "rent": 405, "long": 1795 },
+      "economist": { "theta": 1040, "comp": 1140, "rec": 140, "rent": 50, "long": 1090 }
+    }
+  },
+  "bm04_ninth_knob": { "global_space": 262144, "valid_opt": 1730, "valid_local": 1730, "valid_calls": 256, "viol_opt": 1960, "viol_local": 1730, "viol_local_calls": 256, "viol_sentinel": 1960, "viol_sentinel_calls": 348, "caught_partner": 7, "delta_mag": 950 },
+  "bm05_garden_of_unequal_births": [
+    { "name": "D0_Virgin", "synth_lifetime": -3840, "organ_holdout": 11821, "edges": 0, "discovery_cost": 0 },
+    { "name": "D1_Frozen_Mother", "synth_lifetime": 12560, "organ_holdout": 11821, "edges": 0, "discovery_cost": 0 },
+    { "name": "D2_Competent_Adaptive_Eng", "synth_lifetime": 33638, "organ_holdout": 10617, "edges": 8, "discovery_cost": 0 },
+    { "name": "D3_Loom_Static_Daughter", "synth_lifetime": 27360, "organ_holdout": 12160, "edges": 0, "discovery_cost": 48 },
+    { "name": "D4_Loom_Regulated_Daughter", "synth_lifetime": 33703, "organ_holdout": 11607, "edges": 6, "discovery_cost": 223 }
+  ],
+  "hygiene": { "warm_cycles": 256, "warm_allocs": 0, "warm_bytes": 0, "bad_frees": 0 }
+}

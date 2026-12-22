@@ -1,0 +1,87 @@
+#version 450
+#include "common.glsl"
+
+// Batched fused RMSNorm + Q8_1 quantization (one workgroup per vector row).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t w_addr;
+    uint64_t out_f32_addr; // optional (0 to skip)
+    uint64_t out_q8_addr;  // [num_vecs * (n/32)] Q8_1 blocks
+    uint     n;
+    uint     num_vecs;
+    float    eps;
+    uint     _pad;
+} pc;
+
+shared float s_red[16];
+shared float s_blk[128];
+
+void main() {
+    uint vec_id = gl_WorkGroupID.x;
+    if (vec_id >= pc.num_vecs) return;
+
+    uint tid = gl_LocalInvocationID.x;
+    uint lane = gl_SubgroupInvocationID;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg = gl_NumSubgroups;
+
+    uint off = vec_id * pc.n;
+    CBufF32 x = CBufF32(pc.x_addr + uint64_t(off) * 4ul);
+    CBufF32 w = CBufF32(pc.w_addr);
+
+    float sum_sq = 0.0;
+    for (uint i = tid; i < pc.n; i += 128u) {
+        float v = x.v[i];
+        sum_sq += v * v;
+    }
+    sum_sq = subgroupAdd(sum_sq);
+    if (lane == 0u) s_red[sg_id] = sum_sq;
+    barrier();
+    float tot = 0.0;
+    for (uint k = 0u; k < n_sg; ++k) tot += s_red[k];
+    float inv_rms = inversesqrt(tot / float(pc.n) + pc.eps);
+
+    uint n_blks = pc.n >> 5;
+    uint blk_in_wg = tid >> 5;
+    uint blane = tid & 31u;
+    uint base_t = blk_in_wg * 32u;
+    uint out_q_base = vec_id * n_blks;
+
+    for (uint b0 = 0u; b0 < n_blks; b0 += 4u) {
+        uint blk = b0 + blk_in_wg;
+        bool is_active = blk < n_blks;
+        float val = 0.0;
+        if (is_active) {
+            uint col = blk * 32u + blane;
+            val = x.v[col] * inv_rms * w.v[col];
+            if (pc.out_f32_addr != 0ul) BufF32(pc.out_f32_addr + uint64_t(off) * 4ul).v[col] = val;
+        }
+        s_blk[tid] = abs(val);
+        barrier();
+        for (uint stride = 16u; stride > 0u; stride >>= 1) {
+            if (blane < stride) s_blk[tid] = max(s_blk[tid], s_blk[tid + stride]);
+            barrier();
+        }
+        float d = s_blk[base_t] / 127.0;
+        float id = (d != 0.0) ? (1.0 / d) : 0.0;
+        int q = is_active ? clamp(int(roundEven(val * id)), -127, 127) : 0;
+
+        s_blk[tid] = float(q);
+        barrier();
+        for (uint stride = 16u; stride > 0u; stride >>= 1) {
+            if (blane < stride) s_blk[tid] += s_blk[tid + stride];
+            barrier();
+        }
+        if (is_active) {
+            BufQ8_1 dst = BufQ8_1(pc.out_q8_addr + uint64_t(out_q_base + blk) * 36ul);
+            dst.qs[blane] = int8_t(q);
+            if (blane == 0u) {
+                dst.d = float16_t(d);
+                dst.s = float16_t(d * s_blk[base_t]);
+            }
+        }
+        barrier();
+    }
+}

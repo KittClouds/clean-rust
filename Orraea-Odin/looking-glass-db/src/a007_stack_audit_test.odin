@@ -43,7 +43,7 @@ a007_content_dedup_bindings_and_refcounts :: proc(t:^testing.T){
 
 @(test)
 a007_lgcs01_positional_verified_lru_and_utf8 :: proc(t:^testing.T){
- path:="G:/looking-glass-db-a007-target/a007-cold-roundtrip.lgcs01"
+ path:="G:/looking-glass-db-a008-target/a007-cold-roundtrip.lgcs01"
  raw:=transmute([]u8)string("abcé copper flask warms; the valve cools through the long afternoon.")
 	_=os.remove(path)
  writer,ws:=cold_span_store_create(path,16,16)
@@ -87,7 +87,7 @@ a007_lgcs01_positional_verified_lru_and_utf8 :: proc(t:^testing.T){
 
 @(test)
 a007_lgdb01_aligned_snapshot_integrity :: proc(t:^testing.T){
- path:="G:/looking-glass-db-a007-target/a007-snapshot.lgdb01"
+ path:="G:/looking-glass-db-a008-target/a007-snapshot.lgdb01"
 	_=os.remove(path)
  first:=transmute([]u8)string("binding rows and content table")
  second:=transmute([]u8)string("graph/vector section")
@@ -99,7 +99,7 @@ a007_lgdb01_aligned_snapshot_integrity :: proc(t:^testing.T){
  bad_out:[8]u8
  _,small:=lgdb01_read_verified(path,1,bad_out[:])
  testing.expect(t,small==.Output_Too_Small,"section reader rejects undersized caller storage")
-	corrupt_path:="G:/looking-glass-db-a007-target/a007-snapshot-corrupt.lgdb01"
+	corrupt_path:="G:/looking-glass-db-a008-target/a007-snapshot-corrupt.lgdb01"
 	_=os.remove(corrupt_path)
 	copy_status:=lgdb01_write_atomic(corrupt_path,sections[:])
 	wide:[2048]u16;wp:=cold_path_wide(corrupt_path,wide[:])
@@ -116,7 +116,7 @@ a007_lgdb01_aligned_snapshot_integrity :: proc(t:^testing.T){
 
 @(test)
 a007_lgwl01_framed_replay :: proc(t:^testing.T){
- path:="G:/looking-glass-db-a007-target/a007-deltas.lgwl01"
+ path:="G:/looking-glass-db-a008-target/a007-deltas.lgwl01"
 	_=os.remove(path)
  store,open_status:=lgwl_open(path)
  if open_status!=.Ok {testing.expect(t,false,"LGWL01 initializes a durable delta log");return}
@@ -130,7 +130,7 @@ a007_lgwl01_framed_replay :: proc(t:^testing.T){
  count,replay_status:=lgwl_replay(path,a007_collect_wal,rawptr(&acc))
  testing.expect(t,e0==.Ok&&e1==.Ok&&s0==0&&s1==1&&count==2&&replay_status==.Ok,"two flushed WAL frames replay in order")
  testing.expect(t,acc.count==2&&acc.last_sequence==1&&acc.last_operation==2&&acc.payload_ok,"replay exposes the exact final frame without materializing the whole log")
-	snapshot_path:="G:/looking-glass-db-a007-target/a007-wal-checkpoint.lgdb01"
+	snapshot_path:="G:/looking-glass-db-a008-target/a007-wal-checkpoint.lgdb01"
 	_=os.remove(snapshot_path)
 	state:=transmute([]u8)string("compacted current state")
 	sections:=[1]LGDB_Section_Input{{section_id=9,bytes=state}}
@@ -158,8 +158,8 @@ a007_collect_wal :: proc(frame:^LGWL_Frame,user:rawptr)->bool{
 
 @(test)
 a007_budget_gate_repeated_edits_and_warm_reads :: proc(t:^testing.T){
- path:="G:/looking-glass-db-a007-target/a007-gate-cold.lgcs01"
- wal_path:="G:/looking-glass-db-a007-target/a007-gate.wal"
+ path:="G:/looking-glass-db-a008-target/a007-gate-cold.lgcs01"
+ wal_path:="G:/looking-glass-db-a008-target/a007-gate.wal"
  raw:=transmute([]u8)string("warm stable query text with enough data for the cold span reader.")
 	_=os.remove(path);_=os.remove(wal_path)
  writer,ws:=cold_span_store_create(path,64,64)
@@ -207,7 +207,7 @@ a007_budget_gate_repeated_edits_and_warm_reads :: proc(t:^testing.T){
 
 @(test)
 a007_lgwl01_corruption_fails_closed :: proc(t:^testing.T){
-	path:="G:/looking-glass-db-a007-target/a007-corrupt-frame.wal"
+	path:="G:/looking-glass-db-a008-target/a007-corrupt-frame.wal"
 	_=os.remove(path)
 	store,open_status:=lgwl_open(path)
 	if open_status!=.Ok {testing.expect(t,false,"open WAL for tamper control");return}
@@ -232,7 +232,7 @@ a007_lgwl01_corruption_fails_closed :: proc(t:^testing.T){
 
 @(test)
 a007_h0_content_addressed_persistence_smoke :: proc(t:^testing.T){
-	base:="G:/looking-glass-db-a007-target"
+	base:="G:/looking-glass-db-a008-target"
 	index_path:=fmt.tprintf("%s/index.lgdb01",base)
 	cold_path:=fmt.tprintf("%s/spans.lgcs01",base)
 	wal_path:=fmt.tprintf("%s/delta.lgwl01",base)

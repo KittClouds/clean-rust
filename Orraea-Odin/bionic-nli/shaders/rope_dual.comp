@@ -1,0 +1,41 @@
+#version 450
+#include "common.glsl"
+
+// Applies NeoX half-split RoPE to Q and K slices of fused QKV [T, 3 * D]
+// using per-token pos_ids[t] (unpadded varlen) and precomputed FP16 (cos, sin) table.
+// Dispatch: (n_heads * 2, T, 1) (heads 0..n_heads-1 = Q, n_heads..2*n_heads-1 = K).
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t qkv_addr;     // [T, 3 * D] float32
+    uint64_t cos_addr;     // [max_pos, head_dim/2] float16
+    uint64_t sin_addr;     // [max_pos, head_dim/2] float16
+    uint64_t pos_ids_addr; // [T] uint32 position within sequence
+    uint     t_tokens;
+    uint     n_heads;
+    uint     head_dim;
+    uint     _pad;
+} pc;
+
+void main() {
+    uint h_idx = gl_WorkGroupID.x;
+    uint t     = gl_WorkGroupID.y;
+    uint i     = gl_LocalInvocationID.x;
+    uint half_hd = pc.head_dim >> 1;
+    if (t >= pc.t_tokens || h_idx >= pc.n_heads * 2u || i >= half_hd) return;
+
+    uint pos = CBufU32(pc.pos_ids_addr).v[t];
+    float c = float(CBufF16(pc.cos_addr).v[pos * half_hd + i]);
+    float s = float(CBufF16(pc.sin_addr).v[pos * half_hd + i]);
+
+    uint D = pc.n_heads * pc.head_dim;
+    uint qk = h_idx / pc.n_heads;      // 0 = Q, 1 = K
+    uint h  = h_idx % pc.n_heads;
+    uint base = t * (3u * D) + qk * D + h * pc.head_dim;
+
+    BufF32 qkv = BufF32(pc.qkv_addr);
+    float x0 = qkv.v[base + i];
+    float x1 = qkv.v[base + i + half_hd];
+    qkv.v[base + i]           = x0 * c - x1 * s;
+    qkv.v[base + i + half_hd] = x0 * s + x1 * c;
+}

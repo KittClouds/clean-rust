@@ -1,0 +1,60 @@
+{
+  "schema": "warper-lab-a001-receipt-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "warper-lab-a001",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "policy_id": "0xae030001",
+  "all_gates_ok": true,
+  "abi": { "Transport_Law_4": 4, "Transport_Table_64": 64, "Warper_Capsule_128": 128 },
+  "pool_counts": { "raw_dx_na_guards": 275, "r2_frags": 41, "deep_and": 120, "deep_xnor": 120, "deep_or_dual": 120, "deep_comp": 120, "deep_lit": 60 },
+  "seam_audit": {
+    "jn2_warper_ref": "Orraea-Odin/jesternomics-a002/src/jn2_warper.odin:372-386",
+    "note": "hom_and_admitted tested pi_AND(x)=x&g for raw XOR-homomorphism (true); hom_or_refused tested the DIFFERENT projection pi_OR(x)=x|g for raw XOR-homomorphism (false). Under pi_AND, AND/OR/XOR all survive raw while NOT transforms to g^u.",
+    "pi_and_preserves_and_raw": true,
+    "pi_and_preserves_or_raw": true,
+    "pi_and_preserves_xor_raw": true,
+    "pi_and_preserves_not_raw": false,
+    "pi_or_preserves_xor_raw": false,
+    "pi_or_preserves_and_raw": true,
+    "pi_or_preserves_or_raw": true,
+    "pi_or_preserves_not_raw": false
+  },
+  "stage3_transport": {
+    "search_ops": 448,
+    "all_16_ok": true,
+    "raw_ok_cnt": 7,
+    "xform_cnt": 9,
+    "tv32k_errs": 0,
+    "capsule_table_sha256": "ab7f4a5b819cd395ce7bf0c5afb6f1c7066c46a3e30484edbbae18b78f644605",
+    "laws": [
+      { "proj": "pi_AND(x)=x&g", "op": "NOT", "comb_id": 9, "comb": "g^u", "cost": 1, "raw_survived": false, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "AND", "comb_id": 2, "comb": "u&v", "cost": 1, "raw_survived": true, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "OR", "comb_id": 3, "comb": "u|v", "cost": 1, "raw_survived": true, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "XOR", "comb_id": 4, "comb": "u^v", "cost": 1, "raw_survived": true, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "XNOR", "comb_id": 28, "comb": "(u^v)^g", "cost": 2, "raw_survived": false, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "NAND", "comb_id": 26, "comb": "(u&v)^g", "cost": 2, "raw_survived": false, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "NOR", "comb_id": 27, "comb": "(u|v)^g", "cost": 2, "raw_survived": false, "verified": true },
+      { "proj": "pi_AND(x)=x&g", "op": "IMP", "comb_id": 18, "comb": "((~u)|v)&g", "cost": 3, "raw_survived": false, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "NOT", "comb_id": 11, "comb": "g|(~u)", "cost": 2, "raw_survived": false, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "AND", "comb_id": 2, "comb": "u&v", "cost": 1, "raw_survived": true, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "OR", "comb_id": 3, "comb": "u|v", "cost": 1, "raw_survived": true, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "XOR", "comb_id": 21, "comb": "(u^v)|g", "cost": 2, "raw_survived": false, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "XNOR", "comb_id": 5, "comb": "~(u^v)", "cost": 2, "raw_survived": true, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "NAND", "comb_id": 23, "comb": "(~(u&v))|g", "cost": 3, "raw_survived": false, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "NOR", "comb_id": 24, "comb": "(~(u|v))|g", "cost": 3, "raw_survived": false, "verified": true },
+      { "proj": "pi_OR(x)=x|g", "op": "IMP", "comb_id": 8, "comb": "(~u)|v", "cost": 2, "raw_survived": true, "verified": true }
+    ]
+  },
+  "stage4_reconstruction": {
+    "serial_eq_wl": true,
+    "deep_and": { "proj": "pi_AND(x)=x&g", "solved": 120, "total": 120, "recover_errors": 0, "avg_guards_x100": 100, "ops_total": 39420 },
+    "deep_xnor": { "proj": "pi_AND(x)=x&g", "solved": 120, "total": 120, "recover_errors": 0, "avg_guards_x100": 100, "ops_total": 39420 },
+    "deep_or_dual": { "proj": "pi_OR(x)=x|g", "solved": 120, "total": 120, "recover_errors": 0, "avg_guards_x100": 200, "ops_total": 39420 },
+    "deep_comp": { "proj": "pi_AND(x)=x&g", "solved": 120, "total": 120, "recover_errors": 0, "avg_guards_x100": 200, "ops_total": 39420 },
+    "deep_lit": { "proj": "pi_AND(x)=x&g", "solved": 0, "total": 60, "recover_errors": 0, "avg_guards_x100": 0, "ops_total": 16500 },
+    "negative_controls": { "deep_or_with_pi_and_fail": 120, "deep_or_with_raw_xor_fail": 120 }
+  },
+  "hygiene": { "warm_cycles": 256, "warm_allocs": 0, "warm_bytes": 0, "bad_frees": 0 }
+}

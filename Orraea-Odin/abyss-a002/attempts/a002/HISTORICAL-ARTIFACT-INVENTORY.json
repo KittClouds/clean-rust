@@ -1,0 +1,69 @@
+{
+  "schema": "abyss-a002-historical-inventory-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "abyss-a002",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "blocked_entries_skipped": 691,
+  "scan_roots": [
+    "C:/code land/clean-rust/experiments",
+    "C:/code land/clean-rust/docs",
+    "C:/code land/clean-rust/Orraea-Odin",
+    "D:/ (top-level + matching model/cache dirs)",
+    "G:/ (top-level target dirs)"
+  ],
+  "totals": {
+    "repo_checkpoints_found": 526,
+    "external_weight_files_found": 127,
+    "keyword_name_hits_in_repo": 122
+  },
+  "target_families": {
+    "LFM3": {
+      "status": "AVAILABLE_ON_DISK",
+      "binary_checkpoint_count": 24,
+      "sample_files": [
+        { "path": "C:/code land/clean-rust/experiments/ff-lfm3-00/model/model.safetensors", "bytes": 3457635448 },
+        { "path": "C:/code land/clean-rust/experiments/ff-lfm3-06/artifacts/frozen_ff05_systemc.pt", "bytes": 88309 },
+        { "path": "C:/code land/clean-rust/experiments/ff-lfm3-07/artifacts/ckpt_ArmB_ExactID_Refit.pt", "bytes": 76141 },
+        { "path": "C:/code land/clean-rust/experiments/ff-lfm3-07/artifacts/ckpt_ArmC1_OrderedVoice_AuxSpan.pt", "bytes": 112599 },
+        { "path": "C:/code land/clean-rust/experiments/ff-lfm3-07/artifacts/ckpt_ArmC1_OrderedVoice_Weak.pt", "bytes": 112521 },
+        { "path": "C:/code land/clean-rust/experiments/ff-lfm3-07/artifacts/ckpt_ArmC2_DirectRole_AuxSpan.pt", "bytes": 103805 }
+      ]
+    },
+    "R-GCN": {
+      "status": "AVAILABLE_ON_DISK",
+      "binary_checkpoint_count": 1,
+      "sample_files": [
+        { "path": "C:/code land/clean-rust/experiments/Claudia/world-state-architectures-20261003-v01/dev/runs/feas-graph-rgcn/model.pt", "bytes": 9966969 }
+      ],
+      "related_external_dirs": ["D:/phoenix-rgcn-calibration-760"]
+    },
+    "FF-UB": {
+      "status": "BINARY_UNAVAILABLE_DOCS_ONLY",
+      "binary_checkpoint_count": 0,
+      "note": "Documentary contracts and exposure ledgers exist under experiments/ff-ub-greenfield-i-relational-engine-v01/ and experiments/frozen-fabrique-exposure-ledger/; zero matching .safetensors/.pt/.gguf files."
+    },
+    "GREENFIELD": {
+      "status": "BINARY_UNAVAILABLE_DOCS_ONLY",
+      "binary_checkpoint_count": 0,
+      "note": "Reports exist under experiments/constellation-greenfield-01/; zero matching binary checkpoints."
+    },
+    "TP_BINDING": {
+      "status": "UNAVAILABLE",
+      "binary_checkpoint_count": 0,
+      "note": "Zero binary checkpoints matched tp-binding / tp_binding in scanned non-blocked roots."
+    }
+  },
+  "external_model_highlights": [
+    { "path": "D:/hf-cache/models--LiquidAI--LFM2.5-1.2B-Base/snapshots/7453bca97ca1e67754c4035a4b4c584e1c9dd725/model.safetensors", "bytes": 2340697936 },
+    { "path": "D:/phoenix-models/candidates/k2-horizon-0.9b/c9e2c6d99a9c682cdc2c4f439c480c07a6ded35c/K2-Horizon-1B-BF16.gguf", "bytes": 2159424896 },
+    { "path": "D:/phoenix-models/candidates/k2-horizon-0.9b/c9e2c6d99a9c682cdc2c4f439c480c07a6ded35c/K2-Horizon-1B-Q8_0-phoenix.gguf", "bytes": 1148614016 },
+    { "path": "D:/phoenix-models/candidates/minicpm5-2b/2079a22f3beaa4e306449978533478fe0522f4b3/MiniCPM5-2B-Q8_0.gguf", "bytes": 2679710688 },
+    { "path": "D:/phoenix-models/candidates/ternary-bonsai-2-27b/6ed5e12bf84b7a63069882c91dd9e9218647d17b/bonsai-abliterate-lora.gguf", "bytes": 9682464 }
+  ],
+  "workbench_r02_crosscheck": {
+    "queries": ["FF-UB", "LFM3", "GREENFIELD", "R-GCN", "TP BINDING"],
+    "note": "Archive search returned partial_budget_exhausted across library domain (numerical_configured=false); no verified historical binary weight records surfaced through the agent read route."
+  },
+  "synthetic_substitute_disclosure": "AB2-05/AB2-06 inside Orraea-Odin/abyss-a002/ execute controlled zero-float synthetic substitutes rather than parsing PyTorch .pt pickle or 3.46 GB .safetensors directly. Raw real-checkpoint ingestion (e.g., ff-lfm3-06/07 .pt & K2-Horizon-1B-BF16.gguf) is deferred to a future dedicated loader campaign."
+}

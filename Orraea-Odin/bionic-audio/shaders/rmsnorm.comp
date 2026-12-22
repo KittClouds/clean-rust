@@ -1,0 +1,46 @@
+#version 450
+#include "common.glsl"
+
+// Batched RMSNorm: y = x * inversesqrt(mean(x^2) + eps) * w.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t w_addr;
+    uint64_t out_addr;
+    uint     n;
+    uint     num_vecs;
+    float    eps;
+    uint     _pad;
+} pc;
+
+shared float s_red[16];
+
+void main() {
+    uint vec_id = gl_WorkGroupID.x;
+    if (vec_id >= pc.num_vecs) return;
+    uint tid = gl_LocalInvocationID.x;
+    uint lane = gl_SubgroupInvocationID;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg = gl_NumSubgroups;
+
+    uint off = vec_id * pc.n;
+    CBufF32 x = CBufF32(pc.x_addr + uint64_t(off) * 4ul);
+    float sum_sq = 0.0;
+    for (uint i = tid; i < pc.n; i += 128u) {
+        float v = x.v[i];
+        sum_sq += v * v;
+    }
+    sum_sq = subgroupAdd(sum_sq);
+    if (lane == 0u) s_red[sg_id] = sum_sq;
+    barrier();
+    float tot = 0.0;
+    for (uint k = 0u; k < n_sg; ++k) tot += s_red[k];
+    float inv_rms = inversesqrt(tot / float(pc.n) + pc.eps);
+
+    CBufF32 w = CBufF32(pc.w_addr);
+    BufF32  o = BufF32(pc.out_addr + uint64_t(off) * 4ul);
+    for (uint i = tid; i < pc.n; i += 128u) {
+        o.v[i] = x.v[i] * inv_rms * w.v[i];
+    }
+}

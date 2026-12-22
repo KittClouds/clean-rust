@@ -1,0 +1,95 @@
+{
+  "schema": "seekertype.receipt.v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "seekertype-a001",
+  "date": "2026-12-20",
+  "status": "completed",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review": {
+    "kind": "ai-only",
+    "reviewers": [
+      "Claude (Opus 5.5)"
+    ],
+    "human_review": false
+  },
+  "produced_by": "Claude Code session on the owner workstation",
+  "toolchain": "Odin dev-2026-12, -o:speed -microarch:native -vet, bounds checks on",
+  "source_manifest": {
+    "path": "Orraea-Odin/seekertype/results/SEEKERTYPE-SOURCE-MANIFEST-A001.json",
+    "sha256": "0eb14a0d5c1c4231a7105a1a896285445142b853d5c2ecc950f869e52cc7c734"
+  },
+  "odin_source": {
+    "files": 25,
+    "lines": 6860
+  },
+  "gates": {
+    "core_tests": {
+      "result": "PASS",
+      "detail": "10/10, Odin tracking allocator, no leak reports"
+    },
+    "vet_clean_build": {
+      "result": "PASS",
+      "detail": "app + core + gfx with -vet, no warnings"
+    },
+    "zero_warm_layouts": {
+      "result": "PASS",
+      "detail": "warm 0/0, selection 0/0 layouts at 2,176/21,754 blocks"
+    },
+    "visual_parity": {
+      "result": "PASS (AI-judged)",
+      "detail": "screenshots in evidence/ compared by Claude against the owner reference screenshot; not human-judged"
+    },
+    "typing_latency_scaling": {
+      "result": "LIMIT",
+      "detail": "keystroke p50 3.3 ms at 2,176 blocks, 31.9 ms at 21,754 (O(document) re-projection)"
+    }
+  },
+  "bench": {
+    "blocks_2k": {
+      "blocks": 2176,
+      "markdown_bytes": 438981,
+      "parse_us": 20663.3,
+      "cold_frame_us": 15792.5,
+      "cold_layouts": 27,
+      "warm_p50_us": 618.0,
+      "warm_p99_us": 1551.3,
+      "scroll_p50_us": 754.5,
+      "scroll_p99_us": 1286.9,
+      "typing_p50_us": 3317.1,
+      "typing_p99_us": 5484.1,
+      "vivid_switch_us": 8881.4,
+      "peak_working_set_bytes": 66568192
+    },
+    "blocks_20k": {
+      "blocks": 21754,
+      "markdown_bytes": 4431954,
+      "parse_us": 550519.2,
+      "cold_frame_us": 32853.0,
+      "cold_layouts": 27,
+      "warm_p50_us": 539.8,
+      "warm_p99_us": 853.8,
+      "scroll_p50_us": 842.4,
+      "scroll_p99_us": 1508.5,
+      "typing_p50_us": 31947.9,
+      "typing_p99_us": 46782.4,
+      "vivid_switch_us": 33235.8,
+      "peak_working_set_bytes": 136466432
+    }
+  },
+  "superseded_within_attempt": {
+    "eager_layout_cold_frame_us_2k": 155923.7,
+    "eager_layout_vivid_switch_us_2k": 124472.1,
+    "note": "first bench run before viewport-lazy layout; not kept as a file"
+  },
+  "deviations": [
+    "DOCUMENT LEASE (revision + BLAKE3 of disk bytes) replaces Phoenix KERNEL LEASE",
+    "KAMMI is a local drawer, not a model chat",
+    "reader uses Windows SAPI, not Breeze/Qwen/Supertonic",
+    "images/tables/HTML/footnotes/math are Raw Markdown blocks",
+    "no syntax highlighting, IME candidate placement, rich paste, find/replace, slash menu",
+    "unadopted agent blocks are never persisted and are dropped on note switch/close (warned on close)"
+  ],
+  "retention": "source and evidence screenshots kept in the repository folder (owner workspace); Library registration is metadata-only",
+  "commit": null
+}

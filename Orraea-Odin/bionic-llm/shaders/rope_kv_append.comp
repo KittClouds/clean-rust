@@ -1,0 +1,80 @@
+#version 450
+#include "common.glsl"
+
+// Applies RoPE to Q (and K) and appends K, V at cache[layer][pos].
+// mode == 0: NeoX half-split (i, i + rope_dim/2) — used by Qwen2/Qwen3/Qwen3VL in GGML.
+// mode == 1: Interleaved pairs (2*i, 2*i + 1) — used by Llama/MiniCPM5/Mistral in GGML.
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;
+    uint64_t k_addr;
+    uint64_t v_addr;
+    uint64_t k_cache_addr; // offset to this layer's KV region: [max_seq, n_kv_heads * head_dim]
+    uint64_t v_cache_addr;
+    uint     n_heads;
+    uint     n_kv_heads;
+    uint     head_dim;
+    uint     rope_dim;
+    uint     pos;
+    uint     mode;         // 0 = neox half-split, 1 = interleaved
+    float    freq_base;
+    float    freq_scale;   // 1.0 unless linear scaling
+} pc;
+
+void main() {
+    uint head = gl_WorkGroupID.x;
+    uint tid  = gl_LocalInvocationID.x;
+    uint total_heads = pc.n_heads + pc.n_kv_heads;
+    if (head >= total_heads) return;
+
+    uint hd = pc.head_dim;
+    uint half_rd = pc.rope_dim >> 1;
+
+    if (head < pc.n_heads) {
+        BufF32 q = BufF32(pc.q_addr);
+        uint base = head * hd;
+        for (uint i = tid; i < half_rd; i += 64u) {
+            float freq = pow(pc.freq_base, -float(2u * i) / float(pc.rope_dim));
+            float ang  = float(pc.pos) * pc.freq_scale * freq;
+            float c = cos(ang);
+            float s = sin(ang);
+            uint i0 = (pc.mode == 0u) ? (base + i) : (base + 2u * i);
+            uint i1 = (pc.mode == 0u) ? (base + i + half_rd) : (base + 2u * i + 1u);
+            float x0 = q.v[i0];
+            float x1 = q.v[i1];
+            q.v[i0] = x0 * c - x1 * s;
+            q.v[i1] = x0 * s + x1 * c;
+        }
+    } else {
+        uint kvh = head - pc.n_heads;
+        CBufF32 k_in = CBufF32(pc.k_addr);
+        CBufF32 v_in = CBufF32(pc.v_addr);
+        BufF32 k_out = BufF32(pc.k_cache_addr);
+        BufF32 v_out = BufF32(pc.v_cache_addr);
+        uint src_base = kvh * hd;
+        uint kv_dim = pc.n_kv_heads * hd;
+        uint dst_base = pc.pos * kv_dim + src_base;
+
+        for (uint i = tid; i < half_rd; i += 64u) {
+            float freq = pow(pc.freq_base, -float(2u * i) / float(pc.rope_dim));
+            float ang  = float(pc.pos) * pc.freq_scale * freq;
+            float c = cos(ang);
+            float s = sin(ang);
+            uint l0 = (pc.mode == 0u) ? i : (2u * i);
+            uint l1 = (pc.mode == 0u) ? (i + half_rd) : (2u * i + 1u);
+            float x0 = k_in.v[src_base + l0];
+            float x1 = k_in.v[src_base + l1];
+            k_out.v[dst_base + l0] = x0 * c - x1 * s;
+            k_out.v[dst_base + l1] = x0 * s + x1 * c;
+        }
+        // Copy unrotated tail of K (when rope_dim < head_dim)
+        for (uint i = tid + pc.rope_dim; i < hd; i += 64u) {
+            k_out.v[dst_base + i] = k_in.v[src_base + i];
+        }
+        // Append V directly
+        for (uint i = tid; i < hd; i += 64u) {
+            v_out.v[dst_base + i] = v_in.v[src_base + i];
+        }
+    }
+}

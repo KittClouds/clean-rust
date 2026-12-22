@@ -1,0 +1,108 @@
+#version 450
+#include "common.glsl"
+
+// Final UltraBERT-150M-nli classification head:
+//   - Pools token 0 (cu_seqlens[b]) per sequence b in [0, B)
+//   - Applies final RMSNorm (ultrabert.norm.weight FP16, eps)
+//   - Applies classifier.weight [3, D] FP16 + classifier.bias [3] FP16
+//   - Outputs raw logits[b*3 + 0..2] AND canonical softmax probs {ent, neu, con} via label_map!
+// Dispatch: (B, 1, 1).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;          // [T, D] float32 final hidden states
+    uint64_t cu_seqlens_addr; // [B + 1] uint32
+    uint64_t norm_w_addr;     // [D] float16
+    uint64_t cls_w_addr;      // [3, D] float16
+    uint64_t cls_b_addr;      // [3] float16
+    uint64_t logits_out_addr; // [B, 3] float32 raw checkpoint order
+    uint64_t probs_out_addr;  // [B, 3] float32 canonical [entailment, neutral, contradiction]
+    uint     batch_size;
+    uint     dim;
+    float    eps;
+    uint     label_map;       // ent_idx | (neu_idx << 8) | (con_idx << 16)
+} pc;
+
+shared float s_xn[1024];
+shared float s_red[256];
+shared float s_inv_rms;
+shared float s_dot[3][256];
+
+void main() {
+    uint b = gl_WorkGroupID.x;
+    uint tid = gl_LocalInvocationID.x;
+    if (b >= pc.batch_size) return;
+
+    uint D = pc.dim;
+    uint tok0 = CBufU32(pc.cu_seqlens_addr).v[b];
+    uint x_base = tok0 * D;
+    CBufF32 xb = CBufF32(pc.x_addr);
+
+    float ss = 0.0;
+    for (uint d = tid; d < D; d += 256u) {
+        float v = xb.v[x_base + d];
+        s_xn[d] = v;
+        ss += v * v;
+    }
+    s_red[tid] = ss;
+    barrier();
+    for (uint stride = 128u; stride > 0u; stride >>= 1) {
+        if (tid < stride) s_red[tid] += s_red[tid + stride];
+        barrier();
+    }
+    if (tid == 0u) {
+        s_inv_rms = inversesqrt(s_red[0] / float(D) + pc.eps);
+    }
+    barrier();
+
+    float ir = s_inv_rms;
+    CBufF16 nw = CBufF16(pc.norm_w_addr);
+    CBufF16 cw = CBufF16(pc.cls_w_addr);
+    float d0 = 0.0, d1 = 0.0, d2 = 0.0;
+    for (uint d = tid; d < D; d += 256u) {
+        float xn = s_xn[d] * ir * float(nw.v[d]);
+        d0 += xn * float(cw.v[d]);
+        d1 += xn * float(cw.v[D + d]);
+        d2 += xn * float(cw.v[2u * D + d]);
+    }
+    s_dot[0][tid] = d0;
+    s_dot[1][tid] = d1;
+    s_dot[2][tid] = d2;
+    barrier();
+    for (uint stride = 128u; stride > 0u; stride >>= 1) {
+        if (tid < stride) {
+            s_dot[0][tid] += s_dot[0][tid + stride];
+            s_dot[1][tid] += s_dot[1][tid + stride];
+            s_dot[2][tid] += s_dot[2][tid + stride];
+        }
+        barrier();
+    }
+    if (tid == 0u) {
+        CBufF16 cb = CBufF16(pc.cls_b_addr);
+        float l0 = s_dot[0][0] + float(cb.v[0]);
+        float l1 = s_dot[1][0] + float(cb.v[1]);
+        float l2 = s_dot[2][0] + float(cb.v[2]);
+        BufF32 lo = BufF32(pc.logits_out_addr);
+        lo.v[b * 3u + 0u] = l0;
+        lo.v[b * 3u + 1u] = l1;
+        lo.v[b * 3u + 2u] = l2;
+
+        float m = max(l0, max(l1, l2));
+        float e0 = exp(l0 - m);
+        float e1 = exp(l1 - m);
+        float e2 = exp(l2 - m);
+        float inv_s = 1.0 / (e0 + e1 + e2);
+        float p_raw[3];
+        p_raw[0] = e0 * inv_s;
+        p_raw[1] = e1 * inv_s;
+        p_raw[2] = e2 * inv_s;
+
+        uint ent_i = pc.label_map & 0xFFu;
+        uint neu_i = (pc.label_map >> 8) & 0xFFu;
+        uint con_i = (pc.label_map >> 16) & 0xFFu;
+        BufF32 po = BufF32(pc.probs_out_addr);
+        po.v[b * 3u + 0u] = p_raw[ent_i];
+        po.v[b * 3u + 1u] = p_raw[neu_i];
+        po.v[b * 3u + 2u] = p_raw[con_i];
+    }
+}

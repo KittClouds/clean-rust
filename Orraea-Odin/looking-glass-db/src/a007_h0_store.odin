@@ -220,18 +220,39 @@ a007_persist_h0 :: proc(
 	result.cold_bytes,result.cold_chunks=cold.total_bytes,cold.chunk_count
 	cold_span_store_close(&cold);cold_open=false
 	if !a007_move_replace(cold_building,cold_final){result.status=.Publish_Failure;return result}
+	if !a007_publish_store(&content_store,content_edges[:],index,crosswalk,content_ids,unique_vector_rows,unique_vectors,output_dir,&result,allocator) do return result
+	result.no_hot_text_after_return=true
+	result.status=.Ok
+	return result
+}
+
+// Serializes the content-addressed image into LGDB01 sections, appends the
+// import frame to LGWL01, compacts it into the snapshot, and verifies the
+// reopened sections byte-for-byte. Shared by the A007 batch path and the A008
+// streaming path; result.vector_rows must already be set by the caller.
+a007_publish_store :: proc(
+	content_store: ^Content_Dedup_Store,
+	content_edges: []A007_Content_Edge,
+	index: ^Graptor_Index,
+	crosswalk: []A006_Crosswalk_Entry,
+	content_ids, unique_vector_rows: []u32,
+	unique_vectors: []f32,
+	output_dir: string,
+	result: ^A007_H0_Store_Result,
+	allocator := context.allocator,
+) -> bool {
 	result.bindings=u32(len(content_store.bindings));result.unique_contents=u32(len(content_store.contents));result.content_edges=u32(len(content_edges))
 	result.context_edges=u32(len(index.edges));result.crosswalk_rows=u32(len(crosswalk))
 	result.all_duplicate_vectors_identical=true
 	bindings_bytes:=a007_serialize_bindings(content_store.bindings[:],allocator)
 	contents_bytes:=a007_serialize_contents(content_store.contents[:],allocator)
-	content_edge_bytes:=a007_serialize_content_edges(content_edges[:],allocator)
+	content_edge_bytes:=a007_serialize_content_edges(content_edges,allocator)
 	graph_edge_bytes:=a007_serialize_graph_edges(index.edges[:],allocator)
 	crosswalk_bytes:=a007_serialize_crosswalk(crosswalk,content_store.bindings[:],content_ids,unique_vector_rows,allocator)
 	node_bytes:=make([]u8,len(content_store.contents)*16,allocator)
 	vector_bytes:=transmute([]u8)unique_vectors[:int(result.vector_rows)*SEMANTIC_DIM]
 	defer delete(bindings_bytes,allocator);defer delete(contents_bytes,allocator);defer delete(content_edge_bytes,allocator);defer delete(graph_edge_bytes,allocator);defer delete(crosswalk_bytes,allocator);defer delete(node_bytes,allocator)
-	if bindings_bytes==nil||contents_bytes==nil||content_edge_bytes==nil||graph_edge_bytes==nil||crosswalk_bytes==nil||node_bytes==nil{result.status=.Allocation_Failure;return result}
+	if bindings_bytes==nil||contents_bytes==nil||content_edge_bytes==nil||graph_edge_bytes==nil||crosswalk_bytes==nil||node_bytes==nil{result.status=.Allocation_Failure;return false}
 	for entry,i in content_store.contents {at:=i*16;a007_put_u32(node_bytes,at,entry.content_id);a007_put_u32(node_bytes,at+4,entry.canopy_node_count);a007_put_u64(node_bytes,at+8,entry.raw_byte_len)}
 	sections:=[7]LGDB_Section_Input{
 		{section_id=1,bytes=bindings_bytes},{section_id=2,bytes=contents_bytes},{section_id=3,bytes=node_bytes},
@@ -240,21 +261,19 @@ a007_persist_h0 :: proc(
 	snapshot_path:=fmt.tprintf("%s/index.lgdb01",output_dir)
 	wal_path:=fmt.tprintf("%s/delta.lgwl01",output_dir)
 	wal,wal_status:=lgwl_open(wal_path,allocator)
-	if wal_status!=.Ok{result.status=.Wal_Failure;return result}
+	if wal_status!=.Ok{result.status=.Wal_Failure;return false}
 	wal_payload:[24]u8
 	a007_put_u32(wal_payload[:],0,result.bindings);a007_put_u32(wal_payload[:],4,result.unique_contents)
 	a007_put_u64(wal_payload[:],8,result.cold_bytes);a007_put_u32(wal_payload[:],16,result.context_edges);a007_put_u32(wal_payload[:],20,result.vector_rows)
 	_,append_status:=lgwl_append(&wal,1,transmute([]u8)string("h0-import"),wal_payload[:])
-	if append_status!=.Ok{lgwl_close(&wal);result.status=.Wal_Failure;return result}
+	if append_status!=.Ok{lgwl_close(&wal);result.status=.Wal_Failure;return false}
 	result.wal_next_sequence=wal.next_sequence
 	lgwl_close(&wal)
 	frames,compact_status:=lgwl_compact_snapshot(wal_path,snapshot_path,sections[:],allocator)
-	if compact_status!=.Ok{result.status=.Snapshot_Failure;return result}
+	if compact_status!=.Ok{result.status=.Snapshot_Failure;return false}
 	result.wal_frames_compacted=frames
 	result.snapshot_bytes=u64(len(bindings_bytes)+len(contents_bytes)+len(node_bytes)+len(content_edge_bytes)+len(vector_bytes)+len(graph_edge_bytes)+len(crosswalk_bytes))
 	result.warm_reopen_sections,result.warm_reopen_bytes,result.warm_reopen_bitwise_parity=a007_snapshot_reopen_parity(snapshot_path,sections[:])
-	if !result.warm_reopen_bitwise_parity||result.warm_reopen_sections!=u32(len(sections))||result.warm_reopen_bytes!=result.snapshot_bytes{result.status=.Snapshot_Failure;return result}
-	result.no_hot_text_after_return=true
-	result.status=.Ok
-	return result
+	if !result.warm_reopen_bitwise_parity||result.warm_reopen_sections!=u32(len(sections))||result.warm_reopen_bytes!=result.snapshot_bytes{result.status=.Snapshot_Failure;return false}
+	return true
 }

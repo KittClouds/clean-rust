@@ -1,0 +1,68 @@
+#version 450
+#include "common.glsl"
+
+// Fused residual add x += add, Pre-RMSNorm (w_f16, eps), and SignedBlockHadamard(256) -> h_rot.
+// D must be a multiple of 256 (UltraBERT: D = 768).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;      // [T, D] float32 residual (updated in-place)
+    uint64_t add_addr;    // [T, D] float32 branch output to add (0 = norm only)
+    uint64_t norm_w_addr; // [D] float16 RMSNorm weights
+    uint64_t signs_addr;  // [D] float32 Hadamard signs
+    uint64_t h_rot_addr;  // [T, D] float32 rotated normed output
+    uint     t_tokens;
+    uint     dim;
+    float    eps;
+} pc;
+
+shared float s_blk[256];
+shared float s_red[256];
+shared float s_inv_rms;
+
+void main() {
+    uint t = gl_WorkGroupID.x;
+    uint tid = gl_LocalInvocationID.x;
+    if (t >= pc.t_tokens) return;
+
+    uint D = pc.dim;
+    uint base = t * D;
+    BufF32 xb = BufF32(pc.x_addr);
+    bool do_add = (pc.add_addr != 0ul);
+    CBufF32 ab = CBufF32(pc.add_addr);
+
+    float ss = 0.0;
+    for (uint d = tid; d < D; d += 256u) {
+        float v = xb.v[base + d];
+        if (do_add) {
+            v += ab.v[base + d];
+            xb.v[base + d] = v;
+        }
+        ss += v * v;
+    }
+    s_red[tid] = ss;
+    barrier();
+    for (uint stride = 128u; stride > 0u; stride >>= 1) {
+        if (tid < stride) s_red[tid] += s_red[tid + stride];
+        barrier();
+    }
+    if (tid == 0u) {
+        s_inv_rms = inversesqrt(s_red[0] / float(D) + pc.eps);
+    }
+    barrier();
+
+    float ir = s_inv_rms;
+    CBufF16 nw = CBufF16(pc.norm_w_addr);
+    CBufF32 sg = CBufF32(pc.signs_addr);
+    BufF32 ho = BufF32(pc.h_rot_addr);
+
+    for (uint off = 0u; off < D; off += 256u) {
+        uint d = off + tid;
+        float nv = xb.v[base + d] * ir * float(nw.v[d]);
+        s_blk[tid] = nv * sg.v[d];
+        barrier();
+        FWHT_256_SHARED_INPLACE(s_blk, tid);
+        ho.v[base + d] = s_blk[tid];
+        barrier();
+    }
+}

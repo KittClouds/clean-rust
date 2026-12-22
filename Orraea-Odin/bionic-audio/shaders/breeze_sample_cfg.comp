@@ -1,0 +1,165 @@
+#version 450
+#include "common.glsl"
+
+// Deterministic single-row GPU sampler for Breeze 2 Depth Decoder (vocab <= 2052).
+// Fuses optional Classifier-Free Guidance (logits_u + cfg_scale * (logits_c - logits_u))
+// with greedy (temperature <= 0) OR top_k (<= 64) + temperature softmax multinomial
+// using exact SplitMix64 uniform draw shared with qwen_tts_sampler.odin.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t logits_c_addr; // [vocab] F32 conditional branch
+    uint64_t logits_u_addr; // [vocab] F32 unconditional branch (0 = no CFG)
+    uint64_t out_ids_addr;  // [16] uint32/int32 accumulator
+    uint     out_slot;
+    uint     vocab;         // <= 2052
+    float    cfg_scale;
+    float    temperature;   // <= 0 -> greedy argmax
+    uint     top_k;         // 0 or >= vocab -> all
+    uint     seed_lo;
+    uint     seed_hi;
+    uint     subseq;
+} pc;
+
+shared float s_val[2052];
+shared float s_red[128];
+shared uint  s_idx[128];
+shared float s_thresh;
+
+float u01_from_seed(uint lo, uint hi, uint subseq) {
+    uint64_t s = (uint64_t(hi) << 32) | uint64_t(lo);
+    uint64_t z = s + uint64_t(subseq) * 0x9e3779b97f4a7c15ul + 0xbf58476d1ce4e5b9ul;
+    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ul;
+    z = (z ^ (z >> 27)) * 0x94d049bb133111ebul;
+    z = z ^ (z >> 31);
+    return float(z >> 40) * (1.0 / 16777216.0);
+}
+
+void main() {
+    uint tid = gl_LocalInvocationID.x;
+    uint V = pc.vocab;
+    CBufF32 lc = CBufF32(pc.logits_c_addr);
+    bool use_cfg = (pc.logits_u_addr != 0ul);
+    CBufF32 lu = CBufF32(pc.logits_u_addr);
+
+    for (uint i = tid; i < V; i += 128u) {
+        float vc = lc.v[i];
+        if (use_cfg) {
+            float vu = lu.v[i];
+            s_val[i] = vu + pc.cfg_scale * (vc - vu);
+        } else {
+            s_val[i] = vc;
+        }
+    }
+    barrier();
+
+    if (pc.temperature <= 0.0) {
+        float best_v = -1.0e30;
+        uint best_i = 0u;
+        for (uint i = tid; i < V; i += 128u) {
+            float v = s_val[i];
+            if (v > best_v) {
+                best_v = v;
+                best_i = i;
+            }
+        }
+        s_red[tid] = best_v;
+        s_idx[tid] = best_i;
+        barrier();
+        for (uint stride = 64u; stride > 0u; stride >>= 1) {
+            if (tid < stride) {
+                float rv = s_red[tid + stride];
+                uint ri = s_idx[tid + stride];
+                if (rv > s_red[tid] || (rv == s_red[tid] && ri < s_idx[tid])) {
+                    s_red[tid] = rv;
+                    s_idx[tid] = ri;
+                }
+            }
+            barrier();
+        }
+        if (tid == 0u) {
+            BufU32(pc.out_ids_addr).v[pc.out_slot] = s_idx[0];
+        }
+        return;
+    }
+
+    float inv_t = 1.0 / pc.temperature;
+    float local_m = -1.0e30;
+    for (uint i = tid; i < V; i += 128u) {
+        float v = s_val[i] * inv_t;
+        s_val[i] = v;
+        local_m = max(local_m, v);
+    }
+    s_red[tid] = local_m;
+    barrier();
+    for (uint stride = 64u; stride > 0u; stride >>= 1) {
+        if (tid < stride) s_red[tid] = max(s_red[tid], s_red[tid + stride]);
+        barrier();
+    }
+    float max_v = s_red[0];
+    barrier();
+
+    if (pc.top_k > 0u && pc.top_k < V) {
+        uint want_k = min(pc.top_k, V);
+        if (tid == 0u) {
+            float topk_vals[64];
+            uint K = min(want_k, 64u);
+            for (uint j = 0u; j < K; ++j) topk_vals[j] = -1.0e30;
+            for (uint i = 0u; i < V; ++i) {
+                float v = s_val[i];
+                if (v > topk_vals[K - 1u]) {
+                    uint pos = K - 1u;
+                    while (pos > 0u && v > topk_vals[pos - 1u]) {
+                        topk_vals[pos] = topk_vals[pos - 1u];
+                        pos--;
+                    }
+                    topk_vals[pos] = v;
+                }
+            }
+            s_thresh = topk_vals[K - 1u];
+        }
+        barrier();
+        float thresh = s_thresh;
+        for (uint i = tid; i < V; i += 128u) {
+            if (s_val[i] < thresh) s_val[i] = -1.0e30;
+        }
+        barrier();
+    }
+
+    float lsum = 0.0;
+    for (uint i = tid; i < V; i += 128u) {
+        float v = s_val[i];
+        float w = (v > -1.0e20) ? exp(v - max_v) : 0.0;
+        s_val[i] = w;
+        lsum += w;
+    }
+    s_red[tid] = lsum;
+    barrier();
+    for (uint stride = 64u; stride > 0u; stride >>= 1) {
+        if (tid < stride) s_red[tid] += s_red[tid + stride];
+        barrier();
+    }
+    if (tid == 0u) {
+        float tot = s_red[0];
+        float u = u01_from_seed(pc.seed_lo, pc.seed_hi, pc.subseq);
+        float target = u * tot;
+        float acc = 0.0;
+        uint last_nz = 0u;
+        uint picked = 0u;
+        bool found = false;
+        for (uint i = 0u; i < V; ++i) {
+            float w = s_val[i];
+            if (w > 0.0) {
+                last_nz = i;
+                acc += w;
+                if (acc >= target) {
+                    picked = i;
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (!found) picked = last_nz;
+        BufU32(pc.out_ids_addr).v[pc.out_slot] = picked;
+    }
+}

@@ -1,0 +1,44 @@
+#version 450
+#include "common.glsl"
+
+// Dequantize one or more Q8_0 embedding rows and sum them into out[dim] F32.
+//   tables_addr: [n_tables] uint64_t BDA pointers to Q8_0 [vocab, dim] tables
+//   ids_addr:    [n_tables] int32 token IDs (one per table)
+//   overlay_addr: optional F32[dim] added onto result (0 = skip)
+//   out_addr:    F32[dim]
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t tables_addr;
+    uint64_t ids_addr;
+    uint64_t overlay_addr;
+    uint64_t out_addr;
+    uint     dim;
+    uint     n_tables;
+    uint     id_stride; // stride in int32 between table entries (usually 1)
+    uint     _pad;
+} pc;
+
+void main() {
+    uint d = gl_GlobalInvocationID.x;
+    if (d >= pc.dim) return;
+
+    uint nb = pc.dim >> 5;
+    uint blk = d >> 5;
+    uint lane = d & 31u;
+    CBufU64 tbls = CBufU64(pc.tables_addr);
+    CBufI32 ids  = CBufI32(pc.ids_addr);
+
+    float acc = 0.0;
+    for (uint k = 0u; k < pc.n_tables; ++k) {
+        uint id = uint(ids.v[k * pc.id_stride]);
+        uint64_t row_addr = tbls.v[k] + uint64_t(id) * uint64_t(nb) * 34ul;
+        uint64_t blk_addr = row_addr + uint64_t(blk) * 34ul;
+        CBufQ8_0 qb = CBufQ8_0(blk_addr);
+        acc += float(qb.d) * float(qb.qs[lane]);
+    }
+    if (pc.overlay_addr != 0ul) {
+        acc += CBufF32(pc.overlay_addr).v[d];
+    }
+    BufF32(pc.out_addr).v[d] = acc;
+}

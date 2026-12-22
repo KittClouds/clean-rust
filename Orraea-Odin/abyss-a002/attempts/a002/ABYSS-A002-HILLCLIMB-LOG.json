@@ -1,0 +1,29 @@
+{
+  "schema": "abyss-a002-hillclimb-log-v1",
+  "holdout_lock_sha256": "bba20aea4b5e5952c5a15a5c54a29a64dcab608e0244f8079ce99b7aa8ec41eb",
+  "summary": {
+    "h01_paley_1e1s": [240,0,0], "h01_lin6_1e1s": [540,0,0], "h01_3err_sw": [120,144],
+    "h02_verify_fwd": [4,6,8], "h02_iso_k1": [26,47,72], "h02_naive": [16,64,256], "h02_crossover_n": 64,
+    "h03_manifold": { "box_dead": false, "bal_dead_u15": true, "bal_woke_mix": true, "l1k4_dead_u15": true, "quad4_dead_u15": true },
+    "h04_trajectory": { "conv": 4, "plateau": 0, "forget": 0, "brown": 1 },
+    "h05_costaware": { "unweighted": 28, "costaware": 28, "rounds": 5 },
+    "h06_cancel": { "uniform_blind": 3, "signed_caught": 3 },
+    "h07_alphabets": { "bin": 6, "ter": 5, "mix": 5, "quin": 4 },
+    "h09_rent_t16": { "virgin": 7808, "instr": 3132, "seed": 3224, "best_t1": "4_Question_Seeds", "best_t64": "2_Executable_Instrument" },
+    "h10_fl08_crossover_n": 32, "h10_direct": [124,248,496,992], "h10_synth": [574,608,646,722],
+    "em1_adaptive_confirm": { "adapt_2err_sw": 216, "adapt_avg_r_x100": 401, "paley_2err_sw": 0, "paley_r": 5 }
+  },
+  "entries": [
+    { "id": "H01", "arena": "HC-Hollow-Burst", "verdict": "SWAM", "metric": 540, "rival": 0, "rounds": 6, "w_touch": 36, "n_fwd": 6, "c_cpu": 1500, "decision": "retain", "note": "hybrid 1-erasure+1-sub: 0 silent wrong on both Paley-5 and [6,2,4]_3" },
+    { "id": "H02", "arena": "HC-ModelB-Scale", "verdict": "SWAM", "metric": 72, "rival": 256, "rounds": 8, "w_touch": 256, "n_fwd": 72, "c_cpu": 400, "decision": "retain", "note": "fast verify ceil(log2 N); k=1 isolation crosses over vs naive" },
+    { "id": "H03", "arena": "HC-Waking-Manifold", "verdict": "SWAM", "metric": -7400, "rival": 600, "rounds": 0, "w_touch": 0, "n_fwd": 1, "c_cpu": 80, "decision": "retain", "note": "manifold constraints certify u15 inactive & wake mixed balanced neuron" },
+    { "id": "H04", "arena": "HC-Trajectory-Drift", "verdict": "MIXED", "metric": 4, "rival": 1, "rounds": 0, "w_touch": 0, "n_fwd": 0, "c_cpu": 120, "decision": "refine", "note": "4/4 convergent vs 0/4 plateau/forgetting; Brownian walk noted in summary" },
+    { "id": "H05", "arena": "HC-Interrogator-Synthesis", "verdict": "SWAM", "metric": 28, "rival": 28, "rounds": 5, "w_touch": 12, "n_fwd": 5, "c_cpu": 4902, "decision": "retain", "note": "cost-aware synthesis under 5x lane penalty" },
+    { "id": "H06", "arena": "HC-Functional-Cancellation", "verdict": "SWAM", "metric": 3, "rival": 3, "rounds": 4, "w_touch": 48, "n_fwd": 4, "c_cpu": 60, "decision": "retain", "note": "uniform +1 blind on 3/3 swaps; signed masks catch 3/3" },
+    { "id": "H07", "arena": "HC-Alphabet-Metamorphosis", "verdict": "SWAM", "metric": 4, "rival": 6, "rounds": 5, "w_touch": 12, "n_fwd": 5, "c_cpu": 300, "decision": "retain", "note": "round compression: bin=6, ter=5, mixed=5, quin=4" },
+    { "id": "H08", "arena": "HC-Foreign-Gauge", "verdict": "SWAM", "metric": 4, "rival": 1, "rounds": 4, "w_touch": 0, "n_fwd": 4, "c_cpu": 100, "decision": "retain", "note": "exact gauge survival: GL=4/4, PD+=2/4, P-Only=1/4" },
+    { "id": "H09", "arena": "HC-Inheritance-Rent", "verdict": "SWAM", "metric": 3132, "rival": 7808, "rounds": 64, "w_touch": 192, "n_fwd": 80, "c_cpu": 540, "decision": "retain", "note": "amortized rent: Seed wins T=1..13, Instrument wins T>=14" },
+    { "id": "H10", "arena": "HC-Direct-Crossover", "verdict": "SWAM", "metric": 722, "rival": 992, "rounds": 9, "w_touch": 32, "n_fwd": 9, "c_cpu": 42000, "decision": "retain", "note": "FL-08 proved: direct cheaper below crossover, synth wins above" },
+    { "id": "EM1", "arena": "HC-EM-Adaptive-Confirm-Crown", "verdict": "SANK", "metric": 216, "rival": 0, "rounds": 4, "w_touch": 16, "n_fwd": 4, "c_cpu": 20, "decision": "reject", "note": "REFUTED: syndrome==0 on 2-err collisions disables conditional confirm" }
+  ]
+}

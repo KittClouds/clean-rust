@@ -1,0 +1,73 @@
+#version 450
+#include "common.glsl"
+
+// Stateful causal ConvTranspose1d (1-pass gather, zero atomic scatter).
+// Raw output spans [0, emit + trim) where emit = t_frames * stride, trim = k_size - stride.
+// For r < emit: adds carry[r] if r < trim, adds bias[oc], writes out_addr[r * oc + c].
+// For r >= emit: adds carry[r] if r < trim (no bias), writes tail_addr[(r - emit) * oc + c].
+// Weight pre-packed as [OC, K, IC] (F32 if w_dtype==0, F16 if w_dtype==1) for coalesced ic reads.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t carry_addr; // may be 0 if trim == 0
+    uint64_t w_addr;
+    uint64_t b_addr;     // may be 0 if no bias
+    uint64_t out_addr;   // [emit, out_ch]
+    uint64_t tail_addr;  // [trim, out_ch] (may be 0 if trim == 0)
+    uint     t_frames;
+    uint     in_ch;
+    uint     out_ch;
+    uint     k_size;
+    uint     stride;
+    uint     w_dtype;    // 0 = F32, 1 = F16
+} pc;
+
+void main() {
+    uint emit = pc.t_frames * pc.stride;
+    uint trim = pc.k_size - pc.stride;
+    uint r = gl_WorkGroupID.x;
+    if (r >= emit + trim) return;
+
+    uint oc = gl_WorkGroupID.y * gl_NumSubgroups + gl_SubgroupID;
+    if (oc >= pc.out_ch) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+    uint ic_n = pc.in_ch;
+    uint w_oc_base = oc * pc.k_size * ic_n;
+    float acc = 0.0;
+
+    for (uint k = r % pc.stride; k < pc.k_size; k += pc.stride) {
+        if (r < k) continue;
+        uint t_in = (r - k) / pc.stride;
+        if (t_in >= pc.t_frames) continue;
+
+        CBufF32 xr = CBufF32(pc.x_addr + uint64_t(t_in * ic_n) * 4ul);
+        uint w_k_base = w_oc_base + k * ic_n;
+        if (pc.w_dtype == 0u) {
+            CBufF32 wf = CBufF32(pc.w_addr);
+            for (uint ic = lane; ic < ic_n; ic += sg_sz) {
+                acc += xr.v[ic] * wf.v[w_k_base + ic];
+            }
+        } else {
+            CBufF16 wh = CBufF16(pc.w_addr);
+            for (uint ic = lane; ic < ic_n; ic += sg_sz) {
+                acc += xr.v[ic] * float(wh.v[w_k_base + ic]);
+            }
+        }
+    }
+
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        if (trim > 0u && pc.carry_addr != 0ul && r < trim) {
+            acc += CBufF32(pc.carry_addr).v[r * pc.out_ch + oc];
+        }
+        if (r < emit) {
+            if (pc.b_addr != 0ul) acc += CBufF32(pc.b_addr).v[oc];
+            BufF32(pc.out_addr).v[r * pc.out_ch + oc] = acc;
+        } else if (pc.tail_addr != 0ul) {
+            BufF32(pc.tail_addr).v[(r - emit) * pc.out_ch + oc] = acc;
+        }
+    }
+}

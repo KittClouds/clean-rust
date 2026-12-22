@@ -1,0 +1,66 @@
+#version 450
+#include "common.glsl"
+
+// Fused Q8_0 x Q8_1 dp4a GEMV with optional residual accumulate (out += matvec).
+// local_size_x = 128 (4 subgroups of 32 = 4 rows/WG on NVIDIA).
+// Also supports fused_add == 1 to eliminate separate elem_add dispatches + barriers.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_addr;
+    uint64_t x_addr; // Q8_1 activation blocks (36 B stride)
+    uint64_t out_addr;
+    uint     cols;   // multiple of 32
+    uint     rows;
+    uint     add_out; // 0 = store, 1 = out[row] += acc
+} pc;
+
+void main() {
+    uint row = gl_WorkGroupID.x * gl_NumSubgroups + gl_SubgroupID;
+    if (row >= pc.rows) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg = gl_SubgroupSize;
+    uint n_blks = pc.cols >> 5;
+    uint64_t row_addr = pc.w_addr + uint64_t(row) * uint64_t(n_blks) * 34ul;
+
+    float acc = 0.0;
+    for (uint b = lane; b < n_blks; b += sg) {
+        uint64_t wa = row_addr + uint64_t(b) * 34ul;
+        uint64_t xa = pc.x_addr + uint64_t(b) * 36ul;
+        float dw = float(CBufQ8_0(wa).d);
+        float dx = float(BufQ8_1(xa).d);
+
+        uint64_t wq = wa + 2ul;
+        uint64_t xq = xa + 4ul;
+        int sum_i = 0;
+        if ((wq & 3ul) == 0ul) {
+            CBufU32 wp = CBufU32(wq);
+            CBufU32 xp = CBufU32(xq);
+            sum_i += dotPacked4x8EXT(int(wp.v[0]), int(xp.v[0]));
+            sum_i += dotPacked4x8EXT(int(wp.v[1]), int(xp.v[1]));
+            sum_i += dotPacked4x8EXT(int(wp.v[2]), int(xp.v[2]));
+            sum_i += dotPacked4x8EXT(int(wp.v[3]), int(xp.v[3]));
+            sum_i += dotPacked4x8EXT(int(wp.v[4]), int(xp.v[4]));
+            sum_i += dotPacked4x8EXT(int(wp.v[5]), int(xp.v[5]));
+            sum_i += dotPacked4x8EXT(int(wp.v[6]), int(xp.v[6]));
+            sum_i += dotPacked4x8EXT(int(wp.v[7]), int(xp.v[7]));
+        } else {
+            CBufU32 xp = CBufU32(xq);
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq +  0ul)), int(xp.v[0]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq +  4ul)), int(xp.v[1]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq +  8ul)), int(xp.v[2]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq + 12ul)), int(xp.v[3]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq + 16ul)), int(xp.v[4]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq + 20ul)), int(xp.v[5]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq + 24ul)), int(xp.v[6]));
+            sum_i += dotPacked4x8EXT(int(load_u32_a2(wq + 28ul)), int(xp.v[7]));
+        }
+        acc += (dw * dx) * float(sum_i);
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        if (pc.add_out != 0u) BufF32(pc.out_addr).v[row] += acc;
+        else                  BufF32(pc.out_addr).v[row] = acc;
+    }
+}

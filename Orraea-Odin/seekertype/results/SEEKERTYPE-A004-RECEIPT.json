@@ -1,0 +1,157 @@
+{
+  "schema": "seekertype.receipt.v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "seekertype-a004",
+  "date": "2026-12-21",
+  "status": "completed",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review": {
+    "kind": "ai-only",
+    "reviewers": [
+      "Antigravity coding agent"
+    ],
+    "human_review": false
+  },
+  "produced_by": "Owner workstation Antigravity session (seekertype-a004 optimization pass).",
+  "parent": "seekertype-a003",
+  "goal": "Cut SeekerType 20K edit-and-save refresh via incremental story/scene caches and zero-copy PHXG2 writes, replace full-rebuild untagging with a retired_entity_bitset tombstone overlay, move heavy backend work onto a background worker thread, and wire graph-render-v2 Vulkan GPU timestamp telemetry without editing any frozen package.",
+  "toolchain": "Odin dev-2026-12, -o:speed -microarch:native -vet, bounds checks on",
+  "source_manifest": {
+    "path": "Orraea-Odin/seekertype/results/SEEKERTYPE-SOURCE-MANIFEST-A004.json",
+    "bytes": 17736,
+    "sha256": "ef539370fa269ed2207be7de1329ffae926eda986c99c9a0b0638c23001da24c"
+  },
+  "odin_source": {
+    "files": 36,
+    "lines": 13724
+  },
+  "frozen_packages_modified": false,
+  "gates": {
+    "core_tests": {
+      "result": "PASS",
+      "detail": "14/14 in 67.588ms; Odin memory tracking enabled, 0 leaks reported."
+    },
+    "scene_tests": {
+      "result": "PASS",
+      "detail": "4/4 in 21.5188ms; R08 parity over 378 positions / 1,134 coordinates, worst |odin - rust| = 5.722046e-06; lazy-vs-full space compile parity passed."
+    },
+    "backend_tests": {
+      "result": "PASS",
+      "detail": "2/2 in 14.0222ms; tombstone untag/re-tag/compact and incremental-vs-fresh story/scene/co-occurrence parity passed."
+    },
+    "app_build": {
+      "result": "PASS",
+      "detail": "seekertype.exe built at C:/seekertype-target/seekertype.exe."
+    },
+    "atlas_bench_2k": {
+      "result": "PASS",
+      "detail": "2K real backend + in-window Vulkan GPU bench with hardware timestamps (115/115 ordered frames per space, gpu_errors=0)."
+    },
+    "atlas_bench_20k": {
+      "result": "PASS",
+      "detail": "20K real backend + in-window Vulkan GPU bench with hardware timestamps (115/115 ordered frames per space, gpu_errors=0)."
+    }
+  },
+  "measurements": {
+    "two_k": {
+      "notes": 50,
+      "paragraphs": 2000,
+      "source_bytes": 329140,
+      "save_refresh_total_p50_ms": 5.312,
+      "save_refresh_total_p99_ms": 7.92,
+      "save_apply_p50_ms": 1.482,
+      "save_story_p50_ms": 0.391,
+      "save_scene_p50_ms": 1.3,
+      "save_archive_p50_ms": 2.179,
+      "untag_tombstone_ms": 0.0363,
+      "untag_refresh_ms": 3.678,
+      "untag_rebuilds": 0,
+      "untag_compact_ms": 55.535,
+      "async_dispatch_ms": 0.0652,
+      "search_p50_ms": 11.852,
+      "search_p99_ms": 16.165,
+      "gpu_render_p50_ms": {
+        "HYBRID": 0.3174,
+        "TORUS": 0.3133,
+        "HOPF": 0.3789,
+        "CAPS": 0.3779,
+        "TRANSIT": 0.386,
+        "SIEGEL": 0.3789
+      },
+      "gpu_errors": 0
+    },
+    "twenty_k": {
+      "notes": 400,
+      "paragraphs": 20000,
+      "source_bytes": 3278487,
+      "cold_apply_ms": 543.56,
+      "cold_story_ms": 44.584,
+      "cold_scene_active_ms": 6.372,
+      "cold_archives_six_ms": 53.564,
+      "save_refresh_total_p50_ms": 12.615,
+      "save_refresh_total_p99_ms": 18.97,
+      "save_apply_p50_ms": 1.366,
+      "save_story_p50_ms": 0.651,
+      "save_scene_p50_ms": 4.961,
+      "save_archive_p50_ms": 5.998,
+      "tag_apply_ms": 378.575,
+      "untag_tombstone_ms": 0.0258,
+      "untag_refresh_ms": 9.572,
+      "untag_rebuilds": 0,
+      "untag_compact_ms": 502.697,
+      "async_dispatch_ms": 0.0619,
+      "search_index_build_ms": 33.121,
+      "search_p50_ms": 9.581,
+      "search_p99_ms": 11.596,
+      "gpu_compute_p50_ms": {
+        "HYBRID": 0.0068,
+        "TORUS": 0.0046,
+        "HOPF": 0.0044,
+        "CAPS": 0.0043,
+        "TRANSIT": 0.0043,
+        "SIEGEL": 0.0042
+      },
+      "gpu_render_p50_ms": {
+        "HYBRID": 2.4218,
+        "TORUS": 2.6726,
+        "HOPF": 2.558,
+        "CAPS": 1.8729,
+        "TRANSIT": 3.028,
+        "SIEGEL": 2.5805
+      },
+      "timestamps_ok": true,
+      "gpu_errors": 0
+    },
+    "caveat": "Single recorded AtlasBench run per size (not a multi-rep repeatability study). Hardware GPU timestamps separate cull/draw duration from 144 Hz compositor pacing."
+  },
+  "artifacts": [
+    {
+      "path": "Orraea-Odin/seekertype/results/atlas-bench-2k-a004.json",
+      "bytes": 3154,
+      "sha256": "3fea13d2cbb7a459bbb717ddae9c782d29401237496ebae4c3f3029c4bf91c9f"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/atlas-bench-20k-a004.json",
+      "bytes": 3172,
+      "sha256": "7b4a1c4f9492fce5255c7c34f0fbe9e420b8e9c8456e5dce6766f00f2810f9c9"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/build-log-a004.txt",
+      "bytes": 6020,
+      "sha256": "228cee35f96204134ac97fd76df670a19a0aeedb79d49a097c6c2df88d06eaa0"
+    }
+  ],
+  "build_output": {
+    "path": "C:/seekertype-target/seekertype.exe",
+    "bytes": 3196928,
+    "sha256": "743f0acaadd89d8b90402f4154c88ebd8f0584ebb558efc93cd95a1d1b142f3e"
+  },
+  "limitations": [
+    "20K space-switch engine_load_ms measured 4.235 ms on HYBRID and 17.704-23.613 ms on TORUS-SIEGEL (vs. 6.389-8.837 ms in A003); single recorded runs.",
+    "No automated UI test suite is present; worker thread UI responsiveness verified via async_dispatch_ms (0.0619 ms) and code path review, not a new visual screenshot pass.",
+    "Patterns, Plot threads, Worldbuilding and Images are not implemented.",
+    "Qualification remains HOLD; evidence review is AI-only and no human review is recorded."
+  ],
+  "commit": null
+}

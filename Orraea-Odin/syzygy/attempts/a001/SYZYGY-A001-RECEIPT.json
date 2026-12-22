@@ -1,0 +1,62 @@
+{
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "syzygy-a001",
+  "attempt": "a001",
+  "authority": "proposed",
+  "scientific_qualification": "HOLD",
+  "core_state_bytes": 5504,
+  "plastic_edge_32_bytes": 32,
+  "plastic_edge_32_align": 32,
+  "warm_allocs_256": 0,
+  "warm_frees_256": 0,
+  "warm_sink_checksum": 12800,
+  "syz1_g2_sync": {
+    "d18_e_signed": -42, "d18_m_overlap": 46,
+    "unfloored_picked_d": 62, "floored_picked_d": 18,
+    "belnap_m_after_mask": 38, "belnap_n_contested": 4,
+    "echo_witness_count": 1, "echo_pe_writes": 1,
+    "lag0_e_signed": 64, "lag0_wire_blocked": true, "sigma_t_write_refused": true
+  },
+  "syz1_g3_halting": {
+    "period2_prog": {"ticks": 3, "reason": "RING_CYCLE"},
+    "period11_ring": {"ticks": 6, "reason": "BUDGET_EXHAUSTED"},
+    "period11_prog": {"ticks": 3, "reason": "THOUGHT_STALL_NO_PROGRESS"},
+    "counter_ring": {"ticks": 6, "reason": "BUDGET_EXHAUSTED"},
+    "counter_prog": {"ticks": 3, "reason": "THOUGHT_STALL_NO_PROGRESS"},
+    "solver_4tick": {"ticks": 4, "reason": "SETTLED"},
+    "solver_1plateau": {"ticks": 4, "reason": "SETTLED"}
+  },
+  "syz1_g5_echo_basin": {
+    "naive_net": -240, "anchored_net": 336, "exited_at_ep": 48
+  },
+  "syz1_g6_factorial": {
+    "ambig_locks_blocked": 2075,
+    "overlay_contention_ok": true,
+    "arms": {
+      "1_Static": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 2536, "secB_p1_den": 4320, "secB_p2": 2548, "secB_p2_den": 4320, "joint4": 561, "total_ep": 2880},
+      "2_Thinker_DCTM": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 2536, "secB_p1_den": 4320, "secB_p2": 2548, "secB_p2_den": 4320, "joint4": 561, "total_ep": 2880},
+      "3_Rememberer_DCMM": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3130, "secB_p1_den": 4320, "secB_p2": 3099, "secB_p2_den": 4320, "joint4": 986, "total_ep": 2880},
+      "4_Rewriter_1Tick": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3385, "secB_p1_den": 4320, "secB_p2": 3343, "secB_p2_den": 4320, "joint4": 1233, "total_ep": 2880},
+      "5_Thinker_Rememberer": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3398, "secB_p1_den": 4320, "secB_p2": 3354, "secB_p2_den": 4320, "joint4": 1242, "total_ep": 2880},
+      "6_Thinker_Rewriter": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3979, "secB_p1_den": 4320, "secB_p2": 3938, "secB_p2_den": 4320, "joint4": 2399, "total_ep": 2880},
+      "7_Rememberer_Rewriter": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3398, "secB_p1_den": 4320, "secB_p2": 3354, "secB_p2_den": 4320, "joint4": 1242, "total_ep": 2880},
+      "8_FixedP_1KiB": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3995, "secB_p1_den": 4320, "secB_p2": 2324, "secB_p2_den": 4320, "joint4": 1440, "total_ep": 2880},
+      "9_Exact_GF2_Oracle": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3995, "secB_p1_den": 4320, "secB_p2": 3953, "secB_p2_den": 4320, "joint4": 2412, "total_ep": 2880},
+      "10_SYZYGY_FirstMatch": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3394, "secB_p1_den": 4320, "secB_p2": 3036, "secB_p2_den": 4320, "joint4": 1270, "total_ep": 2880},
+      "10_SYZYGY_UniqueVS": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3995, "secB_p1_den": 4320, "secB_p2": 3953, "secB_p2_den": 4320, "joint4": 2412, "total_ep": 2880},
+      "FlatPe_NoProbeShield": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3523, "secB_p1_den": 4320, "secB_p2": 3953, "secB_p2_den": 4320, "joint4": 2021, "total_ep": 2880},
+      "Surg_ZeroP": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3398, "secB_p1_den": 4320, "secB_p2": 3354, "secB_p2_den": 4320, "joint4": 1242, "total_ep": 2880},
+      "Surg_FreezeP_AfterSup": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3995, "secB_p1_den": 4320, "secB_p2": 2324, "secB_p2_den": 4320, "joint4": 1440, "total_ep": 2880},
+      "Surg_ReadOnly_NoWrite": {"secA_p2": 1440, "secA_p2_den": 1440, "secB_p1": 3398, "secB_p1_den": 4320, "secB_p2": 3354, "secB_p2_den": 4320, "joint4": 1242, "total_ep": 2880},
+      "Surg_WriteOnly_NoRead": {"secA_p2": 702, "secA_p2_den": 1440, "secB_p1": 2536, "secB_p1_den": 4320, "secB_p2": 2548, "secB_p2_den": 4320, "joint4": 280, "total_ep": 2880}
+    }
+  },
+  "cold_h_lacey": {
+    "ok": true, "envelope_abi": "0x00020500", "pe_zeroed": true, "has_rule_gen": true,
+    "reopen_payload_bytes": 0, "reopen_payload_sha_checks": 0, "max_live_handles": 0,
+    "corrupt_frame_rejected": true, "state_digest_sha256": "e586c4378c1ea800becef8ceca5d5fac305269ec4c74e1000415e2415170dd6e",
+    "i0_ret_num": 691, "i0_ret_den": 960, "i0_fut_num": 1201, "i0_fut_den": 1440,
+    "i1_ret_num": 960, "i1_ret_den": 960, "i1_fut_num": 126, "i1_fut_den": 1440,
+    "i2_ret_num": 960, "i2_ret_den": 960, "i2_fut_num": 1201, "i2_fut_den": 1440
+  }
+}

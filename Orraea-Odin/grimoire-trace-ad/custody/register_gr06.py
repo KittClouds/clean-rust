@@ -62,6 +62,21 @@ ATTEMPTS = [
      "Wave 1 closeout. Negative/partial: DV-Trace-AD does not clear its kill rules on exposed seeds. Stops for Grim and Lacey review; no predictions "
      "freeze, no blind seeds, no push, no promotion, no Environment C.",
      ["GR06-NEGATIVE-RESULTS.md", "receipts/GR06-MANIFEST.sha256"]),
+    ("a010", "completed",
+     "Receipt correction. The JSON receipts listed in a002-a007 were not valid JSON: Odin fmt read literal braces as format "
+     "directives. Emitters fixed; all six receipts regenerated with the same code and seeds; 931 non-timing (key, value) pairs "
+     "identical to the registered files, console text identical, all parse. Supersedes the JSON artifacts of a002-a007 (their "
+     "results stand). Also clears one missed -vet warning in the harness; adds F3-A/F3-B console output.",
+     ["receipts/f1-final.json", "receipts/f2-atlas.json", "receipts/f3a-effect-barred-fork.json", "receipts/f3b-anamnesis.json",
+      "receipts/f3c-economics-and-dispatch.json", "receipts/f3d-plasticity-fork.json", "receipts/harness-all.stdout.txt",
+      "bench/gr06_harness.odin", "bench/f1_gauntlet.odin"]),
+    ("a011", "completed",
+     "Review audit of F3-C (cost_audit, same streams/seeds/budgets, reproduces counts exactly). Every probing system spends its "
+     "probe budget by doc 150-204, so the shift_t250 and A_B_A results measure no post-shift observation, not adaptation. "
+     "Stationary: DV makes fewer wrong answers than DR3 (359 vs 676) and loses on metered cost (631 vs 144 per doc); "
+     "the verdict reverses below 277 per doc and the cost weights were not pre-registered. Discharge = 6 consecutive "
+     "non-oracle merge-conflict checks; proven terms are never re-checked. F2 chasm is a positional proxy.",
+     ["bench/cost_audit.odin", "receipts/cost-audit.stdout.txt", "GR06-NEGATIVE-RESULTS.md", "receipts/GR06-MANIFEST.sha256"]),
 ]
 
 

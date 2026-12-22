@@ -1,0 +1,72 @@
+#version 450
+#include "common.glsl"
+
+// Batched NeoX half-split RoPE on Q, K for T frames at positions [pos0, pos0 + T),
+// writing rotated K and raw V into ring slot (pos0 + t) % ring.
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;       // [T, n_heads * head_dim]
+    uint64_t k_addr;       // [T, n_kv_heads * head_dim]
+    uint64_t v_addr;       // [T, n_kv_heads * head_dim]
+    uint64_t k_ring_addr;  // [ring, n_kv_heads * head_dim]
+    uint64_t v_ring_addr;  // [ring, n_kv_heads * head_dim]
+    uint     t_frames;
+    uint     n_heads;
+    uint     n_kv_heads;
+    uint     head_dim;
+    uint     pos0;
+    uint     ring;
+    float    freq_base;
+    uint     _pad;
+} pc;
+
+void main() {
+    uint t = gl_WorkGroupID.y;
+    uint head = gl_WorkGroupID.x;
+    uint tid = gl_LocalInvocationID.x;
+    if (t >= pc.t_frames || head >= pc.n_heads + pc.n_kv_heads) return;
+
+    uint hd = pc.head_dim;
+    uint half_hd = hd >> 1;
+    uint pos = pc.pos0 + t;
+
+    if (head < pc.n_heads) {
+        uint q_dim = pc.n_heads * hd;
+        BufF32 q = BufF32(pc.q_addr);
+        uint base = t * q_dim + head * hd;
+        for (uint i = tid; i < half_hd; i += 64u) {
+            float freq = pow(pc.freq_base, -float(2u * i) / float(hd));
+            float ang = float(pos) * freq;
+            float c = cos(ang);
+            float s = sin(ang);
+            float x0 = q.v[base + i];
+            float x1 = q.v[base + i + half_hd];
+            q.v[base + i]           = x0 * c - x1 * s;
+            q.v[base + i + half_hd] = x0 * s + x1 * c;
+        }
+    } else {
+        uint kvh = head - pc.n_heads;
+        uint kv_dim = pc.n_kv_heads * hd;
+        uint src_base = t * kv_dim + kvh * hd;
+        uint slot = pos % pc.ring;
+        uint dst_base = slot * kv_dim + kvh * hd;
+        CBufF32 ki = CBufF32(pc.k_addr);
+        CBufF32 vi = CBufF32(pc.v_addr);
+        BufF32 ko = BufF32(pc.k_ring_addr);
+        BufF32 vo = BufF32(pc.v_ring_addr);
+        for (uint i = tid; i < half_hd; i += 64u) {
+            float freq = pow(pc.freq_base, -float(2u * i) / float(hd));
+            float ang = float(pos) * freq;
+            float c = cos(ang);
+            float s = sin(ang);
+            float x0 = ki.v[src_base + i];
+            float x1 = ki.v[src_base + i + half_hd];
+            ko.v[dst_base + i]           = x0 * c - x1 * s;
+            ko.v[dst_base + i + half_hd] = x0 * s + x1 * c;
+        }
+        for (uint i = tid; i < hd; i += 64u) {
+            vo.v[dst_base + i] = vi.v[src_base + i];
+        }
+    }
+}

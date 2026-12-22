@@ -1,0 +1,55 @@
+#version 450
+#include "common.glsl"
+
+// Quantizes flat F32 buffer (n elements, multiple of 32) into GGML Q8_1 blocks (36 B each).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t out_addr;
+    uint     n;
+    uint     _pad;
+} pc;
+
+shared float s_buf[128];
+
+void main() {
+    uint tid = gl_LocalInvocationID.x;
+    uint blk_in_wg = tid >> 5;
+    uint lane = tid & 31u;
+    uint blk = gl_WorkGroupID.x * 4u + blk_in_wg;
+    uint n_blks = pc.n >> 5;
+    bool is_active = blk < n_blks;
+
+    float v = 0.0;
+    if (is_active) {
+        v = CBufF32(pc.x_addr).v[blk * 32u + lane];
+    }
+    s_buf[tid] = abs(v);
+    barrier();
+
+    uint base_t = blk_in_wg * 32u;
+    for (uint stride = 16u; stride > 0u; stride >>= 1) {
+        if (lane < stride) s_buf[tid] = max(s_buf[tid], s_buf[tid + stride]);
+        barrier();
+    }
+    float amax = s_buf[base_t];
+    float d = amax / 127.0;
+    float id = (d != 0.0) ? (1.0 / d) : 0.0;
+    int q = is_active ? clamp(int(roundEven(v * id)), -127, 127) : 0;
+
+    s_buf[tid] = float(q);
+    barrier();
+    for (uint stride = 16u; stride > 0u; stride >>= 1) {
+        if (lane < stride) s_buf[tid] += s_buf[tid + stride];
+        barrier();
+    }
+    if (is_active) {
+        BufQ8_1 dst = BufQ8_1(pc.out_addr + uint64_t(blk) * 36ul);
+        dst.qs[lane] = int8_t(q);
+        if (lane == 0u) {
+            dst.d = float16_t(d);
+            dst.s = float16_t(d * s_buf[base_t]);
+        }
+    }
+}

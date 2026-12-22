@@ -1,0 +1,160 @@
+{
+  "schema": "seekertype.receipt.v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "seekertype-a003",
+  "date": "2026-12-21",
+  "status": "completed",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review": {
+    "kind": "ai-only",
+    "reviewers": [
+      "coding-agent checkpoint; model identity not recorded"
+    ],
+    "human_review": false
+  },
+  "produced_by": "Owner workstation coding-agent session; this close-out resumed the preserved checkpoint.",
+  "parent": "seekertype-a002",
+  "goal": "Connect the SeekerType shell to the in-process Pharos/Syve backend and graph-render-v2 atlas.",
+  "toolchain": "Odin dev-2026-12, -o:speed -microarch:native -vet, bounds checks on",
+  "source_manifest": {
+    "path": "Orraea-Odin/seekertype/results/SEEKERTYPE-SOURCE-MANIFEST-A003.json",
+    "bytes": 16362,
+    "sha256": "d3df5c67db91131593bd6b6a694ee083966ac2008be2068b5d703d2a0945ba6f"
+  },
+  "odin_source": {
+    "files": 35,
+    "lines": 12200
+  },
+  "gates": {
+    "core_tests": {
+      "result": "PASS",
+      "detail": "14/14; Odin tracking allocator enabled; preserved build log records no test failure or leak report."
+    },
+    "scene_tests": {
+      "result": "PASS",
+      "detail": "3/3; R08 parity over 378 positions / 1,134 coordinates; maximum absolute difference 5.722046e-06."
+    },
+    "backend_tests": {
+      "result": "PASS",
+      "detail": "1/1; preserved build log."
+    },
+    "app_build": {
+      "result": "PASS",
+      "detail": "seekertype.exe built at C:/seekertype-target/seekertype.exe."
+    },
+    "atlas_bench": {
+      "result": "PASS",
+      "detail": "2K and 20K real backend plus in-window renderer bench completed; gpu_errors=0 at both sizes."
+    },
+    "visual_check": {
+      "result": "PASS (AI-only)",
+      "detail": "Nine real-window screenshots preserved. Automated UI test suite is not present."
+    }
+  },
+  "measurements": {
+    "two_k": {
+      "notes": 50,
+      "paragraphs": 2000,
+      "source_bytes": 329140,
+      "search_p50_ms": 9.689,
+      "search_p99_ms": 12.19,
+      "tag_ms": 53.288,
+      "untag_rebuild_ms": 75.507,
+      "gpu_errors": 0
+    },
+    "twenty_k": {
+      "notes": 400,
+      "paragraphs": 20000,
+      "source_bytes": 3278487,
+      "cold_apply_ms": 520.067,
+      "cold_story_ms": 11.815,
+      "cold_scene_ms": 43.136,
+      "cold_archives_six_ms": 43.286,
+      "save_apply_p50_ms": 1.335,
+      "save_story_p50_ms": 7.973,
+      "save_scene_p50_ms": 35.527,
+      "save_current_archive_p50_ms": 7.058,
+      "search_p50_ms": 9.761,
+      "search_p99_ms": 11.176,
+      "tag_ms": 346.787,
+      "untag_rebuild_ms": 469.543,
+      "gpu_errors": 0
+    },
+    "caveat": "Frame medians include compositor pacing and are not isolated renderer timings; AtlasBench outputs are recorded runs, not a repeatability study."
+  },
+  "artifacts": [
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-caps.png",
+      "bytes": 265030,
+      "sha256": "dbded483e592fe005a0c9095736a25ee065ffd5799a1c9fb120d3b1a6924f5c2"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-search.png",
+      "bytes": 209660,
+      "sha256": "4a96cec7c1fdb54dd52b2ae45366eae41a07e928a6ce660840514ffc1f77f7f4"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-shot1.png",
+      "bytes": 206968,
+      "sha256": "47f16a87cb0f401ea4a40d99c079047dc3e0ffd1bb3f96b96fbeca818f2bcddc"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-shot2.png",
+      "bytes": 270609,
+      "sha256": "46b33aedc6d1f7bfd92f0bf2d17f8597ef055c97528b12e09ba1e075bb8b0953"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-shot3.png",
+      "bytes": 247269,
+      "sha256": "42a004b10d358e4848e05228d124737f0b99d73cec994b2a17b3b881ec503c7d"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-shot4.png",
+      "bytes": 306263,
+      "sha256": "49a5ec758e7148c215dcf19570149fb96b3f00af81274e6a582f344b24a7582c"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-story.png",
+      "bytes": 293095,
+      "sha256": "d269f3670a6d5f7e5ef43a7d46d6fddba108513fbf4f37ac949c67fa76a2f0de"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-story2.png",
+      "bytes": 290623,
+      "sha256": "c220cb791705dc5c536c773a1a78b15028c480f4ef07bcc7499eda077d782170"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/evidence/a003-transit-map.png",
+      "bytes": 245815,
+      "sha256": "0827a8f791e97d7f3c37eb8c3ccecc70e8b904150b20c0c468d3c0b4bfc875ae"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/atlas-bench-20k.json",
+      "bytes": 1801,
+      "sha256": "92d60caf9ade5e4c5bd00616d3d58f8803e0c59079b0ebc238b3011bb32016e2"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/atlas-bench-2k.json",
+      "bytes": 1782,
+      "sha256": "0cd3a6904f2c974795cfea05bd7e50b08436cb0087d055ed6aee5e73030f5761"
+    },
+    {
+      "path": "Orraea-Odin/seekertype/results/build-log-a003.txt",
+      "bytes": 3198,
+      "sha256": "b93abd2459c8dc8f5d43c3ee3f2dbd0265400ccd7c2b25d4fc78d948a436c4d5"
+    }
+  ],
+  "build_output": {
+    "path": "C:/seekertype-target/seekertype.exe",
+    "bytes": 3189248,
+    "sha256": "73b68fde6614c93fbffde5bc1be6f3db398b24e23fa1e3d92e92fa4c03e8f7f6"
+  },
+  "limitations": [
+    "Tagging, untagging and cold-start work run on the UI thread and can block the window for roughly half a second at 20K paragraphs.",
+    "The 3D fit leaves visible margin; Patterns, Plot threads, Worldbuilding and Images are not implemented.",
+    "Qualification remains HOLD; evidence review is AI-only and no human review is recorded."
+  ],
+  "test_execution_note": "This resumed close-out did not rerun tests or benchmarks; results are from the preserved a003 build log and AtlasBench JSON files.",
+  "commit": null
+}

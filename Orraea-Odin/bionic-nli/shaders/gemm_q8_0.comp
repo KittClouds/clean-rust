@@ -1,0 +1,47 @@
+#version 450
+#include "common.glsl"
+
+// Exact Q8_0 x F32 GEMM for Arm B bookend layers (L0, L23).
+// Dispatch: (ceil(N / 4), M, 1) (dynamic gl_SubgroupSize).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_q8_addr; // [N, K/32] Q8_0 blocks (34 B each: f16 d, 32 x i8 qs)
+    uint64_t x_addr;    // [M, K] float32 rotated activations
+    uint64_t out_addr;  // [M, N] float32
+    uint     m_rows;
+    uint     n_cols;
+    uint     k_dim;
+} pc;
+
+void main() {
+    uint sg_id = gl_SubgroupID;
+    uint n_sg  = gl_NumSubgroups;
+    uint lane  = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+
+    uint n = gl_WorkGroupID.x * n_sg + sg_id;
+    uint m = gl_WorkGroupID.y;
+    if (m >= pc.m_rows || n >= pc.n_cols) return;
+
+    uint K = pc.k_dim;
+    uint nb = K >> 5;
+    uint64_t w_row = pc.w_q8_addr + uint64_t(n) * uint64_t(nb) * 34ul;
+    CBufF32 xp = CBufF32(pc.x_addr + uint64_t(m) * uint64_t(K) * 4ul);
+
+    float acc = 0.0;
+    for (uint b = lane; b < nb; b += sg_sz) {
+        CBufQ8_0 qb = CBufQ8_0(w_row + uint64_t(b) * 34ul);
+        float d = float(qb.d);
+        uint xb = b << 5;
+        float bsum = 0.0;
+        for (uint j = 0u; j < 32u; ++j) {
+            bsum += float(qb.qs[j]) * xp.v[xb + j];
+        }
+        acc += d * bsum;
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        BufF32(pc.out_addr).v[m * pc.n_cols + n] = acc;
+    }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "nullarbor-nb-a04-bets-ledger-v1",
+  "attempt": "nullarbor-nb-a04",
+  "bets": [
+    {
+      "id": "NB5-Bet-01",
+      "name": "Frozen 64 B Ocellus ABI",
+      "verdict": "SUPPORTED",
+      "claim": "Nullarbor ingests Myne's unchanged 64 B Ocellus_Receipt with zero edits to orraea-eyes/ and refuses NaN, +/-Inf, subnormals, inverted bounds, and reserved flags.",
+      "evidence": "size_of==64, align_of==64; NaN/+Inf/-Inf/subnormal/inverted/reserved flags all refused fail-closed via raw u64 bit inspection."
+    },
+    {
+      "id": "NB5-Bet-02",
+      "name": "Outward-Rounded Q Conversion",
+      "verdict": "SUPPORTED",
+      "claim": "Exact integer scaling into checked i128 intervals [floor(lo*2^s), ceil(hi*2^s)] widens uncertainty and never invents a separation.",
+      "evidence": "1 + 2^-40 in Q.16 widened strictly to [65536, 65537]; adjacent [65537, 65538] reported NOT separated."
+    },
+    {
+      "id": "NB5-Bet-03",
+      "name": "Causal Contract Resolution",
+      "verdict": "SUPPORTED",
+      "claim": "Proposition_Contract_Table blocks missing contracts, future source_epoch > available_epoch smuggling, and unwitnessed Confirmed_Distinct claims.",
+      "evidence": "Missing contract, source_epoch=12>10 causal violation, and zero-witness Confirmed_Distinct all refused fail-closed."
+    },
+    {
+      "id": "NB5-Bet-04",
+      "name": "Cross-Modal Baffle Invalidation",
+      "verdict": "SUPPORTED",
+      "claim": "24 B Tripartite_Footprint attached via Proposition_Contract_Table enables Camp 3 dirty-cone invalidation to drop visual receipts on empty-cell baffle insertion.",
+      "evidence": "All 3 Ocelli kinds ingested; void_6 baffle dropped Folded_Motion while preserving unrelated Horizon_Scale & Wavefront_Art receipts."
+    },
+    {
+      "id": "NB5-Bet-05",
+      "name": "Adaptive Gaze-Tree Dual-Cap Stealth",
+      "verdict": "SUPPORTED",
+      "claim": "Dual-cap (V_g, V_g^max) over full (consult_mask, gaze_dur) transcripts blocks adaptive branching leaks and expected-average optical masking traps.",
+      "evidence": "Eye1_Only & Constant_Shape admitted; Adaptive_Branch_Correl blocked post-XOR; MaskTrap passed expected (1/2) but refused pointwise (1/1)."
+    },
+    {
+      "id": "NB5-Bet-06",
+      "name": "Joint Tactile-Optical Stealth & Swap Invariance",
+      "verdict": "SUPPORTED",
+      "claim": "Joint cross-modal dual-cap catches tactile+optical combined leaks with 0 Optical Secret-Swap divergences and 0 S_256 permutation mismatches.",
+      "evidence": "Probe_XOR + Adaptive_Branch_Correl blocked; Probe_XOR + Constant_Shape admitted; optical_swap_divergences=0; perm_s256_mismatches=0."
+    },
+    {
+      "id": "NB5-Bet-07",
+      "name": "Cold-H First Light Continuity",
+      "verdict": "SUPPORTED",
+      "claim": "4 KiB Cold-H + 160 B envelope persists First Light state with 0 payload reopen bytes, exact H1 replay, and 0 refused/dreamed receipts persisted.",
+      "evidence": "reopen_payload_bytes=0, reopen_payload_sha_checks=0, replay_exact=true, refused_persisted=0, dreamed_persisted=0."
+    },
+    {
+      "id": "NB5-Bet-08",
+      "name": "Constant-Shape Gaze Earns Its Cost",
+      "verdict": "BOUNDED_MIXED",
+      "claim": "D_First_Light beats {A_Blind, B_Naive, C_Unchecked_Gaze} across every corridor including open no-Spider-#2 caves.",
+      "evidence": "Adversarial strata 5/6: D_First_Light WON (+16 vs +2; +15 vs +1, 0 leaks). Open no-Spider-#2 stratum 1: D paid +3 optical masking tax vs C (+11 vs +13). Honest BOUNDED_MIXED."
+    }
+  ]
+}

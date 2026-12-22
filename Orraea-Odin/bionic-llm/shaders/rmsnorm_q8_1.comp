@@ -1,0 +1,123 @@
+#version 450
+#include "common.glsl"
+
+// Fused RMSNorm -> F32 output + Q8_1 quantized activation (for dp4a matvec).
+// Eliminates the separate quantize_q8_1 dispatch + compute barrier on every attn/ffn norm.
+// Handles n up to 8192 cleanly using one 256-thread workgroup with shared reduction.
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t w_addr;
+    uint64_t out_f32_addr; // optional (0 = skip F32 write)
+    uint64_t out_q8_addr;  // Q8_1 blocks (36 B/block of 32)
+    uint     n;            // multiple of 32
+    float    eps;
+} pc;
+
+shared float s_sum[16];
+shared float s_block[256]; // 8 blocks of 32 elements processed per wave
+
+void main() {
+    uint tid = gl_LocalInvocationID.x;
+    CBufF32 xp = CBufF32(pc.x_addr);
+    CBufF32 wp = CBufF32(pc.w_addr);
+
+    float ss = 0.0;
+    for (uint i = tid; i < pc.n; i += 256u) {
+        float v = xp.v[i];
+        ss += v * v;
+    }
+    ss = subgroupAdd(ss);
+    if (gl_SubgroupInvocationID == 0u) {
+        s_sum[gl_SubgroupID] = ss;
+    }
+    barrier();
+
+    if (tid == 0u) {
+        float total = 0.0;
+        for (uint k = 0u; k < gl_NumSubgroups; ++k) total += s_sum[k];
+        s_sum[0] = inversesqrt(total / float(pc.n) + pc.eps);
+    }
+    barrier();
+    float inv_rms = s_sum[0];
+
+    uint grp = tid >> 5;
+    uint lane = tid & 31u;
+    uint n_blks = pc.n >> 5;
+    BufF32 op_f = BufF32(pc.out_f32_addr);
+
+    if (gl_SubgroupSize == 32u) {
+        // Fast path (NVIDIA RTX / AMD Wave32): zero barriers per 32-element block.
+        for (uint base_blk = 0u; base_blk < n_blks; base_blk += 8u) {
+            uint blk = base_blk + grp;
+            bool is_active = (blk < n_blks);
+            uint idx = blk * 32u + lane;
+            float v = is_active ? (xp.v[idx] * inv_rms * wp.v[idx]) : 0.0;
+            if (is_active && pc.out_f32_addr != 0ul) {
+                op_f.v[idx] = v;
+            }
+            float amax = subgroupMax(abs(v));
+            float d = amax / 127.0;
+            float id = (d != 0.0) ? (1.0 / d) : 0.0;
+            int q = is_active ? clamp(int(roundEven(v * id)), -127, 127) : 0;
+            if (is_active) {
+                uint64_t ba = pc.out_q8_addr + uint64_t(blk) * 36ul;
+                BufQ8_1(ba).qs[lane] = int8_t(q);
+            }
+            float sum_q = subgroupAdd(float(q));
+            if (is_active && lane == 0u) {
+                uint64_t ba = pc.out_q8_addr + uint64_t(blk) * 36ul;
+                BufQ8_1(ba).d = float16_t(d);
+                BufQ8_1(ba).s = float16_t(d * sum_q);
+            }
+        }
+        return;
+    }
+
+    for (uint base_blk = 0u; base_blk < n_blks; base_blk += 8u) {
+        uint blk = base_blk + grp;
+        bool is_active = (blk < n_blks);
+        uint idx = blk * 32u + lane;
+        float v = is_active ? (xp.v[idx] * inv_rms * wp.v[idx]) : 0.0;
+        if (is_active && pc.out_f32_addr != 0ul) {
+            op_f.v[idx] = v;
+        }
+        s_block[tid] = abs(v);
+        barrier();
+        if (lane < 16u) s_block[tid] = max(s_block[tid], s_block[tid + 16u]);
+        barrier();
+        if (lane < 8u) s_block[tid] = max(s_block[tid], s_block[tid + 8u]);
+        barrier();
+        if (lane < 4u) s_block[tid] = max(s_block[tid], s_block[tid + 4u]);
+        barrier();
+        if (lane < 2u) s_block[tid] = max(s_block[tid], s_block[tid + 2u]);
+        barrier();
+        float amax = max(s_block[grp * 32u], s_block[grp * 32u + 1u]);
+        float d = amax / 127.0;
+        float id = (d != 0.0) ? (1.0 / d) : 0.0;
+        int q = is_active ? clamp(int(roundEven(v * id)), -127, 127) : 0;
+
+        if (is_active) {
+            uint64_t ba = pc.out_q8_addr + uint64_t(blk) * 36ul;
+            BufQ8_1(ba).qs[lane] = int8_t(q);
+        }
+        s_block[tid] = float(q);
+        barrier();
+        if (lane < 16u) s_block[tid] += s_block[tid + 16u];
+        barrier();
+        if (lane < 8u) s_block[tid] += s_block[tid + 8u];
+        barrier();
+        if (lane < 4u) s_block[tid] += s_block[tid + 4u];
+        barrier();
+        if (lane < 2u) s_block[tid] += s_block[tid + 2u];
+        barrier();
+        if (is_active && lane == 0u) {
+            uint64_t ba = pc.out_q8_addr + uint64_t(blk) * 36ul;
+            float sum_q = s_block[grp * 32u] + s_block[grp * 32u + 1u];
+            BufQ8_1(ba).d = float16_t(d);
+            BufQ8_1(ba).s = float16_t(d * sum_q);
+        }
+        barrier();
+    }
+}

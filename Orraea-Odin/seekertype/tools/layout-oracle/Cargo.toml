@@ -1,0 +1,18 @@
+[package]
+name = "layout-oracle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Prints the R08 compiler's positions for scene/testdata/layout_fixture.txt, which
+# scene_test.odin compares against scene/testdata/layout_expected.txt. Read-only path
+# dependencies on the frozen phoenix-native crates; build it outside this tree:
+#   $env:CARGO_TARGET_DIR = "C:\seekertype-target\oracle-target"
+#   cargo run --release --manifest-path tools\layout-oracle\Cargo.toml -- scene\testdata\layout_fixture.txt > scene\testdata\layout_expected.txt
+
+[dependencies]
+phoenix-scene-compiler = { path = "../../../../phoenix-native/crates/phoenix-scene-compiler" }
+phoenix-scene-contract = { path = "../../../../phoenix-native/crates/phoenix-scene-contract" }
+phoenix-hybrid-space = { path = "../../../../phoenix-native/crates/phoenix-hybrid-space" }
+
+[workspace]

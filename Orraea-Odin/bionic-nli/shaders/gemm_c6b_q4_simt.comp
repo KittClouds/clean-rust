@@ -1,0 +1,62 @@
+#version 450
+#include "common.glsl"
+
+// Clean subgroup-SIMT C6B_Q4 GEMM fallback & parity reference.
+// Computes out[m, n] = sum_k x[m, k] * (scale[n, k/256] * codebk[nibble(w[n, k])])
+// Dispatch: (ceil(N / 4), M, 1)  (4 subgroups/workgroup, 1 row of W per subgroup; dynamic gl_SubgroupSize).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_codes_addr;  // [N, K/2] uint8 packed nibbles (lo=even, hi=odd)
+    uint64_t w_scales_addr; // [N, K/256] float16
+    uint64_t codebk_addr;   // [16] float32 Lloyd-Max centroids
+    uint64_t x_addr;        // [M, K] float32 rotated activations
+    uint64_t out_addr;      // [M, N] float32
+    uint     m_rows;
+    uint     n_cols;
+    uint     k_dim;
+} pc;
+
+shared float s_cb[16];
+
+void main() {
+    uint tid = gl_LocalInvocationID.x;
+    if (tid < 16u) s_cb[tid] = CBufF32(pc.codebk_addr).v[tid];
+    barrier();
+
+    uint sg_id = gl_SubgroupID;
+    uint n_sg  = gl_NumSubgroups;
+    uint lane  = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+
+    uint n = gl_WorkGroupID.x * n_sg + sg_id;
+    uint m = gl_WorkGroupID.y;
+    if (m >= pc.m_rows || n >= pc.n_cols) return;
+
+    uint K = pc.k_dim;
+    uint ng = K >> 8;
+    uint half_k = K >> 1;
+    CBufU8  wc = CBufU8(pc.w_codes_addr + uint64_t(n) * uint64_t(half_k));
+    CBufF16 ws = CBufF16(pc.w_scales_addr + uint64_t(n) * uint64_t(ng) * 2ul);
+    CBufF32 xp = CBufF32(pc.x_addr + uint64_t(m) * uint64_t(K) * 4ul);
+
+    float acc = 0.0;
+    for (uint g = 0u; g < ng; ++g) {
+        float sc = float(ws.v[g]);
+        uint b_base = g << 7;
+        uint x_base = g << 8;
+        float gsum = 0.0;
+        for (uint p = lane; p < 128u; p += sg_sz) {
+            uint bv = uint(wc.v[b_base + p]);
+            float c0 = s_cb[bv & 0x0Fu];
+            float c1 = s_cb[bv >> 4];
+            uint xi = x_base + (p << 1);
+            gsum += xp.v[xi] * c0 + xp.v[xi + 1u] * c1;
+        }
+        acc += gsum * sc;
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        BufF32(pc.out_addr).v[m * pc.n_cols + n] = acc;
+    }
+}

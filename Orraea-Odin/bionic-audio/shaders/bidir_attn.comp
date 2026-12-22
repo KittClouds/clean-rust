@@ -1,0 +1,145 @@
+#version 450
+#include "common.glsl"
+
+// Bidirectional full or sliding-window GQA attention for T5Gemma2 text encoder.
+// Supports head_dim <= 256; dynamic gl_SubgroupSize safe.
+// Matches breeze-native-20260906/source/src/common.cpp build_bidirectional_mask():
+//   if sliding_window == 0: all keys [0, T) visible.
+//   else: left = (w + 1) / 2, right = w / 2 + 1, visible iff (0 <= q-k < left) || (0 < k-q < right).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;         // [T, n_heads * head_dim]
+    uint64_t k_addr;         // [T, n_kv_heads * head_dim]
+    uint64_t v_addr;         // [T, n_kv_heads * head_dim]
+    uint64_t out_addr;       // [T, n_heads * head_dim]
+    uint     t_frames;
+    uint     n_heads;
+    uint     n_kv_heads;
+    uint     head_dim;       // <= 256
+    uint     sliding_window; // 0 = full bidirectional, >0 = windowed
+    float    scale;          // 1 / sqrt(query_pre_attn_scalar)
+} pc;
+
+shared float s_q[256];
+shared float s_scores[128];
+shared float s_red[16];
+shared float s_vpart[4][256];
+shared float s_m;
+shared float s_l;
+shared float s_alpha;
+
+void main() {
+    uint qh = gl_WorkGroupID.x;
+    uint t  = gl_WorkGroupID.y;
+    if (qh >= pc.n_heads || t >= pc.t_frames) return;
+
+    uint tid   = gl_LocalInvocationID.x;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg  = gl_NumSubgroups;
+    uint lane  = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+
+    uint hd = pc.head_dim;
+    uint q_dim = pc.n_heads * hd;
+    uint kv_dim = pc.n_kv_heads * hd;
+    uint kvh = qh / (pc.n_heads / pc.n_kv_heads);
+    uint kv_col = kvh * hd;
+
+    int p_start = 0;
+    int p_end   = int(pc.t_frames);
+    if (pc.sliding_window > 0u) {
+        int left  = int((pc.sliding_window + 1u) >> 1);
+        int right = int((pc.sliding_window >> 1) + 1u);
+        p_start = max(0, int(t) - (left - 1));
+        p_end   = min(int(pc.t_frames), int(t) + right);
+    }
+    uint n_keys = uint(max(p_end - p_start, 0));
+
+    CBufF32 qp = CBufF32(pc.q_addr + uint64_t(t * q_dim + qh * hd) * 4ul);
+    for (uint d = tid; d < hd; d += 128u) s_q[d] = qp.v[d];
+    if (tid == 0u) {
+        s_m = -1.0e30;
+        s_l = 0.0;
+    }
+    barrier();
+
+    float o0 = 0.0;
+    float o1 = 0.0;
+    CBufF32 kc = CBufF32(pc.k_addr);
+    CBufF32 vc = CBufF32(pc.v_addr);
+    uint sg_grp = sg_id & 3u;
+    uint n_part = min(n_sg, 4u);
+
+    for (uint base = 0u; base < n_keys; base += 128u) {
+        uint count = min(128u, n_keys - base);
+
+        for (uint j = sg_id; j < count; j += n_sg) {
+            uint kpos = uint(p_start) + base + j;
+            uint off = kpos * kv_dim + kv_col;
+            float dot = 0.0;
+            for (uint d = lane; d < hd; d += sg_sz) dot += s_q[d] * kc.v[off + d];
+            dot = subgroupAdd(dot);
+            if (lane == 0u) s_scores[j] = dot * pc.scale;
+        }
+        barrier();
+
+        float local_m = (tid < count) ? s_scores[tid] : -1.0e30;
+        float sg_m = subgroupMax(local_m);
+        if (lane == 0u) s_red[sg_id] = sg_m;
+        barrier();
+        if (tid == 0u) {
+            float m_new = s_m;
+            for (uint k = 0u; k < n_sg; ++k) m_new = max(m_new, s_red[k]);
+            s_alpha = exp(s_m - m_new);
+            s_m = m_new;
+        }
+        barrier();
+
+        float w = 0.0;
+        if (tid < count) {
+            w = exp(s_scores[tid] - s_m);
+            s_scores[tid] = w;
+        }
+        float sg_l = subgroupAdd(w);
+        if (lane == 0u) s_red[sg_id] = sg_l;
+        barrier();
+        if (tid == 0u) {
+            float l_tile = 0.0;
+            for (uint k = 0u; k < n_sg; ++k) l_tile += s_red[k];
+            s_l = s_l * s_alpha + l_tile;
+        }
+        barrier();
+
+        for (uint wave = 0u; wave < n_sg; wave += 4u) {
+            if (sg_id >= wave && sg_id < wave + 4u) {
+                for (uint d = lane; d < hd; d += sg_sz) {
+                    float acc = 0.0;
+                    for (uint j = sg_id; j < count; j += n_sg) {
+                        uint kpos = uint(p_start) + base + j;
+                        acc += s_scores[j] * vc.v[kpos * kv_dim + kv_col + d];
+                    }
+                    if (wave == 0u) s_vpart[sg_grp][d] = acc;
+                    else            s_vpart[sg_grp][d] += acc;
+                }
+            }
+            barrier();
+        }
+
+        if (tid < hd) {
+            float vsum0 = 0.0;
+            for (uint k = 0u; k < n_part; ++k) vsum0 += s_vpart[k][tid];
+            o0 = o0 * s_alpha + vsum0;
+        }
+        if (tid + 128u < hd) {
+            float vsum1 = 0.0;
+            for (uint k = 0u; k < n_part; ++k) vsum1 += s_vpart[k][tid + 128u];
+            o1 = o1 * s_alpha + vsum1;
+        }
+        barrier();
+    }
+
+    BufF32 op = BufF32(pc.out_addr + uint64_t(t * q_dim + qh * hd) * 4ul);
+    if (tid < hd) op.v[tid] = o0 / s_l;
+    if (tid + 128u < hd) op.v[tid + 128u] = o1 / s_l;
+}

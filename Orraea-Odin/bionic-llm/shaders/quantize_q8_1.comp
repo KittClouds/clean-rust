@@ -1,0 +1,62 @@
+#version 450
+#include "common.glsl"
+
+// Quantizes F32 activation vector into GGML Q8_1 blocks (36 B each: f16 d, f16 s, int8[32] qs).
+// One subgroup (or 32 lanes) per block of 32 elements.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t out_addr; // Q8_1 blocks, 36 B stride
+    uint     n;        // must be a multiple of 32
+} pc;
+
+shared float s_vals[128];
+
+void main() {
+    uint tid = gl_LocalInvocationID.x;
+    uint grp = tid >> 5;
+    uint lane = tid & 31u;
+    uint blk = gl_WorkGroupID.x * 4u + grp;
+    uint n_blks = pc.n >> 5;
+    bool is_active = (blk < n_blks);
+
+    float v = is_active ? CBufF32(pc.x_addr).v[blk * 32u + lane] : 0.0;
+    s_vals[tid] = abs(v);
+    barrier();
+    // Uniform 32-lane max reduction in shared memory (independent of subgroup size 32 vs 64)
+    if (lane < 16u) s_vals[tid] = max(s_vals[tid], s_vals[tid + 16u]);
+    barrier();
+    if (lane < 8u) s_vals[tid] = max(s_vals[tid], s_vals[tid + 8u]);
+    barrier();
+    if (lane < 4u) s_vals[tid] = max(s_vals[tid], s_vals[tid + 4u]);
+    barrier();
+    if (lane < 2u) s_vals[tid] = max(s_vals[tid], s_vals[tid + 2u]);
+    barrier();
+    float amax = max(s_vals[grp * 32u], s_vals[grp * 32u + 1u]);
+    float d = amax / 127.0;
+    float id = (d != 0.0) ? (1.0 / d) : 0.0;
+    int q = is_active ? clamp(int(roundEven(v * id)), -127, 127) : 0;
+
+    if (is_active) {
+        uint64_t blk_addr = pc.out_addr + uint64_t(blk) * 36ul;
+        BufQ8_1(blk_addr).qs[lane] = int8_t(q);
+    }
+
+    s_vals[tid] = float(q);
+    barrier();
+    if (lane < 16u) s_vals[tid] += s_vals[tid + 16u];
+    barrier();
+    if (lane < 8u) s_vals[tid] += s_vals[tid + 8u];
+    barrier();
+    if (lane < 4u) s_vals[tid] += s_vals[tid + 4u];
+    barrier();
+    if (lane < 2u) s_vals[tid] += s_vals[tid + 2u];
+    barrier();
+    if (is_active && lane == 0u) {
+        uint64_t blk_addr = pc.out_addr + uint64_t(blk) * 36ul;
+        float sum_q = s_vals[grp * 32u] + s_vals[grp * 32u + 1u];
+        BufQ8_1(blk_addr).d = float16_t(d);
+        BufQ8_1(blk_addr).s = float16_t(d * sum_q);
+    }
+}

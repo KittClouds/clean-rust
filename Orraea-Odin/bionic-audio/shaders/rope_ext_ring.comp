@@ -1,0 +1,80 @@
+#version 450
+#include "common.glsl"
+
+// Extended NeoX half-split RoPE supporting:
+//   - arbitrary head_dim (incl. 128 and 256)
+//   - freq_scale (e.g. 0.125 for T5Gemma2 full-attention layers)
+//   - optional per-pair freq_factors_addr (divides base freq, e.g. Llama3 RoPE in Breeze Depth Decoder)
+//   - optional KV ring write (when k_ring_addr != 0 && v_ring_addr != 0)
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;            // [T, n_heads * head_dim]
+    uint64_t k_addr;            // [T, n_kv_heads * head_dim]
+    uint64_t v_addr;            // [T, n_kv_heads * head_dim] (may be 0 if not writing ring)
+    uint64_t k_ring_addr;       // [ring, n_kv_heads * head_dim] (0 = rotate k in-place only)
+    uint64_t v_ring_addr;       // [ring, n_kv_heads * head_dim]
+    uint64_t freq_factors_addr; // [head_dim / 2] F32 (0 = all 1.0)
+    uint     t_frames;
+    uint     n_heads;
+    uint     n_kv_heads;
+    uint     head_dim;
+    uint     pos0;
+    uint     ring;
+    float    freq_base;
+    float    freq_scale;
+} pc;
+
+void main() {
+    uint t = gl_WorkGroupID.y;
+    uint head = gl_WorkGroupID.x;
+    uint tid = gl_LocalInvocationID.x;
+    if (t >= pc.t_frames || head >= pc.n_heads + pc.n_kv_heads) return;
+
+    uint hd = pc.head_dim;
+    uint half_hd = hd >> 1;
+    uint pos = pc.pos0 + t;
+
+    if (head < pc.n_heads) {
+        uint q_dim = pc.n_heads * hd;
+        BufF32 q = BufF32(pc.q_addr);
+        uint base = t * q_dim + head * hd;
+        for (uint i = tid; i < half_hd; i += 128u) {
+            float freq = pow(pc.freq_base, -float(2u * i) / float(hd));
+            if (pc.freq_factors_addr != 0ul) freq /= CBufF32(pc.freq_factors_addr).v[i];
+            float ang = float(pos) * pc.freq_scale * freq;
+            float c = cos(ang);
+            float s = sin(ang);
+            float x0 = q.v[base + i];
+            float x1 = q.v[base + i + half_hd];
+            q.v[base + i]           = x0 * c - x1 * s;
+            q.v[base + i + half_hd] = x0 * s + x1 * c;
+        }
+    } else {
+        uint kvh = head - pc.n_heads;
+        uint kv_dim = pc.n_kv_heads * hd;
+        uint src_base = t * kv_dim + kvh * hd;
+        bool write_ring = (pc.k_ring_addr != 0ul && pc.ring > 0u);
+        uint dst_base = write_ring ? ((pos % pc.ring) * kv_dim + kvh * hd) : src_base;
+        BufF32 ki = BufF32(pc.k_addr);
+        BufF32 ko = write_ring ? BufF32(pc.k_ring_addr) : ki;
+        for (uint i = tid; i < half_hd; i += 128u) {
+            float freq = pow(pc.freq_base, -float(2u * i) / float(hd));
+            if (pc.freq_factors_addr != 0ul) freq /= CBufF32(pc.freq_factors_addr).v[i];
+            float ang = float(pos) * pc.freq_scale * freq;
+            float c = cos(ang);
+            float s = sin(ang);
+            float x0 = ki.v[src_base + i];
+            float x1 = ki.v[src_base + i + half_hd];
+            ko.v[dst_base + i]           = x0 * c - x1 * s;
+            ko.v[dst_base + i + half_hd] = x0 * s + x1 * c;
+        }
+        if (write_ring && pc.v_ring_addr != 0ul && pc.v_addr != 0ul) {
+            CBufF32 vi = CBufF32(pc.v_addr);
+            BufF32 vo = BufF32(pc.v_ring_addr);
+            for (uint i = tid; i < hd; i += 128u) {
+                vo.v[dst_base + i] = vi.v[src_base + i];
+            }
+        }
+    }
+}

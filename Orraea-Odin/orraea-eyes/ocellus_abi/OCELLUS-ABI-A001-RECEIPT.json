@@ -1,0 +1,47 @@
+{
+  "schema": "ORRAEA-EYES-OCELLUS-ABI-RECEIPT-V01",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "ocellus-abi",
+  "attempt": "a001",
+  "status": "completed",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "scope": "shared_boundary_abi_only__nullarbor_untouched",
+  "toolchain": "Odin dev-2026-12-nightly:709b1cf",
+  "flags": "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -vet-atomic-access -disallow-do -warnings-as-errors -vet-packages:ocellus_abi",
+  "bounds_checks": "ON",
+  "abi": {
+    "struct": "Ocellus_Receipt",
+    "size_bytes": 64,
+    "align_bytes": 64,
+    "heap_pointers": 0,
+    "martyria_flag_alignment": "proposed low 16 bits mapped to cols 48..63; upper 16 bits reserved 0",
+    "delivery_tie_layer_separated": true
+  },
+  "verification": {
+    "tests_passed": 5,
+    "tests_total": 5,
+    "elapsed": "520.2us",
+    "leaks": 0,
+    "warm_query_allocs": 0,
+    "nb2_g1_s256_permutation_and_epoch_reuse": true,
+    "belnap_four_valued_lattice": true,
+    "causal_availability_firewall": true,
+    "nullarbor_touched": false,
+    "e2_seals_touched": false
+  },
+  "artifacts": {
+    "ocellus_abi.odin": {
+      "bytes": 11670,
+      "sha256": "7b82d1728c725ad6e62cedcd62208454f14d751a07af3cc8766099a192a492c7"
+    },
+    "ocellus_abi_test.odin": {
+      "bytes": 7585,
+      "sha256": "146b831af3499a757bbeb275bc978aa192fed74495f7c39a1cc6bd20d3466c23"
+    },
+    "test.log": {
+      "bytes": 1694,
+      "sha256": "2b72d0f25c19bd33df8990929a377227d61741169fd0e3ee3a2ea9d930c2bcf0"
+    }
+  }
+}

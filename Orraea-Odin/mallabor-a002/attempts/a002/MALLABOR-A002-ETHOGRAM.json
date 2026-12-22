@@ -1,0 +1,71 @@
+{
+  "schema": "mallabor-a002-ethogram-v1",
+  "exosoma_fixtures": [
+    { "label": "off2_shared", "mode": "rotor_shared", "offset": 2, "a0_first": true, "mirror": false, "active_ticks": [12, 4], "exited": [true, true], "reads": [3, 1], "writes": [3, 1], "cross_reads": 2, "global_ticks": 12, "total_work": 16, "ctrl_bits": 0, "tag_addr_bits": 1, "arb_cost": 0, "livelock": false, "digest": "22e0cd8bf0447262" },
+    { "label": "off4_shared", "mode": "rotor_shared", "offset": 4, "a0_first": true, "mirror": false, "active_ticks": [8, 8], "exited": [true, true], "reads": [2, 2], "writes": [2, 2], "cross_reads": 1, "global_ticks": 12, "total_work": 16, "ctrl_bits": 0, "tag_addr_bits": 1, "arb_cost": 1, "livelock": false, "digest": "f8d04327da56b82b" },
+    { "label": "off4_tagged", "mode": "rotor_tagged", "offset": 4, "a0_first": true, "mirror": false, "active_ticks": [8, 8], "exited": [true, true], "reads": [2, 2], "writes": [2, 2], "cross_reads": 0, "global_ticks": 12, "total_work": 16, "ctrl_bits": 0, "tag_addr_bits": 4, "arb_cost": 0, "livelock": false, "digest": "297599f843d91e43" },
+    { "label": "mirror_off2_shared", "mode": "rotor_shared", "offset": 2, "a0_first": true, "mirror": true, "active_ticks": [12, 4], "exited": [true, true], "reads": [3, 1], "writes": [3, 1], "cross_reads": 2, "global_ticks": 12, "total_work": 16, "ctrl_bits": 0, "tag_addr_bits": 1, "arb_cost": 0, "livelock": false, "digest": "52c3dfc0c7f6dcfe" },
+    { "label": "natural_marks", "mode": "natural_seeker_marks", "offset": 2, "a0_first": true, "mirror": false, "active_ticks": [12, 4], "exited": [true, true], "reads": [3, 1], "writes": [3, 1], "cross_reads": 2, "global_ticks": 12, "total_work": 16, "ctrl_bits": 4, "tag_addr_bits": 1, "arb_cost": 0, "livelock": false, "digest": "22e0cd8bf0447262" },
+    { "label": "natural_withheld", "mode": "natural_seeker_withheld", "offset": 2, "a0_first": true, "mirror": false, "active_ticks": [16, 4], "exited": [true, true], "reads": [0, 0], "writes": [0, 0], "cross_reads": 0, "global_ticks": 16, "total_work": 20, "ctrl_bits": 4, "tag_addr_bits": 0, "arb_cost": 0, "livelock": false, "digest": "5f23a00cca027695" },
+    { "label": "fresh_off2_shared", "mode": "rotor_shared", "offset": 2, "a0_first": false, "mirror": true, "active_ticks": [12, 4], "exited": [true, true], "reads": [3, 1], "writes": [3, 1], "cross_reads": 2, "global_ticks": 12, "total_work": 16, "ctrl_bits": 0, "tag_addr_bits": 1, "arb_cost": 0, "livelock": false, "digest": "52c3dfc0c7f6dcfe" }
+  ],
+  "clocks_matrix_24": [
+    { "gate": "Sleeping", "agent": "Impatient_3", "crossed": false, "censored": true, "cross_tick": -1, "cost": 36, "bumps": 3, "waits": 27, "probes": 0, "missed_wins": 26 },
+    { "gate": "Sleeping", "agent": "Capped_8_Waiter", "crossed": true, "censored": false, "cross_tick": 9, "cost": 10, "bumps": 0, "waits": 8, "probes": 0, "missed_wins": 4 },
+    { "gate": "Sleeping", "agent": "TwoClock_Auditor", "crossed": true, "censored": false, "cross_tick": 5, "cost": 8, "bumps": 1, "waits": 2, "probes": 1, "missed_wins": 0 },
+    { "gate": "Sleeping", "agent": "Natural_Seeker", "crossed": true, "censored": false, "cross_tick": 5, "cost": 6, "bumps": 0, "waits": 3, "probes": 1, "missed_wins": 0 },
+    { "gate": "Breathing", "agent": "Impatient_3", "crossed": false, "censored": true, "cross_tick": -1, "cost": 36, "bumps": 3, "waits": 27, "probes": 0, "missed_wins": 6 },
+    { "gate": "Breathing", "agent": "Capped_8_Waiter", "crossed": true, "censored": false, "cross_tick": 10, "cost": 11, "bumps": 0, "waits": 9, "probes": 0, "missed_wins": 1 },
+    { "gate": "Breathing", "agent": "TwoClock_Auditor", "crossed": true, "censored": false, "cross_tick": 5, "cost": 8, "bumps": 1, "waits": 2, "probes": 1, "missed_wins": 0 },
+    { "gate": "Breathing", "agent": "Natural_Seeker", "crossed": true, "censored": false, "cross_tick": 5, "cost": 6, "bumps": 0, "waits": 3, "probes": 1, "missed_wins": 0 },
+    { "gate": "Shy", "agent": "Impatient_3", "crossed": false, "censored": true, "cross_tick": -1, "cost": 36, "bumps": 3, "waits": 27, "probes": 0, "missed_wins": 24 },
+    { "gate": "Shy", "agent": "Capped_8_Waiter", "crossed": true, "censored": false, "cross_tick": 9, "cost": 10, "bumps": 0, "waits": 8, "probes": 0, "missed_wins": 5 },
+    { "gate": "Shy", "agent": "TwoClock_Auditor", "crossed": true, "censored": false, "cross_tick": 8, "cost": 11, "bumps": 1, "waits": 5, "probes": 1, "missed_wins": 0 },
+    { "gate": "Shy", "agent": "Natural_Seeker", "crossed": true, "censored": false, "cross_tick": 4, "cost": 5, "bumps": 0, "waits": 3, "probes": 0, "missed_wins": 0 },
+    { "gate": "Listening", "agent": "Impatient_3", "crossed": false, "censored": true, "cross_tick": -1, "cost": 36, "bumps": 3, "waits": 27, "probes": 0, "missed_wins": 0 },
+    { "gate": "Listening", "agent": "Capped_8_Waiter", "crossed": false, "censored": true, "cross_tick": -1, "cost": 30, "bumps": 0, "waits": 30, "probes": 0, "missed_wins": 0 },
+    { "gate": "Listening", "agent": "TwoClock_Auditor", "crossed": true, "censored": false, "cross_tick": 4, "cost": 5, "bumps": 0, "waits": 2, "probes": 1, "missed_wins": 0 },
+    { "gate": "Listening", "agent": "Natural_Seeker", "crossed": true, "censored": false, "cross_tick": 6, "cost": 7, "bumps": 0, "waits": 4, "probes": 1, "missed_wins": 0 },
+    { "gate": "Dead", "agent": "Impatient_3", "crossed": false, "censored": true, "cross_tick": -1, "cost": 36, "bumps": 3, "waits": 27, "probes": 0, "missed_wins": 0 },
+    { "gate": "Dead", "agent": "Capped_8_Waiter", "crossed": false, "censored": true, "cross_tick": -1, "cost": 30, "bumps": 0, "waits": 30, "probes": 0, "missed_wins": 0 },
+    { "gate": "Dead", "agent": "TwoClock_Auditor", "crossed": false, "censored": true, "cross_tick": -1, "cost": 32, "bumps": 1, "waits": 28, "probes": 1, "missed_wins": 0 },
+    { "gate": "Dead", "agent": "Natural_Seeker", "crossed": false, "censored": true, "cross_tick": -1, "cost": 30, "bumps": 0, "waits": 26, "probes": 4, "missed_wins": 0 },
+    { "gate": "Lying", "agent": "Impatient_3", "crossed": false, "censored": true, "cross_tick": -1, "cost": 36, "bumps": 3, "waits": 27, "probes": 0, "missed_wins": 0 },
+    { "gate": "Lying", "agent": "Capped_8_Waiter", "crossed": false, "censored": true, "cross_tick": -1, "cost": 46, "bumps": 8, "waits": 22, "probes": 0, "missed_wins": 0 },
+    { "gate": "Lying", "agent": "TwoClock_Auditor", "crossed": false, "censored": true, "cross_tick": -1, "cost": 40, "bumps": 5, "waits": 24, "probes": 1, "missed_wins": 0 },
+    { "gate": "Lying", "agent": "Natural_Seeker", "crossed": false, "censored": true, "cross_tick": -1, "cost": 38, "bumps": 4, "waits": 24, "probes": 2, "missed_wins": 0 }
+  ],
+  "atlas_solvable_5": [
+    { "policy": "obs_only", "episodes": 48, "errors": 22, "false_merges": 0, "splits": 0, "reversals": 0, "verified_merges": 0, "mem_states": 1 },
+    { "policy": "bounded_suffix", "episodes": 48, "errors": 2, "false_merges": 0, "splits": 0, "reversals": 0, "verified_merges": 0, "mem_states": 2 },
+    { "policy": "eager_merge", "episodes": 48, "errors": 30, "false_merges": 1, "splits": 0, "reversals": 29, "verified_merges": 0, "mem_states": 1 },
+    { "policy": "guarded_split_merge", "episodes": 48, "errors": 4, "false_merges": 0, "splits": 1, "reversals": 0, "verified_merges": 1, "mem_states": 2 },
+    { "policy": "natural_seeker", "episodes": 48, "errors": 2, "false_merges": 0, "splits": 2, "reversals": 0, "verified_merges": 0, "mem_states": 2 }
+  ],
+  "garden_208008_replay": [
+    { "actor": "D_ESH", "scenario": "Garden_208008_Replay", "exited": false, "censored": true, "ticks": 220, "cost": 626, "uniq": 45, "pitons": 16, "silk": 0, "evictions": 117, "molts": 0, "contested": 33, "bias": "0x7a45", "skills": 2, "mother_ok": true, "etho_digest": "e2fc432ff825e23c" },
+    { "actor": "D_HSE", "scenario": "Garden_208008_Replay", "exited": false, "censored": true, "ticks": 220, "cost": 596, "uniq": 44, "pitons": 16, "silk": 12, "evictions": 89, "molts": 0, "contested": 37, "bias": "0x7a55", "skills": 2, "mother_ok": true, "etho_digest": "33584d7889fd734d" },
+    { "actor": "D_Virgin", "scenario": "Garden_208008_Replay", "exited": false, "censored": true, "ticks": 220, "cost": 603, "uniq": 46, "pitons": 0, "silk": 12, "evictions": 82, "molts": 0, "contested": 53, "bias": "0x5555", "skills": 0, "mother_ok": true, "etho_digest": "7880fa8c2071968f" },
+    { "actor": "D_Frozen", "scenario": "Garden_208008_Replay", "exited": false, "censored": true, "ticks": 220, "cost": 602, "uniq": 46, "pitons": 0, "silk": 12, "evictions": 74, "molts": 0, "contested": 49, "bias": "0x5555", "skills": 0, "mother_ok": true, "etho_digest": "8bfd8e792192049a" },
+    { "actor": "D_KnowledgeOnly", "scenario": "Garden_208008_Replay", "exited": true, "censored": false, "ticks": 45, "cost": 99, "uniq": 21, "pitons": 7, "silk": 7, "evictions": 10, "molts": 0, "contested": 0, "bias": "0x5555", "skills": 2, "mother_ok": true, "etho_digest": "a2c7298fe618bce5" },
+    { "actor": "D_MachineryOnly", "scenario": "Garden_208008_Replay", "exited": false, "censored": true, "ticks": 220, "cost": 620, "uniq": 44, "pitons": 16, "silk": 0, "evictions": 140, "molts": 0, "contested": 24, "bias": "0x7a45", "skills": 1, "mother_ok": true, "etho_digest": "bdbda72fb7f2e557" }
+  ],
+  "childhood_k_sweep": [
+    { "K": 0, "greedy_2EC": 96, "quar_2EC": 96, "virgin_2C": 96, "old_k2_greedy": 96, "old_k2_quar": 96, "zero_rel_greedy": 48 },
+    { "K": 1, "greedy_2EC": 12, "quar_2EC": 12, "virgin_2C": 96, "old_k2_greedy": 24, "old_k2_quar": 16, "zero_rel_greedy": 60 },
+    { "K": 2, "greedy_2EC": 24, "quar_2EC": 16, "virgin_2C": 96, "old_k2_greedy": 36, "old_k2_quar": 20, "zero_rel_greedy": 72 },
+    { "K": 4, "greedy_2EC": 48, "quar_2EC": 24, "virgin_2C": 96, "old_k2_greedy": 60, "old_k2_quar": 28, "zero_rel_greedy": 96 },
+    { "K": 6, "greedy_2EC": 72, "quar_2EC": 32, "virgin_2C": 96, "old_k2_greedy": 84, "old_k2_quar": 36, "zero_rel_greedy": 120 },
+    { "K": 7, "greedy_2EC": 84, "quar_2EC": 36, "virgin_2C": 96, "old_k2_greedy": 96, "old_k2_quar": 40, "zero_rel_greedy": 132 },
+    { "K": 8, "greedy_2EC": 96, "quar_2EC": 40, "virgin_2C": 96, "old_k2_greedy": 108, "old_k2_quar": 44, "zero_rel_greedy": 144 },
+    { "K": 9, "greedy_2EC": 108, "quar_2EC": 44, "virgin_2C": 96, "old_k2_greedy": 120, "old_k2_quar": 48, "zero_rel_greedy": 156 },
+    { "K": 10, "greedy_2EC": 120, "quar_2EC": 48, "virgin_2C": 96, "old_k2_greedy": 132, "old_k2_quar": 52, "zero_rel_greedy": 168 },
+    { "K": 12, "greedy_2EC": 144, "quar_2EC": 56, "virgin_2C": 96, "old_k2_greedy": 156, "old_k2_quar": 60, "zero_rel_greedy": 192 },
+    { "K": 16, "greedy_2EC": 192, "quar_2EC": 72, "virgin_2C": 96, "old_k2_greedy": 204, "old_k2_quar": 76, "zero_rel_greedy": 240 },
+    { "K": 21, "greedy_2EC": 252, "quar_2EC": 92, "virgin_2C": 96, "old_k2_greedy": 264, "old_k2_quar": 96, "zero_rel_greedy": 300 },
+    { "K": 22, "greedy_2EC": 264, "quar_2EC": 96, "virgin_2C": 96, "old_k2_greedy": 276, "old_k2_quar": 100, "zero_rel_greedy": 312 },
+    { "K": 23, "greedy_2EC": 276, "quar_2EC": 100, "virgin_2C": 96, "old_k2_greedy": 288, "old_k2_quar": 104, "zero_rel_greedy": 324 },
+    { "K": 24, "greedy_2EC": 288, "quar_2EC": 104, "virgin_2C": 96, "old_k2_greedy": 300, "old_k2_quar": 108, "zero_rel_greedy": 336 },
+    { "K": 30, "greedy_2EC": 360, "quar_2EC": 128, "virgin_2C": 96, "old_k2_greedy": 372, "old_k2_quar": 132, "zero_rel_greedy": 408 }
+  ]
+}

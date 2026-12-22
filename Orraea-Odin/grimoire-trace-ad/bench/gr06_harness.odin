@@ -13,11 +13,18 @@ import ad "../src"
 
 J: strings.Builder
 
+// Odin's fmt reads `{` as the start of a format directive, so literal JSON braces are passed through
+// as bytes 0x02/0x03 and restored in emit (receipts written before this fix did not parse).
 jraw :: proc(format: string, args: ..any) {
-	fmt.sbprintf(&J, format, ..args)
+	f, _ := strings.replace_all(format, "{", "\x02", context.temp_allocator)
+	f, _ = strings.replace_all(f, "}", "\x03", context.temp_allocator)
+	fmt.sbprintf(&J, f, ..args)
 }
 
 emit :: proc(dir, name: string) {
+	for &c in J.buf {
+		if c == 0x02 {c = '{'} else if c == 0x03 {c = '}'}
+	}
 	path := fmt.tprintf("%s/%s", dir, name)
 	_ = os.write_entire_file(path, J.buf[:])
 	fmt.printfln("wrote %s (%d bytes)", path, len(J.buf))
@@ -488,7 +495,9 @@ key_of :: proc(sp: ^ad.Spine, shape: ad.Shape, seed: u64) -> (ad.R2_Key, u64) {
 	rng := ad.rng_make(seed, 0xA11)
 	root := ad.ov_build(&KO, 0, sp.n, shape, &rng)
 	k := ad.ov_r2_key(&KO, root)
-	return k, KO.sibling_recomputed
+	sib := KO.sibling_recomputed
+	KO.sp = nil // the scratch overlay never keeps the caller's spine past this call
+	return k, sib
 }
 
 run_f3b :: proc(dir: string) {

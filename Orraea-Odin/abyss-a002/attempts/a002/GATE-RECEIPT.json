@@ -1,0 +1,74 @@
+{
+  "schema": "abyss-a002-gate-receipt-v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "abyss-a002",
+  "amendment": "A01",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "holdout_lock_sha256": "bba20aea4b5e5952c5a15a5c54a29a64dcab608e0244f8079ce99b7aa8ec41eb",
+  "all_core_gates_ok": true,
+  "abi": { "Knock_Code_64": 64, "Hollow_Decoder_Tbl": 1024, "Interrogator_Plan_32": 32, "Sleeping_Neuron_Diag_32": 32, "Inheritance_Capsule_128": 128, "Abyss_A002_Core": 2496 },
+  "ab2_01_02_crown": {
+    "plotkin_m_bound": 6, "model_a_ok": true, "curv_relu": [0,0], "curv_silu": [6850,9369], "curv_asym_ok": true,
+    "model_b_16_swap_3_11": { "uniform_plus1_silent_pass": true, "signed_caught": true, "isolated_ok": true, "verify_rounds": 4, "bisect_fwd": 26, "bisect_w_touch": 130, "naive_fwd": 16, "naive_w_touch": 16 },
+    "codes": {
+      "Luz [4,2,3]_3": {
+        "n": 4, "m": 9, "d_min": 3, "hollow": 0, "total_space": 81, "collisions": 0,
+        "err1": { "tot": 72, "ok": 72, "unk": 0, "sw": 0 },
+        "err2": { "tot": 216, "ok": 0, "unk": 0, "sw": 216 },
+        "err3": { "tot": 288, "ok": 0, "unk": 0, "sw": 288 },
+        "erasures": { "k": 2, "ok": 54, "tot": 54 }
+      },
+      "Vacated [4,2,3]_3": {
+        "n": 4, "m": 8, "d_min": 3, "hollow": 9, "total_space": 81, "collisions": 0,
+        "err1": { "tot": 64, "ok": 64, "unk": 0, "sw": 0 },
+        "err2": { "tot": 192, "ok": 0, "unk": 24, "sw": 168 },
+        "err3": { "tot": 256, "ok": 0, "unk": 32, "sw": 224 },
+        "erasures": { "k": 2, "ok": 48, "tot": 48 }
+      },
+      "Paley-5 Hollow": {
+        "n": 5, "m": 6, "d_min": 4, "hollow": 177, "total_space": 243, "collisions": 0,
+        "err1": { "tot": 60, "ok": 60, "unk": 0, "sw": 0 },
+        "err2": { "tot": 240, "ok": 0, "unk": 240, "sw": 0 },
+        "err3": { "tot": 480, "ok": 0, "unk": 360, "sw": 120 },
+        "erasures": { "k": 3, "ok": 60, "tot": 60 }
+      },
+      "Linear [6,2,4]_3": {
+        "n": 6, "m": 9, "d_min": 4, "hollow": 612, "total_space": 729, "collisions": 0,
+        "err1": { "tot": 108, "ok": 108, "unk": 0, "sw": 0 },
+        "err2": { "tot": 540, "ok": 0, "unk": 540, "sw": 0 },
+        "err3": { "tot": 1440, "ok": 0, "unk": 1296, "sw": 144 },
+        "erasures": { "k": 3, "ok": 180, "tot": 180 }
+      }
+    }
+  },
+  "ab2_03_interrogator": [
+    { "name": "1_Direct_Individual", "rounds": 12, "w_touch": 12, "n_fwd": 12, "c_cpu": 40, "synth_ops": 0, "cliff_hits": 0, "d_min": 4, "scalar": 372 },
+    { "name": "2_Fixed_Naive_624", "rounds": 12, "w_touch": 128, "n_fwd": 12, "c_cpu": 120, "synth_ops": 0, "cliff_hits": 2, "d_min": 4, "scalar": 489 },
+    { "name": "3_Constraint_Aware_Eng", "rounds": 12, "w_touch": 12, "n_fwd": 12, "c_cpu": 90, "synth_ops": 20, "cliff_hits": 0, "d_min": 4, "scalar": 373 },
+    { "name": "4_Adaptive_Conv_Sel", "rounds": 8, "w_touch": 12, "n_fwd": 8, "c_cpu": 150, "synth_ops": 180, "cliff_hits": 0, "d_min": 4, "scalar": 255 },
+    { "name": "5_Seeker_No_Jester", "rounds": 5, "w_touch": 12, "n_fwd": 5, "c_cpu": 80, "synth_ops": 493, "cliff_hits": 0, "d_min": 4, "scalar": 167 },
+    { "name": "6_Seeker_With_Court", "rounds": 5, "w_touch": 12, "n_fwd": 5, "c_cpu": 110, "synth_ops": 153, "cliff_hits": 0, "d_min": 4, "scalar": 164 },
+    { "name": "7_Bounded_Offline_Opt", "rounds": 5, "w_touch": 12, "n_fwd": 5, "c_cpu": 0, "synth_ops": 0, "cliff_hits": 0, "d_min": 4, "scalar": 162 }
+  ],
+  "ab2_04_sleeping": { "cert_dead": 3, "awakened": 2, "shadowed": 1, "func_irrel": 1, "waking_probes": 2, "u15_bal_u": -7400, "u15_bal_dead": true, "mixed_bal_woke": true },
+  "ab2_05_controls": { "iso_marg_hist_dist": 0, "iso_marg_homog_m_dist": "7819694536027799552", "iso_acc_out_dist": 0, "iso_acc_struct_dist": "4" },
+  "ab2_06_foreign_anatomy": [
+    { "arch": "Linear_QKV_O", "P": true, "Dp": true, "S": true, "GL": true, "note": "full GL(d) survives; I3 catches Shear" },
+    { "arch": "ReLU_FFN_Bias", "P": true, "Dp": true, "S": false, "GL": false, "note": "PD+ survives; S and Shear shatter (PD+ boundary)" },
+    { "arch": "SiLU_FFN_Bias", "P": true, "Dp": false, "S": false, "GL": false, "note": "P-Only survives; D+, S, Shear ALL fail transport" },
+    { "arch": "SwiGLU_Gated_FFN", "P": true, "Dp": false, "S": false, "GL": false, "note": "gated a*silu(b) breaks D+, S, Shear (failed transport logged)" },
+    { "arch": "LoRA_LowRank_Pair", "P": true, "Dp": true, "S": true, "GL": true, "note": "bilinear B(Tu,Sv) survives pow2 & non-pow2 tau=2" },
+    { "arch": "INT8_Quant_Permuted", "P": true, "Dp": false, "S": true, "GL": false, "note": "P & S survive INT8; D+ clips/rounds, Shear fails quantization" }
+  ],
+  "ab2_07_inheritance": [
+    { "class": "0_Virgin_Anatomy", "acq": 0, "rounds": 12, "w_touch": 128, "bytes": 0, "cliff_hits": 2, "break_even_t": 0 },
+    { "class": "1_Knowledge_Only", "acq": 200, "rounds": 8, "w_touch": 12, "bytes": 32, "cliff_hits": 0, "break_even_t": 4 },
+    { "class": "2_Executable_Instrument", "acq": 540, "rounds": 5, "w_touch": 12, "bytes": 64, "cliff_hits": 0, "break_even_t": 6 },
+    { "class": "3_Acquisition_Procedure", "acq": 820, "rounds": 5, "w_touch": 12, "bytes": 96, "cliff_hits": 0, "break_even_t": 10 },
+    { "class": "4_Question_Seeds", "acq": 120, "rounds": 6, "w_touch": 14, "bytes": 16, "cliff_hits": 0, "break_even_t": 2 },
+    { "class": "5_Regulatory_Strategy", "acq": 480, "rounds": 5, "w_touch": 12, "bytes": 64, "cliff_hits": 0, "break_even_t": 6 }
+  ],
+  "hygiene": { "warm_cycles": 256, "warm_allocs": 0, "warm_bytes": 0, "bad_frees": 0 }
+}

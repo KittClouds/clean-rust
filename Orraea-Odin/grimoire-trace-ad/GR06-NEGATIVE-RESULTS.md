@@ -157,3 +157,44 @@ G:\grimoire-trace-ad-target\gr06_harness.exe all Orraea-Odin\grimoire-trace-ad\r
 ```
 
 SHA-256 manifest: `receipts/GR06-MANIFEST.sha256` (source, bench, receipts, this file, F0 tree manifest).
+
+## 11. Addendum 2026-12-20: receipt defect and review audit
+
+Added after the Wave 1 commit (56f83f48) and registration (a001–a009). Nothing above is rewritten; corrections are stated here.
+
+### 11.1 The JSON receipts registered in a002–a007 did not parse
+
+Odin's `fmt` reads `{` as the start of a format directive, so every literal brace in the JSON templates was replaced by `%!(MISSING ...)` text (1–111 per file). The registered files `f1-final.json`, `f2-atlas.json`, `f3a-…`, `f3b-…`, `f3c-…`, `f3d-…` are therefore not valid JSON. The values were intact. The emitters now pass literal braces through placeholder bytes (`bench/gr06_harness.odin` `jraw`/`emit`, `bench/f1_gauntlet.odin` `jprintf`). All six receipts were regenerated with the same code and seeds. All six now parse. A key-by-key comparison over 931 (key, value) pairs, excluding wall-clock fields, found 0 differences, and the console text is identical. The old files stay in git history at 56f83f48 with their registered hashes. The same rebuild also cleared a `-vet` warning in the harness that I had missed (the F3-B scratch overlay kept a pointer to a caller's spine; it was never read after scope, and is now cleared before return). `receipts/harness-all.stdout.txt` adds the F3-A and F3-B console output that was not saved before. A second custody gap: the repository ignores `*.txt`, so the `.stdout.txt` receipts registered in a002 and a006–a008 were on disk but not in commit 56f83f48. The addendum commit adds them explicitly.
+
+### 11.2 What "discharged" means here (the 259/260 question)
+
+`learner_note_verify` (`src/dv_learner.odin`) calls `law_discharge` once a term has fired with **6 consecutive concrete checks and 0 failures**. The concrete check (`merge_conflicts`, `src/dv_autodidact.odin`) only rejects a merge that would unify two different clarified types or two different trail marks. It never consults the oracle or a probe label. A merge of two identical-surface twins with no clarification on either side passes it. After discharge, `proven` terms skip the concrete check entirely. A proven term is refuted only if a later oracle probe happens to sample one of its firings and finds it wrong. Every probing system's probe budget is spent by about doc 150–204 of 600 (§11.3). After that, a proven law cannot be refuted for the rest of the stream. Stationary stream: 472 of DV's 1,139 wrong links come from proven laws (4,485 proven firings).
+
+### 11.3 Probe budgets run out before the regime change (confound in F3-C)
+
+`bench/cost_audit.odin` replays the F3-C streams with the same seeds and budgets; output in `receipts/cost-audit.stdout.txt`. It reproduces the F3-C correct/wrong/abstain counts exactly.
+
+| System | Probe budget empty at doc (stationary / shift_t250 / A_B_A / short_40) |
+|---|---|
+| DR1, DR3, Eager | 199 / 199 / 199 / 13 |
+| Offline | 150 / 152 / 150 / 9 |
+| DV-Trace-AD | 185 / 166 / 204 / 4 |
+
+So in the shift stream, no system has a single probe left when regime B starts at doc 250. In A_B_A, DV has 4 and the others none. After the shift, DR3 answers 197 right and 3,955 wrong; DV answers 321 right and 4,070 wrong. **The F3-C results for shift_t250 and A_B_A measure what happens when no system may observe the new regime. They do not test adaptation.** In short_40, DV spends its 40 probes by doc 4 and abstains on 621 of 651 queries; that number reflects DV's pacing rule (it starts at the 1–6 probe ceiling), not its learning. F3-D is not affected the same way, because each regime boundary there grants +200 probes.
+
+### 11.4 Why DV loses to DR3 in the stationary stream: cost, not wrong answers
+
+| Stationary, per doc | Answer value (60·correct − 180·wrong) | Metered cost | Net |
+|---|---|---|---|
+| DR3 | +356 (5,592 right, 676 wrong) | 144 (scan 75, dispatch 29, probes 40) | +212 |
+| DV-Trace-AD | +489 (5,965 right, 359 wrong) | 631 | −142 |
+
+DV makes **fewer** wrong answers than DR3 (359 vs 676) and earns 133 more per doc from answers. It loses because the trace machinery costs about 516 units per doc beyond scanning and probes: evidence reads 148, FNF edges 80, verification 76, relaxation 69, dispatch 62, match attempts 54, index updates 20, rollback 5. The cost weights (`COST_WEIGHT`, `src/common.odin`: Verify 8, Relax 4, Fnf_Edge 2, Dispatch 2, probe 40, and so on) are **my own choice**; the contract did not fix them. The stationary verdict reverses if DV's total cost falls below 277 per doc, which means the trace overhead must be about 3.2× cheaper. Kill rule (2) therefore rests on an unregistered exchange rate between cost units and answer value. That rate should be fixed before any Wave 2 freeze.
+
+### 11.5 Replicate variance in F3-A
+
+Arms already share documents and probe seed within each replicate (common random numbers: probe seed k, doc offset 53k). The sd ≈ 32,000 is across replicates for a 600-doc total, i.e. about 53 per doc. When two arms follow the same learning path the paired difference is tight: A − D has se 395. When an arm changes what gets probed (B bars REG candidates, so the pacing and probe draws diverge), the two learners follow different paths and the paired se becomes about 26,000. The variance comes from the learner's path dependence on its probe draws, not from unpaired sampling.
+
+### 11.6 What the 4.81 % chasm number is
+
+The code (`run_f2`) counts a **barrier** as two adjacent Mentions in different lanes. A barrier is a **chasm** if the oracle says the swap commutes AND a pronoun sits at position i−2 or i+1. This is a positional proxy for "needs ≥ 2 hops". No relaxation search was run to measure hop counts. It is not the definition behind AD-DF-04's 0.13 % (a different world and a different measure), so the two numbers are not comparable, and a "37×" ratio between them is not meaningful.

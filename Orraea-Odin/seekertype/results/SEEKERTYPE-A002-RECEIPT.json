@@ -1,0 +1,158 @@
+{
+  "schema": "seekertype.receipt.v1",
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "attempt": "seekertype-a002",
+  "date": "2026-12-20",
+  "status": "completed",
+  "authority": "proposed",
+  "disposition": "HOLD",
+  "review": {
+    "kind": "ai-only",
+    "reviewers": [
+      "Claude (Opus 5.5)"
+    ],
+    "human_review": false
+  },
+  "produced_by": "Claude Code session on the owner workstation",
+  "parent": "research-run-ginger-kitsune-odin-lab-v01-seekertype-a001 (Library research:run:ginger-kitsune-odin-lab-v01:seekertype-a001:dd5a2275dd4c01b3553f)",
+  "goal": "make editing cost independent of note length (a001 limit: keystroke O(document))",
+  "toolchain": "Odin dev-2026-12, -o:speed -microarch:native -vet, bounds checks on",
+  "source_manifest": {
+    "path": "Orraea-Odin/seekertype/results/SEEKERTYPE-SOURCE-MANIFEST-A002.json",
+    "sha256": "db6cd87329508821849074a9840a088e9d8f462a55ae006f07891902d30aa3fd",
+    "bytes": 8610
+  },
+  "odin_source": {
+    "files": 27,
+    "lines": 7842
+  },
+  "gates": {
+    "core_tests": {
+      "result": "PASS",
+      "detail": "14/14 (10 a001 + 4 a002), Odin tracking allocator, no leak reports"
+    },
+    "property_stress": {
+      "result": "PASS",
+      "detail": "400 seeds x 600 edits change-log soundness + renumber fixed point + incremental paint == full scan; 400 seeds x 400 edits delta undo/redo == captured states; results/a002-stress-log.txt"
+    },
+    "vet_clean_build": {
+      "result": "PASS",
+      "detail": "app + core + gfx with -vet, no warnings"
+    },
+    "bench_self_verification": {
+      "result": "PASS",
+      "detail": "verify_view_mismatches 0, verify_paint_mismatches 0 at 2,176 and 21,754 blocks; 500 splices, 1 full rebuild"
+    },
+    "typing_latency_scaling": {
+      "result": "PASS",
+      "detail": "keystroke p50 0.74 ms at 2,176 blocks, 0.82 ms at 21,754 (a001 baseline 3.49 / 27.6 ms on this machine)"
+    },
+    "undo_depth": {
+      "result": "PASS",
+      "detail": "256 steps kept at 21,754 blocks, 0.35 MB (a001 baseline: 3 steps, 58.7 MB)"
+    },
+    "visual_check": {
+      "result": "PASS (AI-judged)",
+      "detail": "evidence/10-12: ordered-list renumber + entity paint on Enter, undo restores start number and stats, large-note editing"
+    },
+    "zero_warm_layouts": {
+      "result": "PASS",
+      "detail": "warm and selection frames create 0 layouts at both sizes"
+    }
+  },
+  "bench": {
+    "a002_2k": {
+      "blocks": 2176,
+      "markdown_bytes": 438981,
+      "parse_us": 17744.4,
+      "cold_frame_us": 17725.8,
+      "cold_layouts": 27,
+      "warm_p50_us": 770.6,
+      "warm_p99_us": 2291.1,
+      "scroll_p50_us": 850.1,
+      "scroll_p99_us": 1583.6,
+      "typing_p50_us": 735.6,
+      "typing_p99_us": 1328.5,
+      "structural_p50_us": 720.8,
+      "structural_p99_us": 1273.9,
+      "clicktype_p50_us": 783.6,
+      "clicktype_p99_us": 2353.9,
+      "undo_steps": 256,
+      "undo_total_us": 4815.3,
+      "history_entries": 256,
+      "history_bytes": 347896,
+      "vivid_switch_us": 11066.6,
+      "peak_working_set_bytes": 63889408,
+      "verify_view_mismatches": 0,
+      "verify_paint_mismatches": 0,
+      "view_rebuilds": 1,
+      "view_splices": 500
+    },
+    "a002_20k": {
+      "blocks": 21754,
+      "markdown_bytes": 4431954,
+      "parse_us": 535800.4,
+      "cold_frame_us": 30732.1,
+      "cold_layouts": 27,
+      "warm_p50_us": 535.4,
+      "warm_p99_us": 857.8,
+      "scroll_p50_us": 727.6,
+      "scroll_p99_us": 1260.8,
+      "typing_p50_us": 819.4,
+      "typing_p99_us": 1452.5,
+      "structural_p50_us": 936.1,
+      "structural_p99_us": 2159.0,
+      "clicktype_p50_us": 766.5,
+      "clicktype_p99_us": 1492.7,
+      "undo_steps": 256,
+      "undo_total_us": 42055.8,
+      "history_entries": 256,
+      "history_bytes": 349024,
+      "vivid_switch_us": 29847.6,
+      "peak_working_set_bytes": 98775040,
+      "verify_view_mismatches": 0,
+      "verify_paint_mismatches": 0,
+      "view_rebuilds": 1,
+      "view_splices": 500
+    },
+    "a001_code_baseline_2k": {
+      "typing_p50_us": 3490.0,
+      "typing_p99_us": 4227.8,
+      "structural_p50_us": 4416.3,
+      "clicktype_p50_us": 4434.3,
+      "history_entries": 34,
+      "history_bytes": 66274364,
+      "undo_steps": 34,
+      "peak_working_set_bytes": 143667200
+    },
+    "a001_code_baseline_20k": {
+      "typing_p50_us": 27565.1,
+      "typing_p99_us": 41858.8,
+      "structural_p50_us": 55994.8,
+      "clicktype_p50_us": 53924.2,
+      "history_entries": 3,
+      "history_bytes": 58741524,
+      "undo_steps": 3,
+      "peak_working_set_bytes": 191451136
+    },
+    "note": "baseline = a001 code with the bench v2 scenarios added, same machine and session; warm/cold/mode-switch vary about +-30% run to run (results/a002-repeat-*.json)"
+  },
+  "found_and_fixed": [
+    "KAMMI drawer mention counts read paint_scratch, which after a002 holds only rescanned blocks (counts were wrong); now read the semantic layer. Found by the visual check, not by tests."
+  ],
+  "test_oracle_corrections": [
+    "lagging-cursor fingerprints were in freed temp memory",
+    "undo oracle drew ops from a different RNG stream",
+    "shortcut steps open a second undo entry; replaced outside-in oracle with a test-only capture probe"
+  ],
+  "remaining_linear_work": [
+    "block-array memmove on block insert/remove and undo (~0.1-0.2 ms at 22K blocks)",
+    "re-placing blocks below a height change (float arithmetic)",
+    "paint-span index shift after an edited block",
+    "KAMMI mention counts scan paint spans while the drawer is open",
+    "idle autosave exports the whole note (54 ms at 22K blocks)"
+  ],
+  "a001_manifest_note": "SEEKERTYPE-SOURCE-MANIFEST-A001.json hashes describe a001 files; several were changed in place by a002 (source is uncommitted)",
+  "retention": "source and evidence screenshots kept in the repository folder (owner workspace); Library registration is metadata-only",
+  "commit": null
+}

@@ -1,0 +1,53 @@
+#version 450
+#include "common.glsl"
+
+// RMSNorm: out[i] = x[i] * inv_rms * w[i]
+// Also supports QK-Norm mode when num_vecs > 1 (one workgroup per head vector).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t w_addr;
+    uint64_t out_addr;
+    uint     n;        // elements per vector (e.g., dim or head_dim)
+    uint     num_vecs; // 1 for layer norm, n_heads / n_kv_heads for QK-norm
+    float    eps;
+} pc;
+
+shared float s_sum[16];
+
+void main() {
+    uint vec_idx = gl_WorkGroupID.x;
+    if (vec_idx >= pc.num_vecs) return;
+
+    uint tid = gl_LocalInvocationID.x;
+    uint base = vec_idx * pc.n;
+    CBufF32 xp = CBufF32(pc.x_addr);
+    CBufF32 wp = CBufF32(pc.w_addr);
+    BufF32  op = BufF32(pc.out_addr);
+
+    float ss = 0.0;
+    for (uint i = tid; i < pc.n; i += 256u) {
+        float v = xp.v[base + i];
+        ss += v * v;
+    }
+    ss = subgroupAdd(ss);
+    if (gl_SubgroupInvocationID == 0u) {
+        s_sum[gl_SubgroupID] = ss;
+    }
+    barrier();
+
+    float total = 0.0;
+    if (tid == 0u) {
+        for (uint k = 0u; k < gl_NumSubgroups; ++k) {
+            total += s_sum[k];
+        }
+        s_sum[0] = inversesqrt(total / float(pc.n) + pc.eps);
+    }
+    barrier();
+
+    float inv_rms = s_sum[0];
+    for (uint i = tid; i < pc.n; i += 256u) {
+        op.v[base + i] = xp.v[base + i] * inv_rms * wp.v[i];
+    }
+}

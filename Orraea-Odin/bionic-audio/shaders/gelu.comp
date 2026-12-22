@@ -1,0 +1,20 @@
+#version 450
+#include "common.glsl"
+
+// GELU (tanh approximation matching ggml_gelu).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t out_addr;
+    uint     n;
+    uint     _pad;
+} pc;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.n) return;
+    float x = CBufF32(pc.x_addr).v[i];
+    float k = 0.7978845608028654 * (x + 0.044715 * x * x * x);
+    BufF32(pc.out_addr).v[i] = 0.5 * x * (1.0 + tanh(k));
+}

@@ -1,0 +1,58 @@
+#version 450
+#include "common.glsl"
+
+// Batched Q8_0 x Q8_1 matrix-vector product using dp4a (dotPacked4x8EXT).
+//   Y[t, r] = dot(W[r, :], X[t, :]) (+ bias[r]) (* scale[r]) (+ Y[t, r] if add_out != 0)
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_addr;     // [rows, cols] Q8_0 (34 B per 32 elems)
+    uint64_t x_addr;     // [t_frames, cols/32] Q8_1 (36 B per 32 elems)
+    uint64_t bias_addr;  // optional F32 [rows] (0 = none)
+    uint64_t scale_addr; // optional F32 [rows] LayerScale/gamma (0 = none)
+    uint64_t out_addr;   // [t_frames, rows] F32
+    uint     cols;
+    uint     rows;
+    uint     t_frames;
+    uint     add_out;
+    uint     _pad;
+} pc;
+
+void main() {
+    uint t = gl_WorkGroupID.x;
+    if (t >= pc.t_frames) return;
+
+    uint row = gl_WorkGroupID.y * gl_NumSubgroups + gl_SubgroupID;
+    if (row >= pc.rows) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg_sz = gl_SubgroupSize;
+    uint nb = pc.cols >> 5;
+    uint64_t w_row = pc.w_addr + uint64_t(row) * uint64_t(nb) * 34ul;
+    uint64_t x_row = pc.x_addr + uint64_t(t)   * uint64_t(nb) * 36ul;
+
+    float acc = 0.0;
+    for (uint b = lane; b < nb; b += sg_sz) {
+        uint64_t wa = w_row + uint64_t(b) * 34ul;
+        uint64_t xa = x_row + uint64_t(b) * 36ul;
+        float dw = float(CBufQ8_0(wa).d);
+        float dx = float(BufQ8_1(xa).d);
+        uint64_t wq = wa + 2ul;
+        uint64_t xq = xa + 4ul;
+        int isum = 0;
+        for (uint g = 0u; g < 8u; ++g) {
+            isum += dotPacked4x8EXT(int(load_u32_a2(wq + uint64_t(g) * 4ul)),
+                                    int(load_u32_a4(xq + uint64_t(g) * 4ul)));
+        }
+        acc += dw * dx * float(isum);
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        if (pc.bias_addr != 0ul)  acc += CBufF32(pc.bias_addr).v[row];
+        if (pc.scale_addr != 0ul) acc *= CBufF32(pc.scale_addr).v[row];
+        BufF32 o = BufF32(pc.out_addr);
+        uint idx = t * pc.rows + row;
+        if (pc.add_out != 0u) o.v[idx] += acc;
+        else                  o.v[idx]  = acc;
+    }
+}

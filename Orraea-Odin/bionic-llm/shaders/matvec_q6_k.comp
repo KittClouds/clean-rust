@@ -1,0 +1,76 @@
+#version 450
+#include "common.glsl"
+
+// Q6_K x Q8_1 dp4a GEMV: one subgroup per output row (dynamic gl_SubgroupSize).
+// Q6_K block (210 B, 256 weights): uint8 ql[128], uint8 qh[64], int8 scales[16], f16 d.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_addr;
+    uint64_t x_addr; // Q8_1 blocks (8 blocks of 32 per Q6_K super-block)
+    uint64_t out_addr;
+    uint     cols;   // multiple of 256
+    uint     rows;
+} pc;
+
+void main() {
+    uint row = gl_WorkGroupID.x * gl_NumSubgroups + gl_SubgroupID;
+    if (row >= pc.rows) return;
+
+    uint lane = gl_SubgroupInvocationID;
+    uint sg = gl_SubgroupSize;
+    uint n_blks = pc.cols >> 8;
+    uint64_t row_addr = pc.w_addr + uint64_t(row) * uint64_t(n_blks) * 210ul;
+
+    float acc = 0.0;
+    for (uint b = lane; b < n_blks; b += sg) {
+        uint64_t wa = row_addr + uint64_t(b) * 210ul;
+        uint64_t ql_base = wa;
+        uint64_t qh_base = wa + 128ul;
+        uint64_t sc_base = wa + 192ul;
+        float d = float(CBufQ6_K(wa).d);
+
+        float blk_acc = 0.0;
+        for (uint h = 0u; h < 2u; ++h) {
+            CBufU8 ql = CBufU8(ql_base + uint64_t(h) * 64ul);
+            CBufU8 qh = CBufU8(qh_base + uint64_t(h) * 32ul);
+            CBufI8 sc = CBufI8(sc_base + uint64_t(h) * 8ul);
+
+            for (uint quad = 0u; quad < 4u; ++quad) {
+                uint64_t xa = pc.x_addr + uint64_t(b * 8u + h * 4u + quad) * 36ul;
+                float dx = float(BufQ8_1(xa).d);
+                CBufU32 xp = CBufU32(xa + 4ul);
+
+                uint ql_off = (quad & 1u) * 32u;
+                bool use_hi = (quad >= 2u);
+                uint shift_h = quad * 2u;
+
+                int sum_lo16 = 0;
+                int sum_hi16 = 0;
+                for (uint j = 0u; j < 8u; ++j) {
+                    uint l = j * 4u;
+                    int p = 0;
+                    for (uint k = 0u; k < 4u; ++k) {
+                        uint ql_b = uint(ql.v[ql_off + l + k]);
+                        uint qh_b = uint(qh.v[l + k]);
+                        uint lo4 = use_hi ? (ql_b >> 4) : (ql_b & 0x0Fu);
+                        uint hi2 = (qh_b >> shift_h) & 3u;
+                        int qv = int(lo4 | (hi2 << 4)) - 32;
+                        p |= (qv & 0xFF) << (k * 8u);
+                    }
+                    int dp = dotPacked4x8EXT(p, int(xp.v[j]));
+                    if (j < 4u) sum_lo16 += dp;
+                    else        sum_hi16 += dp;
+                }
+                int sc0 = int(sc.v[quad * 2u]);
+                int sc1 = int(sc.v[quad * 2u + 1u]);
+                blk_acc += d * dx * float(sc0 * sum_lo16 + sc1 * sum_hi16);
+            }
+        }
+        acc += blk_acc;
+    }
+    acc = subgroupAdd(acc);
+    if (lane == 0u) {
+        BufF32(pc.out_addr).v[row] = acc;
+    }
+}

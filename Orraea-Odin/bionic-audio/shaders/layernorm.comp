@@ -1,0 +1,60 @@
+#version 450
+#include "common.glsl"
+
+// Standard LayerNorm across C channels for num_vecs rows: y = (x - mean) * inv_std * w + b.
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t w_addr;
+    uint64_t b_addr;
+    uint64_t out_addr;
+    uint     n;
+    uint     num_vecs;
+    float    eps;
+    uint     _pad;
+} pc;
+
+shared float s_red[16];
+
+void main() {
+    uint vec_id = gl_WorkGroupID.x;
+    if (vec_id >= pc.num_vecs) return;
+
+    uint tid = gl_LocalInvocationID.x;
+    uint lane = gl_SubgroupInvocationID;
+    uint sg_id = gl_SubgroupID;
+    uint n_sg = gl_NumSubgroups;
+
+    uint off = vec_id * pc.n;
+    CBufF32 x = CBufF32(pc.x_addr + uint64_t(off) * 4ul);
+
+    float sum = 0.0;
+    for (uint i = tid; i < pc.n; i += 128u) sum += x.v[i];
+    sum = subgroupAdd(sum);
+    if (lane == 0u) s_red[sg_id] = sum;
+    barrier();
+    float mean = 0.0;
+    for (uint k = 0u; k < n_sg; ++k) mean += s_red[k];
+    mean /= float(pc.n);
+    barrier();
+
+    float vsum = 0.0;
+    for (uint i = tid; i < pc.n; i += 128u) {
+        float d = x.v[i] - mean;
+        vsum += d * d;
+    }
+    vsum = subgroupAdd(vsum);
+    if (lane == 0u) s_red[sg_id] = vsum;
+    barrier();
+    float var = 0.0;
+    for (uint k = 0u; k < n_sg; ++k) var += s_red[k];
+    float inv_std = inversesqrt(var / float(pc.n) + pc.eps);
+
+    CBufF32 w = CBufF32(pc.w_addr);
+    CBufF32 b = CBufF32(pc.b_addr);
+    BufF32  o = BufF32(pc.out_addr + uint64_t(off) * 4ul);
+    for (uint i = tid; i < pc.n; i += 128u) {
+        o.v[i] = (x.v[i] - mean) * inv_std * w.v[i] + b.v[i];
+    }
+}

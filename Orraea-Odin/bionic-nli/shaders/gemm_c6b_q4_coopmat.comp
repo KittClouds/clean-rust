@@ -1,0 +1,107 @@
+#version 450
+#include "common.glsl"
+#extension GL_KHR_cooperative_matrix : require
+#extension GL_KHR_memory_scope_semantics : require
+
+// VK_KHR_cooperative_matrix (coopmat1, 16x16x16 FP16 -> FP32) C6B_Q4 GEMM.
+// coopmat2 is explicitly NOT used.
+// Requires subgroup_size == 32 (4 subgroups per 128-thread workgroup -> BM=16, BN=64, BK=16).
+// Dispatch: (ceil(N / 64), ceil(M / 16), 1).
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t w_codes_addr;  // [N, K/2] uint8 packed nibbles (lo=even, hi=odd)
+    uint64_t w_scales_addr; // [N, K/256] float16
+    uint64_t codebk_addr;   // [16] float32 Lloyd-Max centroids
+    uint64_t x_addr;        // [M, K] float32 rotated activations
+    uint64_t out_addr;      // [M, N] float32
+    uint     m_rows;
+    uint     n_cols;
+    uint     k_dim;
+} pc;
+
+shared float16_t s_cb[16];
+shared float16_t s_a[256];      // [16, 16] RowMajor
+shared float16_t s_b[1024];     // [64, 16] == [16, 64] ColMajor stride=16
+shared float     s_c[4][256];   // per-subgroup FP32 output staging for arbitrary M/N bounds
+
+void main() {
+    uint tid   = gl_LocalInvocationID.x;
+    uint sg_id = gl_SubgroupID;
+    uint lane  = gl_SubgroupInvocationID;
+
+    if (tid < 16u) s_cb[tid] = float16_t(CBufF32(pc.codebk_addr).v[tid]);
+    barrier();
+
+    uint m0 = gl_WorkGroupID.y * 16u;
+    uint n0 = gl_WorkGroupID.x * 64u;
+    uint M  = pc.m_rows;
+    uint N  = pc.n_cols;
+    uint K  = pc.k_dim;
+    uint ng = K >> 8;
+    uint half_k = K >> 1;
+
+    CBufU8  wc = CBufU8(pc.w_codes_addr);
+    CBufF16 ws = CBufF16(pc.w_scales_addr);
+    CBufF32 xp = CBufF32(pc.x_addr);
+
+    coopmat<float, gl_ScopeSubgroup, 16, 16, gl_MatrixUseAccumulator> acc =
+        coopmat<float, gl_ScopeSubgroup, 16, 16, gl_MatrixUseAccumulator>(0.0);
+
+    // Each thread loads 8 weights into s_b (n_loc = tid/2, k_half = tid&1)
+    uint n_loc  = tid >> 1;
+    uint k_half = tid & 1u;
+    uint n_glob = n0 + n_loc;
+    bool n_valid = (n_glob < N);
+    uint64_t wc_row = uint64_t(n_glob) * uint64_t(half_k);
+    uint64_t ws_row = uint64_t(n_glob) * uint64_t(ng);
+
+    for (uint k0 = 0u; k0 < K; k0 += 16u) {
+        // Load A tile [16, 16] (2 elements per thread)
+        uint ai0 = tid;
+        uint mr0 = m0 + (ai0 >> 4);
+        uint kc0 = k0 + (ai0 & 15u);
+        s_a[ai0] = (mr0 < M) ? float16_t(xp.v[mr0 * K + kc0]) : float16_t(0.0);
+
+        uint ai1 = tid + 128u;
+        uint mr1 = m0 + (ai1 >> 4);
+        uint kc1 = k0 + (ai1 & 15u);
+        s_a[ai1] = (mr1 < M) ? float16_t(xp.v[mr1 * K + kc1]) : float16_t(0.0);
+
+        // Load & dequant B tile [64, 16] into ColMajor layout s_b[n_loc * 16 + k_loc]
+        uint sb_off = n_loc * 16u + k_half * 8u;
+        if (n_valid) {
+            uint g = k0 >> 8;
+            float sc = float(CBufF16(pc.w_scales_addr + (ws_row + uint64_t(g)) * 2ul).v[0]);
+            uint b_off = (k0 >> 1) + k_half * 4u;
+            for (uint kp = 0u; kp < 4u; ++kp) {
+                uint bv = uint(CBufU8(pc.w_codes_addr + wc_row + uint64_t(b_off + kp)).v[0]);
+                s_b[sb_off + kp * 2u]      = float16_t(float(s_cb[bv & 0x0Fu]) * sc);
+                s_b[sb_off + kp * 2u + 1u] = float16_t(float(s_cb[bv >> 4]) * sc);
+            }
+        } else {
+            for (uint j = 0u; j < 8u; ++j) s_b[sb_off + j] = float16_t(0.0);
+        }
+        barrier();
+
+        coopmat<float16_t, gl_ScopeSubgroup, 16, 16, gl_MatrixUseA> matA;
+        coopmat<float16_t, gl_ScopeSubgroup, 16, 16, gl_MatrixUseB> matB;
+        coopMatLoad(matA, s_a, 0u, 16u, gl_CooperativeMatrixLayoutRowMajor);
+        coopMatLoad(matB, s_b, sg_id * 256u, 16u, gl_CooperativeMatrixLayoutColumnMajor);
+        acc = coopMatMulAdd(matA, matB, acc);
+        barrier();
+    }
+
+    coopMatStore(acc, s_c[sg_id], 0u, 16u, gl_CooperativeMatrixLayoutRowMajor);
+    barrier();
+
+    uint n_base = n0 + sg_id * 16u;
+    BufF32 op = BufF32(pc.out_addr);
+    for (uint i = lane; i < 256u; i += 32u) {
+        uint mr = m0 + (i >> 4);
+        uint nc = n_base + (i & 15u);
+        if (mr < M && nc < N) {
+            op.v[mr * N + nc] = s_c[sg_id][i];
+        }
+    }
+}

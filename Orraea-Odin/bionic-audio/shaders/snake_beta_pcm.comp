@@ -1,0 +1,51 @@
+#version 450
+#include "common.glsl"
+
+// mode == 0: SnakeBeta activation on [T, C] with precomputed a=exp(alpha), inv_b=1/(exp(beta)+1e-9):
+//            y = x + sin(a * x)^2 * inv_b
+// mode == 1: Clamp [-1, 1] -> f32 out (optional) AND s16le packed (2 samples per uint32).
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+layout(push_constant) uniform PC {
+    uint64_t x_addr;
+    uint64_t a_addr;     // exp(alpha) [C]
+    uint64_t inv_b_addr; // 1/(exp(beta)+1e-9) [C]
+    uint64_t out_addr;   // f32 [N] (mode 0, or optional mode 1 if nonzero)
+    uint64_t pcm_addr;   // i16[N] packed as u32[N/2] (mode 1)
+    uint     n_elems;    // T * C (mode 0) or n_samples (mode 1)
+    uint     channels;   // C (mode 0)
+    uint     mode;       // 0 = snake_beta, 1 = clamp_pcm16
+} pc;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (pc.mode == 0u) {
+        if (i >= pc.n_elems) return;
+        float x = CBufF32(pc.x_addr).v[i];
+        uint c = i % pc.channels;
+        float a = CBufF32(pc.a_addr).v[c];
+        float ib = CBufF32(pc.inv_b_addr).v[c];
+        float s = sin(a * x);
+        BufF32(pc.out_addr).v[i] = x + s * s * ib;
+        return;
+    }
+
+    // Mode 1: process 2 samples per thread -> packed little-endian s16le u32
+    uint pair_idx = i;
+    uint s0 = pair_idx * 2u;
+    if (s0 >= pc.n_elems) return;
+    CBufF32 src = CBufF32(pc.x_addr);
+    float v0 = clamp(src.v[s0], -1.0, 1.0);
+    if (pc.out_addr != 0ul) BufF32(pc.out_addr).v[s0] = v0;
+    int q0 = int(clamp(roundEven(v0 * 32767.0), -32768.0, 32767.0));
+
+    int q1 = 0;
+    if (s0 + 1u < pc.n_elems) {
+        float v1 = clamp(src.v[s0 + 1u], -1.0, 1.0);
+        if (pc.out_addr != 0ul) BufF32(pc.out_addr).v[s0 + 1u] = v1;
+        q1 = int(clamp(roundEven(v1 * 32767.0), -32768.0, 32767.0));
+    }
+    if (pc.pcm_addr != 0ul) {
+        BufU32(pc.pcm_addr).v[pair_idx] = (uint(q0) & 0xFFFFu) | ((uint(q1) & 0xFFFFu) << 16);
+    }
+}
