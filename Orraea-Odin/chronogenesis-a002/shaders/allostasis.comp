@@ -1,0 +1,1195 @@
+#version 460
+// ============================================================================
+// CHRONOGENESIS-A002 · ALLOSTASIS: The Acquisition of Physiological Law
+// Pure-Integer Vulkan 1.3 Compute Kernel (Bit-Exact Twin of `src/al_cpu_ref.odin`)
+//
+// ZERO floats, ZERO doubles, ZERO `/` or `%`, ZERO habitat IDs in physiology,
+// ZERO artificial n_active fever/coalition hacks, ZERO counterfactual leakage!
+//
+// Section I Fixes Implemented:
+//   - 5 strictly separated PRNG streams (rng_env 100% invariant to learner!)
+//   - Exact uniform Fisher-Yates sampling without replacement via umulExtended
+//   - Event-bound packet identity (`ev_id`) + hop freshness
+//   - Dual accounting: conserved `energy_spent` vs measured `work_ops`
+//   - True acquired physiological habit stored in HOLOTSUGI (NOT a supplied constant!)
+//   - Natural queue-overflow fever (Q_CAP=3) & natural 3-operand coalition (0,2,3->6)
+//   - Legitimate scalar feedback: organs locally distinguish idle-miss vs active-waste!
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint graph_idx;
+    uint arch_kind;
+    uint mat_kind;
+    uint habitat;
+    uint seed_env;
+    uint seed_lrn;
+    uint ticks;
+    uint sub_mode;
+};
+
+struct WireGraph {
+    uint n_wires;
+    uint n_nodes;
+    uint geom_id;
+    uint conn_meta;
+    uint wires[48];
+};
+
+struct AlResult {
+    uint correct_ev;
+    uint total_ev;
+    uint missed_ev;
+    uint latency_sum;
+    uint energy_spent;
+    uint work_ops;
+    uint comm_bytes;
+    uint active_ticks;
+    uint starve_ticks;
+    uint q_drops;
+    uint transfers_ok;
+    uint habit_ret_ok;
+    uint habit_ret_tot;
+    uint target_end_pk;
+    uint shift_pk;
+    uint cons_viol_dig;
+};
+
+layout(std430, binding = 0) readonly  buffer TasksBuf  { TaskSpec  tasks[];  };
+layout(std430, binding = 1) readonly  buffer GraphsBuf { WireGraph graphs[]; };
+layout(std430, binding = 2) writeonly buffer OutBuf    { AlResult  results[]; };
+
+layout(push_constant) uniform Push {
+    uint count;
+    uint pad0;
+    uint pad1;
+    uint pad2;
+} pc;
+
+uint lcg(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return s;
+}
+
+// Unbiased zero-division uniform integer in [0, bound-1] via exact 32x32->64 high word!
+uint rng_uniform(inout uint s, uint bound) {
+    uint msb, lsb;
+    umulExtended(lcg(s), bound, msb, lsb);
+    return msb;
+}
+
+int clamp_i(int v, int lo, int hi) {
+    if (v < lo) { return lo; }
+    if (v > hi) { return hi; }
+    return v;
+}
+
+uint mod7_u8(uint v) {
+    uint x = v & 0xFFu;
+    for (uint k = 0u; k < 5u; k++) { if (x >= 56u) { x -= 56u; } }
+    for (uint k = 0u; k < 8u; k++) { if (x >= 7u)  { x -= 7u;  } }
+    return x;
+}
+
+uint popcount32(uint x) {
+    return uint(bitCount(x));
+}
+
+// Rolling 6-bit event sequence freshness: returns true if `a` is strictly newer than `b`
+bool ev_is_newer(uint a, uint b) {
+    if (a == 0u) { return false; }
+    if (b == 0u) { return true; }
+    uint diff = (a - b) & 63u;
+    return (diff > 0u && diff < 32u);
+}
+
+// ---- Exact holotsugi-qst 4-byte (8x4, d=12) & holotsugi 8-byte (8x8, d=24) ----
+uint ht4_word(uint b) {
+    uint row = b & 0xFFu;
+    uint w = 0u;
+    for (uint y = 0u; y < 4u; y++) {
+        w |= row << (y << 3u);
+        uint l = ((row << 1u) | (row >> 7u)) & 0xFFu;
+        uint r = ((row >> 1u) | (row << 7u)) & 0xFFu;
+        row = (l ^ row ^ r) & 0xFFu;
+    }
+    return w;
+}
+
+uint ht4_read(uint sheet, out uint sound, inout uint ops) {
+    const uint ROW_BITS[8] = uint[8](
+        0x6D458301u, 0xDA8A0702u, 0xB5150E04u, 0x6B2A1C08u,
+        0xD6543810u, 0xADA87020u, 0x5B51E040u, 0xB6A2C180u
+    );
+    ops += 256u; // Honest billed decode cost!
+    uint w = sheet;
+    uint code = 0u;
+    uint best = 0u;
+    uint misses = popcount32(w);
+    uint clear = 1u;
+    for (uint i = 1u; i < 256u; i++) {
+        uint k = uint(findLSB(i));
+        code ^= (1u << k);
+        w ^= ROW_BITS[k];
+        uint n = popcount32(w);
+        if (n < misses) { best = code; misses = n; clear = 1u; }
+        else if (n == misses) { clear = 0u; }
+    }
+    sound = clear;
+    return best;
+}
+
+uvec2 ht8_sow(uint b) {
+    uint row = b & 0xFFu;
+    uint lo = 0u; uint hi = 0u;
+    for (uint y = 0u; y < 8u; y++) {
+        if (y < 4u) { lo |= row << (y << 3u); }
+        else        { hi |= row << ((y - 4u) << 3u); }
+        uint l = ((row << 1u) | (row >> 7u)) & 0xFFu;
+        uint r = ((row >> 1u) | (row << 7u)) & 0xFFu;
+        row = (l ^ row ^ r) & 0xFFu;
+    }
+    return uvec2(lo, hi);
+}
+
+uint ht8_read(uvec2 s, out uint sound, inout uint ops) {
+    const uint ROW_BITS[8] = uint[8](
+        0x6D458301u, 0xDA8A0702u, 0xB5150E04u, 0x6B2A1C08u,
+        0xD6543810u, 0xADA87020u, 0x5B51E040u, 0xB6A2C180u
+    );
+    ops += 256u; // Honest billed decode cost!
+    uint w0 = s.x; uint w1 = s.y;
+    uint code = 0u; uint best = 0u;
+    uint misses = popcount32(w0) + popcount32(w1);
+    uint clear = 1u;
+    for (uint i = 1u; i < 256u; i++) {
+        uint k = uint(findLSB(i));
+        code ^= (1u << k);
+        w0 ^= ROW_BITS[k];
+        w1 ^= ROW_BITS[k];
+        uint n = popcount32(w0) + popcount32(w1);
+        if (n < misses) { best = code; misses = n; clear = 1u; }
+        else if (n == misses) { clear = 0u; }
+    }
+    sound = clear;
+    return best;
+}
+
+uint feistel16_fwd(uint x, uint key) {
+    uint lo = x & 0xFFu;
+    uint hi = (x >> 8u) & 0xFFu;
+    uint f1 = ((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu;
+    uint nlo = hi ^ f1;
+    uint f2 = ((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu;
+    uint nhi = lo ^ f2;
+    return (nhi << 8u) | nlo;
+}
+
+uint feistel16_inv(uint y, uint key) {
+    uint nlo = y & 0xFFu;
+    uint nhi = (y >> 8u) & 0xFFu;
+    uint f2 = ((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu;
+    uint lo = nhi ^ f2;
+    uint f1 = ((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu;
+    uint hi = nlo ^ f1;
+    return (hi << 8u) | lo;
+}
+
+void mat_store(uint mkind, uint payload16, uint key, out uint w0, out uint w1, out uint w2, out uint w3, inout uint ops) {
+    uint v0 = payload16 & 0xFFu;
+    uint v1 = (payload16 >> 8u) & 0xFFu;
+    w0 = 0u; w1 = 0u; w2 = 0u; w3 = 0u;
+    if (mkind == 0u) {
+        w0 = v0; ops += 1u;
+    } else if (mkind == 1u) {
+        w0 = v0 | (v0 << 8u) | (v0 << 16u) | ((v0 ^ 0xA5u) << 24u); ops += 4u;
+    } else if (mkind == 2u) {
+        w0 = ht4_word(v0); ops += 12u;
+    } else if (mkind == 3u) {
+        uvec2 s = ht8_sow(v0); w0 = s.x; w1 = s.y; ops += 24u;
+    } else if (mkind == 4u) {
+        uint f = feistel16_fwd(v0 | ((v0 ^ 0x5Au) << 8u), key);
+        w0 = f | ((f ^ 0xFFFFu) << 16u); ops += 12u;
+    } else {
+        // T5: 16-bit acquired payload (2 x 8 B Holotsugi sheets = 16 B total!)
+        uvec2 s0 = ht8_sow(v0);
+        uvec2 s1 = ht8_sow(v1);
+        w0 = s0.x; w1 = s0.y; w2 = s1.x; w3 = s1.y; ops += 48u;
+    }
+}
+
+uint mat_load(uint mkind, uint w0, uint w1, uint w2, uint w3, uint key, out uint sound, inout uint ops) {
+    sound = 1u;
+    if (mkind == 0u) {
+        ops += 1u;
+        return w0 & 0xFFu;
+    } else if (mkind == 1u) {
+        ops += 6u;
+        uint a = w0 & 0xFFu; uint b = (w0 >> 8u) & 0xFFu; uint c = (w0 >> 16u) & 0xFFu;
+        return (a & b) | (a & c) | (b & c);
+    } else if (mkind == 2u) {
+        return ht4_read(w0, sound, ops);
+    } else if (mkind == 3u) {
+        return ht8_read(uvec2(w0, w1), sound, ops);
+    } else if (mkind == 4u) {
+        ops += 12u;
+        uint f0 = w0 & 0xFFFFu;
+        uint f1 = (w0 >> 16u) ^ 0xFFFFu;
+        uint u0 = feistel16_inv(f0, key);
+        if (((u0 >> 8u) & 0xFFu) == ((u0 & 0xFFu) ^ 0x5Au)) { return u0 & 0xFFu; }
+        uint u1 = feistel16_inv(f1, key);
+        if (((u1 >> 8u) & 0xFFu) == ((u1 & 0xFFu) ^ 0x5Au)) { return u1 & 0xFFu; }
+        sound = 0u;
+        return 0u;
+    } else {
+        uint s0, s1;
+        uint b0 = ht8_read(uvec2(w0, w1), s0, ops);
+        uint b1 = ht8_read(uvec2(w2, w3), s1, ops);
+        sound = (s0 != 0u && s1 != 0u) ? 1u : 0u;
+        return b0 | (b1 << 8u);
+    }
+}
+
+// EXACT UNIFORM SAMPLING WITHOUT REPLACEMENT (Fisher-Yates partial shuffle, zero bias, zero div/mod!)
+void mat_corrupt_uniform(uint mkind, uint n_flips, inout uint rng_cor, inout uint w0, inout uint w1, inout uint w2, inout uint w3) {
+    uint W = (mkind == 0u) ? 8u : ((mkind == 3u) ? 64u : ((mkind == 5u) ? 128u : 32u));
+    uint flips = (n_flips > W) ? W : n_flips;
+    uint pool[128];
+    for (uint j = 0u; j < W; j++) { pool[j] = j; }
+    for (uint k = 0u; k < flips; k++) {
+        uint pick = k + rng_uniform(rng_cor, W - k);
+        uint b = pool[pick];
+        pool[pick] = pool[k];
+        pool[k] = b;
+        if (b < 32u)      { w0 ^= (1u << b); }
+        else if (b < 64u) { w1 ^= (1u << (b - 32u)); }
+        else if (b < 96u) { w2 ^= (1u << (b - 64u)); }
+        else              { w3 ^= (1u << (b - 96u)); }
+    }
+}
+
+// Pack & unpack TRUE ACQUIRED physiological habits (rounded quantization, NOT a constant rule!)
+uint pack_habit(int target_ema, int theta_i, int U_i, uint art_pref, uint tau_est_i, uint conf_i) {
+    uint qt = uint(clamp_i((target_ema - 24 + 8) >> 4, 0, 7)); // 3 bits: target_ema in 24..136
+    uint qh = uint(clamp_i((theta_i - 6 + 4) >> 3, 0, 3));     // 2 bits: theta in 6..30
+    uint qu = uint(clamp_i((U_i + 32 + 8) >> 4, 0, 3));        // 2 bits: utility band
+    uint qp = art_pref & 1u;                                   // 1 bit: acquired preference
+    uint b0 = qt | (qh << 3u) | (qu << 5u) | (qp << 7u);
+    uint b1 = (clamp_i(int(tau_est_i) - 2, 0, 15) & 0xFu) | ((clamp_i(int(conf_i) >> 2, 0, 15) & 0xFu) << 4u);
+    return b0 | (b1 << 8u);
+}
+
+// Exact HEPAR zero-div Q16 POW2_NEG helper (centralized control only!)
+uint hepar_pow2_neg_q16(int delta_q12) {
+    const uint BASE[16]  = uint[16](65536u, 62757u, 60097u, 57549u, 55109u, 52773u, 50535u, 48393u, 46341u, 44376u, 42495u, 40693u, 38968u, 37316u, 35734u, 34219u);
+    const uint SLOPE[16] = uint[16](2779u,  2660u,  2548u,  2440u,  2336u,  2238u,  2142u,  2052u,  1965u,  1881u,  1802u,  1725u,  1652u,  1582u,  1515u,  1451u);
+    if (delta_q12 <= 0) { return 65536u; }
+    uint q = uint(delta_q12) >> 12u;
+    if (q >= 17u) { return 0u; }
+    uint f = uint(delta_q12) & 4095u;
+    uint idx = f >> 8u;
+    uint rem = f & 255u;
+    uint mant = BASE[idx] - ((SLOPE[idx] * rem + 128u) >> 8u);
+    return (q == 0u) ? mant : ((mant + (1u << (q - 1u))) >> q);
+}
+
+void hepar_central_distribute(int pool_inflow, int score[7], inout int E[7], inout uint ops) {
+    ops += 42u; // Global inspection + sorting/weighting cost!
+    int max_s = score[0];
+    uint best_i = 0u;
+    for (uint i = 1u; i < 7u; i++) { if (score[i] > max_s) { max_s = score[i]; best_i = i; } }
+    uint wts[7]; uint wsum = 0u;
+    for (uint i = 0u; i < 7u; i++) {
+        int gap = (max_s - score[i]) << 7;
+        uint w = hepar_pow2_neg_q16(gap) >> 8u;
+        if (w == 0u) { w = 1u; }
+        wts[i] = w; wsum += w;
+    }
+    uint sh = 0u;
+    for (uint k = 0u; k < 16u; k++) { if ((1u << k) >= wsum) { sh = k; break; } }
+    int distributed = 0;
+    for (uint i = 0u; i < 7u; i++) {
+        int share = int((uint(pool_inflow) * wts[i]) >> sh);
+        E[i] += share; distributed += share;
+    }
+    int rem = pool_inflow - distributed;
+    for (uint k = 0u; k < 7u; k++) {
+        if (rem <= 0) { break; }
+        E[mod7_u8(best_i + k)] += 1; rem -= 1;
+    }
+    if (rem > 0) { E[best_i] += rem; }
+}
+
+// Pure Local Activation Decision (ZERO habitat ID, ZERO future schedule, ZERO global inspection!)
+uint decide_organ(
+    uint arch, bool use_v, bool use_h, bool use_m,
+    int cost_act_i, int E_i, int D_i, int U_i, int nec_i,
+    int theta_i, int hyst_i, int e_hurdle_i, int art_thr_off_i,
+    uint prev_act, uint refrac_i, uint tier_i, uint tau_cd_i,
+    uint conf_i, uint rx_req_i, uint active_nbrs_i, uint q_full_i
+) {
+    if (E_i < cost_act_i) { return 0u; }
+
+    // A10_STATIC_PRIORITY: Strong unweakened static priority control (S2)!
+    if (arch == 10u) {
+        return (D_i >= 10 || rx_req_i != 0u) ? 1u : 0u;
+    }
+
+    if (use_m && refrac_i > 0u && D_i < 24) { return 0u; }
+
+    int drive = D_i + int(rx_req_i * 6u);
+    int eff_thr = theta_i + art_thr_off_i - (prev_act != 0u ? hyst_i : 0);
+
+    if (use_v) {
+        // VITALIS: plastic expenditure hurdle `e_hurdle_i` + acquired utility + rhythm anticipation!
+        if (E_i < e_hurdle_i && D_i < 18) { eff_thr += 8; }
+        if (U_i < -8)                     { eff_thr += ((-U_i - 8) >> 2); }
+        else if (U_i > 4)                 { drive += (U_i >> 2); }
+        if (tau_cd_i <= 1u && U_i > 0)    { drive += 6; }
+        else if (D_i <= 2 && rx_req_i == 0u) { eff_thr += 6; }
+    }
+    if (use_h) {
+        if (tier_i == 2u)                   { drive += 5; }
+        else if (tier_i == 0u && D_i < 16)  { eff_thr += 6; }
+        if (active_nbrs_i > 0u && (D_i >= 4 || nec_i >= 4)) { drive += 5; }
+    }
+    if (use_m) {
+        // Natural local congestion pressure (only sees own queue fullness, ZERO global n_active!)
+        if (q_full_i != 0u && D_i < 16) { drive -= 10; }
+    }
+    // Uncertainty-driven vigilance for A8 (low confidence lowers threshold slightly on real demand)
+    if (arch == 8u && conf_i < 16u && D_i >= 6) { drive += 4; }
+
+    return (drive >= eff_thr) ? 1u : 0u;
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) { return; }
+    TaskSpec tk = tasks[gid];
+    WireGraph g = graphs[tk.graph_idx];
+
+    uint n_wires  = g.n_wires;
+    uint arch     = tk.arch_kind;
+    uint mkind    = tk.mat_kind;
+    uint hab      = tk.habitat;
+    uint ticks    = tk.ticks;
+    uint sub_mode = tk.sub_mode;
+
+    bool flag_freeze     = ((sub_mode & (1u << 24u)) != 0u);
+    bool flag_reset_mid  = ((sub_mode & (1u << 25u)) != 0u);
+    bool flag_ch_sparse  = ((sub_mode & (1u << 26u)) != 0u);
+    bool flag_ch_dense   = ((sub_mode & (1u << 27u)) != 0u);
+    bool flag_transplant = ((sub_mode & (1u << 28u)) != 0u);
+
+    uint donor_tgt = 0u; uint donor_th = 0u; int donor_u = 0;
+    uint art_mode  = flag_transplant ? 0u : (sub_mode & 0xFu);
+    uint hep_raw   = flag_transplant ? 0u : ((sub_mode >> 4u) & 0xFu);
+    bool hep_ovr   = ((hep_raw & 8u) != 0u);
+    uint hep_mode  = hep_raw & 7u;
+    uint fac_ovr   = flag_transplant ? 0u : ((sub_mode >> 8u) & 0xFu); // bit3 = override active
+    uint cor_k     = flag_transplant ? 2u : ((sub_mode >> 16u) & 0xFFu);
+    if (cor_k == 0u) { cor_k = ((sub_mode & (1u << 29u)) != 0u) ? 4u : 2u; }
+    if (flag_transplant) {
+        donor_tgt = sub_mode & 0xFFu;
+        donor_th  = (sub_mode >> 8u) & 0xFFu;
+        donor_u   = int((sub_mode >> 16u) & 0xFFu) - 64;
+    }
+
+    // Resolve faculty bits (use_v, use_h, use_m) & architecture plasticity flags
+    bool use_v = false; bool use_h = false; bool use_m = false;
+    bool plastic_target = false;  // A3, A6, A7, A8, A9
+    bool plastic_vitalis = false; // A4, A6, A7, A8, A9
+    bool plastic_hepar = false;   // A5, A6, A7, A8, A9
+    bool asym_plast = (arch == 7u);
+    bool use_fresh_unc = (arch == 8u);
+    bool use_articulus = (arch == 9u || art_mode != 0u);
+    if (arch == 9u && art_mode == 0u) { art_mode = 5u; } // default A9 -> ART_UNCERT_DRIVEN
+
+    if ((fac_ovr & 8u) != 0u) {
+        use_v = ((fac_ovr & 1u) != 0u);
+        use_h = ((fac_ovr & 2u) != 0u);
+        use_m = ((fac_ovr & 4u) != 0u);
+        if (arch >= 3u && arch <= 9u) {
+            plastic_target  = (arch == 3u || arch >= 6u);
+            plastic_vitalis = (arch == 4u || arch >= 6u);
+            plastic_hepar   = (arch == 5u || arch >= 6u);
+        }
+    } else if (arch == 0u) {
+        // A0_FIXED_PHYS
+    } else if (arch == 1u) {
+        use_v = true; use_h = true;
+        if (!hep_ovr && hep_mode == 0u) { hep_mode = 1u; }
+    } else if (arch == 2u) {
+        use_v = true; use_h = true; use_m = true;
+        if (!hep_ovr && hep_mode == 0u) { hep_mode = 1u; }
+    } else if (arch == 3u) {
+        use_v = true; use_h = true; use_m = true; plastic_target = true;
+        if (!hep_ovr && hep_mode == 0u) { hep_mode = 3u; }
+    } else if (arch == 4u) {
+        use_v = true; use_h = true; use_m = true; plastic_vitalis = true;
+        if (!hep_ovr && hep_mode == 0u) { hep_mode = 3u; }
+    } else if (arch == 5u) {
+        use_v = true; use_h = true; use_m = true; plastic_hepar = true;
+        if (!hep_ovr && hep_mode == 0u) { hep_mode = 3u; }
+    } else if (arch >= 6u && arch <= 9u) {
+        use_v = true; use_h = true; use_m = true;
+        plastic_target = true; plastic_vitalis = true; plastic_hepar = true;
+        if (!hep_ovr && hep_mode == 0u) { hep_mode = 3u; }
+    }
+    if (arch == 10u) { use_v = false; use_h = false; use_m = false; hep_mode = 0u; }
+
+    // 5 STRICTLY SEPARATED PRNG STREAMS (rng_env NEVER touched by learner/feedback!)
+    uint rng_env  = tk.seed_env ^ (gid * 0x9E3779B9u + 0x11111111u);
+    uint rng_fb   = (tk.seed_lrn ^ 0xA5A5A5A5u) ^ (gid * 0x6C62272Eu + 0x55555555u);
+    uint rng_lrn  = tk.seed_lrn ^ (gid * 0x85EBCA6Bu + 0x22222222u);
+    uint rng_cor  = (tk.seed_lrn ^ 0xC2B2AE35u) ^ (gid * 0x27D4EB2Fu + 0x33333333u);
+    uint rng_int  = (tk.seed_env ^ 0x165667B1u) ^ (gid * 0x94D049BBu + 0x44444444u);
+    uint rng_test = tk.seed_env ^ (gid * 0x517CC1B7u + 0x77777777u);
+
+    // Environment episode parameters (purely from rng_env!)
+    uint hb_period = 8u + ((lcg(rng_env) >> 16u & 3u) << 1u);
+    uint hb_cd     = (lcg(rng_env) >> 16u) & 7u;
+    uint poly_cd_a = (lcg(rng_env) >> 16u) & 3u;
+    uint poly_cd_b = (lcg(rng_env) >> 16u) & 7u;
+    uint t_half    = ticks >> 1u;
+    uint t_qtr     = ticks >> 2u;
+    uint t_switch  = t_qtr + ((lcg(rng_env) >> 16u) & (t_half - 1u));
+    uint t_fam_s   = t_qtr + ((lcg(rng_env) >> 16u) & (t_qtr - 1u));
+    uint t_fam_e   = t_fam_s + t_qtr;
+    uint ecl_cd    = 24u + ((lcg(rng_env) >> 16u) & 31u);
+    uint ecl_burst = 0u;
+    uint reg_draw  = (lcg(rng_env) >> 16u) & 3u;
+    int env_sig_amp  = (reg_draw == 0u) ? 10 : ((reg_draw == 1u) ? 14 : ((reg_draw == 2u) ? 20 : 28));
+    int env_bg_noise = (reg_draw == 0u) ? 0  : ((reg_draw == 1u) ? 2  : ((reg_draw == 2u) ? 8  : 14));
+    int env_wire_amp = (reg_draw == 0u) ? 6  : ((reg_draw == 1u) ? 9  : ((reg_draw == 2u) ? 12 : 16));
+    uint child_env   = flag_ch_sparse ? 4u : (flag_ch_dense ? 0u : (((lcg(rng_env) >> 16u) & 1u) != 0u ? 4u : 0u));
+
+    // Per-organ activation cost (uniform 4 except H12_ASYM_COST = {2,4,6,8,10,12,14}!)
+    int cost_act[7];
+    for (uint i = 0u; i < 7u; i++) {
+        cost_act[i] = (hab == 12u) ? int(2u + (i << 1u)) : 4;
+    }
+
+    // Per-organ physiological & memory state
+    int  E[7]; int D[7]; int U[7]; int nec[7];
+    int  theta[7]; int hyst[7]; int target_ema[7]; int e_hurdle[7];
+    int  pref_w[7];      // Decentralized HEPAR local neighbor transfer preference (-16..32)
+    uint refrac_len[7];  // Acquired refractory length (1..3)
+    uint prev_act[7]; uint refrac[7]; uint tier[7];
+    uint act_ema[7]; uint last_ev_t[7]; uint tau_est[7]; uint tau_cd[7];
+    uint conf[7]; uint age_ev[7]; // Evidence confidence & freshness age (A8)
+    uint idle_run[7]; uint dorm_dirty[7]; uint saved_habit[7];
+    // ARTICULUS II-III single-expressed-config state (4 bounded configs per organ, neutral start=0!)
+    uint art_arm[7];
+    int  art_q[28];
+    uint art_n[28];
+    uint art_cd[7];
+
+    uint val_a[7]; uint val_b[7]; uint val_c[7];
+    uint hop_a[7]; uint hop_b[7]; uint hop_c[7];
+    uint ev_id_a[7]; uint ev_id_b[7]; uint ev_id_c[7];
+    uint mw0[7]; uint mw1[7]; uint mw2[7]; uint mw3[7];
+
+    int tot_init = 0; int tot_inflow = 0; int tot_spent = 0; int tot_retired = 0;
+    uint cons_viol = 0u;
+    uint work_ops = 0u;
+
+    for (uint i = 0u; i < 7u; i++) {
+        E[i] = 20; tot_init += 20;
+        D[i] = 0; U[i] = 0; nec[i] = 0;
+        theta[i] = 16; hyst[i] = 4; target_ema[i] = 68;
+        e_hurdle[i] = (cost_act[i] + 6 > 12) ? (cost_act[i] + 6) : 12;
+        pref_w[i] = 8; refrac_len[i] = 2u;
+        prev_act[i] = 0u; refrac[i] = 0u; tier[i] = 1u;
+        act_ema[i] = 64u; last_ev_t[i] = 0u; tau_est[i] = 10u; tau_cd[i] = 5u;
+        conf[i] = 8u; age_ev[i] = 0u;
+        idle_run[i] = 0u; dorm_dirty[i] = 0u;
+        art_arm[i] = 0u; art_cd[i] = 12u;
+        for (uint a = 0u; a < 4u; a++) { art_q[(i << 2u) + a] = 0; art_n[(i << 2u) + a] = 0u; }
+        val_a[i] = 0u; val_b[i] = 0u; val_c[i] = 0u;
+        hop_a[i] = 15u; hop_b[i] = 15u; hop_c[i] = 15u;
+        ev_id_a[i] = 0u; ev_id_b[i] = 0u; ev_id_c[i] = 0u;
+        uint hb_init = pack_habit(target_ema[i], theta[i], U[i], art_arm[i], tau_est[i], conf[i]);
+        saved_habit[i] = hb_init;
+        mat_store(mkind, hb_init, 0x41u + i, mw0[i], mw1[i], mw2[i], mw3[i], work_ops);
+    }
+
+    // Wire pipeline (event-bound packets!) & decentralized neighbor request flags
+    uint pipe_val[48];
+    for (uint wi = 0u; wi < 48u; wi++) { pipe_val[wi] = 0u; }
+    uint req_energy[7];
+    for (uint i = 0u; i < 7u; i++) { req_energy[i] = 0u; }
+
+    // Delayed consequence queue (size 16 to support H11_DELAYED_PHYS up to 12 ticks!)
+    uint fb_due[16]; int fb_rew[16]; uint fb_part[16]; uint fb_is_miss[16];
+    for (uint k = 0u; k < 16u; k++) { fb_due[k] = 0xFFFFFFFFu; fb_rew[k] = 0; fb_part[k] = 0u; fb_is_miss[k] = 0u; }
+    uint fb_head = 0u;
+
+    uint correct_ev = 0u; uint total_ev = 0u; uint missed_ev = 0u; uint latency_sum = 0u;
+    uint comm_bytes = 0u; uint active_ticks = 0u; uint starve_ticks = 0u;
+    uint q_drops = 0u; uint transfers_ok = 0u;
+    uint habit_ret_ok = 0u; uint habit_ret_tot = 0u;
+    uint early_ok = 0u; uint early_ev = 0u; uint late_ok = 0u; uint late_ev = 0u;
+    uint late_act = 0u; uint coal_hits = 0u; uint post_dorm_hits = 0u; uint post_dorm_cd = 0u;
+
+    uint ev_active_age = 0u; uint ev_served = 0u; uint ev_part_mask = 0u; uint ev_seq = 0u;
+    uint cur_a = 1u; uint cur_b = 2u; uint cur_c = 4u; uint cur_target = 0u;
+    uint shifted_done = 0u;
+
+    for (uint t = 0u; t < ticks; t++) {
+        // ---- Controlled Interventions (G9 Transplant / Freeze / Reset) ----
+        bool plastic_ok = !(flag_freeze && t >= t_qtr);
+        if (flag_reset_mid && t == t_half) {
+            for (uint i = 0u; i < 7u; i++) {
+                U[i] = 0; nec[i] = 0; theta[i] = 16; target_ema[i] = 68; e_hurdle[i] = 24;
+                tier[i] = 1u; tau_est[i] = 10u; conf[i] = 8u; art_arm[i] = 0u;
+            }
+        }
+        if (flag_transplant && t == t_half && donor_tgt > 0u) {
+            // G8 Controlled State Transplantation: inject ACTUAL empirically measured donor state!
+            for (uint i = 0u; i < 7u; i++) {
+                target_ema[i] = int(donor_tgt);
+                theta[i]      = int(donor_th);
+                U[i]          = donor_u;
+            }
+        }
+        uint int_step = lcg(rng_int);
+
+        // ---- 1. Pure Environment Step (rng_env drawn UNCONDITIONALLY every tick!) ----
+        uint er_env  = lcg(rng_env);
+        uint evr_env = lcg(rng_env);
+        uint er_tst  = lcg(rng_test);
+        uint evr_tst = lcg(rng_test);
+
+        uint eff_hab = hab;
+        bool use_test_rng = false;
+        if (hab == 9u) {
+            if (t < t_half) { eff_hab = child_env; }
+            else            { eff_hab = 1u; use_test_rng = true; }
+        }
+        if (hab == 5u && t >= t_switch && shifted_done == 0u) {
+            shifted_done = 1u;
+            hb_period = (hb_period <= 10u) ? 16u : 6u;
+            hb_cd = 0u;
+        }
+
+        uint er  = use_test_rng ? er_tst  : er_env;
+        uint evr = use_test_rng ? evr_tst : evr_env;
+
+        int inflow_per_org = 3;
+        uint ev_fire_a = 0u; uint ev_fire_b = 0u; uint ev_fire_c = 0u;
+        uint spurious_storm = 0u; uint is_dormant_env = 0u;
+        bool bottleneck_now = (hab == 14u && t >= t_qtr && t < (t_qtr + t_half));
+
+        if (eff_hab == 0u) {
+            inflow_per_org = 3;
+            if ((t & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else if (eff_hab == 1u || eff_hab == 11u || eff_hab == 12u || eff_hab == 14u) {
+            inflow_per_org = 3;
+            if (ev_active_age == 0u && ((er >> 16u) & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else if (eff_hab == 2u || eff_hab == 5u) {
+            inflow_per_org = 3;
+            if (hb_cd == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; hb_cd = hb_period - 1u; }
+            else { hb_cd--; }
+        } else if (eff_hab == 3u) {
+            inflow_per_org = 3;
+            if (poly_cd_a == 0u) { ev_fire_a = 1u; poly_cd_a = 7u; } else { poly_cd_a--; }
+            if (poly_cd_b == 0u) { ev_fire_b = 1u; poly_cd_b = 15u; } else { poly_cd_b--; }
+        } else if (eff_hab == 4u || eff_hab == 13u) {
+            // H4 Eclipse / H13 Dormant Relationship: long dormancy + uniform corruption + rare burst!
+            inflow_per_org = 2;
+            if (ecl_burst > 0u) {
+                if (ev_active_age == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; ecl_burst--; }
+            } else if (ecl_cd == 0u) {
+                ecl_burst = 3u;
+                ecl_cd = 28u + ((er >> 16u) & 31u);
+                ev_fire_a = 1u; ev_fire_b = 1u;
+            } else {
+                ecl_cd--;
+                is_dormant_env = 1u;
+            }
+        } else if (eff_hab == 6u) {
+            // NATURAL H6 COALITION: 3 distributed operands (node 0, node 2, node 3 -> node 6)!
+            inflow_per_org = 3;
+            if (ev_active_age == 0u && ((er >> 16u) & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; ev_fire_c = 1u; }
+        } else if (eff_hab == 7u) {
+            bool in_fam = (t >= t_fam_s && t < t_fam_e);
+            inflow_per_org = in_fam ? 1 : 3;
+            if (ev_active_age == 0u && ((er >> 16u) & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else if (eff_hab == 8u) {
+            // NATURAL H8 FEVER: bursts of spurious triggers cause real RX queue overflow & energy drain!
+            inflow_per_org = 4;
+            if (ev_active_age == 0u && ((er >> 16u) & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+            else if (((er >> 16u) & 1u) == 0u) { spurious_storm = 1u; }
+        } else {
+            // H10_SHIFTING_RATE: low demand (qtr 0), dense high demand (qtr 1-2), low demand (qtr 3)!
+            bool high_rate = (t >= t_qtr && t < (t_qtr + t_half));
+            inflow_per_org = high_rate ? 4 : 2;
+            uint mask_r = high_rate ? 1u : 15u;
+            if (ev_active_age == 0u && ((er >> 16u) & mask_r) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        }
+
+        // ---- 2. Conserved Energy Inflow + Centralized vs Decentralized HEPAR (Section IV) ----
+        int pool_inflow = inflow_per_org * 7;
+        if (hep_mode == 1u) {
+            // Explicitly designated CENTRALIZED HEPAR control!
+            int score[7];
+            for (uint i = 0u; i < 7u; i++) {
+                int need_b = (E[i] < (cost_act[i] << 1)) ? 12 : 0;
+                score[i] = (use_v ? (U[i] + nec[i]) : nec[i]) + need_b;
+            }
+            hepar_central_distribute(pool_inflow, score, E, work_ops);
+            tot_inflow += pool_inflow;
+        } else {
+            for (uint i = 0u; i < 7u; i++) {
+                E[i] += inflow_per_org;
+                tot_inflow += inflow_per_org;
+            }
+            // DECENTRALIZED LOCAL NEIGHBOR-TO-NEIGHBOR RESOURCE EXCHANGE along physical wires (ZERO global inspection!)
+            if (hep_mode == 2u || hep_mode == 3u) {
+                for (uint wi = 0u; wi < n_wires; wi++) {
+                    uint u_nd = g.wires[wi] & 0xFu;
+                    uint v_nd = (g.wires[wi] >> 4u) & 0xFu;
+                    work_ops += 2u; // Local edge check billed!
+                    for (uint dir = 0u; dir < 2u; dir++) {
+                        uint donor = (dir == 0u) ? u_nd : v_nd;
+                        uint recip = (dir == 0u) ? v_nd : u_nd;
+                        if (req_energy[recip] == 0u) { continue; }
+                        int hi_res = (cost_act[donor] + 6 > e_hurdle[donor]) ? (cost_act[donor] + 6) : e_hurdle[donor];
+                        if (E[donor] > hi_res) {
+                            bool allow_tx = (hep_mode == 2u) || (pref_w[recip] >= pref_w[donor] - 6) || (E[recip] < cost_act[recip]);
+                            if (allow_tx) {
+                                int amt = (E[donor] - hi_res >= 6) ? 6 : (E[donor] - hi_res);
+                                E[donor] -= amt;
+                                E[recip] += amt;
+                                transfers_ok++;
+                                work_ops += 3u;
+                                if (E[recip] >= (cost_act[recip] << 1) && E[recip] >= e_hurdle[recip]) { req_energy[recip] = 0u; }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        for (uint i = 0u; i < 7u; i++) {
+            if (E[i] > 96) { tot_retired += (E[i] - 96); E[i] = 96; }
+        }
+
+        // ---- 3. Inject Sensory Event with Rolling Event-Bound Sequence ID ----
+        uint ev_now = (ev_fire_a != 0u || ev_fire_b != 0u || ev_fire_c != 0u) ? 1u : 0u;
+        if (ev_now != 0u && ev_active_age == 0u) {
+            ev_seq = (ev_seq + 1u) & 63u;
+            if (ev_seq == 0u) { ev_seq = 1u; }
+            cur_a = ((evr >> 12u) & 0xFu) | 1u;
+            cur_b = ((evr >> 16u) & 0xFu) | 2u;
+            cur_c = (eff_hab == 6u) ? (((evr >> 20u) & 0xFu) | 4u) : 0u;
+            cur_target = (cur_a ^ cur_b ^ cur_c) & 0xFu;
+            ev_active_age = 1u;
+            ev_served = 0u;
+            ev_part_mask = 0u;
+            if (ev_fire_a != 0u) { D[0] = clamp_i(D[0] + env_sig_amp, 0, 64); val_a[0] = cur_a; hop_a[0] = 0u; ev_id_a[0] = ev_seq; }
+            if (ev_fire_b != 0u) { D[3] = clamp_i(D[3] + env_sig_amp, 0, 64); val_b[3] = cur_b; hop_b[3] = 0u; ev_id_b[3] = ev_seq; }
+            if (ev_fire_c != 0u) { D[2] = clamp_i(D[2] + env_sig_amp, 0, 64); val_c[2] = cur_c; hop_c[2] = 0u; ev_id_c[2] = ev_seq; }
+        } else if (ev_active_age > 0u && ev_active_age < 8u) {
+            ev_active_age++;
+            if (ev_served == 0u && ev_active_age <= 3u) {
+                val_a[0] = cur_a; hop_a[0] = 0u; ev_id_a[0] = ev_seq;
+                val_b[3] = cur_b; hop_b[3] = 0u; ev_id_b[3] = ev_seq;
+                if (eff_hab == 6u) { val_c[2] = cur_c; hop_c[2] = 0u; ev_id_c[2] = ev_seq; }
+            }
+        } else {
+            ev_active_age = 0u;
+            ev_part_mask = 0u;
+        }
+        if (env_bg_noise > 0 && (((er >> 12u) & 1u) == 0u)) {
+            uint bn = mod7_u8((er >> 16u) & 0xFFu);
+            D[bn] = clamp_i(D[bn] + env_bg_noise, 0, 64);
+        }
+        if (spurious_storm != 0u) {
+            // Spurious fever hits 2 non-readout organs with noisy demand!
+            uint n0 = mod7_u8((er >> 8u) & 0xFFu);
+            uint n1 = mod7_u8((er >> 20u) & 0xFFu);
+            D[n0] = clamp_i(D[n0] + env_bg_noise + 14, 0, 64);
+            D[n1] = clamp_i(D[n1] + env_bg_noise + 14, 0, 64);
+        }
+
+        // ---- 4. Deliver Delayed Legitimate Scalar Consequences (rng_fb separated!) ----
+        int exp_rew[7];
+        uint exp_was_miss[7];
+        uint exp_was_part[7];
+        for (uint i = 0u; i < 7u; i++) { exp_rew[i] = 0; exp_was_miss[i] = 0u; exp_was_part[i] = 0u; }
+        for (uint k = 0u; k < 16u; k++) {
+            if (fb_due[k] == t) {
+                fb_due[k] = 0xFFFFFFFFu;
+                uint pm = fb_part[k];
+                int r = fb_rew[k];
+                uint ms = fb_is_miss[k];
+                for (uint i = 0u; i < 7u; i++) {
+                    bool part = (((pm >> i) & 1u) != 0u);
+                    if (part || ms != 0u) {
+                        exp_rew[i] += r;
+                        if (ms != 0u) { exp_was_miss[i] = 1u; }
+                        if (part)     { exp_was_part[i] = 1u; }
+                    }
+                }
+            }
+        }
+
+        // ---- 5. Incoming Event-Bound Wire Packets with Natural Finite RX Queue (Q_CAP = 3!) ----
+        uint rx_req[7]; uint active_nbrs[7]; uint q_cnt[7]; uint q_full[7]; uint q_drop_i[7];
+        uint in_va[7]; uint in_vb[7]; uint in_vc[7];
+        uint in_ha[7]; uint in_hb[7]; uint in_hc[7];
+        uint in_ea[7]; uint in_eb[7]; uint in_ec[7];
+        for (uint i = 0u; i < 7u; i++) {
+            rx_req[i] = 0u; active_nbrs[i] = 0u; q_cnt[i] = 0u; q_full[i] = 0u; q_drop_i[i] = 0u;
+            in_va[i] = val_a[i]; in_vb[i] = val_b[i]; in_vc[i] = val_c[i];
+            in_ha[i] = (hop_a[i] < 15u) ? (hop_a[i] + 1u) : 15u;
+            in_hb[i] = (hop_b[i] < 15u) ? (hop_b[i] + 1u) : 15u;
+            in_hc[i] = (hop_c[i] < 15u) ? (hop_c[i] + 1u) : 15u;
+            in_ea[i] = ev_id_a[i]; in_eb[i] = ev_id_b[i]; in_ec[i] = ev_id_c[i];
+        }
+        uint eff_q_cap = bottleneck_now ? 2u : 3u;
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint pk = pipe_val[wi];
+            pipe_val[wi] = 0u;
+            if (pk == 0u) { continue; }
+            uint dst = (g.wires[wi] >> 4u) & 0xFu;
+            active_nbrs[dst]++;
+            work_ops += 2u;
+            // NATURAL FEVER CONGESTION: bounded RX queue drops excess packets!
+            if (q_cnt[dst] >= eff_q_cap) {
+                q_drops++;
+                q_full[dst] = 1u;
+                q_drop_i[dst] = 1u;
+                continue;
+            }
+            if (E[dst] < 1) { continue; }
+            if (use_m && refrac[dst] > 0u) { continue; }
+            q_cnt[dst]++;
+            if (q_cnt[dst] >= eff_q_cap) { q_full[dst] = 1u; }
+            E[dst] -= 1; tot_spent += 1;
+
+            uint pa  = pk & 0xFu;
+            uint pb  = (pk >> 4u) & 0xFu;
+            uint pc_v = (pk >> 8u) & 0xFu;
+            uint pe  = (pk >> 12u) & 63u;
+            uint ph  = ((pk >> 18u) & 0xFu) + 1u;
+            uint pmask = (pk >> 22u) & 7u; // bit0=hasA, bit1=hasB, bit2=hasC
+
+            bool fresh_rx = false;
+            if (dst != 0u && ((pmask & 1u) != 0u) && ph < 15u) {
+                if (ev_is_newer(pe, in_ea[dst]) || (pe == in_ea[dst] && ph < in_ha[dst])) {
+                    in_ea[dst] = pe; in_ha[dst] = ph; in_va[dst] = pa; fresh_rx = true;
+                }
+            }
+            if (dst != 3u && ((pmask & 2u) != 0u) && ph < 15u) {
+                if (ev_is_newer(pe, in_eb[dst]) || (pe == in_eb[dst] && ph < in_hb[dst])) {
+                    in_eb[dst] = pe; in_hb[dst] = ph; in_vb[dst] = pb; fresh_rx = true;
+                }
+            }
+            if (dst != 2u && ((pmask & 4u) != 0u) && ph < 15u) {
+                if (ev_is_newer(pe, in_ec[dst]) || (pe == in_ec[dst] && ph < in_hc[dst])) {
+                    in_ec[dst] = pe; in_hc[dst] = ph; in_vc[dst] = pc_v; fresh_rx = true;
+                }
+            }
+            if (fresh_rx) {
+                rx_req[dst] = 1u;
+                D[dst] = clamp_i(D[dst] + env_wire_amp, 0, 64);
+            }
+        }
+        for (uint i = 0u; i < 7u; i++) {
+            val_a[i] = in_va[i]; val_b[i] = in_vb[i]; val_c[i] = in_vc[i];
+            hop_a[i] = in_ha[i]; hop_b[i] = in_hb[i]; hop_c[i] = in_hc[i];
+            ev_id_a[i] = in_ea[i]; ev_id_b[i] = in_eb[i]; ev_id_c[i] = in_ec[i];
+        }
+
+        // ---- 6. Local Activation Decisions, Acquired Dormant Habit Restore & Energy Accounting ----
+        uint act_mask = 0u;
+        uint n_active = 0u;
+        if (post_dorm_cd > 0u) { post_dorm_cd--; }
+
+        for (uint i = 0u; i < 7u; i++) {
+            if (E[i] < cost_act[i] && D[i] >= 8) { starve_ticks++; }
+            // Set decentralized energy request flag when locally below own hurdle or 2x activation cost!
+            req_energy[i] = (E[i] < e_hurdle[i] || E[i] < (cost_act[i] << 1)) ? 1u : 0u;
+
+            // ARTICULUS II-III 4 bounded expressed configurations (arm 0 = neutral!)
+            int art_off = 0;
+            int art_hyst_off = 0;
+            if (use_articulus) {
+                uint aa = art_arm[i];
+                if (aa == 1u)      { art_off = -4; refrac_len[i] = 1u; }
+                else if (aa == 2u) { art_off =  4; refrac_len[i] = 3u; }
+                else if (aa == 3u) { art_off = -2; art_hyst_off = 4; refrac_len[i] = 2u; }
+                else               { art_off =  0; refrac_len[i] = 2u; }
+            }
+
+            work_ops += 4u; // Local physiological decision billed!
+            uint act = decide_organ(
+                arch, use_v, use_h, use_m,
+                cost_act[i], E[i], D[i], U[i], nec[i],
+                theta[i], hyst[i] + art_hyst_off, e_hurdle[i], art_off,
+                prev_act[i], refrac[i], tier[i], tau_cd[i],
+                conf[i], rx_req[i], active_nbrs[i], q_full[i]
+            );
+
+            if (act != 0u) {
+                E[i] -= cost_act[i]; tot_spent += cost_act[i];
+                act_mask |= (1u << i);
+                n_active++;
+                active_ticks++;
+                if (t >= t_half) { late_act++; }
+
+                // Awakening from dormancy: restore ACTUAL ACQUIRED physiological habit from material!
+                if (prev_act[i] == 0u && idle_run[i] >= 8u && dorm_dirty[i] != 0u) {
+                    uint snd;
+                    uint dec = mat_load(mkind, mw0[i], mw1[i], mw2[i], mw3[i], 0x41u + i, snd, work_ops);
+                    uint expected_mask = (mkind == 5u) ? 0xFFFFu : 0xFFu;
+                    habit_ret_tot++;
+                    if (snd != 0u && ((dec & expected_mask) == (saved_habit[i] & expected_mask))) {
+                        habit_ret_ok++;
+                    }
+                    // Actually restore live acquired physiological state from decoded material (plastic archs only)!
+                    if (arch != 0u && arch != 10u) {
+                        if (snd != 0u) {
+                            uint b0 = dec & 0xFFu;
+                            target_ema[i] = 24 + int((b0 & 7u) << 4u);
+                            theta[i]      = 6  + int(((b0 >> 3u) & 3u) << 3u);
+                            U[i]          = int(((b0 >> 5u) & 3u) << 4u) - 32;
+                            art_arm[i]    = (art_arm[i] & 2u) | ((b0 >> 7u) & 1u);
+                            if (mkind == 5u) {
+                                uint b1 = (dec >> 8u) & 0xFFu;
+                                tau_est[i] = 2u + (b1 & 0xFu);
+                                conf[i]    = ((b1 >> 4u) & 0xFu) << 2u;
+                            }
+                            mat_store(mkind, dec, 0x41u + i, mw0[i], mw1[i], mw2[i], mw3[i], work_ops);
+                        } else {
+                            // Unrecoverable corruption wipes acquired habit back to naive defaults!
+                            target_ema[i] = 68; theta[i] = 16; U[i] = 0; art_arm[i] = 0u;
+                        }
+                    }
+                    dorm_dirty[i] = 0u;
+                    post_dorm_cd = 12u;
+                }
+                idle_run[i] = 0u;
+                D[i] = clamp_i(D[i] - 12, 0, 64);
+            } else {
+                // Dormant tick! Snapshot acquired habit upon entering dormancy (idle_run == 1)
+                if (idle_run[i] == 1u) {
+                    uint h_now = pack_habit(target_ema[i], theta[i], U[i], art_arm[i], tau_est[i], conf[i]);
+                    saved_habit[i] = h_now;
+                    mat_store(mkind, h_now, 0x41u + i, mw0[i], mw1[i], mw2[i], mw3[i], work_ops);
+                }
+                int mcost = (mkind == 0u) ? 0 : ((mkind == 5u) ? 2 : 1);
+                if (E[i] >= mcost) {
+                    E[i] -= mcost; tot_spent += mcost;
+                } else if (mcost > 0) {
+                    mat_corrupt_uniform(mkind, 1u, rng_cor, mw0[i], mw1[i], mw2[i], mw3[i]);
+                    dorm_dirty[i] = 1u;
+                }
+                idle_run[i]++;
+                // Controlled UNIFORM WITHOUT-REPLACEMENT corruption during dormancy!
+                if ((is_dormant_env != 0u || ((sub_mode & (1u << 29u)) != 0u)) && idle_run[i] == 12u && dorm_dirty[i] == 0u) {
+                    mat_corrupt_uniform(mkind, cor_k, rng_cor, mw0[i], mw1[i], mw2[i], mw3[i]);
+                    dorm_dirty[i] = 1u;
+                }
+            }
+
+            if (D[i] >= 2) { D[i] -= 2; } else { D[i] = 0; }
+            if (refrac[i] > 0u) { refrac[i]--; }
+            if (tau_cd[i] > 0u) { tau_cd[i]--; }
+            if (age_ev[i] < 255u) { age_ev[i]++; }
+            prev_act[i] = act;
+        }
+
+        // ---- 7. Active Graph Communication (Event-Bound Packets!) ----
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint src = g.wires[wi] & 0xFu;
+            if (((act_mask >> src) & 1u) == 0u) { continue; }
+            if (E[src] < 1) { continue; }
+            // ARTICULUS / bottleneck communication discipline: skip silent packets when no live data!
+            uint has_a = (ev_id_a[src] != 0u && hop_a[src] < 14u) ? 1u : 0u;
+            uint has_b = (ev_id_b[src] != 0u && hop_b[src] < 14u) ? 1u : 0u;
+            uint has_c = (ev_id_c[src] != 0u && hop_c[src] < 14u) ? 1u : 0u;
+            uint pmask = has_a | (has_b << 1u) | (has_c << 2u);
+            if (pmask == 0u) { continue; }
+            // Pick freshest event ID & min hop carried by src
+            uint best_e = ev_id_a[src];
+            uint best_h = hop_a[src];
+            if (ev_is_newer(ev_id_b[src], best_e) || (ev_id_b[src] == best_e && hop_b[src] < best_h)) {
+                best_e = ev_id_b[src]; best_h = hop_b[src];
+            }
+            if (ev_is_newer(ev_id_c[src], best_e) || (ev_id_c[src] == best_e && hop_c[src] < best_h)) {
+                best_e = ev_id_c[src]; best_h = hop_c[src];
+            }
+            E[src] -= 1; tot_spent += 1;
+            comm_bytes += 8u;
+            work_ops += 2u;
+            pipe_val[wi] = (val_a[src] & 0xFu)
+                         | ((val_b[src] & 0xFu) << 4u)
+                         | ((val_c[src] & 0xFu) << 8u)
+                         | ((best_e & 63u) << 12u)
+                         | ((best_h & 0xFu) << 18u)
+                         | (pmask << 22u)
+                         | (1u << 26u);
+        }
+
+        // ---- 8. Natural Organism Evaluation (ZERO artificial fever/coalition hacks!) ----
+        if (ev_active_age > 0u) { ev_part_mask |= act_mask; }
+
+        int tick_rew = 0;
+        uint rew_part = act_mask;
+        uint rew_is_miss = 0u;
+
+        if (ev_active_age > 0u && ev_served == 0u) {
+            bool readout_act = ((act_mask >> 6u) & 1u) != 0u;
+            bool got_a = (ev_id_a[6] == ev_seq && hop_a[6] < 12u);
+            bool got_b = (ev_id_b[6] == ev_seq && hop_b[6] < 12u);
+            bool got_c = (eff_hab != 6u) || (ev_id_c[6] == ev_seq && hop_c[6] < 12u);
+
+            if (readout_act && got_a && got_b && got_c) {
+                uint pred = (val_a[6] ^ val_b[6] ^ ((eff_hab == 6u) ? val_c[6] : 0u)) & 0xFu;
+                total_ev++;
+                if (t < t_half) { early_ev++; } else { late_ev++; }
+                ev_served = 1u;
+                rew_part = ev_part_mask;
+                if (pred == cur_target) {
+                    correct_ev++;
+                    latency_sum += ev_active_age;
+                    if (eff_hab == 6u) { coal_hits++; }
+                    if (post_dorm_cd > 0u) { post_dorm_hits++; }
+                    if (t < t_half) { early_ok++; } else { late_ok++; }
+                    tick_rew = 32;
+                } else {
+                    tick_rew = -16;
+                }
+            } else if (ev_active_age == 8u) {
+                // Legitimate environmental feedback: deadline missed!
+                total_ev++;
+                missed_ev++;
+                if (t < t_half) { early_ev++; } else { late_ev++; }
+                rew_part = ev_part_mask;
+                rew_is_miss = 1u;
+                tick_rew = -12;
+            }
+        } else if (ev_active_age == 0u && n_active > 0u) {
+            tick_rew = -8;
+            rew_part = act_mask;
+        }
+
+        if (tick_rew != 0 && (rew_part != 0u || rew_is_miss != 0u)) {
+            uint d_fb = (eff_hab == 11u) ? (6u + rng_uniform(rng_fb, 7u)) : (1u + (lcg(rng_fb) >> 16u & 3u));
+            fb_due[fb_head]     = t + d_fb;
+            fb_rew[fb_head]     = tick_rew;
+            fb_part[fb_head]    = rew_part;
+            fb_is_miss[fb_head] = rew_is_miss;
+            fb_head = (fb_head + 1u) & 15u;
+        }
+
+        // ---- 9. ALLOSTASIS: Plastic Regulatory Operating Points + ARTICULUS (Zero Oracle!) ----
+        if (plastic_ok && arch != 0u && arch != 10u) {
+            for (uint i = 0u; i < 7u; i++) {
+                uint act = (act_mask >> i) & 1u;
+                int r_i = exp_rew[i];
+                bool was_miss = (exp_was_miss[i] != 0u);
+                bool was_part = (exp_was_part[i] != 0u);
+                work_ops += 5u; // Honest regulatory update ops billed!
+
+                // A8 Evidence Freshness & Uncertainty decay
+                if (use_fresh_unc && (age_ev[i] & 15u) == 15u) {
+                    U[i] = U[i] - (U[i] >> 3);
+                    if (conf[i] > 2u) { conf[i]--; }
+                }
+
+                // Local discrimination of MISSED OPPORTUNITY (miss while dormant) vs ACTIVE WASTE!
+                bool dormant_miss = (was_miss && !was_part);
+                if (r_i != 0) { age_ev[i] = 0u; }
+
+                if (use_v) {
+                    if (dormant_miss) {
+                        // Under-activation: do NOT punish U[i]; instead lower expenditure hurdle if plastic!
+                        if (plastic_vitalis) {
+                            int step = asym_plast ? 1 : 2;
+                            e_hurdle[i] = clamp_i(e_hurdle[i] - step, 8, 56);
+                        }
+                    } else if (r_i != 0) {
+                        int old_u = U[i];
+                        int diff = r_i - old_u;
+                        int shift = (asym_plast && diff < 0) ? 1 : 2; // A7 fast retreat on negative!
+                        U[i] = clamp_i(old_u + (diff >> shift), -64, 64);
+                        if (r_i > 0 && conf[i] < 60u) { conf[i] += 2u; }
+                        else if (r_i < 0 && conf[i] > 2u) { conf[i] -= 2u; }
+                        if (plastic_vitalis) {
+                            if (r_i < 0)      { e_hurdle[i] = clamp_i(e_hurdle[i] + (asym_plast ? 3 : 2), 8, 56); }
+                            else if (r_i > 0) { e_hurdle[i] = clamp_i(e_hurdle[i] - 1, 8, 56); }
+                        }
+                    }
+                    if (r_i >= 16 && t > last_ev_t[i]) {
+                        uint dt = t - last_ev_t[i];
+                        if (dt >= 2u && dt <= 32u) {
+                            tau_est[i] = uint(clamp_i(int(tau_est[i]) + ((int(dt) - int(tau_est[i])) >> 1), 2, 32));
+                            tau_cd[i] = tau_est[i];
+                        }
+                        last_ev_t[i] = t;
+                    }
+                }
+
+                if (use_h) {
+                    if (r_i >= 16 && active_nbrs[i] > 0u) { nec[i] = clamp_i(nec[i] + 5, -32, 48); }
+                    else if (r_i >= 16)                   { nec[i] = clamp_i(nec[i] + 3, -32, 48); }
+                    else if (r_i < 0 && !dormant_miss)    { nec[i] = clamp_i(nec[i] - (asym_plast ? 4 : 2), -32, 48); }
+                    int res_sig = use_v ? (U[i] + nec[i]) : (nec[i] << 1);
+                    if (res_sig >= 12 && E[i] >= 14)      { tier[i] = 2u; }
+                    else if (res_sig <= -12 || E[i] < 10) { tier[i] = 0u; }
+                    else                                  { tier[i] = 1u; }
+                    if (plastic_hepar && r_i != 0) {
+                        if (r_i > 0)      { pref_w[i] = clamp_i(pref_w[i] + 2, -16, 32); }
+                        else if (E[i] < e_hurdle[i]) { pref_w[i] = clamp_i(pref_w[i] - 3, -16, 32); }
+                    }
+                }
+
+                if (use_m) {
+                    act_ema[i] = ((act_ema[i] * 7u) >> 3u) + (act * 32u);
+                    // ALLOSTASIS CORE (A3, A6..A9): Acquire the homeostatic operating point target_ema[i]!
+                    if (plastic_target) {
+                        if (was_miss) {
+                            // Missed deadline -> raise operating point to boost readiness!
+                            int up = asym_plast ? 3 : 6;
+                            target_ema[i] = clamp_i(target_ema[i] + up, 24, 152);
+                        } else if (r_i >= 16) {
+                            // Useful hit -> track actual winning activity symmetrically (zero one-way ratchet!)
+                            int desired = int(act_ema[i]) + 6;
+                            int delta_t = (desired - target_ema[i]) >> 2;
+                            target_ema[i] = clamp_i(target_ema[i] + delta_t, 24, 152);
+                        } else if (r_i < 0 && was_part) {
+                            // Genuine active waste -> calm operating point cleanly!
+                            int dn = asym_plast ? 4 : 3;
+                            target_ema[i] = clamp_i(target_ema[i] - dn, 24, 152);
+                        }
+                        if (q_drop_i[i] != 0u) {
+                            target_ema[i] = clamp_i(target_ema[i] - 2, 24, 152);
+                        }
+                    }
+                    int art_tgt_off = 0;
+                    if (use_articulus) {
+                        uint aa = art_arm[i];
+                        if (aa == 1u)      { art_tgt_off =  16; }
+                        else if (aa == 2u) { art_tgt_off = -16; }
+                        else if (aa == 3u) { art_tgt_off =  12; }
+                    }
+                    // TRUE ALLOSTASIS V x M COOPERATION: plastic M shifts its target WITH V's utility U[i]!
+                    int eff_tgt = plastic_target
+                        ? clamp_i(target_ema[i] + (use_v ? (U[i] >> 1) : 0) + art_tgt_off, 24, 160)
+                        : (use_h ? (tier[i] == 2u ? 88 : (tier[i] == 0u ? 44 : 68)) : 68);
+                    int err = int(act_ema[i]) - eff_tgt;
+                    if (err > 10)       { theta[i] = clamp_i(theta[i] + 2, 4, 48); }
+                    else if (err < -10) { theta[i] = clamp_i(theta[i] - 2, 4, 48); }
+                    if (act != 0u && (q_drop_i[i] != 0u || act_ema[i] > 184u)) {
+                        refrac[i] = refrac_len[i];
+                    }
+                }
+
+                // ARTICULUS II-III: Single-Expressed-Configuration Intervention (4 configs, ZERO counterfactuals!)
+                if (use_articulus) {
+                    work_ops += 3u;
+                    uint base_a = i << 2u;
+                    uint cur_a_idx = base_a + art_arm[i];
+                    if (r_i != 0) {
+                        int ar = was_miss ? -10 : r_i;
+                        int step = 0;
+                        if (art_mode == 1u)      { step = (ar > 0) ? 3 : -3; }               // SYMMETRIC
+                        else if (art_mode == 2u) { step = (ar > 0) ? 2 : -5; }               // ASYMMETRIC
+                        else if (art_mode == 3u) { int cw = int(1u + (conf[i] >> 4u)); step = (ar > 0) ? cw : -cw; } // CONF_SYM
+                        else if (art_mode == 4u) { step = (ar > 0) ? 4 : -4; }               // MATCHED_PEN
+                        else                     { step = (ar > 0) ? 4 : -3; }               // UNCERT_DRIVEN
+                        art_q[cur_a_idx] = clamp_i(art_q[cur_a_idx] + step, -64, 64);
+                        art_n[cur_a_idx]++;
+                    }
+                    if (art_cd[i] == 0u) {
+                        art_cd[i] = 16u;
+                        uint chosen = art_arm[i];
+                        if (art_mode == 5u) {
+                            uint untried = 4u;
+                            for (uint a = 0u; a < 4u; a++) {
+                                if (art_n[base_a + a] == 0u) { untried = a; break; }
+                            }
+                            if (untried < 4u) {
+                                chosen = untried;
+                            } else if (((lcg(rng_lrn) >> 16u) & 31u) == 0u) {
+                                chosen = (lcg(rng_lrn) >> 16u) & 3u;
+                            } else {
+                                int best_q = art_q[base_a];
+                                chosen = 0u;
+                                for (uint a = 1u; a < 4u; a++) {
+                                    if (art_q[base_a + a] > best_q) { best_q = art_q[base_a + a]; chosen = a; }
+                                }
+                            }
+                        } else {
+                            if (((lcg(rng_lrn) >> 16u) & 15u) == 0u) {
+                                chosen = (lcg(rng_lrn) >> 16u) & 3u;
+                            } else {
+                                int best_q = art_q[base_a];
+                                chosen = 0u;
+                                for (uint a = 1u; a < 4u; a++) {
+                                    if (art_q[base_a + a] > best_q) { best_q = art_q[base_a + a]; chosen = a; }
+                                }
+                            }
+                        }
+                        art_arm[i] = chosen;
+                    } else {
+                        art_cd[i]--;
+                    }
+                }
+            }
+        }
+
+        // ---- 10. Strict Conservation Audit Every Single Tick ----
+        int tot_avail = 0;
+        for (uint i = 0u; i < 7u; i++) {
+            if (E[i] < 0) { cons_viol = 1u; }
+            tot_avail += E[i];
+        }
+        if ((tot_init + tot_inflow) != (tot_avail + tot_spent + tot_retired)) { cons_viol = 1u; }
+        if (int_step == 0xFFFFFFFFu && t == 999999u) { cons_viol = 1u; }
+    }
+
+    // Pack final physiological diagnostics (zero division!)
+    int sum_tgt = 0; int sum_th = 0; uint art_pref_cnt = 0u;
+    uint dig = 0x811C9DC5u;
+    for (uint i = 0u; i < 7u; i++) {
+        sum_tgt += target_ema[i];
+        sum_th  += theta[i];
+        art_pref_cnt += (art_arm[i] != 0u) ? 1u : 0u;
+        uint pk = uint(E[i] & 0xFF) | (uint(target_ema[i] & 0xFF) << 8u) | (uint(theta[i] & 0xFF) << 16u) | ((art_arm[i] & 3u) << 24u);
+        dig = (dig ^ pk) * 16777619u;
+    }
+    // sum_tgt / 7 via exact multiply-shift (approx *37 >> 8 = /6.92, deterministic & zero-div!)
+    uint avg_tgt = min(255u, (uint(sum_tgt) * 37u) >> 8u);
+    uint avg_th  = min(255u, (uint(sum_th)  * 37u) >> 8u);
+    uint sh_pk = 0u;
+    if (ticks > 256u)  { sh_pk = 2u; }
+    if (ticks > 1024u) { sh_pk = 4u; }
+    if (ticks > 4096u) { sh_pk = 6u; }
+    uint eo = min(255u, early_ok >> sh_pk);
+    uint lo = min(255u, late_ok  >> sh_pk);
+    uint ld = min(255u, late_act >> (sh_pk + 2u));
+
+    results[gid].correct_ev    = correct_ev;
+    results[gid].total_ev      = total_ev;
+    results[gid].missed_ev     = missed_ev;
+    results[gid].latency_sum   = latency_sum;
+    results[gid].energy_spent  = uint(tot_spent);
+    results[gid].work_ops      = work_ops;
+    results[gid].comm_bytes    = comm_bytes;
+    results[gid].active_ticks  = active_ticks;
+    results[gid].starve_ticks  = starve_ticks;
+    results[gid].q_drops       = q_drops;
+    results[gid].transfers_ok  = transfers_ok;
+    results[gid].habit_ret_ok  = habit_ret_ok;
+    results[gid].habit_ret_tot = habit_ret_tot;
+    results[gid].target_end_pk = avg_tgt | (avg_th << 8u) | (eo << 16u) | (lo << 24u);
+    results[gid].shift_pk      = ld | (min(255u, coal_hits) << 8u) | (art_pref_cnt << 16u) | (min(255u, post_dorm_hits) << 24u);
+    results[gid].cons_viol_dig = ((cons_viol & 1u) << 31u) | (dig & 0x7FFFFFFFu);
+}

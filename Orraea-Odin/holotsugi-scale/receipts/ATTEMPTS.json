@@ -1,0 +1,38 @@
+{
+ "study": "holotsugi-scale-a001",
+ "attempts": [
+  {
+   "attempt": "a001",
+   "status": "aborted",
+   "what": "First full run over all sizes. It hung in the row search: one look tried every subset of the free cells of a row, so a row with about 30 free cells meant about a billion subsets that the budget did not count. Stopped by its process id after about 20 minutes, with only sizes.json written. Repaired: subsets are tried by number of cells and each one counts as a look.",
+   "output": "none kept (sizes.json only, identical to later runs)"
+  },
+  {
+   "attempt": "a002",
+   "status": "superseded",
+   "what": "Second full run, after the repair. Completed with all checks passing (417 s; Python check 2,731 checks, 0 mismatches). The audit then found that where the row search ran out of budget, a smaller stuck loss found by the cell search or by shrinking was not reported as the smallest (for example 15 x 6). Repaired: the smallest stuck loss found by any of the three searches is reported, with the search that found it. Distances, laws, curves and all proved results were unchanged.",
+   "output_sha256": {
+    "sizes.json": "d2ab15a83342e7493d949ef0657eeb6556c3dff5dddc773f6cab4d9445b40637",
+    "codes.json": "e3d6d4b34b889c0c981b8a563668e8657edec5c969f1a077a67d058710ce64f3",
+    "curves.json": "4b3b85e3f30b3d993b8ef0cb7b0fb71b30c5180d92cb25dbe0d8a48a31f80371",
+    "cases.json": "975e4cda971ccb95a8e7bddcc00681fe239afb72c244daf4997544229d7323d9"
+   }
+  },
+  {
+   "attempt": "a003",
+   "status": "failed",
+   "what": "First sealed build. Two full runs identical (run 469 s), 8 unit tests, Python check 2,757 checks 0 mismatches, but only 15 of 18 planted faults caught: a tie in reading by resemblance called clear went unnoticed; not counting laws of three cells changed nothing (no sheet has one); letting the least suspect cells doubt first changed nothing (same result in all 1,272 recorded cases). Repaired: two unit tests, 8 wrong cases per step for the Python check, the two faults without effect replaced by faults that act.",
+   "output_sha256": {
+    "sizes.json": "d2ab15a83342e7493d949ef0657eeb6556c3dff5dddc773f6cab4d9445b40637",
+    "codes.json": "e32c43faf2fb29443424edd9429e20ca6c056bc6dcd70b4cab589dca122b0623",
+    "curves.json": "4b3b85e3f30b3d993b8ef0cb7b0fb71b30c5180d92cb25dbe0d8a48a31f80371",
+    "cases.json": "975e4cda971ccb95a8e7bddcc00681fe239afb72c244daf4997544229d7323d9"
+   }
+  },
+  {
+   "attempt": "a004",
+   "status": "completed",
+   "what": "The sealed build: build-holotsugi-scale.ps1. Figures in HOLOTSUGI-SCALE-A001-RECEIPT.json."
+  }
+ ]
+}

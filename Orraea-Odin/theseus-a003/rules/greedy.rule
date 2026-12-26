@@ -1,0 +1,41 @@
+# A greedy cancer: the one of cancer.rule, but it goes on to every neighbour that is not yet like itself. How many it reaches
+# in one waking depends on how many hands the physics gives a cell.
+# The values it leaves there are wrong but carry the right time, so that all victims tell the same lie.
+i = r2
+k = r3
+who = r4
+x = r5
+mine = r6
+t = r7
+j = r8
+wrap = r13
+asks = r14
+dice = r15
+zero = r0
+        set wrap 31
+        set asks 192
+        get mine zero zero
+        set i 32
+look:   inc i -1
+        add k i dice
+        and k k wrap
+        byte who k asks
+        get x zero who
+        xor t x mine
+        jnz t found
+        jnz i look
+        rest
+found:  set j 48
+        set k 36
+spread: inc j -1
+        less t j k
+        jnz t body
+        get x j who
+        set t 63
+        xor x x t
+        jz zero drop
+body:   get x j zero
+drop:   put x j who
+        jnz j spread
+        jnz i look
+        rest

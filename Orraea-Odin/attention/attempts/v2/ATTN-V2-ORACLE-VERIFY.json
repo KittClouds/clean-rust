@@ -1,0 +1,37 @@
+{
+  "schema": "attention-omega-v2-oracle-verify-v1",
+  "overall_pass": true,
+  "passed": 10,
+  "total": 10,
+  "checks": {
+    "omega01_q20_64b_d4_zero_fails": true,
+    "omega01_q24_64b_d4_zero_fails": true,
+    "omega02_rel_ge_indep_and_zero_err": true,
+    "omega03_t4096_exact": true,
+    "omega03_t16384_exact": true,
+    "omega04_interval_containment_exact": true,
+    "omega04_eq34_underflow_flagged": true,
+    "omega04_obstruction_witness_real": true,
+    "omega05_shared_saves_planes_zero_err": true,
+    "omega06_synapse_act_attn_ok": true
+  },
+  "omega01_q20_64b_d4": {
+    "points": 16385,
+    "fails": 0,
+    "mean_w_ulp": 1.805,
+    "max_w_ulp": 12
+  },
+  "omega01_q24_64b_d4": {
+    "points": 16385,
+    "fails": 0,
+    "mean_w_ulp": 1.803,
+    "max_w_ulp": 12
+  },
+  "bench": {
+    "exp_lut16_128b_d3_250k_ns": 15149900,
+    "exp_lut16_64b_d4_250k_ns": 42211200,
+    "exp_sink": 9421,
+    "omega05_indep_ns": 1901600,
+    "omega05_shared_ns": 1155300
+  }
+}

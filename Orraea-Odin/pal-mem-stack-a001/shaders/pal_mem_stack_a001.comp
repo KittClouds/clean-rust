@@ -1,0 +1,209 @@
+#version 460
+// ============================================================================
+// PAL-MEM-STACK-A001 · Pure-Integer Vulkan 1.3 Compute Shader
+// Bit-exact twin of `src/pms_cpu_ref.odin`! Zero floats, zero doubles.
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint sub_id; uint pal_id; uint attack_id; uint seed;
+    uint pad0; uint pad1; uint pad2; uint pad3;
+};
+
+struct CellResult {
+    uint exact_ok; uint caught; uint silent_wrong; uint false_melt;
+    uint work_ops; uint bytes_oh; uint pad0; uint state_digest;
+};
+
+layout(std430, binding = 0) readonly  buffer TasksBuf  { TaskSpec   tasks[];   };
+layout(std430, binding = 1) readonly  buffer DummyBuf  { uint       dummy[];   };
+layout(std430, binding = 2) writeonly buffer OutBuf    { CellResult results[]; };
+
+layout(push_constant) uniform Push { uint count; uint pad0; uint pad1; uint pad2; } pc;
+
+uint pms_lcg(inout uint s) { s = s * 1664525u + 1013904223u; return s; }
+uint pms_rotl(uint x, uint k) { return (x << k) | (x >> (32u - k)); }
+uint pms_rotr(uint x, uint k) { return (x >> k) | (x << (32u - k)); }
+
+void pms_feistel_fwd(inout uint w[4], uint steps, inout uint ops) {
+    for (uint s = 0u; s < steps; s++) {
+        uint k = 0x9E3779B9u ^ (s * 0x85EBCA6Bu);
+        w[0] ^= pms_rotl(w[1] + k, 7u) ^ (w[2] >> 3u);
+        w[3] ^= pms_rotl(w[2] + (k ^ 0xA5A55A5Au), 11u) ^ (w[0] << 5u);
+        w[1] ^= pms_rotl(w[0] + w[3] + k, 13u);
+        w[2] ^= pms_rotl(w[3] + w[1] + (k >> 1u), 17u);
+    }
+    ops += steps * 12u;
+}
+
+void pms_feistel_rev(inout uint w[4], uint steps, inout uint ops) {
+    for (uint s = steps; s > 0u; s--) {
+        uint si = s - 1u;
+        uint k = 0x9E3779B9u ^ (si * 0x85EBCA6Bu);
+        w[2] ^= pms_rotl(w[3] + w[1] + (k >> 1u), 17u);
+        w[1] ^= pms_rotl(w[0] + w[3] + k, 13u);
+        w[3] ^= pms_rotl(w[2] + (k ^ 0xA5A55A5Au), 11u) ^ (w[0] << 5u);
+        w[0] ^= pms_rotl(w[1] + k, 7u) ^ (w[2] >> 3u);
+    }
+    ops += steps * 12u;
+}
+
+void pms_bbm_fwd(inout uint w[4], inout uint ops) {
+    uint t0 = pms_rotl(w[0], 5u); uint t1 = pms_rotl(w[1], 11u); uint t2 = pms_rotl(w[2], 19u); uint t3 = pms_rotl(w[3], 27u);
+    w[0] = t1 ^ 0x3C6EF372u; w[1] = t2 ^ 0xA54FF53Au; w[2] = t3 ^ 0x510E527Fu; w[3] = t0 ^ 0x9B05688Cu;
+    ops += 8u;
+}
+
+void pms_bbm_rev(inout uint w[4], inout uint ops) {
+    uint t1 = w[0] ^ 0x3C6EF372u; uint t2 = w[1] ^ 0xA54FF53Au; uint t3 = w[2] ^ 0x510E527Fu; uint t0 = w[3] ^ 0x9B05688Cu;
+    w[0] = pms_rotr(t0, 5u); w[1] = pms_rotr(t1, 11u); w[2] = pms_rotr(t2, 19u); w[3] = pms_rotr(t3, 27u);
+    ops += 8u;
+}
+
+void pms_rot90_fwd(inout uint w[4], inout uint ops) {
+    uint t = w[0];
+    w[0] = pms_rotl(w[3] ^ 0x1F83D9ABu, 9u);
+    w[3] = pms_rotl(w[2] ^ 0x5BE0CD19u, 9u);
+    w[2] = pms_rotl(w[1] ^ 0x6A09E667u, 9u);
+    w[1] = pms_rotl(t    ^ 0xBB67AE85u, 9u);
+    ops += 8u;
+}
+
+void pms_rot90_rev(inout uint w[4], inout uint ops) {
+    uint t0 = pms_rotr(w[1], 9u) ^ 0xBB67AE85u;
+    uint t1 = pms_rotr(w[2], 9u) ^ 0x6A09E667u;
+    uint t2 = pms_rotr(w[3], 9u) ^ 0x5BE0CD19u;
+    uint t3 = pms_rotr(w[0], 9u) ^ 0x1F83D9ABu;
+    w[0] = t0; w[1] = t1; w[2] = t2; w[3] = t3;
+    ops += 8u;
+}
+
+bool pms_eq4(uint a[4], uint b[4]) { return a[0]==b[0] && a[1]==b[1] && a[2]==b[2] && a[3]==b[3]; }
+uint pms_pop32(uint x) {
+    uint v = x;
+    v -= (v >> 1u) & 0x55555555u;
+    v = (v & 0x33333333u) + ((v >> 2u) & 0x33333333u);
+    v = (v + (v >> 4u)) & 0x0F0F0F0Fu;
+    return (v * 0x01010101u) >> 24u;
+}
+uint pms_hd4(uint a[4], uint b[4]) { return pms_pop32(a[0]^b[0]) + pms_pop32(a[1]^b[1]) + pms_pop32(a[2]^b[2]) + pms_pop32(a[3]^b[3]); }
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) return;
+    TaskSpec task = tasks[gid];
+    uint rng = task.seed ^ 0x9A17A001u;
+    if (rng == 0u) rng = 0x12345678u;
+
+    uint orig[4];
+    for (uint i = 0u; i < 4u; i++) orig[i] = pms_lcg(rng);
+
+    uint ops = 0u;
+    uint b_feis[4] = orig; pms_feistel_fwd(b_feis, 4u, ops);
+    uint b_bbm[4]  = orig; pms_bbm_fwd(b_bbm, ops);
+    uint b_rot[4]  = orig; pms_rot90_fwd(b_rot, ops);
+
+    uint sub_p0 = 0u; uint sub_p1 = 0u; uint bytes_oh = 0u;
+    if (task.sub_id == 0u) {
+        sub_p0 = orig[0] ^ pms_rotl(orig[1], 7u) ^ pms_rotl(orig[2], 13u) ^ pms_rotl(orig[3], 19u);
+        bytes_oh += 4u; ops += 4u;
+    } else if (task.sub_id == 1u) {
+        sub_p0 = orig[0] ^ orig[1]; sub_p1 = orig[2] ^ orig[3];
+        bytes_oh += 8u; ops += 2u;
+    } else if (task.sub_id == 2u) {
+        sub_p0 = orig[0] ^ orig[2] ^ 0x55AA33CCu;
+        sub_p1 = orig[1] ^ orig[3] ^ 0xCC33AA55u;
+        bytes_oh += 8u; ops += 4u;
+    }
+    if (task.pal_id == 1u) bytes_oh += 16u;
+    else if (task.pal_id == 2u) bytes_oh += 32u;
+    else if (task.pal_id == 3u) bytes_oh += 48u;
+
+    uint mem_w[4] = orig; uint att_f[4] = b_feis;
+    if (task.attack_id == 1u) {
+        uint p0 = pms_lcg(rng) & 127u; uint p1 = (p0 + 37u) & 127u;
+        mem_w[p0 >> 5u] ^= (1u << (p0 & 31u)); mem_w[p1 >> 5u] ^= (1u << (p1 & 31u));
+        att_f[p0 >> 5u] ^= (1u << (p0 & 31u)); att_f[p1 >> 5u] ^= (1u << (p1 & 31u));
+    } else if (task.attack_id == 2u) {
+        uint wi = pms_lcg(rng) & 3u; uint sh = (pms_lcg(rng) >> 16u) & 23u;
+        uint bm = 0xFFu << sh;
+        mem_w[wi] ^= bm; att_f[wi] ^= bm;
+    } else if (task.attack_id == 3u) {
+        uint wi0 = pms_lcg(rng) & 3u; uint wi1 = (wi0 + 1u) & 3u;
+        mem_w[wi0] ^= 0x03F0u; mem_w[wi1] ^= 0x03F0u;
+        att_f[wi0] ^= 0x03F0u; att_f[wi1] ^= 0x03F0u;
+    }
+
+    uint exact_ok = 0u; uint caught = 0u; uint silent_wrong = 0u; uint false_melt = 0u;
+    bool sub_clean = true; uint repaired[4] = mem_w;
+    if (task.sub_id == 0u) {
+        uint chk = mem_w[0] ^ pms_rotl(mem_w[1], 7u) ^ pms_rotl(mem_w[2], 13u) ^ pms_rotl(mem_w[3], 19u);
+        ops += 4u; sub_clean = (chk == sub_p0);
+    } else if (task.sub_id == 1u) {
+        bool c0 = (mem_w[0] ^ mem_w[1]) == sub_p0;
+        bool c1 = (mem_w[2] ^ mem_w[3]) == sub_p1;
+        ops += 4u; sub_clean = (c0 && c1);
+    } else if (task.sub_id == 2u) {
+        bool c0 = (mem_w[0] ^ mem_w[2] ^ 0x55AA33CCu) == sub_p0;
+        bool c1 = (mem_w[1] ^ mem_w[3] ^ 0xCC33AA55u) == sub_p1;
+        ops += 4u; sub_clean = (c0 && c1);
+    }
+
+    if (task.pal_id == 0u) {
+        if (sub_clean) { if (pms_eq4(repaired, orig)) exact_ok = 1u; else silent_wrong = 1u; }
+        else caught = 1u;
+    } else if (task.pal_id == 1u) {
+        uint rf[4] = att_f; pms_feistel_rev(rf, 4u, ops);
+        if (pms_eq4(rf, orig) && sub_clean) exact_ok = 1u; else caught = 1u;
+    } else if (task.pal_id == 2u) {
+        uint rf[4] = att_f; pms_feistel_rev(rf, 4u, ops);
+        if (pms_eq4(rf, orig) && sub_clean) exact_ok = 1u;
+        else if (task.sub_id == 0u) {
+            bool healed = false;
+            for (uint wi = 0u; wi < 4u; wi++) {
+                uint cand[4] = mem_w;
+                if (wi == 0u) cand[0] = sub_p0 ^ pms_rotl(mem_w[1], 7u) ^ pms_rotl(mem_w[2], 13u) ^ pms_rotl(mem_w[3], 19u);
+                if (wi == 1u) cand[1] = pms_rotr(sub_p0 ^ mem_w[0] ^ pms_rotl(mem_w[2], 13u) ^ pms_rotl(mem_w[3], 19u), 7u);
+                if (wi == 2u) cand[2] = pms_rotr(sub_p0 ^ mem_w[0] ^ pms_rotl(mem_w[1], 7u) ^ pms_rotl(mem_w[3], 19u), 13u);
+                if (wi == 3u) cand[3] = pms_rotr(sub_p0 ^ mem_w[0] ^ pms_rotl(mem_w[1], 7u) ^ pms_rotl(mem_w[2], 13u), 19u);
+                ops += 6u;
+                if (pms_hd4(cand, mem_w) <= 8u) {
+                    uint cf[4] = cand; pms_feistel_fwd(cf, 4u, ops);
+                    if (pms_hd4(cf, att_f) <= 24u) { repaired = cand; healed = true; break; }
+                }
+            }
+            if (healed) { if (pms_eq4(repaired, orig)) exact_ok = 1u; else silent_wrong = 1u; }
+            else caught = 1u;
+        } else if (task.sub_id == 1u) {
+            uint cand[4] = mem_w;
+            bool c0 = (mem_w[0] ^ mem_w[1]) == sub_p0;
+            bool c1 = (mem_w[2] ^ mem_w[3]) == sub_p1;
+            if (!c0 && c1) {
+                uint w0[4] = mem_w; w0[0] = sub_p0 ^ mem_w[1];
+                uint w1[4] = mem_w; w1[1] = sub_p0 ^ mem_w[0];
+                cand = (pms_hd4(w0, mem_w) <= 8u) ? w0 : w1;
+            } else if (c0 && !c1) {
+                uint w2[4] = mem_w; w2[2] = sub_p1 ^ mem_w[3];
+                uint w3[4] = mem_w; w3[3] = sub_p1 ^ mem_w[2];
+                cand = (pms_hd4(w2, mem_w) <= 8u) ? w2 : w3;
+            }
+            ops += 8u;
+            if (pms_eq4(cand, orig)) exact_ok = 1u; else caught = 1u;
+        } else caught = 1u;
+    } else {
+        uint rf[4] = att_f; pms_feistel_rev(rf, 4u, ops);
+        uint rb[4] = b_bbm; pms_bbm_rev(rb, ops);
+        uint rr[4] = b_rot; pms_rot90_rev(rr, ops);
+        if (pms_eq4(rf, rb)) { repaired = rf; exact_ok = 1u; }
+        else if (pms_eq4(rb, rr)) { repaired = rb; exact_ok = 1u; }
+        else if (pms_eq4(rf, rr)) { repaired = rf; exact_ok = 1u; }
+        else caught = 1u;
+        if (exact_ok == 1u && !pms_eq4(repaired, orig)) { exact_ok = 0u; silent_wrong = 1u; }
+    }
+    if (task.attack_id == 0u && (caught == 1u || silent_wrong == 1u)) false_melt = 1u;
+
+    uint dig = (exact_ok * 2654435761u) ^ (caught * 2246822519u) ^ (silent_wrong * 3266489917u) ^
+               (ops * 668265263u) ^ (bytes_oh * 374761393u);
+    results[gid] = CellResult(exact_ok, caught, silent_wrong, false_melt, ops, bytes_oh, 0u, dig);
+}

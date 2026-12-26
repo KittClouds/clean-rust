@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four living bytes</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 24px 16px; background: #16130f; color: #e9e1d5; font: 16px/1.5 Georgia, serif; }
+main { max-width: 760px; margin: 0 auto; }
+h1 { margin: 0; font-size: 28px; font-weight: normal; }
+p { margin: 6px 0 14px; color: #b9ad9c; }
+#top { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 12px; text-align: center; font: 14px system-ui, sans-serif; color: #b9ad9c; align-items: end; }
+#top b { display: block; font: 64px/1.1 Georgia, serif; color: #e9e1d5; height: 72px; }
+#top b.no { color: #d9694f; }
+canvas { display: block; width: 100%; }
+#eye { max-width: 240px; margin: 0 auto; }
+#body { touch-action: none; cursor: crosshair; margin: 14px 0 6px; }
+#past { height: 44px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; align-items: center; }
+button { font: 15px system-ui, sans-serif; color: inherit; background: #2a241d; border: 1px solid #5a4d3c; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #3a3228; }
+button[aria-pressed=true] { border-color: #e3b341; color: #e3b341; }
+button:focus-visible, input:focus-visible { outline: 2px solid #e3b341; }
+label { font: 15px system-ui, sans-serif; display: flex; gap: 8px; align-items: center; }
+output { min-width: 3.2em; }
+#say { min-height: 1.5em; color: #e3b341; }
+</style>
+<main>
+<h1>Four living bytes</h1>
+<p>These 32 cells are the whole memory. Every beat they see one noisy letter, and every cell decides from its own few neighbours whether to believe it. Drag across the cells to hurt them.</p>
+<div id="top">
+<div><b id="sent"></b>sent</div>
+<div><canvas id="eye" width="480" height="240" aria-label="What the cells see now"></canvas>what arrives</div>
+<div><b id="read"></b>what the body holds</div>
+</div>
+<canvas id="body" width="1440" height="720" aria-label="The body, 8 by 4 cells"></canvas>
+<div id="say" role="status"></div>
+<canvas id="past" width="1440" height="88" aria-label="The last beats: body above, single sighting below"></canvas>
+<div class="row">
+<label>Noise <input type="range" id="noise" min="0" max="45" value="20"><output id="noiseOut"></output></label>
+<label>New letter every <input type="range" id="dwell" min="5" max="100" step="5" value="30"><output id="dwellOut"></output></label>
+<label>Speed <input type="range" id="speed" min="1" max="20" value="4"></label>
+</div>
+<div class="row">
+<button id="flip" aria-pressed="true">Mouse flips cells</button>
+<button id="tear" aria-pressed="false">Mouse removes cells</button>
+<button id="onerow">Leave one row</button>
+<button id="eyes" aria-pressed="false">Close its eyes</button>
+<button id="pause" aria-pressed="false">Pause</button>
+</div>
+</main>
+<script id="rule">
+"use strict"
+// The rule of src/body.odin, checked against it by oracles/check_demo.mjs. Cell (x, y) is bit x + 8y; all edges are closed.
+const SHAPES = [[[-1, 0], [0, 0], [1, 0], [0, 1]], [[-3, 0], [-1, 2], [0, 0], [0, 1]], [[-3, 1], [0, 0], [0, 3], [3, 1]], [[-4, 2], [-2, 3], [0, 0], [2, 1]]]
+const ones = w => { let n = 0; for (w >>>= 0; w; w = (w & w - 1) >>> 0) n++; return n }
+const LAWS = Array.from({ length: 32 }, (_, c) => { // the 13 laws of every cell, as masks of four cells
+  const laws = SHAPES.flatMap(shape => shape.map(([a, b]) => shape.reduce((m, [x, y]) => (m | 1 << ((c + x - a & 7) + 8 * ((c >> 3) + y - b & 3))) >>> 0, 0)))
+  return [...new Set(laws)]
+})
+const broken = (w, c) => LAWS[c].reduce((n, law) => n + (ones(w & law) & 1), 0)
+const WORDS = Array.from({ length: 256 }, (_, byte) => {
+  let w = 0
+  for (let y = 0, row = byte; y < 4; y++) { w |= row << 8 * y; row = (row << 1 | row >> 7) ^ row ^ (row >> 1 | row << 7); row &= 255 }
+  return w >>> 0
+})
+function see(body, sight) { // a cell that sees something else follows it if that is no more broken than the body
+  let out = body
+  for (let c = 0; c < 32; c++) if ((body ^ sight) >>> c & 1) { const p = broken(body, c); if (broken(sight, c) <= Math.max(p, 4 - p)) out ^= 1 << c }
+  return out >>> 0
+}
+function rest(body) {
+  let out = body
+  for (let c = 0; c < 32; c++) if (broken(body, c) > 6) out ^= 1 << c
+  return out >>> 0
+}
+function regrowOnce(body, lost) { // one wave; returns the body and what is still lost
+  let grown = 0, value = 0
+  for (let c = 0; c < 32; c++) if (lost >>> c & 1) {
+    const law = LAWS[c].find(law => (law & lost) >>> 0 === (1 << c) >>> 0)
+    if (law) { grown |= 1 << c; if (ones(body & ~lost & law) & 1) value |= 1 << c }
+  }
+  return [(body & ~lost | value) >>> 0, (lost & ~grown) >>> 0]
+}
+function read(sheet) { // the byte with the nearest legal sheet, 256 on a tie
+  let best = 33, byte = 256
+  WORDS.forEach((w, b) => { const n = ones(sheet ^ w); if (n < best) { best = n; byte = b } else if (n === best) byte = 256 })
+  return byte
+}
+</script>
+<script>
+"use strict"
+const el = id => document.getElementById(id), LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", KEEP = 180
+const eye = el("eye").getContext("2d"), skin = el("body").getContext("2d"), past = el("past").getContext("2d")
+let sent = 75, left = 30, body = WORDS[75], sight = body, lost = 0, tear = false, eyes = true, paused = false, last = -1, due = 0
+const glow = new Float32Array(32), tone = new Float32Array(32), history = []
+const noisy = pct => { let w = 0; for (let c = 0; c < 32; c++) if (Math.random() * 100 < pct) w |= 1 << c; return w >>> 0 }
+const name = b => b > 32 && b < 127 ? String.fromCharCode(b) : b === 256 ? "?" : "#" + b
+
+function beat() {
+  const before = body
+  if (lost) {
+    const [w, still] = regrowOnce(body, lost)
+    const stuck = still === lost
+    body = w; lost = still
+    if (stuck && eyes) lost = 0 // no law can tell: the cells start empty and learn from what they see
+  }
+  if (eyes) {
+    if (--left <= 0) { const old = sent; while (sent === old) sent = LETTERS.charCodeAt(Math.random() * 26 | 0); left = +el("dwell").value }
+    sight = (WORDS[sent] ^ noisy(+el("noise").value)) >>> 0
+    if (!lost) body = see(body, sight)
+    history.push([!lost && read(body) === sent, read(sight) === sent]); if (history.length > KEEP) history.shift()
+  } else if (!lost) body = rest(body)
+  for (let c = 0; c < 32; c++) if ((before ^ body) >>> c & 1) glow[c] = 1
+}
+function words() {
+  const got = lost ? 256 : read(body)
+  el("sent").textContent = eyes ? name(sent) : "–"
+  el("read").textContent = name(got); el("read").className = eyes && got !== sent ? "no" : ""
+  const share = k => Math.round(100 * history.filter(h => h[k]).length / Math.max(history.length, 1))
+  el("say").textContent = ones(lost) ? `${ones(lost)} cells missing` : eyes ? `Right in the last ${history.length} beats: body ${share(0)} %, one sighting alone ${share(1)} %` : "Eyes closed. It can only look at itself."
+}
+function draw(now) {
+  requestAnimationFrame(draw)
+  if (!paused && now >= due) { due = now + 1000 / +el("speed").value; beat(); words() }
+  skin.clearRect(0, 0, 1440, 720)
+  const breath = Math.sin(now / 900) * 3
+  for (let c = 0; c < 32; c++) {
+    const x = (c & 7) * 180 + 90, y = (c >> 3) * 180 + 90, on = body >>> c & 1
+    tone[c] += ((lost >>> c & 1 ? -1 : on) - tone[c]) * .25
+    glow[c] *= .93
+    const r = 74 + breath + glow[c] * 6, t = Math.max(0, tone[c])
+    skin.beginPath(); skin.roundRect(x - r, y - r, 2 * r, 2 * r, 34)
+    if (lost >>> c & 1) { skin.strokeStyle = "#4a3f32"; skin.lineWidth = 4; skin.setLineDash([14, 14]); skin.stroke(); skin.setLineDash([]); continue }
+    skin.fillStyle = `rgb(${44 + 82 * t}, ${38 + 142 * t}, ${31 + 129 * t})`; skin.fill()
+    if (glow[c] > .03) { skin.strokeStyle = `rgba(227,179,65,${glow[c]})`; skin.lineWidth = 12; skin.stroke() }
+  }
+  eye.clearRect(0, 0, 480, 240)
+  for (let c = 0; c < 32; c++) { eye.fillStyle = !eyes ? "#211c16" : sight >>> c & 1 ? "#a99d8b" : "#322b23"; eye.fillRect((c & 7) * 60 + 3, (c >> 3) * 60 + 3, 54, 54) }
+  past.clearRect(0, 0, 1440, 88)
+  history.forEach((h, i) => h.forEach((good, k) => { past.fillStyle = good ? (k ? "#8d8271" : "#7eb4a0") : "#5a2c22"; past.fillRect(i * 8, k * 46, 7, 40) }))
+}
+function touch(event) {
+  const box = el("body").getBoundingClientRect(), x = Math.floor((event.clientX - box.left) / box.width * 8), y = Math.floor((event.clientY - box.top) / box.height * 4)
+  if (x < 0 || y < 0 || x > 7 || y > 3) return
+  const c = x + 8 * y
+  if (c === last) return
+  last = c
+  if (tear) { lost = (lost | 1 << c) >>> 0; body = (body & ~lost) >>> 0 } else if (!(lost >>> c & 1)) body = (body ^ 1 << c) >>> 0
+  words()
+}
+el("body").onpointerdown = e => { el("body").setPointerCapture(e.pointerId); last = -1; touch(e) }
+el("body").onpointermove = e => { if (e.buttons & 1) touch(e) }
+const press = (id, on) => el(id).setAttribute("aria-pressed", on)
+el("flip").onclick = el("tear").onclick = e => { tear = e.target.id === "tear"; press("tear", tear); press("flip", !tear) }
+el("onerow").onclick = () => { lost = ~(255 << 8 * (Math.random() * 4 | 0)) >>> 0; body = (body & ~lost) >>> 0; due = performance.now() + 700; words() }
+el("eyes").onclick = () => { eyes = !eyes; press("eyes", !eyes); el("eyes").textContent = eyes ? "Close its eyes" : "Open its eyes"; words() }
+el("pause").onclick = () => { paused = !paused; press("pause", paused) }
+const labels = () => { el("noiseOut").textContent = el("noise").value + " %"; el("dwellOut").textContent = el("dwell").value + " beats" }
+el("noise").oninput = el("dwell").oninput = () => { labels(); left = Math.min(left, +el("dwell").value) }
+labels(); words(); requestAnimationFrame(draw)
+</script>
+</html>

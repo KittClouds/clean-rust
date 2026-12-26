@@ -1,0 +1,5 @@
+# MYCELIUM-NCAP-SYMBIO-A001 · Negative Results & Failure Boundaries
+
+1. **`HUB_CENTER` Mycelium-Fed CAP Hubs Degraded Overall Accuracy (`84.23% / 82.90% / 83.35%` vs `86.37%` control):** Putting `1–3` CAPs at the center of the `7×7` mycelium gel caused fast lag-0 waves to carve into `(3,3)` first and overwrite `H6` (`80.4% → 59.6%–68.7%`). Adding more center hubs (`2` or `3`) worsened the lag-0 amplification.
+2. **Unconditional `PERPENDICULAR` Lag Broadcast Hurt Noisy-20 (`82.09% / 79.39%` vs `85.96%` `ON_TOP`):** While `PERPENDICULAR` set a new `H6` record (`92.3%`, beating 15-wire `OUROBOROS_Y`), unconditionally writing `CS`'s lag to all 7 organs propagated 20%-erasure lag glitches across the entire ensemble.
+3. **`NESTED_IN_TILES` (`86.16%`) & `SYMBIOGENESIS` Quorum Amplification (`83.88%–88.27%`):** Nested micro-CAPs added rollback inertia (`-0.21 pp`), and `SYMBIOGENESIS` quorum vote boosting was neutral on `ON_TOP` (`88.27%` vs `88.30%`) while hurting stale-hub configs (`C14`: `-0.35 pp`, `C16`: `-1.40 pp`).

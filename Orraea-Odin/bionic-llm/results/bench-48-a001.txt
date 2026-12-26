@@ -1,0 +1,19 @@
+Model: MiniCPM5 2.6B | 2550.66 MiB VRAM (3 slabs) | header=248.1 ms upload=1187.2 ms load_peak_ws=137.9 MiB run_peak_ws=138.5 MiB
+Prompt (5 tok): "The capital of France is" -> prefill 33.52 ms (149.2 tok/s)
+Decode (48 tok): 282.03 ms -> 166.65 tok/s (6.001 ms/tok) | val_errs=0
+GPU breakdown (avg over 4 tokens, total=5.055 ms = 197.83 tok/s):
+  embed                  0.002 ms (  0.0%)
+  attn_norm              0.269 ms (  5.3%)
+  qkv_proj               0.408 ms (  8.1%)
+  qk_norm                0.005 ms (  0.1%)
+  rope_kv                0.094 ms (  1.9%)
+  attention              0.610 ms ( 12.1%)
+  o_proj_add             0.423 ms (  8.4%)
+  ffn_norm               0.270 ms (  5.3%)
+  ffn_gate_up_swiglu     1.614 ms ( 31.9%)
+  ffn_down_add           0.981 ms ( 19.4%)
+  final_norm             0.006 ms (  0.1%)
+  lm_head                0.330 ms (  6.5%)
+  argmax                 0.044 ms (  0.9%)
+Generated IDs: [8181, 899, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 45, 2408, 242, 2410, 30261, 47, 10264, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 46, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 557, 2408, 242]
+Generated Text: " Paris.\"\nprint(check_python_version(3.8))  # Output: True\nprint(check_python_version(3.9))  # Output: False\nprint(check_python_version(3.10)) "

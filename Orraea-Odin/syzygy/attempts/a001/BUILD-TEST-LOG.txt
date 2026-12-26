@@ -1,0 +1,22 @@
+﻿=== SYZYGY a001 Build, Test & Child-Process Cold-H Extraction Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 19:51:46] Starting test runner with 6 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 19:51:46] The random seed sent to every test is: 101909188720340. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 19:51:46] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 19:51:46] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 6 tests in 115.8818ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+SYZ_A001_OK core=5504 ambig_blk=2075 uvs_j4=2412/2880 fm_j4=1270/2880 i2_ret=960/960 i2_fut=1201/1440 i1_fut=126/1440 warm_allocs=0 cold_ok=true corrupt_rej=true
+SYZ_A001_OK core=5504 ambig_blk=2075 uvs_j4=2412/2880 fm_j4=1270/2880 i2_ret=960/960 i2_fut=1201/1440 i1_fut=126/1440 warm_allocs=0 cold_ok=true corrupt_rej=true
+
+=== 4. Separate Child-Process Cold-H Write/Extract/Corrupt Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=1 pe_zeroed=true digest=e586c4378c1ea800becef8ceca5d5fac305269ec4c74e1000415e2415170dd6e
+CHILD_EXTRACT_VERIFY (exit=0): OK pe_zeroed=true reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 i2_ret=960/960 i2_fut=1201/1440 i1_fut=126/1440 i0_ret=691/960 digest=e586c4378c1ea800becef8ceca5d5fac305269ec4c74e1000415e2415170dd6e
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

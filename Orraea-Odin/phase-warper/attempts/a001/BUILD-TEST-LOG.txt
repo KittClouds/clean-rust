@@ -1,0 +1,23 @@
+﻿=== PHASE WARPER a001 Build, Test & Child-Process Cold-H Reboot Log ===
+Odin version:
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 19:10:03] Starting test runner with 8 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 19:10:03] The random seed sent to every test is: 93413533755243. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 19:10:03] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 19:10:03] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 8 tests in 182.6487ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs (RUN-01 == RUN-02) ===
+PW_A001_OK mirror=3328 direct=709632 lru=322800 gcd=331292 v4peer=235674 v4fused=194202 oracle_mis=0 warm_allocs=0 cold_ok=true corrupt_rej=true
+PW_A001_OK mirror=3328 direct=709632 lru=322800 gcd=331292 v4peer=235674 v4fused=194202 oracle_mis=0 warm_allocs=0 cold_ok=true corrupt_rej=true
+
+=== 4. Real Separate OS Child-Process Cold-H Write/Reboot/Corrupt Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=4 inc_before=1 digest=f057cb42236be42562da4bd087b99b4c958650635d03e4a5a98db194146b515d
+CHILD_REBOOT_VERIFY (exit=0): OK inc_before=1 inc_after=2 old_refused=true new_valid=true reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 digest=f057cb42236be42562da4bd087b99b4c958650635d03e4a5a98db194146b515d
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

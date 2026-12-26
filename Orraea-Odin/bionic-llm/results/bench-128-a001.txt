@@ -1,0 +1,19 @@
+Model: MiniCPM5 2.6B | 2550.66 MiB VRAM (3 slabs) | header=44.0 ms upload=1120.0 ms load_peak_ws=138.0 MiB run_peak_ws=138.6 MiB
+Prompt (5 tok): "The capital of France is" -> prefill 36.12 ms (138.4 tok/s)
+Decode (128 tok): 874.86 ms -> 145.17 tok/s (6.889 ms/tok) | val_errs=0
+GPU breakdown (avg over 4 tokens, total=5.803 ms = 172.34 tok/s):
+  embed                  0.002 ms (  0.0%)
+  attn_norm              0.274 ms (  4.7%)
+  qkv_proj               0.404 ms (  7.0%)
+  qk_norm                0.005 ms (  0.1%)
+  rope_kv                0.093 ms (  1.6%)
+  attention              1.433 ms ( 24.7%)
+  o_proj_add             0.428 ms (  7.4%)
+  ffn_norm               0.271 ms (  4.7%)
+  ffn_gate_up_swiglu     1.539 ms ( 26.5%)
+  ffn_down_add           0.976 ms ( 16.8%)
+  final_norm             0.006 ms (  0.1%)
+  lm_head                0.328 ms (  5.7%)
+  argmax                 0.043 ms (  0.7%)
+Generated IDs: [8181, 899, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 45, 2408, 242, 2410, 30261, 47, 10264, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 46, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 557, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 682, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 627, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 732, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29, 40, 35, 739, 2408, 242, 2410, 30261, 47, 9251, 220, 4289, 29, 10059, 84, 3103, 78849, 29]
+Generated Text: " Paris.\"\nprint(check_python_version(3.8))  # Output: True\nprint(check_python_version(3.9))  # Output: False\nprint(check_python_version(3.10))  # Output: False\nprint(check_python_version(3.11))  # Output: False\nprint(check_python_version(3.12))  # Output: False\nprint(check_python_version(3.13))  # Output: False\nprint(check_python_version(3.14))  # Output: False\nprint(check_python_version("

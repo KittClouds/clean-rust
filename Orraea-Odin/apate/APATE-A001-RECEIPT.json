@@ -1,0 +1,135 @@
+{
+    "package":  "apate-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "OWNER GO, 2026-12-24 (own proposal, no written charter)",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "65e75bc111d73ec6f67c489481b5eb51df2ae278a5027dbbe7b9f6e0c774c2c7",
+    "gates":  [
+                  {
+                      "gate":  "AP-G0 determinism and memory",
+                      "verdict":  "PASS",
+                      "checks":  3,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "AP-G1 the shares fit and nobody can promise more",
+                      "verdict":  "PASS",
+                      "checks":  131082,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "AP-G2 the promise holds on every tick",
+                      "verdict":  "PASS",
+                      "checks":  804002,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "AP-G3 the liar against every attack there is",
+                      "verdict":  "PASS",
+                      "checks":  48,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "AP-G4 the price of a wrong answer",
+                      "verdict":  "PASS",
+                      "checks":  624,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "AP-G5 ordinary noise",
+                      "verdict":  "PASS",
+                      "checks":  5,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "AP-G6 receipts and snapshot",
+                      "verdict":  "PASS",
+                      "checks":  67,
+                      "failures":  0,
+                      "note":  ""
+                  }
+              ],
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "other_imports":  0,
+                    "src_context":  0
+                },
+    "hygiene_files":  9,
+    "tests_passed":  7,
+    "runs_byte_identical":  true,
+    "run_sha256":  "9a39947502b702da47d9bcb4f7b8597bed5528271ae0854429871b318e55e263",
+    "gates_summary":  [
+                          "GATES_FAILED=0 CHECKS=935831 ATTACKS=256 FACTS=157"
+                      ],
+    "byte_flip":  "BYTE_FLIP=DIGEST, exit code 4",
+    "tamper_sweep":  "TAMPER_BYTES=1088 TRIED=19299 MISSED=0 INTACT=true FAULTS=[.NONE = 0, .SIZE = 2141, .DIGEST = 8706, .HEADER = 260, .REPLAY = 8192]",
+    "checker":  "CHECKED=612 MISMATCHES=0 FACTS_REPEATED=77/157 NOT_COVERED=whether the liar missed a better attack in long games, small games beyond two ticks and four signs, most chance runs, promise and thrown (asserted here on other ticks), hot_calls",
+    "deliberate_faults":  [
+                              "CAUGHT window_forgets_nothing: unit tests",
+                              "CAUGHT window_starts_empty: unit tests",
+                              "CAUGHT window_off_by_one: unit tests",
+                              "CAUGHT share_too_large: unit tests",
+                              "CAUGHT share_too_small: gates",
+                              "CAUGHT turned_has_no_share: gates",
+                              "CAUGHT rest_to_nobody: unit tests",
+                              "CAUGHT rest_always_right: unit tests",
+                              "CAUGHT throw_one_too_far: unit tests",
+                              "CAUGHT throw_ignores_shares: unit tests",
+                              "CAUGHT die_for_everybody: unit tests",
+                              "CAUGHT shield_before_other_tracker: unit tests",
+                              "CAUGHT signed_v2_is_plain: gates",
+                              "CAUGHT nearest_takes_the_farthest: unit tests",
+                              "CAUGHT print_sees_nothing: gates",
+                              "CAUGHT moods_forgotten: gates",
+                              "CAUGHT key_repeats: unit tests",
+                              "CAUGHT toward_wrong_signs: unit tests",
+                              "CAUGHT four_ways_is_two: unit tests",
+                              "CAUGHT liar_never_goes_seven: gates",
+                              "CAUGHT liar_never_waits: unit tests",
+                              "CAUGHT liar_overspends: unit tests",
+                              "CAUGHT liar_ignores_belief: unit tests",
+                              "CAUGHT liar_forgets_clipped: gates",
+                              "CAUGHT keeps_the_worst: gates",
+                              "CAUGHT step_not_written: unit tests",
+                              "CAUGHT way_there_wrong_layer: unit tests",
+                              "CAUGHT suffer_counts_ticks: unit tests",
+                              "CAUGHT exhaust_stops_early: gates",
+                              "CAUGHT unused_unchecked: unit tests",
+                              "CAUGHT purse_unchecked: unit tests",
+                              "CAUGHT kind_unchecked: unit tests",
+                              "CAUGHT claims_believed: unit tests",
+                              "CAUGHT root_skips_wrong: independent checker",
+                              "CAUGHT root_skips_lies: independent checker",
+                              "CAUGHT lies_unsealed_tail: independent checker",
+                              "CAUGHT digest_unchecked: tamper sweep",
+                              "CAUGHT replay_unchecked: tamper sweep",
+                              "CAUGHT head_unchecked: tamper sweep",
+                              "CLEAN_CONTROL=PASS FAULTS_CAUGHT=39/39"
+                          ],
+    "timing_host":  "QUIET_HOST_BLOCKED",
+    "timing_peak_working_set_bytes":  4186112,
+    "cpu_seconds":  {
+                        "checker":  0.5,
+                        "sweep":  0.1,
+                        "build":  9,
+                        "run2":  278.2,
+                        "timing":  0,
+                        "tests":  1.7,
+                        "faults":  1.7,
+                        "run1":  276.3,
+                        "flip":  0
+                    },
+    "cpu_note":  "own time of each command; the checker and the fault trials start child processes that are not counted",
+    "wall_seconds":  298
+}

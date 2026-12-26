@@ -1,0 +1,708 @@
+#version 460
+#extension GL_ARB_gpu_shader_int64 : require
+layout(local_size_x = 128) in;
+
+// Bit-for-bit exact Vulkan 1.3 compute shader for LST-a003 (Lst_Cell_640, 640 B = 160 u32 words).
+// Zero floats, zero division, zero modulo — mirrors liquid_transducer-a003/src/{lst_types,lst_reservoir,lst_viscosity}.odin.
+
+struct LstCellRaw { uint w[160]; };
+struct LstReceiptRaw { uint w[16]; };
+
+layout(std430, binding = 0) buffer CELLS { LstCellRaw cells[]; };
+// inp[i].x = addr | (label << 8), inp[i].y = unused (or PRNG seed when pc.p1 == 1)
+layout(std430, binding = 1) readonly buffer INP { uvec2 inp_buf[]; };
+layout(std430, binding = 2) writeonly buffer RECS { LstReceiptRaw recs[]; };
+
+layout(push_constant) uniform PC {
+    uint n;      // number of cells
+    uint p0;     // ticks per cell (1 for exact single-step parity, K for multi-tick batch)
+    uint p1;     // 0 = direct single inp[i].x; 1 = PRNG stream per cell seeded from inp[i]
+    uint p2;     // unused
+    uint p3;     // unused
+    uint p4;     // unused
+    uint p5;     // unused
+    uint p6;     // unused
+} pc;
+
+// Exact constants from lst_types.odin / lst_reservoir.odin / lst_viscosity.odin
+const uint PHASE_LIQUID  = 0u;
+const uint PHASE_VISCOUS = 1u;
+const uint PHASE_CRYSTAL = 2u;
+
+const uint EV_NONE           = 0u;
+const uint EV_THICKENED      = 1u;
+const uint EV_CRYSTALLIZED   = 2u;
+const uint EV_MELTED_ABRUPT  = 3u;
+const uint EV_MELTED_GRADUAL = 4u;
+const uint EV_VERNALIS_WAKE  = 5u;
+const uint EV_SOFTENED       = 6u;
+const uint EV_LOCAL_MELT     = 7u;
+const uint EV_LOCAL_FROZEN   = 8u;
+
+const uint ST_CLEAN_CRYSTAL   = 1u;
+const uint ST_PLASTIC_UPDATED = 2u;
+const uint ST_PHASE_CHANGED   = 3u;
+const uint ST_PREDICTED_ONLY  = 4u;
+const uint ST_INPUT_HELD      = 5u;
+
+const uint PLAST_OFF       = 0u;
+const uint PLAST_RELEARN   = 1u;
+const uint PLAST_SELECTIVE = 2u;
+
+const uint LST_NO_SLOT = 0xFFu;
+const uint LST_SLOTS   = 8u;
+
+const uint FLAG_UNWITNESSED  = 1u;
+const uint FLAG_MISMATCH     = 2u;
+const uint FLAG_SHELTER_FULL = 4u;
+const uint FLAG_ENVELOPE     = 8u;
+
+const int LST_FAST_ERROR     = 4;
+const int LST_FAST_CALM      = 2;
+const int LST_FAST_ALARM     = 14;
+const int LST_SLOW_SLACK     = 2;
+const int LST_SLOW_ALARM     = 1600;
+const int LST_MU_START       = 16;
+const int LST_MU_FLOOR       = 12;
+const uint LST_PROBE_TICKS   = 24u;
+const uint LST_PROBE_MISSES  = 3u;
+const uint LST_REARM_TICKS   = 64u;
+const uint LST_ENVELOPE_LEAD = 12u;
+const int LST_THICKEN_ERRORS = 10;
+const int LST_FREEZE_ERRORS  = 6;
+const int LST_SOFTEN_ERRORS  = 24;
+const int LST_FIRM           = 3;
+const uint LST_FREEZE_WAIT   = 128u;
+const int LST_SUSPECT        = 4;
+const int LST_REFREEZE       = 4;
+const uint LST_BROAD         = 4u;
+const int LST_DOUBT          = 2;
+const int LST_READ_MARGIN    = 65536;
+const int LST_READ_MAX       = 2047;
+
+// Byte offsets inside Lst_Cell_640 (640 bytes, 160 u32 words)
+const uint OFF_RE           = 0u;    // [8]i16
+const uint OFF_IM           = 16u;   // [8]i16
+const uint OFF_RES_RE       = 32u;   // [8]i16
+const uint OFF_RES_IM       = 48u;   // [8]i16
+const uint OFF_LATCH        = 64u;   // [8]i16
+const uint OFF_EXTERNAL_T   = 80u;   // u64
+const uint OFF_ELIGIBLE_T   = 88u;   // u64
+const uint OFF_COMMITTED_T  = 96u;   // u64
+const uint OFF_REJECTED_T   = 104u;  // u64
+const uint OFF_LATCH_HELD   = 112u;  // u8
+const uint OFF_SHELTER_LEN  = 113u;  // u8
+const uint OFF_ACTIVE_SH    = 114u;  // u8
+const uint OFF_PHASE        = 115u;  // u8
+const uint OFF_PROBE_TICKS  = 116u;  // u8
+const uint OFF_WINDOW_LEN   = 117u;  // u8
+const uint OFF_FREEZE_WAIT  = 118u;  // u8
+const uint OFF_REARM_TICKS  = 119u;  // u8
+const uint OFF_JOURNAL_ROOT = 120u;  // u64
+const uint OFF_LUT          = 128u;  // u64
+const uint OFF_KNOWN        = 136u;  // u64
+const uint OFF_CONF         = 144u;  // [32]u8
+const uint OFF_JOURNAL_LEN  = 176u;  // u64
+const uint OFF_QUARANTINE   = 184u;  // u64
+const uint OFF_ERRORS       = 192u;  // u64
+const uint OFF_ENV_ERRORS   = 200u;  // u64
+const uint OFF_FAST         = 208u;  // i32
+const uint OFF_SLOW         = 212u;  // i32
+const uint OFF_MU_Q16       = 216u;  // i32
+const uint OFF_PLASTICITY   = 220u;  // u8
+const uint OFF_ENV_W        = 224u;  // [16]i16
+const uint OFF_SHELTER      = 256u;  // [8]Lst_Slot_40 (40 B each)
+const uint OFF_LAST         = 576u;  // Lst_Receipt_64 (64 B = 16 u32)
+
+// Private cell copy held in registers/local memory for fast multi-tick execution
+uint g_w[160];
+
+uint get_u8(uint boff) {
+    uint wi = boff >> 2u;
+    uint sh = (boff & 3u) << 3u;
+    return (g_w[wi] >> sh) & 0xFFu;
+}
+void set_u8(uint boff, uint v) {
+    uint wi = boff >> 2u;
+    uint sh = (boff & 3u) << 3u;
+    g_w[wi] = (g_w[wi] & ~(0xFFu << sh)) | ((v & 0xFFu) << sh);
+}
+int get_i16(uint boff) {
+    uint wi = boff >> 2u;
+    uint sh = (boff & 2u) << 3u;
+    int raw = int((g_w[wi] >> sh) & 0xFFFFu);
+    return (raw << 16) >> 16;
+}
+void set_i16(uint boff, int v) {
+    uint wi = boff >> 2u;
+    uint sh = (boff & 2u) << 3u;
+    g_w[wi] = (g_w[wi] & ~(0xFFFFu << sh)) | ((uint(v) & 0xFFFFu) << sh);
+}
+int get_i32(uint boff) { return int(g_w[boff >> 2u]); }
+void set_i32(uint boff, int v) { g_w[boff >> 2u] = uint(v); }
+uint64_t get_u64(uint boff) {
+    uint wi = boff >> 2u;
+    return uint64_t(g_w[wi]) | (uint64_t(g_w[wi + 1u]) << 32);
+}
+void set_u64(uint boff, uint64_t v) {
+    uint wi = boff >> 2u;
+    g_w[wi] = uint(v & 0xFFFFFFFFUL);
+    g_w[wi + 1u] = uint(v >> 32);
+}
+uint pop64(uint64_t x) {
+    return uint(bitCount(uint(x & 0xFFFFFFFFUL)) + bitCount(uint(x >> 32)));
+}
+
+int lst_conf_get(uint i) {
+    uint b = get_u8(OFF_CONF + ((i >> 1u) & 31u));
+    uint nib = (b >> ((i & 1u) << 2u)) & 15u;
+    return int(nib ^ 8u) - 8;
+}
+void lst_conf_set(uint i, int v) {
+    uint boff = OFF_CONF + ((i >> 1u) & 31u);
+    uint sh = (i & 1u) << 2u;
+    uint b = get_u8(boff);
+    b = (b & ~(15u << sh)) | ((uint(v) & 15u) << sh);
+    set_u8(boff, b);
+}
+
+int lst_clamp(int v, int lo, int hi) {
+    return (v < lo) ? lo : ((v > hi) ? hi : v);
+}
+int lst_rshift_sym(int v, uint sh) {
+    int h = (1 << int(sh)) >> 1;
+    return (v >= 0) ? ((v + h) >> int(sh)) : -((h - v) >> int(sh));
+}
+ivec2 lst_decay(int s, int r, uint k) {
+    int d = r - s;
+    return ivec2(s + (d >> int(k)), d & ((1 << int(k)) - 1));
+}
+uint lst_k_for_phase(uint p) { return (p == 0u) ? 1u : ((p == 1u) ? 3u : 5u); }
+uint lst_gain_for_phase(uint p) { return (p == 0u) ? 128u : ((p == 1u) ? 64u : 32u); }
+uint lst_lane_k(uint i) { return i & 3u; } // {0,1,2,3,0,1,2,3}
+
+// Shelter slot byte helpers (slot s base = OFF_SHELTER + s * 40)
+uint sh_base(uint s) { return OFF_SHELTER + s * 40u; }
+
+void lst_set_phase(uint new_phase) {
+    uint from_k = lst_k_for_phase(get_u8(OFF_PHASE));
+    uint to_k   = lst_k_for_phase(new_phase);
+    for (uint i = 0u; i < 8u; i++) {
+        int rr = get_i16(OFF_RES_RE + i * 2u);
+        int ri = get_i16(OFF_RES_IM + i * 2u);
+        set_i16(OFF_RES_RE + i * 2u, (rr << int(to_k)) >> int(from_k));
+        set_i16(OFF_RES_IM + i * 2u, (ri << int(to_k)) >> int(from_k));
+    }
+    set_u8(OFF_PHASE, new_phase);
+}
+
+void lst_liquid_step(int u) {
+    uint phase = get_u8(OFF_PHASE);
+    int gain = int(lst_gain_for_phase(phase));
+    uint pk = lst_k_for_phase(phase);
+    for (uint i = 0u; i < 8u; i++) {
+        uint k = pk + lst_lane_k(i);
+        ivec2 dx = lst_decay(get_i16(OFF_RE + i * 2u), get_i16(OFF_RES_RE + i * 2u), k);
+        ivec2 dy = lst_decay(get_i16(OFF_IM + i * 2u), get_i16(OFF_RES_IM + i * 2u), k);
+        int x = dx.x, rx = dx.y;
+        int y = dy.x, ry = dy.y;
+        if (i < 4u) {
+            int tmp = x;
+            x = -y;
+            y = tmp;
+            x += u * gain;
+        } else {
+            uint p = (i < 6u) ? 2u : 3u;
+            x -= lst_rshift_sym(y, p);
+            y += lst_rshift_sym(x, p - 1u);
+            x -= lst_rshift_sym(y, p);
+            x -= u * gain;
+        }
+        set_i16(OFF_RE + i * 2u, lst_clamp(x, -511, 511));
+        set_i16(OFF_IM + i * 2u, lst_clamp(y, -511, 511));
+        set_i16(OFF_RES_RE + i * 2u, rx);
+        set_i16(OFF_RES_IM + i * 2u, ry);
+    }
+}
+
+int lst_read_envelope() {
+    int sum = 0;
+    for (uint i = 0u; i < 8u; i++) {
+        sum += get_i16(OFF_RE + i * 2u) * get_i16(OFF_ENV_W + i * 2u)
+             + get_i16(OFF_IM + i * 2u) * get_i16(OFF_ENV_W + (i + 8u) * 2u);
+    }
+    return sum;
+}
+
+void lst_train_envelope(int sum, uint want) {
+    int sgn = (want == 1u) ? 1 : -1;
+    if (sum * sgn > LST_READ_MARGIN) return;
+    for (uint i = 0u; i < 8u; i++) {
+        int wre = get_i16(OFF_ENV_W + i * 2u) + sgn * (get_i16(OFF_RE + i * 2u) >> 4);
+        int wim = get_i16(OFF_ENV_W + (i + 8u) * 2u) + sgn * (get_i16(OFF_IM + i * 2u) >> 4);
+        set_i16(OFF_ENV_W + i * 2u, lst_clamp(wre, -LST_READ_MAX, LST_READ_MAX));
+        set_i16(OFF_ENV_W + (i + 8u) * 2u, lst_clamp(wim, -LST_READ_MAX, LST_READ_MAX));
+    }
+}
+
+bool lst_shelter_add(uint64_t lut, uint64_t known, uint64_t tick) {
+    if (known == 0UL) return true;
+    uint slen = get_u8(OFF_SHELTER_LEN);
+    for (uint s = 0u; s < slen; s++) {
+        uint sb = sh_base(s);
+        uint64_t slut = get_u64(sb + 0u);
+        uint64_t skn  = get_u64(sb + 8u);
+        if (((slut ^ lut) & skn & known) != 0UL) continue;
+        if ((known & ~skn) == 0UL) return true;
+        if ((skn & ~known) == 0UL) {
+            set_u64(sb + 0u, lut & known);
+            set_u64(sb + 8u, known);
+            return true;
+        }
+    }
+    if (slen == LST_SLOTS) return false;
+    uint sb = sh_base(slen);
+    set_u64(sb + 0u, lut & known);
+    set_u64(sb + 8u, known);
+    set_u64(sb + 16u, tick); // born_tick
+    set_u64(sb + 24u, 0UL);  // woke_tick
+    g_w[(sb + 32u) >> 2u] = 0u; // wakes
+    g_w[(sb + 36u) >> 2u] = 0u; // miss + pad
+    set_u8(OFF_SHELTER_LEN, slen + 1u);
+    return true;
+}
+
+uint64_t lst_in_doubt(int evidence) {
+    uint64_t mask = 0UL;
+    for (uint i = 0u; i < 64u; i++) {
+        if (lst_conf_get(i) >= evidence) mask |= (1UL << i);
+    }
+    uint64_t known = get_u64(OFF_KNOWN);
+    mask &= known;
+    uint act = get_u8(OFF_ACTIVE_SH);
+    if (act != LST_NO_SLOT) {
+        uint64_t akn = get_u64(sh_base(act & 7u) + 8u);
+        mask |= akn & ~known;
+    }
+    return mask;
+}
+
+bool lst_keep_ancestor() {
+    if (get_u8(OFF_ACTIVE_SH) != LST_NO_SLOT) return true;
+    uint64_t lut = get_u64(OFF_LUT);
+    uint64_t known = get_u64(OFF_KNOWN);
+    uint64_t tick = get_u64(OFF_EXTERNAL_T);
+    if (!lst_shelter_add(lut, known, tick)) return false;
+    uint slen = get_u8(OFF_SHELTER_LEN);
+    for (uint s = 0u; s < slen; s++) {
+        uint sb = sh_base(s);
+        uint64_t slut = get_u64(sb + 0u);
+        uint64_t skn  = get_u64(sb + 8u);
+        if (((slut ^ lut) & known) == 0UL && (known & ~skn) == 0UL) {
+            set_u8(OFF_ACTIVE_SH, s);
+        }
+    }
+    return true;
+}
+
+void lst_arm_probe() {
+    set_u8(OFF_PROBE_TICKS, 0u);
+    set_u8(OFF_REARM_TICKS, 0u);
+    for (uint s = 0u; s < LST_SLOTS; s++) {
+        set_u8(sh_base(s) + 36u, 0u); // miss = 0
+    }
+}
+
+void lst_forget() {
+    lst_set_phase(PHASE_LIQUID);
+    for (uint i = 0u; i < 8u; i++) g_w[(OFF_CONF >> 2u) + i] = 0u;
+    set_u64(OFF_KNOWN, 0UL);
+    set_i32(OFF_FAST, 0);
+    set_i32(OFF_SLOW, 0);
+    set_u8(OFF_WINDOW_LEN, 0u);
+    set_u8(OFF_FREEZE_WAIT, 0u);
+    set_u8(OFF_ACTIVE_SH, LST_NO_SLOT);
+    lst_arm_probe();
+}
+
+bool lst_melt() {
+    uint64_t doubt = 0UL;
+    if (get_u8(OFF_PLASTICITY) == PLAST_SELECTIVE) {
+        doubt = lst_in_doubt(LST_DOUBT);
+        if (pop64(doubt) >= LST_BROAD) doubt = 0UL;
+    }
+    bool kept = lst_shelter_add(get_u64(OFF_LUT), get_u64(OFF_KNOWN), get_u64(OFF_EXTERNAL_T));
+    lst_forget();
+    set_u64(OFF_QUARANTINE, doubt);
+    return kept;
+}
+
+uint lst_watch(bool wrong, bool trusted) {
+    int fast = get_i32(OFF_FAST);
+    fast = max(0, fast + (wrong ? LST_FAST_ERROR : -LST_FAST_CALM));
+    set_i32(OFF_FAST, fast);
+    int e = wrong ? 256 : 0;
+    int slow = get_i32(OFF_SLOW);
+    int mu_q16 = get_i32(OFF_MU_Q16);
+    bool quiet = (slow == 0);
+    int mu = mu_q16 >> 8;
+    slow = max(0, slow + e - mu - (mu >> 1) - LST_SLOW_SLACK);
+    set_i32(OFF_SLOW, slow);
+    if (quiet && trusted) {
+        int nm = mu_q16 + (((e << 8) - mu_q16) >> 8);
+        set_i32(OFF_MU_Q16, max(LST_MU_FLOOR << 8, nm));
+    }
+    if (fast >= LST_FAST_ALARM) return EV_MELTED_ABRUPT;
+    return (slow >= LST_SLOW_ALARM) ? EV_MELTED_GRADUAL : EV_NONE;
+}
+
+// returns (event, cost, kept_bit)
+uvec3 lst_watch_address(uint addr, uint want, bool wrong) {
+    uint64_t bit = 1UL << addr;
+    int v = lst_conf_get(addr);
+    uint64_t known = get_u64(OFF_KNOWN);
+    uint64_t lut   = get_u64(OFF_LUT);
+    if ((known & bit) == 0UL) {
+        v += (want == 1u) ? 1 : -1;
+        if (v > 0) lut |= bit;
+        if (v < 0) lut &= ~bit;
+        uint ev = EV_NONE;
+        if (v >= LST_REFREEZE || v <= -LST_REFREEZE) {
+            known |= bit;
+            v = 0;
+            ev = EV_LOCAL_FROZEN;
+        }
+        set_u64(OFF_LUT, lut);
+        set_u64(OFF_KNOWN, known);
+        lst_conf_set(addr, v);
+        return uvec3(ev, 1u, 1u);
+    }
+    bool trusted = (v == 0);
+    v = wrong ? min(v + 1, 7) : max(v - 1, 0);
+    lst_conf_set(addr, v);
+    uint ev = lst_watch(wrong, trusted);
+    uint cost = 0u;
+    bool kept = false;
+    if (v >= LST_SUSPECT) {
+        kept = lst_keep_ancestor();
+        known &= ~bit;
+        lut ^= bit;
+        set_u64(OFF_KNOWN, known);
+        set_u64(OFF_LUT, lut);
+        lst_conf_set(addr, 0);
+        set_i32(OFF_FAST, 0);
+        set_i32(OFF_SLOW, 0);
+        ev = EV_LOCAL_MELT;
+        if (pop64(lst_in_doubt(LST_SUSPECT)) >= LST_BROAD) ev = EV_MELTED_GRADUAL;
+        cost = 1u;
+    } else if (ev != EV_NONE && pop64(lst_in_doubt(1)) < LST_BROAD) {
+        set_i32(OFF_FAST, min(get_i32(OFF_FAST), LST_FAST_ALARM - 1));
+        set_i32(OFF_SLOW, min(get_i32(OFF_SLOW), LST_SLOW_ALARM - 1));
+        ev = EV_NONE;
+    }
+    if (ev == EV_MELTED_ABRUPT || ev == EV_MELTED_GRADUAL) {
+        bool mk = lst_melt();
+        return uvec3(ev, cost, mk ? 1u : 0u);
+    }
+    bool okk = kept || (ev == EV_NONE);
+    return uvec3(ev, cost, okk ? 1u : 0u);
+}
+
+void lst_adopt(uint64_t lut, uint64_t known) {
+    uint64_t was = get_u64(OFF_LUT);
+    uint64_t learned = get_u64(OFF_KNOWN);
+    uint64_t quar = get_u64(OFF_QUARANTINE);
+    uint plast = get_u8(OFF_PLASTICITY);
+    uint64_t out_lut = lut;
+    uint64_t out_kn  = known;
+    for (uint i = 0u; i < 64u; i++) {
+        uint64_t bit = 1UL << i;
+        int v = 0;
+        if (plast != PLAST_OFF) {
+            int recent = ((learned & bit) != 0UL) ? lst_rshift_sym(lst_conf_get(i), 1u) : 0;
+            if ((quar & known & bit) != 0UL) {
+                out_kn &= ~bit;
+                out_lut = (out_lut & ~bit) | (was & bit);
+                v = lst_clamp(recent, 1 - LST_REFREEZE, LST_REFREEZE - 1);
+            } else if ((known & bit) != 0UL) {
+                v = lst_clamp(((lut & bit) != 0UL) ? -recent : recent, 0, LST_SUSPECT - 1);
+            }
+            lst_conf_set(i, v);
+            continue;
+        }
+        if (((known >> i) & 1UL) == 1UL) v = (((lut >> i) & 1UL) == 1UL) ? 7 : -7;
+        lst_conf_set(i, v);
+    }
+    set_u64(OFF_LUT, out_lut);
+    set_u64(OFF_KNOWN, out_kn);
+    set_u64(OFF_QUARANTINE, 0UL);
+    lst_set_phase(PHASE_CRYSTAL);
+    set_i32(OFF_FAST, 0);
+    set_i32(OFF_SLOW, 0);
+    set_i32(OFF_MU_Q16, max(get_i32(OFF_MU_Q16), LST_MU_FLOOR << 8));
+    set_u8(OFF_WINDOW_LEN, 0u);
+    set_u8(OFF_PROBE_TICKS, LST_PROBE_TICKS);
+}
+
+uvec2 lst_probe(uint addr, uint want) {
+    uint slen = get_u8(OFF_SHELTER_LEN);
+    if (slen == 0u) return uvec2(EV_NONE, 0u);
+    uint pt = get_u8(OFF_PROBE_TICKS);
+    if (pt >= LST_PROBE_TICKS) {
+        if (get_u8(OFF_PHASE) != PHASE_LIQUID) return uvec2(EV_NONE, 0u);
+        uint rt = get_u8(OFF_REARM_TICKS) + 1u;
+        set_u8(OFF_REARM_TICKS, rt);
+        if (rt < LST_REARM_TICKS) return uvec2(EV_NONE, 0u);
+        lst_arm_probe();
+        pt = 0u;
+    }
+    pt += 1u;
+    set_u8(OFF_PROBE_TICKS, pt);
+    uint best = 0u;
+    uint best_miss = 0xFFu;
+    for (uint s = 0u; s < slen; s++) {
+        uint sb = sh_base(s);
+        uint64_t slut = get_u64(sb + 0u);
+        uint64_t skn  = get_u64(sb + 8u);
+        uint miss = get_u8(sb + 36u);
+        uint sw = sb >> 2u;
+        uint slut_bit = ((addr < 32u) ? (g_w[sw] >> addr) : (g_w[sw + 1u] >> (addr - 32u))) & 1u;
+        uint skn_bit  = ((addr < 32u) ? (g_w[sw + 2u] >> addr) : (g_w[sw + 3u] >> (addr - 32u))) & 1u;
+        if (skn_bit == 0u || slut_bit != want) {
+            miss += 1u;
+            set_u8(sb + 36u, miss);
+        }
+        if (s == 0u || miss < best_miss) {
+            best = s;
+            best_miss = miss;
+        }
+    }
+    if (pt < LST_PROBE_TICKS || best_miss > LST_PROBE_MISSES) return uvec2(EV_NONE, slen);
+    uint bsb = sh_base(best);
+    g_w[(bsb + 32u) >> 2u] += 1u;
+    set_u64(bsb + 24u, get_u64(OFF_EXTERNAL_T));
+    uint64_t blut = get_u64(bsb + 0u);
+    uint64_t bkn  = get_u64(bsb + 8u);
+    lst_adopt(blut, bkn);
+    set_u8(OFF_ACTIVE_SH, best);
+    return uvec2(EV_VERNALIS_WAKE, slen);
+}
+
+void lst_learn(uint addr, uint out_bit, uint want) {
+    bool is_liq = (get_u8(OFF_PHASE) == PHASE_LIQUID);
+    int step = is_liq ? 2 : 1;
+    int need = is_liq ? 2 : 3;
+    int v = lst_clamp(lst_conf_get(addr) + ((want == 1u) ? step : -step), -7, 7);
+    lst_conf_set(addr, v);
+    uint64_t bit = 1UL << addr;
+    set_u64(OFF_KNOWN, get_u64(OFF_KNOWN) | bit);
+    uint64_t lut = get_u64(OFF_LUT);
+    if (out_bit == 0u && v >= need) lut |= bit;
+    if (out_bit == 1u && v <= -need) lut &= ~bit;
+    set_u64(OFF_LUT, lut);
+}
+
+uint64_t lst_firm() {
+    uint64_t mask = 0UL;
+    uint64_t lut = get_u64(OFF_LUT);
+    for (uint i = 0u; i < 64u; i++) {
+        int v = lst_conf_get(i);
+        if (((lut >> i) & 1UL) == 0UL) v = -v;
+        if (v >= LST_FIRM) mask |= (1UL << i);
+    }
+    return mask & get_u64(OFF_KNOWN);
+}
+
+uint lst_settle() {
+    if (get_u8(OFF_WINDOW_LEN) < 64u) return EV_NONE;
+    uint64_t errs = get_u64(OFF_ERRORS);
+    int newer = int(bitCount(uint(errs & 0xFFFFFFFFUL)));
+    int older = int(bitCount(uint(errs >> 32)));
+    int total = newer + older;
+    uint phase = get_u8(OFF_PHASE);
+    if (phase == PHASE_LIQUID) {
+        if (total > LST_THICKEN_ERRORS) return EV_NONE;
+        lst_set_phase(PHASE_VISCOUS);
+        return EV_THICKENED;
+    }
+    if (total <= LST_FREEZE_ERRORS && newer <= older + 1) {
+        uint64_t firm = lst_firm();
+        uint64_t known = get_u64(OFF_KNOWN);
+        uint fw = get_u8(OFF_FREEZE_WAIT);
+        if (firm != known && fw < LST_FREEZE_WAIT) {
+            set_u8(OFF_FREEZE_WAIT, fw + 1u);
+            return EV_NONE;
+        }
+        set_u64(OFF_KNOWN, firm);
+        set_u64(OFF_QUARANTINE, 0UL);
+        if (get_u8(OFF_PLASTICITY) != PLAST_OFF) {
+            for (uint i = 0u; i < 8u; i++) g_w[(OFF_CONF >> 2u) + i] = 0u;
+        }
+        lst_set_phase(PHASE_CRYSTAL);
+        set_i32(OFF_FAST, 0);
+        set_i32(OFF_SLOW, 0);
+        set_i32(OFF_MU_Q16, max(total << 2, LST_MU_FLOOR) << 8);
+        return EV_CRYSTALLIZED;
+    }
+    if (total >= LST_SOFTEN_ERRORS) {
+        lst_forget();
+        return EV_SOFTENED;
+    }
+    return EV_NONE;
+}
+
+void lst_snapshot(uint status, uint event, uint out_bit, uint flags, uint cost) {
+    uint base = OFF_LAST >> 2u;
+    for (uint i = 0u; i < 16u; i++) g_w[base + i] = 0u;
+    set_u64(OFF_LAST + 0u, get_u64(OFF_LUT));
+    set_u64(OFF_LAST + 8u, get_u64(OFF_KNOWN));
+    uint liq_s = 0u, liq_a = 0u, lsigns = 0u;
+    for (uint i = 0u; i < 8u; i++) {
+        int x = get_i16(OFF_RE + i * 2u);
+        int y = get_i16(OFF_IM + i * 2u);
+        uint b = 1u << i;
+        if (x < 0) liq_s |= b;
+        if (y < 0) liq_s |= (b << 8u);
+        if (x >= 32 || x <= -32) liq_a |= b;
+        if (y >= 32 || y <= -32) liq_a |= (b << 8u);
+        if (get_i16(OFF_LATCH + i * 2u) < 0) lsigns |= b;
+    }
+    g_w[base + 4u] = (liq_s & 0xFFFFu) | ((liq_a & 0xFFFFu) << 16u);
+    g_w[base + 5u] = (lsigns & 0xFFu) | ((get_u8(OFF_LATCH_HELD) & 0xFFu) << 8u)
+                   | ((status & 0xFFu) << 16u) | ((flags & 0xFFu) << 24u);
+    set_u64(OFF_LAST + 24u, get_u64(OFF_COMMITTED_T));
+    set_i32(OFF_LAST + 32u, get_i32(OFF_FAST));
+    set_i32(OFF_LAST + 36u, get_i32(OFF_SLOW));
+    set_i32(OFF_LAST + 40u, get_i32(OFF_MU_Q16) >> 8);
+    g_w[base + 11u] = cost;
+    uint ph = get_u8(OFF_PHASE);
+    g_w[base + 12u] = (ph & 0xFFu) | ((event & 0xFFu) << 8u)
+                    | ((get_u8(OFF_ACTIVE_SH) & 0xFFu) << 16u)
+                    | ((lst_k_for_phase(ph) & 0xFFu) << 24u);
+    g_w[base + 13u] = (lst_gain_for_phase(ph) & 0xFFFFu) | ((out_bit & 0xFFFFu) << 16u);
+    // origin_root (bytes 56..64) stays 0 until sealed
+}
+
+uint64_t lst_receipt_root(uint64_t prev_root) {
+    uint base = OFF_LAST >> 2u;
+    uint64_t h = prev_root ^ 0x4C53542D41303031UL;
+    for (uint i = 0u; i < 7u; i++) {
+        uint64_t wi = uint64_t(g_w[base + i * 2u]) | (uint64_t(g_w[base + i * 2u + 1u]) << 32);
+        h = (h ^ wi) * 0x9E3779B97F4A7C15UL;
+        h ^= (h >> 29);
+    }
+    return h;
+}
+
+void lst_journal() {
+    uint64_t root = lst_receipt_root(get_u64(OFF_JOURNAL_ROOT));
+    set_u64(OFF_LAST + 56u, root);
+    set_u64(OFF_JOURNAL_ROOT, root);
+    set_u64(OFF_JOURNAL_LEN, get_u64(OFF_JOURNAL_LEN) + 1UL);
+}
+
+void lst_tick(uint addr, uint label) {
+    set_u64(OFF_EXTERNAL_T, get_u64(OFF_EXTERNAL_T) + 1UL);
+    if (addr > 63u) {
+        set_u64(OFF_REJECTED_T, get_u64(OFF_REJECTED_T) + 1UL);
+        lst_snapshot(ST_INPUT_HELD, EV_NONE, 0u, 0u, 0u);
+        return;
+    }
+    set_u64(OFF_ELIGIBLE_T, get_u64(OFF_ELIGIBLE_T) + 1UL);
+    uint64_t bit = 1UL << addr;
+    uint ruled = uint((get_u64(OFF_LUT) >> addr) & 1UL);
+    uint out_bit = ruled;
+    uint flags = ((get_u64(OFF_KNOWN) & bit) == 0UL) ? FLAG_UNWITNESSED : 0u;
+    lst_liquid_step(((addr & 1u) == 1u) ? 1 : -1);
+    int sum = 0;
+    uint phase = get_u8(OFF_PHASE);
+    if (phase != PHASE_CRYSTAL) {
+        sum = lst_read_envelope();
+        uint wlen = get_u8(OFF_WINDOW_LEN);
+        uint e_cnt = pop64(get_u64(OFF_ENV_ERRORS));
+        uint r_cnt = pop64(get_u64(OFF_ERRORS));
+        if (wlen == 64u && (e_cnt + LST_ENVELOPE_LEAD) <= r_cnt) {
+            out_bit = (sum >= 0) ? 1u : 0u;
+            flags |= FLAG_ENVELOPE;
+        }
+    }
+    if (label == 0u) {
+        uint st = (phase == PHASE_CRYSTAL) ? ST_CLEAN_CRYSTAL : ST_PREDICTED_ONLY;
+        lst_snapshot(st, EV_NONE, out_bit, flags, 0u);
+        return;
+    }
+    set_u64(OFF_COMMITTED_T, get_u64(OFF_COMMITTED_T) + 1UL);
+    uint want = (label == 2u) ? 1u : 0u;
+    bool wrong = (ruled != want);
+    if (out_bit != want) flags |= FLAG_MISMATCH;
+    set_u64(OFF_ERRORS, (get_u64(OFF_ERRORS) << 1) | (wrong ? 1UL : 0UL));
+    uint nwlen = get_u8(OFF_WINDOW_LEN);
+    set_u8(OFF_WINDOW_LEN, min(nwlen + 1u, 64u));
+
+    uint ev = EV_NONE;
+    uint cost = 0u;
+    if (phase == PHASE_CRYSTAL) {
+        bool kept = true;
+        if (get_u8(OFF_PLASTICITY) == PLAST_OFF) {
+            ev = lst_watch(wrong, true);
+            if (ev != EV_NONE) kept = lst_melt();
+        } else {
+            uvec3 wr = lst_watch_address(addr, want, wrong);
+            ev = wr.x; cost = wr.y; kept = (wr.z != 0u);
+        }
+        if (!kept) flags |= FLAG_SHELTER_FULL;
+    } else {
+        uint env_wrong = (((sum >= 0) ? 1u : 0u) != want) ? 1u : 0u;
+        set_u64(OFF_ENV_ERRORS, (get_u64(OFF_ENV_ERRORS) << 1) | uint64_t(env_wrong));
+        lst_train_envelope(sum, want);
+        uvec2 pr = lst_probe(addr, want);
+        ev = pr.x; cost = pr.y;
+        if (ev == EV_NONE) {
+            lst_learn(addr, ruled, want);
+            cost += 1u;
+            ev = lst_settle();
+        }
+    }
+    uint st = (ev != EV_NONE) ? ST_PHASE_CHANGED : ((get_u8(OFF_PHASE) == PHASE_CRYSTAL) ? ST_CLEAN_CRYSTAL : ST_PLASTIC_UPDATED);
+    lst_snapshot(st, ev, out_bit, flags, cost);
+    if (ev != EV_NONE) lst_journal();
+}
+
+uint64_t sm64_next(inout uint64_t state) {
+    state += 0x9E3779B97F4A7C15UL;
+    uint64_t z = state;
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+    return z ^ (z >> 31);
+}
+
+void main() {
+    uint idx = gl_GlobalInvocationID.x;
+    if (idx >= pc.n) return;
+    for (uint i = 0u; i < 160u; i++) g_w[i] = cells[idx].w[i];
+
+    uint ticks = (pc.p0 == 0u) ? 1u : pc.p0;
+    uvec2 iv = inp_buf[idx];
+    if (pc.p1 == 0u) {
+        uint addr  = iv.x & 0xFFu;
+        uint label = (iv.x >> 8u) & 0xFFu;
+        for (uint t = 0u; t < ticks; t++) {
+            lst_tick(addr, label);
+        }
+    } else {
+        uint64_t rng = uint64_t(iv.x) | (uint64_t(iv.y) << 32);
+        for (uint t = 0u; t < ticks; t++) {
+            uint64_t r = sm64_next(rng);
+            uint addr = uint(r & 63UL);
+            // Simple non-trivial parity/switch rule for multi-tick stress & benchmarking
+            uint64_t target_mask = (t < (ticks >> 1u)) ? 0x6996966996696996UL : 0x9669699669969669UL;
+            uint want = uint((target_mask >> addr) & 1UL);
+            uint lbl = (want == 1u) ? 2u : 1u;
+            lst_tick(addr, lbl);
+        }
+    }
+
+    for (uint i = 0u; i < 160u; i++) cells[idx].w[i] = g_w[i];
+    uint rbase = OFF_LAST >> 2u;
+    for (uint i = 0u; i < 16u; i++) recs[idx].w[i] = g_w[rbase + i];
+}

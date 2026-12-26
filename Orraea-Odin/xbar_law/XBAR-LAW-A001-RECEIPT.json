@@ -1,0 +1,131 @@
+{
+    "package":  "xbar-law-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "Owner, 2026-12-25: owner go (build specification xbar-law-a001)",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "321569e324bc9ad26491cbd07553a7799edde12fc89a6a5501f4c7d4f05ff53e",
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "div_mod_hits":  0,
+                    "other_imports":  0
+                },
+    "hygiene_files":  9,
+    "neighbour_files_unchanged":  114,
+    "tests_passed":  21,
+    "gates_failed":  0,
+    "checks":  60,
+    "records":  53,
+    "chain_head":  "20cd0900db750b0c",
+    "runs_byte_identical":  true,
+    "run_sha256":  "8e4fbaf2ea5ef396cce91e9ea7f159fb7867566e47aa5bd83f68e2620fcc1f80",
+    "snapshot_sha256":  "209d38d6029a58f948a62c813f0cd3bba023994718493d2b868f9693850ba069",
+    "gates":  [
+                  "XB-G0 PASS  allocations in 10,000 warm rounds: 0",
+                  "XB-G1 PASS  11 static checks",
+                  "XB-G2 PASS  defects 0 0 | 824 2635, nearest other order 979",
+                  "XB-G3 PASS  tug 3326 against 0",
+                  "XB-G4 PASS  covered 88, then 62; circle 35 (r_sq 24), then 11 (r_sq 8)",
+                  "XB-G5 PASS  0 mismatches, evaluations 768 against 6144, checks 30 against 240",
+                  "  TINY     false 0/10 chain 10/10 modulate 10/10 | false 0/100 chain 100 (as a sum   0) modulate 100",
+                  "  RARE     false 0/10 chain  9/10 modulate 10/10 | false 0/100 chain  96 (as a sum   0) modulate 100",
+                  "  BURST    false 0/10 chain 10/10 modulate 10/10 | false 0/100 chain  94 (as a sum   1) modulate  99",
+                  "  OFTEN    false 0/10 chain  4/10 modulate  7/10 | false 0/100 chain  31 (as a sum   0) modulate  58",
+                  "  GROWS    false 0/10 chain  0/10 modulate 10/10 | false 0/100 chain   4 (as a sum  96) modulate 100",
+                  "  BELL     false 0/10 chain  0/10 modulate 10/10 | false 0/100 chain   6 (as a sum  73) modulate 100",
+                  "  WIDE     false 0/10 chain  0/10 modulate  8/10 | false 0/100 chain   0 (as a sum  26) modulate  94",
+                  "  ONE_SIDE false 0/10 chain  6/10 modulate  9/10 | false 0/100 chain  64 (as a sum  32) modulate  93",
+                  "XB-G6 PASS  false compositions 0/80 and 0/800, drift 0",
+                  "CHECKS=60 FAILED=0 RECORDS=53 CHAIN_HEAD=20cd0900db750b0c",
+                  "LEAKS=0 BAD_FREES=0"
+              ],
+    "byte_flip":  "BYTE_FLIP fault=DIGEST (exit 4)",
+    "tamper_sweep":  "TAMPER_BYTES=3440 TRIED=68544 MISSED=0 FAULTS=[.NONE = 0, .SIZE = 6948, .HEAD = 108, .DIGEST = 30888, .CHAIN = 30600]",
+    "checker":  "CHECKER VALUES=335 RECEIPTS=53 RECEIPT_FIELDS=583 MISMATCHES=0",
+    "attack":  [
+                   "NOISE_ONLY TINY     false compositions 0 of 1500",
+                   "NOISE_ONLY RARE     false compositions 0 of 1500",
+                   "NOISE_ONLY BURST    false compositions 0 of 1500",
+                   "NOISE_ONLY OFTEN    false compositions 0 of 1500",
+                   "NOISE_ONLY GROWS    false compositions 0 of 1500",
+                   "NOISE_ONLY BELL     false compositions 0 of 1500",
+                   "NOISE_ONLY WIDE     false compositions 0 of 1500",
+                   "NOISE_ONLY ONE_SIDE false compositions 0 of 1500",
+                   "NOISE_ONLY total 0 of 12000",
+                   "NO_NOISE COMP_SINGLE   exact 1500 (elsewhere wrong   0, dearer than the target 0)  partly   0 (  0 differ at under six of half B)  abstained   0  of 1500",
+                   "NO_NOISE COMP_ADD      exact 1469 (elsewhere wrong   0, dearer than the target 0)  partly  31 ( 31 differ at under six of half B)  abstained   0  of 1500",
+                   "NO_NOISE COMP_CHAIN2   exact 1496 (elsewhere wrong   1, dearer than the target 0)  partly   4 (  4 differ at under six of half B)  abstained   0  of 1500",
+                   "NO_NOISE COMP_MODULATE exact 1321 (elsewhere wrong   7, dearer than the target 0)  partly 179 (179 differ at under six of half B)  abstained   0  of 1500",
+                   "NO_NOISE COMP_SWITCH   exact 1404 (elsewhere wrong   1, dearer than the target 0)  partly  96 ( 96 differ at under six of half B)  abstained   0  of 1500",
+                   "NO_NOISE COMP_CHAIN3   exact 1416 (elsewhere wrong   9, dearer than the target 0)  partly  84 ( 84 differ at under six of half B)  abstained   0  of 1500",
+                   "DRIFT 0"
+               ],
+    "planted_faults":  [
+                           "FAULTS PLANTED=52 CAUGHT=52 BY_TESTS=49 BY_GATES=2 BY_CHECKER=1"
+                       ],
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "cpu_before_permille":  101,
+                   "cpu_after_permille":  119,
+                   "peak_working_set_bytes":  4345856,
+                   "DRC_CHAIN3":  {
+                                      "p50_ps":  37020,
+                                      "p95_ps":  65300
+                                  },
+                   "COMMUTATOR_2":  {
+                                        "p50_ps":  2782000,
+                                        "p95_ps":  4689200
+                                    },
+                   "BUILD_POOL_6x128":  {
+                                            "p50_ps":  25482000,
+                                            "p95_ps":  41210000
+                                        },
+                   "COMPILE_FROM_POOL":  {
+                                             "p50_ps":  136860000,
+                                             "p95_ps":  213190000
+                                         },
+                   "CERTIFY_SUB_2D":  {
+                                          "p50_ps":  20338000,
+                                          "p95_ps":  31398000
+                                      },
+                   "SHAPE_A004":  {
+                                      "p50_ps":  11526000,
+                                      "p95_ps":  20974000
+                                  },
+                   "seen":  0
+               },
+    "cpu_counted_by_job_object":  true,
+    "asked_part":  {
+                       "cpu_seconds":  46.9,
+                       "wall_seconds":  40
+                   },
+    "with_attack_and_faults":  {
+                                   "cpu_seconds":  317.7,
+                                   "wall_seconds":  82
+                               },
+    "peak_resident_mib":  {
+                              "build":  282.7,
+                              "tests":  313.4,
+                              "drawn_build":  227.1,
+                              "run1":  4.3,
+                              "run2":  4.4,
+                              "flip":  4.2,
+                              "sweep":  4.2,
+                              "checker":  23.7,
+                              "timing":  4.2,
+                              "attacks":  4.4,
+                              "faults":  16.7
+                          },
+    "largest_process_peak_commit_bytes":  923078656,
+    "within_budget":  {
+                          "cpu_300_asked_part":  true,
+                          "cpu_300_everything":  false,
+                          "wall_600":  true,
+                          "memory_512mib_own_programs":  true,
+                          "memory_512mib_compiler":  true
+                      }
+}

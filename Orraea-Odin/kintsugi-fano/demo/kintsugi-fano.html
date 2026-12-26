@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kintsugi: any picture</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 24px 16px; background: #16130f; color: #e9e1d5; font: 16px/1.5 Georgia, serif; }
+main { max-width: 640px; margin: 0 auto; }
+h1 { margin: 0; font-size: 28px; font-weight: normal; }
+p { margin: 6px 0 14px; color: #b9ad9c; }
+canvas { display: block; width: 100%; touch-action: none; cursor: crosshair; background: #0c0a08; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+button, select, .file { font: 15px system-ui, sans-serif; color: inherit; background: #2a241d; border: 1px solid #5a4d3c; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover, .file:hover { background: #3a3228; }
+button[aria-pressed=true] { background: #e3b341; color: #16130f; border-color: #e3b341; }
+button:focus-visible, select:focus-visible, input:focus-visible, .file:focus-within { outline: 2px solid #e3b341; outline-offset: 2px; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label { font: 15px system-ui, sans-serif; }
+input[type=color] { width: 44px; height: 36px; padding: 2px; vertical-align: middle; background: #2a241d; border: 1px solid #5a4d3c; border-radius: 6px; }
+#say { min-height: 3em; color: #e3b341; }
+</style>
+<main>
+<h1>Kintsugi, any picture</h1>
+<p>Break it, scribble on it, or paint something new. No cell knows what the picture shows. Each follows one law with far-away partners. Mended places keep a gold edge.</p>
+<canvas id="c" width="1024" height="1024" aria-label="The picture, 32 by 32 cells"></canvas>
+<div id="say" role="status"></div>
+<div class="row" role="group" aria-label="Brush">
+<button data-tool="smash" aria-pressed="true">Break</button>
+<button data-tool="lie" aria-pressed="false">Scribble</button>
+<button data-tool="paint" aria-pressed="false">Paint</button>
+<input type="color" id="colour" value="#4fb3a5" aria-label="Paint colour">
+<label>Brush <select id="size"><option value="1">1 cell</option><option value="3">3 cells</option><option value="5" selected>5 cells</option><option value="9">9 cells</option></select></label>
+</div>
+<div class="row">
+<button id="hole">Hole of 21 x 21</button>
+<button id="wrong">Wrong patch of 19 x 19</button>
+<button id="much">Hole of 22 x 22</button>
+</div>
+<div class="row">
+<label>Picture <select id="pick"><option value="bowl">Bowl</option><option value="hills">Hills</option><option value="static">Pure noise</option></select></label>
+<label class="file">Use my own picture<input type="file" id="file" accept="image/*"></label>
+<button id="again">Start over</button>
+</div>
+<div class="row">
+<label><input type="checkbox" id="wait"> Wait while I break things</label>
+<button id="go">Heal now</button>
+</div>
+</main>
+<script>
+"use strict"
+// RULE-BEGIN
+const N = 32, SEAT = [[26, 22], [14, 30], [3, 12], [25, 10], [24, 0], [15, 20], [4, 2]], POINT = [1, 2, 4, 3, 6, 7, 5]
+const cellOf = (f, i) => ((f / N | 0) + SEAT[i][1]) % N * N + (f % N + SEAT[i][0]) % N
+const PLACE = new Int32Array(N * N * 7) // where each member of each family is kept
+for (let f = 0; f < N * N; f++) for (let i = 0; i < 7; i++) PLACE[f * 7 + i] = cellOf(f, i) * 7 + i
+// All seven numbers of all cells from the colours.
+function draw(colours) {
+  const s = new Int16Array(N * N * 7)
+  for (let f = 0; f < N * N; f++) for (let i = 0; i < 7; i++) {
+    let v = 0
+    for (let b = 0; b < 3; b++) if (POINT[i] >> b & 1) v ^= colours[cellOf(f, b) * 3 + b]
+    s[PLACE[f * 7 + i]] = v
+  }
+  return s
+}
+// A cell gives up when more of its numbers are denied than confirmed, by at least the bar. -1 is a lost number.
+function doubt(s, bar) {
+  const against = new Int8Array(N * N)
+  for (let f = 0; f < N * N; f++) {
+    let good = 0, bad = 0
+    for (let l = 0; l < 7; l++) {
+      const i = l, j = (l + 1) % 7, k = (l + 3) % 7, a = s[PLACE[f * 7 + i]], b = s[PLACE[f * 7 + j]], c = s[PLACE[f * 7 + k]]
+      if (a < 0 || b < 0 || c < 0) continue
+      const m = 1 << i | 1 << j | 1 << k
+      if ((a ^ b ^ c) === 0) good |= m; else bad |= m
+    }
+    for (let i = 0; i < 7; i++) against[cellOf(f, i)] += (bad & ~good) >> i & 1 ? 1 : good >> i & 1 ? -1 : 0
+  }
+  let n = 0
+  for (let c = 0; c < N * N; c++) if (against[c] >= bar) { s.fill(-1, c * 7, c * 7 + 7); n++ }
+  return n
+}
+// Every number becomes what most of its lines and itself say, if that is clear.
+function mend(s) {
+  const was = s.slice()
+  let n = 0
+  for (let f = 0; f < N * N; f++) for (let i = 0; i < 7; i++) {
+    const own = was[PLACE[f * 7 + i]], said = own < 0 ? [] : [own]
+    for (const [p, q] of [[1, 3], [6, 2], [4, 5]]) {
+      const a = was[PLACE[f * 7 + (i + p) % 7]], b = was[PLACE[f * 7 + (i + q) % 7]]
+      if (a >= 0 && b >= 0) said.push(a ^ b)
+    }
+    const count = said.map(x => said.filter(y => y === x).length), most = Math.max(0, ...count)
+    const lead = new Set(said.filter((x, k) => count[k] === most))
+    if (lead.size === 1 && !lead.has(own)) { s[PLACE[f * 7 + i]] = [...lead][0]; n++ }
+  }
+  return n
+}
+const BARS = [7, 5, 3, 1]
+function heal(s) {
+  for (let r = 0; r < 12; r++) { let n = 0; for (const b of BARS) n += doubt(s, b); n += mend(s); if (!n) return r }
+  return 12
+}
+// RULE-END
+const el = id => document.getElementById(id), g = el("c").getContext("2d", { willReadFrequently: true })
+let colours, whole, now, gold, beat = 0, quiet = 0, busy = false, holding = false, tool = "smash", hurtCells = new Set(), last = null
+const say = t => { el("say").textContent = t }
+const noise = () => Math.random() * 256 | 0
+function scene(name) {
+  const c = new Uint8Array(N * N * 3), put = (x, y, r, gr, b) => { if (x >= 0 && y >= 0 && x < N && y < N) c.set([r, gr, b], (y * N + x) * 3) }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (name === "static") put(x, y, noise(), noise(), noise())
+    else if (name === "hills") {
+      const h1 = 17 + 4 * Math.sin(x / 5), h2 = 23 + 3 * Math.sin(x / 3.5 + 2), sun = Math.hypot(x - 23, y - 8)
+      if (y > h2) put(x, y, 34 + x, 74 + y, 52); else if (y > h1) put(x, y, 70, 98 + x, 110)
+      else if (sun < 4) put(x, y, 255, 214, 130); else put(x, y, 250 - y * 5, 150 + y * 3, 120 + y * 6)
+    } else {
+      put(x, y, 38 + y, 33 + (y >> 1), 40)
+      if (y > 25) put(x, y, 74 + x, 50 + (x >> 1), 38)
+      const dy = y - 12, wide = dy < 0 || dy > 13 ? -1 : dy < 11 ? 12 - dy * dy * 0.075 : dy < 12 ? 3 : 5, dx = Math.abs(x - 15.5)
+      if (dx < wide) { const l = 200 - 5 * (x - 5) - dy * 3; put(x, y, l, l * 0.55 | 0, l * 0.38 | 0) }
+      if (dx < 12 && dy === 0) put(x, y, 236, 190, 92)
+      if (dy > 1 && dy < 10 && dx < wide && Math.abs(x - 13 - 2 * Math.sin(dy * 1.1)) < 0.8) put(x, y, 236, 190, 92)
+    }
+  }
+  return c
+}
+function load(c) {
+  colours = c; whole = draw(c); now = whole.slice(); gold = new Uint8Array(N * N); hurtCells.clear(); busy = false; beat = 0
+  say("Drag across the picture."); show()
+}
+const cellOk = c => { for (let i = 0; i < 7; i++) if (now[c * 7 + i] !== whole[c * 7 + i]) return false; return true }
+const differ = () => { let n = 0; for (let c = 0; c < N * N; c++) if (!cellOk(c)) n++; return n }
+function show() {
+  const z = 32
+  g.fillStyle = "#0c0a08"; g.fillRect(0, 0, 1024, 1024)
+  for (let c = 0; c < N * N; c++) {
+    const [r, gr, b] = now.subarray(c * 7, c * 7 + 3), x = c % N * z, y = (c / N | 0) * z
+    if (r < 0 || gr < 0 || b < 0) continue
+    g.fillStyle = `rgb(${r},${gr},${b})`; g.fillRect(x, y, z, z)
+    if (gold[c]) { g.strokeStyle = "#ffd76a"; g.lineWidth = 2; g.strokeRect(x + 2, y + 2, z - 4, z - 4) }
+  }
+}
+function lose(c) { now.fill(-1, c * 7, c * 7 + 7); hurtCells.add(c) }
+function lie(c) { for (let i = 0; i < 7; i++) now[c * 7 + i] = noise(); hurtCells.add(c) }
+// A new colour with its notes, in the picture as it should be and as it is.
+function paint(c, rgb) {
+  for (let i = 0; i < 3; i++) {
+    const change = whole[c * 7 + i] ^ rgb[i], y = (c / N | 0) + N - SEAT[i][1], x = c % N + N - SEAT[i][0], f = y % N * N + x % N
+    for (let j = 0; j < 7; j++) if (POINT[j] >> i & 1) { const p = PLACE[f * 7 + j]; whole[p] ^= change; if (now[p] >= 0) now[p] ^= change }
+    colours[c * 3 + i] = rgb[i]
+  }
+}
+function fresh() { if (!busy) { hurtCells.clear(); gold.fill(0) } busy = true; beat = 0; quiet = 0 }
+function square(k, f) {
+  fresh()
+  const x0 = Math.random() * N | 0, y0 = Math.random() * N | 0
+  for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) f((y0 + y) % N * N + (x0 + x) % N)
+  say(hurtCells.size + " of 1024 cells damaged."); show()
+}
+function touch(e) {
+  const r = el("c").getBoundingClientRect(), at = [(e.clientX - r.left) / r.width * N | 0, (e.clientY - r.top) / r.height * N | 0], from = last || at
+  last = at
+  const steps = Math.max(1, Math.abs(at[0] - from[0]), Math.abs(at[1] - from[1])), k = +el("size").value, h = k >> 1
+  if (tool === "paint" && busy) { say("Let it heal first, then paint."); return }
+  if (tool !== "paint") fresh()
+  const hex = el("colour").value, rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), seen = new Set()
+  for (let s = 0; s <= steps; s++) {
+    const cx = Math.round(from[0] + (at[0] - from[0]) * s / steps), cy = Math.round(from[1] + (at[1] - from[1]) * s / steps)
+    for (let y = cy - h; y <= cy + h; y++) for (let x = cx - h; x <= cx + h; x++) if (x >= 0 && y >= 0 && x < N && y < N) seen.add(y * N + x)
+  }
+  for (const c of seen) if (tool === "paint") { paint(c, rgb); gold[c] = 0 } else if (tool === "smash") lose(c); else if (!hurtCells.has(c)) lie(c)
+  say(tool === "paint" ? "Painted, notes and all. This is the picture now." : hurtCells.size + " of 1024 cells damaged.")
+  show()
+}
+function tick() {
+  if (!busy || holding || el("wait").checked) return
+  step()
+}
+function step() {
+  const phase = beat % 5
+  let n
+  if (phase < 4) { n = doubt(now, BARS[phase]); if (n) say(n + (n === 1 ? " cell doubts itself" : " cells doubt themselves") + " and gives up its numbers.") }
+  else { const before = now.slice(); n = mend(now); for (let c = 0; c < N * N; c++) if (before.subarray(c * 7, c * 7 + 3).some((v, i) => v !== now[c * 7 + i])) gold[c] = 1 }
+  quiet = n ? 0 : quiet + 1; beat++
+  if (quiet >= 5) {
+    busy = false
+    const d = differ()
+    say(d ? "At rest, but " + d + " cells could not come back. Too much was gone." : "Whole again. " + hurtCells.size + " cells were damaged.")
+  }
+  show()
+}
+el("c").onpointerdown = e => { holding = true; last = null; el("c").setPointerCapture(e.pointerId); touch(e) }
+el("c").onpointermove = e => { if (holding) touch(e) }
+el("c").onpointerup = el("c").onpointercancel = () => { holding = false; last = null }
+for (const b of document.querySelectorAll("[data-tool]")) b.onclick = () => { tool = b.dataset.tool; for (const o of document.querySelectorAll("[data-tool]")) o.setAttribute("aria-pressed", o === b) }
+el("hole").onclick = () => square(21, lose)
+el("wrong").onclick = () => square(19, lie)
+el("much").onclick = () => square(22, lose)
+el("go").onclick = () => { el("wait").checked = false }
+el("pick").onchange = el("again").onclick = () => load(scene(el("pick").value))
+el("file").onchange = async e => {
+  const f = e.target.files[0]
+  if (!f) return
+  try {
+    const b = await createImageBitmap(f), k = Math.min(b.width, b.height), t = Object.assign(document.createElement("canvas"), { width: N, height: N }), q = t.getContext("2d")
+    q.imageSmoothingQuality = "high"; q.drawImage(b, (b.width - k) / 2, (b.height - k) / 2, k, k, 0, 0, N, N)
+    const d = q.getImageData(0, 0, N, N).data, c = new Uint8Array(N * N * 3)
+    for (let i = 0; i < N * N; i++) for (let j = 0; j < 3; j++) c[i * 3 + j] = d[i * 4 + j]
+    load(c)
+  } catch { say("That file could not be read as a picture.") }
+  e.target.value = ""
+}
+load(scene("bowl"))
+setInterval(tick, 130)
+</script>
+</html>

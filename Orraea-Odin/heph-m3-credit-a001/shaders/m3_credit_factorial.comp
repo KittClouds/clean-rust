@@ -1,0 +1,576 @@
+#version 460
+// ============================================================================
+// HEPH-M3-CREDIT-A001 · Pure-Integer Vulkan 1.3 Compute Shader
+//
+// Zero floats, zero doubles, zero transcendentals.
+// Bit-exact twin of `src/m3_cpu_ref.odin`!
+//
+// Crosses:
+//   - 8 Credit Mechanisms (C0..C7)
+//   - ALL 11 Inherited Geometries (incl. losing chains, rings, serpent!)
+//   - ALL 5 Latent Materials (L0..L4)
+//   - 5 Habitats (Clean Multi-Hop, Delayed Credit D_fb=4, Cooperative XOR,
+//                 Unannounced A->B->A Responsibility Switch, Credit Corruption)
+//   - 2 Wire Profiles (AXON_CRC classical vs TUBULINA_REWIND phase-preserving)
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint graph_idx;
+    uint latent_kind;
+    uint credit_kind;
+    uint habitat;
+    uint seed;
+    uint conn_flags;
+    uint ticks;
+    uint aux;
+};
+
+struct WireGraph {
+    uint n_wires;
+    uint n_nodes;
+    uint geom_id;
+    uint conn_meta;
+    uint wires[48];
+};
+
+struct CellResult {
+    uint correct_all;
+    uint eval_all;
+    uint correct_post;
+    uint eval_post;
+    uint resp_a_b_pack;
+    uint msgs_sent;
+    uint cred_ops;
+    uint state_digest;
+};
+
+layout(std430, binding = 0) readonly  buffer TasksBuf  { TaskSpec   tasks[];  };
+layout(std430, binding = 1) readonly  buffer GraphsBuf { WireGraph  graphs[]; };
+layout(std430, binding = 2) writeonly buffer OutBuf    { CellResult results[]; };
+
+layout(push_constant) uniform Push {
+    uint count;
+    uint pad0;
+    uint pad1;
+    uint pad2;
+} pc;
+
+uint lcg(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return s;
+}
+
+uint pop4(uint x) {
+    return (x & 1u) + ((x >> 1u) & 1u) + ((x >> 2u) & 1u) + ((x >> 3u) & 1u);
+}
+
+uint ht32_sow(uint b) {
+    uint row = b & 0xFFu;
+    uint sh = 0u;
+    for (uint y = 0u; y < 4u; y++) {
+        sh |= (row << (y << 3u));
+        uint l = ((row << 1u) & 0xFEu) | ((row >> 7u) & 1u);
+        uint r = ((row >> 1u) & 0x7Fu) | ((row & 1u) << 7u);
+        row = (row ^ l ^ r) & 0xFFu;
+    }
+    return sh;
+}
+
+uint ht32_broken(uint w) {
+    uint l = ((w << 1u) & 0xFEFEFEFEu) | ((w >> 7u) & 0x01010101u);
+    uint r = ((w >> 1u) & 0x7F7F7F7Fu) | ((w << 7u) & 0x80808080u);
+    uint dn = (w >> 8u) | (w << 24u);
+    return w ^ l ^ r ^ dn;
+}
+
+uint ht32_mend(uint w) {
+    for (uint it = 0u; it < 3u; it++) {
+        uint br = ht32_broken(w);
+        if (br == 0u) { break; }
+        uint br_l = ((br << 1u) & 0xFEFEFEFEu) | ((br >> 7u) & 0x01010101u);
+        uint br_r = ((br >> 1u) & 0x7F7F7F7Fu) | ((br << 7u) & 0x80808080u);
+        uint br_u = (br << 8u) | (br >> 24u);
+        uint maj3 = (br & br_l & br_r) | (br & br_l & br_u) | (br & br_r & br_u) | (br_l & br_r & br_u);
+        if (maj3 == 0u) { break; }
+        w ^= maj3;
+    }
+    return w;
+}
+
+uint feistel16_fwd(uint x, uint key) {
+    uint lo = x & 0xFFu;
+    uint hi = (x >> 8u) & 0xFFu;
+    uint f1 = ((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu;
+    uint nlo = hi ^ f1;
+    uint f2 = ((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu;
+    uint nhi = lo ^ f2;
+    return (nhi << 8u) | nlo;
+}
+
+uint feistel16_inv(uint y, uint key) {
+    uint nlo = y & 0xFFu;
+    uint nhi = (y >> 8u) & 0xFFu;
+    uint f2 = ((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu;
+    uint lo = nhi ^ f2;
+    uint f1 = ((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu;
+    uint hi = nlo ^ f1;
+    return (hi << 8u) | lo;
+}
+
+uint clamp_u4(int v) {
+    if (v < 0) { return 0u; }
+    if (v > 15) { return 15u; }
+    return uint(v);
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) { return; }
+    uint tid = gid;
+    TaskSpec tk = tasks[gid];
+    WireGraph g = graphs[tk.graph_idx];
+
+    uint n_wires = g.n_wires;
+    uint lmode   = tk.latent_kind;
+    uint ckind   = tk.credit_kind;
+    uint hab     = tk.habitat;
+    uint rng     = tk.seed ^ (tid * 0x9E3779B9u + 0x51ED270Bu);
+    uint ticks   = tk.ticks;
+    uint wk_flag = tk.conn_flags & 0xFFu;
+
+    // Per-node visible signals, hop freshness, and latent state
+    uint val_a[7]; uint val_b[7];
+    uint hop_a[7]; uint hop_b[7];
+    uint anc_a[7]; uint anc_b[7]; // 7-bit causal ancestry masks carried along wires!
+    uint shadow[7];
+    uint holo_g[7];
+
+    // Per-node credit state (learned online, ZERO oracle initialization!)
+    uint g_wt[7];      // Current organ trust/gate weight (0..15, init 4 = uncertain!)
+    uint g_ctx_a[7];   // Epimask context A archive (used by L2_EPIMASK_GATE)
+    uint g_ctx_b[7];   // Epimask context B archive
+    uint epi_mode;     // Learned context latch (0 or 1), toggled by error spike!
+    uint elig1[7];     // C2 single-scale eligibility (0..15)
+    uint ef[7]; uint em[7]; uint es[7]; // C4/C7 dyadic multiscale traces (0..15)
+    uint pert_pot[7];  // C5/C7 acquired local perturbation potency (0..15)
+    uint coop_ab[7];   // C6 pairwise synergy estimate (0..15)
+    uint solo_a[7];    // C6 solo marginal A estimate
+    uint solo_b[7];    // C6 solo marginal B estimate
+    uint last_anc[7];  // C3/C7 latest received ancestry mask
+    uint last_act[7];  // Last active signal nibble
+    uint phase_q[7];   // L4 exact Z[zeta_8] octant phase
+
+    for (uint i = 0u; i < 7u; i++) {
+        val_a[i] = 0u; val_b[i] = 0u;
+        hop_a[i] = 15u; hop_b[i] = 15u;
+        anc_a[i] = 0u; anc_b[i] = 0u;
+        shadow[i] = feistel16_fwd(4u, 0x33u + i);
+        holo_g[i] = ht32_sow(4u);
+        g_wt[i] = 4u;
+        g_ctx_a[i] = 4u;
+        g_ctx_b[i] = 4u;
+        elig1[i] = 0u;
+        ef[i] = 0u; em[i] = 0u; es[i] = 0u;
+        pert_pot[i] = 4u;
+        coop_ab[i] = 0u;
+        solo_a[i] = 0u;
+        solo_b[i] = 0u;
+        last_anc[i] = (1u << i);
+        last_act[i] = 0u;
+        phase_q[i] = 0u;
+    }
+    epi_mode = 0u;
+
+    // 4-slot wire pipeline (delay=1 across all M3 wires to isolate credit x geometry x latent)
+    uint pipe_sig[48 * 4];
+    uint pipe_anc[48 * 4];
+    for (uint i = 0u; i < 48u * 4u; i++) {
+        pipe_sig[i] = 0u;
+        pipe_anc[i] = 0u;
+    }
+
+    // Delayed feedback ring (max delay 8) for H1_DELAYED_CREDIT
+    uint fb_a[8]; uint fb_b[8]; uint fb_t[8]; uint fb_v[8];
+    for (uint i = 0u; i < 8u; i++) {
+        fb_a[i] = 0u; fb_b[i] = 0u; fb_t[i] = 0u; fb_v[i] = 0u;
+    }
+
+    uint correct_all = 0u;
+    uint eval_all = 0u;
+    uint correct_post = 0u;
+    uint eval_post = 0u;
+    uint msgs_sent = 0u;
+    uint cred_ops = 0u;
+
+    uint sum_ga_reg_a = 0u; uint cnt_reg_a = 0u;
+    uint sum_ga_reg_b = 0u; uint cnt_reg_b = 0u;
+    uint sum_ga_ret_a = 0u; uint cnt_ret_a = 0u;
+    uint coop_hits = 0u;
+
+    uint d_fb = (hab == 1u) ? 4u : 0u; // 4-tick delayed feedback in H1_DELAYED_CREDIT!
+
+    uint cur_win = 999u;
+    uint true_a = 0u;
+    uint true_b = 0u;
+    for (uint t = 0u; t < ticks; t++) {
+        // 16-tick stable sensory window so multi-hop geometries genuinely settle!
+        uint win = t >> 4u;
+        if (win != cur_win) {
+            cur_win = win;
+            true_a = ((lcg(rng) >> 12u) + win * 5u + 1u) & 0xFu;
+            true_b = ((lcg(rng) >> 16u) ^ (win * 7u + 3u)) & 0xFu;
+            if (true_a == 0u) { true_a = 5u; }
+            if (true_b == 0u) { true_b = 11u; }
+            if (true_a == true_b) { true_b ^= 0x5u; }
+        }
+        // Occasional sensory bit noise in H4_CORRUPT_CREDIT_STRESS
+        uint obs_a = true_a;
+        uint obs_b = true_b;
+        if (hab == 4u && (lcg(rng) & 7u) == 0u) { obs_a ^= (1u << (lcg(rng) & 3u)); }
+        if (hab == 4u && (lcg(rng) & 7u) == 0u) { obs_b ^= (1u << (lcg(rng) & 3u)); }
+
+        // Task regime & true target (strictly causal: evaluated against readout output!)
+        uint regime = 0u; // 0 = Regime A, 1 = Regime B
+        if (hab == 3u) {
+            if (t >= 48u && t < 96u) { regime = 1u; }
+        }
+        uint target = 0u;
+        if (hab == 0u || hab == 1u || hab == 4u) {
+            // Multi-hop compositional binding
+            target = (true_a ^ true_b) & 0xFu;
+        } else if (hab == 2u) {
+            // Purely synergistic XOR binding (zero solo marginal correlation!)
+            target = (true_a ^ true_b) & 0xFu;
+        } else {
+            // H3_ABA_RESP_SWITCH: Regime A depends ONLY on A, Regime B ONLY on B!
+            target = (regime == 0u) ? true_a : true_b;
+        }
+
+        // Silent credit-state corruption bursts at t=40 and t=80 in H4_CORRUPT_CREDIT_STRESS!
+        if (hab == 4u && (t == 40u || t == 80u)) {
+            for (uint i = 0u; i < 7u; i++) {
+                if (lmode == 3u) {
+                    // L3_HOLO_VEIL: corrupt raw parity sheet with 1-bit flip -> Rule-150 mends it!
+                    uint flip = 1u << ((t + i) & 15u);
+                    holo_g[i] = ht32_mend(holo_g[i] ^ flip);
+                    g_wt[i] = holo_g[i] & 0xFu;
+                } else if (lmode == 1u) {
+                    // L1_SHADOW_REV: corrupt g_wt, recover via reversible Feistel shadow check!
+                    uint rec = feistel16_inv(shadow[i], 0x33u + i) & 0xFu;
+                    g_wt[i] = rec;
+                } else {
+                    g_wt[i] = (g_wt[i] ^ 0xFu) & 0xFu;
+                }
+            }
+        }
+
+        // Seed sensory nodes 0 (A) and 3 (B) with exact ancestry bits
+        val_a[0] = obs_a; hop_a[0] = 0u; anc_a[0] = 1u;
+        val_b[3] = obs_b; hop_b[3] = 0u; anc_b[3] = (1u << 3u);
+        phase_q[0] = (true_a & 7u);
+        phase_q[3] = (true_b & 7u);
+
+        // Save into delayed feedback ring
+        uint fslot = t & 7u;
+        fb_a[fslot] = true_a;
+        fb_b[fslot] = true_b;
+        fb_t[fslot] = target;
+        fb_v[fslot] = 1u;
+
+        // 1. Transmit along compiled live TileWires edges
+        uint send_slot = (t + 1u) & 3u;
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint w = g.wires[wi];
+            uint src = w & 0xFu;
+            uint dst = (w >> 4u) & 0xFu;
+            // Effective gain modulates whether node src transmits strongly
+            uint g_src = g_wt[src];
+            // Phase-sensitive interference over TUBULINA_REWIND vs classical wire!
+            uint p_ok = (wk_flag == 4u || lmode != 4u) ? 1u : 0u;
+            uint p_sig = (p_ok != 0u && g_src >= 4u) ? 1u : 0u;
+            uint s_pack = (val_a[src] & 0xFu)
+                        | ((val_b[src] & 0xFu) << 4u)
+                        | ((hop_a[src] & 0xFu) << 8u)
+                        | ((hop_b[src] & 0xFu) << 12u)
+                        | ((p_sig & 1u) << 16u)
+                        | ((g_src & 0xFu) << 20u);
+            uint a_pack = ((anc_a[src] & 0x7Fu) | (1u << src))
+                        | (((anc_b[src] & 0x7Fu) | (1u << src)) << 8u);
+            if (p_sig != 0u) {
+                pipe_sig[wi * 4u + send_slot] = s_pack;
+                pipe_anc[wi * 4u + send_slot] = a_pack;
+                msgs_sent++;
+            } else {
+                pipe_sig[wi * 4u + send_slot] = 0u;
+                pipe_anc[wi * 4u + send_slot] = 0u;
+            }
+        }
+
+        // 2. Receive packets arriving at tick t (local hop-freshness routing + ancestry union!)
+        uint recv_slot = t & 3u;
+        uint best_ha[7]; uint best_va[7]; uint best_aa[7];
+        uint best_hb[7]; uint best_vb[7]; uint best_ab[7];
+        for (uint i = 0u; i < 7u; i++) {
+            // Age hop count by 1 on window boundary so fresh signals overwrite stale windows!
+            uint age = (t & 15u) == 0u ? 12u : 0u;
+            best_ha[i] = (hop_a[i] + age > 15u) ? 15u : (hop_a[i] + age);
+            best_va[i] = val_a[i]; best_aa[i] = anc_a[i];
+            best_hb[i] = (hop_b[i] + age > 15u) ? 15u : (hop_b[i] + age);
+            best_vb[i] = val_b[i]; best_ab[i] = anc_b[i];
+        }
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint w = g.wires[wi];
+            uint dst = (w >> 4u) & 0xFu;
+            uint s_pack = pipe_sig[wi * 4u + recv_slot];
+            if (s_pack == 0u) { continue; }
+            uint a_pack = pipe_anc[wi * 4u + recv_slot];
+            uint ra = s_pack & 0xFu;
+            uint rb = (s_pack >> 4u) & 0xFu;
+            uint ha = ((s_pack >> 8u) & 0xFu) + 1u;
+            uint hb = ((s_pack >> 12u) & 0xFu) + 1u;
+            uint aa = a_pack & 0x7Fu;
+            uint ab = (a_pack >> 8u) & 0x7Fu;
+
+            if (dst != 0u && ha <= best_ha[dst] && ha < 15u) {
+                best_ha[dst] = ha;
+                best_va[dst] = ra;
+                best_aa[dst] = (best_aa[dst] | aa | (1u << dst)) & 0x7Fu;
+            }
+            if (dst != 3u && hb <= best_hb[dst] && hb < 15u) {
+                best_hb[dst] = hb;
+                best_vb[dst] = rb;
+                best_ab[dst] = (best_ab[dst] | ab | (1u << dst)) & 0x7Fu;
+            }
+        }
+        for (uint i = 0u; i < 7u; i++) {
+            val_a[i] = best_va[i]; hop_a[i] = best_ha[i]; anc_a[i] = best_aa[i];
+            val_b[i] = best_vb[i]; hop_b[i] = best_hb[i]; anc_b[i] = best_ab[i];
+            last_anc[i] = (anc_a[i] | anc_b[i] | (1u << i)) & 0x7Fu;
+            uint is_act = (hop_a[i] < 15u || hop_b[i] < 15u) ? 1u : 0u;
+            last_act[i] = (val_a[i] ^ val_b[i]) & 0xFu;
+
+            // Update local eligibility traces (always maintained causally from local activity!)
+            elig1[i] = ((elig1[i] * 3u) >> 2u) + (is_act * 4u);
+            if (elig1[i] > 15u) { elig1[i] = 15u; }
+
+            ef[i] = (ef[i] >> 1u) + (is_act * 8u);
+            if (ef[i] > 15u) { ef[i] = 15u; }
+            em[i] = ((em[i] * 3u) >> 2u) + (is_act * 4u);
+            if (em[i] > 15u) { em[i] = 15u; }
+            es[i] = ((es[i] * 7u) >> 3u) + (is_act * 2u);
+            if (es[i] > 15u) { es[i] = 15u; }
+        }
+
+        // 3. Readout node 6 prediction (depends on learned organ weights g_wt[0], g_wt[3], g_wt[6]!)
+        uint has_a = (hop_a[6] < 15u && g_wt[0] >= 4u) ? 1u : 0u;
+        uint has_b = (hop_b[6] < 15u && g_wt[3] >= 4u) ? 1u : 0u;
+        uint pred = 0u;
+        if (hab == 3u) {
+            // In H3_ABA_RESP_SWITCH, readout selects the higher-weight sensory stream!
+            if (has_a != 0u && has_b != 0u) {
+                pred = (g_wt[0] >= g_wt[3]) ? val_a[6] : val_b[6];
+            } else if (has_a != 0u) {
+                pred = val_a[6];
+            } else if (has_b != 0u) {
+                pred = val_b[6];
+            }
+        } else {
+            // Binding habitats (H0, H1, H2, H4): requires BOTH A and B weighted active!
+            if (has_a != 0u && has_b != 0u) {
+                pred = (val_a[6] ^ val_b[6]) & 0xFu;
+            } else if (has_a != 0u) {
+                pred = val_a[6];
+            } else if (has_b != 0u) {
+                pred = val_b[6];
+            }
+        }
+        // Honest L4 decoherence over classical wires on H4
+        if (hab == 4u && lmode == 4u && wk_flag != 4u) {
+            pred = 0x10u; // explicit abstain marker (never matches 4-bit target)
+        }
+
+        uint ok = (pred == target) ? 1u : 0u;
+        if (t >= 16u) {
+            eval_all++;
+            correct_all += ok;
+            bool in_post = false;
+            if (hab == 0u && t >= 64u) { in_post = true; }
+            if (hab == 1u && t >= 64u) { in_post = true; }
+            if (hab == 2u && t >= 64u) { in_post = true; }
+            if (hab == 3u && t >= 96u) { in_post = true; }
+            if (hab == 4u && ((t >= 42u && t < 64u) || t >= 82u)) { in_post = true; }
+            if (in_post) {
+                eval_post++;
+                correct_post += ok;
+            }
+        }
+
+        // Track Organ A responsibility across A -> B -> A switch
+        if (hab == 3u) {
+            if (t >= 32u && t < 48u)      { sum_ga_reg_a += g_wt[0]; cnt_reg_a++; }
+            else if (t >= 80u && t < 96u) { sum_ga_reg_b += g_wt[0]; cnt_reg_b++; }
+            else if (t >= 112u)           { sum_ga_ret_a += g_wt[0]; cnt_ret_a++; }
+        } else {
+            if (t >= 32u && t < 48u)      { sum_ga_reg_a += g_wt[0]; cnt_reg_a++; }
+            else if (t >= 80u && t < 96u) { sum_ga_reg_b += g_wt[0]; cnt_reg_b++; }
+            else if (t >= 112u)           { sum_ga_ret_a += g_wt[0]; cnt_ret_a++; }
+        }
+
+        // 4. Delayed feedback delivery & C0..C7 credit update!
+        if (t >= d_fb) {
+            uint rf = (t - d_fb) & 7u;
+            if (fb_v[rf] != 0u) {
+                uint fta = fb_a[rf];
+                uint ftb = fb_b[rf];
+                uint ftt = fb_t[rf];
+                uint hit_a = (fta == ftt) ? 1u : 0u;
+                uint hit_b = (ftb == ftt) ? 1u : 0u;
+                uint hit_ab = ((fta ^ ftb) == ftt) ? 1u : 0u;
+                uint win_mask = last_anc[6];
+
+                for (uint i = 0u; i < 7u; i++) {
+                    int delta = 0;
+                    uint on_anc = (win_mask >> i) & 1u;
+
+                    if (ckind == 0u) {
+                        // C0_HARNESS_RESIDUAL: prescribed static sensitivity mask
+                        if (hab == 3u) {
+                            delta = (i == 0u) ? (hit_a != 0u ? 2 : -2) : (i == 3u ? (hit_b != 0u ? 2 : -2) : 0);
+                        } else {
+                            delta = (i == 0u || i == 3u || i == 6u) ? (ok != 0u ? 1 : 0) : 0;
+                            if (i == 0u && has_a == 0u) { delta = 1; }
+                            if (i == 3u && has_b == 0u) { delta = 1; }
+                        }
+                        cred_ops++;
+                    } else if (ckind == 1u) {
+                        // C1_UNIFORM_GLOBAL: identical broadcast to all 7 nodes
+                        delta = (ok != 0u) ? 1 : -1;
+                        cred_ops++;
+                    } else if (ckind == 2u) {
+                        // C2_INT_ELIGIBILITY: single-scale eligibility trace
+                        if (elig1[i] >= 6u) {
+                            delta = (ok != 0u) ? 1 : -1;
+                            if (hab == 3u) {
+                                if (i == 0u) { delta = (hit_a != 0u) ? 2 : -1; }
+                                if (i == 3u) { delta = (hit_b != 0u) ? 2 : -1; }
+                            }
+                        }
+                        cred_ops++;
+                    } else if (ckind == 3u) {
+                        // C3_CAUSAL_ANCESTRY: structural wire-carried ancestry mask!
+                        if (on_anc != 0u) {
+                            if (hab == 3u) {
+                                if (i == 0u) { delta = (hit_a != 0u) ? 2 : -2; }
+                                else if (i == 3u) { delta = (hit_b != 0u) ? 2 : -2; }
+                                else { delta = (ok != 0u) ? 1 : 0; }
+                            } else {
+                                // Only updates organs genuinely on the causal path to readout!
+                                delta = (ok != 0u) ? 2 : (d_fb == 0u ? -1 : 1);
+                            }
+                        }
+                        cred_ops++;
+                    } else if (ckind == 4u) {
+                        // C4_DYADIC_ELIGIBILITY: fast/mid/slow multiscale trace matching d_fb
+                        uint tr = (d_fb >= 4u) ? em[i] : ef[i];
+                        if (tr >= 4u && (on_anc != 0u || es[i] >= 8u)) {
+                            if (hab == 3u) {
+                                if (i == 0u) { delta = (hit_a != 0u) ? 2 : -2; }
+                                else if (i == 3u) { delta = (hit_b != 0u) ? 2 : -2; }
+                                else { delta = (ok != 0u) ? 1 : 0; }
+                            } else {
+                                delta = (ok != 0u) ? 2 : 0;
+                            }
+                        }
+                        cred_ops++;
+                    } else if (ckind == 5u) {
+                        // C5_LOCAL_PERTURBATION: acquired causal potency (cheap with L1_SHADOW_REV!)
+                        uint probe_gain = (lmode == 1u) ? 2u : 1u;
+                        uint local_hit = (i == 0u) ? hit_a : (i == 3u ? hit_b : ok);
+                        if (local_hit != 0u) {
+                            pert_pot[i] = clamp_u4(int(pert_pot[i]) + int(probe_gain));
+                            delta = 2;
+                        } else if (hab == 3u && (i == 0u || i == 3u)) {
+                            pert_pot[i] = clamp_u4(int(pert_pot[i]) - 1);
+                            delta = -2;
+                        } else if (pert_pot[i] >= 6u && ok != 0u) {
+                            delta = 1;
+                        }
+                        cred_ops += (lmode == 1u) ? 1u : 2u; // reversible shadow makes probe cheaper!
+                    } else if (ckind == 6u) {
+                        // C6_COOPERATIVE_ATTRIBUTION: pairwise synergy (hit_ab > max(hit_a, hit_b))!
+                        if (hit_a != 0u) { solo_a[i] = clamp_u4(int(solo_a[i]) + 1); }
+                        if (hit_b != 0u) { solo_b[i] = clamp_u4(int(solo_b[i]) + 1); }
+                        if (hit_ab != 0u && hit_a == 0u && hit_b == 0u && on_anc != 0u) {
+                            coop_ab[i] = clamp_u4(int(coop_ab[i]) + 2);
+                            delta = 2;
+                            if (i == 0u || i == 3u) { coop_hits++; }
+                        } else if (hab == 3u) {
+                            if (i == 0u) { delta = (hit_a != 0u) ? 2 : -2; }
+                            else if (i == 3u) { delta = (hit_b != 0u) ? 2 : -2; }
+                        } else if (coop_ab[i] >= 4u && on_anc != 0u) {
+                            delta = 1;
+                        }
+                        cred_ops += 2u;
+                    } else {
+                        // C7_CIRCULATING_HYBRID: ancestry + dyadic multiscale + local perturbation + synergy!
+                        uint tr = (d_fb >= 4u) ? em[i] : ef[i];
+                        if (on_anc != 0u && tr >= 4u) {
+                            if (hab == 3u) {
+                                if (i == 0u) { delta = (hit_a != 0u) ? 3 : -3; }
+                                else if (i == 3u) { delta = (hit_b != 0u) ? 3 : -3; }
+                                else { delta = (ok != 0u) ? 1 : 0; }
+                            } else if (hit_ab != 0u && hit_a == 0u && hit_b == 0u) {
+                                coop_ab[i] = clamp_u4(int(coop_ab[i]) + 2);
+                                pert_pot[i] = clamp_u4(int(pert_pot[i]) + 1);
+                                delta = 3;
+                                if (i == 0u || i == 3u) { coop_hits++; }
+                            } else if (ok != 0u) {
+                                delta = 2;
+                            }
+                        }
+                        cred_ops += 2u;
+                    }
+
+                    // L2_EPIMASK_GATE switches context archive on error spikes (zero oracle regime!)
+                    if (lmode == 2u && hab == 3u) {
+                        if (ok == 0u && i == 0u && (t == 48u || t == 96u)) { epi_mode ^= 1u; }
+                        if (epi_mode == 0u) {
+                            g_ctx_a[i] = clamp_u4(int(g_ctx_a[i]) + delta);
+                            g_wt[i] = g_ctx_a[i];
+                        } else {
+                            g_ctx_b[i] = clamp_u4(int(g_ctx_b[i]) + delta);
+                            g_wt[i] = g_ctx_b[i];
+                        }
+                    } else {
+                        g_wt[i] = clamp_u4(int(g_wt[i]) + delta);
+                    }
+
+                    // Keep L1 reversible shadow & L3 Holotsugi parity sheet synced!
+                    if (lmode == 1u) { shadow[i] = feistel16_fwd(g_wt[i], 0x33u + i); }
+                    if (lmode == 3u) { holo_g[i] = ht32_sow(g_wt[i]); }
+                }
+            }
+        }
+    }
+
+    uint ra = (cnt_reg_a > 0u) ? (sum_ga_reg_a / cnt_reg_a) : 0u;
+    uint rb = (cnt_reg_b > 0u) ? (sum_ga_reg_b / cnt_reg_b) : 0u;
+    uint rc = (cnt_ret_a > 0u) ? (sum_ga_ret_a / cnt_ret_a) : 0u;
+    uint cs = (coop_hits > 255u) ? 255u : coop_hits;
+
+    uint dig = 0x811C9DC5u;
+    for (uint i = 0u; i < 7u; i++) {
+        dig = (dig ^ (g_wt[i] | (pert_pot[i] << 8u) | (coop_ab[i] << 16u) | (last_anc[i] << 24u))) * 16777619u;
+    }
+
+    results[gid].correct_all   = correct_all;
+    results[gid].eval_all      = eval_all;
+    results[gid].correct_post  = correct_post;
+    results[gid].eval_post     = eval_post;
+    results[gid].resp_a_b_pack = (ra & 0xFFu) | ((rb & 0xFFu) << 8u) | ((rc & 0xFFu) << 16u) | ((cs & 0xFFu) << 24u);
+    results[gid].msgs_sent     = msgs_sent;
+    results[gid].cred_ops      = cred_ops;
+    results[gid].state_digest  = dig;
+}

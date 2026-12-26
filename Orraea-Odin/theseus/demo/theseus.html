@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theseus: a computer with no protected part</title>
+<style>
+:root { --bg:#10151c; --panel:#18202a; --ink:#e8edf2; --soft:#9fb0c0; --line:#2b3643; --good:#5fc9a8; --bad:#ff6b5a; --sheet:#22303d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+h1 { font-size:1.6rem; margin:0 0 4px; }
+p { margin:0 0 14px; color:var(--soft); max-width:70ch; }
+#number { font:600 clamp(15px,2.35vw,25px)/1.5 ui-monospace, Consolas, monospace; background:var(--panel); border-radius:10px; padding:12px 14px; overflow-wrap:anywhere; color:var(--good); }
+#number b { color:#fff; background:var(--bad); border-radius:3px; }
+#say { font-weight:600; margin:10px 0; min-height:1.5em; }
+canvas { width:100%; display:block; background:var(--panel); border-radius:10px; image-rendering:pixelated; cursor:crosshair; }
+.controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:end; margin:16px 0; }
+label { display:grid; gap:4px; color:var(--soft); font-size:.9rem; }
+select, button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; min-height:42px; }
+button { cursor:pointer; } button:hover { border-color:var(--good); }
+:focus-visible { outline:2px solid var(--good); outline-offset:2px; }
+input[type=range] { width:220px; accent-color:var(--good); min-height:42px; }
+dl { display:flex; flex-wrap:wrap; gap:10px 34px; margin:14px 0; } dt { color:var(--soft); font-size:.85rem; } dd { margin:0; font-size:1.25rem; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+<h1>Theseus</h1>
+<p>This computer doubles a number at every tick: 1, 2, 4, 8 and on. Each digit is held by a square sheet of 576 cells. At every tick some cells fail and write a wrong answer, the ones doing the voting and repairing included. Nothing is protected.</p>
+<div id="number" aria-label="last 60 digits"></div>
+<div id="say" role="status"></div>
+<canvas id="c" width="780" height="210" aria-label="The sixty sheets; wrong cells are red. Click to strike a hole."></canvas>
+<div class="controls">
+<label>How cells vote<select id="healer">
+<option value="Great">Big T (31 cells asked)</option><option value="Tee" selected>Small T (5)</option><option value="Classic">Toom's three (3)</option><option value="Block">Fair block (9)</option><option value="Alone">No vote</option></select></label>
+<label><span>Cells failing per tick: <b id="pv"></b></span><input id="p" type="range" min="0" max="300" step="5" value="20"></label>
+<button id="strike">Strike a hole</button><button id="pause">Pause</button><button id="again">Start again</button>
+</div>
+<dl><div><dt>Doublings</dt><dd id="n"></dd></div><div><dt>Failures so far</dt><dd id="f"></dd></div><div><dt>Times each cell has broken</dt><dd id="e"></dd></div><div><dt>Wrong cells now</dt><dd id="w"></dd></div></dl>
+<p>Red cells hold a wrong digit. All failing cells agree on the same wrong answer, which is the hardest case. The number shows the last 60 digits, read by majority from each sheet and compared with exact arithmetic. Click a sheet to strike a hole through all sixty at that spot.</p>
+</main>
+<script>
+"use strict";
+const PATTERNS = { Alone: "#", Block: "###/###/###", Classic: "##/#.", Tee: "###/.#./.#.", Great: "###.....#/##.....##/###...###/..#######/....#..../...#...../..#.#..../...##..../#.###...." };
+const S = 24, PLACES = 60, N = S * S, ACROSS = 15, CELL = 2, MOD = 10n ** BigInt(PLACES);
+const $ = id => document.getElementById(id);
+let cells, votes, truth, big, n, failures, wrong, asked, running = true, died = 0;
+// For each cell asked, where to find it from every cell of the sheet.
+function ask(name) {
+  const rows = PATTERNS[name].split("/"), mid = (rows[0].length - 1) >> 1;
+  asked = [];
+  rows.forEach((r, y) => [...r].forEach((c, x) => {
+    if (c !== "#") return;
+    const at = new Uint16Array(N);
+    for (let i = 0; i < N; i++) at[i] = ((((i / S | 0) + y - mid + S) % S) * S) + ((i % S + x - mid + S) % S);
+    asked.push(at);
+  }));
+}
+function reset() {
+  cells = new Uint8Array(PLACES * N); votes = new Uint8Array(PLACES * N); truth = new Uint8Array(PLACES);
+  big = 1n; n = 0; failures = 0; wrong = 0; died = 0; truth[0] = 1; cells.fill(1, 0, N);
+}
+const SPREAD = Uint32Array.from({ length: 16 }, (_, d) => (d & 1) | (d & 2) << 7 | (d & 4) << 14 | (d & 8) << 21);
+function step() {
+  const need = (asked.length + 1) / 2, add = (128 - need) * 0x01010101 >>> 0;
+  for (let x = 0; x < PLACES; x++) for (let i = 0, o = x * N; i < N; i++) {
+    let sum = add; // four counts side by side, one for each bit of the digit
+    for (let a = 0; a < asked.length; a++) sum += SPREAD[cells[o + asked[a][i]]];
+    votes[o + i] = sum >>> 7 & 1 | sum >>> 14 & 2 | sum >>> 21 & 4 | sum >>> 28 & 8;
+  }
+  big = big * 2n % MOD; n++;
+  const text = big.toString().padStart(PLACES, "0");
+  for (let x = 0; x < PLACES; x++) truth[x] = text.charCodeAt(PLACES - 1 - x) - 48;
+  const p = $("p").value / 1000;
+  wrong = 0;
+  for (let x = 0; x < PLACES; x++) for (let i = 0, o = x * N; i < N; i++) {
+    const d = votes[o + i];
+    let v = (d >= 5 ? (d - 5 & 7) * 2 : d * 2) + (x > 0 && votes[o - N + i] >= 5 ? 1 : 0);
+    if (Math.random() < p) { v = 15 - truth[x]; failures++; }
+    cells[o + i] = v;
+    if (v !== truth[x]) wrong++;
+  }
+}
+function strike(cx, cy) {
+  for (let x = 0; x < PLACES; x++) for (let y = 0; y < 11; y++) for (let k = 0; k < 11; k++)
+    cells[x * N + ((cy + y + S - 5) % S) * S + (cx + k + S - 5) % S] = 15 - truth[x];
+}
+const ctx = $("c").getContext("2d"), image = ctx.createImageData(780, 210);
+function draw() {
+  const px = new Uint32Array(image.data.buffer), GOOD = 0xff3d3022, BAD = 0xff5a6bff;
+  px.fill(0xff2a2018);
+  const out = [];
+  let bad = 0;
+  for (let s = 0; s < PLACES; s++) { // sheets in reading order, the highest digit first
+    const x = PLACES - 1 - s, ox = (s % ACROSS) * 52 + 2, oy = (s / ACROSS | 0) * 52 + 3, count = [0, 0, 0, 0];
+    for (let i = 0; i < N; i++) {
+      const v = cells[x * N + i], c = v === truth[x] ? GOOD : BAD, q = (oy + (i / S | 0) * CELL) * 780 + ox + i % S * CELL;
+      for (let b = 0; b < 4; b++) count[b] += v >> b & 1;
+      px[q] = px[q + 1] = px[q + 780] = px[q + 781] = c;
+    }
+    let d = 0;
+    for (let b = 0; b < 4; b++) if (2 * count[b] > N) d |= 1 << b;
+    const shown = d > 9 ? "?" : d;
+    if (d !== truth[x]) { bad++; out.push("<b>" + shown + "</b>"); } else out.push(shown);
+  }
+  ctx.putImageData(image, 0, 0);
+  $("number").innerHTML = out.join("");
+  if (bad && !died) died = n;
+  $("say").textContent = bad ? `${bad} of 60 digits read wrong. It first went wrong at doubling ${died.toLocaleString("en")}.` : died ? `All digits right again; it had gone wrong at doubling ${died.toLocaleString("en")}.` : "Every digit is right.";
+  $("say").style.color = bad ? "var(--bad)" : "var(--good)";
+  $("n").textContent = n.toLocaleString("en"); $("f").textContent = failures.toLocaleString("en");
+  $("e").textContent = (failures / (PLACES * N)).toFixed(1); $("w").textContent = (100 * wrong / (PLACES * N)).toFixed(1) + " %";
+  $("pv").textContent = ($("p").value / 10).toFixed(1) + " %";
+}
+function frame() {
+  if (running) { const end = performance.now() + 12; let k = 0; do step(); while (++k < 3 && performance.now() < end); }
+  draw();
+  requestAnimationFrame(frame);
+}
+$("healer").onchange = e => ask(e.target.value);
+$("strike").onclick = () => strike(12, 12);
+$("pause").onclick = e => { running = !running; e.target.textContent = running ? "Pause" : "Go on"; };
+$("again").onclick = reset;
+$("c").onclick = e => { const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) * 780 / r.width, y = (e.clientY - r.top) * 210 / r.height; strike(Math.min(23, Math.max(0, x % 52 - 2 >> 1)), Math.min(23, Math.max(0, y % 52 - 3 >> 1))); };
+reset(); ask("Tee"); frame();
+</script>
+</body>
+</html>

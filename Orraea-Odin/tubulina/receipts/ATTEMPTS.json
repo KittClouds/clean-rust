@@ -1,0 +1,26 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "failed": "Python check: 3 of 1,052 comparisons",
+   "cause": "the 200-tick schedule also asked for an island at height 63, where the tip is clamped, so not every 8 dimers; and the check itself had the sign of one matrix entry the wrong way round",
+   "repair": "schedule and check corrected; the growth rule itself was right",
+   "evidence": "no file"
+  },
+  {
+   "attempt": 2,
+   "failed": "planted faults: 1 of 31 missed (lowest instead of highest island), 1 did not compile",
+   "cause": "with islands every 8 dimers one step never reaches two of them",
+   "repair": "the gate now tests two islands in reach of one step",
+   "evidence": "no file"
+  },
+  {
+   "attempt": 3,
+   "status": "superseded",
+   "failed": "nothing: a full build that passed all gates",
+   "cause": "its README explained the 100 percent condensation by rounding, which is wrong",
+   "repair": "text corrected; code and raw output are unchanged",
+   "evidence": "raw output sha256 ba46ed1d629a2ec81a66c4495216f00b066c05fb6860e552dfea0a987febf98a. Quiet timing of that build, ps p50/p95: HELICAL_CA_STEP 125000/209375, INSTABILITY_STEP 29296/40625, TASEP_26MOTOR 3125000/3225000, RING13_WALK 2775000/3700000, FROHLICH_120 1300000/1387500, SSH13_APPLY 48046/76562"
+  }
+ ]
+}

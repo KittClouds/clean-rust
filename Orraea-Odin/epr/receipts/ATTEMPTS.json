@@ -1,0 +1,26 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "failed": "planted faults: 22 of 25 caught",
+   "evidence": "receipts/ATTEMPT01-PLANTED-FAULTS.json",
+   "missed": [
+    {
+     "fault": "one direction twice, one missing",
+     "cause": "seen by the unit tests only; no state tried needs the missing direction",
+     "repair": "the table is checked in EP-G1 and compared in the Python check"
+    },
+    {
+     "fault": "value cut to 64 bits",
+     "cause": "no operation makes numbers that large, so the guard never ran",
+     "repair": "the guard is called directly in EP-G6"
+    },
+    {
+     "fault": "noise does not shrink with p",
+     "cause": "this fault changes no result: white noise has no correlation, whatever its weight",
+     "repair": "replaced by a fault that has an effect, one of the four parts of the noise left out"
+    }
+   ]
+  }
+ ]
+}

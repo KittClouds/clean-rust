@@ -1,0 +1,74 @@
+{
+    "package":  "palindromia-a001",
+    "authority":  "proposed",
+    "decision":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "gates":  {
+                  "PAL-G0":  "PASS",
+                  "PAL-G1":  "PASS",
+                  "PAL-G2":  "PASS",
+                  "PAL-G3":  "PASS",
+                  "PAL-G4":  "PASS",
+                  "PAL-G5":  "PASS"
+              },
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "core_divmod":  0,
+                    "other_imports":  0,
+                    "heap_calls":  0
+                },
+    "run_outputs":  {
+                        "NEGATIVE-RESULTS.md":  "ece9ad44493f2798b08c184f636f2fb3fc768fd6b6fd978fc36f0faad633728b",
+                        "PAL-A001-SUMMARY.json":  "2edf2103db256bb8637fc5a5547ac03a103f09a5ab7c40ca754628d1841b42e8",
+                        "PAL-A001-WITNESS.json":  "41afd09ca7d73300834449f9d89c808829ffa4db962f74142d028f4f8ace39f6",
+                        "pal_store.bin":  "105338df4aef7a70be0e7d0f4e1dacd97fb99f0813afea7cd38d3a63ec62411d",
+                        "RESULTS.md":  "ef6c45471358d8ebc1cfed986cfca829fe5187d85f30954172c06652e9cfcefb"
+                    },
+    "python_verifier":  "ORACLE_VERIFY checks=25 mismatches=0",
+    "store_sweep":  "PAL_TAMPER_SWEEP bytes=624 tried=159120 missed=0 intact_accepted=true",
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "attempts":  1,
+                   "cpu_before_percent":  11.8,
+                   "cpu_after_percent":  8.4,
+                   "unit":  "picoseconds per call",
+                   "step_HPP":  {
+                                    "p50":  11547,
+                                    "p95":  13500
+                                },
+                   "step_BBM":  {
+                                    "p50":  12207,
+                                    "p95":  13549
+                                },
+                   "step_FEISTEL2X2":  {
+                                           "p50":  12329,
+                                           "p95":  13183
+                                       },
+                   "verify_origin_T16":  {
+                                             "p50":  97265,
+                                             "p95":  126171
+                                         },
+                   "decode_undamaged_T16":  {
+                                                "p50":  131640,
+                                                "p95":  192578
+                                            },
+                   "decode_cached_T16":  {
+                                             "p50":  17400000,
+                                             "p95":  32200000
+                                         },
+                   "decode_streaming_T16":  {
+                                                "p50":  213300000,
+                                                "p95":  256200000
+                                            },
+                   "linear_nearest":  {
+                                          "p50":  23900000,
+                                          "p95":  41500000
+                                      }
+               },
+    "deliberate_breakages":  {
+                                 "tried":  19,
+                                 "caught":  19,
+                                 "control_clean":  true
+                             }
+}

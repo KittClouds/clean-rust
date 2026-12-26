@@ -1,0 +1,23 @@
+﻿=== PRAXIS a001 Build, Test & Real Child-Process Cold-H Log ===
+Odin version:
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 15:31:32] Starting test runner with 8 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 15:31:32] The random seed sent to every test is: 48918808938637. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 15:31:32] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 15:31:32] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 8 tests in 38.1146ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs (RUN-01 == RUN-02) ===
+PRAXIS_A001_OK core=7296 full=32633 r0=40478 artisan=58950 census_inc=65160 census_fs=70560 hoarder=351624 warm_allocs=0 cold_ok=true corrupt_rej=true
+PRAXIS_A001_OK core=7296 full=32633 r0=40478 artisan=58950 census_inc=65160 census_fs=70560 hoarder=351624 warm_allocs=0 cold_ok=true corrupt_rej=true
+
+=== 4. Real Separate OS Child-Process Cold-H Write/Kill/Reopen & Corrupt Frame Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=5 exec=1 cat=1 scars=1 tombs=1 digest=ae70bc686013b7cbc347269b7833ac2d5825f145db65350a324cf22af70ae588
+CHILD_VERIFY (exit=0): OK reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 tombs=1 tomb_live=true digest=ae70bc686013b7cbc347269b7833ac2d5825f145db65350a324cf22af70ae588
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

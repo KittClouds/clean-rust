@@ -1,0 +1,33 @@
+{
+ "study": "theseus-a001",
+ "attempts": [
+  {
+   "attempt": "a001",
+   "status": "failed",
+   "what": "Sealed build refused by its own Python check (2 of 1,145 checks). The check expected sheets at 125 % of the lasting limit to die within 400 ticks on 48 x 48, though the limit is defined over 1,500 ticks on 64 x 64; the classic and the small vote with three votes per answer lived longer. A fault of the check, not of the results: both runs were identical, all 25 planted faults were caught, and the results equal those of a002. Log in receipts/build_a001.log."
+  },
+  {
+   "attempt": "a002",
+   "status": "completed",
+   "what": "The same program and tests; the Python check now probes the lasting limit on the sheets and over the ticks it is defined on. Sealed. Figures in THESEUS-A001-RECEIPT.json."
+  }
+ ],
+ "development_runs_not_registered_as_attempts": [
+  {
+   "what": "Prototype and two full development runs with other named votes (7 cells in 3 x 3 and an earlier 31-cell vote). They held 2^10000 at 6 % for 1,040,879,374 failures, far above the healing limit of that vote.",
+   "outputs_kept": "none"
+  },
+  {
+   "what": "Hunts for votes.",
+   "outputs_kept": "receipts/hunt_dev.txt"
+  },
+  {
+   "what": "Planted faults before sealing: 17 of 18 when stopped by a time limit, then 24 of 25; both misses repaired.",
+   "outputs_kept": "none"
+  },
+  {
+   "what": "One start of the build script stopped in its unit test step because of a script error; no run had started.",
+   "outputs_kept": "none"
+  }
+ ]
+}

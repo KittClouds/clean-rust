@@ -1,0 +1,9 @@
+# ARITHMETICA-a002 — Discovery Ledger
+
+1. **`B1` Eigenmode Sum Excitation & Exact `LCM` Closure:** Initial single-root seeds excited only degree-1 factors (`b1_fa = 2,048` caught cleanly by `verify_ar2.py`); switching to eigenmode sums restored **`0` false auth**, **`1,024/1,024`** exact `LCM` closure on `Tribonacci` (`deg 3`), `Quad` (`deg 4`), and `Jordan` (`(x-43)²(x-80)`, `deg 3`), and **`0` silent auth** on `Permanent_KerC_Invisible_Trap`.
+2. **`B2` Exact Zero-Float Metallic & Non-Quadratic Ground Truth:** Integer `u128` `isqrt` inequalities verified `c ∈ {1, 2, 3}` strictly without floats; adjacent-convergent bracketing certified `[0; 1, 2, 3, 4, ...]`. `Polyphase_BM_LCM` beat `Raw_BM` on `Silver_c2_m2` (`25.00` vs `20.36`, `Sham = 15.07`).
+3. **`B3` `DIOPHANTIA` Exact 12-Decimal Match:** Full unit-group enumeration across `{21, 15, 85, 51, 291}` matched `Λ_fail`, `λ/Λ_fail = 2^{|a-b|}`, and `Pr(fail) = (4^h+2)/(3·2^{a+b})` identically (`0` mismatches).
+4. **`B4` Zero-Log `BINOMIA` Ladder + Torsion Custody:** `MultDiff_D2_Binomia` (`64` billed) and `BoundedError_Guard` (`48` billed) achieved **`1,024/1,024` exact `16/16`** without discrete logarithms, while logging `4,096/4,096` torsion-class ambiguities (`a ≡ a' mod 128`) separately.
+5. **`B5` `2×2` Factorial Log-Normalization Advantage:** Arm `D (log x / x^{-1/2})` consistently achieved the lowest common-unit MAE across `Lag1` (`1654.6 / 2708.3`), `AR4` (`1761.3 / 2381.9`), and `GEMINI_K2` (`3191.7 / 2756.6`), while rejecting both `(-6, +11)` and `(0, +3)` off-circle traps on `20,480/20,480` checks.
+6. **`B6` Dependency-Woken `ANASTASIS` Advantage:** Under matched reopen budget `6` on `Independent_Discovery`, `DepWoken_D_cap_C` awakened **`6.00/6.00`** reachable questions vs `Random_Reopen` (`4.52`) and `Periodic_Reopen` (`4.00`).
+7. **Throughput:** Pure integer `Odin dev-2026-12` ran all `115,712` episodes in **`136.199 ms`** (`849.6k eps/s`, `0` leaks, `0` bad frees).

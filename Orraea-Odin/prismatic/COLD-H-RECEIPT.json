@@ -1,0 +1,119 @@
+{
+ "format": "Mnemosyne A007 paged cold format (read-only dependency mnemosyne-bc01/src)",
+ "state_bytes": 37664,
+ "header_bytes": 40,
+ "header": "magic, version, size, settings digest, body hash, header hash; 64-bit integers, no secrecy or authenticity claim",
+ "files": {
+  "0/gen_0000.cold_H.bin": {
+   "bytes": 99528,
+   "sha256": "7ecae3879c95a984ed5f2aca69d0fe966b97daf565df8ecbd18611e394d3fcef"
+  },
+  "0/MANIFEST.active": {
+   "bytes": 1000,
+   "sha256": "f1ebb00033eb0ccd1985a1af42adf12b1c951922935ffaa2a1510abf0d4c9c9d"
+  },
+  "10/gen_0000.cold_H.bin": {
+   "bytes": 99528,
+   "sha256": "0372f85efed24647c4fca41e97307a83b69a5d16adc6bcda2cce384c59866af2"
+  },
+  "10/MANIFEST.active": {
+   "bytes": 1000,
+   "sha256": "d69334587efa6dd685ff335ad2502dd69d7211e32faeb7c7ad6857424f7147cb"
+  },
+  "20/gen_0000.cold_H.bin": {
+   "bytes": 99528,
+   "sha256": "59bdfc6fb88bd33825017d75d018f92238da368283e00ed2c425afa02b787cd7"
+  },
+  "20/MANIFEST.active": {
+   "bytes": 1000,
+   "sha256": "8ab1b9273a3bb03144abafcd4c01abda79b2f2a80ca5ba26888104607c3ebab6"
+  },
+  "30/gen_0000.cold_H.bin": {
+   "bytes": 99528,
+   "sha256": "6a7e8a820db9fa88c06881bd3e221e52023601a2b441c9d5e8e09fd9659a1940"
+  },
+  "30/MANIFEST.active": {
+   "bytes": 1000,
+   "sha256": "787663e8e5375dc053af2b563d098edfc9e1b090874f3a5d4feee4204a7353e0"
+  },
+  "40/gen_0000.cold_H.bin": {
+   "bytes": 99528,
+   "sha256": "f482de6faafd0da5cc33f8bef439f66e5d49282f55b3ae099e7e339528577117"
+  },
+  "40/MANIFEST.active": {
+   "bytes": 1000,
+   "sha256": "410f5db95c4d7e008ac32cfcc85076004089cd021fa61e5e030443ec457ba3aa"
+  },
+  "50/gen_0000.cold_H.bin": {
+   "bytes": 99528,
+   "sha256": "7a3c9c4246d5bece0aca09ace9d5410e5d95ab150592aff331b9ae23b074acae"
+  },
+  "50/MANIFEST.active": {
+   "bytes": 1000,
+   "sha256": "902be2a57f178aee12eca6a1dc28a7d88f03f283a468c0bf6f51c84cb423dfd7"
+  }
+ },
+ "continuation": {
+  "name": "Cold-H H0/H1/H32 continuation",
+  "verdict": "PASS",
+  "notes": [],
+  "measured": {
+   "save_points": 60,
+   "saved_during__calibration__mismatch__new_mechanism__after_commit__before": [
+    3,
+    8,
+    14,
+    24,
+    11
+   ],
+   "saved_with_an_order_open": 15,
+   "reopened__same_bytes__same_after_1__after_32__after_200_steps": [
+    60,
+    60,
+    60,
+    60,
+    60
+   ],
+   "cold_h_files_reopened__of_6": 6,
+   "deterministic_replays__of_10": 10
+  }
+ },
+ "rejection": {
+  "name": "Corruption and atomic restoration",
+  "verdict": "PASS",
+  "notes": [],
+  "measured": {
+   "truncated_body": "LENGTH",
+   "truncated_header": "LENGTH",
+   "empty": "LENGTH",
+   "other_magic": "MAGIC",
+   "other_version": "VERSION",
+   "other_capacity": "CAPACITY",
+   "other_settings": "CONFIG",
+   "sealed_nonsense_count": "MEANING",
+   "sealed_wrong_basis": "MEANING",
+   "sealed_altered_evidence": "MEANING",
+   "one_flipped_bit_in_every_byte__tried__accepted": [
+    37704,
+    0
+   ],
+   "refusals_that_changed_the_live_state": 0,
+   "cold_h_file_damage__tried__accepted": [
+    500,
+    0
+   ],
+   "undamaged_file_still_opens": true
+  }
+ },
+ "write_order": "both files are written under temporary names, then renamed; the manifest last",
+ "timing_picoseconds": {
+  "state_encode": [
+   45772000,
+   47014000
+  ],
+  "state_decode_checked": [
+   47488000,
+   47840000
+  ]
+ }
+}

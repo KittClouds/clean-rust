@@ -1,0 +1,1300 @@
+{
+  "schema": "vitalis-s4-py-receipt-v1",
+  "run": "vitalis-a001",
+  "stage": "stage1_python_zero_float",
+  "s1_repro": {
+    "mismatches": 0,
+    "rows": [
+      {
+        "name": "uniform",
+        "expected": [
+          1254338,
+          312988,
+          1048046,
+          0
+        ],
+        "got": [
+          1254338,
+          312988,
+          1048046,
+          0
+        ],
+        "match": true
+      },
+      {
+        "name": "local",
+        "expected": [
+          5113779,
+          1417310,
+          1399213,
+          0
+        ],
+        "got": [
+          5113779,
+          1417310,
+          1399213,
+          0
+        ],
+        "match": true
+      },
+      {
+        "name": "joint",
+        "expected": [
+          5116274,
+          1317184,
+          1718222,
+          0
+        ],
+        "got": [
+          5116274,
+          1317184,
+          1718222,
+          0
+        ],
+        "match": true
+      },
+      {
+        "name": "lease",
+        "expected": [
+          4716004,
+          1244620,
+          1430732,
+          0
+        ],
+        "got": [
+          4716004,
+          1244620,
+          1430732,
+          0
+        ],
+        "match": true
+      },
+      {
+        "name": "lru",
+        "expected": [
+          491303,
+          191971,
+          407339,
+          84726
+        ],
+        "got": [
+          491303,
+          191971,
+          407339,
+          84726
+        ],
+        "match": true
+      },
+      {
+        "name": "anchor",
+        "expected": [
+          472524,
+          191972,
+          457499,
+          103504
+        ],
+        "got": [
+          472524,
+          191972,
+          457499,
+          103504
+        ],
+        "match": true
+      },
+      {
+        "name": "admit",
+        "expected": [
+          526395,
+          54634,
+          452818,
+          186971
+        ],
+        "got": [
+          526395,
+          54634,
+          452818,
+          186971
+        ],
+        "match": true
+      },
+      {
+        "name": "adaptive_joint",
+        "expected": [
+          5282689,
+          1343850,
+          1849055
+        ],
+        "got": [
+          5282689,
+          1343850,
+          1849055
+        ],
+        "match": true
+      },
+      {
+        "name": "adaptive_hybrid",
+        "expected": [
+          4998618,
+          1394217,
+          1344790
+        ],
+        "got": [
+          4998618,
+          1394217,
+          1344790
+        ],
+        "match": true
+      },
+      {
+        "name": "fresh_local",
+        "expected": [
+          5205836,
+          1426695,
+          1407972
+        ],
+        "got": [
+          5205836,
+          1426695,
+          1407972
+        ],
+        "match": true
+      },
+      {
+        "name": "fresh_joint",
+        "expected": [
+          5111483,
+          1319614,
+          1721221
+        ],
+        "got": [
+          5111483,
+          1319614,
+          1721221
+        ],
+        "match": true
+      },
+      {
+        "name": "fresh_lease",
+        "expected": [
+          4706673,
+          1241943,
+          1443679
+        ],
+        "got": [
+          4706673,
+          1241943,
+          1443679
+        ],
+        "match": true
+      },
+      {
+        "name": "fresh_adaptive_joint",
+        "expected": [
+          5266230,
+          1344229,
+          1856650
+        ],
+        "got": [
+          5266230,
+          1344229,
+          1856650
+        ],
+        "match": true
+      },
+      {
+        "name": "fresh_adaptive_hybrid",
+        "expected": [
+          5068557,
+          1436716,
+          1375635
+        ],
+        "got": [
+          5068557,
+          1436716,
+          1375635
+        ],
+        "match": true
+      }
+    ]
+  },
+  "v7_eqbyte": [
+    {
+      "arm": "LRU_16_256B",
+      "bytes": 256,
+      "hits": 490759,
+      "writes": 191824,
+      "ret": 407852,
+      "denied": 85417,
+      "total": 768000,
+      "hit_bp": 6390
+    },
+    {
+      "arm": "Anchor_16_256B",
+      "bytes": 256,
+      "hits": 474319,
+      "writes": 191972,
+      "ret": 459596,
+      "denied": 101709,
+      "total": 768000,
+      "hit_bp": 6176
+    },
+    {
+      "arm": "Admit_12d_8g8_256B",
+      "bytes": 256,
+      "hits": 484060,
+      "writes": 32811,
+      "ret": 448376,
+      "denied": 251129,
+      "total": 768000,
+      "hit_bp": 6302
+    },
+    {
+      "arm": "Admit_14d_8g4_256B",
+      "bytes": 256,
+      "hits": 508096,
+      "writes": 28113,
+      "ret": 456262,
+      "denied": 231791,
+      "total": 768000,
+      "hit_bp": 6615
+    },
+    {
+      "arm": "Admit_16d_16g_384B_ref",
+      "bytes": 384,
+      "hits": 524172,
+      "writes": 55842,
+      "ret": 453426,
+      "denied": 187986,
+      "total": 768000,
+      "hit_bp": 6825
+    }
+  ],
+  "hillclimb": {
+    "VT_PY_R01_v8a_surprise_only": {
+      "stable": {
+        "fixed_lease": {
+          "util_per_1000": 7789,
+          "cost_per_1000": 3295,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 6628,
+          "cost_per_1000": 3302,
+          "maxgap": 203,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 7007,
+          "cost_per_1000": 3220,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 83,
+          "end_period": 7
+        }
+      },
+      "switch": {
+        "fixed_lease": {
+          "util_per_1000": 4433,
+          "cost_per_1000": 1735,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 4245,
+          "cost_per_1000": 2087,
+          "maxgap": 191,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 4366,
+          "cost_per_1000": 1878,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 96,
+          "end_period": 6
+        }
+      },
+      "hidden": {
+        "fixed_lease": {
+          "util_per_1000": 4169,
+          "cost_per_1000": 1618,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 3904,
+          "cost_per_1000": 1879,
+          "maxgap": 112,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 4121,
+          "cost_per_1000": 1681,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 96,
+          "end_period": 6
+        }
+      },
+      "partial": {
+        "fixed_lease": {
+          "util_per_1000": 5070,
+          "cost_per_1000": 3181,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 4483,
+          "cost_per_1000": 3316,
+          "maxgap": 191,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 4714,
+          "cost_per_1000": 3254,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 85,
+          "end_period": 7
+        }
+      },
+      "drought": {
+        "fixed_lease": {
+          "util_per_1000": 7610,
+          "cost_per_1000": 2850,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 6625,
+          "cost_per_1000": 3265,
+          "maxgap": 203,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 7004,
+          "cost_per_1000": 3147,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 19272,
+          "end_lux_q8": 80,
+          "end_period": 8
+        }
+      }
+    },
+    "VT_PY_R02_v8a_expl_gain_ema": {
+      "stable": {
+        "fixed_lease": {
+          "util_per_1000": 7789,
+          "cost_per_1000": 3295,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 6628,
+          "cost_per_1000": 3302,
+          "maxgap": 203,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 7494,
+          "cost_per_1000": 3185,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 28,
+          "end_period": 24
+        }
+      },
+      "switch": {
+        "fixed_lease": {
+          "util_per_1000": 4433,
+          "cost_per_1000": 1735,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 4245,
+          "cost_per_1000": 2087,
+          "maxgap": 191,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 4475,
+          "cost_per_1000": 1671,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 45,
+          "end_period": 15
+        }
+      },
+      "hidden": {
+        "fixed_lease": {
+          "util_per_1000": 4169,
+          "cost_per_1000": 1618,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 3904,
+          "cost_per_1000": 1879,
+          "maxgap": 112,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 4298,
+          "cost_per_1000": 1498,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 54,
+          "end_period": 14
+        }
+      },
+      "partial": {
+        "fixed_lease": {
+          "util_per_1000": 5070,
+          "cost_per_1000": 3181,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 4483,
+          "cost_per_1000": 3316,
+          "maxgap": 191,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 4888,
+          "cost_per_1000": 3119,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 37,
+          "end_period": 17
+        }
+      },
+      "drought": {
+        "fixed_lease": {
+          "util_per_1000": 7610,
+          "cost_per_1000": 2850,
+          "maxgap": 33,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "fixed_adaptive": {
+          "util_per_1000": 6625,
+          "cost_per_1000": 3265,
+          "maxgap": 203,
+          "viol": 0,
+          "drought_lux_ops": 0,
+          "end_lux_q8": 48,
+          "end_period": 16
+        },
+        "sigma_reg": {
+          "util_per_1000": 7421,
+          "cost_per_1000": 2905,
+          "maxgap": 64,
+          "viol": 0,
+          "drought_lux_ops": 5639,
+          "end_lux_q8": 26,
+          "end_period": 25
+        }
+      }
+    },
+    "VT_PY_R03_v8d_seen_thr_6": {
+      "recurring_96": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 32768,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": 30208,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      },
+      "transient_8": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": -12288,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -14848,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_24": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": -4096,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -6656,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_28": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": -2048,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -4608,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_32": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 0,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -2560,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_36": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 2048,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -512,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      },
+      "b_40": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 4096,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": 1536,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      }
+    },
+    "VT_PY_R04_v8d_seen_thr_12": {
+      "recurring_96": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 32768,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": 27136,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      },
+      "transient_8": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": -12288,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      },
+      "b_24": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": -4096,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -9728,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_28": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": -2048,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -7680,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_32": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 0,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -5632,
+          "invested": 512,
+          "correct_inv": 0,
+          "false_inv": 512,
+          "false_ref": 0
+        }
+      },
+      "b_36": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 2048,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -3584,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      },
+      "b_40": {
+        "never_invest": {
+          "net_roi": 0,
+          "invested": 0,
+          "correct_inv": 0,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "always_invest": {
+          "net_roi": 4096,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        },
+        "vitalis_gate": {
+          "net_roi": -1536,
+          "invested": 512,
+          "correct_inv": 512,
+          "false_inv": 0,
+          "false_ref": 0
+        }
+      }
+    }
+  },
+  "v8a_winner": {
+    "stable": {
+      "fixed_lease": {
+        "util_per_1000": 7789,
+        "cost_per_1000": 3295,
+        "maxgap": 33,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "fixed_adaptive": {
+        "util_per_1000": 6628,
+        "cost_per_1000": 3302,
+        "maxgap": 203,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "sigma_reg": {
+        "util_per_1000": 7494,
+        "cost_per_1000": 3185,
+        "maxgap": 64,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 28,
+        "end_period": 24
+      }
+    },
+    "switch": {
+      "fixed_lease": {
+        "util_per_1000": 4433,
+        "cost_per_1000": 1735,
+        "maxgap": 33,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "fixed_adaptive": {
+        "util_per_1000": 4245,
+        "cost_per_1000": 2087,
+        "maxgap": 191,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "sigma_reg": {
+        "util_per_1000": 4475,
+        "cost_per_1000": 1671,
+        "maxgap": 64,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 45,
+        "end_period": 15
+      }
+    },
+    "hidden": {
+      "fixed_lease": {
+        "util_per_1000": 4169,
+        "cost_per_1000": 1618,
+        "maxgap": 33,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "fixed_adaptive": {
+        "util_per_1000": 3904,
+        "cost_per_1000": 1879,
+        "maxgap": 112,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "sigma_reg": {
+        "util_per_1000": 4298,
+        "cost_per_1000": 1498,
+        "maxgap": 64,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 54,
+        "end_period": 14
+      }
+    },
+    "partial": {
+      "fixed_lease": {
+        "util_per_1000": 5070,
+        "cost_per_1000": 3181,
+        "maxgap": 33,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "fixed_adaptive": {
+        "util_per_1000": 4483,
+        "cost_per_1000": 3316,
+        "maxgap": 191,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "sigma_reg": {
+        "util_per_1000": 4888,
+        "cost_per_1000": 3119,
+        "maxgap": 64,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 37,
+        "end_period": 17
+      }
+    },
+    "drought": {
+      "fixed_lease": {
+        "util_per_1000": 7610,
+        "cost_per_1000": 2850,
+        "maxgap": 33,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "fixed_adaptive": {
+        "util_per_1000": 6625,
+        "cost_per_1000": 3265,
+        "maxgap": 203,
+        "viol": 0,
+        "drought_lux_ops": 0,
+        "end_lux_q8": 48,
+        "end_period": 16
+      },
+      "sigma_reg": {
+        "util_per_1000": 7421,
+        "cost_per_1000": 2905,
+        "maxgap": 64,
+        "viol": 0,
+        "drought_lux_ops": 5639,
+        "end_lux_q8": 26,
+        "end_period": 25
+      }
+    }
+  },
+  "v8bc": {
+    "uniform": {
+      "total_util": 1225988,
+      "tail_util": 322225,
+      "total_cost": 1045692,
+      "fac_maxgap": 17,
+      "conserv_viol": 0,
+      "credit_viol": 0
+    },
+    "local": {
+      "total_util": 5124534,
+      "tail_util": 1425534,
+      "total_cost": 1383450,
+      "fac_maxgap": 167,
+      "conserv_viol": 0,
+      "credit_viol": 0
+    },
+    "joint": {
+      "total_util": 5086686,
+      "tail_util": 1314207,
+      "total_cost": 1704194,
+      "fac_maxgap": 87,
+      "conserv_viol": 0,
+      "credit_viol": 0
+    },
+    "lease_coalition": {
+      "total_util": 626671,
+      "tail_util": 155801,
+      "total_cost": 156401,
+      "fac_maxgap": 66,
+      "conserv_viol": 0,
+      "credit_viol": 0
+    },
+    "adaptive_joint": {
+      "total_util": 5282681,
+      "tail_util": 1365245,
+      "total_cost": 1808279,
+      "fac_maxgap": 160,
+      "conserv_viol": 0,
+      "credit_viol": 0
+    },
+    "fac_lease_adaptive": {
+      "total_util": 5286435,
+      "tail_util": 1366043,
+      "total_cost": 1810061,
+      "fac_maxgap": 96,
+      "conserv_viol": 0,
+      "credit_viol": 0
+    }
+  },
+  "v8d_winner_seen_thr": 12,
+  "v8d_winner": {
+    "recurring_96": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": 32768,
+        "invested": 512,
+        "correct_inv": 512,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": 27136,
+        "invested": 512,
+        "correct_inv": 512,
+        "false_inv": 0,
+        "false_ref": 0
+      }
+    },
+    "transient_8": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": -12288,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      }
+    },
+    "b_24": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": -4096,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": -9728,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      }
+    },
+    "b_28": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": -2048,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": -7680,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      }
+    },
+    "b_32": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": 0,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": -5632,
+        "invested": 512,
+        "correct_inv": 0,
+        "false_inv": 512,
+        "false_ref": 0
+      }
+    },
+    "b_36": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": 2048,
+        "invested": 512,
+        "correct_inv": 512,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": -3584,
+        "invested": 512,
+        "correct_inv": 512,
+        "false_inv": 0,
+        "false_ref": 0
+      }
+    },
+    "b_40": {
+      "never_invest": {
+        "net_roi": 0,
+        "invested": 0,
+        "correct_inv": 0,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "always_invest": {
+        "net_roi": 4096,
+        "invested": 512,
+        "correct_inv": 512,
+        "false_inv": 0,
+        "false_ref": 0
+      },
+      "vitalis_gate": {
+        "net_roi": -1536,
+        "invested": 512,
+        "correct_inv": 512,
+        "false_inv": 0,
+        "false_ref": 0
+      }
+    }
+  },
+  "v8e": {
+    "naive_conf": {
+      "util_per_1000": 9295,
+      "fraud_picks": 6077,
+      "fraud_bp": 231,
+      "post_shift_honest_bp": 9584,
+      "strikes": 0,
+      "mean_trust": [
+        255,
+        255,
+        255
+      ]
+    },
+    "vitalis_cal_trust": {
+      "util_per_1000": 9342,
+      "fraud_picks": 5410,
+      "fraud_bp": 206,
+      "post_shift_honest_bp": 9506,
+      "strikes": 4364,
+      "mean_trust": [
+        250,
+        1,
+        230
+      ]
+    }
+  },
+  "v9b": {
+    "newborn_init": [
+      24,
+      80,
+      32
+    ],
+    "transplanted_init": [
+      4,
+      32,
+      96
+    ],
+    "newborn_total_util": 1141914,
+    "newborn_early_util": 318595,
+    "transplant_total_util": 1130364,
+    "transplant_early_util": 296334,
+    "delta_total": -11550,
+    "delta_early": -22261,
+    "seeds": 64
+  }
+}

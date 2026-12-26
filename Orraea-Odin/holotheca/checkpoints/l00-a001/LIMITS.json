@@ -1,0 +1,42 @@
+{
+ "package": "HOLOTHECA-L00-A001",
+ "authority": "proposed",
+ "decision": "HOLD",
+ "limits": {
+  "ids_ever_issued": 4294967294,
+  "live_triples": 4294967294,
+  "key_bytes": 255,
+  "payload_bytes": 1048576,
+  "snapshots_held_at_once": 64,
+  "writers": 1,
+  "programs_per_folder": 1,
+  "default_page_memory_bytes": 17179869184,
+  "default_heap_bytes": 68719476736,
+  "largest_size_measured": "1,000,000 associations and 100,016 records"
+ },
+ "durability": {
+  "flush": "A commit returns after FlushFileBuffers reports success. A checkpoint also flushes each file and renames with MOVEFILE_WRITE_THROUGH.",
+  "write": "A commit returns after WriteFile. It survives the program ending, not Windows stopping or power loss.",
+  "tested": "killing the program during commits, every cut and every single-bit flip of small files, checkpoints cut short at five steps",
+  "not_tested": [
+   "power loss",
+   "drives that report a flush before it happened",
+   "whether NTFS keeps a rename across power loss without a flush of the folder, which Windows does not offer",
+   "bad sectors, a full disk, and network or removable drives"
+  ],
+  "cannot_be_detected": "A journal shortened inside its last frame looks like an append that never finished. The last commit is dropped, and the recovery report counts the bytes."
+ },
+ "behaviour": [
+  "A record cannot be deleted while a triple mentions it. There is no cascade.",
+  "IDs that only a rolled-back transaction used can be issued again after a restart, if no commit came in between.",
+  "Record views (key and payload) are valid until the next compaction or close. A checkpoint compacts unless a snapshot is held.",
+  "Updates leave the old payload in memory until a compaction. Without checkpoints the heap and the journal keep growing.",
+  "Opening reads both files whole into memory. A checkpoint reads the new snapshot back whole to check it.",
+  "A checkpoint, an audit and an index rebuild take time in proportion to the whole database.",
+  "Triples cannot be listed by relation alone without walking all of them.",
+  "Checksums find accidents. They do not stop somebody who recomputes them.",
+  "Windows only."
+ ],
+ "arithmetic": "No floats and no divides in the source or the compiled code of the three packages. verify_answer calls the sort of Odin's core library, which divides.",
+ "review": "ai_only. One author wrote the semantics page, both engines and the checks."
+}

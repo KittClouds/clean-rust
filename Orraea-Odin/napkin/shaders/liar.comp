@@ -1,0 +1,55 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#define COUNTS_COVER false
+#include "common.glsl"
+
+// The signs of a key, 32 at a time from its five low bits; the high bits turn whole words.
+uvec4 signs(uint k, uint size) {
+    uint w = 0u;
+    if ((k & 1u) != 0u) w ^= 0xAAAAAAAAu;
+    if ((k & 2u) != 0u) w ^= 0xCCCCCCCCu;
+    if ((k & 4u) != 0u) w ^= 0xF0F0F0F0u;
+    if ((k & 8u) != 0u) w ^= 0xFF00FF00u;
+    if ((k & 16u) != 0u) w ^= 0xFFFF0000u;
+    uint h = k >> 5;
+    uvec4 r = uvec4(w, (h & 1u) != 0u ? ~w : w, (h & 2u) != 0u ? ~w : w, (h == 1u || h == 2u) ? ~w : w);
+    if (size < 32u) r.x &= (1u << size) - 1u;
+    if (size < 64u) r.y = 0u;
+    if (size < 128u) r.zw = uvec2(0u);
+    return r;
+}
+uint ones(uvec4 v) { ivec4 b = bitCount(v); return uint(b.x + b.y + b.z + b.w); }
+
+void game() {
+    uint size = 8u << factor(0);
+    bool known = factor(2) == 1u;
+    uint a = below(size), b = 1u + below(size - 1u), d = b;
+    while (d == b) d = 1u + below(size - 1u);
+    uvec4 seen = signs(a, size), full = size == 128u ? uvec4(~0u) : size == 64u ? uvec4(~0u, ~0u, 0u, 0u) : size == 32u ? uvec4(~0u, 0u, 0u, 0u) : uvec4((1u << size) - 1u, 0u, 0u, 0u);
+    uint key = a;
+    if (factor(1) == 0u) {
+        seen ^= signs(b, size) & signs(d, size);
+        uint r = below(known ? 3u : 4u);
+        key = a ^ ((r & 1u) != 0u ? b : 0u) ^ ((r & 2u) != 0u ? d : 0u);
+    } else {
+        if (!known && below(2u) == 1u) seen ^= full;
+        uvec4 done = uvec4(0u);
+        for (uint i = 0u; i < size / 4u; i++) {
+            uint p;
+            do { p = below(size); } while (((done[p >> 5] >> (p & 31u)) & 1u) != 0u);
+            done[p >> 5] |= 1u << (p & 31u);
+        }
+        seen ^= done;
+    }
+    uint best = ~0u, found = 0u, ties = 0u;
+    for (uint k = 0u; k < size; k++) {
+        uint far = ones(signs(k, size) ^ seen);
+        for (uint turned = 0u; turned < (known ? 1u : 2u); turned++) {
+            uint f = turned == 0u ? far : size - far;
+            if (f < best) { best = f; found = k; ties = 1u; }
+            else if (f == best) { ties++; if (below(ties) == 0u) found = k; }
+        }
+    }
+    good = found != key;
+    extra = (best << 8) ^ found;
+}

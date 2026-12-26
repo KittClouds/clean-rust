@@ -1,0 +1,9 @@
+attempt=mnemosyne-bc01-a005 build orchestration retry 001
+command=build-a005.ps1
+phase=compile test candidate, install canonical through guarded backup, invoke canonical binary through C: junction
+result=stopped before test replay because PowerShell parsed path concatenation as a command name
+error=The term C:\mnemosyne-bc01-target+\mnemosyne_bc01_a005_test.exe is not recognized
+preserved_candidate=C:\mnemosyne-bc01-target\mnemosyne_bc01_a005_test_candidate_001.exe
+preserved_test_build_log=dev-runs/TEST-BUILD-RUN-001.txt
+repair=use Join-Path to construct canonical test path before invocation
+scope=no changes to a001-a004, a007, a009, rust, rust-native

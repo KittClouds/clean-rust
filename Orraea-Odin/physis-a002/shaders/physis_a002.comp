@@ -1,0 +1,528 @@
+#version 450
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+struct Ph2Task {
+    uint arm_id;
+    uint noise_id;
+    uint habitat;
+    uint seed;
+    uint ticks;
+    uint _pad0;
+    uint _pad1;
+    uint _pad2;
+};
+
+struct Ph2Result {
+    uint correct_all;
+    uint correct_post;
+    uint gel_blocks;
+    uint docks_made;
+    uint morphs_made;
+    uint mean_perm_q8;
+    uint work_ops;
+    uint state_digest;
+};
+
+layout(std430, set = 0, binding = 0) readonly buffer TasksBuf { Ph2Task tasks[]; };
+layout(std430, set = 0, binding = 1) readonly buffer DummyBuf { uint dummy[]; };
+layout(std430, set = 0, binding = 2) writeonly buffer ResultsBuf { Ph2Result results[]; };
+layout(push_constant) uniform PushParams { uint n; } pc;
+
+uint ph2_lcg(inout uint s) { s = s * 1664525u + 1013904223u; return s; }
+
+uint ph2_pop8(uint x) {
+    uint v = x & 0xFFu;
+    v -= (v >> 1u) & 0x55u;
+    v = (v & 0x33u) + ((v >> 2u) & 0x33u);
+    return (v + (v >> 4u)) & 0x0Fu;
+}
+
+uint ph2_eval_base4(uint lid, uint x_raw, uint xp_raw) {
+    int x = int(x_raw) - 8;
+    if (lid == 0u) return x_raw & 7u;
+    if (lid == 1u) return (7u - (x_raw & 7u)) & 7u;
+    if (lid == 2u) return (x_raw ^ xp_raw) & 7u;
+    if (lid == 3u) return ((uint(x * x) >> 2u) + (xp_raw & 3u)) & 7u;
+    return 0u;
+}
+
+uint ph2_exec_nemesis(uint code, uint x_raw, uint xp_raw) {
+    uint op1 = (code >> 4u) & 3u; uint arg1 = (code >> 2u) & 3u; uint op2 = code & 3u;
+    uint rhs1 = (arg1 == 0u) ? (xp_raw & 7u) : ((arg1 == 1u) ? ((xp_raw >> 1u) & 7u) : ((arg1 == 2u) ? 3u : 5u));
+    uint r = x_raw & 7u;
+    if (op1 == 0u) r = (r + rhs1) & 7u;
+    else if (op1 == 1u) r = (r ^ rhs1) & 7u;
+    else if (op1 == 2u) r = (r + 8u - rhs1) & 7u;
+    else r = ((r >> 1u) + rhs1) & 7u;
+    if (op2 == 0u) r = (r + 1u) & 7u;
+    else if (op2 == 1u) r = (r ^ 5u) & 7u;
+    else if (op2 == 2u) r = (7u - r) & 7u;
+    else r = (r + (xp_raw & 3u)) & 7u;
+    return r;
+}
+
+bool ph2_warper_dock_legal(uint a, uint b, uint p_a, uint o_b, uint m_a) {
+    if (a == b) return false;
+    if (p_a == 3u && o_b == 1u && m_a == 0u) return false;
+    return true;
+}
+
+bool ph2_fano_neighbor(uint a, uint b) {
+    uint d = (b + 8u - a) & 7u;
+    return (d == 1u || d == 2u || d == 4u);
+}
+
+uint ph2_eval_slab(uint o, uint p, uint m, uint x_raw, uint xp_raw, uint partner_v, uint carry, inout uint ops) {
+    ops += 1u;
+    uint a = x_raw & 7u;
+    uint b = xp_raw & 7u;
+    if (p == 1u) b = (xp_raw >> 1u) & 7u;
+    else if (p == 2u) b = partner_v & 7u;
+    else if (p == 3u) b = (x_raw ^ xp_raw) & 7u;
+    else if (p == 4u) b = 3u;
+    else if (p == 5u) b = 5u;
+
+    uint r = 0u;
+    if (o == 0u) r = (a + b) & 7u;
+    else if (o == 1u) r = (a ^ b) & 7u;
+    else if (o == 2u) r = (a + 8u - b) & 7u;
+    else if (o == 3u) r = ((a >> 1u) + b) & 7u;
+    else if (o == 4u) { int xs = int(x_raw) - 8; r = ((uint(xs * xs) >> 2u) + (b & 3u)) & 7u; }
+    else if (o == 5u) r = (7u - a) & 7u;
+    else if (o == 6u) r = (a + b + (carry & 1u)) & 7u;
+    else { if (p == 1u) r = 3u; else if (p == 3u) r = 5u; else r = a; }
+
+    if (m == 1u) r = (r + 1u) & 7u;
+    else if (m == 2u) r = (r ^ 5u) & 7u;
+    else if (m == 3u) r = (7u - r) & 7u;
+    else if (m == 4u) r = (r + (xp_raw & 3u)) & 7u;
+    else if (m == 5u) r = (r ^ 3u) & 7u;
+    return r;
+}
+
+uint ph2_lag_val(uint ri) {
+    if (ri == 1u) return 2u;
+    if (ri == 2u) return 4u;
+    return 0u;
+}
+
+int ph2_raw_walsh_peak(uint rx16[16], uint rxp16[16], uint ry16[16], uint t, inout uint ops) {
+    uint lags[4] = uint[4](0u, 1u, 2u, 4u);
+    int best = 0;
+    for (uint li = 0u; li < 4u; li++) {
+        uint d = lags[li];
+        for (uint b = 0u; b < 3u; b++) {
+            int c1 = 0; int c2 = 0;
+            for (uint k = 0u; k + d < 16u; k++) {
+                uint iy = (t - k) & 15u; uint ix = (t - k - d) & 15u;
+                uint yb = (ry16[iy] >> b) & 1u;
+                uint xb = (rx16[ix] >> b) & 1u;
+                uint xpb = ((rx16[ix] ^ rxp16[ix]) >> b) & 1u;
+                c1 += (yb == xb) ? 1 : -1;
+                c2 += (yb == xpb) ? 1 : -1;
+                ops += 2u;
+            }
+            int a1 = (c1 < 0) ? -c1 : c1; int a2 = (c2 < 0) ? -c2 : c2;
+            if (a1 > best) best = a1; if (a2 > best) best = a2;
+        }
+    }
+    return best;
+}
+
+uint ph2_soft_q_wt(int sev) {
+    if (sev <= 0) return 0u;
+    uint u = uint(sev);
+    return ((u * u) >> 2u) + 1u;
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.n) return;
+    Ph2Task task = tasks[gid];
+    uint rng = task.seed ^ 0x9E3779B9u;
+    if (rng == 0u) rng = 0x12345678u;
+    uint arm = task.arm_id;
+
+    bool use_brk2  = (arm == 6u || arm == 7u);
+    bool use_walsh = (arm == 0u || arm == 4u || arm == 5u || arm == 6u || arm == 7u);
+    uint gel_mode = (arm == 2u || arm == 4u) ? 1u : ((arm == 3u || arm == 5u || arm == 7u) ? 2u : 0u);
+
+    uint env_law0 = (ph2_lcg(rng) >> 16u) & 3u;
+    uint env_law1 = (env_law0 + 1u + ((ph2_lcg(rng) >> 16u) & 1u)) & 3u;
+    uint env_law2 = (env_law1 + 1u) & 3u;
+    uint ood_code = (ph2_lcg(rng) >> 16u) & 63u;
+    uint ctx_laws[3] = uint[3](env_law0, env_law1, env_law2);
+    uint par_l0 = env_law0; uint par_l1 = env_law1;
+
+    uint hx[16], hxp[16], hy[16], hctx[16], env_true_hist[16];
+    uint rx16[16], rxp16[16], ry16[16];
+    for (uint i = 0u; i < 16u; i++) { hx[i]=0u; hxp[i]=0u; hy[i]=0u; hctx[i]=0u; env_true_hist[i]=0u; rx16[i]=0u; rxp16[i]=0u; ry16[i]=0u; }
+
+    uint so[8], sr[8], sp[8], sm[8], sc[8], su[8];
+    int sev[8];
+    uint shunger[8], scarr[8], scsusp[8], sprev_out[8];
+    uint sair_act[8], sair_o[8], sair_r[8], sair_p[8], sair_m[8], sair_u[8], sair_age[8], sair_hits[8], sair_lhits[8];
+    uint sctx_o[8][3], sctx_m[8][3], sctx_p[8][3];
+    uint shist_out[8][16];
+    uint gel_u[8], gel_k[8];
+
+    for (uint i = 0u; i < 8u; i++) {
+        so[i] = i & 7u; sr[i] = 0u; sp[i] = 0u; sm[i] = 0u; sc[i] = (i + 7u) & 7u;
+        su[i] = (i < 4u) ? 0u : 1u;
+        sev[i] = 4;
+        shunger[i]=0u; scarr[i]=0u; scsusp[i]=0u; sprev_out[i]=0u;
+        sair_act[i]=0u; sair_o[i]=0u; sair_r[i]=0u; sair_p[i]=0u; sair_m[i]=0u; sair_u[i]=0u;
+        sair_age[i]=0u; sair_hits[i]=0u; sair_lhits[i]=0u;
+        for (uint br = 0u; br < 3u; br++) { sctx_o[i][br] = so[i]; sctx_m[i][br] = 0u; sctx_p[i][br] = 0u; }
+        for (uint k = 0u; k < 16u; k++) shist_out[i][k] = 0u;
+        gel_u[i] = 0u; gel_k[i] = 24u;
+    }
+
+    bool wv_signal = true;
+    uint wv_ticks_left = 0u;
+    uint correct_all = 0u, correct_post = 0u, gel_blocks = 0u, docks_made = 0u, morphs_made = 0u, work_ops = 0u;
+    uint perm_sum_acc = 0u;
+    uint xp_raw = 0u;
+    uint ep3_64 = 0u;
+
+    for (uint t = 0u; t < task.ticks; t++) {
+        if (t > 0u && (t & 63u) == 0u) {
+            ep3_64 += 1u; if (ep3_64 == 3u) ep3_64 = 0u;
+        }
+        uint phase = t & 127u;
+        uint epoch = t >> 7u;
+
+        uint x_raw = (ph2_lcg(rng) >> 16u) & 15u;
+        uint ctx3 = (ph2_lcg(rng) >> 16u) & 3u;
+        if (ctx3 == 3u) ctx3 = t & 1u;
+
+        uint y_true = 0u;
+        if (task.habitat == 0u) {
+            y_true = (epoch == 0u) ? ph2_eval_base4((t < 48u) ? env_law0 : env_law1, x_raw, xp_raw) : ph2_eval_base4(ctx_laws[ep3_64], x_raw, xp_raw);
+        } else if (task.habitat == 1u) {
+            y_true = ph2_eval_base4((phase < 48u || phase >= 88u) ? env_law0 : env_law1, x_raw, xp_raw);
+        } else if (task.habitat == 2u) {
+            if (epoch == 0u) y_true = ph2_eval_base4((t < 48u) ? env_law0 : env_law1, x_raw, xp_raw);
+            else y_true = ph2_eval_base4((phase < 64u) ? env_law0 : env_law1, x_raw, xp_raw);
+        } else if (task.habitat == 3u) {
+            uint cidx = ctx3;
+            if (t >= 512u) { cidx += 1u; if (cidx == 3u) cidx = 0u; }
+            y_true = ph2_eval_base4(ctx_laws[cidx], x_raw, xp_raw);
+        } else if (task.habitat == 4u) {
+            if (epoch == 0u) y_true = (t < 48u) ? ph2_eval_base4(env_law0, x_raw, xp_raw) : ph2_exec_nemesis(ood_code, x_raw, xp_raw);
+            else y_true = ph2_exec_nemesis((ood_code + epoch * 13u) & 63u, x_raw, xp_raw);
+        } else if (task.habitat == 5u) {
+            y_true = (ph2_lcg(rng) >> 16u) & 7u;
+        } else if (task.habitat == 6u) {
+            y_true = ph2_eval_base4((phase < 56u) ? env_law0 : env_law1, x_raw, xp_raw);
+        } else {
+            uint sw = (t & 1u) ^ ((t >> 9u) & 1u);
+            y_true = ph2_eval_base4((sw == 0u) ? par_l0 : par_l1, x_raw, xp_raw);
+        }
+
+        uint slot_t = t & 15u;
+        env_true_hist[slot_t] = y_true;
+
+        uint cur_out[8];
+        for (uint i = 0u; i < 8u; i++) {
+            uint oi = so[i], pi = sp[i], mi = sm[i];
+            if (su[i] == 2u) { oi = sctx_o[i][ctx3]; pi = sctx_p[i][ctx3]; mi = sctx_m[i][ctx3]; }
+            else if (su[i] == 3u) { uint br = t & 1u; oi = sctx_o[i][br]; pi = sctx_p[i][br]; mi = sctx_m[i][br]; }
+            cur_out[i] = ph2_eval_slab(oi, pi, mi, x_raw, xp_raw, sprev_out[sc[i]], scarr[i], work_ops);
+        }
+
+        uint star_leader = 0u;
+        if (use_brk2) {
+            int best_ev = sev[0];
+            for (uint i = 1u; i < 8u; i++) { if (sev[i] > best_ev) { best_ev = sev[i]; star_leader = i; } }
+            work_ops += 8u;
+        }
+
+        uint votes[8] = uint[8](0u,0u,0u,0u,0u,0u,0u,0u);
+        uint live_pred[8];
+        for (uint i = 0u; i < 8u; i++) {
+            uint oi = so[i], pi = sp[i], mi = sm[i];
+            if (su[i] == 2u) { oi = sctx_o[i][ctx3]; pi = sctx_p[i][ctx3]; mi = sctx_m[i][ctx3]; }
+            else if (su[i] == 3u) { uint br = t & 1u; oi = sctx_o[i][br]; pi = sctx_p[i][br]; mi = sctx_m[i][br]; }
+            uint pred = cur_out[i];
+            if (pi == 2u) pred = ph2_eval_slab(oi, pi, mi, x_raw, xp_raw, cur_out[sc[i]], scarr[i], work_ops);
+            live_pred[i] = pred;
+            shist_out[i][slot_t] = pred;
+            uint w = ph2_soft_q_wt(sev[i]);
+            if (use_brk2 && i == star_leader && sev[i] >= 12) w += w;
+            votes[pred] += w;
+        }
+
+        uint y_pred = 0u, best_v = 0u;
+        for (uint v = 0u; v < 8u; v++) { if (votes[v] > best_v) { best_v = votes[v]; y_pred = v; } }
+        if (y_pred == y_true) {
+            correct_all += 1u;
+            if (t >= 48u) correct_post += 1u;
+        }
+
+        // TRUTH-BLIND PHYSIS GEL STEP (ZERO y_true, ZERO y_obs, ZERO error bits!)
+        if (gel_mode > 0u) {
+            uint bulk_tension = 0u;
+            for (uint i = 0u; i < 8u; i++) {
+                uint nb = (i + 1u) & 7u;
+                uint dist = 0u;
+                if (live_pred[i] != live_pred[nb]) { dist += 24u; bulk_tension += 1u; }
+                if (live_pred[i] != sprev_out[i])  { dist += 8u; }
+                gel_u[i] += dist;
+                if (gel_u[i] > 256u) gel_u[i] = 256u;
+            }
+            int du[8] = int[8](0,0,0,0,0,0,0,0);
+            for (uint i = 0u; i < 8u; i++) {
+                uint nb = (i + 1u) & 7u;
+                int diff = int(gel_u[i]) - int(gel_u[nb]);
+                uint ad = uint((diff < 0) ? -diff : diff);
+                uint fm = (gel_k[i] * ad) >> 8u;
+                if (diff > 0) { du[i] -= int(fm); du[nb] += int(fm); } else { du[i] += int(fm); du[nb] -= int(fm); }
+                uint ke = gel_k[i];
+                if (gel_mode == 2u && bulk_tension >= 7u) {
+                    ke = (ke > 22u) ? (ke - 6u) : 16u;
+                } else if (gel_u[i] >= 24u) {
+                    ke += 8u; if (ke > 112u) ke = 112u;
+                } else if (ke > 16u) {
+                    uint rx = (ke - 16u) >> 4u; if (rx == 0u) rx = 1u;
+                    ke = (ke > 16u + rx) ? (ke - rx) : 16u;
+                }
+                gel_k[i] = ke;
+                work_ops += 4u;
+            }
+            uint ksum = 0u;
+            for (uint i = 0u; i < 8u; i++) {
+                int v = int(gel_u[i]) + du[i]; if (v < 0) v = 0;
+                uint uv = uint(v); uint dm = uv >> 2u; if (dm == 0u && uv > 0u) dm = 1u;
+                gel_u[i] = (uv > dm) ? (uv - dm) : 0u;
+                ksum += gel_k[i];
+            }
+            perm_sum_acc += (ksum >> 3u);
+        } else {
+            perm_sum_acc += 112u;
+        }
+
+        for (uint i = 0u; i < 8u; i++) sprev_out[i] = live_pred[i];
+
+        uint y_obs = y_true;
+        if (task.habitat == 2u && t >= 4u) y_obs = env_true_hist[(t - 4u) & 15u];
+        else if (task.habitat == 6u) {
+            if (phase >= 32u && phase < 80u && t >= 2u) y_obs = env_true_hist[(t - 2u) & 15u];
+            else if (phase >= 80u && t >= 4u) y_obs = env_true_hist[(t - 4u) & 15u];
+        }
+        if (task.habitat == 1u && phase >= 32u && phase < 64u) {
+            if (phase == 32u || ((ph2_lcg(rng) >> 16u) & 3u) == 0u) y_obs = y_obs ^ 7u;
+        }
+        if (task.noise_id == 1u && task.habitat != 5u) {
+            if (((ph2_lcg(rng) >> 16u) & 255u) < 51u) y_obs = 0u;
+        }
+
+        hx[slot_t] = x_raw; hxp[slot_t] = xp_raw; hy[slot_t] = y_obs; hctx[slot_t] = ctx3;
+        rx16[slot_t] = x_raw; rxp16[slot_t] = xp_raw; ry16[slot_t] = y_obs;
+
+        if (use_walsh && t >= 15u) {
+            if (wv_ticks_left == 0u) {
+                wv_signal = (ph2_raw_walsh_peak(rx16, rxp16, ry16, t, work_ops) >= 9);
+                wv_ticks_left = 3u;
+            } else { wv_ticks_left -= 1u; }
+        }
+
+        for (uint i = 0u; i < 8u; i++) {
+            uint lag = ph2_lag_val(sr[i]);
+            uint eff_lag = (t >= lag) ? lag : 0u;
+            uint eval_slot = (t - eff_lag) & 15u;
+            uint ex = hx[eval_slot]; uint exp = hxp[eval_slot]; uint ec = hctx[eval_slot];
+            uint oi = so[i], pi = sp[i], mi = sm[i];
+            if (su[i] == 2u) { oi = sctx_o[i][ec]; pi = sctx_p[i][ec]; mi = sctx_m[i][ec]; }
+            else if (su[i] == 3u) { uint br = (t - eff_lag) & 1u; oi = sctx_o[i][br]; pi = sctx_p[i][br]; mi = sctx_m[i][br]; }
+            uint pv = shist_out[sc[i]][eval_slot];
+            uint got = ph2_eval_slab(oi, pi, mi, ex, exp, pv, scarr[i], work_ops);
+            bool ok_i = (got == y_obs);
+
+            if (sair_act[i] == 1u) {
+                uint alag = ph2_lag_val(sair_r[i]);
+                uint ael = (t >= alag) ? alag : 0u;
+                uint aes = (t - ael) & 15u;
+                uint agot = ph2_eval_slab(sair_o[i], sair_p[i], sair_m[i], hx[aes], hxp[aes], shist_out[sc[i]][aes], scarr[i], work_ops);
+                if (agot == y_obs) sair_hits[i] += 1u;
+                if (ok_i) sair_lhits[i] += 1u;
+                sair_age[i] += 1u;
+                if (sair_age[i] >= 1u) {
+                    if (sair_hits[i] >= 1u || sair_hits[i] > sair_lhits[i]) {
+                        so[i] = sair_o[i]; sr[i] = sair_r[i]; sp[i] = sair_p[i]; sm[i] = sair_m[i]; su[i] = sair_u[i];
+                        if (sair_hits[i] >= 1u) sev[i] = 10;
+                        morphs_made += 1u;
+                    }
+                    sair_act[i] = 0u;
+                }
+            }
+
+            shunger[i] = ((shunger[i] << 1u) | (ok_i ? 0u : 1u)) & 0xFFu;
+
+            if (ok_i) {
+                scarr[i] = (scarr[i] + 1u) & 1u;
+                if (scsusp[i] > 0u) scsusp[i] -= 1u;
+                sev[i] += 3; if (sev[i] > 24) sev[i] = 24;
+                continue;
+            }
+
+            sev[i] -= 3; if (sev[i] < -8) sev[i] = -8;
+
+            if (i >= 4u) {
+                scsusp[i] += 1u;
+                if (scsusp[i] < 4u) continue;
+                scsusp[i] = 0u;
+            }
+
+            if (use_walsh && !wv_signal && t >= 16u) continue;
+
+            if (gel_mode > 0u && gel_k[i] < 40u) {
+                gel_blocks += 1u;
+                continue;
+            }
+
+            if (t >= 12u) {
+                uint hung_cnt = ph2_pop8(shunger[i]);
+                if (hung_cnt >= 3u) {
+                    uint best_b = i, best_delta = 0u;
+                    for (uint b = 0u; b < 8u; b++) {
+                        if (b == i) continue;
+                        if (!use_brk2 && !ph2_fano_neighbor(i, b)) continue;
+                        if (sev[b] < 6) continue;
+                        uint delta = ph2_pop8(shunger[i] & (~shunger[b]));
+                        if (delta > best_delta && ph2_warper_dock_legal(i, b, sp[i], so[b], sm[i])) {
+                            best_delta = delta; best_b = b;
+                        }
+                    }
+                    if (use_brk2 && best_b == i && star_leader != i && sev[star_leader] >= 8) {
+                        best_b = star_leader; best_delta = 2u;
+                    }
+                    if (best_b != i && best_delta >= 2u) {
+                        uint inc_d = 0u, dock_d = 0u, relay_d = 0u;
+                        uint dl_b = ph2_lag_val(sr[best_b]);
+                        for (uint k = 0u; k < 4u; k++) {
+                            if (t >= k + eff_lag) {
+                                uint es = (t - k - eff_lag) & 15u;
+                                if (ph2_eval_slab(so[i], sp[i], sm[i], hx[es], hxp[es], shist_out[sc[i]][es], scarr[i], work_ops) == hy[(t - k) & 15u]) inc_d += 1u;
+                            }
+                            if (t >= k + dl_b) {
+                                uint esb = (t - k - dl_b) & 15u;
+                                if (ph2_eval_slab(so[i], 2u, sm[i], hx[esb], hxp[esb], shist_out[best_b][esb], scarr[i], work_ops) == hy[(t - k) & 15u]) dock_d += 1u;
+                                if (ph2_eval_slab(so[best_b], sp[best_b], sm[best_b], hx[esb], hxp[esb], shist_out[sc[best_b]][esb], scarr[i], work_ops) == hy[(t - k) & 15u]) relay_d += 1u;
+                            }
+                        }
+                        if (dock_d > inc_d && dock_d >= 3u) {
+                            sc[i] = best_b; sr[i] = sr[best_b]; sp[i] = 2u; docks_made += 1u; continue;
+                        } else if (relay_d > inc_d && relay_d >= 3u) {
+                            sc[i] = best_b; sr[i] = sr[best_b]; so[i] = so[best_b]; sp[i] = sp[best_b]; sm[i] = sm[best_b]; docks_made += 1u; continue;
+                        }
+                    }
+                }
+            }
+
+            if (t < 4u) continue;
+            uint inc_sc = 0u;
+            for (uint k = 0u; k < 4u; k++) {
+                if (t < k + eff_lag) break;
+                uint es = (t - k - eff_lag) & 15u;
+                if (ph2_eval_slab(so[i], sp[i], sm[i], hx[es], hxp[es], shist_out[sc[i]][es], scarr[i], work_ops) == hy[(t - k) & 15u]) inc_sc += 1u;
+            }
+
+            uint best_sc = inc_sc;
+            uint bo = so[i], br_lag = sr[i], bp = sp[i], bm = sm[i], bu = su[i];
+            for (uint tri = 0u; tri < 24u; tri++) {
+                uint co = (tri + i) & 7u; uint cr = tri >> 3u;
+                uint cp = ((tri & 1u) == 1u) ? 2u : 0u;
+                uint dl = ph2_lag_val(cr);
+                if (t + 1u < dl + 4u) continue;
+                uint sc4 = 0u;
+                for (uint k = 0u; k < 4u; k++) {
+                    uint es = (t - k - dl) & 15u;
+                    if (ph2_eval_slab(co, cp, 0u, hx[es], hxp[es], shist_out[sc[i]][es], scarr[i], work_ops) == hy[(t - k) & 15u]) sc4 += 1u;
+                }
+                if (sc4 > best_sc) { best_sc = sc4; bo = co; br_lag = cr; bp = cp; bm = 0u; bu = su[i] & 1u; if (best_sc == 4u) break; }
+            }
+
+            if (best_sc < 4u && t >= 7u) {
+                uint pm_try = ((i & 1u) == 0u) ? 2u : 3u;
+                uint nb_b = (pm_try == 2u) ? 3u : 2u;
+                uint tot_c = 0u;
+                uint to_arr[3] = uint[3](0u,0u,0u); uint cand_o[4] = uint[4](7u, 5u, 1u, 4u);
+                for (uint b_idx = 0u; b_idx < nb_b; b_idx++) {
+                    uint b_best = 0u, b_o = 0u;
+                    for (uint ci = 0u; ci < 4u; ci++) {
+                        uint co = cand_o[ci]; uint sc_b = 0u;
+                        for (uint k = 0u; k < 8u; k++) {
+                            uint tk = t - k;
+                            uint bk = (pm_try == 2u) ? hctx[tk & 15u] : (tk & 1u);
+                            if (bk == b_idx && ph2_eval_slab(co, 0u, 0u, hx[tk & 15u], hxp[tk & 15u], 0u, 0u, work_ops) == hy[tk & 15u]) sc_b += 1u;
+                        }
+                        if (sc_b > b_best) { b_best = sc_b; b_o = co; }
+                    }
+                    tot_c += b_best; to_arr[b_idx] = b_o;
+                }
+                bool diff_br = (to_arr[0] != to_arr[1]) || (pm_try == 2u && to_arr[1] != to_arr[2]);
+                if (diff_br && tot_c >= 6u) {
+                    su[i] = pm_try;
+                    sctx_o[i][0]=to_arr[0]; sctx_o[i][1]=to_arr[1]; sctx_o[i][2]=to_arr[2];
+                    sctx_p[i][0]=0u; sctx_p[i][1]=0u; sctx_p[i][2]=0u;
+                    sctx_m[i][0]=0u; sctx_m[i][1]=0u; sctx_m[i][2]=0u;
+                    sr[i] = 0u;
+                    if (tot_c >= 7u) sev[i] = 10;
+                    morphs_made += 1u;
+                    continue;
+                }
+            }
+
+            if (best_sc < 3u) {
+                uint max_p = use_brk2 ? 6u : 4u;
+                uint max_m = use_brk2 ? 6u : 4u;
+                for (uint o1 = 0u; o1 < 4u; o1++) {
+                    for (uint p1 = 0u; p1 < max_p; p1++) {
+                        for (uint m1 = 0u; m1 < max_m; m1++) {
+                            if (p1 == 2u && !ph2_warper_dock_legal(i, sc[i], p1, so[sc[i]], m1)) continue;
+                            uint sc4 = 0u;
+                            for (uint k = 0u; k < 4u; k++) {
+                                if (t < k + eff_lag) break;
+                                uint es = (t - k - eff_lag) & 15u;
+                                if (ph2_eval_slab(o1, p1, m1, hx[es], hxp[es], shist_out[sc[i]][es], scarr[i], work_ops) == hy[(t - k) & 15u]) sc4 += 1u;
+                            }
+                            if (sc4 > best_sc) { best_sc = sc4; bo = o1; br_lag = sr[i]; bp = p1; bm = m1; bu = 0u; if (best_sc == 4u) break; }
+                        }
+                        if (best_sc == 4u) break;
+                    }
+                    if (best_sc == 4u) break;
+                }
+            }
+
+            if (best_sc > inc_sc && best_sc >= 3u) {
+                if (bp == 2u && !ph2_warper_dock_legal(i, sc[i], bp, so[sc[i]], bm)) bp = 0u;
+                if (best_sc < 4u) {
+                    sair_act[i] = 1u; sair_o[i] = bo; sair_r[i] = br_lag; sair_p[i] = bp; sair_m[i] = bm; sair_u[i] = bu;
+                    sair_age[i] = 0u; sair_hits[i] = 0u; sair_lhits[i] = 0u;
+                } else {
+                    so[i] = bo; sr[i] = br_lag; sp[i] = bp; sm[i] = bm; su[i] = bu;
+                    sev[i] = 10;
+                    morphs_made += 1u;
+                }
+            }
+        }
+        xp_raw = x_raw;
+    }
+
+    uint dig = 0x811C9DC5u;
+    for (uint i = 0u; i < 8u; i++) {
+        dig = (dig ^ (so[i] | (sr[i] << 4u) | (sp[i] << 8u) | (sm[i] << 12u) | (gel_k[i] << 16u))) * 0x01000193u;
+    }
+    dig = (dig ^ (correct_all | (gel_blocks << 16u))) * 0x01000193u;
+    uint sh_t = (task.ticks == 128u) ? 7u : 10u;
+
+    results[gid].correct_all  = correct_all;
+    results[gid].correct_post = correct_post;
+    results[gid].gel_blocks   = gel_blocks;
+    results[gid].docks_made   = docks_made;
+    results[gid].morphs_made  = morphs_made;
+    results[gid].mean_perm_q8 = perm_sum_acc >> sh_t;
+    results[gid].work_ops     = work_ops;
+    results[gid].state_digest = dig;
+}

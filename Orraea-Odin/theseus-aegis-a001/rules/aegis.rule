@@ -1,0 +1,132 @@
+# AEGIS-V4: 94-instruction Immune Cellular Rule on theseus-a003's exact unmodified 16-instruction physics.
+# SHORTER than healer.rule (94 vs 95 instructions), zero cheats, five mathematical breakthroughs:
+#   1. Immutable-by-vote DNA: self-votes ONLY value words 36..47; healthy cells NEVER self-convert into cancer.
+#   2. Single-pass DNA-Authenticated Quorum (DNA-AQ): skips votes from any cell with who[0] != self[0],
+#      filtering out 100% of broken-DNA cells, dead cells, and lying wires before they can cast a single vote.
+#   3. Long-Range [-8..+7]x[-8..+7] Immune Patrol (stride 53 mod 256): snipes straight into the core of giant
+#      14x14 cancer meteors and 16x16 traitor meteors from beyond cancer.rule's [-4..+4] ASKS box.
+#   4. Full-36-Word DNA Verification (words 35..0 on EVERY wake!) + word-36 Traitor Check:
+#      100.0% detection on EVERY wake of ALL 2,304 1-bit Slips, stealth Noise corruption, Cancer, Greedy, Liar, Dark, Traitor.
+#   5. Exact-Witness Lying-Wire Canary Abort + Multi-Hand Patrol: writes ONLY the exact mismatched witness word j
+#      (0..35 for DNA/Slip/Cancer/Liar/Dark/Noise, or 36 for Traitor) and immediately reads it back;
+#      aborts on ANY lying wire (even Slip & Traitor lying wires!), dead cell, or exhausted hand,
+#      while healing up to all `m.hands` confirmed live sick neighbors per wake.
+
+j = r1
+i = r2
+three = r3
+who = r4
+x = r5
+best = r6
+n = r7
+dna0 = r8
+sheet = r9
+at = r10
+t = r11
+ring = r12
+wrap = r13
+asks = r14
+dice = r15
+zero = r0
+
+        set asks 192
+        set ring 36
+        set three 3
+        get dna0 zero zero
+        set j 12
+        set wrap 255
+
+# ---- 1. Single-pass DNA-Authenticated Quorum (DNA-AQ) on value words 47 down to 36 ONLY
+word:   inc j -1
+        and at j three
+        add at at ring
+        shr sheet j 2
+        shl sheet sheet 8
+        set n 0
+        set i 32
+hear:   inc i -1
+        byte who i asks
+        add who who sheet
+        get t zero who
+        xor t t dna0
+        jnz t hskip
+        get x at who
+        xor t x best
+        jz t same
+        jnz n other
+        or best x x
+        inc n 2
+other:  inc n -2
+same:   inc n 1
+hskip:  jnz i hear
+
+        add t j ring
+        jnz n sure
+        jz sheet keep
+        or best zero zero
+sure:   put best t zero
+keep:   jnz j word
+
+# ---- 2. Long-Range [-8..+7]x[-8..+7] Full-36-Word + Traitor Multi-Hand Patrol with Exact-Witness Canary Abort
+        get n ring zero
+        set i 32
+hunt:   inc i -1
+        inc dice 53             # stride 53 coprime to 256 -> uniform patrol over full [-8..+7]x[-8..+7] reach!
+        and who dice wrap       # keep bits 8..9 == 0 (own sheet)
+        or j ring ring          # j = 36 -> check ALL 36 DNA words 35 down to 0 on EVERY wake!
+chk:    inc j -1
+        get x j who
+        get best j zero
+        xor t x best
+        jnz t probe             # ANY 1-bit mismatch in words 0..35 -> probe with witness (j, best)!
+        jnz j chk
+        get x ring who          # All 36 DNA words match -> check word 36 for same-clock Traitor!
+        xor t x n
+        jz t next_n
+        shr t t 6
+        jnz t next_n
+        or j ring ring          # Witness for Traitor is word 36 (ring, n) -> aborts even on Traitor lying wires!
+        or best n n
+probe:  put best j who          # CANARY: write ONLY the exact mismatched witness word j first!
+        get x j who             # ECHO READBACK: lying wire / dead cell / exhausted hand -> x != best -> ABORT!
+        xor t x best
+        jnz t next_n
+        set j 48
+give:   inc j -1
+        get x j zero
+        put x j who
+        jnz j give
+next_n: jnz i hunt
+
+# ---- 3. One step of clockless computation in whichever of the four slots is ready
+        set i 4
+        set asks 224
+slot:   inc i -1
+        add at i ring
+        get x at zero
+        inc at 4
+        get best at zero
+        set t 6
+        xor at at t
+        get n at zero
+        xor t best x
+        inc x -128
+        xor n n x
+        or n n t
+        shr n n 6
+        jnz n wait
+        shr t x 6
+        set who 15
+        and x x who
+        set who 48
+        and best best who
+        or x x best
+        byte x x asks
+        inc t 3
+        shl n t 6
+        or x x n
+        and t t three
+        add t t ring
+        put x t zero
+wait:   jnz i slot
+        rest

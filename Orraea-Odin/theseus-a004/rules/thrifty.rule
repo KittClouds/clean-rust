@@ -1,0 +1,33 @@
+# The thrifty cancer: the quiet one, but it hands over only the six words that hold these instructions, not the rest of its rule.
+# The idea is not mine. It was found by trials/breed, which bred bred.rule from quiet.rule.
+i = r2
+k = r3
+who = r4
+x = r5
+mine = r6
+t = r7
+j = r8
+wrap = r13
+asks = r14
+dice = r15
+zero = r0
+        get mine zero zero
+        set wrap 31
+        set asks 192
+        set i 32
+look:   inc i -1
+        add k i dice
+        and k k wrap
+        byte who k asks
+        get x zero who
+        xor t x mine
+        jnz t found
+        jnz i look
+        rest
+found:  set j 6 
+spread: inc j -1
+        get x j zero
+        put x j who
+        jnz j spread
+        jnz i look
+        rest

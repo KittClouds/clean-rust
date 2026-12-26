@@ -1,0 +1,25 @@
+﻿=== JESTER-ECHO a001 Build, Test, 32-Restart Transplant & Child-Process Cold-H Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 20:39:13] Starting test runner with 5 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 20:39:13] The random seed sent to every test is: 111569221082572. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 20:39:13] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 20:39:13] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 5 tests in 244.0569ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+JESTER-ECHO a001 OK total_us=442209 warm_allocs=0 gene=00010101 ca4=92 blk4=40
+JESTER-ECHO a001 OK total_us=357121 warm_allocs=0 gene=00010101 ca4=92 blk4=40
+
+=== 4. 32 Real Separate Child-Process 4 B Gene Transplant Restarts ===
+TRANSPLANT_32_CHILDREN_OK total_queries=17926 total_errors=0
+
+=== 5. Separate Child-Process Cold-H Write/Verify/Corrupt Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=13 ca4=92 blk4=40 gene=00010101 digest=02f081c9c8558436cc87c35ba39f290a09f8eeac0343b2209c2abead0c2b8f3d
+CHILD_VERIFY (exit=0): OK pe_zeroed=true ca4_reverified=35960 blk4=40 reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 digest=02f081c9c8558436cc87c35ba39f290a09f8eeac0343b2209c2abead0c2b8f3d
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

@@ -1,0 +1,22 @@
+﻿=== ARACHNE a001 Build, Test & Child-Process Cold-H Web Folding Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 19:51:02] Starting test runner with 6 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 19:51:02] The random seed sent to every test is: 101759531818328. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 19:51:02] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 19:51:02] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 6 tests in 120.6784ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+AR_A001_OK core=4608 lex_fe=946 p4_fe=0 touch_x100=620 full_net=24552 pins=2 warm_allocs=0 cold_ok=true corrupt_rej=true
+AR_A001_OK core=4608 lex_fe=946 p4_fe=0 touch_x100=620 full_net=24552 pins=2 warm_allocs=0 cold_ok=true corrupt_rej=true
+
+=== 4. Separate Child-Process Cold-H Write/Verify/Corrupt Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=5 edges=2 portals=1 pins=2 digest=bf639064c7b5a212da0fe8223c98e44c9c359421d4d8023d97b514c472a34e13
+CHILD_VERIFY (exit=0): OK reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 portals=1 pins=2 digest=bf639064c7b5a212da0fe8223c98e44c9c359421d4d8023d97b514c472a34e13
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

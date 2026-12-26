@@ -1,0 +1,8 @@
+# GRANULARIA-A001 · Negative Results & Boundaries
+
+**Campaign:** `physis-mycelium-v01` · **Attempt:** `granularia-a001` · **Authority:** `proposed` / `HOLD` / `ai_only_self_audit`
+
+1. **Fixed-Polarity `(4, 5)` Output Ceiling (`13/16` Acquired, `XNOR` Unreached Without Polarity Swap):** With output ports fixed at `(out_p=4, out_m=5)` (where node `4` is the central hub and node `5` is an edge node), neither `G0` (`14/16` peak) nor `G2` (`13/16` acquired) reached `XNOR` (`0b1001`) because the hub-minus-edge polarity biases `z[01], z[10]` positive; reaching the full `16/16` requires permitting swapped output polarity `(out_p=5, out_m=4)`.
+2. **Pure Local Hebbian Failure on Non-Linearly-Separable Functions (`A0_HEBBIAN_LOCAL = 7/16`, `XOR = false`):** Error-signed local edge-activity updates failed to discover the integer quantization knee required for `XOR`; 3-factor reward-gated local stochastic eligibility (`A1_ELIG_3FACTOR`) was required (`13/16`, `XOR = true` in `453` steps).
+3. **Precision-Upgrade Fragility (`H3a`: `5/13` Survive `S=16`, `XOR` Extinct):** Both the hand-hunted robust `G1` witness (`margin = 4`, `8`-amplitude, `9`-tick) and the acquired `G2` `XOR` witness went **extinct** under a `16×` precision upgrade — confirming that granularity-born functions live strictly in the finite-resolution band and break under continuum scaling.
+4. **Living-Execution Drift (`H3b`: Only `2/13` Survive `8` Unlabelled Queries):** Leaving gradient-driven plasticity active during execution eroded `11/13` acquired functions within `8` unlabelled queries, demonstrating that H2/H3 functional stability requires freezing $K$ (or sub-threshold weak execution) after acquisition.

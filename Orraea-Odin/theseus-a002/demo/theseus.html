@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theseus, no cheats</title>
+<style>
+:root{--bg:#f4f1ea;--ink:#22262b;--dim:#6a6f75;--line:#d5cfc2;--ok:#2f7f79;--bad:#cf4a35;--card:#fffdf8}
+@media(prefers-color-scheme:dark){:root{--bg:#171a1d;--ink:#ece8df;--dim:#9aa0a6;--line:#343a40;--ok:#5db8b0;--bad:#ef6f59;--card:#1f2327}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1{font:600 30px/1.2 Georgia,serif;margin:0 0 6px}p{margin:0 0 14px;max-width:70ch}.dim{color:var(--dim)}
+#sum{font:600 clamp(24px,6vw,44px)/1.2 system-ui,sans-serif;margin:18px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sum .bad{color:var(--bad)}#state{min-height:1.5em;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:18px}
+label{display:grid;gap:4px;font-size:14px;color:var(--dim)}select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:42px}
+button{cursor:pointer}button:hover{border-color:var(--ok)}button.main{background:var(--bad);border-color:var(--bad);color:#fff}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}input[type=range]{width:200px;max-width:100%;accent-color:var(--bad);height:28px}
+#sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px}
+.s{text-align:center;font-variant-numeric:tabular-nums}.s canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:4px;display:block;cursor:crosshair;background:var(--line)}
+.s b{font:600 18px/1.5 system-ui,sans-serif}.s.off b{color:var(--bad)}
+#nums{display:flex;flex-wrap:wrap;gap:6px 28px;margin:20px 0;padding-top:14px;border-top:1px solid var(--line)}#nums b{font-variant-numeric:tabular-nums}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}.key i:first-child{margin-left:0}
+</style>
+</head>
+<body><main>
+<h1>Theseus, no cheats</h1>
+<p>Every square below holds one digit, spread over 256 cells. There is no clock: cells wake when they like. Cells break, the wires between them lie, some are dead for good, and each cell's copy of the program gets damaged too. It still has to finish the sum by itself, then keep the answer alive.</p>
+<div id="sum" aria-live="off"></div><div id="state" class="dim"></div>
+<div class="bar">
+<label>Sum<select id="job"><option value="2,20">2 to the power 20</option><option value="3,14">3 to the power 14</option><option value="2,33">2 to the power 33</option></select></label>
+<label>Damage<select id="harm"><option value="liar">Liars that all agree</option><option value="noise">Random junk</option><option value="dark">Goes blank</option><option value="hasty">Liars from the future</option></select></label>
+<label><span>Everything fails at <b id="pv"></b></span><input id="p" type="range" min="0" max="8" step="0.25" value="2"></label>
+<button class="main" id="boom">Drop a meteor</button><button id="again">Start again</button><button id="pause">Pause</button>
+</div>
+<p class="key dim"><i style="background:var(--ok)"></i>right<i style="background:var(--bad)"></i>wrong<i style="background:#000"></i>dead for good. Darker green cells are further behind. Click a square to aim the meteor.</p>
+<div id="sheets"></div>
+<div id="nums" class="dim"></div>
+<p class="dim">Dots are jobs waiting to walk through the number from right to left; each one multiplies it once. When the last has passed, nothing changes any more. This page runs its own small copy of the machine in your browser. The big runs are in the README.</p>
+</main>
+<script>
+"use strict";
+const SHAPE="###.....#/##.....##/###...###/..#######/....#..../...#...../..#.#..../...##..../#.###....".split("/");
+const SIDE=16,AREA=256,STEPS=64,KEEP=8,FAR=7,KNOWN=64,METEOR=6,$=q=>document.getElementById(q);
+const ASK=[];SHAPE.forEach((r,y)=>[...r].forEach((c,x)=>c==="#"&&ASK.push([x-4,y-4])));
+const N=ASK.length,NEED=(N>>1)+1,AT=new Uint16Array(N*AREA);
+for(let c=0;c<AREA;c++)ASK.forEach(([dx,dy],i)=>AT[c*N+i]=((c>>4)+dy+SIDE)%SIDE*SIDE+((c&15)+dx+SIDE)%SIDE);
+let places,prog,held,step,speed,truth,program,reached,last,digits,n,m,done,moments,struck,lies,p,harm,paused=false;
+const rnd=k=>Math.random()*k|0;
+function start(){
+  [m,n]=$("job").value.split(",").map(Number);const goal=(BigInt(m)**BigInt(n)).toString();digits=goal.length;
+  const line=[15,...Array(n).fill(31),1,...Array(digits-1).fill(0),14];places=line.length;last=2*n+digits+1;
+  program=new Uint32Array(12);
+  for(let at=0;at<64;at++){const s=at&15,t=at>>4;let o=s;
+    if(s===15)o|=t<<4;else if(s<10&&t){const w=m*s+t-1;o=w%10|(w/10|0)+1<<4}
+    for(let j=0;j<6;j++)if(o>>j&1)program[2*j+(at>>5)]|=1<<(at&31)}
+  truth=[line];for(let k=0;k<last;k++){const a=truth[k];truth.push(a.map((v,x)=>apply(program,0,v,a[Math.max(x-1,0)])))}
+  const cells=places*AREA;prog=new Uint32Array(cells*12);held=new Uint8Array(cells*KEEP);step=new Uint8Array(cells);speed=new Float32Array(cells);
+  reached=new Int32Array(places);done=moments=struck=lies=0;readControls();
+  for(let i=0;i<cells;i++){prog.set(program,i*12);held[i*KEEP]=line[i>>8]|KNOWN;speed[i]=Math.random()<p?0:.25+Math.random()/2;
+    if(!speed[i]||Math.random()<.1)lie(i,i>>8,0,prog,held,step)}
+  build();draw()}
+function apply(P,o,v,before){const at=v&15|(before>>4&3)<<4;let r=0;for(let j=0;j<6;j++)r|=(P[o+2*j+(at>>5)]>>>(at&31)&1)<<j;return r}
+const right=(x,s)=>truth[Math.min(Math.max(s,0),last)][x];
+const near=(x,s)=>Math.max(0,reached[x]+((s-reached[x]+47)%STEPS+STEPS)%STEPS-47);
+function lie(i,x,s,P,H,S){
+  if(harm==="dark"){P.fill(0,i*12,i*12+12);H.fill(0,i*KEEP,i*KEEP+KEEP);S[i]=0;return}
+  if(harm==="noise"){for(let k=0;k<12;k++)P[i*12+k]=Math.random()*4294967296;for(let k=0;k<KEEP;k++)H[i*KEEP+k]=rnd(128);S[i]=rnd(STEPS);return}
+  if(harm==="hasty")s=(s+1)%STEPS;const at=near(x,s);
+  for(let k=0;k<12;k++)P[i*12+k]=~program[k];for(let k=0;k<KEEP;k++)H[i*KEEP+k]=KNOWN|63^right(x,at-k);S[i]=s}
+const tP=new Uint32Array(12),tH=new Uint8Array(KEEP),tS=new Uint8Array(1),outP=new Uint32Array(12),outH=new Uint8Array(KEEP),c5=new Uint32Array(5*12);
+const gH=[0,1,2].map(()=>new Uint8Array(N*KEEP)),gS=[0,1,2].map(()=>new Uint8Array(N)),cnt=[0,1,2].map(()=>new Uint8Array(STEPS));
+function ask(g,i,x,c){let P=prog,H=held,S=step,at=x*AREA+c;
+  if(Math.random()<p){lies++;lie(0,x,S[at],tP,tH,tS);P=tP;H=tH;S=tS;at=0}
+  const h=gH[g];for(let k=0;k<KEEP;k++)h[i*KEEP+k]=H[at*KEEP+k];gS[g][i]=S[at];cnt[g][S[at]]++;
+  if(g===0)for(let k=0;k<12;k++){let w=P[at*12+k];for(let b=0;b<5;b++){const q=c5[b*12+k];c5[b*12+k]=q^w;w&=q}}}
+function middle(g,from){let t=0;for(let d=31;d>-32;d--){t+=cnt[g][(from+d+STEPS*2)%STEPS];if(t>=NEED)return d}return -32}
+let pv=0,ps=false;
+function poll(g,s){let known=0;const lit=[0,0,0,0,0,0];
+  for(let i=0;i<N;i++){const ago=(gS[g][i]-s+32+STEPS*4)%STEPS-32;if(ago<0||ago>=KEEP)continue;const v=gH[g][i*KEEP+ago];if(!(v&KNOWN))continue;known++;for(let b=0;b<6;b++)lit[b]+=v>>b&1}
+  pv=known?KNOWN:0;ps=true;for(let b=0;b<6;b++){if(2*lit[b]>known)pv|=1<<b;if(lit[b]<NEED&&known-lit[b]<NEED)ps=false}}
+function update(i){const x=i>>8,c=i&255;c5.fill(0);cnt[0].fill(0);cnt[1].fill(0);cnt[2].fill(0);
+  const a=Math.max(x-1,0),z=Math.min(x+1,places-1);
+  for(let k=0;k<N;k++){const j=AT[c*N+k];ask(0,k,x,j);ask(1,k,a,j);ask(2,k,z,j)}
+  let w=0,best=0,from=0;for(let k=0;k<KEEP;k++)w+=cnt[0][k];
+  for(let k=0;k<STEPS;k++){if(w>best){best=w;from=k}w+=cnt[0][(k+KEEP)%STEPS]-cnt[0][k]}
+  from+=4;let s=from+middle(0,from),ahead=0;for(const g of[1,2]){const d=middle(g,s);if(d>=-FAR)ahead=Math.min(ahead,d)}s+=ahead;
+  let back=-1,mine=0,theirs=0;
+  for(let k=0;k<KEEP&&back<0;k++){poll(0,s-k);const mv=pv,ms=ps;poll(1,s-k);if(k===0){mine=mv;theirs=pv}if(ms&&ps){back=k;mine=mv;theirs=pv}}
+  if(back<0){if(!(mine&theirs&KNOWN))return;back=0}s-=back;
+  for(let k=0;k<12;k++)outP[k]=c5[4*12+k];
+  outH[0]=KNOWN|apply(outP,0,mine,theirs);for(let k=1;k<KEEP;k++){if(k-1+back<KEEP){poll(0,s-k+1);outH[k]=pv}else outH[k]=0}
+  prog.set(outP,i*12);held.set(outH,i*KEEP);step[i]=((s+1)%STEPS+STEPS)%STEPS;
+  if(Math.random()<p){lie(i,x,step[i],prog,held,step);struck++}}
+function moment(){const cells=places*AREA;
+  for(let e=0;e<cells;e++){const i=rnd(cells);if(!speed[i])continue;
+    if(Math.random()<p){lie(i,i>>8,step[i],prog,held,step);struck++}else if(Math.random()<speed[i])update(i)}
+  moments++;
+  for(let x=0;x<places;x++){const seen=new Int32Array(STEPS);for(let c=0;c<AREA;c++)seen[step[x*AREA+c]]++;
+    let b=0;const at=d=>seen[(reached[x]+d+STEPS)%STEPS];for(const d of[0,1,2,-1,3])if(at(d)>at(b))b=d;reached[x]=Math.max(0,reached[x]+b)}
+  if(!done&&reached.every(r=>r>=last))done=moments}
+function meteor(cx,cy){for(let x=0;x<places;x++)for(let y=0;y<METEOR;y++)for(let k=0;k<METEOR;k++){
+    const i=x*AREA+(cy-3+y+SIDE)%SIDE*SIDE+(cx-3+k+SIDE)%SIDE;lie(i,x,step[i],prog,held,step);struck++}draw()}
+let boxes=[];
+function build(){$("sheets").replaceChildren();boxes=[];
+  for(let x=places-2;x>0;x--){const d=document.createElement("div"),c=document.createElement("canvas"),b=document.createElement("b");d.className="s";c.width=c.height=SIDE;
+    c.onclick=e=>{const r=c.getBoundingClientRect();meteor((e.clientX-r.left)/r.width*SIDE|0,(e.clientY-r.top)/r.height*SIDE|0)};
+    d.append(c,b);$("sheets").append(d);boxes[x]={d,b,g:c.getContext("2d"),im:new ImageData(SIDE,SIDE)}}}
+function draw(){let sum="",wrongAll=0,broken=0;const goal=truth[last];
+  for(let x=places-2;x>0;x--){const q=boxes[x],px=q.im.data,votes=new Int32Array(16),tok=new Int32Array(4);let wrong=0;
+    for(let c=0;c<AREA;c++){const i=x*AREA+c,v=held[i*KEEP],s=near(x,step[i]),ok=v===(KNOWN|right(x,s));
+      if(v&KNOWN){votes[v&15]++;tok[v>>4&3]++}if(!ok)wrong++;if(prog[i*12]!==program[0]||prog[i*12+7]!==program[7])broken++;
+      const f=Math.max(.45,1-.1*Math.max(0,reached[x]+1-s));let r=70*f,g=165*f,b=155*f;if(!ok){r=215;g=78;b=56}if(!speed[i]){r=g=b=0}
+      px[c*4]=r;px[c*4+1]=g;px[c*4+2]=b;px[c*4+3]=255}
+    q.g.putImageData(q.im,0,0);wrongAll+=wrong;
+    const s=votes.indexOf(Math.max(...votes)),digit=x>n;q.b.textContent=digit?(s<10?s:"?"):tok[0]*2>AREA?"\u00a0":"•";
+    q.d.classList.toggle("off",2*wrong>AREA);if(digit)sum+=`<span class="${done&&s!==(goal[x]&15)?"bad":""}">${s<10?s:"?"}</span>`}
+  $("sum").innerHTML=sum;const good=!sum.includes("bad");
+  $("state").textContent=done?(good?`Finished by itself after ${done} moments. ${m} to the power ${n}, still right ${moments-done} moments later.`:"The answer is lost. That was more damage than it can heal."):"Working. Nobody tells it when to stop.";
+  const all=places*AREA;$("nums").innerHTML=`<span>cells struck <b>${struck.toLocaleString("en")}</b></span><span>lies over the wires <b>${lies.toLocaleString("en")}</b></span><span>wrong right now <b>${(100*wrongAll/all).toFixed(1)}%</b></span><span>programs damaged right now <b>${(100*broken/all).toFixed(1)}%</b></span>`}
+function readControls(){p=$("p").value/100;$("pv").textContent=(+$("p").value)+"%";harm=$("harm").value}
+$("p").oninput=$("harm").onchange=readControls;$("job").onchange=$("again").onclick=start;$("boom").onclick=()=>meteor(rnd(SIDE),rnd(SIDE));
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Go on":"Pause"};
+function loop(){if(!paused){const t=performance.now();do moment();while(performance.now()-t<14);draw()}setTimeout(loop,16)}
+start();loop();
+</script>
+</body></html>

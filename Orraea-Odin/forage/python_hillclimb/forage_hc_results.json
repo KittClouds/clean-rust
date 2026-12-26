@@ -1,0 +1,371 @@
+{
+  "schema": "forage-python-hillclimb-v1",
+  "ast_zero_float_zero_div": true,
+  "bug5_and_hc1": {
+    "fp_fixed_low_120": 120,
+    "fp_fixed_high_120": 120,
+    "calm18_fixed_low_fp_30": 30,
+    "fp_dual_120": 0,
+    "per_base_dual_30": {
+      "0": 0,
+      "2": 0,
+      "10": 0,
+      "18": 0
+    },
+    "per_base_fixed_low_30": {
+      "0": 30,
+      "2": 30,
+      "10": 30,
+      "18": 30
+    },
+    "drift_2to12_fixed_low_30": 30,
+    "drift_2to12_fixed_high_30": 0,
+    "drift_2to12_dual_30": 30,
+    "drift_lat_mean_x10": 246,
+    "ramp_512t_hc1": {
+      "frozen_no_relock": {
+        "mean_alarms_x10": 315,
+        "first_lat_mean_x10": 2021,
+        "late_det_30": 30,
+        "final_mu_err_q8_mean": 4501,
+        "post34_calm_fp_30": 30,
+        "post46_step_det_30": 30
+      },
+      "imm_relock": {
+        "mean_alarms_x10": 26,
+        "first_lat_mean_x10": 2021,
+        "late_det_30": 30,
+        "final_mu_err_q8_mean": 776,
+        "post34_calm_fp_30": 16,
+        "post46_step_det_30": 30
+      },
+      "dwell_8": {
+        "mean_alarms_x10": 28,
+        "first_lat_mean_x10": 2021,
+        "late_det_30": 29,
+        "final_mu_err_q8_mean": 726,
+        "post34_calm_fp_30": 9,
+        "post46_step_det_30": 30
+      },
+      "dwell_16": {
+        "mean_alarms_x10": 28,
+        "first_lat_mean_x10": 2021,
+        "late_det_30": 29,
+        "final_mu_err_q8_mean": 759,
+        "post34_calm_fp_30": 8,
+        "post46_step_det_30": 30
+      },
+      "dwell_32": {
+        "mean_alarms_x10": 26,
+        "first_lat_mean_x10": 2021,
+        "late_det_30": 29,
+        "final_mu_err_q8_mean": 1122,
+        "post34_calm_fp_30": 10,
+        "post46_step_det_30": 30
+      }
+    }
+  },
+  "bug6": {
+    "inv_recent4_lag1_bug_50": 9,
+    "inv_recent4_post_note_50": 50,
+    "inv_excursion_fix_50": 50,
+    "shift50_recent4_fp_50": 0,
+    "shift50_excursion_fp_50": 0
+  },
+  "bug7_af2_af3": {
+    "af2_120": {
+      "n0_B8": {
+        "hard": 120,
+        "random": 115,
+        "soft_div": 120
+      },
+      "n0_B12": {
+        "hard": 120,
+        "random": 118,
+        "soft_div": 120
+      },
+      "n0_B16": {
+        "hard": 120,
+        "random": 120,
+        "soft_div": 120
+      },
+      "n0_B20": {
+        "hard": 120,
+        "random": 120,
+        "soft_div": 120
+      },
+      "n15_B8": {
+        "hard": 76,
+        "random": 74,
+        "soft_div": 90
+      },
+      "n15_B12": {
+        "hard": 76,
+        "random": 84,
+        "soft_div": 102
+      },
+      "n15_B16": {
+        "hard": 82,
+        "random": 106,
+        "soft_div": 113
+      },
+      "n15_B20": {
+        "hard": 77,
+        "random": 108,
+        "soft_div": 116
+      }
+    },
+    "af3_120": {
+      "n0": {
+        "true_tot": 120,
+        "true_fp_bug": 0,
+        "true_fp_fix": 0,
+        "wrong_tot": 0,
+        "wrong_caught_bug": 0,
+        "wrong_caught_fix": 0,
+        "novel_caught_fix_120": 120
+      },
+      "n10": {
+        "true_tot": 120,
+        "true_fp_bug": 39,
+        "true_fp_fix": 0,
+        "wrong_tot": 0,
+        "wrong_caught_bug": 0,
+        "wrong_caught_fix": 0,
+        "novel_caught_fix_120": 120
+      },
+      "n15": {
+        "true_tot": 116,
+        "true_fp_bug": 71,
+        "true_fp_fix": 0,
+        "wrong_tot": 4,
+        "wrong_caught_bug": 4,
+        "wrong_caught_fix": 4,
+        "novel_caught_fix_120": 119
+      }
+    }
+  },
+  "bug8_and_hc2_jamming": {
+    "stuck_1": {
+      "hard": 9,
+      "soft_nodiv": 94,
+      "soft_div": 111,
+      "soft_div_quar": 116
+    },
+    "stuck_2": {
+      "hard": 7,
+      "soft_nodiv": 78,
+      "soft_div": 102,
+      "soft_div_quar": 109
+    },
+    "stuck_4": {
+      "hard": 4,
+      "soft_nodiv": 57,
+      "soft_div": 77,
+      "soft_div_quar": 90
+    },
+    "quar_thresh_ablation_100": {
+      "qt_1": {
+        "clean0_B16": 100,
+        "clean15_B20": 98,
+        "jam4_n10_B20": 78
+      },
+      "qt_2": {
+        "clean0_B16": 100,
+        "clean15_B20": 98,
+        "jam4_n10_B20": 79
+      },
+      "qt_3": {
+        "clean0_B16": 100,
+        "clean15_B20": 94,
+        "jam4_n10_B20": 72
+      }
+    }
+  },
+  "af4_economy": {
+    "always": {
+      "clean_acc_bp": 9712,
+      "queries_per_seed": 6144
+    },
+    "periodic32": {
+      "clean_acc_bp": 9593,
+      "queries_per_seed": 192
+    },
+    "tile10": {
+      "clean_acc_bp": 9875,
+      "queries_per_seed": 536
+    }
+  },
+  "hc3_scale_shannon": {
+    "K16": {
+      "n0": {
+        "shannon_q": 4,
+        "budget_q": 8,
+        "full_ok_60": 60,
+        "earlystop_ok_60": 60,
+        "earlystop_mean_q_x10": 40
+      },
+      "n10": {
+        "shannon_q": 8,
+        "budget_q": 13,
+        "full_ok_60": 57,
+        "earlystop_ok_60": 53,
+        "earlystop_mean_q_x10": 66
+      },
+      "n15": {
+        "shannon_q": 11,
+        "budget_q": 18,
+        "full_ok_60": 58,
+        "earlystop_ok_60": 57,
+        "earlystop_mean_q_x10": 106
+      },
+      "n20": {
+        "shannon_q": 15,
+        "budget_q": 24,
+        "full_ok_60": 58,
+        "earlystop_ok_60": 58,
+        "earlystop_mean_q_x10": 118
+      }
+    },
+    "K32": {
+      "n0": {
+        "shannon_q": 5,
+        "budget_q": 9,
+        "full_ok_60": 60,
+        "earlystop_ok_60": 60,
+        "earlystop_mean_q_x10": 58
+      },
+      "n10": {
+        "shannon_q": 10,
+        "budget_q": 16,
+        "full_ok_60": 58,
+        "earlystop_ok_60": 53,
+        "earlystop_mean_q_x10": 89
+      },
+      "n15": {
+        "shannon_q": 13,
+        "budget_q": 21,
+        "full_ok_60": 57,
+        "earlystop_ok_60": 55,
+        "earlystop_mean_q_x10": 124
+      },
+      "n20": {
+        "shannon_q": 18,
+        "budget_q": 29,
+        "full_ok_60": 52,
+        "earlystop_ok_60": 50,
+        "earlystop_mean_q_x10": 154
+      }
+    },
+    "K64": {
+      "n0": {
+        "shannon_q": 6,
+        "budget_q": 10,
+        "full_ok_60": 60,
+        "earlystop_ok_60": 60,
+        "earlystop_mean_q_x10": 70
+      },
+      "n10": {
+        "shannon_q": 12,
+        "budget_q": 20,
+        "full_ok_60": 58,
+        "earlystop_ok_60": 55,
+        "earlystop_mean_q_x10": 112
+      },
+      "n15": {
+        "shannon_q": 16,
+        "budget_q": 26,
+        "full_ok_60": 56,
+        "earlystop_ok_60": 56,
+        "earlystop_mean_q_x10": 156
+      },
+      "n20": {
+        "shannon_q": 22,
+        "budget_q": 36,
+        "full_ok_60": 59,
+        "earlystop_ok_60": 58,
+        "earlystop_mean_q_x10": 174
+      }
+    }
+  },
+  "hc4_coupled_dag": {
+    "obs_identical_all_8": true,
+    "obs_sig_64w": [
+      32,
+      32
+    ],
+    "exact_4dag": {
+      "minimax_exact_actions": 2,
+      "first_action": [
+        1,
+        -1
+      ],
+      "identified": 4,
+      "total": 4
+    },
+    "exact_8dag": {
+      "minimax_exact_actions": 3,
+      "first_action": [
+        1,
+        -1
+      ],
+      "identified": 8,
+      "total": 8
+    },
+    "noisy_single_shot_soft_minimax": {
+      "dag_4": {
+        "n0": {
+          "marginal_rejected": 60,
+          "pairwise_tv_winner": 80,
+          "trials": 80,
+          "budget": 16
+        },
+        "n10": {
+          "marginal_rejected": 60,
+          "pairwise_tv_winner": 77,
+          "trials": 80,
+          "budget": 16
+        },
+        "n15": {
+          "marginal_rejected": 59,
+          "pairwise_tv_winner": 72,
+          "trials": 80,
+          "budget": 16
+        },
+        "n20": {
+          "marginal_rejected": 58,
+          "pairwise_tv_winner": 67,
+          "trials": 80,
+          "budget": 16
+        }
+      },
+      "dag_8": {
+        "n0": {
+          "marginal_rejected": 40,
+          "pairwise_tv_winner": 80,
+          "trials": 80,
+          "budget": 28
+        },
+        "n10": {
+          "marginal_rejected": 43,
+          "pairwise_tv_winner": 80,
+          "trials": 80,
+          "budget": 28
+        },
+        "n15": {
+          "marginal_rejected": 40,
+          "pairwise_tv_winner": 76,
+          "trials": 80,
+          "budget": 28
+        },
+        "n20": {
+          "marginal_rejected": 45,
+          "pairwise_tv_winner": 76,
+          "trials": 80,
+          "budget": 28
+        }
+      }
+    }
+  },
+  "elapsed_ms": 35111
+}

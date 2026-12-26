@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kintsugi</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 24px 16px; background: #16130f; color: #e9e1d5; font: 16px/1.5 Georgia, serif; }
+main { max-width: 760px; margin: 0 auto; }
+h1 { margin: 0; font-size: 28px; font-weight: normal; }
+p { margin: 6px 0 14px; color: #b9ad9c; }
+canvas { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+button, select { font: 15px system-ui, sans-serif; color: inherit; background: #2a241d; border: 1px solid #5a4d3c; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #3a3228; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #e3b341; }
+label { font: 15px system-ui, sans-serif; }
+#say { min-height: 1.5em; color: #e3b341; }
+</style>
+<main>
+<h1>Kintsugi</h1>
+<p>Drag across the picture to break it. Every cell sees only its eight neighbours and follows the same rule. Mended places keep a gold edge.</p>
+<canvas id="c" width="1440" height="1000" aria-label="The picture, made of cells"></canvas>
+<div id="say" role="status"></div>
+<div class="row">
+<button id="seed">Leave one cell</button>
+<button id="lose">Lose 60 %</button>
+<button id="lie">One wrong cell</button>
+<button id="all">Start over</button>
+</div>
+<div class="row">
+<select id="pick" aria-label="Picture"><option value="bowl6">Bowl, 6 states</option><option value="cup4">Cup, 4 states</option><option value="cup5">Cup, 5 states</option><option value="cup7">Cup, 7 states</option></select>
+<label><input type="checkbox" id="show"> Show the states</label>
+</div>
+</main>
+<script>
+"use strict"
+const DESIGNS = {"cup4": {"states": [3, 1, 0], "seed": [2, 4], "rows": "CCDBBC/BCDDCC/.BBDB./.BBCB./..ADB."}, "cup5": {"states": [3, 1, 1], "seed": [2, 2], "rows": "EEEEEEEE/EBBDCBCE/ECADDCBE/EECCDBEE/.EBCBCE./.EECDCE./..EEEEE."}, "cup7": {"states": [3, 2, 2], "seed": [4, 5], "rows": "GGGFFGFG/GABDBBBG/FBBDDABG/GGACDCGF/.FBCBBG./.FFAEBF./..GGGFF."}, "bowl6": {"states": [3, 2, 1], "seed": [6, 3], "rows": "FFFFFFFFFFFFFFFFFF/FACCCCCACBACBBBCAF/FAABBBDBAAAAACBCCF/FABCABEDABCCCBAACF/FFBCCCBDCBAADBBCFF/.FABCAACDBBDDACAF./.FFBBABBDDDDBBBFF./..FFCBCADCBBBBFF../...FFACCDDBBCFF.../....FFBACDCAFF..../....FABAAAABAF..../....FFFFFFFFFF...."}}
+const AROUND = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]]
+const PAD = 6, el = id => document.getElementById(id), g = el("c").getContext("2d")
+let w, h, W, H, whole, world, mended, views, known, kinds, seed, steps, holding = false, busy = false
+
+function load(name) {
+  const d = DESIGNS[name], rows = d.rows.split("/")
+  h = rows.length; w = rows[0].length; W = w + 2 * PAD; H = h + 2 * PAD
+  whole = new Uint8Array(W * H)
+  rows.forEach((r, y) => [...r].forEach((c, x) => { if (c !== ".") whole[(y + PAD) * W + x + PAD] = c.charCodeAt(0) - 64 }))
+  kinds = [0]; d.states.forEach((n, k) => { for (let i = 0; i < n; i++) kinds.push(k + 1) })
+  seed = (d.seed[1] + PAD) * W + d.seed[0] + PAD
+  views = []; known = new Map()
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const v = look(whole, y * W + x)
+    if (v.some(s => s)) views.push([v, whole[y * W + x]])
+  }
+  world = whole.slice(); mended = new Uint8Array(W * H); steps = 0; busy = false
+  say(""); draw()
+}
+const look = (a, i) => AROUND.map(([dx, dy]) => a[i + dy * W + dx] || 0)
+
+// The rule: become what agrees with most of the neighbours; the own state only decides between equals.
+function next(own, around) {
+  const key = own + ":" + around
+  if (known.has(key)) return known.get(key)
+  let best = 0, labels = new Set()
+  if (around.some(s => s)) for (const [view, label] of views) {
+    let n = 0
+    for (let d = 0; d < 8; d++) if (around[d] && around[d] === view[d]) n++
+    if (n > best) { best = n; labels = new Set() }
+    if (n === best && n) labels.add(label)
+  }
+  const now = !around.some(s => s) || (own && labels.has(own)) ? own : labels.size === 1 ? [...labels][0] : 0
+  known.set(key, now)
+  return now
+}
+function step() {
+  const now = world.slice(); let changed = 0
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x, v = next(world[i], look(world, i))
+    if (v !== world[i]) { now[i] = v; changed++; if (v) mended[i] = 1 }
+  }
+  world = now
+  return changed
+}
+const missing = () => { let n = 0; for (let i = 0; i < whole.length; i++) n += whole[i] !== world[i]; return n }
+const say = t => { el("say").textContent = t }
+const COLOURS = [null, "#8d4f36", "#e3b341", "#2b2620"], SHADES = ["#7f8fb3", "#b3777f", "#7fb38c", "#b3a57f", "#9a7fb3", "#6fa6ad", "#8a8a8a"]
+function draw() {
+  const s = Math.min(1440 / (W - 6), 1000 / (H - 6)), ox = (1440 - s * W) / 2, oy = (1000 - s * H) / 2, names = el("show").checked
+  g.clearRect(0, 0, 1440, 1000)
+  g.font = s * 0.5 + "px system-ui"; g.textAlign = "center"; g.textBaseline = "middle"
+  for (let i = 0; i < world.length; i++) if (world[i]) {
+    const x = ox + i % W * s, y = oy + Math.floor(i / W) * s
+    g.fillStyle = names ? SHADES[world[i] - 1] : COLOURS[kinds[world[i]]]
+    g.fillRect(x + 1, y + 1, s - 2, s - 2)
+    if (mended[i]) { g.strokeStyle = "#ffd76a"; g.lineWidth = 3; g.strokeRect(x + 3, y + 3, s - 6, s - 6) }
+    if (names) { g.fillStyle = "#16130f"; g.fillText(String.fromCharCode(64 + world[i]), x + s / 2, y + s / 2) }
+  }
+}
+function tick() {
+  if (busy && !holding) {
+    if (step()) { steps++; say("Step " + steps) } else { busy = false; const n = missing(); say(n ? "At rest, but " + n + " cells differ from the picture." : "Whole again after " + steps + " steps.") }
+    draw()
+  }
+}
+function hurt(change) { if (!busy) { mended.fill(0); steps = 0 } change(); busy = true; draw() }
+function smash(e) {
+  const r = el("c").getBoundingClientRect(), s = Math.min(1440 / (W - 6), 1000 / (H - 6))
+  const x = ((e.clientX - r.left) / r.width * 1440 - (1440 - s * W) / 2) / s, y = ((e.clientY - r.top) / r.height * 1000 - (1000 - s * H) / 2) / s
+  hurt(() => { for (let i = 0; i < world.length; i++) if (Math.hypot(i % W + 0.5 - x, Math.floor(i / W) + 0.5 - y) < 1.6) world[i] = 0 })
+}
+el("c").onpointerdown = e => { holding = true; el("c").setPointerCapture(e.pointerId); smash(e) }
+el("c").onpointermove = e => { if (holding) smash(e) }
+el("c").onpointerup = el("c").onpointercancel = () => { holding = false }
+el("seed").onclick = () => hurt(() => { world.fill(0); world[seed] = whole[seed] })
+el("lose").onclick = () => hurt(() => { for (let i = 0; i < world.length; i++) if (Math.random() < 0.6) world[i] = 0 })
+el("lie").onclick = () => hurt(() => {
+  const at = [...whole.keys()].filter(i => whole[i] && kinds[whole[i]] < 3), i = at[Math.floor(Math.random() * at.length)]
+  let v; do v = 1 + Math.floor(Math.random() * (kinds.length - 1)); while (v === whole[i])
+  world[i] = v
+})
+el("all").onclick = () => load(el("pick").value)
+el("pick").onchange = () => load(el("pick").value)
+el("show").onchange = draw
+load("bowl6")
+setInterval(tick, 110)
+</script>
+</html>

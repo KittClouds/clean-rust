@@ -1,0 +1,122 @@
+# The healing rule. Every cell carries this program as data, together with everything it works on.
+#
+# For every word of the body: ask 32 cells. If more than half agree, believe them, and hand your body to each that does not.
+# If not, leave the word as it is. Then compute.
+#
+# There is nothing special about its own instructions: they are words like the others.
+
+j = r1          # word being repaired
+i = r2
+three = r3
+who = r4        # a cell to ask: place * 256 + dy * 16 + dx
+mask = r4
+x = r5
+best = r6       # the word that wins the vote
+n = r7
+k = r8          # counts the words handed over
+sheet = r9
+at = r10
+t = r11
+ring = r12
+asks = r14
+zero = r0
+
+        set asks 192
+        set ring 36
+        set three 3
+        set j 48
+
+# ---- hold a vote on every word of the body, the last one first
+word:   inc j -1
+        or at j j
+        set sheet 0
+        less t j ring
+        jnz t vote
+        sub sheet j ring        # words 40 to 47 are copies of what the places before and after hold
+        and at sheet three
+        shr sheet sheet 2
+        shl sheet sheet 8
+        add at at ring
+
+vote:   set n 0                 # find the only word that more than half can agree on
+        set i 32
+hear:   inc i -1
+        byte who i asks
+        add who who sheet
+        get x at who
+        xor t x best
+        jz t same
+        jnz n other
+        or best x x
+        inc n 2
+other:  inc n -2
+same:   inc n 1
+        jnz i hear
+
+        set n 15                # do more than half really agree?
+        set i 32
+again:  inc i -1
+        byte who i asks
+        add who who sheet
+        get x at who
+        xor t x best
+        jnz t no
+        inc n 1
+no:     jnz i again
+        shr t n 5               # 17 or more
+        jz t next               # nobody knows better
+        put best j zero
+
+        jnz sheet next          # cells of other places are for others to mend
+        set i 32                # who disagrees with more than half?
+look:   inc i -1
+        byte who i asks
+        get x at who
+        xor t x best
+        jz t well
+        shr t t 6
+        jz t mend               # the same time and another value
+        less t j ring
+        jz t well               # another time: it may only be slow
+mend:   set k 48                # hand it the whole body
+give:   inc k -1
+        get x k zero
+        put x k who
+        jnz k give
+well:   jnz i look
+next:   jnz j word
+
+# ---- one step of the computation, in whichever of the four slots it is due
+        set i 4
+slot:   inc i -1
+        add at i ring
+        get x at zero           # the own value at time t
+        inc at 4
+        get best at zero        # what the place before had at time t
+        set t 2
+        xor at at t
+        inc at 4
+        get n at zero           # the place after must have reached t - 2, or it would lose what it still needs
+        shr n n 6
+        inc n 2
+        shr t x 6
+        xor n n t
+        jnz n wait
+        shr n best 6
+        xor n n t
+        jnz n wait
+        set mask 15
+        and x x mask
+        set mask 48
+        and best best mask
+        or x x best
+        set mask 224
+        byte x x mask           # look the answer up
+        inc t 1
+        shl n t 6
+        or x x n
+        and t t three
+        add t t ring
+        put x t zero
+wait:   jnz i slot
+        rest

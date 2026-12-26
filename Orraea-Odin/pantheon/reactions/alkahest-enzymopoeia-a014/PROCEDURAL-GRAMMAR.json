@@ -1,0 +1,38 @@
+{
+  "primitives": [
+    {
+      "id": "ROT",
+      "params": [
+        "r"
+      ],
+      "precondition": "mask != 0",
+      "cost": 1,
+      "invertible": true
+    },
+    {
+      "id": "XOR",
+      "params": [
+        "m"
+      ],
+      "precondition": "m != 0",
+      "cost": 1,
+      "invertible": true
+    },
+    {
+      "id": "REV",
+      "params": [],
+      "precondition": "true",
+      "cost": 2,
+      "invertible": true
+    },
+    {
+      "id": "NONZERO_GATE",
+      "params": [],
+      "precondition": "(v & 1) == 1",
+      "cost": 1,
+      "invertible": false
+    }
+  ],
+  "composition_rule": "P_E(x) = P_1(x) AND P_2(tau_1(x))",
+  "acyclic_dependency_enforced": true
+}

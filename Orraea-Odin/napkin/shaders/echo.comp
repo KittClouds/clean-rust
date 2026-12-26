@@ -1,0 +1,29 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#define COUNTS_COVER true
+#include "common.glsl"
+
+void game() {
+    const uint CYCLE[3] = uint[3](7u, 13u, 21u), STEPS[3] = uint[3](3u, 4u, 5u), WORDS[3] = uint[3](1u, 4u, 8u);
+    const uint RULER[15] = uint[15](0u, 1u, 3u, 0u, 0u, 0u, 1u, 3u, 9u, 0u, 0u, 1u, 4u, 14u, 16u);
+    uint z = factor(0), v = CYCLE[z], n = WORDS[factor(4)];
+    uint lag = 1u + below(v - 1u);
+    uint agree[21];
+    for (uint l = 0u; l < 21u; l++) agree[l] = 0u;
+    for (uint w = 0u; w < n; w++) {
+        uint64_t x[21];
+        for (uint t = 0u; t < v; t++) x[t] = next();
+        uint64_t y = x[0] ^ x[lag] ^ wrong_labels(factor(3));
+        for (uint l = 1u; l < v; l++) agree[l] += 64u - many(x[0] ^ x[l] ^ y);
+    }
+    uint best = 0u, found = 0u;
+    for (uint i = 0u; i < STEPS[z]; i++) for (uint j = 0u; j < STEPS[z]; j++) {
+        uint a = factor(1) == 0u ? RULER[z * 5u + i] : i, b = factor(1) == 0u ? RULER[z * 5u + j] : j;
+        if (a == b || (factor(2) == 1u && b < a)) continue;
+        uint l = (b + v - a) % v;
+        covered = covered || l == lag;
+        if (agree[l] > best) { best = agree[l]; found = l; }
+    }
+    good = found == lag;
+    extra = (best << 8) ^ found;
+}

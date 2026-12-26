@@ -1,0 +1,162 @@
+F2 atlas over 5000 traces (1000 ledger seeds x 5 replicates, regime A)
+  candidates: REG barriers=39284 (oracle-commuting 36867 = 93.8%), EQ pairs=153993 (positive 78.2%), ROLE=3755 (passive 36.1%)
+  (a) order/role-reversal: passive clauses 1356 / 3755 roles = 36.1% (a static first=agent rule is stuck on all of them)
+  (b) twin delayed resolution: twin mentions 8698 (12.1% of mentions); resolved by a later clarify 5725 (65.8%), of which across a paragraph boundary 3054; never resolved 2973
+  (c) conflict lanes: 15896 mentions (22.1%) sit in a lane with >=2 true entities; trail mentions 3597 (conflict 100.0%); polysemous mentions 22284 (conflict 21.5%)
+  (d) contradictory witnesses: wrong mention cues 16420 / 50471 = 32.5%; entities with >=2 cues 20612, of which self-contradicting 11812 (57.3%)
+  (e) multi-hop chasm: barriers 39284; oracle-relaxable 36867; Local2-stuck 3766; CHASM (relaxable but Local2-stuck) 1889 = 4.81% of barriers (5.12% of relaxable); correctly blocked 1877
+  chasm prevalence gate: BELOW_TARGET(1-5%)
+wrote receipts/f2-atlas.json (1386 bytes)
+F3-A effect-barred fork (DV-Trace-AD, stationary 600 docs, budget 600, 5 replicates per arm)
+  A_full                     util_primary mean=-113810 sd=31852 | util_cone mean=-196853 | second-half primary -131.8/doc cone -270.1/doc | relax=51854 par_unsound=0 eq_wrong=4955 rewrite_children=12 discharged=32
+  B_parent_barred            util_primary mean=-89605 sd=31459 | util_cone mean=-175657 | second-half primary -79.6/doc cone -223.0/doc | relax=38897 par_unsound=0 eq_wrong=5670 rewrite_children=27 discharged=38
+  C_no_descendants           util_primary mean=-113810 sd=31852 | util_cone mean=-196853 | second-half primary -131.8/doc cone -270.1/doc | relax=51854 par_unsound=0 eq_wrong=4955 rewrite_children=0 discharged=32
+  D_parent_retracted_t300    util_primary mean=-94002 sd=31369 | util_cone mean=-178584 | second-half primary -65.8/doc cone -209.2/doc | relax=44605 par_unsound=0 eq_wrong=4955 rewrite_children=12 discharged=32
+  E_sham_parent_60pct        util_primary mean=-149587 sd=55231 | util_cone mean=-233520 | second-half primary -215.5/doc cone -355.5/doc | relax=51568 par_unsound=0 eq_wrong=7499 rewrite_children=9 discharged=22
+  A - B_parent_barred            mean -24205  (se 26334, t=-0.92)  A better in 1/5 replicates; cone-billed mean -21196
+  A - C_no_descendants           mean +0  (se 0, t=0.00)  A better in 0/5 replicates; cone-billed mean +0
+  A - D_parent_retracted_t300    mean -19808  (se 395, t=-50.11)  A better in 0/5 replicates; cone-billed mean -18269
+  A - E_sham_parent_60pct        mean +35777  (se 22791, t=1.57)  A better in 4/5 replicates; cone-billed mean +36667
+  arm D retraction (rep0): 6 REG laws retracted at doc 300; REG active after=0; non-REG proven laws before=1 after=1; refuted-but-active=0
+  contradiction stress (30% wrong-type witnesses on type/lexicon probes), 5 ledger offsets:
+    noise= 0% rep0 util_primary=-85322 c/w/a=5965/359/2932 discharged=3 proven_active=1 eq_proven_fired=4485 eq_proven_wrong=472 par_unsound=0 refuted=9
+    noise= 0% rep1 util_primary=-163009 c/w/a=3749/263/5345 discharged=6 proven_active=1 eq_proven_fired=6630 eq_proven_wrong=501 par_unsound=0 refuted=11
+    noise= 0% rep2 util_primary=-127497 c/w/a=5623/401/3489 discharged=8 proven_active=2 eq_proven_fired=4249 eq_proven_wrong=603 par_unsound=0 refuted=10
+    noise= 0% rep3 util_primary=-101465 c/w/a=6822/590/2042 discharged=10 proven_active=2 eq_proven_fired=3944 eq_proven_wrong=390 par_unsound=0 refuted=24
+    noise= 0% rep4 util_primary=-91757 c/w/a=6502/523/2361 discharged=5 proven_active=1 eq_proven_fired=4679 eq_proven_wrong=391 par_unsound=0 refuted=4
+    noise=30% rep0 util_primary=-384443 c/w/a=583/67/8606 discharged=8 proven_active=0 eq_proven_fired=216 eq_proven_wrong=23 par_unsound=0 refuted=13
+    noise=30% rep1 util_primary=-370707 c/w/a=639/38/8680 discharged=3 proven_active=1 eq_proven_fired=1756 eq_proven_wrong=69 par_unsound=0 refuted=12
+    noise=30% rep2 util_primary=-381591 c/w/a=490/18/9005 discharged=10 proven_active=1 eq_proven_fired=3458 eq_proven_wrong=481 par_unsound=0 refuted=14
+    noise=30% rep3 util_primary=-364065 c/w/a=485/31/8938 discharged=7 proven_active=2 eq_proven_fired=4547 eq_proven_wrong=479 par_unsound=0 refuted=12
+    noise=30% rep4 util_primary=-383820 c/w/a=621/195/8570 discharged=9 proven_active=2 eq_proven_fired=4622 eq_proven_wrong=496 par_unsound=0 refuted=10
+wrote receipts/f3a-effect-barred-fork.json (5488 bytes)
+F3-B ANAMNESIS delayed-resolution bank (R0 forward-only / R1 exhaustive recompute / R2_FNF keyed)
+  ... building N_bank=10
+  N_bank=10    wakes R1=1 R2=1  missed R2=0 (R0 misses 1) sibling_recomputed=0 | checks/probe R1=10.0 R2=1.00 | ns/probe R1(recompute)=541 R1s(stored-key scan)=32 (wakes 1) R2=58 | R2 build=250 ns/witness
+  ... building N_bank=100
+  N_bank=100   wakes R1=6 R2=6  missed R2=0 (R0 misses 6) sibling_recomputed=0 | checks/probe R1=100.0 R2=1.02 | ns/probe R1(recompute)=8014 R1s(stored-key scan)=154 (wakes 6) R2=139 | R2 build=330 ns/witness
+  ... building N_bank=1000
+  N_bank=1000  wakes R1=43 R2=43  missed R2=0 (R0 misses 43) sibling_recomputed=0 | checks/probe R1=1000.0 R2=1.14 | ns/probe R1(recompute)=68270 R1s(stored-key scan)=1072 (wakes 43) R2=121 | R2 build=224 ns/witness
+  ... building N_bank=10000
+  N_bank=10000 wakes R1=539 R2=539  missed R2=0 (R0 misses 539) sibling_recomputed=0 | checks/probe R1=10000.0 R2=2.80 | ns/probe R1(recompute)=697287 R1s(stored-key scan)=14928 (wakes 539) R2=478 | R2 build=142 ns/witness
+wrote receipts/f3b-anamnesis.json (1955 bytes)
+F3-C strong-rival economics (equal probe budget = 1 per stream doc; primary billing = summary descent, sensitivity = full cone)
+  stream stationary  (600 docs)
+    DR0          util_primary/doc=  -432.2 util_cone/doc=  -432.2 c/w/a=4276/2599/2381 cost/doc=80 probes=0 eq_wrong=0 par_unsound=0 active=0
+    DR1          util_primary/doc= -1172.7 util_cone/doc= -1172.7 c/w/a=6332/2696/228 cost/doc=997 probes=600 eq_wrong=0 par_unsound=0 active=0
+    DR3          util_primary/doc=   212.3 util_cone/doc=   212.3 c/w/a=5592/676/2988 cost/doc=144 probes=600 eq_wrong=0 par_unsound=0 active=0
+    Eager        util_primary/doc=  -173.3 util_cone/doc=  -308.0 c/w/a=6355/917/1984 cost/doc=534 probes=600 eq_wrong=912 par_unsound=0 active=0
+    Offline      util_primary/doc=  -222.7 util_cone/doc=  -357.6 c/w/a=4402/181/4673 cost/doc=609 probes=600 eq_wrong=861 par_unsound=0 active=11
+    DV-Trace-AD  util_primary/doc=  -142.2 util_cone/doc=  -277.1 c/w/a=5965/359/2932 cost/doc=631 probes=600 eq_wrong=1139 par_unsound=0 active=11
+      DV - DR3      primary   -354.5 [-375.7,-333.3]/doc  cone   -489.4 [-512.2,-466.6]/doc  cumulative-settle doc=-1
+      DV - Offline  primary    +80.5 [+58.1,+102.9]/doc  cone    +80.6 [+58.2,+102.9]/doc  cumulative-settle doc=15
+      DV - DR0      primary   +290.0 [+253.2,+326.7]/doc  cone   +155.1 [+118.3,+191.9]/doc  cumulative-settle doc=64
+      DV - Eager    primary    +31.1 [+4.3,+57.9]/doc  cone    +30.9 [+4.1,+57.7]/doc  cumulative-settle doc=128
+      |L|=16  Offline  primary util: linear dispatch -234578, indexed dispatch -153806
+      |L|=16  DV-Trace-AD primary util: linear dispatch -186157, indexed dispatch -105489
+      |L|=48  Offline  primary util: linear dispatch -880754, indexed dispatch -153806
+      |L|=48  DV-Trace-AD primary util: linear dispatch -831501, indexed dispatch -105489
+      |L|=128 Offline  primary util: linear dispatch -2496194, indexed dispatch -153806
+      |L|=128 DV-Trace-AD primary util: linear dispatch -2444861, indexed dispatch -105489
+      |L|=512 Offline  primary util: linear dispatch -10250306, indexed dispatch -153806
+      |L|=512 DV-Trace-AD primary util: linear dispatch -10188989, indexed dispatch -105489
+  stream shift_t250  (600 docs)
+    DR0          util_primary/doc= -1387.9 util_cone/doc= -1387.9 c/w/a=2383/5133/2363 cost/doc=86 probes=0 eq_wrong=0 par_unsound=0 active=0
+    DR1          util_primary/doc= -2750.2 util_cone/doc= -2750.2 c/w/a=3274/6466/139 cost/doc=1138 probes=600 eq_wrong=0 par_unsound=0 active=0
+    DR3          util_primary/doc= -1144.6 util_cone/doc= -1144.6 c/w/a=2747/4224/2908 cost/doc=152 probes=600 eq_wrong=0 par_unsound=0 active=0
+    Eager        util_primary/doc= -1744.8 util_cone/doc= -1897.8 c/w/a=3052/4923/1904 cost/doc=573 probes=600 eq_wrong=1145 par_unsound=0 active=0
+    Offline      util_primary/doc= -1696.3 util_cone/doc= -1849.5 c/w/a=2581/4178/3120 cost/doc=701 probes=600 eq_wrong=1241 par_unsound=0 active=13
+    DV-Trace-AD  util_primary/doc= -1649.6 util_cone/doc= -1803.0 c/w/a=2823/4295/2761 cost/doc=643 probes=600 eq_wrong=1071 par_unsound=0 active=11
+      DV - DR3      primary   -505.0 [-547.7,-462.3]/doc  cone   -658.4 [-703.9,-612.9]/doc  cumulative-settle doc=-1
+      DV - Offline  primary    +46.6 [+4.5,+88.7]/doc  cone    +46.5 [+4.4,+88.6]/doc  cumulative-settle doc=436
+      DV - DR0      primary   -261.7 [-326.7,-196.7]/doc  cone   -415.1 [-481.8,-348.4]/doc  cumulative-settle doc=-1
+      DV - Eager    primary    +95.2 [+52.2,+138.2]/doc  cone    +94.8 [+51.8,+137.8]/doc  cumulative-settle doc=287
+      seg DR0            -358.2  -2123.5
+      seg DR1           -1147.1  -3895.4
+      seg DR3             216.1  -2116.6
+      seg Eager          -174.8  -2866.3
+      seg Offline        -230.6  -2743.2
+      seg DV-Trace-AD    -218.7  -2671.8
+      |L|=16  Offline  primary util: linear dispatch -1086059, indexed dispatch -1040521
+      |L|=16  DV-Trace-AD primary util: linear dispatch -1103849, indexed dispatch -1012593
+      |L|=48  Offline  primary util: linear dispatch -1814667, indexed dispatch -1040521
+      |L|=48  DV-Trace-AD primary util: linear dispatch -1833897, indexed dispatch -1012593
+      |L|=128 Offline  primary util: linear dispatch -3636187, indexed dispatch -1040521
+      |L|=128 DV-Trace-AD primary util: linear dispatch -3659017, indexed dispatch -1012593
+      |L|=512 Offline  primary util: linear dispatch -12379483, indexed dispatch -1040521
+      |L|=512 DV-Trace-AD primary util: linear dispatch -12419593, indexed dispatch -1012593
+  stream A_B_A       (600 docs)
+    DR0          util_primary/doc=  -959.3 util_cone/doc=  -959.3 c/w/a=3258/4007/2243 cost/doc=83 probes=0 eq_wrong=0 par_unsound=0 active=0
+    DR1          util_primary/doc= -1988.5 util_cone/doc= -1988.5 c/w/a=4650/4665/193 cost/doc=1054 probes=600 eq_wrong=0 par_unsound=0 active=0
+    DR3          util_primary/doc=  -532.3 util_cone/doc=  -532.3 c/w/a=3855/2565/3088 cost/doc=148 probes=600 eq_wrong=0 par_unsound=0 active=0
+    Eager        util_primary/doc=  -999.5 util_cone/doc= -1142.0 c/w/a=4455/2970/2083 cost/doc=554 probes=600 eq_wrong=1145 par_unsound=0 active=0
+    Offline      util_primary/doc= -1184.8 util_cone/doc= -1327.5 c/w/a=4750/3192/1566 cost/doc=702 probes=600 eq_wrong=1413 par_unsound=0 active=7
+    DV-Trace-AD  util_primary/doc= -1117.7 util_cone/doc= -1260.3 c/w/a=4604/2944/1960 cost/doc=695 probes=600 eq_wrong=1071 par_unsound=0 active=10
+      DV - DR3      primary   -585.5 [-643.8,-527.1]/doc  cone   -728.1 [-788.8,-667.4]/doc  cumulative-settle doc=-1
+      DV - Offline  primary    +67.1 [+45.6,+88.5]/doc  cone    +67.1 [+45.7,+88.6]/doc  cumulative-settle doc=38
+      DV - DR0      primary   -158.4 [-215.7,-101.0]/doc  cone   -301.0 [-359.9,-242.1]/doc  cumulative-settle doc=-1
+      DV - Eager    primary   -118.2 [-165.5,-70.9]/doc  cone   -118.4 [-165.7,-71.1]/doc  cumulative-settle doc=-1
+      seg DR0            -376.6  -2227.3   -274.1
+      seg DR1           -1101.1  -3817.1  -1047.4
+      seg DR3             148.6  -1982.2    236.9
+      seg Eager          -199.7  -2685.9   -112.9
+      seg Offline        -279.2  -3127.2   -147.9
+      seg DV-Trace-AD    -235.9  -2973.6   -143.7
+      |L|=16  Offline  primary util: linear dispatch -905399, indexed dispatch -732479
+      |L|=16  DV-Trace-AD primary util: linear dispatch -800225, indexed dispatch -692225
+      |L|=48  Offline  primary util: linear dispatch -1597079, indexed dispatch -732479
+      |L|=48  DV-Trace-AD primary util: linear dispatch -1491425, indexed dispatch -692225
+      |L|=128 Offline  primary util: linear dispatch -3326279, indexed dispatch -732479
+      |L|=128 DV-Trace-AD primary util: linear dispatch -3219425, indexed dispatch -692225
+      |L|=512 Offline  primary util: linear dispatch -11626439, indexed dispatch -732479
+      |L|=512 DV-Trace-AD primary util: linear dispatch -11513825, indexed dispatch -692225
+  stream short_40    (40 docs)
+    DR0          util_primary/doc=  -412.2 util_cone/doc=  -412.2 c/w/a=316/178/157 cost/doc=85 probes=0 eq_wrong=0 par_unsound=0 active=0
+    DR1          util_primary/doc= -1061.8 util_cone/doc= -1061.8 c/w/a=464/149/38 cost/doc=1087 probes=40 eq_wrong=0 par_unsound=0 active=0
+    DR3          util_primary/doc=   219.2 util_cone/doc=   219.2 c/w/a=358/38/255 cost/doc=147 probes=40 eq_wrong=0 par_unsound=0 active=0
+    Eager        util_primary/doc=   -63.2 util_cone/doc=  -214.4 c/w/a=465/42/144 cost/doc=572 probes=40 eq_wrong=87 par_unsound=0 active=0
+    Offline      util_primary/doc=  -406.4 util_cone/doc=  -563.5 c/w/a=38/14/599 cost/doc=400 probes=40 eq_wrong=0 par_unsound=0 active=0
+    DV-Trace-AD  util_primary/doc=  -426.5 util_cone/doc=  -583.6 c/w/a=19/11/621 cost/doc=406 probes=40 eq_wrong=5 par_unsound=0 active=0
+      DV - DR3      primary   -645.7 [-735.6,-555.8]/doc  cone   -802.8 [-896.5,-709.2]/doc  cumulative-settle doc=-1
+      DV - Offline  primary    -20.1 [-49.4,+9.1]/doc  cone    -20.1 [-49.4,+9.1]/doc  cumulative-settle doc=-1
+      DV - DR0      primary    -14.3 [-133.8,+105.2]/doc  cone   -171.4 [-281.9,-60.9]/doc  cumulative-settle doc=-1
+      DV - Eager    primary   -363.4 [-447.7,-279.0]/doc  cone   -369.2 [-453.4,-285.0]/doc  cumulative-settle doc=-1
+      |L|=16  Offline  primary util: linear dispatch -43040, indexed dispatch -17930
+      |L|=16  DV-Trace-AD primary util: linear dispatch -43845, indexed dispatch -18735
+      |L|=48  Offline  primary util: linear dispatch -96608, indexed dispatch -17930
+      |L|=48  DV-Trace-AD primary util: linear dispatch -97413, indexed dispatch -18735
+      |L|=128 Offline  primary util: linear dispatch -230528, indexed dispatch -17930
+      |L|=128 DV-Trace-AD primary util: linear dispatch -231333, indexed dispatch -18735
+      |L|=512 Offline  primary util: linear dispatch -873344, indexed dispatch -17930
+      |L|=512 DV-Trace-AD primary util: linear dispatch -874149, indexed dispatch -18735
+  dispatch microbench: 11476 real candidate atom sets
+    [conj3] |L|=16   ns/candidate linear=   9.2 indexed=  25.5 bitplane=  25.2  fastest=linear  parity_violations=0  hit_rate=0.474
+    [conj3] |L|=32   ns/candidate linear=  21.0 indexed=  32.1 bitplane=  27.4  fastest=linear  parity_violations=0  hit_rate=0.361
+    [conj3] |L|=48   ns/candidate linear=  20.8 indexed=  17.7 bitplane=  27.0  fastest=indexed  parity_violations=0  hit_rate=0.900
+    [conj3] |L|=64   ns/candidate linear=  32.5 indexed=  29.3 bitplane=  28.2  fastest=bitplane  parity_violations=0  hit_rate=0.573
+    [conj3] |L|=96   ns/candidate linear=  48.1 indexed=  37.3 bitplane=  42.1  fastest=indexed  parity_violations=0  hit_rate=0.650
+    [conj3] |L|=128  ns/candidate linear=  50.3 indexed=  33.2 bitplane=  34.4  fastest=indexed  parity_violations=0  hit_rate=0.647
+    [conj3] |L|=192  ns/candidate linear=  49.1 indexed=  26.5 bitplane=  36.8  fastest=indexed  parity_violations=0  hit_rate=0.903
+    [conj3] |L|=256  ns/candidate linear=  51.8 indexed=  34.5 bitplane=  34.0  fastest=bitplane  parity_violations=0  hit_rate=0.903
+    [conj3] |L|=384  ns/candidate linear=  60.0 indexed=  24.2 bitplane=  34.6  fastest=indexed  parity_violations=0  hit_rate=1.000
+    [conj3] |L|=512  ns/candidate linear= 103.9 indexed=  34.0 bitplane=  58.0  fastest=indexed  parity_violations=0  hit_rate=0.924
+  dispatch microbench: 11476 real candidate atom sets
+    [mixed] |L|=16   ns/candidate linear=   4.7 indexed=  17.7 bitplane=  25.3  fastest=linear  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=32   ns/candidate linear=   8.0 indexed=  11.2 bitplane=  27.7  fastest=linear  parity_violations=0  hit_rate=0.959
+    [mixed] |L|=48   ns/candidate linear=  18.3 indexed=   7.8 bitplane=  25.7  fastest=indexed  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=64   ns/candidate linear=   1.6 indexed=  11.7 bitplane=  26.3  fastest=linear  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=96   ns/candidate linear=  21.2 indexed=   7.5 bitplane=  31.9  fastest=indexed  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=128  ns/candidate linear=  14.4 indexed=   9.1 bitplane=  30.1  fastest=indexed  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=192  ns/candidate linear=   7.4 indexed=   8.0 bitplane=  24.4  fastest=linear  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=256  ns/candidate linear=  12.1 indexed=   7.0 bitplane=  28.8  fastest=indexed  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=384  ns/candidate linear=  15.8 indexed=   8.7 bitplane=  26.7  fastest=indexed  parity_violations=0  hit_rate=1.000
+    [mixed] |L|=512  ns/candidate linear=   4.8 indexed=  11.5 bitplane=  27.9  fastest=linear  parity_violations=0  hit_rate=1.000
+wrote receipts/f3c-economics-and-dispatch.json (19969 bytes)
+F3-D Lacey plasticity fork (DV consolidated vs fresh-start; regimes A -> B -> C -> A', 200 docs each, +200 probes per regime)
+  H0 on A: par_committed=810 par_unsound=0 eq_wrong=260 eq_proven_wrong=259 active_laws=7; envelope seal verdict=Ok; sealed learner digest 936b984a6807ca38; replay-reload drift=0
+  B        consolidated vs fresh | H1(first 3 docs) -1893.0 vs -663.3 | H32(first 32 docs) -678.6 vs -561.4 diff -117.2 [-351.1,+116.7] acc 0.782 vs 0.841 | ceiling(last 100) -232.2 vs -361.2 diff +129.0 [+45.0,+213.1] | all-200 diff +118.8 [+50.4,+187.1] | CI-excludes-zero-negative(ossification signal)=false
+  C        consolidated vs fresh | H1(first 3 docs) -1586.7 vs -586.0 | H32(first 32 docs) -658.5 vs -237.8 diff -420.8 [-658.3,-183.2] acc 0.794 vs 0.968 | ceiling(last 100) -243.8 vs -128.0 diff -115.9 [-164.6,-67.1] | all-200 diff -143.7 [-198.1,-89.2] | CI-excludes-zero-negative(ossification signal)=true
+  A_return consolidated vs fresh | H1(first 3 docs) -2297.7 vs -706.0 | H32(first 32 docs) -559.8 vs -276.5 diff -283.2 [-540.9,-25.6] acc 0.831 vs 0.917 | ceiling(last 100) -354.6 vs -168.3 diff -186.3 [-253.7,-118.9] | all-200 diff -203.8 [-263.9,-143.7] | CI-excludes-zero-negative(ossification signal)=true
+  Restoration on returning A: continuing-consolidated last100=-354.6 first32=-559.8 | reload(A only) last100=-205.8 first32=-346.1 | fresh last100=-168.3 first32=-276.5 | end-of-first-A ceiling=-99.3
+    paired all-200: continuing-fresh -203.8 [-263.9,-143.7]; reload-fresh -52.3 [-103.4,-1.2]; continuing-reload -151.5 [-190.6,-112.5]
+wrote receipts/f3d-plasticity-fork.json (2349 bytes)

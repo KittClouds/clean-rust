@@ -1,0 +1,13 @@
+Development hunts for votes, not sealed runs: their outcome depends on how many tries fit into the time.
+Worst case, two votes per answer, chances in 1 of 10,000.
+
+1. First hunt, for votes that last (600 ticks, sheets of 32 x 32). Best: 7 cells in 3 x 3 (###/#.#/#.#) about 700 on larger
+   sheets; 31 cells in 9 x 9 about 2,720. Dropped: a fair 3 x 3 block lasts as long as the 7 cells, and a struck hole kills
+   both far below that. Lasting measures the wait for one unlucky hole, not healing.
+2. Second hunt, for votes that close a struck hole of 24 x 24 on sheets of 64 x 64 (trials/wide, 40 s, 7 threads):
+   3 in 3 x 3: 157    5 in 3 x 3: 239 (###/.#./.#.)    9 in 5 x 5: 583    13 in 7 x 7: 810    21 in 9 x 9: 1,047    31 in 9 x 9: 1,169
+   With one more vote-only tick per step: 3 in 3 x 3: 233, 5 in 3 x 3: 357, 31 in 9 x 9: 1,141.
+3. Third hunt, 31 cells only (40 s, about 1,960 tries per window), two starts each:
+   9 x 9: 1,221 and 1,224    11 x 11: 1,285 and 1,289    13 x 13: 1,311 and 1,323
+   The 1,224 vote is the package's Great: ###.....#/##.....##/###...###/..#######/....#..../...#...../..#.#..../...##..../#.###....
+   The 1,221 vote, from the other start: ##......#/##.....##/##....###/#.#####.#/...###.../....#..../...##..../...#...../.#####.../

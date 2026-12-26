@@ -1,0 +1,22 @@
+﻿=== CROWN-DIALECTIC a001 Build, Test & Child-Process Cold-H Continuity Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 20:38:07] Starting test runner with 5 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 20:38:07] The random seed sent to every test is: 111347071867817. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 20:38:07] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 20:38:07] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 5 tests in 10.3709ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+CROWN-DIALECTIC a001 OK total_us=20462 warm_allocs=0
+CROWN-DIALECTIC a001 OK total_us=17051 warm_allocs=0
+
+=== 4. Separate Child-Process Cold-H Write/Verify/Corrupt Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=5 inc=1 digest=b58192b511725b0b055c78d3ea2fc97410f384f2da36e154c441cf67c885311b
+CHILD_VERIFY (exit=0): OK inc=1->2 revoked=2 reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 digest=b58192b511725b0b055c78d3ea2fc97410f384f2da36e154c441cf67c885311b
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

@@ -1,0 +1,14 @@
+{
+  "campaign": "prometheus-a001-r2",
+  "all_negative_controls_detected": true,
+  "detected": 6,
+  "total": 6,
+  "controls": [
+    {"fault": "Direct_Receiver_Bypass", "target_fixture": "PF01", "clean_passed": true, "fault_triggered_failure": true, "detected": true, "detail": "PF01 detects sender-to-receiver bypass across severed wire"},
+    {"fault": "Ignored_Donor_Output", "target_fixture": "PF09+PF10", "clean_passed": true, "fault_triggered_failure": true, "detected": true, "detail": "PF09 & PF10 detect ignored DENDRITE/WALSHVEIL outputs"},
+    {"fault": "Disabled_Delivery_Delay", "target_fixture": "PF02", "clean_passed": true, "fault_triggered_failure": true, "detected": true, "detail": "PF02 detects early arrival when delay is disabled"},
+    {"fault": "Incorrect_ABI_Mapping", "target_fixture": "PF00", "clean_passed": true, "fault_triggered_failure": true, "detected": true, "detail": "PF00 detects swapped payload & unremapped lineage flags"},
+    {"fault": "Unmatched_Replay", "target_fixture": "PF14", "clean_passed": true, "fault_triggered_failure": true, "detected": true, "detail": "PF14 detects mismatched history digests between comparison arms"},
+    {"fault": "Duplicate_Evidence_Inflation", "target_fixture": "PF06+PF07", "clean_passed": true, "fault_triggered_failure": true, "detected": true, "detail": "PF06 & PF07 detect bypassed window/lineage deduplication"}
+  ]
+}

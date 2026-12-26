@@ -1,0 +1,24 @@
+{
+ "study": "holotsugi-dyadic-a001",
+ "attempts": [
+  {
+   "attempt": "a001",
+   "status": "completed",
+   "what": "The sealed build (build-holotsugi-dyadic.ps1) and the long 32 x 16 search rerun from the sealed source (receipts/deep_32x16.txt). Figures in HOLOTSUGI-DYADIC-A001-RECEIPT.json."
+  }
+ ],
+ "development_runs_not_registered_as_attempts": [
+  {
+   "what": "Quick runs while building. One took 9.5 minutes because the row search's budget did not count refused choices; repaired before any sealed run.",
+   "outputs_kept": "none"
+  },
+  {
+   "what": "A run of the planted faults before sealing caught 19 of 20; 'an undecided probe counts as none' was missed. Repaired (floor search in the library, starved-budget unit test, off-by-one in the floor fixed) before the sealed build, which caught 20 of 20.",
+   "outputs_kept": "none"
+  },
+  {
+   "what": "The long 32 x 16 search run first from the source before the floor repair (the row search itself unchanged): no stuck loss up to 127, 266,900,897,429 looks, 1,235,433 tasks, 2,177 s on 12 threads. Rerun from the sealed source for the record.",
+   "outputs_kept": "receipts/deep_32x16_dev.txt"
+  }
+ ]
+}

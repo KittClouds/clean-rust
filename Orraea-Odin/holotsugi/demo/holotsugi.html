@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holotsugi, a memory of 8 bytes that mends itself</title>
+<style>
+:root{--night:#14171d;--clay:#262b34;--rim:#343b47;--glaze:#5fb3a8;--gold:#e8b94a;--bad:#d9634f;--ink:#e9e6df;--soft:#a3a79f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:28px 16px 48px}
+main{max-width:920px;margin:auto}
+h1{font:600 30px/1.2 Georgia,serif;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+.pair{display:grid;grid-template-columns:minmax(0,430px) minmax(0,300px);gap:40px;align-items:start;margin:22px 0 14px}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+h2{font-size:15px;font-weight:600;margin:0 0 8px}
+.sheet{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:var(--clay);border:1px solid var(--rim);border-radius:18px;padding:12px;touch-action:none;user-select:none;cursor:crosshair}
+.twin{cursor:default;gap:4px;border-radius:14px;padding:9px}
+.sheet i{aspect-ratio:1;border-radius:24%;background:#1b1f26;transition:background .25s,box-shadow .25s,transform .25s}
+.sheet i.on{background:var(--glaze)}
+.sheet i.lost{background:transparent;box-shadow:inset 0 0 0 1px #4a515e;transform:scale(.55)}
+.sheet i.new{box-shadow:0 0 0 3px var(--gold)}
+.sheet i.wrong{box-shadow:0 0 0 3px var(--bad)}
+.says{display:flex;align-items:baseline;gap:14px;margin-top:12px;min-height:58px}
+.says b{font:600 46px/1 Georgia,serif;min-width:46px}
+.says span{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button,input{font:inherit;color:var(--ink);background:var(--clay);border:1px solid var(--rim);border-radius:10px;padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#221a05;border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input{width:58px;text-align:center}
+details{margin-top:20px;color:var(--soft)}summary{cursor:pointer;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.sheet i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Holotsugi</h1>
+<p>This whole creature is 8 bytes: 64 cells, each lit or dark. It remembers one letter. No cell holds a piece of it that the others could not replace. Drag across it and watch it mend.</p>
+<div class="row"><label>It remembers <input id="letter" maxlength="1" value="K" autocomplete="off"></label>
+<button id="lose" aria-pressed="true">Drag to erase</button><button id="flip" aria-pressed="false">Drag to falsify</button></div>
+<div class="pair">
+<section><h2>Holotsugi</h2><div class="sheet" id="me"></div><div class="says" aria-live="polite"><b id="mine"></b><span id="how"></span></div></section>
+<section><h2>The letter simply written eight times, hurt in the same places</h2><div class="sheet twin" id="it"></div><div class="says"><b id="its"></b><span id="its_how"></span></div></section>
+</div>
+<div class="row"><button data-lose="40">Erase 40 of 64</button><button data-hole="1">Leave one row</button><button data-flip="3">Falsify 3</button><button data-flip="11">Falsify 11</button><button id="again">Start again</button></div>
+<details><summary>How it works</summary>
+<p style="margin-top:10px">One law: the four cells of every T, three in a bar and one below its middle, light up an even number of times. The edges are joined. An erased cell asks a T that is otherwise whole. That mends any 23 lost cells, always, and usually 40.</p>
+<p>A falsified cell is harder, because nobody knows it is false. First the cells in the most broken Ts forget what they hold and ask again. If that does not work out, the sheet is compared as a whole with all 256 sheets there are, the way a hologram is read. That always finds the letter with up to 11 false cells.</p>
+<p>Gold: just mended. Red: falsified. The creature does not see the red.</p></details>
+</main>
+<script>
+const at=(x,y)=>(x&7)+8*(y&7), T=[], MINE=[...Array(64)].map(()=>[]);
+for(let y=0;y<8;y++)for(let x=0;x<8;x++){const t=[at(x+7,y),at(x,y),at(x+1,y),at(x,y+1)];for(const c of t)MINE[c].push(T.length);T.push(t)}
+const none=()=>Array(64).fill(0);
+function sow(v){const s=none();for(let x=0;x<8;x++)s[x]=v>>x&1;for(let y=1;y<8;y++)for(let x=0;x<8;x++)s[at(x,y)]=s[at(x+7,y-1)]^s[at(x,y-1)]^s[at(x+1,y-1)];return s}
+const odd=(s,t)=>s[t[0]]^s[t[1]]^s[t[2]]^s[t[3]];
+const sound=s=>T.every(t=>!odd(s,t));
+function beat(s,lost){ // every T that misses one cell refills it; all at the same time
+  const say={},clean=s.map((v,i)=>lost[i]?0:v);
+  for(const t of T){const g=t.filter(c=>lost[c]);if(g.length===1)say[g[0]]=(say[g[0]]|0)|odd(clean,t)}
+  const got=Object.keys(say).map(Number);for(const c of got){clean[c]=say[c];lost[c]=0}
+  return[clean,got]}
+function regrow(s,lost){lost=[...lost];let n=0;for(;lost.some(v=>v);n++){const[w,g]=beat(s,lost);if(!g.length)break;s=w}return[s,lost,n]}
+function doubt(s){if(sound(s))return s;const n=MINE.map(ts=>ts.reduce((a,t)=>a+odd(s,T[t]),0));
+  for(const bar of[4,3,2]){const lost=n.map(v=>+(v>=bar));if(!lost.includes(1))continue;const[w,left]=regrow(s,lost);if(!left.includes(1)&&sound(w))return w}
+  return null}
+const ALL=[...Array(256)].map((_,v)=>sow(v));
+function recognise(s,lost){let best=65,v=0,clear=false;ALL.forEach((w,k)=>{let n=0;for(let i=0;i<64;i++)n+=!lost[i]&&w[i]!==s[i];if(n<best){best=n;v=k;clear=true}else if(n===best)clear=false});return clear?v:-1}
+function copies(s,lost){let v=0;for(let x=0;x<8;x++){let a=0,n=0;for(let y=0;y<8;y++){const c=at(x,y);if(!lost[c]){n++;a+=s[c]}}if(2*a===n)return-1;if(2*a>n)v|=1<<x}return v}
+
+const $=q=>document.getElementById(q),cells=[...Array(64)].map(()=>$('me').appendChild(document.createElement('i'))),twins=[...Array(64)].map(()=>$('it').appendChild(document.createElement('i')));
+const show=v=>v<0?'?':v>32&&v<127||v>160?String.fromCharCode(v):'·';
+let truth,me,lost,it,gone,fresh=[],red=new Set,timer,tool='lose',down=false;
+function paint(){cells.forEach((c,i)=>c.className=(lost[i]?'lost':me[i]?'on':'')+(fresh.includes(i)?' new':red.has(i)?' wrong':''));
+  twins.forEach((c,i)=>c.className=gone[i]?'lost':it[i]?'on':'');
+  const t=copies(it,gone);$('its').textContent=show(t);$('its_how').textContent=t===truth?'Still readable':t<0?'Cannot be read any more':'Reads as the wrong letter'}
+function say(v,text){$('mine').textContent=v===null?'…':show(v);$('how').textContent=text}
+function start(v){clearTimeout(timer);truth=v;me=sow(v);lost=none();gone=none();it=none().map((_,i)=>v>>(i&7)&1);fresh=[];red.clear();say(v,'Whole');paint()}
+function hurt(list,how){clearTimeout(timer);fresh=[];for(const i of list){if(how==='lose'){lost[i]=gone[i]=1;red.delete(i)}else if(!lost[i]&&!red.has(i)){me[i]^=1;it[i]^=1;red.add(i)}}
+  const n=lost.filter(v=>v).length;say(null,[n&&n+' lost',red.size&&red.size+' false'].filter(Boolean).join(', '));paint();timer=setTimeout(mend,1100,0)}
+function finish(w,text){fresh=w.map((v,i)=>v!==me[i]||lost[i]?i:-1).filter(i=>i>=0);me=w;lost=none();red.clear();const v=me.slice(0,8).reduce((a,b,i)=>a|b<<i,0);
+  say(v,v===truth?text:'Mended into another letter. The damage was too large.');paint();timer=setTimeout(()=>{fresh=[];paint()},1200)}
+function mend(beats){
+  if(lost.includes(1)){
+    const doubtful=T.some(t=>t.every(c=>!lost[c])&&odd(me,t));
+    if(!doubtful){const[w,got]=beat(me,lost);
+      if(got.length){me=w;fresh=got;say(null,'The neighbours are filling in, beat '+(beats+1));paint();timer=setTimeout(mend,420,beats+1);return}}
+    const v=recognise(me,lost);if(v<0){say(-1,'Too much is gone. More than one letter fits what is left.');return}
+    finish(ALL[v],'Recognised from what is left');return}
+  if(sound(me)){finish(me,beats?'Mended by the neighbours in '+beats+(beats>1?' beats':' beat'):'Whole');return}
+  const w=doubt(me);if(w){finish(w,'The neighbours found the false cells');return}
+  const v=recognise(me,lost);if(v<0){say(-1,'It looks like two letters equally much.');return}
+  finish(ALL[v],'Recognised as a whole')}
+const pick=n=>{const a=[...Array(64).keys()];for(let i=0;i<n;i++){const j=i+Math.floor(Math.random()*(64-i));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const under=e=>cells.indexOf(document.elementFromPoint(e.clientX,e.clientY));
+$('me').addEventListener('pointerdown',e=>{down=true;const i=under(e);if(i>=0)hurt([i],tool)});
+addEventListener('pointermove',e=>{if(down){const i=under(e);if(i>=0&&!lost[i])hurt([i],tool)}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>down=false);
+for(const t of['lose','flip'])$(t).onclick=()=>{tool=t;$('lose').setAttribute('aria-pressed',t==='lose');$('flip').setAttribute('aria-pressed',t==='flip')};
+document.querySelectorAll('[data-lose]').forEach(b=>b.onclick=()=>{start(truth);hurt(pick(+b.dataset.lose),'lose')});
+document.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{start(truth);hurt(pick(+b.dataset.flip),'flip')});
+document.querySelector('[data-hole]').onclick=()=>{start(truth);const y=Math.floor(Math.random()*8);hurt([...Array(64).keys()].filter(i=>i>>3!==y),'lose')};
+$('again').onclick=()=>start(truth);
+$('letter').oninput=e=>{const c=e.target.value.charCodeAt(0);if(c<256)start(c);else e.target.value=''};
+start(75);
+</script>
+</body>
+</html>

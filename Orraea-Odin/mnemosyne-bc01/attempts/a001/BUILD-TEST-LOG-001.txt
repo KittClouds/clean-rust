@@ -1,0 +1,17 @@
+MNEMOSYNE BC01 a001 Odin wire/import build
+Compiler: C:\Tools\Odin\dev-2026-12\odin.exe
+cbwa a007 manifest SHA-256: 25b79012fca7c1ea3fe2c2a040f6cf13909b06e7a4689646bd706da90d2e601d
+Flags: -o:speed -microarch:native -vet -vet-packages:mnemosyne_bc01; bounds checks enabled
+Import: ../../cbwa-v2/src (read-only direct package import)
+C:/code land/clean-rust/Orraea-Odin/mnemosyne-bc01/src/cold_h_wire.odin(243:22) Error: Redeclaration of 'min_ok' in this scope 
+	at C:/code land/clean-rust/Orraea-Odin/mnemosyne-bc01/src/cold_h_wire.odin(241:23) 
+	... _bytes, min_ok := checked_add_u64(FILE_HEADER_BYTES+ENVELOPE_BY ... 
+	            ^~~~~^ 
+C:/code land/clean-rust/Orraea-Odin/mnemosyne-bc01/src/cold_h_wire.odin(244:5) Error: Cannot address value 'min_ok' as it has not got a determined type yet 
+	if !min_ok do return header, {}, .Invalid_Contract, .Layou ... 
+	   ^~~~~~^ 
+	Suggestion: Add an explicit type to the declaration of 'min_ok' rather than relying on type inference 
+C:/code land/clean-rust/Orraea-Odin/mnemosyne-bc01/src/cold_h_wire.odin(246:5) Error: Cannot address value 'min_ok' as it has not got a determined type yet 
+	if !min_ok do return header, {}, .Invalid_Contract, .Layou ... 
+	   ^~~~~~^ 
+	Suggestion: Add an explicit type to the declaration of 'min_ok' rather than relying on type inference 

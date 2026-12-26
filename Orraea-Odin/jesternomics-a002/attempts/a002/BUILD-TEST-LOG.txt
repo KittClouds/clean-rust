@@ -1,0 +1,22 @@
+﻿=== JESTERNOMICS-a002 Build, Test, Dual-Pass & Child Cold-H Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-21 02:30:21] Starting test runner with 3 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-21 02:30:21] The random seed sent to every test is: 183066188861878. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-21 02:30:21] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-21 02:30:21] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 3 tests in 210.9124ms. All tests were successful.
+
+
+=== 2. odin build cli_a002 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+JESTERNOMICS-a002 OK: t1_sh=true/136 t2=120/120/270 t3_28=925 t4_j6=0/0 j7=1086/1362/0/9600 t5=true/true cold=true warm=0 leaks=0 bad=0 ms=768
+JESTERNOMICS-a002 OK: t1_sh=true/136 t2=120/120/270 t3_28=925 t4_j6=0/0 j7=1086/1362/0/9600 t5=true/true cold=true warm=0 leaks=0 bad=0 ms=865
+
+=== 4. Separate Child-Process Cold-H Write/Verify/Corrupt ===
+CHILD_WRITE (exit=0): COLD_WRITE OK records=8 inc=1 digest=2e591f18aef25f089aa9519eb95aa40b5ae4879231d111e24a3d2fc38de6bcda
+CHILD_VERIFY (exit=0): COLD_VERIFY OK inc=1->2 reopen_bytes=0 reopen_sha=0 max_handles=0 digest=2e591f18aef25f089aa9519eb95aa40b5ae4879231d111e24a3d2fc38de6bcda
+CHILD_CORRUPT (exit=0): COLD_CORRUPT OK: rejected corrupted Cold-H

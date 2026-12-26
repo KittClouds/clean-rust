@@ -1,0 +1,245 @@
+{
+  "campaign": "bnd-law-a001",
+  "attempt": "a001",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "binary": {
+    "path": "C:\\orraea-odin-target\\bnd_law\\bnd_law_a001.exe",
+    "bytes": 497152,
+    "sha256": "564472be37066d1beb846f918137f0fb88a3119b41a81b35d15c01b189bffca8"
+  },
+  "final_chain_root": "da9825a0e359747a",
+  "n_receipts": 12,
+  "warm_allocs_10k": 0,
+  "tamper_sweep": {
+    "tested": 2416,
+    "missed": 0,
+    "byte_flip_exit": 4
+  },
+  "custody": {
+    "campaign": "bnd-law-a001",
+    "baseline_files": 16,
+    "checked": 16,
+    "modified": 0,
+    "missing": 0,
+    "status": "PASS"
+  },
+  "oracle_all_passed": true,
+  "gates": {
+    "bd_g0": true,
+    "bd_g1": true,
+    "bd_g2": true,
+    "bd_g3": true,
+    "bd_g4": true,
+    "bd_g5": true,
+    "bd_g6": true,
+    "passed": true
+  },
+  "timing": {
+    "EVAL_BND_DIST_x1000": {
+      "p50_ns": 900,
+      "p95_ns": 1000
+    },
+    "DIFF_ADV_160": {
+      "p50_ns": 1700,
+      "p95_ns": 1700
+    },
+    "DISCOVER_1LVL": {
+      "p50_ns": 701900,
+      "p95_ns": 1156000
+    },
+    "DISCOVER_TREE_2L": {
+      "p50_ns": 34405700,
+      "p95_ns": 41182500
+    },
+    "CALIBRATE_MARGIN": {
+      "p50_ns": 500,
+      "p95_ns": 500
+    },
+    "CLOSED_LOOP_16B": {
+      "p50_ns": 715300,
+      "p95_ns": 1178800
+    }
+  },
+  "timing_note": "Measured on active desktop host (no quiet-host CPU gate enforced).",
+  "results": {
+    "campaign": "bnd-law-a001",
+    "authority": "proposed",
+    "qualification": "HOLD",
+    "review": "ai_only_self_audit",
+    "final_chain_root": "da9825a0e359747a",
+    "n_receipts": 12,
+    "warm_allocs_10k": 0,
+    "bd_g1": {
+      "B0_AXIS": {
+        "bnd": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "B1_OBLIQUE": {
+        "bnd": [
+          1,
+          1,
+          1,
+          2,
+          0
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "B2_TEMPORAL": {
+        "bnd": [
+          2,
+          0,
+          0,
+          37,
+          0
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "B3_PARITY": {
+        "bnd": [
+          3,
+          13,
+          0,
+          0,
+          1
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "B4_DIAMOND": {
+        "bnd": [
+          4,
+          1,
+          -1,
+          5,
+          0
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "B5_CIRCLE_ORIGIN": {
+        "bnd": [
+          5,
+          0,
+          0,
+          25,
+          0
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "B5_CIRCLE_OFFSET": {
+        "bnd": [
+          5,
+          1,
+          -2,
+          20,
+          0
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "CESSATION_NULL": {
+        "bnd": [
+          4,
+          0,
+          0,
+          5,
+          1
+        ],
+        "resid_l1": 0,
+        "drift": 0
+      }
+    },
+    "bd_g2": {
+      "noisy_temporal": {
+        "bnd": [
+          2,
+          0,
+          0,
+          29,
+          0
+        ],
+        "tau_err": 0,
+        "drift": 0
+      },
+      "noisy_oblique": {
+        "bnd": [
+          1,
+          2,
+          -1,
+          3,
+          0
+        ],
+        "drift": 0
+      }
+    },
+    "bd_g3": {
+      "m_star": 3,
+      "hard_errors": 11,
+      "cal_cert_errors": 0,
+      "certified": 130,
+      "abstained": 30
+    },
+    "bd_g4": {
+      "three_way_temporal": {
+        "status": 4,
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "nested_circle_oblique": {
+        "status": 4,
+        "resid_l1": 0,
+        "drift": 0
+      },
+      "sign_xor": {
+        "status": 4,
+        "one_level_l1": 888,
+        "resid_l1": 0,
+        "drift": 0
+      }
+    },
+    "bd_g5": {
+      "pair": [
+        2,
+        9
+      ],
+      "bnd": [
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "resid_l1": 0,
+      "drift": 0
+    },
+    "bd_g6": {
+      "fs_global": 0,
+      "fs_uniform": 0,
+      "fs_heavytail": 0,
+      "hash_refused": true,
+      "hash_drift": 0,
+      "nob5_bnd": [
+        4,
+        0,
+        0,
+        5,
+        0
+      ],
+      "nob5_resid_l1": 132,
+      "nob5_base_l1": 3780,
+      "nob5_drift": 0
+    }
+  }
+}

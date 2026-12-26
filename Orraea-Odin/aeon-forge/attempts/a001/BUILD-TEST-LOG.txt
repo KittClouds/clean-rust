@@ -1,0 +1,22 @@
+﻿=== AEON-FORGE a001 Build, Test & Child-Process Cold-H Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 21:48:50] Starting test runner with 5 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 21:48:50] The random seed sent to every test is: 125745585248977. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 21:48:50] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 21:48:50] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 5 tests in 827.1515ms. All tests were successful.
+
+
+=== 2. odin build cli_a001 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+AEON-FORGE a001 OK total_us=770082 warm_allocs=0
+AEON-FORGE a001 OK total_us=749887 warm_allocs=0
+
+=== 4. Separate Child-Process Cold-H Write/Verify/Corrupt Check ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=3 inc=1 digest=f0324efae10e4c1d71a78fd32b161fdd758840f071ab50378eb9e36c64c789ec
+CHILD_VERIFY (exit=0): OK inc=1->2 val_traces=4096 val_errs=0 reopen_payload_bytes=0 reopen_payload_sha_checks=0 max_live_handles=0 digest=f0324efae10e4c1d71a78fd32b161fdd758840f071ab50378eb9e36c64c789ec
+CHILD_CORRUPT_VERIFY (exit=0): OK corrupt_frame_rejected=true

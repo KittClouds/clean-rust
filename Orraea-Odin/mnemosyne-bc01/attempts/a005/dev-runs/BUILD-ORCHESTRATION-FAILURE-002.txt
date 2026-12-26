@@ -1,0 +1,8 @@
+attempt=mnemosyne-bc01-a005 build orchestration retry 002
+command=build-a005.ps1 after successful test and deterministic bench stage
+result=stopped before manifests and closeout; full G0 verification helper returned zero paths
+error=helper traversed arrays but did not recurse PowerShell JSON objects
+effect=34 tests passed; C-junction replay passed; canonical bench and two functional stdout files produced
+repair=recurse PSObject.Properties; compare verified row count to sum of G0 verified_counts (199)
+preserved=G0 receipts and all candidate/superseded/canonical binaries retained
+scope=no frozen predecessor, cbwa source, a009 fixture, Rust tree, or external directory edited

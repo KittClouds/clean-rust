@@ -1,0 +1,126 @@
+{
+  "campaign": "pantheon-r5",
+  "attempt": "r5-a001",
+  "authority": "proposed",
+  "scientific_qualification": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "donors": [
+    "Orraea-Odin/ntt/src",
+    "Orraea-Odin/symphonia/src"
+  ],
+  "donor_changed": 0,
+  "donor_total": 22,
+  "hygiene": {
+    "float_hits": 0,
+    "do_hits": 0,
+    "src_divmod": 0,
+    "warm_allocs_10k": 0,
+    "leaks": 0
+  },
+  "receipt_count": 31,
+  "chain_root": "0xa94a96d045eac779",
+  "receipts_bin_sha256": "3b85d705d34572efbef86ff14eb05b5bfc3789d28fd9a702a1dad60e392e6247",
+  "receipts_bin_bytes": 1984,
+  "summary_json_sha256": "af15b2eba426077c15a3422eaeab86154ec6a34cd99ffa6cf0de958c928f49d2",
+  "faults_json_sha256": "21f6095d328d94f421f828f91cb82da771b3e8b0d11a5d0e756685033e3d9e97",
+  "faults_caught": "13/14",
+  "oracle_tamper_missed": 0,
+  "byte_flip_exit": 4,
+  "summary": {
+    "attempt": "r5-a001",
+    "receipt_count": 31,
+    "chain_root": "0xa94a96d045eac779",
+    "receipts_bin_bytes": 1984,
+    "structs": {
+      "R5_Receipt_64": 64,
+      "R5_Stream_State": 106784,
+      "Ntt_Ctx_Struct": 3752,
+      "Ntt_Scratch_Bytes": 720896
+    },
+    "g1_discovery": {
+      "single_long_clean": {
+        "ok": 30,
+        "fp": 0
+      },
+      "single_long_noisy_20pct": {
+        "ok": 24,
+        "fp": 2
+      },
+      "single_long_blackout160": {
+        "ok": 30,
+        "fp": 0
+      },
+      "two_coprime_long": {
+        "ok": 30,
+        "fp": 0
+      },
+      "short_plus_long_crt": {
+        "ok": 30,
+        "fp": 0
+      },
+      "alias_2g_3g_trap": {
+        "ok": 30,
+        "fp": 0
+      },
+      "pure_poisson_1_32": {
+        "ok": 30,
+        "fp": 0
+      },
+      "pure_poisson_1_16": {
+        "ok": 29,
+        "fp": 1
+      },
+      "too_long_p380": {
+        "ok": 30,
+        "fp": 0
+      }
+    },
+    "g2_crt": {
+      "ticks_ok": 122880,
+      "ticks_mismatch": 0,
+      "incompat_refused": 10
+    },
+    "g3_streaming": {
+      "SYMPHONIA_64_ONLY": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 602,
+        "f1_pm": 0,
+        "ntt_total": 0
+      },
+      "ISO_A_NTT_POLL": {
+        "tp": 548,
+        "fp": 0,
+        "fn": 54,
+        "f1_pm": 953,
+        "ntt_total": 980
+      },
+      "ISO_B_NTT_ONCE": {
+        "tp": 304,
+        "fp": 314,
+        "fn": 298,
+        "f1_pm": 498,
+        "ntt_total": 20
+      },
+      "ISO_D_EVENT_GATED": {
+        "tp": 535,
+        "fp": 0,
+        "fn": 67,
+        "f1_pm": 941,
+        "ntt_total": 42
+      }
+    },
+    "g4_jitter": {
+      "recovered": 1,
+      "refused": 28
+    },
+    "timings_ns": {
+      "r5_ntt_discover_2048_p50_ns": 154200,
+      "r5_ntt_discover_2048_p95_ns": 222300,
+      "iso_d_locked_tick_p50_ns": 760,
+      "iso_d_locked_tick_p95_ns": 1127,
+      "tl_tick_p50_ns": 3,
+      "tl_tick_p95_ns": 5
+    }
+  }
+}

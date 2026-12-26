@@ -1,0 +1,7 @@
+# `SYMBIOGENESIS-P2` — Negative Results & Honest Limits
+
+1. **`FANO_HYPER` 3-input cap vs arbitrary nonlinear triples (`NL_Bit = 60.12%` vs `100.00%` for `WHEEL_7`/`FANO_DRAWING`/`K_7`):** Strict `3`-input cells achieve minimum `MsgB` (`56 B`) and `100%` **pairwise** coverage, but miss non-collinear triples `(x[a] & x[b]) ^ x[c]`. Hub nodes (`WHEEL_7` center `7`) solve `100%` of triples at `82 B` (`+46%` `MsgB`).
+2. **No emergent cross-organ synergy beyond non-interference yet:** In `COUPLED_CAP_SYNAPTO`, `synaptogenesis-frozen` and `cap-frozen` coexist cleanly (`98.63%` noise immunity + `0.000/0.773/0.000` CAP MAE + `0` drift), **but** metrics match `SYNAPTO_ONLY` and `CAP_ONLY` separately rather than exceeding either on its own axis, at the full additive static footprint of `5,456 B` (`4,416 + 1,040 B`).
+3. **Return-lag tradeoff remains:** `SYNAPTO_ONLY` and `COUPLED_CAP_SYNAPTO` beat `PLAIN_UNREG` on `B1_10%` noise immunity (`98.63%` vs `93.75%`, `+4.88 pp`), while trailing on the short `48`-tick return (`Ret1_A: 77.34%` vs `83.59%`).
+4. **Structural identifiability vs full learned weights in Experiment A:** `p2_eval_config_on_all_pairs` measures exact structural subset identifiability and bounded random line-search rewiring over `21` pairs rather than training 7-cell `LUT4` weights per pair.
+5. **Phase II stop boundary:** Regenerative hidden memory (`QST3`, `KINTSUGI`) remains Phase III future work.

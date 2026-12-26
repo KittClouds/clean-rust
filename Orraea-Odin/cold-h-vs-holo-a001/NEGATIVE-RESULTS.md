@@ -1,0 +1,15 @@
+# `cold-h-vs-holo-a001` · Negative Results, Tradeoffs & Honest Scope Limits
+
+**Campaign:** `ginger-kitsune-odin-lab-v01` · **Run:** `cold-h-vs-holo-a001`  
+**Authority:** `proposed` · **Qualification:** `HOLD` · **Review:** `ai_only_self_audit`
+
+1. **Exact `COLD-H` collapses completely under key noise:** At `5%`–`35%` query bit flips, `CH_EXACT` drops from `64/64` to **`0/64`**. Adding a Bloom-filtered `XNOR` scan (`CH_FUZZY`) restores `64/64` up to `25%` noise and `60/64` at `35%` noise, proving the limitation is the *lookup predicate*, not Cold-H storage.
+2. **`HOLO_SDM16` (`tau_sq=18`) leaked OOD false positives at `N=64`:** `1/128` random and `1/128` adversarial Hadamard-header keys passed `holo_sdm16_query` (vs `0/128` for `COLD-H`, `HOP_EXP`, and `1D_i32`). With fewer items per bank than `holo-a001`'s `N=128`, lower bank energy `||M||_2^2` allows a `4.24σ` tail draw over the `512`-entry codebook to clear `tau_sq=18`.
+3. **One MSB/sign flip silently destroys `i16`/`i32` superposed `HOLO` banks:** Because raw `HOLO` structs carry zero integrity digests, all `3` `HOLO` variants detected `0/32` corruptions across every zone. While `SDM16` silently survived `32/32` LSB flips and `16–17/32` random 1-bit flips, a single MSB flip (`pay_msb`) drove both `1D_i32` and `SDM16` to **`0/32` recall** (energy `||M||_2^2` blows up by ~`10^9`). By contrast, `HOP_EXP` (unpacked binary GF(2) words) survived `32/32` even on `256`-bit bursts — completely undetected.
+4. **High-variance `B4` bursts (`n=32`):** `SDM16` scored `2/32` on `burst_64b` vs `11/32` on `burst_256b` across different random draw sequences (`n=32` trials); do not interpret `11 > 2` as improved recall under heavier corruption.
+5. **Blind overwrite ghosting & decayed collateral damage:** Without an exact-delete primitive, `SDM16` blind overwrite returned `5/8` old ghosts at `age0_fresh` (`3/8` new), though it hit `8/8` after `age10_decayed`. `1D_i32` projected-delta overwrite achieved `8/8` new with `0` top-1 ghosts, but retained large residual ghost dots (`657,352` / `1,883,668`) and dropped untouched recall to `17/24` under `age10_decayed`.
+6. **Cold-H storage expansion & `f64`-slot wrapper tax:** On disk at `N=1,024`, `COLD-H` consumed `580,536 B` (`2.21×` raw `262,144 B` and `20.0×` `SDM16`'s flat `28,992 B`). Roughly half (`278,528 B`) comes from `mnemosyne-bc01`'s existing `A006_V2_KIND_CURVATURE` NaN-guard packing (4 bytes stored per 8-byte slot); our analytical raw-binary Cold-H wire floor is `302,008 B` (`1.15×` raw, still `10.4×` `SDM16`).
+7. **Timing fairness caveats (`B7`):**
+   - `COLD-H` ran in `.Buffered_OS_Cached` mode (OS page cache, not cold unbuffered SSD I/O).
+   - `COLD-H` timed exact bitwise lookup (`exact_mode=true`), while `HOLO` scanned a `512`-entry `1024`-bit codebook using scalar loops (`501.6 ms` `1D_i32`, `82.5 ms` `SDM16`, `224.2 ms` `HOP_EXP` vs `6.6 ms` `COLD-H` LRU-32 / `16.6 ms` no-cache). `HOLO` writes were **`44×–62×` faster** (`51–72 us` vs `3,185 us` + `5,553 us` reopen) with zero disk I/O.
+8. **Scope:** Single-machine synthetic random `1024`-bit GF(2) pairs, `N <= 1,024`; `ai_only_self_audit` (`proposed` / `HOLD`).

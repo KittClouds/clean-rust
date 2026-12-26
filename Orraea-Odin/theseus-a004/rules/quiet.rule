@@ -1,0 +1,33 @@
+# The quiet cancer. It looks for neighbours that are not yet like itself and writes its rule over each, as many as it has hands.
+# The values of its victims it leaves alone, so that nothing about them looks wrong but the rule.
+i = r2
+k = r3
+who = r4
+x = r5
+mine = r6
+t = r7
+j = r8
+wrap = r13
+asks = r14
+dice = r15
+zero = r0
+        get mine zero zero
+        set wrap 31
+        set asks 192
+        set i 32
+look:   inc i -1
+        add k i dice
+        and k k wrap
+        byte who k asks
+        get x zero who
+        xor t x mine
+        jnz t found
+        jnz i look
+        rest
+found:  set j 36
+spread: inc j -1
+        get x j zero
+        put x j who
+        jnz j spread
+        jnz i look
+        rest

@@ -1,0 +1,5 @@
+# CYTOCAP-A001 · Negative Results & Honest Boundaries
+
+1. **Static `ON_TOP` 2-CAP Was More Communication-Heavy Than 15-Wire `OUROBOROS_Y` (`3,333` vs `1,920` ops/ep):** Honest billing confirmed Green One's critique — unbilled dorsal logical reads/writes made `C09` look sparse in explicit wires (`128`), while actual total communication was `1.74×` higher than `OUROBOROS_Y`.
+2. **Competing (`M5`) and Mitotic (`M6`) CAPs Did Not Beat Single Adaptive CAP (`M4`) on Overall Accuracy (`88.09% / 88.08%` vs `88.22%`):** While `M5` (`div = 4.82/7`) and `M6` (`mitosis = 62.2%`, `div = 3.52/7`) cleanly demonstrated autonomous community partitioning and division, splitting the 7-organ ensemble into two smaller constituencies did not yet outperform a single dynamically pruned constituency `M4` on this 7-organ task.
+3. **1.46 pp Residual Gap to 15-Wire `OUROBOROS_Y`:** `M4_ADAPTIVE_CT_1CAP` beat `OUROBOROS_Y` on total communication (`1,803` vs `1,920`) and `H6` (`91.2%` vs `90.8%`), while still trailing overall (`88.22%` vs `89.68%`) and on Theseus replacement (`90.53%` vs `93.04%`).

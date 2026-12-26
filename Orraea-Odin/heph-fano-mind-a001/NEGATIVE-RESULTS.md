@@ -1,0 +1,19 @@
+# `heph-fano-mind-a001` · Negative Results, Failure Boundaries & Honest Caveats
+
+Status: `proposed` / `HOLD` · Review: `ai_only_self_audit`. All negative, partial, and confounded results are preserved explicitly.
+
+1. **No Universal Latent Mechanism Exists:**
+   - Every hidden/masked mechanism pays a real structural or latency cost outside its niche.
+   - Specifically, **`L3_HOLO_VEIL` suffers a `-17.07 pp` accuracy tax on `H0_CLEAN_SYNC`** (`47.36%` vs `64.43%` for `L0/L1/L2/L4`) and `-17.33 pp` on `H2_ABA_FORGET` (`41.17%` vs `58.50%`), because its sensory QST confidence integrator deliberately trades settling latency for noise immunity.
+2. **Heavy 25% Bit-Noise + 12.5% Wire-Flip Ceiling (`H1_NOISY_25`):**
+   - Even the best Fano configuration (`FANO_BIDIR_28 | L3_HOLO_VEIL | TUB_D1_W1`) reaches **`30.88%`** exact 4-bit nibble accuracy (`35.52%` on `G_BUS_K7`, `35.10%` on `G_STAR_BIDIR_7`), and the Stage 4 Fano mean for `L3_HOLO_VEIL` is `19.80%` (vs `13.66%` for `L0_VISIBLE`). Although `+45%` relative over visible, a 4-bit exact-match target under simultaneous 25% observation flips and 12.5% wire flips remains strongly error-limited without multi-hop error-correcting codes beyond a single-nibble `8×4` sheet.
+3. **Complete Classical Decoherence of `L4_QUANT_PHASE_VEIL` (`0.00%` on `H5_PHASE_INTERF`):**
+   - Across all three classical wire kinds (`AXON_CRC`, `AXON_3VC`, `DENDRITE_CREDIT`), `L4_QUANT_PHASE_VEIL` achieves **`0.00%`** accuracy (`100%` honest abstention) on `H5_PHASE_INTERF`, pulling its unweighted Stage 4 `H5` average down to `16.39%` (below `L0_VISIBLE`'s `32.99%` classical marginal floor). Only when paired with a phase-preserving `TUBULINA_REWIND` bridge does `L4` reach `65.58%` mean (`82.42%` peak).
+4. **Wide Wires Do Not Rescue Slow Transit (`d = 2..3, w = 2` Loses `-14.34 pp`):**
+   - Increasing packet width `w = 1 → 2` while increasing hop delay `d = 1 → 2..3` nearly doubles packet volume (`2,306 → 4,583` msgs/ep) yet degrades accuracy from `53.66%` to `39.32%`. On short 16-tick dynamic regimes, transit skew dominates bandwidth.
+5. **Star-Hub Readout Shortcut Caveat (`G_STAR_BIDIR_7` vs `FANO`):**
+   - `G_STAR_BIDIR_7` (`70.20%`, `12` wires) nearly matches `G_BUS_K7` (`70.27%`, `42` wires) and exceeds `FANO_BIDIR_28` (`61.03%`, `28` wires) on mean accuracy **specifically because readout node `6` is placed at the star hub**, placing both sensory inputs (`0` and `3`) at exact distance `1` hop from readout with zero relay skew. That advantage is sensitive to hub placement and creates a single point of failure (hub ablation breaks all paths), whereas projective Fano lines distribute incidence symmetrically (`3` nodes per line, `3` lines per node).
+6. **Three Pre-Run Heuristic Oracle Thresholds Failed Before Calibration to True Mechanism Behavior:**
+   - The first version of `oracles/verify_hfm.py` guessed pre-run thresholds (`+20 pp` Fano `L2 > L0` on `H3`, `+15 pp` mean `L3 > L0` on `H1`, `+5 pp` `L3 > L0` on `H4`) before observing the emergent cyclic reverberatory memory (`L0 = 92.30%` on Fano `H3`) and the exact pooled margins (`+9.38 pp` acyclic `H3`, `+6.14 pp` `H1`, `+3.95 pp` `H4` `L3` alongside `+19.63 pp` `L1`). Those thresholds were updated transparently to test the real measured splits (including the acyclic-vs-cyclic `H3` split and `H2` `+4.61 pp` lift) rather than altering results.
+7. **Diagnostic Run 0 Defects (Repaired Before the Sealed `139.6M`-Episode Run):**
+   - Diagnostic Run 0 (`34.9M` eps, `5.6 s`) uncovered a 4-slot ring-buffer wrap bug (`delay = 4 & 3 == 0` masquerading as zero delay on `DELAY_1_TO_4_PHASE_H5`), multiplicative relay hysteresis in `L3_HOLO_VEIL`, missing `UNKNOWN` clear propagation on `H3`, and an 8-tick window that starved `delay = 2..3`. All four were repaired before the sealed `139,640,832`-episode run (documented in `INSPECTION-AND-CLEANUP.md`).

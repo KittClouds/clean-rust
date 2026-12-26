@@ -1,0 +1,15 @@
+# SPECTRE · `spectre-a001` & `Spectre-Ω v2` Discovery Ledger
+
+Authority: `proposed` · Qualification: `HOLD` · Review: `ai_only`.
+
+| ID | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| `SP-D01` | Exact zero-float `Z[1/sqrt(2)]` dyadic state fits in a zero-padding `64 B` cache-line struct (`Spectre_State_64`, `core = 11,584 B`) and conserves `sum(amp^2) == 2^p2_norm` exactly over `1,000` random `n=4` Real-Clifford gates in `i8` (`max_p2 = 4`, `max_abs_amp = 1`, `0` violations). | `GATE-RECEIPT.json`, `sp_test.odin` | Verified (`ai_only`) |
+| `SP-D02` | True exact `n=4` Grover `it4` probability is `609,961 / 1,048,576` (`58.1704%`), correcting the draft charter's `?` value `61009/1048576`. | `SP-A001-BASELINES.csv`, `SP-A001-ORACLE-VERIFY.json` | Verified (`ai_only`) |
+| `SP-D03` | Dual `\|0>` + All-Pairs reporting catches worst-case diameter asymmetry on `M_2` (`src0_max_d: 5 -> 3` while `all_max_d: 5 -> 4`), preventing misleading source-only compression claims. | `SP-A001-FORGE.csv`, `sp_test.odin` | Verified (`ai_only`) |
+| `SP-D04` | Exact integer carry-rent `c_gate = 1/20` (`delta_all * 20 > gate_len * \|M\|^2`) induces clean self-saturation on `M_3` (`240` states): R1 ADMIT (`roi_q12=488`), R2 ADMIT (`roi_q12=272`), R3 HALT (`roi_q12=171`). | `SP-A001-FORGE.csv`, `SP-A001-ORACLE-VERIFY.json` | Verified (`ai_only`) |
+| `SP-D05` | Prime-stride (`37, 73, 19, 101`) `Z`-dephasing achieves strict monotonic decoherence at `it3` (`96.1319% -> 30.3186%`) with `0` RNG and `0` norm violations, avoiding the `+28.46 pp` aliasing plateau seen with power-of-2 strides (`64, 128`) at `gamma_q8 = 64`. | `SP-A001-DEPHASE.csv` | Verified (`ai_only`) |
+| `SP-D06` | `Cold-H` (`0x00020500`) seals and verifies `H0`/`H1`/`H32` across child processes (`reopen_bytes=0`, `reopen_sha=0`, `live_h=0`), refuses mother tampering (`mother_ok=false`), and refuses single-byte corruption (`exit=4`). | `SP-A001-COLD-H.json` | Verified (`ai_only`) |
+| `SP-D07` | (`Spectre-Ω v2`) Minimax active basis selection over `{Z, H0, H1, H0oH1, V_Bell^dag}` dominates `Z_only` (`0/512`, `6.87` surv) and `random_basis` (`9/512`, `4.38` surv), reaching `29/512` (`3.12` surv) on `16` `n=2` Real-Clifford states. | `SP-V2-RECEIPT.json`, `SP-V2-ORACLE-VERIFY.json` | Verified (`ai_only`) |
+| `SP-D08` | (`Spectre-Ω v2`) Copy-probe `V_Bell^dag` readout over `1,024`-tick recurrent parity memory recovers `1,024/1,024` (`100%`) joint `(bit, phase)` at `gamma_q8=0` vs `501/1,024` (`48.93%`) for phase-blind `Z`-only readout; uncompensated `carry[0]` flips at `gamma_q8 ∈ {32,128}` reduce phase accuracy to `512/1,024` (`50.00%`) with `0` norm violations. | `SP-V2-RECEIPT.json` | Verified (`ai_only`) |
+| `SP-D09` | (`Spectre-Ω v2`) Exact `[]i32` integer butterfly exposes exponential `O(2^n)` CPU cost (`n=2`: `15/16 ns/H` → `n=16`: `32,870/53,416 ns/H`), reinforcing why classical `SPECTRE` belongs strictly on compact `n <= 4` exact coherent registers (`core = 11,584 B`). | `SP-V2-SCALING-SIDECAR.json` | Verified (`ai_only`) |

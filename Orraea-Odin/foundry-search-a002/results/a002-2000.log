@@ -1,0 +1,11 @@
+2000 files, 28.8 MB in C:\foundry-target\bench\tree
+== a002, 2000 files, tree C:\foundry-target\bench\tree, private memory at start 9 MB
+first scan                12819.7 ms  peak      22 MB  after      17 MB  other cpu  33%  2000 files, vault 22 MB
+first index                1613.1 ms  peak     288 MB  after     131 MB  other cpu  28%  27146 symbols, 42227 links
+no change                    24.2 ms  peak     132 MB  after     131 MB  other cpu  25%  each 7.5 ms
+one-file edit                84.7 ms  peak     133 MB  after     132 MB  other cpu  29%  each 17.0 ms = scan 13.7 + apply 3.3, 5 changed
+comment-only edit            95.2 ms  peak     134 MB  after     132 MB  other cpu  26%  each 17.9 ms = scan 12.9 + apply 5.0, 5 changed
+new procedure                96.8 ms  peak     138 MB  after     136 MB  other cpu  26%  each 18.6 ms = scan 11.8 + apply 6.8, 5 changed
+queries                      45.4 ms  peak     136 MB  after     136 MB  other cpu  14%  median 1.01 ms, slowest 2.03 ms, name found 37 of 37
+delete a file                79.0 ms  peak     145 MB  after     135 MB  other cpu  22%  each 79.0 ms = scan 8.1 + apply 70.9, still searchable: false
+repeated edits             5452.3 ms  peak     144 MB  after     141 MB  other cpu  28%  200 edits, +0.03 MB each, vault 25.2 MB

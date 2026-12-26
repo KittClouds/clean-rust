@@ -1,0 +1,59 @@
+{
+ "format": "Mnemosyne A007 paged cold format (read-only dependency mnemosyne-bc01/src)",
+ "state_bytes": 37320,
+ "header_bytes": 40,
+ "header": "magic, version, size, settings digest, body hash, header hash; 64-bit integers, no secrecy or authenticity claim",
+ "files": {},
+ "continuation": {
+  "name": "Deterministic restart and Cold-H",
+  "verdict": "PASS",
+  "notes": [],
+  "measured": {
+   "state_padding_bytes": 0,
+   "of_6_cold_h_files_reopened__H0__H1__H32__H4096__full_replay": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  }
+ },
+ "rejection": {
+  "name": "Corrupt-state rejection",
+  "verdict": "PASS",
+  "notes": [],
+  "measured": {
+   "truncated_body": "LENGTH",
+   "truncated_header": "LENGTH",
+   "empty": "LENGTH",
+   "other_version": "VERSION",
+   "other_capacity": "CAPACITY",
+   "other_settings": "CONFIG",
+   "other_magic": "MAGIC",
+   "sealed_nonsense": "MEANING",
+   "single_bit_flips_tried__accepted": [
+    37360,
+    0
+   ],
+   "refusals_that_changed_the_live_state": 0,
+   "cold_h_file_damage_tried__accepted": [
+    903,
+    0
+   ],
+   "undamaged_file_still_opens": true
+  }
+ },
+ "write_order": "both files are written under temporary names, then renamed; the manifest last",
+ "timing_picoseconds": {
+  "state_encode": [
+   44905000,
+   45715000
+  ],
+  "state_decode_checked": [
+   45855000,
+   48995000
+  ]
+ }
+}

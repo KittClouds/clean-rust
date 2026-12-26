@@ -1,0 +1,24 @@
+﻿=== AEON-FORGE-a002 Build, Test & Process-Severance Log ===
+odin version dev-2026-12-nightly:709b1cf
+
+=== 1. odin test src ===
+[INFO ] --- [2026-12-20 22:31:38] Starting test runner with 5 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-20 22:31:38] The random seed sent to every test is: 134460133396384. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-20 22:31:38] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-20 22:31:38] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 5 tests in 2.8848345s. All tests were successful.
+
+
+=== 2. odin build cli_a002 ===
+
+=== 3. Two-Pass Deterministic CLI Runs ===
+AEON-FORGE-A002 OK total_us=4443891 warm_allocs=0
+AEON-FORGE-A002 OK total_us=5028096 warm_allocs=0
+
+=== 4. Separate Child-Process Cold-H Write/Verify/Corrupt/Stale/Partial ===
+CHILD_WRITE (exit=0): OK abi=0x00020500 records=7 inc=1 digest=12a2be2cdd7ca7366751d18489d822cbd753515c59c6cf63768cee25c062392d
+CHILD_VERIFY (exit=0): OK inc=1->2 val_traces=4096 val_errs=0 unseen_ok=true unseen_errs=0 reopen_bytes=0 max_handles=0 digest=12a2be2cdd7ca7366751d18489d822cbd753515c59c6cf63768cee25c062392d
+CHILD_CORRUPT (exit=0): OK corrupt_rejected=true
+CHILD_STALE (exit=0): OK stale_rejected=true
+CHILD_PARTIAL (exit=0): OK partial_rejected=true

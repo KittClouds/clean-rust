@@ -1,0 +1,273 @@
+[
+ {
+  "id": "M0_unmodified_control",
+  "file": "a3_test.odin",
+  "description": "no-op patch: the harness itself must not flag anything",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 0,
+  "oracle_failed_checks": [],
+  "caught_by_oracle": false
+ },
+ {
+  "id": "P1_bm_sign_flip",
+  "file": "a3_p_polyphase.odin",
+  "description": "Berlekamp-Massey discrepancy sign flipped",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "P all 32,256 records recomputed independently (status, verdict, correct, M, sumL, D, steps",
+   "P witness ledger (input/output/intermediate digest, BM/LCM/check counters, executed flag) ",
+   "D2 inference records (one per historical seed, 19072) equal the independent minimal-facult",
+   "D all 14336 dependency episodes (selection, reopening, attempts, verification, incorrect a"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "P2_lcm_last_fiber_only",
+  "file": "a3_p_polyphase.odin",
+  "description": "polynomial LCM replaced by the last fiber's polynomial",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "P all 32,256 records recomputed independently (status, verdict, correct, M, sumL, D, steps",
+   "P witness ledger (input/output/intermediate digest, BM/LCM/check counters, executed flag) "
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "P3_lcm_product_not_lcm",
+  "file": "a3_p_polyphase.odin",
+  "description": "polynomial LCM replaced by the plain product (degree inflation when fibers share factors)",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "P all 32,256 records recomputed independently (status, verdict, correct, M, sumL, D, steps",
+   "P witness ledger (input/output/intermediate digest, BM/LCM/check counters, executed flag) "
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "P4_no_training_check_refusal",
+  "file": "a3_p_polyphase.odin",
+  "description": "annihilator training check no longer refuses (claims a failed annihilator)",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "P all 32,256 records recomputed independently (status, verdict, correct, M, sumL, D, steps",
+   "P witness ledger (input/output/intermediate digest, BM/LCM/check counters, executed flag) "
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "P5_wrong_partition",
+  "file": "a3_p_polyphase.odin",
+  "description": "fibers built from pairs of positions instead of residues mod m",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "P all 32,256 records recomputed independently (status, verdict, correct, M, sumL, D, steps",
+   "P witness ledger (input/output/intermediate digest, BM/LCM/check counters, executed flag) "
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "S1_sampler_never_base_1",
+  "file": "a3_s_sampling.odin",
+  "description": "uniform contract silently excludes base 1 (the a002 defect, reintroduced)",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "S all 134144 sampled base lists regenerated bit-exactly from the RNG and the contracts",
+   "S all 134144 records (LCM, MAX sham, orders, distinct failing bases, coverage, outcome cla"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "S2_lcm_replaced_by_max",
+  "file": "a3_s_sampling.odin",
+  "description": "order LCM replaced by running maximum",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "S_LCM": 2,
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "S all 134144 records (LCM, MAX sham, orders, distinct failing bases, coverage, outcome cla"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "S3_failing_rule_wrong",
+  "file": "a3_s_sampling.odin",
+  "description": "failing-base test replaced by a^(r/2) != 1",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 3221225612,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "oracle_rc": 1,
+  "caught_by_oracle": true,
+  "oracle_crash": "thmetica-a003\\py_oracle\\verify_ar3.py\", line 34, in load_recs\n    d = open(os.path.join(RUN, fn), \"rb\").read()\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\orraea-odin-target\\\\arithmetica-a003\\\\mutants\\\\S3_failing_rule_wrong\\\\run1\\\\a3_p.bin'\n"
+ },
+ {
+  "id": "S4_authorize_on_stable_lcm",
+  "file": "a3_s_sampling.odin",
+  "description": "saturation authorized because the finite-sample LCM stopped changing",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "S all 134144 records (LCM, MAX sham, orders, distinct failing bases, coverage, outcome cla"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "L1_gate_inequality_flipped",
+  "file": "a3_l_logospectra.odin",
+  "description": "one of the four unit-circle inequalities flipped",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": true,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "L all 16 fitted AR4/GEMINI coefficient sets equal exact-rational ridge solutions (Q24, tru",
+   "L all 15648 prediction records recomputed (pred, target, signed error, horizon) independen"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "L2_ar_coefficients_reversed",
+  "file": "a3_l_logospectra.odin",
+  "description": "AR4 coefficient order reversed",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "L_AR": 64,
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "L all 16 fitted AR4/GEMINI coefficient sets equal exact-rational ridge solutions (Q24, tru",
+   "L all 15648 prediction records recomputed (pred, target, signed error, horizon) independen"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "L3_denormalization_off_by_half",
+  "file": "a3_l_logospectra.odin",
+  "description": "rounding of the amplitude de-normalization removed",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "L all 15648 prediction records recomputed (pred, target, signed error, horizon) independen"
+  ],
+  "caught_by_oracle": true
+ },
+ {
+  "id": "D1_verification_is_authorization",
+  "file": "a3_d_dependency.odin",
+  "description": "verification replaced by the faculty's own authorization (no independent check)",
+  "patch_occurrences": 1,
+  "build_rc": 0,
+  "run_rc": 0,
+  "caught_by_hygiene": false,
+  "caught_by_unit_tests": false,
+  "martyria_real_mode_flags_by_family": {
+   "D_RESOLVE": 1
+  },
+  "caught_by_martyria_verifier": true,
+  "oracle_rc": 1,
+  "oracle_failed_checks": [
+   "D2 inference records (one per historical seed, 19072) equal the independent minimal-facult",
+   "D all 14336 dependency episodes (selection, reopening, attempts, verification, incorrect a"
+  ],
+  "caught_by_oracle": true
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "failed": "AK-G3: first pair at the smallest distance differs from the expected one at 2 and 4 steps",
+   "cause": "the expectation was wrong, not the library: many pairs share the minimum there, and it had been taken from a prototype that sorts pairs by the larger origin. The specification names pairs only for 8, 12 and 16 steps, and those matched",
+   "repair": "the program checks the specified pairs; the Python check compares which pair comes first for all five",
+   "evidence": "no file; gate output was 437 checks, 2 failed"
+  },
+  {
+   "attempt": 2,
+   "failed": "build stopped in the planted-fault step: the linker could not write the test program (Error 013) while Windows still held the previous one open",
+   "cause": "all planted faults of one worker used the same file name; all gates had passed before",
+   "repair": "each planted fault has its own file name",
+   "evidence": "no file; build log not kept"
+  }
+ ]
+}

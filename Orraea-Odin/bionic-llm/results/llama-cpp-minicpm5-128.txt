@@ -1,0 +1,34 @@
+0.00.161.010 I llama_completion: llama backend init
+0.00.161.020 I llama_completion: load the model and apply lora adapter, if any
+0.03.324.612 I cmn          init: llama threadpool init, n_threads = 8
+0.03.424.915 I 
+0.03.424.967 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CUDA : ARCHS = 500,610,700,750,800,860,890,900 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,q4_0-pq2_0m,pq2_0m-pq2_0m | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.03.424.968 I 
+0.03.425.132 I sampler seed: 4294967295
+0.03.425.154 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.03.425.166 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.03.425.167 I generate: n_ctx = 2048, n_batch = 2048, n_predict = 128, n_keep = 0
+0.03.425.168 I 
+The capital of France is Paris."
+print(check_python_version(3.8))  # Output: True
+print(check_python_version(3.9))  # Output: False
+print(check_python_version(3.10))  # Output: False
+print(check_python_version(3.11))  # Output: False
+print(check_python_version(3.12))  # Output: False
+print(check_python_version(3.13))  # Output: False
+print(check_python_version(3.14))  # Output: False
+print(check_python_version(
+
+0.04.195.711 I common_perf_print:    sampling time =      14.96 ms
+0.04.195.713 I common_perf_print:    samplers time =       0.65 ms /   133 tokens
+0.04.195.714 I common_perf_print:        load time =    2837.91 ms
+0.04.195.717 I common_perf_print: prompt eval time =      21.74 ms /     5 tokens (    4.35 ms per token,   229.95 tokens per second)
+0.04.195.719 I common_perf_print:        eval time =     729.46 ms /   127 runs   (    5.74 ms per token,   174.10 tokens per second)
+0.04.195.720 I common_perf_print:       total time =     770.81 ms /   132 tokens
+0.04.195.723 I common_perf_print: unaccounted time =       4.63 ms /   0.6 %      (total - sampling - prompt eval - eval) / (total)
+0.04.195.723 I common_perf_print:    graphs reused =        126
+0.04.195.725 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

@@ -1,0 +1,5 @@
+# STYX-ARCHIVIST-A001 · Negative Results & Scope Boundaries
+
+1. **Non-Admissible `AK` Words Trigger Empty-Fiber Refusal (`REFUSED_CORRUPTED`):** Passing an arbitrary 64-bit word (`0xA5A5_5A5A_1234_5678`) to `ak.op_fiber` does not open a fiber—it returns an empty-fiber refusal because the word is not in the image of the `0x0F0F` vault under `ak.lattice_forward`. Only genuine forward-evolved vault states produce `OK_UNIQUE_ORIGIN` / `REFUSED_FIBER_OPEN` (`erased=0x0303` still uniquely retrodicted; `erased=0x0F0F` opened the fiber with minimax depth `2`).
+2. **Transitive Collection Requirement for `HEPAR`:** Importing `../../hepar/src` transitively imports `cbwa-v2` and `kitsune-trace`, requiring `-collection:kitsune=".../kitsune-fst/src"` at compile time.
+3. **Structured Bench Scope:** `ENTROPIA` and `ANAMNESIS_KODI` operate on their native exact Octava ($\mathbb{Z}[\sqrt{2}]$) register trials coupled to `FERRYMAN`'s certified channels, rather than a full noisy multi-qubit physical simulator.

@@ -1,0 +1,24 @@
+CBWA v2 A007 build and execution log
+Compiler: C:\Tools\Odin\dev-2026-12\odin.exe
+Flags: -o:speed -microarch:native -vet -vet-packages:cbwa_v2
+Bounds checks: enabled (default; no disable flag)
+[INFO ] --- [2026-12-18 14:03:13] Starting test runner with 16 threads. Set with -define:ODIN_TEST_THREADS=n.
+T10_STATIONARY: Fixed=2000 Equal=780 AlwaysOn=-43012 RentGated=13548 (breakeven=63, evicted=40)
+[INFO ] --- [2026-12-18 14:03:13] The random seed sent to every test is: 20261218.
+[INFO ] --- [2026-12-18 14:03:13] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-18 14:03:13] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+T10_SHIFT_250:  Fixed=2000 Equal=780 AlwaysOn=-43012 RentGated=12884 (breakeven=63, evicted=44, readmitted=4, stale_active=0)
+
+Finished 33 tests in 99.0028ms. All tests were successful.
+
+=== stationary_repetitive ===
+  arm=Fixed_Core net=2000 ledger=0 breakeven=1 evicted=0 readmitted=0 stale_active=0 useful_active=0 truth_mismatches=0
+  arm=Equal_Budget_Local net=780 ledger=0 breakeven=111 evicted=0 readmitted=0 stale_active=0 useful_active=0 truth_mismatches=0
+  arm=Always_On_Learner net=-43012 ledger=0 breakeven=-1 evicted=0 readmitted=0 stale_active=0 useful_active=0 truth_mismatches=0
+  arm=Rent_Gated_CBWA net=13548 ledger=13548 breakeven=63 evicted=40 readmitted=0 stale_active=0 useful_active=4 truth_mismatches=0
+=== regime_shift_t250 ===
+  arm=Fixed_Core net=2000 ledger=0 breakeven=1 evicted=0 readmitted=0 stale_active=0 useful_active=0 truth_mismatches=0
+  arm=Equal_Budget_Local net=780 ledger=0 breakeven=111 evicted=0 readmitted=0 stale_active=0 useful_active=0 truth_mismatches=0
+  arm=Always_On_Learner net=-43012 ledger=0 breakeven=-1 evicted=0 readmitted=0 stale_active=0 useful_active=0 truth_mismatches=0
+  arm=Rent_Gated_CBWA net=12884 ledger=12884 breakeven=63 evicted=44 readmitted=4 stale_active=0 useful_active=4 truth_mismatches=0
+a007 seed=20261218 cases=256 base_pass=true base_cases=256 disclosure_chains=256 xor_secret=256 sandbox_escapes=256 envelope_tamper=256 downgrades=256 entropy_underestimates=0 secret_leaks=0 accepted_sandbox_escapes=0 accepted_tampers=0 accepted_downgrades=0

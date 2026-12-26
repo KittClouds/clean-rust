@@ -1,0 +1,68 @@
+#version 460
+layout(local_size_x = 256) in;
+
+struct LegionInst {
+    uint bel;
+    uint truth;
+    uint seed;
+    uint streak_lo;
+    uint visc_phase;
+    uint err_cnt;
+    uint fa_cnt;
+    uint tick;
+};
+layout(std430, binding = 0) buffer POP { LegionInst pop_buf[]; };
+layout(std430, binding = 1) readonly buffer UNUSED1 { uint u1[]; };
+layout(std430, binding = 2) writeonly buffer UNUSED2 { uint u2[]; };
+layout(push_constant) uniform PC { uint n, p0, p1, p2, p3, p4, p5, p6; } pc;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.n) return;
+    LegionInst inst = pop_buf[i];
+    uint bel = inst.bel, truth = inst.truth, r = inst.seed, stk = inst.streak_lo;
+    uint visc = inst.visc_phase & 0xFFu;
+    uint phase = (inst.visc_phase >> 8) & 0xFFu;
+    uint next_sh = inst.visc_phase >> 16;
+    uint err_c = inst.err_cnt, fa_c = inst.fa_cnt, t = inst.tick;
+    uint ticks = pc.p0, melt_th = pc.p1, noise_m = pc.p2;
+    for (uint k = 0u; k < ticks; k++) {
+        if (t >= next_sh) { next_sh += 64u; truth ^= (0xFFu << ((t >> 3) & 24u)); }
+        r = r * 1664525u + 1013904223u;
+        uint a = (r >> 27) & 31u;
+        uint tb = (truth >> a) & 1u;
+        uint ob = tb;
+        if (noise_m > 0u && ((r >> 16) & 63u) < noise_m) ob ^= 1u;
+        uint pb = (bel >> a) & 1u;
+        if (pb != tb) err_c += 1u;
+        if (pb != ob) {
+            if (a < 8u) {
+                uint sh = a * 4u;
+                uint sv = (stk >> sh) & 0xFu;
+                if (sv < 15u) sv += 1u;
+                if (sv >= melt_th) {
+                    bel ^= (1u << a);
+                    if (ob != tb) fa_c += 1u;
+                    sv = 0u; phase = 0u;
+                }
+                stk = (stk & ~(0xFu << sh)) | (sv << sh);
+            } else {
+                bel ^= (1u << a);
+                if (ob != tb) fa_c += 1u;
+                phase = 0u;
+            }
+            visc = (visc >= 16u) ? (visc - 16u) : 0u;
+        } else {
+            if (a < 8u) {
+                uint sh = a * 4u;
+                uint sv = (stk >> sh) & 0xFu;
+                if (sv > 0u) { sv -= 1u; stk = (stk & ~(0xFu << sh)) | (sv << sh); }
+            }
+            visc = min(visc + 4u, 255u);
+            if (visc >= 200u) phase = 2u;
+        }
+        t += 1u;
+    }
+    uint vp = (visc & 0xFFu) | ((phase & 0xFFu) << 8) | (next_sh << 16);
+    pop_buf[i] = LegionInst(bel, truth, r, stk, vp, err_c, fa_c, t);
+}

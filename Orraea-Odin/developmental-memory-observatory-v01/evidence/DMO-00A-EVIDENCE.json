@@ -1,0 +1,486 @@
+{
+  "campaign": "developmental-memory-observatory-v01",
+  "instrument": "DMO-00A",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "final_chain_root": "996fa0c19210ea70",
+  "det_exact_match": true,
+  "all_oracle_checks_pass": true,
+  "gates": {
+    "M0_census_neg_ctrl": true,
+    "M1_quotients_mono": true,
+    "M2_dev_spectra": true,
+    "M3_info_accounting": true,
+    "M4_topology": true,
+    "M5_transplant": true,
+    "M6_alignment": true,
+    "M7_amputation_scaling": true,
+    "M8_recovery_reach": true,
+    "M9_beneficial_forgetting": true
+  },
+  "m1_quotients": {
+    "phys": 65536,
+    "agg": 17,
+    "coord": 16,
+    "rel": 2,
+    "agg_coord": 208,
+    "full": 65536,
+    "refine_mono": true
+  },
+  "m1_bits_reported": {
+    "full": 16.0,
+    "agg": 4.0875,
+    "coord": 4.0,
+    "agg_coord": 7.7004
+  },
+  "m3_exact_accounting": {
+    "COPY_A": {
+      "H_X": 2.0,
+      "I_XY": 1.0,
+      "I_XMP_given_Y": 1.0,
+      "L_loss": 0.0,
+      "identity_err": 0.0,
+      "m_changed": 0
+    },
+    "MOVE_A": {
+      "H_X": 2.0,
+      "I_XY": 1.0,
+      "I_XMP_given_Y": 1.0,
+      "L_loss": 0.0,
+      "identity_err": 0.0,
+      "m_changed": 4
+    },
+    "READ_A_ERASE_B": {
+      "H_X": 2.0,
+      "I_XY": 1.0,
+      "I_XMP_given_Y": 0.0,
+      "L_loss": 1.0,
+      "identity_err": 0.0,
+      "m_changed": 4
+    },
+    "ERASE_BOTH": {
+      "H_X": 2.0,
+      "I_XY": 0.0,
+      "I_XMP_given_Y": 0.0,
+      "L_loss": 2.0,
+      "identity_err": 0.0,
+      "m_changed": 6
+    },
+    "SCRAMBLE_B_NOKEY": {
+      "H_X": 2.0,
+      "I_XY": 1.0,
+      "I_XMP_given_Y": 0.0,
+      "L_loss": 1.0,
+      "identity_err": 0.0,
+      "m_changed": 4
+    },
+    "SCRAMBLE_B_KEY": {
+      "H_X": 2.0,
+      "I_XY": 1.0,
+      "I_XMP_given_Y": 1.0,
+      "L_loss": 0.0,
+      "identity_err": 0.0,
+      "m_changed": 4
+    }
+  },
+  "m4_topology": [
+    {
+      "name": "W0_INDEPENDENT",
+      "max_cls": 4,
+      "min_probes": 2,
+      "pair_all_ok": true,
+      "triple_ok": false,
+      "ab_ok": true,
+      "ba_ok": true,
+      "sub_mask": 14,
+      "policies": 6
+    },
+    {
+      "name": "W1_DESTRUCTIVE",
+      "max_cls": 2,
+      "min_probes": 1,
+      "pair_all_ok": false,
+      "triple_ok": false,
+      "ab_ok": false,
+      "ba_ok": false,
+      "sub_mask": 6,
+      "policies": 6
+    },
+    {
+      "name": "W2_ORDERED",
+      "max_cls": 4,
+      "min_probes": 2,
+      "pair_all_ok": true,
+      "triple_ok": false,
+      "ab_ok": true,
+      "ba_ok": false,
+      "sub_mask": 14,
+      "policies": 6
+    },
+    {
+      "name": "W3_HOLLOW_TRI",
+      "max_cls": 4,
+      "min_probes": 2,
+      "pair_all_ok": true,
+      "triple_ok": false,
+      "ab_ok": true,
+      "ba_ok": true,
+      "sub_mask": 126,
+      "policies": 12
+    }
+  ],
+  "m5_transplant": [
+    {
+      "name": "P0_ORIG_EXP",
+      "correct": 64,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 8
+    },
+    {
+      "name": "P1_VIRG_VIRG",
+      "correct": 8,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 0
+    },
+    {
+      "name": "P2_VIRG_EXP",
+      "correct": 64,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 0
+    },
+    {
+      "name": "P3_ALT_EXP",
+      "correct": 64,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 0
+    },
+    {
+      "name": "P4_ALT_SCRAM",
+      "correct": 8,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 0
+    },
+    {
+      "name": "P5_ALT_UNREL",
+      "correct": 0,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 0
+    },
+    {
+      "name": "P6_ALT_ALIGN",
+      "correct": 64,
+      "total": 64,
+      "calls": 64,
+      "recon_len": 0,
+      "proc_bytes": 0
+    }
+  ],
+  "m6_alignment": {
+    "gl3": 168,
+    "gl4": 20160,
+    "n3_dir": 2,
+    "n3_known": 8,
+    "n3_blind": 8,
+    "n3_mismatch": 2,
+    "equiv_sz": 4,
+    "exact_g": false,
+    "evals": 168,
+    "n4_dir": 4,
+    "n4_align": 16
+  },
+  "m7_analytic_compare": [
+    {
+      "a": 2,
+      "b": 2,
+      "ratio": 1,
+      "t_obs": 0,
+      "t_an": 2.0,
+      "d_obs": 0.0,
+      "d_an": 0.0,
+      "d_err": 0.0
+    },
+    {
+      "a": 2,
+      "b": 8,
+      "ratio": 4,
+      "t_obs": 4,
+      "t_an": 4.0,
+      "d_obs": 0.166666,
+      "d_an": 0.166667,
+      "d_err": 1e-06
+    },
+    {
+      "a": 2,
+      "b": 32,
+      "ratio": 16,
+      "t_obs": 8,
+      "t_an": 8.0,
+      "d_obs": 0.3,
+      "d_an": 0.3,
+      "d_err": 0.0
+    },
+    {
+      "a": 2,
+      "b": 200,
+      "ratio": 100,
+      "t_obs": 20,
+      "t_an": 20.0,
+      "d_obs": 0.40909,
+      "d_an": 0.409091,
+      "d_err": 1e-06
+    },
+    {
+      "a": 2,
+      "b": 512,
+      "ratio": 256,
+      "t_obs": 32,
+      "t_an": 32.0,
+      "d_obs": 0.441176,
+      "d_an": 0.441176,
+      "d_err": 0.0
+    },
+    {
+      "a": 8,
+      "b": 8,
+      "ratio": 1,
+      "t_obs": 0,
+      "t_an": 8.0,
+      "d_obs": 0.0,
+      "d_an": 0.0,
+      "d_err": 0.0
+    },
+    {
+      "a": 8,
+      "b": 32,
+      "ratio": 4,
+      "t_obs": 16,
+      "t_an": 16.0,
+      "d_obs": 0.166666,
+      "d_an": 0.166667,
+      "d_err": 1e-06
+    },
+    {
+      "a": 8,
+      "b": 128,
+      "ratio": 16,
+      "t_obs": 32,
+      "t_an": 32.0,
+      "d_obs": 0.3,
+      "d_an": 0.3,
+      "d_err": 0.0
+    },
+    {
+      "a": 8,
+      "b": 800,
+      "ratio": 100,
+      "t_obs": 80,
+      "t_an": 80.0,
+      "d_obs": 0.40909,
+      "d_an": 0.409091,
+      "d_err": 1e-06
+    },
+    {
+      "a": 8,
+      "b": 2048,
+      "ratio": 256,
+      "t_obs": 128,
+      "t_an": 128.0,
+      "d_obs": 0.441176,
+      "d_an": 0.441176,
+      "d_err": 0.0
+    }
+  ],
+  "m7_subset": {
+    "none_u": 498049,
+    "r1_0": 0,
+    "r1_u": 0,
+    "r2_0": 0,
+    "r2_u": 0,
+    "both_0": 0,
+    "both_u": 3501951
+  },
+  "m8_recovery": [
+    {
+      "name": "SELF_HEALING",
+      "r_state": true,
+      "d_state": 1,
+      "r_func": true,
+      "d_func": 1,
+      "r_dev": true,
+      "d_dev": 1,
+      "ord_only": true
+    },
+    {
+      "name": "SHOCK_UNLOCK",
+      "r_state": true,
+      "d_state": 1,
+      "r_func": true,
+      "d_func": 1,
+      "r_dev": true,
+      "d_dev": 1,
+      "ord_only": false
+    },
+    {
+      "name": "ALT_COMPENSATED",
+      "r_state": false,
+      "d_state": -1,
+      "r_func": true,
+      "d_func": 1,
+      "r_dev": true,
+      "d_dev": 2,
+      "ord_only": true
+    },
+    {
+      "name": "ABSORBING_LOSS",
+      "r_state": false,
+      "d_state": -1,
+      "r_func": false,
+      "d_func": -1,
+      "r_dev": false,
+      "d_dev": -1,
+      "ord_only": false
+    }
+  ],
+  "m9_forgetting": [
+    {
+      "name": "D0_ORIG_200",
+      "init_p": 500000,
+      "stat": 3083,
+      "abr": 57929,
+      "grad": 32493,
+      "rec": 101441,
+      "held": 79444,
+      "fid_dev": 0
+    },
+    {
+      "name": "D1_REDUCED_8",
+      "init_p": 500000,
+      "stat": 9212,
+      "abr": 40471,
+      "grad": 34913,
+      "rec": 92020,
+      "held": 71029,
+      "fid_dev": 18732
+    },
+    {
+      "name": "D2_INCREASED_800",
+      "init_p": 500000,
+      "stat": 1100,
+      "abr": 69201,
+      "grad": 32143,
+      "rec": 101980,
+      "held": 81084,
+      "fid_dev": 6517
+    },
+    {
+      "name": "D3_FIXED_ALPHA",
+      "init_p": 500000,
+      "stat": 25697,
+      "abr": 20183,
+      "grad": 26187,
+      "rec": 31913,
+      "held": 27469,
+      "fid_dev": 55797
+    },
+    {
+      "name": "D4_FORGET_DECAY",
+      "init_p": 500000,
+      "stat": 14461,
+      "abr": 14597,
+      "grad": 21869,
+      "rec": 55514,
+      "held": 35669,
+      "fid_dev": 38090
+    },
+    {
+      "name": "D5_CONTRA_SENS",
+      "init_p": 500000,
+      "stat": 3083,
+      "abr": 57929,
+      "grad": 32493,
+      "rec": 101351,
+      "held": 79443,
+      "fid_dev": 74
+    },
+    {
+      "name": "D6_RAND_PERT",
+      "init_p": 500000,
+      "stat": 4469,
+      "abr": 53303,
+      "grad": 32735,
+      "rec": 100193,
+      "held": 77739,
+      "fid_dev": 4486
+    }
+  ],
+  "m9_arms_beating_d0_heldout": [
+    "D1_REDUCED_8",
+    "D3_FIXED_ALPHA",
+    "D4_FORGET_DECAY",
+    "D5_CONTRA_SENS",
+    "D6_RAND_PERT"
+  ],
+  "discovery": [
+    {
+      "target": "hidden_development",
+      "found": true,
+      "tested": 512,
+      "wit_k": 1,
+      "dyn": 4,
+      "seed": "9e3779ba50a67c16"
+    },
+    {
+      "target": "delayed_divergence",
+      "found": true,
+      "tested": 512,
+      "wit_k": 4,
+      "dyn": 6,
+      "seed": "850d3ff52d32b830"
+    },
+    {
+      "target": "incompatible_acq",
+      "found": true,
+      "tested": 10,
+      "wit_k": 2,
+      "dyn": 4,
+      "seed": "8ff34786256b6cbe"
+    },
+    {
+      "target": "redundant_plasticity",
+      "found": true,
+      "tested": 4,
+      "wit_k": 1,
+      "dyn": 2,
+      "seed": "0000000000007777"
+    },
+    {
+      "target": "dev_compensation",
+      "found": true,
+      "tested": 512,
+      "wit_k": 1,
+      "dyn": 6,
+      "seed": "e6d5c63bade83c1b"
+    },
+    {
+      "target": "beneficial_forgetting",
+      "found": true,
+      "tested": 7,
+      "wit_k": 1,
+      "dyn": 7,
+      "seed": "0000000000009900"
+    }
+  ]
+}

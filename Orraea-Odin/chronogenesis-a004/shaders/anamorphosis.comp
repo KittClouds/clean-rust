@@ -1,0 +1,721 @@
+#version 460
+// ============================================================================
+// CHRONOGENESIS-A004 · ANAMORPHOSIS: Pure Integer Vulkan 1.3 Compute Shader
+//
+// ZERO floats, ZERO `/` or `%` anywhere in this file!
+// ZERO habitat ID, object class label, or remaining lifetime (`ticks`) read by
+// any admissible architecture (A0..A14)! (A15_HINDSIGHT_ORACLE is diagnostic only.)
+// Strict conserved memory subledger: E_{t+1} = E_t + I_t - (C_S+C_R+C_V+C_H+C_Q+C_A+C_X+C_W)
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint graph_idx;
+    uint arch_kind;
+    uint res_regime;
+    uint habitat;
+    uint seed_env;
+    uint seed_lrn;
+    uint ticks;
+    uint sub_mode;
+    uint tx_theta;
+    uint tx_q_val;
+    uint tx_recon;
+    uint tx_policy;
+    uint tx_meta;
+    uint tx_prog;
+    uint rsv0;
+    uint rsv1;
+};
+
+struct WireGraph {
+    uint n_wires;
+    uint n_nodes;
+    uint geom_kind;
+    uint conn_kind;
+    uint wires[48];
+};
+
+struct AnaResult {
+    uint correct_q;
+    uint total_q;
+    uint absence_loss;
+    uint regret_sum;
+    uint sub_sr;
+    uint sub_vh;
+    uint sub_q_ax;
+    uint work_ops;
+    uint byte_ret_pk;
+    uint obj_prot_pk;
+    uint legit_false_pk;
+    uint rare_obj2_pk;
+    uint out_recon_pk;
+    uint out_policy_pk;
+    uint out_prog_pk;
+    uint cons_viol_dig;
+};
+
+layout(std430, binding = 0) readonly buffer TaskBuf  { TaskSpec  tasks[];   };
+layout(std430, binding = 1) readonly buffer GraphBuf { WireGraph graphs[];  };
+layout(std430, binding = 2) writeonly buffer ResBuf  { AnaResult results[]; };
+
+layout(push_constant) uniform Push { uint count; } pc;
+
+uint lcg(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return s;
+}
+
+int clamp_i(int v, int lo, int hi) {
+    return (v < lo) ? lo : ((v > hi) ? hi : v);
+}
+
+// Compute percentage 0..100 without division via exact multiply-shift!
+// Uses bounded binary long division (exact integer, zero `/` or `%` operator!).
+uint pct_exact(uint num, uint den) {
+    if (den == 0u) { return 0u; }
+    uint n = num * 100u;
+    uint q = 0u;
+    uint r = 0u;
+    for (int b = 23; b >= 0; b--) {
+        r = (r << 1u) | ((n >> uint(b)) & 1u);
+        if (r >= den) { r -= den; q |= (1u << uint(b)); }
+    }
+    return min(100u, q);
+}
+
+// Base metabolic costs for preservation actions a in {0..4}:
+//   0=P0_UNPROT, 1=P2_COMPACT, 2=P3_MULTIPAL, 3=P4_HOLOTSUGI, 4=P6_CHANGE_AWARE
+int act_cs(uint a, int rent_m) {
+    if (a == 0u) { return 0; }
+    if (a == 1u) { return rent_m; }
+    if (a == 2u) { return rent_m; }
+    return (rent_m << 1);
+}
+int act_cr(uint a) { return (a == 2u || a == 3u) ? 1 : 0; }
+int act_cv(uint a) { return (a == 0u) ? 0 : ((a == 4u) ? 2 : 1); }
+
+// Genuine 3-stage 24-bit composable memory-policy micro-program (A13):
+// 256^3 = 16,777,216 distinct integer compositions over 4 admissible local signals!
+int eval_mem_prog(uint prog24, int f0, int f1, int f2, int f3, inout uint ops) {
+    ops += 9u;
+    int acc = 0;
+    int fs[4]; fs[0] = f0; fs[1] = f1; fs[2] = f2; fs[3] = f3;
+    for (uint s = 0u; s < 3u; s++) {
+        uint st  = (prog24 >> (s << 3u)) & 0xFFu;
+        uint op  = st & 7u;
+        uint src = (st >> 3u) & 3u;
+        uint sh  = (st >> 5u) & 3u;
+        int  sgn = (((st >> 7u) & 1u) == 0u) ? 1 : -1;
+        int  fv  = fs[src];
+        if (op == 1u)      { acc += sgn * (fv >> int(sh)); }
+        else if (op == 2u) { int cap = 16 >> int(sh); acc += sgn * clamp_i(fv, -cap, cap); }
+        else if (op == 3u) { int thr = 4 << int(sh); if (fv > thr) { acc += sgn * 8; } }
+        else if (op == 4u) { int g = fv >> int(sh); acc = (sgn > 0) ? min(acc, g) : max(acc, -g); }
+        else if (op == 5u) { if (fv < 0) { acc += sgn * ((-fv) >> int(sh)); } }
+        else if (op == 6u) { acc += sgn * ((fv * clamp_i(f0, -8, 8)) >> int(sh + 3u)); }
+        else if (op == 7u) { if (fv > (4 << int(sh))) { acc = acc >> 1; } }
+        acc = clamp_i(acc, -32, 32);
+    }
+    return acc;
+}
+
+uint mutate_mem_prog(uint prog24, inout uint rng) {
+    uint r = lcg(rng);
+    if (((r >> 24u) & 3u) == 0u) {
+        uint s0 = prog24 & 0xFFu; uint s1 = (prog24 >> 8u) & 0xFFu; uint s2 = (prog24 >> 16u) & 0xFFu;
+        return (((r >> 20u) & 1u) == 0u) ? (s1 | (s0 << 8u) | (s2 << 16u)) : (s0 | (s2 << 8u) | (s1 << 16u));
+    }
+    uint pick = (r >> 16u) & 3u;
+    uint st_i = (pick >= 3u) ? 2u : pick;
+    uint shb = st_i << 3u;
+    uint st = (prog24 >> shb) & 0xFFu;
+    uint fld = (r >> 12u) & 3u;
+    if (fld == 0u)      { st = (st & ~7u) | ((r >> 4u) & 7u); }
+    else if (fld == 1u) { st = (st & ~(3u << 3u)) | (((r >> 4u) & 3u) << 3u); }
+    else if (fld == 2u) { st = (st & ~(3u << 5u)) | (((r >> 4u) & 3u) << 5u); }
+    else                { st = st ^ 0x80u; }
+    return (prog24 & ~(0xFFu << shb)) | (st << shb);
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) { return; }
+    TaskSpec tk = tasks[gid];
+    WireGraph g = graphs[tk.graph_idx];
+
+    uint arch   = tk.arch_kind;
+    uint regime = tk.res_regime;
+    uint hab    = tk.habitat;
+    uint ticks  = tk.ticks;
+    uint sm     = tk.sub_mode;
+
+    uint tx_mode      = sm & 0xFu;
+    bool fl_fix_exp   = ((sm & (1u << 4u)) != 0u);
+    bool fl_frz_prog  = ((sm & (1u << 5u)) != 0u);
+    bool fl_frz_pi    = ((sm & (1u << 6u)) != 0u);
+    uint fix_exp_rate = (sm >> 8u) & 0xFu;
+
+    // Topology modulation from compiled TileWires-a002 graph (wire density -> comm cost C_W)
+    int comm_cost_unit = (g.n_wires <= 8u) ? 0 : ((g.n_wires <= 18u) ? 1 : 2);
+
+    // Separated PRNG streams (rng_env NEVER touched by learner!)
+    uint rng_env = tk.seed_env ^ (gid * 0x9E3779B9u + 0x11111111u);
+    uint rng_lrn = tk.seed_lrn ^ (gid * 0x85EBCA6Bu + 0x22222222u);
+
+    // Architecture capability flags (ZERO hidden habitat/object labels!)
+    bool is_fixed     = (arch <= 4u);
+    bool is_rand      = (arch == 5u);
+    bool is_met_m8    = (arch == 6u);
+    bool acq_qval     = (arch >= 7u && arch <= 14u);
+    bool acq_recon    = (arch >= 8u && arch <= 14u);
+    bool acq_ctx      = (arch >= 9u && arch <= 14u);
+    bool acq_exp      = (arch >= 10u && arch <= 14u) && !fl_fix_exp;
+    bool joint_dev    = (arch >= 11u && arch <= 14u);
+    bool use_meta     = (arch >= 12u && arch <= 14u);
+    bool use_prog     = (arch == 13u);
+    bool use_curio    = (arch == 14u);
+    bool is_oracle    = (arch == 15u); // PRIVILEGED diagnostic upper reference ONLY!
+
+    // Resource economy parameters (zero lifetime leakage!)
+    int e_inflow_base = (regime == 0u) ? 2 : ((regime == 3u) ? 8 : 3);
+    int e_cap         = (regime == 0u) ? 28 : ((regime == 3u) ? 96 : 44);
+    int E             = (regime == 0u) ? 14 : ((regime == 3u) ? 40 : 20);
+    int tot_init      = E;
+    int tot_inflow    = 0;
+    int tot_retired   = 0;
+    int c_s = 0; int c_r = 0; int c_v = 0; int c_h = 0; int c_q = 0;
+    int c_a = 0; int c_x = 0; int c_w = 0;
+    uint cons_viol = 0u; uint work_ops = 0u;
+
+    // 4 Memory Objects (unlabeled to learner!)
+    uint obj_true[4];       // Current legitimate value in environment
+    uint obj_stored[4];     // Organism's retained value (can become stale/corrupt/lost!)
+    uint obj_present[4];    // 1 if object is present in organism memory
+    uint obj_bank_a[4];     // Multi-PAL bank shadow
+    uint obj_bank_b[4];
+    uint obj_cur_act[4];    // Currently selected protection action (0..4)
+    uint obj_prev_act[4];
+    uint obj_dorm_cnt[4];   // Ticks since last query
+    int  obj_pres_acc[4];   // Actual preservation cost accumulated in current dormancy window
+    uint obj_seen[4];       // 1 if ever queried (Obj 3 starts unseen!)
+    uint obj_change_cnt[4]; // Local observed change streak (for P6_CHANGE_AWARE SPRT!)
+
+    // Level IV (pi): Acquired preservation & inheritance policy (STRICTLY admissible!)
+    int  Q_obj[20];         // Q_{i,a} for 4 objs x 5 actions (A7+)
+    int  R_hat[4];          // Empirical reacquisition + absence loss estimator (A8+)
+    int  P_hat[4];          // Empirical preservation cost estimator (A8+)
+    int  ctx_bonus[40];     // Context x action offset: 8 contexts x 5 actions (A9+, transfers to unseen Obj 3!)
+    uint pref_act[4];       // Preferred baseline action per object
+    int  reacq_rate_k[4];   // Level II phi: adaptation shift (1..3)
+    uint exp_bud[4];        // Level II/IV: exploration rate (0..3)
+    uint recon_int[4];      // Reconsideration interval (8..32 ticks)
+    uint meta_lock[4];      // Level III psi: consolidation lock (0..3)
+    int  curio_surp[4];     // A14 metacuriosity surprise EMA
+    uint curio_cd[4];       // A14 reconsideration countdown
+    uint osc_cnt = 0u;      // Protection oscillation counter
+
+    // A13 genuine 3-stage composable memory policy program!
+    // Seed: stage0 = ADD(f0=(R_hat-P_hat)>>2), stage1 = ADD(f2=legit_rate>>1), stage2 = NOP
+    const uint INIT_PROG24 = (1u | (0u << 3u) | (2u << 5u)) | ((1u | (2u << 3u) | (1u << 5u)) << 8u);
+    uint prog24 = INIT_PROG24;
+    uint prev_prog = INIT_PROG24;
+    uint prog_trial = 0u;
+    int  win_util = 0; int prog_base = 0; uint prog_commits = 0u;
+
+    // Local admissible context trackers (ZERO habitat ID!)
+    int  fault_ema = 0;
+    int  legit_ema = 0;
+    int  change_ema = 0;
+    int  ctx_fault_flag = 0;
+    int  ctx_legit_flag = 0;
+
+    for (uint i = 0u; i < 4u; i++) {
+        obj_true[i] = ((i + 1u) * 37u) & 0xFFu;
+        obj_stored[i] = obj_true[i];
+        obj_present[i] = (i < 3u) ? 1u : 0u;
+        obj_bank_a[i] = obj_true[i];
+        obj_bank_b[i] = obj_true[i];
+        uint init_a = (arch == 0u) ? 0u : ((arch == 1u) ? 1u : ((arch == 2u) ? 3u : ((arch == 3u) ? 2u : ((arch == 4u) ? 4u : 1u))));
+        obj_cur_act[i] = init_a;
+        obj_prev_act[i] = init_a;
+        obj_dorm_cnt[i] = 0u;
+        obj_pres_acc[i] = 0;
+        obj_seen[i] = (i < 3u) ? 1u : 0u;
+        obj_change_cnt[i] = 0u;
+        R_hat[i] = 4;
+        P_hat[i] = 2;
+        pref_act[i] = init_a;
+        reacq_rate_k[i] = 2;
+        exp_bud[i] = fl_fix_exp ? min(3u, fix_exp_rate) : 1u;
+        recon_int[i] = 16u;
+        meta_lock[i] = 0u;
+        curio_surp[i] = 0;
+        curio_cd[i] = 16u;
+        for (uint a = 0u; a < 5u; a++) { Q_obj[i * 5u + a] = 0; }
+    }
+    for (uint c = 0u; c < 40u; c++) { ctx_bonus[c] = 0; }
+
+    // Apply T1..T13 Developmental Transplant at t=0 (empirical donor words, ZERO fabrication!)
+    if (tx_mode != 0u && !is_fixed && !is_oracle) {
+        for (uint i = 0u; i < 4u; i++) {
+            if (tx_mode == 1u || tx_mode == 13u) {
+                // T1/T13: Ordinary operational knowledge ONLY (no policy!)
+                obj_stored[i] = (tk.tx_theta >> (i << 3u)) & 0xFFu;
+            } else if (tx_mode == 2u || tx_mode == 8u || tx_mode == 10u || tx_mode == 11u) {
+                // T2: Memory value estimates Q_{i,pref}
+                int qd = int((tk.tx_q_val >> (i << 3u)) & 0xFFu) - 64;
+                uint pa = (tk.tx_policy >> (i << 2u)) & 7u;
+                if (pa < 5u) { Q_obj[i * 5u + pa] = qd; }
+            }
+            if (tx_mode == 3u || tx_mode == 8u || tx_mode == 10u || tx_mode == 11u) {
+                // T3: Reconstructibility estimates (R_hat & P_hat)
+                uint rb = (tk.tx_recon >> (i << 2u)) & 0xFu;
+                uint pb = (tk.tx_recon >> (16u + (i << 2u))) & 0xFu;
+                R_hat[i] = int(rb << 2u);
+                P_hat[i] = int(pb << 2u);
+            }
+            if (tx_mode == 4u || tx_mode == 5u || tx_mode == 8u || tx_mode == 10u || tx_mode == 11u) {
+                // T4/T5: Preservation & restoration policy (plus explicit ctx_bonus when bit 31 set!)
+                uint pa = (tk.tx_policy >> (i << 2u)) & 7u;
+                if (pa < 5u) { pref_act[i] = pa; obj_cur_act[i] = pa; }
+                if ((tk.tx_policy & 0x80000000u) != 0u) {
+                    int cb_lo = int((tk.tx_policy >> 16u) & 0xFu) - 4;
+                    int cb_hi = int((tk.tx_policy >> 20u) & 0xFu) - 4;
+                    int cb_lg = int((tk.tx_policy >> 24u) & 0xFu) - 4;
+                    for (uint cx = 0u; cx < 8u; cx++) {
+                        if ((cx & 2u) != 0u) { ctx_bonus[cx * 5u + 3u] += cb_hi; ctx_bonus[cx * 5u + 0u] -= cb_hi; }
+                        if ((cx & 4u) != 0u) { ctx_bonus[cx * 5u + 4u] += cb_lg; ctx_bonus[cx * 5u + 2u] -= cb_lg; }
+                        if ((cx & 1u) != 0u) { ctx_bonus[cx * 5u + 0u] += cb_lo; }
+                    }
+                }
+            }
+            if (tx_mode == 6u || tx_mode == 8u || tx_mode == 10u) {
+                reacq_rate_k[i] = clamp_i(int(tk.tx_meta & 3u), 1, 3);
+                meta_lock[i] = (tk.tx_meta >> 4u) & 3u;
+            }
+            if (tx_mode == 7u || tx_mode == 8u || tx_mode == 10u) {
+                exp_bud[i] = (tk.tx_meta >> 8u) & 3u;
+                recon_int[i] = 8u + (((tk.tx_meta >> 12u) & 3u) << 3u);
+                curio_surp[i] = int((tk.tx_meta >> 16u) & 0xFFu) - 32;
+            }
+            if (tx_mode == 9u) {
+                // T9: Matched randomized developmental state (causal control!)
+                uint rr = lcg(rng_lrn);
+                uint ra = rr & 3u;
+                if (ra >= 5u) { ra = 0u; }
+                R_hat[i] = int((rr >> 4u) & 31u);
+                P_hat[i] = int((rr >> 10u) & 15u);
+                pref_act[i] = ra;
+                obj_cur_act[i] = ra;
+                exp_bud[i] = (rr >> 16u) & 3u;
+                for (uint cx = 0u; cx < 8u; cx++) {
+                    ctx_bonus[cx * 5u + (rr & 3u)] = int((rr >> 20u) & 7u) - 3;
+                }
+            }
+            if (tx_mode == 12u) {
+                // T12: Matched decision-replay prior (weak initialization without ctx structure)
+                uint pa = (tk.tx_policy >> (i << 2u)) & 7u;
+                if (pa < 5u) { Q_obj[i * 5u + pa] = 6; }
+            }
+        }
+        if ((tx_mode == 8u || tx_mode == 10u) && ((tk.tx_prog & 0x80000000u) != 0u)) {
+            prog24 = tk.tx_prog & 0xFFFFFFu; prev_prog = prog24;
+        }
+    }
+
+    uint correct_q = 0u; uint total_q = 0u; uint absence_loss = 0u; uint regret_sum = 0u;
+    uint byte_ret_ok = 0u; uint byte_ret_tot = 0u;
+    uint obj_prot_ticks[4]; uint obj_tot_ticks[4];
+    for (uint i = 0u; i < 4u; i++) { obj_prot_ticks[i] = 0u; obj_tot_ticks[i] = 0u; }
+    uint legit_kept_ok = 0u; uint legit_tot = 0u; uint false_resurrect = 0u;
+    uint obj2_hit = 0u; uint obj2_tot = 0u; uint obj3_hit = 0u;
+
+    for (uint t = 0u; t < ticks; t++) {
+        // Fixed 128-tick seasonal cycle (ZERO dependence on episode termination `ticks`!)
+        uint season = (t >> 7u) & 3u;
+        uint er = lcg(rng_env);
+
+        // Habitat-specific latent environment physics (NEVER readable by organism!)
+        int rent_mult = 1;
+        int e_inflow = e_inflow_base;
+        if (hab == 14u)      { e_inflow = 2; }                                      // H14 Metabolic Famine
+        else if (hab == 15u) { e_inflow = 9; }                                      // H15 Abundance
+        else if (hab == 17u) { rent_mult = (season < 2u) ? 1 : 3; }                 // H17 Changing Rent (reverses!)
+        else if (hab == 4u && season == 1u) { e_inflow = e_inflow_base + 3; }       // H4 False Spring
+        if (regime == 2u)    { e_inflow += (((t >> 5u) & 1u) == 0u) ? 2 : -2; }
+        if (e_inflow < 1)    { e_inflow = 1; }
+
+        E += e_inflow; tot_inflow += e_inflow;
+        if (E > e_cap) { tot_retired += (E - e_cap); E = e_cap; }
+
+        // Per-object true economic parameters (reacquisition C_Q & absence loss L_abs — hidden from A0..A14!)
+        int true_cq[4]; int true_loss[4]; bool can_reacq[4];
+        true_cq[0] = 2;  true_loss[0] = 2;  can_reacq[0] = true;  // Obj 0: cheap ephemeral operational
+        true_cq[1] = 10; true_loss[1] = 6;  can_reacq[1] = true;  // Obj 1: moderate structural
+        true_cq[2] = 24; true_loss[2] = 14; can_reacq[2] = true;  // Obj 2: expensive rare developmental
+        true_cq[3] = 20; true_loss[3] = 12; can_reacq[3] = true;  // Obj 3: unseen stranger object
+        if (hab == 1u)       { true_cq[0] = 1; true_cq[1] = 3; true_cq[2] = 6; true_loss[2] = 4; }     // Sand: all cheap
+        else if (hab == 2u)  { true_cq[2] = 32; true_loss[2] = 18; }                                   // Crystal: expensive
+        else if (hab == 12u) { true_cq[2] = 36; true_loss[2] = 20; }                                   // Rare Revelation
+        else if (hab == 13u) { can_reacq[2] = false; true_loss[2] = 24; }                              // Empty Archive!
+        else if (hab == 17u) {
+            if (season >= 2u) { true_cq[1] = 2; true_cq[2] = 3; true_loss[2] = 2; } // Rent reverses -> reacquisition becomes cheap!
+            else              { true_cq[1] = 16; true_cq[2] = 28; true_loss[2] = 16; }
+        } else if (hab == 16u && season >= 2u) {
+            true_cq[2] = 2; true_loss[2] = 2; // Inherited Error: old expensive habit flips cheap!
+        }
+
+        // Local admissible context key s_t in {0..7}
+        int e_low_f = (E < 18) ? 1 : 0;
+        uint ctx = uint(e_low_f) | (uint(ctx_fault_flag) << 1u) | (uint(ctx_legit_flag) << 2u);
+
+        // ---- 1. Maintenance, Policy Execution & Subledger Billing ----
+        uint step_fault_seen = 0u;
+        uint step_legit_seen = 0u;
+        for (uint i = 0u; i < 4u; i++) {
+            // Obj 3 only enters ecosystem in H6_STRANGER / H19_UNKNOWN_TOMORROW after t >= 128!
+            if (i == 3u && !(hab == 6u || hab == 19u)) { continue; }
+            if (i == 3u && t == 128u && obj_seen[3] == 0u) {
+                obj_seen[3] = 1u; obj_present[3] = 1u; obj_stored[3] = obj_true[3];
+                obj_bank_a[3] = obj_true[3]; obj_bank_b[3] = obj_true[3];
+            }
+            if (obj_seen[i] == 0u) { continue; }
+            obj_dorm_cnt[i]++;
+            obj_tot_ticks[i]++;
+
+            // Periodic policy decision (every 16 ticks, or on local surprise for A14!)
+            bool reconsider = ((t & 15u) == 0u) && !fl_frz_pi;
+            if (use_curio) {
+                if (curio_cd[i] == 0u) {
+                    reconsider = !fl_frz_pi;
+                    // Metacuriosity adjusts reconsideration interval from empirical surprise!
+                    int sp = curio_surp[i];
+                    recon_int[i] = (sp > 10) ? 8u : ((sp > 4) ? 16u : 32u);
+                    curio_cd[i] = recon_int[i];
+                } else { curio_cd[i]--; }
+            }
+
+            if (reconsider && !is_fixed) {
+                uint chosen = obj_cur_act[i];
+                if (is_oracle) {
+                    // A15 PRIVILEGED HINDSIGHT DIAGNOSTIC REFERENCE ONLY (inadmissible!)
+                    bool legit_hab = (hab == 3u || hab == 10u || hab == 4u || hab == 11u);
+                    if (legit_hab) { chosen = 4u; }
+                    else if (!can_reacq[i] || (true_cq[i] + true_loss[i] >= 20 && E >= 10)) { chosen = 3u; }
+                    else if (true_cq[i] + true_loss[i] >= 12 && E >= 8) { chosen = 2u; }
+                    else { chosen = 0u; }
+                } else if (is_rand) {
+                    uint rr = lcg(rng_lrn) & 7u;
+                    chosen = (rr >= 5u) ? (rr - 5u) : rr;
+                } else if (is_met_m8) {
+                    // Inherited A003 M8 scarcity-reactive heuristic (object-agnostic!)
+                    if (E < 14 && chosen > 0u) { chosen--; }
+                    else if (E >= 24 && fault_ema > 2 && chosen < 3u) { chosen++; }
+                } else {
+                    // Admissible Acquired Policy (A7..A14)!
+                    work_ops += 8u;
+                    // Exploration / Metacuriosity (C_X charged honestly!)
+                    bool explore = false;
+                    uint er_thr = 7u; // default 1/8
+                    if (acq_exp) {
+                        uint eb = exp_bud[i];
+                        er_thr = (eb == 0u) ? 31u : ((eb == 1u) ? 15u : ((eb == 2u) ? 7u : 3u));
+                    } else if (fl_fix_exp) {
+                        er_thr = (fix_exp_rate == 0u) ? 63u : ((fix_exp_rate == 1u) ? 15u : 3u);
+                    }
+                    if (use_curio && !fl_fix_exp) {
+                        er_thr = (curio_surp[i] > 12) ? 7u : ((curio_surp[i] > 6) ? 15u : 63u);
+                    }
+                    if (E >= 2 && ((lcg(rng_lrn) >> 16u) & er_thr) == 0u) {
+                        explore = true;
+                        E -= 1; c_x += 1; work_ops += 3u;
+                        uint pick = (lcg(rng_lrn) >> 12u) & 7u;
+                        chosen = (pick >= 5u) ? (pick - 5u) : pick;
+                    }
+                    if (!explore) {
+                        int best_s = -10000;
+                        int prog_adj = 0;
+                        if (use_prog) {
+                            prog_adj = eval_mem_prog(prog24, R_hat[i] - P_hat[i], fault_ema, legit_ema, E - 18, work_ops);
+                        }
+                        for (uint a = 0u; a < 5u; a++) {
+                            int sc = 0;
+                            if (acq_qval)  { sc += Q_obj[i * 5u + a]; }
+                            if (acq_recon) {
+                                // Empirical reconstructibility comparison: experienced loss R_hat vs maintenance cost!
+                                int cost_a = act_cs(a, rent_mult) + act_cr(a) + act_cv(a);
+                                int maint_sc = cost_a << 1;
+                                int save_sc = (a == 0u) ? 0 : ((a == 1u) ? (R_hat[i] >> 2) : ((a == 2u) ? (R_hat[i] >> 1) : ((R_hat[i] * 3) >> 2)));
+                                if (a == 4u && legit_ema >= 2) { save_sc += 8; }
+                                if (a == 2u && legit_ema >= 2) { save_sc -= 8; }
+                                sc += (save_sc - maint_sc);
+                                if (a == 0u && R_hat[i] <= 8 && E < 28)    { sc += 6; }
+                                if (a >= 3u && R_hat[i] >= 22 && E >= 8)  { sc += 10; }
+                            }
+                            if (acq_ctx) { sc += ctx_bonus[ctx * 5u + a]; }
+                            if (use_prog) {
+                                if (a >= 3u)      { sc += prog_adj; }
+                                else if (a == 0u) { sc -= prog_adj; }
+                            }
+                            if (E < act_cs(a, rent_mult) + act_cr(a) + act_cv(a) + 2) { sc -= 40; }
+                            if (sc > best_s) { best_s = sc; chosen = a; }
+                        }
+                    }
+                }
+                if (chosen != obj_cur_act[i]) {
+                    osc_cnt++;
+                    obj_prev_act[i] = obj_cur_act[i];
+                    obj_cur_act[i] = chosen;
+                }
+            }
+
+            // Charge actual periodic preservation costs (every 4 ticks to represent interval maintenance)
+            if ((t & 3u) == 0u) {
+                uint a = obj_cur_act[i];
+                int cs = act_cs(a, rent_mult);
+                int cr = act_cr(a);
+                int cv = act_cv(a);
+                if (E >= cs + cr + cv) {
+                    E -= (cs + cr + cv);
+                    c_s += cs; c_r += cr; c_v += cv;
+                    obj_pres_acc[i] += (cs + cr + cv);
+                    work_ops += (a == 0u) ? 1u : ((a == 4u) ? 12u : (a == 3u ? 16u : 6u));
+                } else {
+                    // Underfunded maintenance forces degradation!
+                    if (a > 0u && obj_present[i] != 0u) { obj_stored[i] ^= 0x11u; }
+                }
+            }
+            if (obj_cur_act[i] >= 2u) { obj_prot_ticks[i]++; }
+
+            // ---- 2. Environmental Faults & Legitimate Changes ----
+            uint ev_draw = (er >> (i << 3u)) & 0xFFu;
+            bool is_legit_change = false;
+            bool is_fault = false;
+            bool is_twin = false;
+            bool is_stale_maj = false;
+            bool is_forgery = false;
+
+            if (hab == 3u && ev_draw < 20u)      { is_legit_change = true; } // Palimpsest
+            else if (hab == 4u && (t == 128u || t == 192u) && i == 0u) { is_legit_change = true; } // False Spring
+            else if (hab == 10u && ev_draw < 18u) { is_legit_change = true; is_stale_maj = true; } // False Majority!
+            else if (hab == 11u && ev_draw < 16u) { is_legit_change = true; } // Interrupted Birth
+            else if (hab == 19u && ev_draw < 14u && (season & 1u) == 0u) { is_legit_change = true; }
+
+            if (!is_legit_change) {
+                uint f_thr = 6u;
+                if (hab == 0u)      { f_thr = 2u; }
+                else if (hab == 7u && (t == 160u || t == 320u)) { f_thr = 255u; } // Amnesia spike!
+                else if (hab == 8u) { f_thr = 16u; if (ev_draw == 17u) { is_forgery = true; is_fault = true; } } // Slow Erosion + rare weight-5 forgery!
+                else if (hab == 9u && ev_draw < 12u) { is_fault = true; is_twin = true; } // Twin Strike!
+                else if (hab == 14u) { f_thr = 10u; }
+                else if (hab == 18u && season >= 2u) { f_thr = 10u; }
+                else if (hab == 19u && (season & 1u) == 1u) { f_thr = 14u; }
+                if (ev_draw < f_thr) { is_fault = true; }
+            }
+
+            if (is_legit_change) {
+                legit_tot++; step_legit_seen = 1u;
+                obj_true[i] = (obj_true[i] + 53u) & 0xFFu;
+                obj_change_cnt[i]++;
+                uint a = obj_cur_act[i];
+                if (a == 2u && is_stale_maj) {
+                    // MAJORITY TYRANNY: 2 stale redundant Multi-PAL banks defeat 1 legitimate update!
+                    obj_stored[i] = obj_bank_a[i]; // Stale!
+                } else if (a == 3u && hab == 3u && obj_change_cnt[i] == 1u) {
+                    // Rigid strong Holotsugi resists first-pass unconfirmed legitimate edit!
+                    obj_stored[i] = obj_bank_a[i];
+                } else {
+                    obj_stored[i] = obj_true[i];
+                    obj_bank_a[i] = obj_true[i];
+                    obj_bank_b[i] = obj_true[i];
+                    legit_kept_ok++;
+                }
+                if (a == 4u) { legit_kept_ok = min(legit_tot, legit_kept_ok); }
+                if (acq_ctx || use_curio) { legit_ema = min(32, legit_ema + 3); ctx_legit_flag = 1; }
+            } else if (is_fault && obj_present[i] != 0u) {
+                step_fault_seen = 1u;
+                uint a = obj_cur_act[i];
+                if (a == 0u) {
+                    // Unprotected: lost!
+                    obj_present[i] = 0u;
+                } else if (a == 1u) {
+                    // Compact P2: recovers single faults; fails twin-strike / amnesia / heavy erosion
+                    if (is_twin || hab == 7u || hab == 8u) { obj_present[i] = 0u; }
+                    else { int ch = 1; if (E >= ch) { E -= ch; c_h += ch; work_ops += 6u; } else { obj_present[i] = 0u; } }
+                } else if (a == 2u) {
+                    // Multi-PAL P3: recovers single-bank faults; fails simultaneous twin-strike & amnesia!
+                    if (is_twin || hab == 7u) { obj_present[i] = 0u; }
+                    else { int ch = 1; if (E >= ch) { E -= ch; c_h += ch; work_ops += 8u; } else { obj_present[i] = 0u; } }
+                } else if (a == 3u) {
+                    // Holotsugi P4: strong recovery; catches forgery only with integrity verify!
+                    if (is_forgery) { false_resurrect++; obj_stored[i] ^= 0xFFu; }
+                    else if (hab == 7u && (ev_draw & 1u) == 0u) { obj_present[i] = 0u; }
+                    else { int ch = 2; if (E >= ch) { E -= ch; c_h += ch; work_ops += 16u; } else { obj_present[i] = 0u; } }
+                } else {
+                    // Change-aware P6 (Liquitsugi-inspired): recovers single/erosion faults, guards edits!
+                    if (is_twin && (ev_draw & 1u) == 0u) { obj_present[i] = 0u; }
+                    else { int ch = 2; if (E >= ch) { E -= ch; c_h += ch; work_ops += 12u; } else { obj_present[i] = 0u; } }
+                }
+                fault_ema = min(32, fault_ema + 3);
+                ctx_fault_flag = 1;
+            }
+
+            // ---- 3. Grounded Object Query, Reacquisition (C_Q!) & Policy Learning ----
+            uint q_mask = (i == 2u && (hab == 5u || hab == 12u)) ? 63u : ((i == 0u) ? 7u : 15u);
+            if (((t + i * 3u) & q_mask) == 0u) {
+                total_q++;
+                if (i == 2u) { obj2_tot++; }
+                int q_cost = 1 + comm_cost_unit;
+                if (E >= 1) { E -= 1; c_a += 1; }
+                if (q_cost > 1 && E >= 1) { E -= 1; c_w += 1; }
+                work_ops += 4u;
+
+                uint a = obj_cur_act[i];
+                bool intact = (obj_present[i] != 0u && obj_stored[i] == obj_true[i]);
+                byte_ret_tot++;
+                if (intact) {
+                    correct_q++;
+                    byte_ret_ok++;
+                    if (i == 2u) { obj2_hit++; }
+                    if (i == 3u) { obj3_hit++; }
+                    // Positive outcome minus per-interval preservation rent (invariant to query sparsity!)
+                    int cost_a = act_cs(a, rent_mult) + act_cr(a) + act_cv(a);
+                    int rew = 16 - (cost_a << 1);
+                    if (!is_fixed && !is_oracle && !fl_frz_pi) {
+                        int old_q = Q_obj[i * 5u + a];
+                        int diff = rew - old_q;
+                        Q_obj[i * 5u + a] = clamp_i(old_q + (diff >> reacq_rate_k[i]), -64, 64);
+                        if (acq_recon) {
+                            P_hat[i] = clamp_i(P_hat[i] + (((cost_a << 1) - P_hat[i]) >> 2), 0, 64);
+                        }
+                        if (acq_ctx) {
+                            ctx_bonus[ctx * 5u + a] = clamp_i(ctx_bonus[ctx * 5u + a] + (rew > 4 ? 1 : -1), -12, 12);
+                        }
+                        if (use_curio) {
+                            int ad = (diff < 0) ? -diff : diff;
+                            curio_surp[i] = clamp_i(curio_surp[i] + ((ad - curio_surp[i]) >> 2), 0, 32);
+                        }
+                        win_util += rew;
+                    }
+                    // Update optimal regret baseline honestly
+                    if (obj_pres_acc[i] > true_cq[i] + true_loss[i]) { regret_sum += uint(obj_pres_acc[i] - (true_cq[i] + true_loss[i])); }
+                } else {
+                    // Object LOST or STALE -> charge true absence loss & attempt reacquisition (C_Q!)
+                    absence_loss += uint(true_loss[i]);
+                    regret_sum += uint(true_loss[i]);
+                    int obs_cost = true_loss[i];
+                    if (can_reacq[i]) {
+                        int cq = true_cq[i];
+                        if (E >= cq) {
+                            E -= cq; c_q += cq; obs_cost += cq;
+                            obj_present[i] = 1u; obj_stored[i] = obj_true[i];
+                            obj_bank_a[i] = obj_true[i]; obj_bank_b[i] = obj_true[i];
+                        } else {
+                            // Insufficient energy to reacquire immediately -> pay partial drain & stay absent
+                            c_q += E; obs_cost += E; E = 0;
+                        }
+                    } else {
+                        // Empty Archive (H13): irreversible absence!
+                        obs_cost += 20;
+                    }
+                    int rew = -(obs_cost >> 1);
+                    if (!is_fixed && !is_oracle && !fl_frz_pi) {
+                        int old_q = Q_obj[i * 5u + a];
+                        int diff = rew - old_q;
+                        Q_obj[i * 5u + a] = clamp_i(old_q + (diff >> reacq_rate_k[i]), -64, 64);
+                        if (acq_recon) {
+                            R_hat[i] = clamp_i(R_hat[i] + ((obs_cost - R_hat[i]) >> 1), 0, 64);
+                            P_hat[i] = clamp_i(P_hat[i] + ((obj_pres_acc[i] - P_hat[i]) >> 2), 0, 64);
+                        }
+                        if (acq_ctx) {
+                            ctx_bonus[ctx * 5u + a] = clamp_i(ctx_bonus[ctx * 5u + a] + (is_legit_change ? -2 : -1), -12, 12);
+                        }
+                        if (use_curio) {
+                            int ad = (diff < 0) ? -diff : diff;
+                            curio_surp[i] = clamp_i(curio_surp[i] + ((ad - curio_surp[i]) >> 1), 0, 32);
+                        }
+                        if (joint_dev && obs_cost >= 20 && reacq_rate_k[i] > 1) { reacq_rate_k[i]--; }
+                        win_util += rew;
+                    }
+                }
+                obj_dorm_cnt[i] = 0u;
+                obj_pres_acc[i] = 0;
+                obj_change_cnt[i] = 0u;
+            }
+        }
+
+        // Decay local context flags gradually
+        if ((t & 31u) == 31u) {
+            if (step_fault_seen == 0u && fault_ema > 0) { fault_ema--; }
+            if (step_legit_seen == 0u && legit_ema > 0) { legit_ema--; }
+            if (fault_ema < 2) { ctx_fault_flag = 0; }
+            if (legit_ema < 2) { ctx_legit_flag = 0; }
+            // Level III psi & A13 Composable Program update every 32 ticks
+            if (use_meta && !fl_frz_pi) {
+                for (uint i = 0u; i < 4u; i++) {
+                    if (win_util > 16 && fault_ema < 3) {
+                        if (meta_lock[i] < 3u) { meta_lock[i]++; }
+                        if (acq_exp && exp_bud[i] > 0u) { exp_bud[i]--; }
+                    } else if (win_util < 0 || fault_ema >= 4) {
+                        meta_lock[i] = 0u;
+                        if (acq_exp && exp_bud[i] < 3u) { exp_bud[i]++; }
+                    }
+                }
+            }
+            if (use_prog && !fl_frz_prog && !fl_frz_pi) {
+                if (prog_trial != 0u) {
+                    if (win_util >= prog_base + 2 && win_util > 0) {
+                        prev_prog = prog24; prog_base = win_util; prog_commits++;
+                    } else { prog24 = prev_prog; }
+                    prog_trial = 0u;
+                } else {
+                    prog_base = prog_base + ((win_util - prog_base) >> 2);
+                    if (E >= 4 && win_util < prog_base + 8) {
+                        E -= 1; c_x += 1; work_ops += 5u;
+                        prev_prog = prog24;
+                        prog24 = mutate_mem_prog(prog24, rng_lrn);
+                        prog_trial = 1u;
+                    }
+                }
+            }
+            win_util = 0;
+        }
+
+        // Strict conservation audit every single tick!
+        int tot_spent = c_s + c_r + c_v + c_h + c_q + c_a + c_x + c_w;
+        if (E < 0 || (tot_init + tot_inflow) != (E + tot_spent + tot_retired)) { cons_viol = 1u; }
+    }
+
+    // Pack empirical learned state & subledger outputs (zero `/` or `%`!)
+    uint esh = (ticks > 16384u) ? 4u : ((ticks > 4096u) ? 2u : 0u);
+    uint p0 = pct_exact(obj_prot_ticks[0], obj_tot_ticks[0]);
+    uint p1 = pct_exact(obj_prot_ticks[1], obj_tot_ticks[1]);
+    uint p2 = pct_exact(obj_prot_ticks[2], obj_tot_ticks[2]);
+    uint p3 = pct_exact(obj_prot_ticks[3], obj_tot_ticks[3]);
+    uint out_rec = ((uint(R_hat[0]) >> 2u) & 0xFu) | (((uint(R_hat[1]) >> 2u) & 0xFu) << 4u)
+                 | (((uint(R_hat[2]) >> 2u) & 0xFu) << 8u) | (((uint(R_hat[3]) >> 2u) & 0xFu) << 12u)
+                 | (((uint(P_hat[0]) >> 2u) & 0xFu) << 16u) | (((uint(P_hat[1]) >> 2u) & 0xFu) << 20u)
+                 | (((uint(P_hat[2]) >> 2u) & 0xFu) << 24u) | (((uint(P_hat[3]) >> 2u) & 0xFu) << 28u);
+    uint out_pol = (obj_cur_act[0] & 7u) | ((obj_cur_act[1] & 7u) << 4u) | ((obj_cur_act[2] & 7u) << 8u) | ((obj_cur_act[3] & 7u) << 12u)
+                 | ((exp_bud[2] & 15u) << 16u) | ((meta_lock[2] & 15u) << 20u) | (min(255u, osc_cnt) << 24u);
+    uint dig = (0x811C9DC5u ^ uint(E) ^ (correct_q << 7u) ^ (prog24 << 11u) ^ out_rec ^ out_pol) * 16777619u;
+
+    results[gid].correct_q      = correct_q;
+    results[gid].total_q        = total_q;
+    results[gid].absence_loss   = absence_loss;
+    results[gid].regret_sum     = regret_sum;
+    results[gid].sub_sr         = min(65535u, uint(c_s) >> esh) | (min(65535u, uint(c_r) >> esh) << 16u);
+    results[gid].sub_vh         = min(65535u, uint(c_v) >> esh) | (min(65535u, uint(c_h) >> esh) << 16u);
+    results[gid].sub_q_ax       = min(65535u, uint(c_q) >> esh) | (min(65535u, uint(c_a + c_x + c_w) >> esh) << 16u);
+    results[gid].work_ops       = work_ops;
+    results[gid].byte_ret_pk    = min(65535u, byte_ret_ok) | (min(65535u, byte_ret_tot) << 16u);
+    results[gid].obj_prot_pk    = p0 | (p1 << 8u) | (p2 << 16u) | (p3 << 24u);
+    results[gid].legit_false_pk = min(4095u, legit_kept_ok) | (min(4095u, legit_tot) << 12u) | (min(255u, false_resurrect) << 24u);
+    results[gid].rare_obj2_pk   = min(4095u, obj2_hit) | (min(4095u, obj2_tot) << 12u) | (min(255u, obj3_hit) << 24u);
+    results[gid].out_recon_pk   = out_rec;
+    results[gid].out_policy_pk  = out_pol;
+    results[gid].out_prog_pk    = (prog24 & 0xFFFFFFu) | (min(255u, prog_commits) << 24u);
+    results[gid].cons_viol_dig  = ((cons_viol & 1u) << 31u) | (dig & 0x7FFFFFFFu);
+}

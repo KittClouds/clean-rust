@@ -1,0 +1,5 @@
+# HEPH-MYCELIUM-SPAGHETTI-A001 · Negative Results & Boundaries
+
+1. **Untyped Mycelium Broadcast Hurts Variable-Lag `H6` Without a Typed Lag Wire:** Pure living mycelium (`A5_0W_PURE_MYCELIUM`) lowered `H6` vs isolated (`82.9% → 79.9%` on Crystal, `81.0% → 77.0%` on Storm) because high-weight non-lag organs carve fast conduits and broadcast `lag = 0` over `CS`'s lag updates. Restoring the single typed wire `CS → PAL` in `A7_2W_PLUS_MYCELIUM` recovered `H6` to `85.8% / 84.1%` (still `4–5 pp` below 15-wire `OUROBOROS_Y` at `90.8% / 89.8%`).
+2. **2.4–2.8 pp Residual Gap to Full 15-Wire `OUROBOROS_Y`:** Even the best 2-wire + mycelium configuration (`A7_2W_PLUS_MYCELIUM`: `87.26% / 86.89%`) remained `2.43 / 2.78 pp` below full 15-wire `OUROBOROS_Y` (`89.69% / 89.67%`), because mycelial waves require multi-tick carving latency to cross 3-hop gaps and carry only the single strongest arriving island provenance tag (`gtag`).
+3. **Gel Compute Cost:** Running two `7×7` gel steps per tick (`266` integer edge/node ops/tick) adds substrate compute overhead relative to wire-only sparse graphs.

@@ -1,0 +1,37 @@
+#version 460
+#extension GL_ARB_gpu_shader_int64 : require
+layout(local_size_x = 128) in;
+
+layout(std430, binding = 0) readonly buffer A { uint a_in[]; };
+layout(std430, binding = 1) readonly buffer B { uint b_in[]; };
+struct ArithOut { uint lo; uint hi; uint aux0; uint aux1; };
+layout(std430, binding = 2) writeonly buffer O { ArithOut out_buf[]; };
+layout(push_constant) uniform PC { uint n, p0, p1, p2, p3, p4, p5, p6; } pc;
+
+const uint NTT_MOD = 998244353u;
+
+int sat_add_i32(int a, int b) {
+    int64_t s = int64_t(a) + int64_t(b);
+    if (s > int64_t(2147483647)) return 2147483647;
+    if (s < int64_t(-2147483648)) return -2147483648;
+    return int(s);
+}
+
+int rshift_sym_i32(int v, uint sh) {
+    int h = (1 << sh) >> 1;
+    return (v >= 0) ? ((v + h) >> sh) : -((h - v) >> sh);
+}
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.n) return;
+    uint a = a_in[i];
+    uint b = b_in[i];
+    uint64_t prod = uint64_t(a) * uint64_t(b);
+    uint s = uint(sat_add_i32(int(a), int(b)));
+    uint rs = uint(rshift_sym_i32(int(a) - int(b), 3u));
+    uint64_t am = uint64_t(a % NTT_MOD);
+    uint64_t bm = uint64_t(b % NTT_MOD);
+    uint mm = uint((am * bm) % uint64_t(NTT_MOD));
+    out_buf[i] = ArithOut(uint(prod & 0xFFFFFFFFul), uint(prod >> 32), s ^ rs, mm);
+}

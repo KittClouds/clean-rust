@@ -1,0 +1,30 @@
+PASS T1   checks=8     fails=0    Par-sibling guard poisoning (concurrent branch writes G(phi))
+PASS T2   checks=7     fails=0    Cross-lens guard poisoning via R_eff / W_eff (.Lens_Observer_Conflict)
+PASS T3   checks=13    fails=0    Vanishing anchor rollback (orig_seq_left) + exported preconditions (IS_DERIVED)
+PASS T4   checks=4     fails=0    AVL-rotation invariance of FNF R2 keys across rope shapes
+PASS T5   checks=13    fails=0    Stratified discharge and suffix observer rollback (sibling_recomputed == 0)
+PASS T6   checks=31    fails=0    Governor: untrusted intake, Narcissus, radius authorisation, twin-history witness
+PASS T7   checks=81    fails=0    Gold-plated narrow trap vs Generality-Weighted MDL + subsumption (2%/5%/15%)
+      . prev=2% sc1 rep0: active=1 general=true narrow=false util=40860 narrow-only=3090 tp=1515 fp=51
+      . prev=2% sc1 rep1: active=1 general=true narrow=false util=40920 narrow-only=3120 tp=1517 fp=51
+      . prev=2% sc1 rep2: active=1 general=true narrow=false util=40800 narrow-only=3090 tp=1519 fp=53
+      . prev=2% sc2 rep0: active=0 general=false narrow=false util=0 narrow-only=3090 tp=0 fp=0
+      . prev=2% sc2 rep1: active=0 general=false narrow=false util=0 narrow-only=3120 tp=0 fp=0
+      . prev=2% sc2 rep2: active=0 general=false narrow=false util=0 narrow-only=3090 tp=0 fp=0
+      . prev=5% sc1 rep0: active=1 general=true narrow=false util=48480 narrow-only=9390 tp=1715 fp=33
+      . prev=5% sc1 rep1: active=1 general=true narrow=false util=48450 narrow-only=9390 tp=1714 fp=33
+      . prev=5% sc1 rep2: active=1 general=true narrow=false util=48420 narrow-only=9390 tp=1713 fp=33
+      . prev=5% sc2 rep0: active=1 general=false narrow=false util=8340 narrow-only=8340 tp=278 fp=0
+      . prev=5% sc2 rep1: active=1 general=false narrow=false util=8370 narrow-only=8370 tp=279 fp=0
+      . prev=5% sc2 rep2: active=1 general=false narrow=false util=8490 narrow-only=8490 tp=283 fp=0
+      . prev=15% sc1 rep0: active=1 general=true narrow=false util=61260 narrow-only=26250 tp=2159 fp=39
+      . prev=15% sc1 rep1: active=1 general=true narrow=false util=61230 narrow-only=26250 tp=2158 fp=39
+      . prev=15% sc1 rep2: active=1 general=true narrow=false util=61290 narrow-only=26280 tp=2160 fp=39
+      . prev=15% sc2 rep0: active=1 general=false narrow=false util=27030 narrow-only=27030 tp=901 fp=0
+      . prev=15% sc2 rep1: active=1 general=false narrow=false util=27150 narrow-only=27150 tp=905 fp=0
+      . prev=15% sc2 rep2: active=1 general=false narrow=false util=27060 narrow-only=27060 tp=902 fp=0
+PASS T8   checks=34    fails=0    Ettin flip, sealed generation envelope round trip, read-path immutability
+      . Ettin flip 301/301 = 1.0000; twin position agrees with oracle on 301/301
+      . read path: 11028 queries over 60 docs, 0 mutations, 0 allocations (counting allocator)
+      . lifecycle: 72 allocations, 0 leaks, 0 bad frees
+F1 (T1..T8): ALL PASS

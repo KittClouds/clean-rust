@@ -1,0 +1,52 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#define COUNTS_COVER false
+#include "common.glsl"
+
+const uint GONE = 0xFFFFFFFFu;
+void game() {
+    const uint BITS[4] = uint[4](1u, 2u, 4u, 8u), POINT[7] = uint[7](1u, 2u, 4u, 3u, 6u, 7u, 5u);
+    bool fano = factor(0) == 0u;
+    uint size = 1u << BITS[factor(1)], m[3], whole[7], now[7], was[7];
+    for (uint i = 0u; i < 3u; i++) m[i] = uint(next() & 0xFFFFFFFFUL) & (size - 1u);
+    for (uint i = 0u; i < 7u; i++) {
+        uint p = POINT[i];
+        whole[i] = fano ? (m[0] * (p & 1u)) ^ (m[1] * ((p >> 1) & 1u)) ^ (m[2] * (p >> 2)) : m[i % 3u];
+        now[i] = whole[i];
+    }
+    uint hurt = 0u;
+    for (uint i = 0u; i < factor(2); i++) { uint p = other(7u, hurt); hurt |= 1u << p; now[p] = GONE; }
+    for (uint i = 0u; i < min(factor(3), 7u - factor(2)); i++) { uint p = other(7u, hurt); hurt |= 1u << p; now[p] ^= 1u + below(size - 1u); }
+    uint steps = 0u;
+    while (steps < 12u) {
+        was = now;
+        bool moved = false;
+        for (uint i = 0u; i < 7u; i++) {
+            uint vote[4], n = 0u;
+            bool here = was[i] != GONE;
+            if (here) vote[n++] = was[i];
+            if (fano) {
+                const uint P[3] = uint[3](1u, 6u, 4u), Q[3] = uint[3](3u, 2u, 5u);
+                for (uint l = 0u; l < 3u; l++) {
+                    uint a = was[(i + P[l]) % 7u], b = was[(i + Q[l]) % 7u];
+                    if (a != GONE && b != GONE) vote[n++] = a ^ b;
+                }
+            } else for (uint j = i % 3u; j < 7u; j += 3u) if (j != i && was[j] != GONE) vote[n++] = was[j];
+            uint most = 0u, value = 0u, own = 0u, votes[4];
+            for (uint a = 0u; a < n; a++) {
+                votes[a] = 0u;
+                for (uint b = 0u; b < n; b++) votes[a] += uint(vote[a] == vote[b]);
+                if (votes[a] > most) { most = votes[a]; value = vote[a]; }
+            }
+            bool tie = false;
+            for (uint a = 0u; a < n; a++) tie = tie || (votes[a] == most && vote[a] != value);
+            if (n > 0u && here) own = votes[0];
+            if (n > 0u && !tie && !(here && own == most)) { now[i] = value; }
+            moved = moved || now[i] != was[i];
+        }
+        if (!moved) break;
+        steps++;
+    }
+    good = now == whole;
+    extra = steps;
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "credit-idfa-parity-a002-bisect-log-v1",
+  "campaign": "credit-idfa-parity-a002",
+  "authority": "proposed",
+  "scientific_qualification": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "question": "Why did credit_hc.py report 251/256 while Odin omega02_deep3_idfa_256 reported 166/256?",
+  "first_divergence": {
+    "on_shared_python_fixture": "NONE (first_div_ep=-1, ep_digest_mm=0/585, weight_mm=0/4572, pred_mm=0/256)",
+    "on_independent_native_rng": "Epoch 0 Sample 0 initialization/dataset (PRNG divergence: Python MT Random vs Odin SplitMix64)"
+  },
+  "suspects_verdict": {
+    "1_prng_init_shuffle_divergence": "CONFIRMED ROOT CAUSE (combined with severe seed variance in depth-3 ternary iDFA)",
+    "2_signed_floor_vs_trunc_shift": "CLEARED (0 mismatches across 45 epochs)",
+    "3_integer_overflow_or_clamp": "CLEARED (0 mismatches across 45 epochs)",
+    "4_relu_or_derivative_gating": "CLEARED (0 mismatches across 45 epochs)",
+    "5_feedback_layout_or_update_order": "CLEARED (0 mismatches across 45 epochs)",
+    "6_bitshift_or_lr_scaling": "CLEARED (0 mismatches across 45 epochs)"
+  },
+  "shared_fixture_parity": {
+    "fixture_bytes": 41560,
+    "fixture_sha256": "fe7c8cb0f2d86559fd8067e4e37fb5d8d9c09e81eeff6f32e52efbf7977aeb38",
+    "py_test_ok": 251,
+    "odin_test_ok": 251,
+    "final_w3_sha_match": "7f92e8d3dd6525a9",
+    "final_w2_sha_match": "f8a23d23dfd674cf",
+    "final_w1_sha_match": "f9d79e1ab2dd674f"
+  },
+  "multi_seed_variance_proof": {
+    "python_mt_seed42": 251,
+    "python_mt_16seeds_1_to_16": {
+      "min": 114,
+      "mean": 200.38,
+      "max": 256,
+      "vals": [179, 226, 185, 216, 210, 232, 114, 173, 254, 188, 237, 146, 154, 191, 245, 256]
+    },
+    "odin_splitmix64_seed42": 166,
+    "odin_splitmix64_16seeds": {
+      "min": 72,
+      "mean": 177.75,
+      "max": 253,
+      "vals": [242, 253, 128, 78, 242, 97, 201, 210, 178, 191, 202, 163, 170, 72, 229, 188]
+    }
+  },
+  "gate_verdicts": {
+    "CP-G0_custody_hygiene_det": "PASS",
+    "CP-G1_exact_root_cause_bisect": "PASS",
+    "CP-G2_bit_exact_fixture_parity": "PASS",
+    "CP-G3_native_16seed_mean_ge_235": "FAIL (HONEST: mean=177.75/256 Odin, 200.38/256 Python — 251/256 was a lucky tail seed)",
+    "CP-G4_v2_non_regression_and_cold_h": "PASS",
+    "CP-G5_sealed_manifests_and_r02": "PENDING_REGISTRATION"
+  }
+}

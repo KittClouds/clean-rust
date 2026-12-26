@@ -1,0 +1,167 @@
+{
+ "rule": "settings were chosen on seed blocks 1 to 4 and frozen; the same contests then ran on the unseen final block. Ratios quoted here are from the tuning blocks. Times and work counts are kept apart in every receipt",
+ "entries": [
+  {
+   "area": "bitset width",
+   "tried": "32-bit words, 64-bit words, four 64-bit words, one byte per bit",
+   "kept": "64-bit words",
+   "rejected_or_note": "the byte form is 2 to 3 times slower; 32-bit and four-word forms cost about the same time here, and wider words buy room, not speed. The core is limited to 64 unknowns and 64 readings",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "row form",
+   "tried": "dense words, sorted index lists",
+   "kept": "dense words",
+   "rejected_or_note": "lists lose at 2 bits per row and by about 30 times at 32 bits per row",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "basis upkeep",
+   "tried": "incremental, rebuilt each time",
+   "kept": "incremental, for adding and for retiring",
+   "rejected_or_note": "rebuilding is 10 to 17 times slower",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "provenance",
+   "tried": "source set carried with each row, worked out on demand",
+   "kept": "carried",
+   "rejected_or_note": "on demand saves 1,536 of 37,664 state bytes and makes a certificate about 50 times slower",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "acquisition",
+   "tried": "sweep, shortest path, two halves, every subset",
+   "kept": "sweep up to 16 open bits, two halves for up to 28 probes, chosen automatically",
+   "rejected_or_note": "shortest path does slightly less counted work at 16 bits but takes nearly three times as long",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "decoding",
+   "tried": "every state, fault patterns by syndrome",
+   "kept": "automatic: states while they are few, else patterns",
+   "rejected_or_note": "listing states at rank 18 takes about 180 times longer",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "fortification",
+   "tried": "greedy, greedy with repair, exact",
+   "kept": "exact for final plans, repaired greedy as start and fallback",
+   "rejected_or_note": "plain greedy costs about 19 percent more than exact, repaired greedy 6 percent",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "distinctions",
+   "tried": "listed in full, made on demand",
+   "kept": "listed in full where they fit; on demand kept for sets that do not",
+   "rejected_or_note": "on demand was about three times slower at 8 bits",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "instrument design",
+   "tried": "one bit, witness, global",
+   "kept": "global",
+   "rejected_or_note": "one-bit probes cost about 18 percent more in probe cost but almost nothing to choose",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "nonlinear decisions",
+   "tried": "stored table, evaluated on demand, decision diagram",
+   "kept": "on demand for one-off questions, tables when reused, diagrams beyond 16 bits",
+   "rejected_or_note": "diagrams are slower at 8 and 12 bits and level at 16",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "equivalence",
+   "tried": "product search, partition refinement",
+   "kept": "product search",
+   "rejected_or_note": "refinement is 16 to 46 times slower for one pair of starts",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "experiment planning",
+   "tried": "adaptive exact, fixed exact, one step, two steps ahead",
+   "kept": "adaptive exact up to 16 worlds",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "mechanism synthesis",
+   "tried": "best question, counterexamples, whole table",
+   "kept": "best question",
+   "rejected_or_note": "counterexamples needed fewer answers, but they come from a teacher who already knows the truth",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "loop settings",
+   "tried": "trial periods 0 to 48, exact and one-step planning, four planner budgets",
+   "kept": "trial of 48 fresh experiments, exact planner with work limit 20000, 4 steps ahead",
+   "rejected_or_note": "tie on score with one-step planning (3149 each on four tuning blocks); fewer broken contracts decided it (13 against 21)",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND1.json",
+    "receipts/TOURNAMENT-ROUND2.json",
+    "receipts/TOURNAMENT-ROUND3.json",
+    "receipts/TOURNAMENT-ROUND4.json",
+    "receipts/TOURNAMENT-ROUND5.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  },
+  {
+   "area": "search for a changed law",
+   "tried": "every candidate replayed from the start; shared beginning of the history",
+   "kept": "shared beginning",
+   "rejected_or_note": "about 4 times faster over the whole gate, with identical decisions on seed block 1",
+   "evidence": [
+    "receipts/ATTEMPT03-PIPELINE.json"
+   ]
+  },
+  {
+   "area": "economic dispatch gate (S8)",
+   "tried": "limit of 1100 per thousand of the best single choice's counted work",
+   "kept": "limit of 1250 per thousand",
+   "rejected_or_note": "The limit was raised before the freeze, after block 2 missed the old one (1158). Reason: a sweep step takes about a third of the time of a shortest-path step, so counted work misjudges the choice. On the final block the figure is 1182: a pass under the new limit, a miss under the old one",
+   "evidence": [
+    "receipts/FINAL-GATES.json",
+    "receipts/FINAL-TOURNAMENT.json"
+   ]
+  }
+ ]
+}

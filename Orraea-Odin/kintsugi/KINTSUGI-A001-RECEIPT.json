@@ -1,0 +1,139 @@
+{
+    "package":  "kintsugi-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "OWNER GO, 2026-12-24 (own proposal, no written charter)",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "c530559d40a29c0372a90fe0a409c39da15af8d267fb73d50c7a06dbe95a4f25",
+    "gates":  [
+                  {
+                      "gate":  "KS-G0 determinism and memory",
+                      "verdict":  "PASS",
+                      "checks":  4,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KS-G1 every hole there is",
+                      "verdict":  "PASS",
+                      "checks":  3088,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KS-G2 nothing smaller will do",
+                      "verdict":  "PASS",
+                      "checks":  12,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KS-G3 the pictures grow and heal",
+                      "verdict":  "PASS",
+                      "checks":  58,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KS-G4 wrong cells",
+                      "verdict":  "PASS",
+                      "checks":  8,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KS-G5 in any order",
+                      "verdict":  "PASS",
+                      "checks":  2400,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KS-G6 blueprints and snapshot",
+                      "verdict":  "PASS",
+                      "checks":  8,
+                      "failures":  0,
+                      "note":  ""
+                  }
+              ],
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "other_imports":  0,
+                    "src_context":  0
+                },
+    "hygiene_files":  13,
+    "tests_passed":  9,
+    "runs_byte_identical":  true,
+    "run_sha256":  "4ef9c05790b7484cc86cee4971d863cfd7b6ec07b09b58fd3f3761bd601c1a2c",
+    "gates_summary":  [
+                          "GATES_FAILED=0 CHECKS=5578 FACTS=49"
+                      ],
+    "byte_flip":  "BYTE_FLIP=DIGEST, exit code 4",
+    "tamper_sweep":  "TAMPER_BYTES=960 TRIED=16995 MISSED=0 INTACT=true FAULTS=[.NONE = 0, .SIZE = 1885, .DIGEST = 7682, .HEADER = 260, .CHAIN = 7168, .PROMISE = 0]",
+    "checker":  "CHECKED=73 MISMATCHES=0 FACTS_REPEATED=32/49 NOT_COVERED=arrows.square3.four_neighbours.10, arrows.square3.four_neighbours.9, block2.square3, block2.square4, block2.square5, block2.square6, block2.square7, block2.square8, fewer.square3.block2.states1, fewer.square4.block2.states2, hunt.cup7, one_by_one.wrong1.bowl6, one_by_one.wrong1.cup5, one_by_one.wrong1.cup7, wrong1.inside.square25, wrong1.inside.square49, wrong2.inside.bowl6",
+    "deliberate_faults":  [
+                              "CAUGHT outside_forgotten: unit tests",
+                              "CAUGHT outside_forgotten_above: unit tests",
+                              "CAUGHT one_direction_wrong: unit tests",
+                              "CAUGHT certain_guesses: unit tests",
+                              "CAUGHT certain_ignores_all_but_one: unit tests",
+                              "CAUGHT possible_always: unit tests",
+                              "CAUGHT fit_guesses: unit tests",
+                              "CAUGHT fit_drops_its_own: unit tests",
+                              "CAUGHT fit_loses_the_carry: unit tests",
+                              "CAUGHT fit_never_counts_eight: unit tests",
+                              "CAUGHT fit_weighs_ones_first: unit tests",
+                              "CAUGHT fit_ignores_a_neighbour: unit tests",
+                              "CAUGHT alone_dies: unit tests",
+                              "CAUGHT cells_do_not_wait: unit tests",
+                              "CAUGHT neighbours_not_woken: unit tests",
+                              "CAUGHT anything_is_whole: unit tests",
+                              "CAUGHT steps_miscounted: independent checker",
+                              "CAUGHT debt_forgets_the_seed: unit tests",
+                              "CAUGHT debt_skips_the_last_window: unit tests",
+                              "CAUGHT hunt_takes_worse: unit tests",
+                              "CAUGHT hunt_forgets_wrong_cells: unit tests",
+                              "CAUGHT hunt_breaks_the_promise: unit tests",
+                              "CAUGHT wrong_contents_left_out: unit tests",
+                              "CAUGHT frame_is_shown: unit tests",
+                              "CAUGHT rand_repeats: unit tests",
+                              "CAUGHT arrow_points_back: unit tests",
+                              "CAUGHT clash_hidden: unit tests",
+                              "CAUGHT tour_not_closed: unit tests",
+                              "CAUGHT cup4_one_cell_changed: unit tests",
+                              "CAUGHT cup7_one_cell_changed: unit tests",
+                              "CAUGHT bowl_one_cell_changed: gates",
+                              "CAUGHT bowl_seed_moved: gates",
+                              "CAUGHT seed_not_grown: unit tests",
+                              "CAUGHT holes_not_tried: unit tests",
+                              "CAUGHT wrong_cells_not_tried: unit tests",
+                              "CAUGHT spare_unchecked: unit tests",
+                              "CAUGHT cells_beyond_the_picture: unit tests",
+                              "CAUGHT root_skips_cells: independent checker",
+                              "CAUGHT root_skips_the_promise: tamper sweep",
+                              "CAUGHT digest_unchecked: tamper sweep",
+                              "CAUGHT chain_unchecked: tamper sweep",
+                              "CAUGHT head_unchecked: tamper sweep",
+                              "CAUGHT promise_unchecked: unit tests",
+                              "CLEAN_CONTROL=PASS FAULTS_CAUGHT=43/43"
+                          ],
+    "timing_host":  "QUIET_HOST_BLOCKED",
+    "timing_peak_working_set_bytes":  4329472,
+    "cpu_seconds":  {
+                        "checker":  0.4,
+                        "sweep":  0,
+                        "build":  8.8,
+                        "run2":  101.4,
+                        "timing":  1.2,
+                        "tests":  1.6,
+                        "faults":  1.8,
+                        "run1":  111.6,
+                        "flip":  0
+                    },
+    "cpu_note":  "own time of each command; the checker and the fault trials start child processes that are not counted",
+    "wall_seconds":  203
+}

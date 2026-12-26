@@ -1,0 +1,12 @@
+# CAP-EX-NIHILO-GOO-SWEEP-A001 · Negative Results, Failure Modes & Hard Seams
+
+Preserving every real failure mode and architectural boundary discovered between LIVE `CAP Ex-Nihilo` and `2D/3D GOO / PHYSIS` (these are mandatory design constraints for GMN):
+
+1. **Hard 62.5% Observation-Density Gate (`min_obs = 5/8 N²`):** On our initial 50%-observed (`128/256`) pass, live `CAP Ex-Nihilo` refused **100% (`0` births)** across all 14 matrices because `ex_try_crystallize` enforces `omega.count >= 5/8 * N²` (`160/256`). GMN pools feeding CAP for law discovery MUST sample at `>= 62.5%` density (e.g. `75%`+ or `100%` own-pool snapshots).
+2. **Sparse-Wire Certification Floor & `1`-Edge-Break Fragility:** Live `CAP Ex-Nihilo` requires `>= 4` rows/cols (`min_support = 4`), `>= 4` observed `Omega_A` samples per Toeplitz diagonal, and `>= 8` `Omega_B` entries before graduating a structure into `G`. Consequently:
+   - Sparse 1-row wires and `I2 G2_2D_CLAD_4x4` stay in exact sparse residual `E` (`b = 0`) rather than `G`.
+   - On `I6 2D_SLEEP_REHYD`, trying to rehydrate a `w = 1` wire from a **75%-observed pure-`G`** crystal left a single 1-edge `K = 2` break that dropped throughput **`496 → 0`** (`100%` blackout). Full `C = G + E` (100% pre-sleep own-pool snapshot) restored **`496 == 496`** bit-exactly.
+3. **Predictive-Coding Floor-Tax Trap (`I5`):** Sending tiny raw CAP residuals (`E_nov = 4, 16`) through carved `d = 6` goo results in **`0` arrival (`100%` eaten by the `dm = 1` floor)**! Residuals below the quadratic floor MUST be stealth-boosted (`CAP_G_GOO_E_BOOST` up to `252`) at TX and descaled at RX.
+4. **Stiff-CAP Inertia Lock-In (`I7`):** Coupling CAP to GOO with `enable_lifecycle = false` causes **catastrophic `100%` blackout (`ph1_V = 0`)** on an abrupt `90°` regime flip because the stale horizontal crystal blocks the new vertical blueprint. Counterfactual shelving (`reversals = 2`) and shelter reawakening (`wakes = 1`) are **mandatory** whenever CAP writes GOO blueprints.
+5. **Scale-Clamp Seam (`2 * trim_thresh = 24`):** Raw GOO permeability `K in [2..112]` exceeds CAP's default `trim_thresh = 12` (`scale <= 64`) and must be quantized/shifted (`(K - k_min) >> 3`) before ingestion into CAP.
+6. **Toeplitz Compression vs Multi-Atom Rank-1 Error Tradeoff (`I2 G1_1D_RING`):** On the 16-node ring Green's function, Ex-Nihilo's single `G3` Toeplitz atom cut memory nearly in half (`431 B` vs `839 B`) while 3-atom `Rank-1` achieved lower raw unseen error (`123` vs `177`).

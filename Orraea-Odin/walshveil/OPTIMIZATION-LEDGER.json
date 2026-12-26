@@ -1,0 +1,113 @@
+{
+ "rule": "settings were chosen on the tuning population (two rounds) and then fixed; benchmarks/final.json and the gates use other random inputs",
+ "populations": {
+  "tuning_seed": "0x57414c5348564c01",
+  "final_seed": "0x57414c5348564c02"
+ },
+ "entries": [
+  {
+   "area": "sign of a label at a probe",
+   "tried": "population count, bit folding, 256-entry table",
+   "kept": "population count for single signs; bit planes updated from probe to probe for whole schedules",
+   "rejected": "table (slowest); rebuilding the planes at every probe (1.8 times slower)",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "sign change of blocks",
+   "tried": "branch per number, mask, explicit SIMD",
+   "kept": "mask, left to the compiler",
+   "rejected": "branch (1.8 times slower); explicit SIMD (won one round, lost one)",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "range check and energy",
+   "tried": "one OR over |x| or |x|-1 with a second look; one OR over |x|; 64-bit against 32-bit factors",
+   "kept": "one OR over |x|, 32-bit factors up to 26 bits",
+   "rejected": "the two-look version: the work around one call fell from 5.8 to 1.6 ns per number",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "zero channel",
+   "tried": "running sum, stored responses with a transform",
+   "kept": "running sum",
+   "rejected": "storing (1.6 times slower, 32 times the memory)",
+   "evidence": [
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "transform layout",
+   "tried": "column by column, rows with two or four at a time, tiles of 8, 64, 256 and all columns",
+   "kept": "rows, four at a time, no tiles",
+   "rejected": "columns; tiles",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "a few channels",
+   "tried": "one sum per channel, folding for the first 2^p, full transform",
+   "kept": "per channel below about seven channels of 64, full transform above; folding whenever the first 2^p are wanted",
+   "rejected": "",
+   "evidence": [
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "colouring",
+   "tried": "block order, by degree, DSATUR, recolouring, bounded exact search",
+   "kept": "DSATUR, then exact search up to 64 blocks",
+   "rejected": "block order (up to 3 colours more, but 4 to 11 times faster)",
+   "evidence": [
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "labels under a known graph",
+   "tried": "injective, coloured, coloured with audit, isolation",
+   "kept": "coloured, with audit when the graph is in doubt",
+   "rejected": "",
+   "evidence": [
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "area": "audit",
+   "tried": "full injective schedule, one random bit, one bit of the block number at a time, own label for one suspect",
+   "kept": "bit by bit (24 calls), then the suspect's own label (8)",
+   "rejected": "one random bit",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "area": "shield labels",
+   "tried": "counting up, odd, EBCH16, EBCH64, one bit per block, labels made for listed terms",
+   "kept": "the smallest that proves the asked radius; labels for listed terms when the terms are known (4 probes instead of 8,192 for 30 five-block terms)",
+   "rejected": "",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "area": "dispatch prices",
+   "tried": "first guesses; prices measured in tuning round 2",
+   "kept": "measured prices, with separate ones for channels and matrix rows",
+   "rejected": "a quarter of the per-call price for each channel, which made selection never win",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  }
+ ]
+}

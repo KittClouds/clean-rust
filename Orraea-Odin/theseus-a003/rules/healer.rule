@@ -1,0 +1,125 @@
+# The healing rule. Every cell carries this program as data, together with everything it works on.
+# It treats its own instructions exactly like the rest of the body: words that are repaired by a vote.
+
+j = r1          # word being repaired
+i = r2
+three = r3
+who = r4        # a cell to ask: place * 256 + dy * 16 + dx
+mask = r4
+x = r5
+best = r6       # the word that wins the vote
+n = r7
+sick = r8       # a cell of the own sheet that disagreed
+sheet = r9
+at = r10
+t = r11
+ring = r12
+wrap = r13
+asks = r14
+dice = r15      # the physics rolls this one before every run
+zero = r0
+
+        set wrap 31
+        set asks 192
+        set ring 36
+        set three 3
+        set j 48
+
+# ---- hold a vote on every word of the body, the last one first
+word:   inc j -1
+        or at j j
+        set sheet 0
+        less t j ring
+        jnz t vote
+        sub sheet j ring        # words 40 to 47 are copies of what the places before and after hold
+        and at sheet three
+        shr sheet sheet 2
+        shl sheet sheet 8
+        add at at ring
+
+vote:   set n 0                 # find the only word that more than half can agree on
+        set i 32
+hear:   inc i -1
+        add who i dice
+        and who who wrap
+        byte who who asks
+        add who who sheet
+        get x at who
+        xor t x best
+        jz t same
+        jnz n other
+        or best x x
+        inc n 2
+other:  inc n -2
+same:   inc n 1
+        jnz i hear
+
+count:  set n 0                 # do more than half really agree, and who does not?
+        set i 32
+again:  inc i -1
+        add who i dice
+        and who who wrap
+        byte who who asks
+        add who who sheet
+        get x at who
+        xor t x best
+        jz t agree
+        jnz sheet slow          # cells of other places are for others to mend
+        shr t t 6
+        jz t mark               # the same time and another value
+        less t j ring
+        jz t slow               # another time: it may only be slow
+mark:   or sick who who
+slow:   inc n -1
+agree:  inc n 1
+        jnz i again
+
+judge:  set t 17
+        less t n t
+        jz t sure
+        jz sheet keep           # nothing better is known: keep the own word
+        or best zero zero       # but what another place holds is not for this cell to guess
+sure:   put best j zero
+keep:   jnz j word
+
+# ---- one step of the computation, in whichever of the four slots it is due
+        set i 4
+        set asks 224
+slot:   inc i -1
+        add at i ring
+        get x at zero           # the own value at time t
+        inc at 4
+        get best at zero        # what the place before had at time t
+        set t 2
+        xor at at t
+        inc at 4
+        get n at zero           # the place after must have reached t - 2, or it would lose what it still needs
+        shr n n 6
+        inc n 2
+        shr t x 6
+        xor n n t
+        jnz n wait
+        shr n best 6
+        xor n n t
+        jnz n wait
+        set mask 15
+        and x x mask
+        set mask 48
+        and best best mask
+        or x x best
+        byte x x asks           # look the answer up
+        inc t 1
+        shl n t 6
+        or x x n
+        and t t three
+        add t t ring
+        put x t zero
+wait:   jnz i slot
+
+# ---- one hand: write the whole body over a cell that disagreed (over itself if nobody did)
+        set j 48
+give:   inc j -1
+        get x j zero
+        put x j sick
+        jnz j give
+        rest

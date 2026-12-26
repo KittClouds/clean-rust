@@ -1,0 +1,89 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#define COUNTS_COVER true
+#include "common.glsl"
+
+uint64_t x[26][8], y[8];
+
+// All tables on the bits a, b (and c) of three lanes; returns the score, and the table through `tab`.
+uint pair_score(uint a, uint b, uint n, out uint tab) {
+    uint all = n * 64u, na = 0u, nb = 0u, nab = 0u, ya = 0u, yb = 0u, yab = 0u, yy = 0u;
+    for (uint w = 0u; w < n; w++) {
+        uint64_t p = x[a][w], q = x[b][w], z = y[w];
+        na += many(p); nb += many(q); nab += many(p & q);
+        ya += many(p & z); yb += many(q & z); yab += many(p & q & z); yy += many(z);
+    }
+    uint count[4] = uint[4](all - na - nb + nab, na - nab, nb - nab, nab);
+    uint ones[4] = uint[4](yy - ya - yb + yab, ya - yab, yb - yab, yab);
+    uint score = 0u; tab = 0u;
+    for (uint c = 0u; c < 4u; c++) {
+        score += max(ones[c], count[c] - ones[c]);
+        if (2u * ones[c] > count[c]) tab |= 1u << c;
+    }
+    return score;
+}
+uint triple_score(uint a, uint b, uint c, uint n, out uint tab) {
+    uint score = 0u; tab = 0u;
+    for (uint cell = 0u; cell < 8u; cell++) {
+        uint64_t fa = (cell & 1u) != 0u ? 0UL : ~0UL, fb = (cell & 2u) != 0u ? 0UL : ~0UL, fc = (cell & 4u) != 0u ? 0UL : ~0UL;
+        uint all = 0u, ones = 0u;
+        for (uint w = 0u; w < n; w++) {
+            uint64_t in_cell = (x[a][w] ^ fa) & (x[b][w] ^ fb) & (x[c][w] ^ fc);
+            all += many(in_cell); ones += many(in_cell & y[w]);
+        }
+        score += max(ones, all - ones);
+        if (2u * ones > all) tab |= 1u << cell;
+    }
+    return score;
+}
+
+void game() {
+    const uint LANES[3] = uint[3](7u, 8u, 13u), SEES[3] = uint[3](3u, 4u, 4u), UNITS[3] = uint[3](7u, 14u, 13u), WORDS[3] = uint[3](1u, 4u, 8u);
+    uint size = factor(0), wiring = factor(1), m = factor(2) + 2u, fn = factor(3), n = WORDS[factor(5)];
+    uint v = LANES[size], many_units = UNITS[size];
+    uint units[14];
+    for (uint u = 0u; u < 14u; u++) units[u] = wiring == 2u ? 0u : wires[(size * 2u + wiring) * 14u + u];
+    if (wiring == 2u) for (uint u = 0u; u < many_units; u++) for (uint k = 0u; k < SEES[size]; k++) units[u] |= 1u << other(v, units[u]);
+    uint lanes = 0u, want = 0u;
+    for (uint i = 0u; i < m; i++) lanes |= 1u << other(v, lanes);
+    for (uint l = 0u; l < v; l++) if (((lanes >> l) & 1u) != 0u) want |= 1u << (2u * l + below(2u));
+    for (uint w = 0u; w < n; w++) {
+        uint64_t both = ~0UL, either = 0UL;
+        for (uint ch = 0u; ch < 2u * v; ch++) {
+            x[ch][w] = next();
+            if (((want >> ch) & 1u) != 0u) { both &= x[ch][w]; either ^= x[ch][w]; }
+        }
+        y[w] = (fn == 1u ? both : either) ^ wrong_labels(factor(4));
+    }
+    uint right = fn == 0u ? (m == 3u ? 0x96u : 0x6u) : (m == 3u ? 0x80u : 0x8u);
+    uint best = 0u, chosen = 0u, table = 0u, tab;
+    for (uint u = 0u; u < many_units; u++) {
+        uint seen = units[u];
+        covered = covered || (seen & lanes) == lanes;
+        // Groups in the order of their numbers: highest lane first in rank.
+        for (uint c = 0u; c < v; c++) {
+            if (((seen >> c) & 1u) == 0u) continue;
+            for (uint b = 0u; b < c; b++) {
+                if (((seen >> b) & 1u) == 0u) continue;
+                if (m == 2u) {
+                    for (uint code = 0u; code < 4u; code++) {
+                        uint p = 2u * b + (code & 1u), q = 2u * c + (code >> 1);
+                        uint score = pair_score(p, q, n, tab);
+                        if (score > best) { best = score; table = tab; chosen = (1u << p) | (1u << q); }
+                    }
+                    continue;
+                }
+                for (uint a = 0u; a < b; a++) {
+                    if (((seen >> a) & 1u) == 0u) continue;
+                    for (uint code = 0u; code < 8u; code++) {
+                        uint p = 2u * a + (code & 1u), q = 2u * b + ((code >> 1) & 1u), r = 2u * c + (code >> 2);
+                        uint score = triple_score(p, q, r, n, tab);
+                        if (score > best) { best = score; table = tab; chosen = (1u << p) | (1u << q) | (1u << r); }
+                    }
+                }
+            }
+        }
+    }
+    good = chosen == want && table == right;
+    extra = (best << 8) ^ chosen;
+}

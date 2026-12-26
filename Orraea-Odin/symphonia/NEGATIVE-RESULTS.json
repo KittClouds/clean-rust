@@ -1,0 +1,171 @@
+{
+ "results": [
+  {
+   "id": "N01",
+   "finding": "Oscillator max-cut has no significant advantage over greedy search with restarts at equal work; phases alone are far worse than either",
+   "gate": "G05",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N02",
+   "finding": "Phase start gives graph colouring nothing over a random start: the tabu repair does the solving, and phases only add work",
+   "gate": "G08",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N03",
+   "finding": "Reading feature groups from oscillator phases binds wrong pairs once more than about two groups share a dial, at hundreds of times the work of reading the learned scores directly",
+   "gate": "G07",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N04",
+   "finding": "Phase-coded messages need many line reads per symbol against one for an explicit message; useful only where the link can carry nothing but pulses",
+   "gate": "G14",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N05",
+   "finding": "Conservative pairwise exchange keeps exact totals but synchronizes less tightly than plain per-node gain in five of six graph families (it was tighter only where the graph is in two unconnected parts and neither can meet)",
+   "gate": "G22",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N06",
+   "finding": "Rings mostly settle into evenly turned states and never synchronize; chains need more than 4096 ticks; nudging does not help",
+   "gate": "G03",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N07",
+   "finding": "The inherited entrainment weights do as well or slightly better on clean, coprime and noisy rhythms and through 60-tick blackouts; the frozen ones win on locked, drifting, shifted and changing rhythms and raise about a twentieth of the false alarms on pure noise. After an abrupt shift or change of period, autocorrelation is slightly better than either",
+   "gate": "G16 G17 G18",
+   "evidence": [
+    "receipts/FINAL-GATES.json",
+    "receipts/TOURNAMENT-ROUND8.json"
+   ]
+  },
+  {
+   "id": "N08",
+   "finding": "The rhythm bank costs about twice the counted work of the windowed autocorrelation control, whose own count is a rough estimate",
+   "gate": "G16",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N09",
+   "finding": "Coordination without a conductor sends hundreds of times more messages than a central greedy planner and gives about half its running time",
+   "gate": "G21",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N10",
+   "finding": "The compact membership store is several times slower per tick than full histograms; it pays only in memory (512 against 8192 bytes)",
+   "gate": "G29",
+   "evidence": [
+    "benchmarks/NATIVE-TIMING.json",
+    "receipts/TIMING-BEFORE-OPTIMISATION.txt"
+   ]
+  },
+  {
+   "id": "N11",
+   "finding": "For one small three-way obligation the compiled countdown is not faster per tick than polling with hardware remainders; compiling pays through event jumps and by avoiding division",
+   "gate": "G29",
+   "evidence": [
+    "benchmarks/NATIVE-TIMING.json",
+    "receipts/TIMING-BEFORE-OPTIMISATION.txt"
+   ]
+  },
+  {
+   "id": "N12",
+   "finding": "The histogram step for complete graphs loses to the plain step at 256 nodes; it pays only for thousands of nodes",
+   "gate": "G29",
+   "evidence": [
+    "benchmarks/NATIVE-TIMING.json"
+   ]
+  },
+  {
+   "id": "N13",
+   "finding": "Renting a representation can cost up to twice the better fixed choice; with sparse use over a long life it did pay nearly that",
+   "gate": "S8",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  },
+  {
+   "id": "N14",
+   "finding": "The sparse remainder table for pairwise exchange overflows on dense graphs and then breaks remainder custody for the dropped edges (counted, never silent)",
+   "gate": "G22",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  }
+ ],
+ "failed_attempts": [
+  {
+   "attempt": 1,
+   "failed": [
+    "G21 a node with a clock 100000 ticks away never ran",
+    "G25 the test expected a refusal below the real overflow bound (harness fault)",
+    "G26 an ambiguous feature was obeyed 1791 times; coincidences served in 3567 of 5957 cases; noise caused 41 runs",
+    "G27 two bytes of padding made the state image non-canonical"
+   ],
+   "evidence": [
+    "receipts/ATTEMPT01-GATES.json"
+   ]
+  },
+  {
+   "attempt": 2,
+   "failed": [
+    "G21 recovery after a partition took 24000 ticks or never came",
+    "G26 an ambiguous feature was obeyed 54 times",
+    "G27 padding"
+   ],
+   "evidence": [
+    "receipts/ATTEMPT02-GATES.json"
+   ]
+  },
+  {
+   "attempt": 3,
+   "failed": [],
+   "note": "repaired gates only",
+   "evidence": [
+    "receipts/ATTEMPT03-GATES-PARTIAL-SET.json"
+   ]
+  },
+  {
+   "attempt": 4,
+   "failed": [],
+   "note": "all gates on the first evaluation block, which was spent by then; spare blocks showed the pass was partly luck",
+   "evidence": [
+    "receipts/ATTEMPT04-GATES.json",
+    "receipts/SPARE-BLOCK-CHECKS.json"
+   ]
+  },
+  {
+   "attempt": 5,
+   "failed": [
+    "G30 the seal script looked for the final evidence files before it had copied them into place (script fault; gates and measurements were unaffected)"
+   ],
+   "note": "first run of the frozen code on seed block 900001; the rerun after the script fix gives a byte-identical gates file, SHA-256 7379a8c9ed6f0ce58ee06a400787208c41183185325a24db953be55af1d88660",
+   "evidence": [
+    "receipts/FINAL-GATES.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+    "package":  "qst-v3-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "OWNER GO \u0027Build QST-V3\u0027, 2026-12-24 (no written charter)",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "f120eb5a428083f058f7a40394f1c36ff0bea8c1e4e69f883aa3471eea19e873",
+    "gates":  [
+                  {
+                      "gate":  "Q3-G0 determinism and memory",
+                      "verdict":  "PASS",
+                      "checks":  3,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G1 rivals score as sealed",
+                      "verdict":  "PASS",
+                      "checks":  80,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G2 skipping transforms is exact",
+                      "verdict":  "PASS",
+                      "checks":  182,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G3 evidence stays in bounds",
+                      "verdict":  "PASS",
+                      "checks":  240000,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G4 parity against QST-V2",
+                      "verdict":  "PASS",
+                      "checks":  42,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G5 single targets against QST-V2",
+                      "verdict":  "PASS",
+                      "checks":  10,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G6 the streams of nemesis",
+                      "verdict":  "PASS",
+                      "checks":  9,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "Q3-G7 receipts and snapshot",
+                      "verdict":  "PASS",
+                      "checks":  757,
+                      "failures":  0,
+                      "note":  ""
+                  }
+              ],
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "other_imports":  0,
+                    "src_context":  0
+                },
+    "hygiene_files":  12,
+    "tests_passed":  9,
+    "runs_byte_identical":  true,
+    "run_sha256":  "49879c01f53e63dfc4d810a890875396e7361f2aab5ac28a3c64412b648e1d1f",
+    "gates_summary":  [
+                          "GATES_FAILED=0 CHECKS=241083 FACTS=288"
+                      ],
+    "byte_flip":  "BYTE_FLIP=DIGEST, exit code 4",
+    "tamper_sweep":  "PARITY_EITHER TAMPER_BYTES=320 TRIED=5477 MISSED=0 INTACT=true FAULTS=[.NONE = 0, .SIZE = 601, .DIGEST = 2564, .HEADER = 262, .REPLAY = 2050]\nPARITY_KNOWN TAMPER_BYTES=320 TRIED=5477 MISSED=0 INTACT=true FAULTS=[.NONE = 0, .SIZE = 601, .DIGEST = 2564, .HEADER = 263, .REPLAY = 2049]\nONE_HOT TAMPER_BYTES=320 TRIED=5477 MISSED=0 INTACT=true FAULTS=[.NONE = 0, .SIZE = 601, .DIGEST = 2564, .HEADER = 263, .REPLAY = 2049]",
+    "checker":  "CHECKED=220 MISMATCHES=0 FACTS_REPEATED=173/288 NOT_COVERED=115 facts: most of 64 and 256 signs, the stress runs, skip_exhaustive, hot_calls",
+    "deliberate_faults":  [
+                              "CAUGHT walsh_row: unit tests",
+                              "CAUGHT sign_dropped_at_start: unit tests",
+                              "CAUGHT start_ignores_size: unit tests",
+                              "CAUGHT skip_too_eager: unit tests",
+                              "CAUGHT skip_leaves_evidence: unit tests",
+                              "CAUGHT skip_ignores_level: unit tests",
+                              "CAUGHT no_floor: unit tests",
+                              "CAUGHT turned_scored_as_is: unit tests",
+                              "CAUGHT known_sign_ignored: unit tests",
+                              "CAUGHT change_one_too_early: unit tests",
+                              "CAUGHT change_forgets_all: unit tests",
+                              "CAUGHT old_answer_forgotten: unit tests",
+                              "CAUGHT new_answer_keeps_evidence: unit tests",
+                              "CAUGHT top_not_renewed: unit tests",
+                              "CAUGHT turned_code_lost: unit tests",
+                              "CAUGHT slow_window: unit tests",
+                              "CAUGHT start_not_a_mean: unit tests",
+                              "CAUGHT need_table: unit tests",
+                              "CAUGHT need_uncapped: unit tests",
+                              "CAUGHT level_index: unit tests",
+                              "CAUGHT hit_takes_nothing: unit tests",
+                              "CAUGHT hot_change_forgets: independent checker",
+                              "CAUGHT hot_old_answer_forgotten: unit tests",
+                              "CAUGHT hot_level_before_change: unit tests",
+                              "CAUGHT hot_window: independent checker",
+                              "CAUGHT gain_table: independent checker",
+                              "CAUGHT root_skips_level: gates",
+                              "CAUGHT root_skips_status: gates",
+                              "CAUGHT input_unchecked: unit tests",
+                              "CAUGHT answer_hides_turn: independent checker",
+                              "CAUGHT change_misses_turn: independent checker",
+                              "CAUGHT refusal_not_counted: unit tests",
+                              "CAUGHT v2_need_table: gates",
+                              "CAUGHT v2_keeps_evidence: gates",
+                              "CAUGHT v2_signed_is_plain: gates",
+                              "CAUGHT one_strike: unit tests",
+                              "CAUGHT tie_is_an_answer: unit tests",
+                              "CAUGHT clipped_ceiling: independent checker",
+                              "CAUGHT noise_off_by_one: gates",
+                              "CAUGHT turning_never: independent checker",
+                              "CAUGHT noise_does_not_change: independent checker",
+                              "CAUGHT score_of_another_rule: gates",
+                              "CAUGHT two_standard_errors: unit tests",
+                              "CAUGHT loser_can_be_clear: unit tests",
+                              "CAUGHT nemesis_other_streams: gates",
+                              "CAUGHT digest_unchecked: tamper sweep",
+                              "CAUGHT replay_unchecked: tamper sweep",
+                              "CAUGHT head_unchecked: tamper sweep",
+                              "CAUGHT mode_unchecked: unit tests",
+                              "CLEAN_CONTROL=PASS FAULTS_CAUGHT=49/49"
+                          ],
+    "timing_host":  "QUIET_HOST",
+    "timing_peak_working_set_bytes":  4222976,
+    "cpu_seconds":  {
+                        "checker":  0.4,
+                        "sweep":  0,
+                        "build":  6.8,
+                        "run2":  3.3,
+                        "timing":  0,
+                        "tests":  2.3,
+                        "faults":  1.8,
+                        "run1":  3,
+                        "flip":  0
+                    },
+    "cpu_note":  "own time of each command; the checker and the fault trials start child processes that are not counted",
+    "wall_seconds":  120
+}

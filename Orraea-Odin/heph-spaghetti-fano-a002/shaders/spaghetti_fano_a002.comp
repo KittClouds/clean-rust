@@ -1,0 +1,384 @@
+#version 460
+// ============================================================================
+// HEPH-SPAGHETTI-FANO-A002 · Pure-Integer Vulkan 1.3 Compute Shader
+// Bit-exact twin of `src/sf2_cpu_ref.odin`! Zero floats, zero doubles.
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint seed_geom; uint reinf_id; uint noise_id; uint habitat;
+    uint seed; uint ticks; uint pad0; uint pad1;
+};
+
+struct CellResult {
+    uint correct_all; uint correct_post; uint switches; uint fusions;
+    uint work_ops; uint msg_hops; uint trust_blocks; uint state_digest;
+};
+
+layout(std430, binding = 0) readonly  buffer TasksBuf  { TaskSpec   tasks[];   };
+layout(std430, binding = 1) readonly  buffer DummyBuf  { uint       dummy[];   };
+layout(std430, binding = 2) writeonly buffer OutBuf    { CellResult results[]; };
+
+layout(push_constant) uniform Push { uint count; uint pad0; uint pad1; uint pad2; } pc;
+
+uint sf2_lcg(inout uint s) { s = s * 1664525u + 1013904223u; return s; }
+
+uint sf2_in_mask(uint sg, bool patched, uint u) {
+    if (!patched) {
+        if (sg == 0u) return (u == 0u) ? 0x7Eu : 0x01u;
+        if (sg == 1u) return 1u << ((u == 0u) ? 6u : (u - 1u));
+        if (sg == 2u) { uint m[7] = uint[7](0x5Au,0x35u,0x6Au,0x55u,0x2Bu,0x56u,0x2Du); return m[u]; }
+        if (sg == 3u) { uint m[7] = uint[7](0x60u,0x41u,0x03u,0x06u,0x0Cu,0x18u,0x30u); return m[u]; }
+        if (sg == 4u) return (u == 0u) ? 0u : (1u << (u - 1u));
+        return 0x7Fu ^ (1u << u);
+    } else {
+        if (sg == 0u) {
+            if (u == 0u) return 0x7Eu;
+            uint pr = (u == 1u) ? 6u : (u - 1u);
+            return 1u | (1u << pr);
+        }
+        if (sg == 1u) {
+            uint base = 1u << ((u == 0u) ? 6u : (u - 1u));
+            if (u == 3u) base |= 1u;
+            if (u == 4u) base |= (1u << 1u);
+            if (u == 5u) base |= (1u << 2u);
+            if (u == 2u) base |= (1u << 6u);
+            return base;
+        }
+        if (sg == 2u) { uint m[7] = uint[7](0x7Eu,0x35u,0x6Bu,0x55u,0x2Bu,0x57u,0x2Du); return m[u]; }
+        if (sg == 3u) { uint m[7] = uint[7](0x66u,0x45u,0x03u,0x07u,0x0Du,0x1Bu,0x33u); return m[u]; }
+        if (sg == 4u) {
+            if (u == 0u) return (1u << 6u);
+            if (u == 3u) return (1u << 2u) | 1u;
+            return 1u << (u - 1u);
+        }
+        uint prev = (u == 0u) ? 6u : (u - 1u);
+        return (0x0Fu | (1u << prev)) & ~(1u << u);
+    }
+}
+
+uint sf2_node_role(bool permute, uint u) {
+    if (!permute) { uint r[7] = uint[7](1u,2u,3u,4u,5u,6u,7u); return r[u]; }
+    uint r[7] = uint[7](7u,2u,4u,3u,1u,5u,6u); return r[u];
+}
+
+uint sf2_eval_base4(uint lid, uint x_raw, uint xp_raw) {
+    int x = int(x_raw) - 8;
+    if (lid == 0u) return x_raw & 7u;
+    if (lid == 1u) return (7u - (x_raw & 7u)) & 7u;
+    if (lid == 2u) return (x_raw ^ xp_raw) & 7u;
+    if (lid == 3u) return ((uint(x * x) >> 2u) + (xp_raw & 3u)) & 7u;
+    return 0u;
+}
+
+uint sf2_exec_nemesis(uint code, uint x_raw, uint xp_raw) {
+    uint op1 = (code >> 4u) & 3u; uint arg1 = (code >> 2u) & 3u; uint op2 = code & 3u;
+    uint rhs1 = 0u;
+    if (arg1 == 0u) rhs1 = xp_raw & 7u;
+    else if (arg1 == 1u) rhs1 = (xp_raw >> 1u) & 7u;
+    else if (arg1 == 2u) rhs1 = 3u;
+    else rhs1 = 5u;
+    uint r = x_raw & 7u;
+    if (op1 == 0u) r = (r + rhs1) & 7u;
+    else if (op1 == 1u) r = (r ^ rhs1) & 7u;
+    else if (op1 == 2u) r = (r + 8u - rhs1) & 7u;
+    else r = ((r >> 1u) + rhs1) & 7u;
+    if (op2 == 0u) r = (r + 1u) & 7u;
+    else if (op2 == 1u) r = (r ^ 5u) & 7u;
+    else if (op2 == 2u) r = (7u - r) & 7u;
+    else r = (r + (xp_raw & 3u)) & 7u;
+    return r;
+}
+
+uint sf2_eval_prog(uint pid, uint x_raw, uint xp_raw, inout uint ops) {
+    ops += 1u;
+    if (pid < 4u) return sf2_eval_base4(pid, x_raw, xp_raw);
+    if (pid >= 64u) return sf2_exec_nemesis(pid - 64u, x_raw, xp_raw);
+    if (pid >= 16u && pid < 32u) {
+        uint c = pid - 16u;
+        return (x_raw >= 8u) ? sf2_eval_base4((c >> 2u) & 3u, x_raw, xp_raw) : sf2_eval_base4(c & 3u, x_raw, xp_raw);
+    }
+    return 0u;
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) return;
+    TaskSpec task = tasks[gid];
+    uint rng = task.seed ^ 0x5FA22002u;
+    if (rng == 0u) rng = 0x12345678u;
+    uint ntbl[8] = uint[8](69u,86u,99u,113u,76u,91u,105u,118u);
+    uint novel_prog = ntbl[task.seed & 7u];
+
+    bool wire_patch = (task.reinf_id & 1u) != 0u;
+    bool smart_org  = (task.reinf_id & 2u) != 0u;
+
+    uint n_law[7]=uint[7](0u,1u,2u,3u,0u,1u,2u);
+    uint n_shelter[7]=uint[7](0u,1u,2u,3u,0u,1u,2u);
+    uint n_wt[7]=uint[7](4u,4u,4u,4u,4u,4u,4u);
+    uint n_lag[7]=uint[7](0u,0u,0u,0u,0u,0u,0u);
+    uint n_prov[7]=uint[7](0u,0u,0u,0u,0u,0u,0u);
+    uint n_pwins[7]=uint[7](0u,0u,0u,0u,0u,0u,0u);
+    uint n_pmode[7]=uint[7](0u,0u,0u,0u,0u,0u,0u);
+    uint n_calm[7]=uint[7](0u,0u,0u,0u,0u,0u,0u);
+    uint n_fcalm[7]=uint[7](0u,0u,0u,0u,0u,0u,0u);
+    uint n_ctx[7][3];
+    for (uint u=0u; u<7u; u++) { n_ctx[u][0]=u&3u; n_ctx[u][1]=(u+1u)&3u; n_ctx[u][2]=(u+2u)&3u; }
+
+    uint hx[8]=uint[8](0u,0u,0u,0u,0u,0u,0u,0u);
+    uint hxp[8]=uint[8](0u,0u,0u,0u,0u,0u,0u,0u);
+    uint hy[8]=uint[8](0u,0u,0u,0u,0u,0u,0u,0u);
+    uint env_true_hist[8]=uint[8](0u,0u,0u,0u,0u,0u,0u,0u);
+
+    uint correct_all=0u; uint correct_post=0u; uint switches=0u;
+    uint fusions=0u; uint work_ops=0u; uint msg_hops=0u; uint trust_blocks=0u;
+    uint xp_raw=8u; uint ctx3=0u;
+    uint ticks = (task.ticks > 0u) ? task.ticks : 128u;
+    uint fl0[7]=uint[7](0u,1u,2u,3u,4u,5u,6u);
+    uint fl1[7]=uint[7](1u,2u,3u,4u,5u,6u,0u);
+    uint fl2[7]=uint[7](3u,4u,5u,6u,0u,1u,2u);
+
+    for (uint t = 0u; t < ticks; t++) {
+        uint x_raw = (sf2_lcg(rng) >> 16u) & 15u;
+        uint y_true = 0u; uint dops = 0u;
+        if (task.habitat == 0u) y_true = sf2_eval_prog((t >> 4u) & 3u, x_raw, xp_raw, dops);
+        else if (task.habitat == 1u) y_true = sf2_eval_prog((t >= 64u && t < 96u) ? 1u : 0u, x_raw, xp_raw, dops);
+        else if (task.habitat == 2u) y_true = sf2_eval_prog((t < 40u) ? 0u : 2u, x_raw, xp_raw, dops);
+        else if (task.habitat == 3u) y_true = sf2_eval_prog(ctx3, x_raw, xp_raw, dops);
+        else if (task.habitat == 4u) {
+            if (t < 32u) y_true = sf2_eval_prog(0u, x_raw, xp_raw, dops);
+            else if (t < 64u) y_true = sf2_eval_prog(2u, x_raw, xp_raw, dops);
+            else if (t < 96u) y_true = sf2_eval_prog(18u, x_raw, xp_raw, dops);
+            else y_true = sf2_eval_prog(novel_prog, x_raw, xp_raw, dops);
+        } else if (task.habitat == 5u) y_true = (sf2_lcg(rng) >> 20u) & 7u;
+        else if (task.habitat == 6u) {
+            if (t < 32u) y_true = sf2_eval_prog(0u, x_raw, xp_raw, dops);
+            else if (t < 80u) y_true = sf2_eval_prog(1u, x_raw, xp_raw, dops);
+            else y_true = sf2_eval_prog(2u, x_raw, xp_raw, dops);
+        } else y_true = sf2_eval_prog(((t & 1u) == 0u) ? 0u : 2u, x_raw, xp_raw, dops);
+
+        uint slot_t = t & 7u;
+        env_true_hist[slot_t] = y_true;
+
+        uint n_pred[7] = uint[7](0u,0u,0u,0u,0u,0u,0u);
+        uint votes[8]  = uint[8](0u,0u,0u,0u,0u,0u,0u,0u);
+        for (uint u = 0u; u < 7u; u++) {
+            uint lid = n_law[u]; uint pm = n_pmode[u];
+            if (pm == 1u) lid = n_ctx[u][ctx3];
+            else if (pm == 2u) lid = n_ctx[u][(x_raw >= 8u) ? 1u : 0u];
+            else if (pm == 3u) lid = n_ctx[u][t & 1u];
+            n_pred[u] = sf2_eval_prog(lid, x_raw, xp_raw, work_ops);
+        }
+        for (uint u = 0u; u < 7u; u++) {
+            uint p = n_pred[u]; uint w = n_wt[u];
+            if (sf2_node_role(smart_org, u) == 5u) {
+                uint inm = sf2_in_mask(task.seed_geom, wire_patch, u);
+                uint ag = 0u;
+                for (uint v = 0u; v < 7u; v++) if (((inm >> v) & 1u) != 0u && n_pred[v] == p) ag += 1u;
+                w += ag << 1u;
+            }
+            votes[p] += w;
+        }
+        if (task.seed_geom == 2u) {
+            for (uint li = 0u; li < 7u; li++) {
+                uint a = fl0[li]; uint b = fl1[li]; uint c = fl2[li];
+                if (n_pred[a] == n_pred[b] && n_pred[b] == n_pred[c]) {
+                    votes[n_pred[a]] += (n_wt[a] + n_wt[b] + n_wt[c]) >> 1u;
+                }
+            }
+        }
+        uint y_hat = 0u; uint best_v = 0u;
+        for (uint sym = 0u; sym < 8u; sym++) if (votes[sym] > best_v) { best_v = votes[sym]; y_hat = sym; }
+        if (y_hat == y_true) { correct_all += 1u; if (t >= 64u) correct_post += 1u; }
+
+        uint y_obs = y_true;
+        if (task.habitat == 2u && t >= 4u) y_obs = env_true_hist[(t - 4u) & 7u];
+        else if (task.habitat == 6u) {
+            if (t >= 32u && t < 80u) y_obs = env_true_hist[(t - 2u) & 7u];
+            else if (t >= 80u) y_obs = env_true_hist[(t - 4u) & 7u];
+        }
+        if (task.habitat == 1u && t >= 32u && t < 64u) {
+            if (t == 32u || ((sf2_lcg(rng) >> 16u) & 3u) == 0u) y_obs = y_obs ^ 7u;
+        }
+        if (task.noise_id == 1u && task.habitat != 5u) {
+            if (((sf2_lcg(rng) >> 16u) & 255u) < 51u) y_obs = 0u;
+        }
+        hx[slot_t] = x_raw; hxp[slot_t] = xp_raw; hy[slot_t] = y_obs;
+
+        uint prev_law[7]; uint prev_lag[7]; uint prev_wt[7]; uint prev_pm[7]; uint prev_ctx[7][3];
+        for (uint u = 0u; u < 7u; u++) {
+            prev_law[u]=n_law[u]; prev_lag[u]=n_lag[u]; prev_wt[u]=n_wt[u]; prev_pm[u]=n_pmode[u];
+            prev_ctx[u][0]=n_ctx[u][0]; prev_ctx[u][1]=n_ctx[u][1]; prev_ctx[u][2]=n_ctx[u][2];
+        }
+
+        for (uint u = 0u; u < 7u; u++) {
+            uint role = sf2_node_role(smart_org, u);
+            uint inm = sf2_in_mask(task.seed_geom, wire_patch, u);
+            uint best_nb_w = 0u; uint nb_law = prev_law[u]; uint nb_lag = prev_lag[u]; uint nb_pm = prev_pm[u];
+            bool nb_has = false; uint nb_u = u;
+            for (uint v = 0u; v < 7u; v++) {
+                if (((inm >> v) & 1u) != 0u) {
+                    msg_hops += 1u;
+                    if (prev_wt[v] > best_nb_w) {
+                        best_nb_w = prev_wt[v]; nb_law = prev_law[v]; nb_lag = prev_lag[v]; nb_pm = prev_pm[v]; nb_u = v; nb_has = true;
+                    }
+                }
+            }
+
+            uint eff_lag = (t >= n_lag[u]) ? n_lag[u] : 0u;
+            uint ex = hx[(t - eff_lag) & 7u]; uint exp = hxp[(t - eff_lag) & 7u];
+            uint cur_lid = n_law[u];
+            if (n_pmode[u] == 1u) cur_lid = n_ctx[u][ctx3];
+            else if (n_pmode[u] == 2u) cur_lid = n_ctx[u][(ex >= 8u) ? 1u : 0u];
+            else if (n_pmode[u] == 3u) cur_lid = n_ctx[u][(t - eff_lag) & 1u];
+
+            bool ok_u = (sf2_eval_prog(cur_lid, ex, exp, work_ops) == y_obs);
+            if (ok_u) {
+                if (n_wt[u] < 15u) n_wt[u] += 2u;
+                n_calm[u] += 1u;
+                if (n_calm[u] == 4u) n_shelter[u] = cur_lid;
+                if (smart_org && n_pmode[u] > 0u) {
+                    bool all_eq = (n_ctx[u][0] == n_ctx[u][1]) && (n_pmode[u] != 1u || n_ctx[u][1] == n_ctx[u][2]);
+                    if (all_eq) {
+                        n_fcalm[u] += 1u;
+                        if (n_fcalm[u] >= 4u) { n_law[u] = n_ctx[u][0]; n_pmode[u] = 0u; n_fcalm[u] = 0u; fusions += 1u; }
+                    } else n_fcalm[u] = 0u;
+                }
+            } else {
+                if (n_wt[u] > 1u) n_wt[u] -= 1u;
+                n_calm[u] = 0u; n_fcalm[u] = 0u;
+
+                bool trust_ok = (!smart_org) || (best_nb_w >= 7u);
+                if (nb_has && best_nb_w > n_wt[u] + 1u) {
+                    if (trust_ok) {
+                        n_lag[u] = nb_lag;
+                        if (nb_pm > 0u && n_pmode[u] == 0u) {
+                            n_pmode[u] = nb_pm;
+                            n_ctx[u][0]=prev_ctx[nb_u][0]; n_ctx[u][1]=prev_ctx[nb_u][1]; n_ctx[u][2]=prev_ctx[nb_u][2];
+                        }
+                    } else trust_blocks += 1u;
+                }
+
+                if (role == 2u && t >= 4u) {
+                    uint lags[4] = uint[4](0u,1u,2u,4u);
+                    uint bl = n_lag[u]; uint bs = 0u;
+                    for (uint li = 0u; li < 4u; li++) {
+                        uint lg = lags[li];
+                        for (uint cid = 0u; cid < 4u; cid++) {
+                            uint sc = 0u;
+                            for (uint k = 0u; k < 4u; k++) if (t >= k + lg) {
+                                if (sf2_eval_prog(cid, hx[(t - k - lg) & 7u], hxp[(t - k - lg) & 7u], work_ops) == hy[(t - k) & 7u]) sc += 1u;
+                            }
+                            if (sc > bs) { bs = sc; bl = lg; }
+                        }
+                    }
+                    if (bs >= 3u) n_lag[u] = bl;
+                }
+
+                if (role == 4u && t >= 6u && n_pmode[u] == 0u) {
+                    uint best_pm = 1u; uint best_sc = 0u;
+                    for (uint pm = 1u; pm <= 3u; pm++) {
+                        uint nb = (pm == 1u) ? 3u : 2u; uint psc = 0u;
+                        for (uint br = 0u; br < nb; br++) {
+                            uint bb = 0u;
+                            for (uint cid = 0u; cid < 4u; cid++) {
+                                uint sc = 0u;
+                                for (uint k = 0u; k < 6u; k++) if (t >= k + eff_lag) {
+                                    uint tkx = (t - k - eff_lag) & 7u; uint tky = (t - k) & 7u;
+                                    uint rk = (k >= 3u) ? (k - 3u) : k;
+                                    uint ck = ctx3 + 3u - rk; if (ck >= 3u) ck -= 3u;
+                                    uint bval = ck;
+                                    if (pm == 2u) bval = (hx[tkx] >= 8u) ? 1u : 0u;
+                                    else if (pm == 3u) bval = (t - k) & 1u;
+                                    if (bval == br && sf2_eval_prog(cid, hx[tkx], hxp[tkx], work_ops) == hy[tky]) sc += 1u;
+                                }
+                                if (sc > bb) bb = sc;
+                            }
+                            psc += bb;
+                        }
+                        if (psc > best_sc) { best_sc = psc; best_pm = pm; }
+                    }
+                    if (best_sc >= 5u) n_pmode[u] = best_pm;
+                }
+
+                bool skip_noise = false;
+                if (role == 6u && t >= 4u) {
+                    uint wsum = 0u;
+                    for (uint k = 0u; k < 4u; k++) wsum += (hy[(t - k) & 7u] ^ hy[(t - k - 1u) & 7u]);
+                    work_ops += 4u;
+                    if (wsum > 16u) skip_noise = true;
+                }
+
+                if (!skip_noise) {
+                    eff_lag = (t >= n_lag[u]) ? n_lag[u] : 0u;
+                    ex = hx[(t - eff_lag) & 7u]; exp = hxp[(t - eff_lag) & 7u];
+                    uint best_c = cur_lid; uint best_h = 0u;
+
+                    if (nb_has && trust_ok && sf2_eval_prog(nb_law, ex, exp, work_ops) == y_obs) {
+                        uint nh = 0u;
+                        for (uint k = 0u; k < 4u; k++) if (t >= k + eff_lag) {
+                            if (sf2_eval_prog(nb_law, hx[(t - k - eff_lag) & 7u], hxp[(t - k - eff_lag) & 7u], work_ops) == hy[(t - k) & 7u]) nh += 1u;
+                        }
+                        best_c = nb_law; best_h = smart_org ? nh : 2u;
+                    }
+                    if (role == 1u && sf2_eval_prog(n_shelter[u], ex, exp, work_ops) == y_obs) {
+                        if (3u > best_h) { best_c = n_shelter[u]; best_h = 3u; }
+                    }
+                    for (uint cid = 0u; cid < 4u; cid++) {
+                        if (sf2_eval_prog(cid, ex, exp, work_ops) == y_obs) {
+                            uint h = 0u;
+                            for (uint k = 0u; k < 4u; k++) if (t >= k + eff_lag) {
+                                if (sf2_eval_prog(cid, hx[(t - k - eff_lag) & 7u], hxp[(t - k - eff_lag) & 7u], work_ops) == hy[(t - k) & 7u]) h += 1u;
+                            }
+                            if (h > best_h) { best_h = h; best_c = cid; }
+                        }
+                    }
+                    if (role == 3u && best_h < 4u) {
+                        for (uint c16 = 16u; c16 < 32u; c16++) {
+                            if (sf2_eval_prog(c16, ex, exp, work_ops) == y_obs) {
+                                uint h = 0u;
+                                for (uint k = 0u; k < 4u; k++) if (t >= k + eff_lag) {
+                                    if (sf2_eval_prog(c16, hx[(t - k - eff_lag) & 7u], hxp[(t - k - eff_lag) & 7u], work_ops) == hy[(t - k) & 7u]) h += 1u;
+                                }
+                                if (h > best_h) { best_h = h; best_c = c16; }
+                            }
+                        }
+                    }
+                    if (role == 7u && best_h < 4u) {
+                        for (uint code = 0u; code < 64u; code++) {
+                            uint pid = 64u + code;
+                            if (sf2_eval_prog(pid, ex, exp, work_ops) == y_obs) {
+                                uint h = 0u;
+                                for (uint k = 0u; k < 4u; k++) if (t >= k + eff_lag) {
+                                    if (sf2_eval_prog(pid, hx[(t - k - eff_lag) & 7u], hxp[(t - k - eff_lag) & 7u], work_ops) == hy[(t - k) & 7u]) h += 1u;
+                                }
+                                if (h > best_h) { best_h = h; best_c = pid; }
+                            }
+                        }
+                    }
+
+                    if (best_c != cur_lid && best_h >= 2u) {
+                        if (role == 7u) {
+                            if (n_prov[u] == best_c) n_pwins[u] += 1u;
+                            else { n_prov[u] = best_c; n_pwins[u] = 1u; }
+                            if (n_pwins[u] >= 2u) { switches += 1u; n_law[u] = best_c; n_pwins[u] = 0u; }
+                        } else {
+                            switches += 1u;
+                            if (n_pmode[u] == 1u) n_ctx[u][ctx3] = best_c;
+                            else if (n_pmode[u] == 2u) n_ctx[u][(ex >= 8u) ? 1u : 0u] = best_c;
+                            else if (n_pmode[u] == 3u) n_ctx[u][(t - eff_lag) & 1u] = best_c;
+                            else n_law[u] = best_c;
+                        }
+                    }
+                }
+            }
+        }
+        xp_raw = x_raw;
+        ctx3 = (ctx3 == 2u) ? 0u : (ctx3 + 1u);
+    }
+
+    uint dig = (correct_all * 2654435761u) ^ (correct_post * 2246822519u) ^ (switches * 3266489917u) ^
+               (work_ops * 668265263u) ^ (msg_hops * 374761393u) ^ (fusions * 1597334677u) ^ (trust_blocks * 2246822507u);
+    results[gid] = CellResult(correct_all, correct_post, switches, fusions, work_ops, msg_hops, trust_blocks, dig);
+}

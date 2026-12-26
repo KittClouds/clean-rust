@@ -1,0 +1,141 @@
+{
+    "package":  "kintsugi-fano-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "OWNER GO (Build it), 2026-12-24, on the proposal: Kintsugi with the Fano healing law",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "9a6833a0d8ad4fd170dc1e34b217bbb1efc5492ad271d848c924716e6e0b699e",
+    "gates":  [
+                  {
+                      "gate":  "KF-G0 determinism and memory",
+                      "verdict":  "PASS",
+                      "checks":  7177,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KF-G1 one family, every case",
+                      "verdict":  "PASS",
+                      "checks":  12624,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KF-G2 every square hole",
+                      "verdict":  "PASS",
+                      "checks":  1047,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KF-G3 any wrong patch of 10 x 10",
+                      "verdict":  "PASS",
+                      "checks":  44364002,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KF-G4 larger wrong patches",
+                      "verdict":  "PASS",
+                      "checks":  45,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KF-G5 painting",
+                      "verdict":  "PASS",
+                      "checks":  3202,
+                      "failures":  0,
+                      "note":  ""
+                  },
+                  {
+                      "gate":  "KF-G6 a file that mends itself",
+                      "verdict":  "PASS",
+                      "checks":  1206,
+                      "failures":  0,
+                      "note":  ""
+                  }
+              ],
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "other_imports":  0,
+                    "src_context":  0
+                },
+    "hygiene_files":  10,
+    "tests_passed":  11,
+    "runs_byte_identical":  true,
+    "run_sha256":  "d09a124ee051e3949312777828f6f5f24b41464cd4f02dc57ee34e673f6c8e37",
+    "gates_summary":  [
+                          "PASS KF-G0 determinism and memory checks=7177 failures=0 ",
+                          "PASS KF-G1 one family, every case checks=12624 failures=0 ",
+                          "PASS KF-G2 every square hole checks=1047 failures=0 ",
+                          "PASS KF-G3 any wrong patch of 10 x 10 checks=44364002 failures=0 ",
+                          "PASS KF-G4 larger wrong patches checks=45 failures=0 ",
+                          "PASS KF-G5 painting checks=3202 failures=0 ",
+                          "PASS KF-G6 a file that mends itself checks=1206 failures=0 ",
+                          "GATES=7 FAILED=0 CHECKS=44389303"
+                      ],
+    "tamper_sweep":  "TAMPER_BYTES=7232 TRIED=122689 MENDED=57344 MISSED=0 FAULTS=[.NONE = 0, .MENDED = 57344, .SIZE = 7233, .HEAD = 512, .DIGEST = 256, .LAW = 57344]",
+    "checker":  "CHECKED cases=140 healed=92 page_cases=140 no_scheme_beats_hole=24 DIFFERENCES=0",
+    "deliberate_faults":  [
+                              "CAUGHT point_wrong: unit tests",
+                              "CAUGHT seat_one_off: unit tests",
+                              "CAUGHT seats_mirrored: unit tests",
+                              "CAUGHT sheet_not_closed: unit tests",
+                              "CAUGHT touched_forgets_a_member: gates",
+                              "CAUGHT touched_wrong_turn: unit tests",
+                              "CAUGHT note_from_two_only: unit tests",
+                              "CAUGHT draw_keeps_the_lost: gates",
+                              "CAUGHT paint_skips_notes: unit tests",
+                              "CAUGHT paint_over_damage: gates",
+                              "CAUGHT lost_counts_as_whole: unit tests",
+                              "CAUGHT broken_counts_as_whole: unit tests",
+                              "CAUGHT sound_looks_at_half: tamper sweep",
+                              "CAUGHT bars_rise: gates",
+                              "CAUGHT last_bar_missing: gates",
+                              "CAUGHT bar_too_low: unit tests",
+                              "CAUGHT bar_missed_by_one: unit tests",
+                              "CAUGHT lost_line_used: unit tests",
+                              "CAUGHT denied_despite_a_line: gates",
+                              "CAUGHT confirmed_not_counted: unit tests",
+                              "CAUGHT giving_up_leaves_numbers: unit tests",
+                              "CAUGHT tie_taken: unit tests",
+                              "CAUGHT own_voice_missing: unit tests",
+                              "CAUGHT own_voice_not_kept: unit tests",
+                              "CAUGHT a_line_not_asked: unit tests",
+                              "CAUGHT vote_from_lost: unit tests",
+                              "CAUGHT mended_stays_lost: unit tests",
+                              "CAUGHT one_round_only: unit tests",
+                              "CAUGHT always_whole: unit tests",
+                              "CAUGHT no_doubt: unit tests",
+                              "CAUGHT hole_one_narrower: unit tests",
+                              "CAUGHT scribble_keeps_one: unit tests",
+                              "CAUGHT line_rule_forgets_a_point: gates",
+                              "CAUGHT most_not_counted: gates",
+                              "CAUGHT digest_fits_anything: unit tests",
+                              "CAUGHT law_unchecked: tamper sweep",
+                              "CAUGHT head_unchecked: tamper sweep",
+                              "CAUGHT size_unchecked: unit tests",
+                              "CAUGHT broken_sheet_stored: gates",
+                              "CAUGHT not_mended: unit tests",
+                              "CLEAN_CONTROL=PASS FAULTS_CAUGHT=40/40"
+                          ],
+    "timing_host":  "QUIET_HOST",
+    "timing_peak_working_set_bytes":  4186112,
+    "cpu_seconds":  {
+                        "sweep":  19.2,
+                        "build":  5.1,
+                        "run2":  123.8,
+                        "timing":  1,
+                        "tests":  1.8,
+                        "faults":  1.6,
+                        "run1":  121.1,
+                        "checker":  3.9
+                    },
+    "cpu_note":  "own time of each command; the checker and the fault trials start child processes that are not counted",
+    "wall_seconds":  122
+}

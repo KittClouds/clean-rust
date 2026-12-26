@@ -1,0 +1,39 @@
+{
+ "capacities": {
+  "blocks": 256,
+  "numbers per input": 2048,
+  "probes per schedule": 8192,
+  "bits per number, sums included": 58,
+  "EBCH16 blocks": 16,
+  "EBCH64 blocks": 64,
+  "blocks for exact colouring": 64,
+  "audited edges kept in the state": 16
+ },
+ "assumptions": [
+  "an operator called LINEAR, or linear times a sign-invariant gain, really is; a remainder in the average exposes some false promises, not all",
+  "an operator raises its epoch whenever it changes; asking probe 0 again catches a silent change that is still in force at the end, not one that was undone",
+  "a certified interference graph lists every edge; the coloured result is exact only then and is marked CERTIFIED_CONDITIONAL",
+  "when RENT is handed a matrix, it is the matrix of that operator",
+  "digests carry no key: they detect accidents, not someone who recomputes them",
+  "one damaged row at most when a row is repaired"
+ ],
+ "known_weak_points": [
+  "three undeclared sources in one row, all under one colour, can be arranged to pass the audit at full coverage and still leak; distinct labels are the only cure",
+  "the audit speaks about the tested input only: an edge whose source block is zero lowers the coverage, an edge that maps this input to zero is not seen at all",
+  "gain correction works only when the isolated gain is not zero and the division is exact",
+  "LayerNorm is admitted only for inputs whose blocks each sum to zero; softmax, input-dependent routing and quantized pipelines are not admitted by any rule here",
+  "EBCH64 needs 8,192 calls; only a very cheap operator pays for that",
+  "sums of 2^m times any change pass unnoticed in coded frames when no row is spare",
+  "the core contains no floats; the operators it calls are outside that statement"
+ ],
+ "not_built": [
+  "sparse decoding of coded frames from fewer frames than labels: named in the comparison list, not implemented, so not compared",
+  "an interface for PRISMATIC witnesses: that package was unfinished in another session",
+  "cache-miss counts: no counter was read, only times"
+ ],
+ "not_verified": [
+  "times on a quiet host, unless WV-G32 says PASS",
+  "any machine but this one",
+  "independent human review"
+ ]
+}

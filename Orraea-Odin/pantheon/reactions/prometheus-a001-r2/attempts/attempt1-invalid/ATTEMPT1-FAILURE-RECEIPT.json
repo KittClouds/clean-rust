@@ -1,0 +1,140 @@
+{
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "prometheus-a001-r2",
+  "attempt": "a001",
+  "status": "failed",
+  "engineering_classification": "INVALID",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "captured_utc": "2026-12-24T16:30:13.552240+00:00",
+  "invalidation_reasons": [
+    "Defect 1 (CRITICAL): Phase I (span=48) and Phase II (span=160) config/habitat indexing in worker_eval_loop had gcd(span, 16) == 16, aliasing each Phase I/II config to only 4 of 16 habitats and skewing dev selection (e.g., Specimen 0 dev=98.30% vs holdout=93.53%, whereas Phase III span=95 coprime to 16 had dev==holdout to 0.01%).",
+    "Defect 2 (HABITAT CONFOUND): H07_COMPLEMENTARY switched bit0/bit1 slowly (every 32/24 ticks), allowing single-observer + 1-tick causal feedback to track the missing bit via temporal autocorrelation (Obs_A_Removed=80.64% vs dual=68.30%), confounding true cross-observer complementarity.",
+    "Defect 3 (HABITAT CONFOUND): H09_OBSERVER_OUTAGE placed both outage windows inside stationary segments (no regime shift during outage), letting single-observer hold achieve 100% accuracy during outage.",
+    "Defect 4 (HABITAT ASYMMETRY): H08_OBSERVER_DISAGREE corrupted only Observer B in both conflict windows, making ignoring Observer B trivially optimal.",
+    "Defect 5 (EPOCH FENCE TELEMETRY): Synchronous same-tick sender.cur_epoch update prevented stale-epoch frames from exercising live reactor epoch_rejects (0 in reactor despite PF13 pass)."
+  ],
+  "preserved_artifacts": [
+    {
+      "file": "PREFLIGHT-RECEIPT.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\PREFLIGHT-RECEIPT.json",
+      "bytes": 3742,
+      "sha256": "60c53a38542fe73035faff68ce6635da26fdfab9d74f72494fe7570bdeb1521d"
+    },
+    {
+      "file": "PREFLIGHT-NEGATIVE-CONTROLS.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\PREFLIGHT-NEGATIVE-CONTROLS.json",
+      "bytes": 1398,
+      "sha256": "42dd2d54970127341ede2bdf22042da274ab140a89293d3223ffd5463252fe84"
+    },
+    {
+      "file": "PREFLIGHT-FIXTURES-TRACE.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\PREFLIGHT-FIXTURES-TRACE.json",
+      "bytes": 4201,
+      "sha256": "9f7adfc626d599a4097e2875917ec43e95d4dcfd4bf7ab838c97bb6ae1d0ddf0"
+    },
+    {
+      "file": "REACTION-POPULATION.csv",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\REACTION-POPULATION.csv",
+      "bytes": 65092,
+      "sha256": "d5b7c647b195306c45b2a23f2187962881cf2bdb758aeec19e17be85fb61323b"
+    },
+    {
+      "file": "FUNCTIONAL-FRONTIERS.csv",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\FUNCTIONAL-FRONTIERS.csv",
+      "bytes": 2694,
+      "sha256": "f248ec66d359dae1a77d5732a2560e421f8f90511edc0eef97f54e2bb56ab89d"
+    },
+    {
+      "file": "PAIRED-ABLATIONS.csv",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\PAIRED-ABLATIONS.csv",
+      "bytes": 402589,
+      "sha256": "e97db51c677ab6e285090a5fb2c4d9eef682f03f90238b63fb8541920ef22570"
+    },
+    {
+      "file": "HABITAT-RESULTS.csv",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\HABITAT-RESULTS.csv",
+      "bytes": 2232,
+      "sha256": "ab36f1447e66e260141eca263dc4103bcc0291da31462ace80504ac5307177dd"
+    },
+    {
+      "file": "HOLDOUT-RESULTS.csv",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\HOLDOUT-RESULTS.csv",
+      "bytes": 111820,
+      "sha256": "4238dd66a45c0c0f495eb551198adcee30140fadfe5ce67947e6290f1dc915c9"
+    },
+    {
+      "file": "RETAINED-SPECIMENS.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\RETAINED-SPECIMENS.json",
+      "bytes": 6648,
+      "sha256": "b7881108ac07793b5c446283a305b8145458a5edad25b9708aafbe7af7d038d9"
+    },
+    {
+      "file": "DONOR-INVOCATION-ACCOUNTING.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\DONOR-INVOCATION-ACCOUNTING.json",
+      "bytes": 1541,
+      "sha256": "bd40924ba600dd05e9736f1431586f9b687bae3789b0f3e94e743bf33988f72f"
+    },
+    {
+      "file": "TRANSPORT-CONSERVATION.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\TRANSPORT-CONSERVATION.json",
+      "bytes": 528,
+      "sha256": "9b5c3d734459190e4851ce342b0546231b34de5a57aaad202b3286c69b15bd58"
+    },
+    {
+      "file": "RUNTIME-ACCOUNTING.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\RUNTIME-ACCOUNTING.json",
+      "bytes": 1107,
+      "sha256": "08e77fd60654af2a4b67093caf10ec0ca3e80476cf94ed6dfd4f0ba7a6a35cec"
+    },
+    {
+      "file": "DETERMINISTIC-REPLAY.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\DETERMINISTIC-REPLAY.json",
+      "bytes": 3657,
+      "sha256": "6dae688b27bb49e2dc05d9fcd5cd6b49e74716f55a4a4dda736583fbb21caec3"
+    },
+    {
+      "file": "PYTHON-VERIFICATION.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\PYTHON-VERIFICATION.json",
+      "bytes": 3221,
+      "sha256": "d5fbaa6cd1e729280911f87309793460f6dd396cdfc1c02df7d07db104bab50a"
+    },
+    {
+      "file": "CUSTODY-RECEIPT.json",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\CUSTODY-RECEIPT.json",
+      "bytes": 243,
+      "sha256": "578ba91d75398b40a75a6d1d08493f7cb79caf00df79a544fccd2f464267bf65"
+    },
+    {
+      "file": "src_snapshot/abi_adapters.odin",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\src_snapshot\\abi_adapters.odin",
+      "bytes": 21415,
+      "sha256": "1c8df180ebc9b57b1c625c509a5c3961e285aae2ee6a7d88907c6645ab2b1503"
+    },
+    {
+      "file": "src_snapshot/habitats.odin",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\src_snapshot\\habitats.odin",
+      "bytes": 16688,
+      "sha256": "b2b7a15de9b663ab88b917f56094cd673e82c3b58a0bfd1d2061ec288c8283b4"
+    },
+    {
+      "file": "src_snapshot/preflight.odin",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\src_snapshot\\preflight.odin",
+      "bytes": 47122,
+      "sha256": "6d5f88442f2a92b77521020fa8956015ebdeb03a02b77715eeb1080f3103f729"
+    },
+    {
+      "file": "src_snapshot/reactor.odin",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\src_snapshot\\reactor.odin",
+      "bytes": 48944,
+      "sha256": "d5c4fe35febf5dc4f46cf6e6875cdbaad8b65fcc29f3425213da53552c2a0a1f"
+    },
+    {
+      "file": "src_snapshot/wire_engine.odin",
+      "path": "C:\\code land\\clean-rust\\Orraea-Odin\\pantheon\\reactions\\prometheus-a001-r2\\attempts\\attempt1-invalid\\src_snapshot\\wire_engine.odin",
+      "bytes": 53350,
+      "sha256": "5eac58e4b35460989a028fa50a79e01e55765622dbbbd130e9dabd9f5d107a34"
+    }
+  ]
+}

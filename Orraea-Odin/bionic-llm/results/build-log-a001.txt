@@ -1,0 +1,21 @@
+Using glslc: C:\VulkanSDK\1.4.370.0\Bin\glslc.exe
+Compiled and validated SPIR-V shaders.
+Built C:\bionic-llm-target\bionic-llm.exe
+[INFO ] --- [2026-12-21 09:03:37] Starting test runner with 5 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-21 09:03:37] The random seed sent to every test is: 263144298250397. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-21 09:03:37] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-21 09:03:37] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:77:test_vulkan_context_and_caps()] GPU: NVIDIA GeForce RTX 3080 (VRAM=11.81 GiB, sg=32 [32..32], ts=1.00 ns, BDA=true, f16=true, i8=true, dp4a=true, coopmat=true, val=true)
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:212:test_quant_matvec_and_embed_parity_all_6_types()] quantize_q8_1 max_err vs cpu = 0
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:293:test_quant_matvec_and_embed_parity_all_6_types()] matvec F32 : max |vk - cpu_exact| = 0.000001 (cos vs f32 = 1.000000)
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:587:test_flash_decode_gqa_and_rope_parity()] rope+flash_decode mode=0 (seq=160, rope_dim=48): max_rope_err=0.000023 max_att_err=0.000000
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:293:test_quant_matvec_and_embed_parity_all_6_types()] matvec F16 : max |vk - cpu_exact| = 0.000001 (cos vs f32 = 1.000000)
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:293:test_quant_matvec_and_embed_parity_all_6_types()] matvec Q8_0: max |vk - cpu_exact| = 0.000015 (cos vs f32 = 0.999995)
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:587:test_flash_decode_gqa_and_rope_parity()] rope+flash_decode mode=1 (seq=160, rope_dim=48): max_rope_err=0.000026 max_att_err=0.000001
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:293:test_quant_matvec_and_embed_parity_all_6_types()] matvec Q4_0: max |vk - cpu_exact| = 0.000004 (cos vs f32 = 0.999995)
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:293:test_quant_matvec_and_embed_parity_all_6_types()] matvec Q4_K: max |vk - cpu_exact| = 0.000008 (cos vs f32 = 0.999988)
+[INFO ] --- [2026-12-21 09:03:38] [bionic_llm_test.odin:293:test_quant_matvec_and_embed_parity_all_6_types()] matvec Q6_K: max |vk - cpu_exact| = 0.000023 (cos vs f32 = 0.999995)
+[INFO ] --- [2026-12-21 09:03:39] [bionic_llm_test.odin:662:test_minicpm5_header_tokenizer_and_zero_alloc_decode()] MiniCPM5 decode: 0 allocs/token, 1 token GPU total=4.991 ms (200.4 tok/s), val_errs=0
+
+Finished 5 tests in 2.6190044s. All tests were successful.
+
