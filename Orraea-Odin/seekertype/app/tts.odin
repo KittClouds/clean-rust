@@ -202,7 +202,8 @@ tts_book_save :: proc(a: ^App) {
 
 // ------------------------------------------------------------------ transport
 
-tts_start :: proc(a: ^App, selection_only: bool) {
+// `again`: Replay or Retry, which repeats a selection that was read (tts_repeats).
+tts_start :: proc(a: ^App, selection_only: bool, again := false) {
 	t := &a.tts
 	if !tts_breeze_usable(a) && t.voice == nil {
 		t.ended = .Failed
@@ -216,7 +217,12 @@ tts_start :: proc(a: ^App, selection_only: bool) {
 		set_status(a, "READER BLOCKED / SAVE THE NOTE FIRST", true)
 		return
 	}
+	repeat := again && tts_repeats(a)
 	tts_stop(a)
+	if repeat {
+		tts_play(a, 0)
+		return
+	}
 	t.selection = selection_only && !core.selection_empty(a.ed.sel)
 	core.narration_plan_build(&t.plan, &a.ed, 0, t.selection)
 	core.passage_keys(&t.plan, &a.ed, &t.keys)
@@ -229,6 +235,11 @@ tts_start :: proc(a: ^App, selection_only: bool) {
 		return
 	}
 	tts_play(a, from)
+}
+
+tts_repeats :: proc(a: ^App) -> bool {
+	t := &a.tts
+	return !t.active && core.reader_repeats(&t.plan, a.ed.doc.revision, t.selection, t.ended == .Completed || t.ended == .Failed)
 }
 
 // Voices the plan from passage `from`, replacing what is playing.

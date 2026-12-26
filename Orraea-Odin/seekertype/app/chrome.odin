@@ -57,6 +57,16 @@ Zone_Id :: enum u8 {
 	Kammi_Follow,
 	Kammi_Instructions,
 	Kammi_Save,
+	Kammi_Library,
+	Kammi_Source,
+	Library_Tab,
+	Library_Query,
+	Library_Go,
+	Library_Again,
+	Library_Stop,
+	Library_Item,
+	Library_Back,
+	Library_Part,
 	Board_Approve,
 	Board_Reject,
 	Board_Remove,
@@ -98,6 +108,31 @@ Zone_Id :: enum u8 {
 	Drawer_Close,
 	Drawer_Body,
 	Header_Atlas,
+	Header_Tiles,
+	Tiles_Bench, // param: tl.Bench; first and last of these bound tiles_click
+	Tiles_Play,
+	Tiles_Step,
+	Tiles_Again,
+	Tiles_Speed,
+	Tiles_New,
+	Tiles_Canvas,
+	Tiles_Tool,
+	Tiles_Size,
+	Tiles_Colour,
+	Tiles_Scene,
+	Tiles_Restore,
+	Tiles_Liar,
+	Tiles_Tracker,
+	Tiles_Purse,
+	Tiles_Dwell,
+	Tiles_Bit,
+	Tiles_Byte,
+	Tiles_Noise,
+	Tiles_Wander,
+	Tiles_Blow_Kind,
+	Tiles_Blow,
+	Tiles_Cell,
+	Tiles_Node, // param: node, or -1 for the sky
 	Dock_Tab,
 	Dock_Mode,
 	Dock_Split,
@@ -258,11 +293,12 @@ paint_header :: proc(a: ^App) {
 	label := fmt.bprintf(buf[:], "NOTE / %s", name)
 	if a.hall.active do label = fmt.bprintf(buf[:], "HALL OF CHRONICLES / %s", a.hall.bind.title)
 	lw, lh := gx.measure_text(g, .UI_Small, label)
-	gx.draw_text(g, .UI_Small, label, x + 16, (HEADER_H - lh) / 2, ACCENT, 1, 360)
+	gx.draw_text_line(g, .UI_Small, label, x + 16, (HEADER_H - lh) / 2, ACCENT, 360)
 	bx := x + 16 + min(lw, 360) + 12
 	bx += button(a, .Header_Kammi, "KAMMI", bx, 9, 26, a.drawer_open && a.atlas.rail == .Kammi) + 4
 	bx += button(a, .Header_Analytics, "ANALYTICS", bx, 9, 26, a.drawer_open && a.atlas.rail == .Analytics) + 4
-	button(a, .Header_Atlas, "ATLAS", bx, 9, 26, a.atlas.dock != .Closed)
+	bx += button(a, .Header_Atlas, "ATLAS", bx, 9, 26, a.atlas.dock != .Closed && a.atlas.tab != .Tiles) + 4
+	bx += button(a, .Header_Tiles, "TILES", bx, 9, 26, tiles_open(a))
 
 	// right side: lease label, Listen
 	rbuf: [160]u8
@@ -289,10 +325,11 @@ paint_header :: proc(a: ^App) {
 		right = "NO DOCUMENT LEASE"
 	}
 	rw, rh := gx.measure_text(g, .UI_Small, right)
-	rx := x + w - 16 - rw
-	gx.draw_text(g, .UI_Small, right, rx, (HEADER_H - rh) / 2, rcolor)
 	listen := a.tts.active ? "Stop" : "Listen"
 	lw2, _ := gx.measure_text(g, .UI_Bold, listen)
+	rw = min(rw, max(x + w - 16 - (bx + 12 + lw2 + 20 + 12), 0)) // never over the buttons
+	rx := x + w - 16 - rw
+	gx.draw_text_line(g, .UI_Small, right, rx, (HEADER_H - rh) / 2, rcolor, rw + 0.5)
 	button(a, .Header_Listen, listen, rx - 12 - (lw2 + 20), 9, 26, a.tts.active)
 }
 
@@ -324,10 +361,13 @@ paint_toolbar :: proc(a: ^App) {
 	TW: f32 = 8 + 130 + 10 + 9 + 5 * 36 + 6 + 9 + (lw_ + 20) + (tw_ + 20) + (cw_ + 20) + 34 + 8
 	x := clamp(ox + c.x - 24, v.vx + 8, v.vx + v.vw - TW - 12)
 	y := oy + c.y - TOOLBAR_H - 12
-	if y < v.vy + 6 {
-		ce := caret_rect(a, hi)
-		y = oy + ce.y + ce.h + 10
+	ce := caret_rect(a, hi)
+	if t.panel == .None && (oy + ce.y + ce.h <= v.vy || oy + c.y >= v.vy + v.vh) { // scrolled out of sight
+		t.visible = false
+		return
 	}
+	if y < v.vy + 6 do y = oy + ce.y + ce.h + 10
+	y = clamp(y, v.vy + 6, max(v.vy + v.vh - TOOLBAR_H - 6, v.vy + 6))
 	t.visible = true
 	t.x, t.y = x, y
 	add_zone(a, .Toolbar_Body, x, y, TW, TOOLBAR_H)

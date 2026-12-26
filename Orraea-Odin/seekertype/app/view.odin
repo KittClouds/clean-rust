@@ -349,6 +349,7 @@ view_layout :: proc(a: ^App) {
 	same_frame := v.laid_w == cw && v.cx == cx && v.paint_gen == a.paint_gen && v.sem_gen == ed.highlights.full_gen[.Semantic] && v.changes.valid
 	if same_frame && v.laid_rev == ed.doc.revision && len(v.blocks) == len(ed.doc.blocks) {
 		if v.pending > 0 do measure_window(a, anchor_id, anchor_off, has_anchor)
+		v.scroll = clamp(v.scroll, 0, max(v.content_h - v.vh, 0)) // the pane may have grown
 		return
 	}
 	v.cx, v.cw = cx, cw

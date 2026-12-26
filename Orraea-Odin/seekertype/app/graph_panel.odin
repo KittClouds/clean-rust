@@ -8,6 +8,7 @@ package main
 import "core:math"
 import "core:time"
 import win "core:sys/windows"
+import core "../core"
 import wgpu "vendor:wgpu"
 import gr "../../graph-render-v2/src"
 import sc "../scene"
@@ -109,6 +110,7 @@ Graph_Panel :: struct {
 	yaw, pitch:   f32,
 	dist:         f32,
 	half_y:       f32,
+	fit:          core.View_Fit, // the view as last fitted, to tell if the person moved it since
 	target:       [3]f32,
 	radius:       f32,
 	hover:        i32,
@@ -241,6 +243,7 @@ graph_fit :: proc(p: ^Graph_Panel, s: ^sc.Scene, reset_angles: bool) {
 		p.target = (b.lo + b.hi) * 0.5
 		p.dist = p.radius * 3
 		p.half_y = p.radius
+		p.fit = {p.target, p.dist, p.half_y, p.px_h > 0 ? f32(p.px_w) / f32(p.px_h) : 1.6}
 		return
 	}
 	c: [3]f32
@@ -263,6 +266,7 @@ graph_fit :: proc(p: ^Graph_Panel, s: ^sc.Scene, reset_angles: bool) {
 	}
 	p.dist = max(dist, p.radius * 0.2) + 0.5
 	p.half_y = max(half * 1.12, 1)
+	p.fit = {p.target, p.dist, p.half_y, aspect}
 }
 
 // ------------------------------------------------------------------ windows
@@ -646,7 +650,9 @@ graph_sync_engine :: proc(a: ^App) -> bool {
 	p.loaded_space = p.space
 	p.loaded_slot = slot
 	p.pending = 1
-	if first || space_changed do graph_fit(p, s, first)
+	b := s.bounds[p.space]
+	ext := b.hi - b.lo
+	if first || space_changed || core.view_outgrown(p.radius, max(0.5 * math.sqrt(dot3(ext, ext)), 1)) do graph_fit(p, s, first)
 	if p.selected >= i32(len(s.nodes)) do p.selected = -1
 	if p.hover >= i32(len(s.nodes)) do p.hover = -1
 	p.load_ms = time.duration_milliseconds(time.tick_since(t0))
@@ -663,6 +669,8 @@ graph_render :: proc(a: ^App) {
 	if !graph_gpu_init(a) do return
 	if w != p.px_w || h != p.px_h || p.depth == nil || p.ss_group == nil {
 		p.px_w, p.px_h = w, h
+		// a new pane shape would crop the graph; a view the person zoomed or moved is theirs
+		if core.view_refits(p.fit, {p.target, p.dist, p.half_y, f32(w) / f32(max(h, 1))}) do graph_fit(p, &a.backend.scene, false)
 		p.surf_config.width, p.surf_config.height = w, h
 		wgpu.SurfaceConfigure(p.surface, &p.surf_config)
 		graph_depth(p)

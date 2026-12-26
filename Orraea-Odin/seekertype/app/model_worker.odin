@@ -36,6 +36,7 @@ Model_Note :: struct {
 	title: string, // owned
 	text: string, // owned (empty: read path)
 	path: string, // owned (Reshape: the new path, "" = deleted)
+	id:   u64,    // Ner: the note's stable id, so the result follows a rename
 }
 
 Nli_Item :: struct {
@@ -101,7 +102,7 @@ Model_Worker :: struct {
 	embedded:    int,
 	index_ms:    f64,
 	ner_ready:   bool,
-	ner_rel:     string, // owned
+	ner_note:    u64, // stable id
 	ner_finds:   [dynamic]core.Ner_Find, // surfaces owned
 	ner_ms:      f64,
 	ner_windows: int,
@@ -252,7 +253,6 @@ model_worker_stop :: proc(a: ^App) {
 	delete(a.mui.mem_asked)
 	delete(a.mui.nli)
 	delete(a.mui.nli_sent)
-	delete(w.ner_rel)
 	for f in w.ner_finds do delete(f.surface)
 	delete(w.ner_finds)
 	md.sem_hits_clear(&w.sem_hits)
@@ -386,8 +386,7 @@ model_worker_proc :: proc(t: ^thread.Thread) {
 			for f in w.ner_finds do delete(f.surface)
 			delete(w.ner_finds)
 			w.ner_finds = finds
-			delete(w.ner_rel)
-			w.ner_rel = strings.clone(job.notes[0].rel) if len(job.notes) == 1 else ""
+			w.ner_note = job.notes[0].id if len(job.notes) == 1 else 0
 			w.ner_ms, w.ner_windows, w.ner_ok = ner_ms, windows, ner_ok && m.state == .Ready
 			w.ner_ready = true
 		} else {
@@ -445,15 +444,14 @@ model_worker_poll :: proc(a: ^App) {
 	u.paragraphs, u.notes_indexed = w.paragraphs, w.notes_indexed
 	u.embedded, u.index_ms = w.embedded, w.index_ms
 
-	ner_rel := ""
+	ner_note: u64
 	ner_finds: [dynamic]core.Ner_Find
 	ner_ms: f64
 	ner_ok := false
 	have_ner := w.ner_ready
 	if have_ner {
 		w.ner_ready = false
-		ner_rel = w.ner_rel
-		w.ner_rel = ""
+		ner_note = w.ner_note
 		ner_finds = w.ner_finds
 		w.ner_finds = make([dynamic]core.Ner_Find, 0, 64)
 		ner_ms, ner_ok = w.ner_ms, w.ner_ok
@@ -482,13 +480,15 @@ model_worker_poll :: proc(a: ^App) {
 
 	if have_ner {
 		defer {
-			delete(ner_rel)
 			for f in ner_finds do delete(f.surface)
 			delete(ner_finds)
 		}
 		u.ner_running = false
+		ner_rel, here := core.workspace_note_by_id(&a.ws, ner_note) // it may have been renamed or deleted meanwhile
 		if !ner_ok {
 			set_status(a, u.state == .Failed ? fmt.tprintf("NER BLOCKED / %s", u.error) : "NER FAILED / NOTHING PUBLISHED", true)
+		} else if !here {
+			set_status(a, "BUILD GRAPH / THE NOTE IS GONE / NOTHING PUBLISHED", true)
 		} else {
 			rc := core.workspace_publish_ner(&a.ws, ner_rel, ner_finds[:])
 			u.last_ner = rc
@@ -552,6 +552,7 @@ model_ner_active_async :: proc(a: ^App) -> bool {
 	notes := make([]Model_Note, 1)
 	notes[0] = Model_Note{
 		rel  = strings.clone(a.ws.notes[a.note].rel),
+		id   = core.workspace_entry_id(&a.ws, a.ws.notes[a.note].rel, .Note),
 		text = strings.clone(core.editor_markdown_persisted(&a.ed, context.temp_allocator)),
 	}
 	a.mui.ner_running = true
@@ -593,7 +594,7 @@ search_fuse :: proc(a: ^App) {
 	if q == u.sem_query {
 		outer: for h, i in u.sem_hits {
 			ni := be.note_index(b, h.rel)
-			if ni < 0 do continue
+			if ni < 0 || b.notes[ni].gone do continue
 			r := 1 / (RRF_K + f32(i + 1))
 			for &f in u.fused {
 				if f.note == ni && f.sem_rank == 0 && f.start < h.end && h.start < f.end {

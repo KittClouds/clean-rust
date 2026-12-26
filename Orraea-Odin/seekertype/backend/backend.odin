@@ -311,7 +311,18 @@ backend_active_entities :: #force_inline proc "contextless" (b: ^Backend) -> int
 	return max(len(b.entities) - b.retired_count, 0)
 }
 
-backend_should_compact :: #force_inline proc "contextless" (b: ^Backend) -> bool {
+// The source table keeps the full text of every saved revision; only a rebuild lets go of the replaced ones.
+SPARE_TEXT :: 16 << 20
+
+backend_text_grown :: proc "contextless" (b: ^Backend) -> bool {
+	if b.coord == nil do return false
+	live := 0
+	for n in b.notes do live += n.bytes
+	return len(b.coord.sources.blob_arena) > 2 * live + SPARE_TEXT
+}
+
+backend_should_compact :: proc "contextless" (b: ^Backend) -> bool {
+	if backend_text_grown(b) do return true
 	if b.retired_count <= 0 do return false
 	return b.retired_count * 5 >= max(len(b.entities), 1) || b.retired_count >= 32
 }
@@ -402,9 +413,9 @@ backend_sync_registry :: proc(b: ^Backend, reg: ^core.Entity_Registry) {
 	if toggled do b.stats.last_untag_ms = time.duration_milliseconds(time.tick_since(t0))
 }
 
-// Rebuilds the coordinator to permanently drop retired entity tombstones.
+// Rebuilds the coordinator to permanently drop retired entity tombstones and replaced note text.
 backend_compact :: proc(b: ^Backend) -> bool {
-	if b.retired_count <= 0 do return false
+	if b.retired_count <= 0 && !backend_text_grown(b) do return false
 	t0 := time.tick_now()
 	kept := make([dynamic]Entity_Ref, 0, len(b.entities) - b.retired_count)
 	for e, ei in b.entities {
@@ -1193,6 +1204,7 @@ backend_build_scene :: proc(b: ^Backend, active_space := sc.Space.Hybrid, compil
 	for n, i in b.notes {
 		doc_id[i] = published_id(b, REF_DOC, u64(n.part_id), 0x8000_0000_0000_0000 | u64(n.part_id))
 		doc_node[i] = NONE
+		if n.gone do continue // deleted: no node, and nothing below hangs from it
 		cen.structure_nodes[.Documents] += 1
 		if show_doc && in_scope(b, v, i) do doc_node[i] = sc.scene_add_node(s, doc_id[i], .Document, sc.NO_PARENT, n.title, 1.1, ref_make(REF_DOC, u64(i)))
 	}
@@ -1340,11 +1352,18 @@ backend_write_archives :: proc(b: ^Backend, dir: string, slot := 0) -> bool {
 
 // ------------------------------------------------------------------ search
 
-backend_search :: proc(b: ^Backend, query: string) -> []Search_Hit {
-	clear(&b.hits)
-	if len(strings.trim_space(query)) == 0 || len(b.notes) == 0 do return b.hits[:]
+backend_search_ready :: proc(b: ^Backend) -> bool {
 	view, st := ing.acquire_reader_cohort(b.coord)
-	if st != .Ok || view == nil do return b.hits[:]
+	if st != .Ok || view == nil do return true // nothing to search, so nothing to wait for
+	defer ing.release_reader_cohort(view)
+	return b.bridge_ok && b.bridge_cohort == view.meta.cohort_id
+}
+
+// Builds the word index of the current cohort if it is not there yet. Its time grows with the workspace (about
+// 0.1 s for 400 notes, 0.45 s for 2,000), so the app calls this on the worker, not on the window's thread.
+backend_search_prepare :: proc(b: ^Backend) {
+	view, st := ing.acquire_reader_cohort(b.coord)
+	if st != .Ok || view == nil || len(b.notes) == 0 do return
 	defer ing.release_reader_cohort(view)
 	if !b.bridge_ok || b.bridge_cohort != view.meta.cohort_id {
 		t0 := time.tick_now()
@@ -1360,12 +1379,21 @@ backend_search :: proc(b: ^Backend, query: string) -> []Search_Hit {
 		b.bridge_cohort = view.meta.cohort_id
 		b.stats.index_build_ms = time.duration_milliseconds(time.tick_since(t0))
 	}
+}
+
+backend_search :: proc(b: ^Backend, query: string) -> []Search_Hit {
+	clear(&b.hits)
+	if len(strings.trim_space(query)) == 0 || len(b.notes) == 0 do return b.hits[:]
+	backend_search_prepare(b)
+	view, st := ing.acquire_reader_cohort(b.coord)
+	if st != .Ok || view == nil do return b.hits[:]
+	defer ing.release_reader_cohort(view)
 	t1 := time.tick_now()
 	hits := br.bridge_query_spans(&b.bridge, &b.bws, &b.coord.sources, view, query, ACL, SEARCH_K, .Require_Current)
 	for h in hits {
 		if h.status != .Ok do continue
 		note := int(h.source_id) - 1
-		if note < 0 || note >= len(b.notes) do continue
+		if note < 0 || note >= len(b.notes) || b.notes[note].gone do continue
 		append(&b.hits, Search_Hit{
 			note = note, score = h.score, start = h.span.start_byte, end = h.span.end_byte,
 			paragraph = h.span_kind == .Paragraph, excerpt = backend_excerpt(b, b.notes[note].part_id, h.span.start_byte, h.span.end_byte, 160),

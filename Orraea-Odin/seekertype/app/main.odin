@@ -59,6 +59,8 @@ App :: struct {
 	layout:        Layout_State,
 	rd:            Reader_UI,
 	kammi:         Kammi,
+	library:       Library,
+	tiles:         ^Tiles, // nil until the view is opened
 	pulse:         Footer_Pulse,
 	last_edit:     u32,
 	sel_rev:       u64,
@@ -85,6 +87,7 @@ Drag :: enum u8 {
 	Right,
 	List,
 	Scrub,
+	Tiles,
 }
 
 app: App
@@ -147,6 +150,7 @@ open_note :: proc(a: ^App, index: int) -> bool {
 	project_entities(a)
 	a.paint_gen += 1
 	graph_scope_follow(a)
+	tiles_uncover(a)
 	invalidate(a)
 	return true
 }
@@ -280,6 +284,7 @@ paint :: proc(a: ^App) {
 	paint_registry_editor(a)
 	paint_grips(a)
 	gx.gfx_end(g)
+	tiles_beat(a)
 }
 
 // ------------------------------------------------------------------ window
@@ -329,6 +334,15 @@ wndproc :: proc "system" (hwnd: win.HWND, msg: win.UINT, wparam: win.WPARAM, lpa
 		invalidate(a)
 		free_all(context.temp_allocator)
 		return 0
+	case WM_APP_LIBRARY:
+		library_tick(a)
+		invalidate(a)
+		free_all(context.temp_allocator)
+		return 0
+	case WM_APP_TILES:
+		tiles_planned(a)
+		invalidate(a)
+		return 0
 	case WM_APP_KAMMI:
 		if a.kammi.active do kammi_tick(a)
 		invalidate(a)
@@ -336,6 +350,8 @@ wndproc :: proc "system" (hwnd: win.HWND, msg: win.UINT, wparam: win.WPARAM, lpa
 		return 0
 	case win.WM_TIMER:
 		switch wparam {
+		case TIMER_TILES:
+			tiles_timer(a)
 		case TIMER_KAMMI:
 			kammi_tick(a)
 		case TIMER_CARET:
@@ -634,6 +650,8 @@ main :: proc() {
 	}
 
 	kammi_destroy(a)
+	library_destroy(a)
+	tiles_destroy(a)
 	tts_destroy(a)
 	vulkan_worker_stop(a)
 	model_worker_stop(a)

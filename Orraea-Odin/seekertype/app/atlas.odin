@@ -18,6 +18,7 @@ import core "../core"
 import gx "../gfx"
 import sc "../scene"
 import be "../backend"
+import tl "../tiles"
 
 FOOTER_H :: 28
 DOCK_TAB_H :: 36
@@ -27,11 +28,11 @@ SPLIT_H :: 6
 ROW_H :: 26
 
 Dock_Mode :: enum u8 {Closed, Split, Full}
-Dock_Tab :: enum u8 {Graph, Story, Search, Control}
+Dock_Tab :: enum u8 {Graph, Story, Search, Control, Tiles} // Tiles only while that view is open (tiles.odin)
 Rail_Tab :: enum u8 {Inspector, Analytics, Kammi, Voice}
 Focus :: enum u8 {Editor, Search, Control, Entities, Registry_Name, Meter_Target, Memory_Query, Side_Name, Voice_Field, Kammi_Field}
 
-DOCK_TAB_NAMES := [Dock_Tab]string{.Graph = "Graph", .Story = "Story", .Search = "Search", .Control = "Atlas control"}
+DOCK_TAB_NAMES := [Dock_Tab]string{.Graph = "Graph", .Story = "Story", .Search = "Search", .Control = "Atlas control", .Tiles = "Tiles"}
 RAIL_TAB_NAMES := [Rail_Tab]string{.Inspector = "INSPECTOR", .Analytics = "ANALYTICS", .Kammi = "KAMMI", .Voice = "VOICE & CAST"}
 KIND_PLURAL := [core.Entity_Kind]string{
 	.Character = "Characters", .Location = "Locations", .NPC = "NPCs", .Faction = "Factions",
@@ -322,6 +323,14 @@ is_markup :: proc "contextless" (c: u8) -> bool {
 	return false
 }
 
+// Makes room for the note when the dock covers it.
+atlas_show_note :: proc(a: ^App) {
+	if a.atlas.dock != .Full do return
+	a.atlas.dock = .Split
+	l := center_layout(a, a.center.x, a.center.w, a.gfx.height)
+	a.view.vy, a.view.vh = l.editor_y, max(l.editor_h, 50)
+}
+
 // Opens the note and places the caret on a byte range of its source. Markdown offsets do
 // not map to editor offsets, so the range is found as the k-th occurrence of a markup-free
 // needle taken from it (a mention keeps its exact surface).
@@ -331,6 +340,7 @@ atlas_reveal :: proc(a: ^App, note: int, start, end: u32, select_range: bool) {
 	idx := core.workspace_find(&a.ws, b.notes[note].rel)
 	if idx < 0 do return
 	if idx != a.note && !open_note(a, idx) do return
+	atlas_show_note(a)
 	bytes := be.backend_source_bytes(b, note)
 	if int(end) > len(bytes) || start >= end do return
 	lo := int(start)
@@ -440,13 +450,15 @@ paint_dock :: proc(a: ^App, l: Center_Layout) {
 	gx.fill_rect(g, x, y, w, 1, BORDER)
 	// tab strip
 	tx := x + 12
-	for t in Dock_Tab {
-		label := DOCK_TAB_NAMES[t]
+	tiles := u.tab == .Tiles
+	for i in 0 ..< (tiles ? len(BENCH_NAMES) : len(Dock_Tab) - 1) {
+		label := tiles ? BENCH_NAMES[tl.Bench(i)] : DOCK_TAB_NAMES[Dock_Tab(i)]
 		tw, th := gx.measure_text(g, .UI_Bold, label)
 		bw := tw + 24
-		add_zone(a, .Dock_Tab, tx, y + 1, bw, DOCK_TAB_H - 1, int(t))
-		active := u.tab == t
-		if hovered(a, .Dock_Tab, int(t)) && !active do gx.fill_rect(g, tx, y + 1, bw, DOCK_TAB_H - 1, 0x182220)
+		id: Zone_Id = tiles ? .Tiles_Bench : .Dock_Tab
+		add_zone(a, id, tx, y + 1, bw, DOCK_TAB_H - 1, i)
+		active := tiles ? a.tiles.bench == tl.Bench(i) : u.tab == Dock_Tab(i)
+		if hovered(a, id, i) && !active do gx.fill_rect(g, tx, y + 1, bw, DOCK_TAB_H - 1, 0x182220)
 		gx.draw_text(g, .UI_Bold, label, tx + 12, y + (DOCK_TAB_H - th) / 2, active ? TEXT : TEXT_MUTED)
 		if active do gx.fill_rect(g, tx + 8, y + DOCK_TAB_H - 3, bw - 16, 2, ACCENT)
 		tx += bw
@@ -469,6 +481,12 @@ paint_dock :: proc(a: ^App, l: Center_Layout) {
 	by := y + DOCK_TAB_H + 1
 	bh := h - DOCK_TAB_H - 1
 	show_canvas := false
+	if tiles {
+		a.backend.review.watched = false
+		paint_tiles(a, x, by, w, bh)
+		graph_place(a, false, 0, 0, 0, 0)
+		return
+	}
 	if u.worker_busy {
 		gx.draw_text(g, .UI, "Updating atlas in background…", x + 20, by + 18, TEXT_MUTED)
 		graph_place(a, false, 0, 0, 0, 0)
@@ -495,6 +513,7 @@ paint_dock :: proc(a: ^App, l: Center_Layout) {
 		paint_search(a, x, by, w, bh)
 	case .Control:
 		paint_control(a, x, by, w, bh)
+	case .Tiles:
 	}
 	if !show_canvas do graph_place(a, false, 0, 0, 0, 0)
 }
@@ -595,7 +614,7 @@ paint_search :: proc(a: ^App, x, y, w, h: f32) {
 	u := &a.atlas
 	b := &a.backend
 	u.body_rect = {x, y, w, h}
-	iw := min(w - 40, 640)
+	iw := min(w - 40, max(w * 0.6, 300), 640)
 	add_zone(a, .Search_Input, x + 20, y + 14, iw, 34)
 	focused := u.focus == .Search
 	gx.fill_round(g, x + 20, y + 14, iw, 34, 8, 0x0d1312)
@@ -617,7 +636,7 @@ paint_search :: proc(a: ^App, x, y, w, h: f32) {
 		case: sem = "semantic warming"
 		}
 		meta := fmt.bprintf(buf[:], "%d hits · lexical %d · %.2f ms · %s", len(mu.fused), len(b.hits), st.last_search_ms, sem)
-		gx.draw_text(g, .UI_Small, meta, x + 20 + iw + 14, y + 24, TEXT_MUTED, 1, max(w - iw - 60, 0))
+		if w - iw - 60 > 40 do gx.draw_text_line(g, .UI_Small, meta, x + 20 + iw + 14, y + 24, TEXT_MUTED, w - iw - 60)
 	}
 	ly := y + 60
 	lh := h - 60
@@ -645,7 +664,8 @@ paint_search :: proc(a: ^App, x, y, w, h: f32) {
 		}
 		mw, _ := gx.measure_text(g, .UI_Small, meta)
 		gx.draw_text(g, .UI_Small, meta, x + w - 28 - mw, ry + 8, TEXT_MUTED)
-		gx.draw_text(g, .UI, hit.excerpt, x + 26, ry + 28, SIDEBAR_TEXT, 1, w - 56)
+		excerpt, _ := strings.replace_all(hit.excerpt, "\n", " ", context.temp_allocator)
+		gx.draw_text_line(g, .UI, excerpt, x + 26, ry + 28, SIDEBAR_TEXT, w - 56)
 		ry += HIT_H
 	}
 	if q != "" && len(mu.fused) == 0 do gx.draw_text(g, .UI, "Nothing matches.", x + 26, ly + 8, TEXT_MUTED)
@@ -660,9 +680,15 @@ atlas_search_changed :: proc(a: ^App) {
 		return
 	}
 	q := string(u.query[:u.query_len])
-	be.backend_search(&a.backend, q)
 	model_search_async(a, q)
-	search_fuse(a)
+	b := &a.backend
+	quick := b.bridge_ok && b.stats.index_build_ms < 40 // a small workspace: not worth handing over
+	if len(strings.trim_space(q)) > 0 && !quick && !be.backend_search_ready(b) {
+		atlas_worker_push(a, Worker_Job{kind = .Search, query = strings.clone(q)})
+	} else {
+		be.backend_search(b, q)
+		search_fuse(a)
+	}
 	invalidate(a)
 }
 
@@ -909,7 +935,7 @@ paint_footer :: proc(a: ^App, l: Center_Layout) {
 	// left: the dock's two toggles
 	fx := l.x + 8
 	ent_n := u.worker_busy ? u.cached_entities : be.backend_active_entities(b)
-	fx += chip(a, .Footer_Atlas, fmt.bprintf(buf[:], "ATLAS · %d ENTITIES", ent_n), fx, y + 4, 20, u.dock != .Closed) + 4
+	fx += chip(a, .Footer_Atlas, fmt.bprintf(buf[:], "ATLAS · %d ENTITIES", ent_n), fx, y + 4, 20, u.dock != .Closed && u.tab != .Tiles) + 4
 	fx += chip(a, .Footer_Full, u.dock == .Full ? "RESTORE" : "FULL", fx, y + 4, 20, u.dock == .Full) + 10
 
 	// right, from the edge in: right panel, Voice & Cast, Files, Reader
@@ -1020,12 +1046,16 @@ atlas_zone_click :: proc(a: ^App, z: Zone) -> bool {
 		if u.dock == .Closed do u.dock = .Split
 		if u.tab == .Search do u.focus = .Search
 	case .Dock_Mode:
-		u.dock = Dock_Mode(z.param)
+		if Dock_Mode(z.param) == .Closed && u.tab == .Tiles do tiles_leave(a)
+		else do u.dock = Dock_Mode(z.param)
 	case .Dock_Split:
 		a.drag = .Dock
 		win.SetCapture(a.hwnd)
 	case .Footer_Atlas, .Header_Atlas:
-		u.dock = u.dock == .Closed ? .Split : .Closed
+		if u.tab == .Tiles { // the Atlas in its place
+			tiles_leave(a)
+			if u.dock == .Closed do u.dock = .Split
+		} else do u.dock = u.dock == .Closed ? .Split : .Closed
 	case .Footer_Full:
 		u.dock = u.dock == .Full ? .Split : .Full
 	case .Footer_Files:
@@ -1108,9 +1138,15 @@ atlas_search_key :: proc(a: ^App, vk: u32) -> bool {
 			atlas_search_changed(a)
 		}
 	case win.VK_RETURN:
-		if len(a.backend.hits) > 0 {
-			h := a.backend.hits[0]
+		if len(a.mui.fused) > 0 { // the top row as shown, lexical or semantic
+			h := a.mui.fused[0]
 			atlas_reveal(a, h.note, h.start, h.end, false)
+		}
+	case 'V':
+		if !key_down(win.VK_CONTROL) do return false
+		if s, ok := clipboard_paste(a); ok {
+			line, _ := strings.replace_all(strings.trim_space(s), "\n", " ", context.temp_allocator)
+			_ = atlas_search_char(a, line)
 		}
 	case:
 		return false

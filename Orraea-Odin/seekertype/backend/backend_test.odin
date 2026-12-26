@@ -1,5 +1,6 @@
 package seeker_backend
 
+import "core:fmt"
 import "core:os"
 import "core:strings"
 import "core:testing"
@@ -295,4 +296,55 @@ test_untitled_chapter_label_is_one_clean_line :: proc(t: ^testing.T) {
 	empty := "\n\n"
 	got = untitled_chapter_label(transmute([]u8)empty, 0, u32(len(empty)), buf[:])
 	testing.expect(t, got == "Opening")
+}
+
+// A deleted note leaves the graph and the search; the text of replaced revisions is let go of when idle.
+@(test)
+test_deleted_notes_and_replaced_text_go :: proc(t: ^testing.T) {
+	b: Backend
+	backend_init(&b)
+	defer backend_destroy(&b)
+	refresh :: proc(b: ^Backend) {
+		backend_commit(b)
+		backend_build_story(b)
+		backend_build_scene(b)
+		free_all(context.temp_allocator)
+	}
+	shown :: proc(b: ^Backend) -> (n: int) {
+		for nd in b.scene.nodes do if nd.kind == .Document do n += 1
+		return
+	}
+	backend_put_note(&b, "a.md", "A", NOTE_A)
+	backend_put_note(&b, "b.md", "B", NOTE_B)
+	refresh(&b)
+	testing.expect_value(t, shown(&b), 2)
+	testing.expect(t, !backend_search_ready(&b))
+	backend_search_prepare(&b)
+	testing.expect(t, backend_search_ready(&b))
+	testing.expect_value(t, len(backend_search(&b, "river")), 1)
+	backend_retire_note(&b, "b.md")
+	refresh(&b)
+	testing.expect_value(t, shown(&b), 1)
+	testing.expect_value(t, b.census.structure_nodes[.Documents], 1)
+	testing.expect_value(t, len(backend_search(&b, "river")), 0)
+	backend_put_note(&b, "b.md", "B", NOTE_B) // restored
+	refresh(&b)
+	testing.expect_value(t, shown(&b), 2)
+
+	big := strings.repeat("A line that makes this note long enough to matter.\n", 40_000)
+	defer delete(big)
+	for k in 0 ..< 12 {
+		text := fmt.aprintf("version%dhere\n\n%s", k, big)
+		backend_put_note(&b, "a.md", "A", text)
+		delete(text)
+		backend_commit(&b)
+	}
+	testing.expect(t, backend_should_compact(&b))
+	testing.expect(t, backend_compact(&b))
+	testing.expect(t, !backend_should_compact(&b))
+	testing.expect(t, len(b.coord.sources.blob_arena) < 3 << 20)
+	refresh(&b)
+	testing.expect_value(t, shown(&b), 2)
+	testing.expect_value(t, len(backend_search(&b, "river")), 1)
+	testing.expect(t, len(backend_search(&b, "version11here")) == 1 && len(backend_search(&b, "version10here")) == 0)
 }

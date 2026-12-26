@@ -10,10 +10,11 @@ import "core:time"
 import win "core:sys/windows"
 import core "../core"
 import gx "../gfx"
+import lb "../library"
 import md "../models"
 
 Kammi_Page :: enum u8 {Chat, History, Library, Board, Settings}
-Kammi_Input :: enum u8 {Message, Search, Instructions}
+Kammi_Input :: enum u8 {Message, Search, Instructions, Library}
 
 Kammi_UI :: struct {
 	page:         Kammi_Page,
@@ -88,7 +89,7 @@ paint_agent_strip :: proc(a: ^App) {
 	switch {
 	case k.active && k.outside == nil:
 		s, _, _ := kammi_model_state(a)
-		text = s == .Loading ? "Kammi is waking up…" : k.writing ? "Kammi is writing" : "Kammi is thinking"
+		text = k.looking ? "Kammi is searching the Library" : s == .Loading ? "Kammi is waking up…" : k.writing ? "Kammi is writing" : "Kammi is thinking"
 	case k.active:
 		text = fmt.tprintf("%s is working on this page", k.name)
 	case added > 0 && struck > 0: text = fmt.tprintf("%d written · %d deleted", added, struck)
@@ -173,12 +174,20 @@ paint_kammi :: proc(a: ^App, x, y0, w, h: f32) {
 	foot: f32 = 0
 	if u.page == .Chat {
 		ch := area_height(a, &u.compose, pw, 38, 150)
-		foot = ch + 50
+		HINT :: "Your question will be searched for in the research Library. Kammi won't see or change this page."
+		hint: f32 = k.library ? gx.gfx_label(g, .UI_Small, HINT, pw).h + 8 : 0
+		foot = ch + 50 + hint
 		fy := y0 + h - foot
 		gx.fill_rect(g, x, fy, w, 1, BORDER)
-		area_paint(a, &u.compose, .Kammi_Compose, px, fy + 10, pw, ch, a.atlas.focus == .Kammi_Field && u.field == .Message, k.book.note_out ? "Message Kammi…" : "Ask Kammi, or tell it what to do on this page…")
+		if k.library {
+			gx.draw_text(g, .UI_Small, HINT, px, fy + 8, ACCENT, 1, pw)
+			fy += hint
+		}
+		area_paint(a, &u.compose, .Kammi_Compose, px, fy + 10, pw, ch, a.atlas.focus == .Kammi_Field && u.field == .Message, k.library ? "Ask the research Library…" : k.book.note_out ? "Message Kammi…" : "Ask Kammi, or tell it what to do on this page…")
 		by := fy + ch + 16
-		chip(a, .Kammi_Note, k.book.note_out ? "Page · off" : "Page · on", px, by, 26, !k.book.note_out)
+		page := !k.book.note_out && !k.library
+		cx := px + chip(a, .Kammi_Note, page ? "Page · on" : "Page · off", px, by, 26, page) + 4
+		chip(a, .Kammi_Library, k.library ? "Library · on" : "Library · off", cx, by, 26, k.library)
 		if k.active {
 			sw := pill_width(g, "Stop")
 			pill(a, .Kammi_Stop, "Stop", px + pw - sw, by, false, true, 0, 26, DELETED)
@@ -258,6 +267,7 @@ page_chat :: proc(a: ^App, x, y0, w: f32) -> f32 {
 		kw, _ := gx.measure_text(g, .UI_Small, "KAMMI")
 		gx.draw_text_line(g, .UI_Small, fmt.tprintf("· %s", m.model), x + kw + 6, y, TEXT_MUTED, w - kw - 6)
 		y += 22
+		if m.library && m.words != "" do para(a, fmt.tprintf("Searched the Library for: %s", m.words), x, &y, w)
 		for s in m.steps {
 			gx.draw_text(g, .UI_Small, s.ok ? "✓" : "×", x, y, s.ok ? ACCENT : DELETED)
 			line := s.text
@@ -268,7 +278,8 @@ page_chat :: proc(a: ^App, x, y0, w: f32) -> f32 {
 		if len(m.steps) > 0 do y += 5
 		if m.text != "" do para(a, m.text, x, &y, w, TEXT, .UI)
 		live := m.state == .Streaming && k.active
-		if live && m.text == "" && len(m.steps) == 0 do para(a, "…", x, &y, w)
+		if live && m.text == "" && len(m.steps) == 0 do para(a, k.looking ? "Searching the Library…" : "…", x, &y, w)
+		if len(m.sources) > 0 && !live do sources(a, &m, i, x, &y, w)
 		if m.state == .Interrupted do para(a, "Stopped before it finished.", x, &y, w, ALERT)
 		if m.state == .Failed do para(a, "This answer failed.", x, &y, w, TOOLBAR_ERROR)
 		if !live {
@@ -297,6 +308,35 @@ page_chat :: proc(a: ^App, x, y0, w: f32) -> f32 {
 	return y
 }
 
+// The Library records behind an answer, each with its own status. A click opens one.
+@(private = "file")
+sources :: proc(a: ^App, m: ^core.Kammi_Message, i: int, x: f32, y: ^f32, w: f32) {
+	g := &a.gfx
+	used := lb.cited(m.text)
+	heading(a, "FROM THE RESEARCH LIBRARY", x, y)
+	if used == {} do para(a, "Kammi didn't say which of these its answer rests on.", x, y, w, ALERT)
+	if used != used & given_set(len(m.sources)) do para(a, "The answer also points to a record number that doesn't exist.", x, y, w, ALERT)
+	for &s, n in m.sources {
+		id := i * lb.GIVEN_MAX + n
+		cites := (n + 1) in used
+		label := fmt.tprintf("[%d] %s", n + 1, s.title)
+		th := gx.gfx_label(g, .UI_Small, label, w).h
+		h := th + 30
+		add_zone(a, .Kammi_Source, x - 8, y^ - 4, w + 16, h - 2, id)
+		if hovered(a, .Kammi_Source, id) do gx.fill_round(g, x - 8, y^ - 4, w + 16, h - 2, 6, SIDEBAR_HOVER)
+		gx.draw_text(g, .UI_Small, label, x, y^, cites ? ACCENT : TEXT_MUTED, 1, w)
+		gx.draw_text_line(g, .UI_Small, cites || used == {} ? s.state : fmt.tprintf("%s · found, not used", s.state), x, y^ + th + 2, library_state_color(s.state), w)
+		y^ += h
+	}
+	y^ += 4
+}
+
+@(private = "file")
+given_set :: proc(n: int) -> (s: bit_set[1 ..= 9]) {
+	for i in 1 ..= min(n, 9) do s += {i}
+	return
+}
+
 // What Kammi has in front of it, plus the page tools that lived in this panel before.
 @(private = "file")
 page_about :: proc(a: ^App, x, y0, w: f32) -> f32 {
@@ -306,7 +346,9 @@ page_about :: proc(a: ^App, x, y0, w: f32) -> f32 {
 	y := y0
 	session_tabs(a, x, &y)
 	heading(a, "WHAT KAMMI SEES", x, &y)
-	if !a.lease.valid && !a.hall.active {
+	if k.library {
+		para(a, "Your question, this conversation, and the Library records it finds. Not this page.", x, &y, w, TEXT, .UI)
+	} else if !a.lease.valid && !a.hall.active {
 		para(a, "No note is open.", x, &y, w)
 	} else if k.book.note_out {
 		para(a, "Only the conversation. This page is kept out of it.", x, &y, w, TEXT, .UI)
@@ -320,8 +362,8 @@ page_about :: proc(a: ^App, x, y0, w: f32) -> f32 {
 		if ed.agent.page.placed do para(a, fmt.tprintf("Its cursor is on line %d.", core.page_line_of_block(ed, core.page_cursor(ed).block)), x, &y, w)
 	}
 	bx := x
-	bx += chip(a, .Kammi_Note, "Page on", bx, y, 24, !k.book.note_out, 1) + 4
-	chip(a, .Kammi_Note, "Page off", bx, y, 24, k.book.note_out, 2)
+	bx += chip(a, .Kammi_Note, "Page on", bx, y, 24, !k.book.note_out && !k.library, 1) + 4
+	chip(a, .Kammi_Note, "Page off", bx, y, 24, k.book.note_out || k.library, 2)
 	y += 34
 	if k.answers > 0 && k.stats.prompt + k.stats.cached > 0 {
 		used := k.stats.prompt + k.stats.cached + k.stats.written
@@ -425,14 +467,14 @@ page_history :: proc(a: ^App, x, y0, w: f32) -> f32 {
 @(private = "file")
 page_library :: proc(a: ^App, x, y0, w: f32) -> f32 {
 	y := y0
+	u := &a.library.ui
+	bx := x
+	bx += chip(a, .Library_Tab, "Your notes", bx, y, 24, !u.research, 0) + 4
+	chip(a, .Library_Tab, "Research Library", bx, y, 24, u.research, 1)
+	y += 36
+	if u.research do return paint_library(a, x, y, w)
 	para(a, "Search everything you have written in this workspace.", x, &y, w)
-	y += 4
-	y = paint_memory(a, x, y, w) + 16
-	gx.fill_rect(&a.gfx, x, y, w, 1, 0x303633)
-	y += 14
-	heading(a, "ORRÆNIX LIBRARY", x, &y)
-	para(a, "Not connected. SeekerType has no route to the research Library yet, so its projects, evidence and research graph can't be read here.", x, &y, w)
-	return y
+	return paint_memory(a, x, y + 4, w)
 }
 
 @(private = "file")
@@ -544,7 +586,7 @@ save_book :: proc(a: ^App) {
 @(private = "file")
 send :: proc(a: ^App) {
 	c := &a.kammi.ui.compose
-	if kammi_send(a, area_text(c)) do area_set(c, "")
+	if kammi_send(a, area_text(c), a.kammi.library) do area_set(c, "")
 }
 
 kammi_click :: proc(a: ^App, z: Zone) -> bool {
@@ -552,7 +594,7 @@ kammi_click :: proc(a: ^App, z: Zone) -> bool {
 	u := &k.ui
 	t := kammi_thread(a)
 	#partial switch z.id {
-	case .Kammi_Compose, .Kammi_Search, .Kammi_Instructions:
+	case .Kammi_Compose, .Kammi_Search, .Kammi_Instructions, .Library_Query:
 	case:
 		if a.atlas.focus == .Kammi_Field && z.id != .Drawer_Body do a.atlas.focus = .Editor
 	}
@@ -583,8 +625,25 @@ kammi_click :: proc(a: ^App, z: Zone) -> bool {
 		u.notice = ""
 		focus(a, .Message)
 	case .Kammi_Note:
-		k.book.note_out = z.param == 0 ? !k.book.note_out : z.param == 2
+		if z.param == 0 && k.library do k.book.note_out = false // it read "off" while the Library was on
+		else do k.book.note_out = z.param == 0 ? !k.book.note_out : z.param == 2
+		k.library = false
 		save_book(a)
+	case .Kammi_Library:
+		k.library = !k.library
+		focus(a, .Message)
+	case .Kammi_Source:
+		n := z.param % lb.GIVEN_MAX
+		if t == nil || z.param / lb.GIVEN_MAX >= len(t.messages) do return true
+		if m := &t.messages[z.param / lb.GIVEN_MAX]; n < len(m.sources) {
+			show(a, .Library)
+			library_open(a, m.sources[n].id, m.sources[n].revision, true)
+		}
+	case .Library_Tab:
+		a.library.ui.research = z.param == 1
+		a.atlas.rail_scroll = 0
+	case .Library_Query:
+		focus(a, .Library)
 	case .Kammi_Open:
 		if k.active do return true
 		k.at = z.param
@@ -657,7 +716,7 @@ kammi_click :: proc(a: ^App, z: Zone) -> bool {
 		set_status(a, "INSTRUCTIONS SAVED")
 	case .Kammi_Strip:
 	case:
-		return false
+		return library_click(a, z)
 	}
 	return true
 }
@@ -668,6 +727,7 @@ kammi_char :: proc(a: ^App, s: string) -> bool {
 	case .Message:      area_insert(&a.kammi.ui.compose, s)
 	case .Instructions: area_insert(&a.kammi.ui.instructions, s)
 	case .Search:       field_insert(&a.kammi.ui.search, s)
+	case .Library:      field_insert(&a.library.ui.query, s)
 	}
 	return true
 }
@@ -687,6 +747,7 @@ kammi_key :: proc(a: ^App, vk: u32) -> bool {
 			else do send(a)
 		case .Instructions: area_insert(&u.instructions, "\n")
 		case .Search:
+		case .Library: library_search(a)
 		}
 		return true
 	}
@@ -695,6 +756,9 @@ kammi_key :: proc(a: ^App, vk: u32) -> bool {
 	case .Instructions: return area_key(a, &u.instructions, vk)
 	case .Search:
 		handled, _ := field_key(a, &u.search, vk)
+		return handled
+	case .Library:
+		handled, _ := field_key(a, &a.library.ui.query, vk)
 		return handled
 	}
 	return false

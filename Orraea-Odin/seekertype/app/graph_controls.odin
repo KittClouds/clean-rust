@@ -1,6 +1,7 @@
 package main
 
-// Graph controls (R08 graph_controls.rs), two rows over the canvas:
+// Graph controls (R08 graph_controls.rs), two groups over the canvas, each on one row when
+// there is room and wrapped when there is not:
 //   primary    Story atlas · Accepted · Proposed · Relations · N · scope   (telemetry right)
 //   secondary  spaces · 3D/MAP · Full detail/Overview · INK/GRID · SOURCE · Edges · Labels ·
 //              Fit view · Reset · Build graph
@@ -9,6 +10,7 @@ package main
 
 import "core:fmt"
 import win "core:sys/windows"
+import core "../core"
 import gx "../gfx"
 import sc "../scene"
 import be "../backend"
@@ -22,11 +24,54 @@ VIOLET_DIM :: 0x2a2443
 SCOPE_LABELS := [be.Graph_Scope]string{.Global = "GLOBAL", .Narrative = "NARRATIVE", .Note = "NOTE", .Compare = "COMPARE"}
 SCOPE_ENABLED := [be.Graph_Scope]bool{.Global = true, .Narrative = false, .Note = true, .Compare = false}
 
+GRAPH_ROW_H :: f32(30) // each further row of a group that wraps
+
+// The controls of one toolbar group, measured before anything is drawn, so a narrow pane
+// wraps them onto more rows instead of cutting off the right end.
 @(private = "file")
-divider :: proc(g: ^gx.Gfx, bx: ^f32, y: f32) {
-	bx^ += 6
-	gx.fill_rect(g, bx^, y + 11, 1, 18, BORDER)
-	bx^ += 10
+Bar :: struct {
+	items: [24]Bar_Item,
+	flow:  [24]core.Flow_Item,
+	n:     int,
+	rows:  int,
+}
+
+@(private = "file")
+Bar_Item :: struct {
+	id:      Zone_Id, // .None draws `label` as the title
+	label:   string,
+	param:   int,
+	on:      bool,
+	tone:    u32,
+	divider: bool, // a rule before it, unless it starts a row
+}
+
+@(private = "file")
+bar_add :: proc(g: ^gx.Gfx, bar: ^Bar, id: Zone_Id, label: string, on := false, param := 0, tone: u32 = ACCENT, gap: f32 = 4, divider := false) {
+	if bar.n == len(bar.items) do return
+	w, _ := gx.measure_text(g, id == .None ? .UI_Bold : .UI_Small, label)
+	bar.items[bar.n] = {id, label, param, on, tone, divider}
+	bar.flow[bar.n] = {w = id == .None ? w : w + 18, gap = divider ? 20 : gap}
+	bar.n += 1
+}
+
+@(private = "file")
+bar_height :: proc(bar: ^Bar) -> f32 {
+	return GRAPH_BAR_H + f32(bar.rows - 1) * GRAPH_ROW_H
+}
+
+@(private = "file")
+bar_paint :: proc(a: ^App, bar: ^Bar, x, y: f32) {
+	g := &a.gfx
+	for it, i in bar.items[:bar.n] {
+		f := bar.flow[i]
+		ix, iy := x + f.x, y + f32(f.row) * GRAPH_ROW_H
+		if it.divider && f.x > 0 do gx.fill_rect(g, ix - 11, iy + 11, 1, 18, BORDER)
+		if it.id == .None {
+			_, th := gx.measure_text(g, .UI_Bold, it.label)
+			gx.draw_text(g, .UI_Bold, it.label, ix, iy + (GRAPH_BAR_H - th) / 2, TEXT)
+		} else do chip(a, it.id, it.label, ix, iy + 9, 22, it.on, it.param, it.tone)
+	}
 }
 
 // The part id of the note in the editor, for the NOTE scope.
@@ -44,60 +89,62 @@ paint_graph_area :: proc(a: ^App, x, y, w, h: f32) -> bool {
 	v := b.view
 	cen := &b.census
 	p.grid = v.canvas == .Grid
-	bar_h: f32 = GRAPH_BAR_H * 2 + (u.strip != .None ? GRAPH_STRIP_H : 0)
-	gx.fill_rect(g, x, y, w, bar_h, 0x111716)
-	gx.clip_push(g, x, y, w, bar_h)
+	inner := w - 24
 
-	// ---- primary row
-	bx := x + 12
-	ry := y
-	bx += chip(a, .Graph_List, "List", bx, ry + 9, 22, !a.layout.list_shut) + 10
-	title := v.surface == .Atlas ? "Story atlas" : "Entity graph"
-	_, th := gx.measure_text(g, .UI_Bold, title)
-	bx += gx.draw_text(g, .UI_Bold, title, bx, ry + (GRAPH_BAR_H - th) / 2, TEXT) + 12
+	// ---- primary group
+	top: Bar
+	bar_add(g, &top, .Graph_List, "List", !a.layout.list_shut)
+	bar_add(g, &top, .None, v.surface == .Atlas ? "Story atlas" : "Entity graph", gap = 10)
 	for r in be.Review_Kind {
 		label := r == .Accepted ? fmt.tprintf("Accepted · %d", cen.accepted) : (b.review.stale && .Proposed not_in v.reviews ? "Proposed" : fmt.tprintf("Proposed · %d", cen.proposed))
-		bx += chip(a, .Graph_Review, label, bx, ry + 9, 22, r in v.reviews, int(r), r == .Accepted ? ACCENT : ATTENTION) + 4
+		bar_add(g, &top, .Graph_Review, label, r in v.reviews, int(r), r == .Accepted ? ACCENT : ATTENTION, r == .Accepted ? 12 : 4)
 	}
 	on := 0
 	for f in sc.Edge_Family do if f in be.RELATION_FAMILIES && f in v.relations do on += 1
-	divider(g, &bx, ry)
-	bx += chip(a, .Graph_Strip, fmt.tprintf("Relations · %d", on), bx, ry + 9, 22, u.strip == .Relations, int(Graph_Strip_Kind.Relations)) + 4
-	bx += chip(a, .Graph_Strip, SCOPE_LABELS[v.scope], bx, ry + 9, 22, u.strip == .Scope, int(Graph_Strip_Kind.Scope)) + 4
-	s := &b.scene
-	info := fmt.tprintf("%d nodes · %d edges · %.2f ms", len(s.nodes), len(s.edges), p.frame_ms)
-	iw, ih := gx.measure_text(g, .UI_Mono, info)
-	if x + w - 14 - iw > bx + 8 do gx.draw_text(g, .UI_Mono, info, x + w - 14 - iw, ry + (GRAPH_BAR_H - ih) / 2, TEXT_MUTED)
+	bar_add(g, &top, .Graph_Strip, fmt.tprintf("Relations · %d", on), u.strip == .Relations, int(Graph_Strip_Kind.Relations), divider = true)
+	bar_add(g, &top, .Graph_Strip, SCOPE_LABELS[v.scope], u.strip == .Scope, int(Graph_Strip_Kind.Scope))
+	top.rows = core.flow_rows(top.flow[:top.n], inner)
 
-	// ---- secondary row
-	ry += GRAPH_BAR_H
-	gx.fill_rect(g, x + 12, ry, w - 24, 1, 0x1b2422)
-	bx = x + 12
-	for sp in sc.Space {
-		bx += chip(a, .Graph_Space, sc.SPACE_NAMES[sp], bx, ry + 9, 22, p.space == sp, int(sp), VIOLET) + 4
-	}
-	divider(g, &bx, ry)
-	bx += chip(a, .Graph_Mode, "3D", bx, ry + 9, 22, !p.map_mode, 0) + 2
-	bx += chip(a, .Graph_Mode, "MAP", bx, ry + 9, 22, p.map_mode, 1) + 4
-	divider(g, &bx, ry)
+	// ---- secondary group; its last item holds the room for Build graph
+	low: Bar
+	for sp in sc.Space do bar_add(g, &low, .Graph_Space, sc.SPACE_NAMES[sp], p.space == sp, int(sp), VIOLET)
+	bar_add(g, &low, .Graph_Mode, "3D", !p.map_mode, 0, divider = true)
+	bar_add(g, &low, .Graph_Mode, "MAP", p.map_mode, 1, gap = 2)
 	detail := be.graph_view_detail(v)
-	bx += chip(a, .Graph_Detail, detail ? "Full detail" : "Overview", bx, ry + 9, 22, detail) + 4
-	bx += chip(a, .Graph_Canvas, "INK", bx, ry + 9, 22, v.canvas == .Ink, int(be.Graph_Canvas.Ink)) + 2
-	bx += chip(a, .Graph_Canvas, "GRID", bx, ry + 9, 22, v.canvas == .Grid, int(be.Graph_Canvas.Grid)) + 4
-	bx += chip(a, .Graph_Strip, "SOURCE", bx, ry + 9, 22, u.strip == .Source, int(Graph_Strip_Kind.Source), BLUE) + 4
-	divider(g, &bx, ry)
-	bx += chip(a, .Graph_Edges, "Edges", bx, ry + 9, 22, p.show_edges) + 4
-	bx += chip(a, .Graph_Labels, "Labels", bx, ry + 9, 22, p.show_labels) + 4
-	bx += chip(a, .Graph_Fit, "Fit view", bx, ry + 9, 22, false) + 4
-	bx += chip(a, .Graph_Reset, "Reset", bx, ry + 9, 22, false) + 4
+	bar_add(g, &low, .Graph_Detail, detail ? "Full detail" : "Overview", detail, divider = true)
+	bar_add(g, &low, .Graph_Canvas, "INK", v.canvas == .Ink, int(be.Graph_Canvas.Ink))
+	bar_add(g, &low, .Graph_Canvas, "GRID", v.canvas == .Grid, int(be.Graph_Canvas.Grid), gap = 2)
+	bar_add(g, &low, .Graph_Strip, "SOURCE", u.strip == .Source, int(Graph_Strip_Kind.Source), BLUE)
+	bar_add(g, &low, .Graph_Edges, "Edges", p.show_edges, divider = true)
+	bar_add(g, &low, .Graph_Labels, "Labels", p.show_labels)
+	bar_add(g, &low, .Graph_Fit, "Fit view")
+	bar_add(g, &low, .Graph_Reset, "Reset")
 	build := a.mui.ner_running ? "Finding entities…" : (u.worker_busy ? "Building…" : "Build graph")
 	idle := !u.worker_busy && !a.mui.ner_running
-	pw := pill_width(g, build)
-	pill(a, .Graph_Build, build, max(x + w - 12 - pw, bx + 4), ry + 7, true, idle, 0, 26)
+	// the widest label it can show, so the rows don't jump while it works
+	room := pill_width(g, "Finding entities…")
+	low.flow[low.n] = {w = room, gap = 4}
+	low.rows = core.flow_rows(low.flow[:low.n + 1], inner)
+	build_row := low.flow[low.n].row
+
+	top_h, low_h := bar_height(&top), bar_height(&low)
+	bar_h := top_h + low_h + (u.strip != .None ? GRAPH_STRIP_H : 0)
+	gx.fill_rect(g, x, y, w, bar_h, 0x111716)
+	gx.clip_push(g, x, y, w, bar_h)
+	bar_paint(a, &top, x + 12, y)
+	last := top.flow[top.n - 1]
+	info := fmt.tprintf("%d nodes · %d edges · %.2f ms", len(b.scene.nodes), len(b.scene.edges), p.frame_ms)
+	iw, ih := gx.measure_text(g, .UI_Mono, info)
+	if last.x + last.w + 12 + iw < inner do gx.draw_text(g, .UI_Mono, info, x + w - 14 - iw, y + top_h - GRAPH_BAR_H + (GRAPH_BAR_H - ih) / 2, TEXT_MUTED)
+
+	ry := y + top_h
+	gx.fill_rect(g, x + 12, ry, w - 24, 1, 0x1b2422)
+	bar_paint(a, &low, x + 12, ry)
+	pill(a, .Graph_Build, build, x + w - 12 - pill_width(g, build), ry + f32(build_row) * GRAPH_ROW_H + 7, true, idle, 0, 26)
 
 	// ---- strip
 	if u.strip != .None {
-		ry += GRAPH_BAR_H
+		ry += low_h
 		gx.fill_rect(g, x, ry, w, GRAPH_STRIP_H, 0x141c1a)
 		gx.fill_rect(g, x, ry, w, 1, BORDER)
 		paint_graph_strip(a, x, ry, w)
@@ -200,7 +247,8 @@ graph_controls_click :: proc(a: ^App, z: Zone) -> bool {
 			set_status(a, "BUILD GRAPH / NER RUNNING ON THE ACTIVE NOTE")
 		} else {
 			atlas_rerun(a)
-			set_status(a, a.mui.disabled ? "BUILD GRAPH / QUEUED / MODELS OFF" : (a.mui.state == .Failed ? fmt.tprintf("BUILD GRAPH / QUEUED / NER BLOCKED: %s", a.mui.error) : "BUILD GRAPH / QUEUED / MODELS STILL WARMING"))
+			if a.hall.active do set_status(a, "NOTES ONLY, NOT HALL")
+			else do set_status(a, a.mui.disabled ? "BUILD GRAPH / QUEUED / MODELS OFF" : (a.mui.state == .Failed ? fmt.tprintf("BUILD GRAPH / QUEUED / NER BLOCKED: %s", a.mui.error) : "BUILD GRAPH / QUEUED / MODELS STILL WARMING"))
 		}
 	case:
 		return false

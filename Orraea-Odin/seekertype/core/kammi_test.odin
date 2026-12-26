@@ -171,6 +171,8 @@ test_page_cursor_and_person_typing :: proc(t: ^testing.T) {
 
 @(test)
 test_kammi_parse_partial :: proc(t: ^testing.T) {
+	end, none := kammi_parse("Twelve [1].</s>\n")
+	testing.expect(t, end == "Twelve [1]." && len(none) == 0)
 	out := "On it.\n<function name=\"write\"><param name=\"text\"><![CDATA[Café <b>\n\nTwo]]></param></function>"
 	longest := 0
 	for n in 0 ..= len(out) {
@@ -218,6 +220,8 @@ test_kammi_book_roundtrip :: proc(t: ^testing.T) {
 	append(&th.messages, Kammi_Message{role = .User, time = 5, note = strings.clone("a.md"), text = strings.clone("line\nback\\slash\\n")})
 	m := Kammi_Message{role = .Agent, state = .Streaming, time = 6, model = strings.clone("m"), text = strings.clone("ok")}
 	append(&m.steps, Kammi_Step{true, strings.clone("moved to line 3")})
+	m.library, m.words = true, strings.clone("ferry\tauction")
+	append(&m.sources, Kammi_Source{strings.clone("research:run:a"), strings.clone("r-1"), strings.clone("A\nrun"), strings.clone("failed · proposed · HOLD")})
 	append(&th.messages, m)
 	sb := strings.builder_make(context.temp_allocator)
 	kammi_thread_serialize(&th, &sb)
@@ -228,6 +232,9 @@ test_kammi_book_roundtrip :: proc(t: ^testing.T) {
 	testing.expect_value(t, back.messages[0].text, th.messages[0].text)
 	testing.expect_value(t, back.messages[1].state, Kammi_State.Interrupted)
 	testing.expect_value(t, back.messages[1].steps[0].text, "moved to line 3")
+	testing.expect(t, !back.messages[0].library && back.messages[1].library)
+	testing.expect_value(t, back.messages[1].words, "ferry\tauction")
+	testing.expect_value(t, back.messages[1].sources[0], m.sources[0])
 	b := Kammi_Book{instructions = strings.clone("Be\nbrief"), direct = true}
 	defer kammi_book_destroy(&b)
 	append(&b.proposals, Kammi_Proposal{9, .Approved, strings.clone("n.md"), strings.clone("text")})

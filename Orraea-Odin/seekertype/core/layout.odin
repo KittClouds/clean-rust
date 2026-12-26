@@ -75,6 +75,51 @@ list_width :: proc(avail, wanted: f32) -> f32 {
 	return min(w, max(avail - floor, 0))
 }
 
+// One control in a wrapping row: `gap` is the space before it unless it starts a row.
+// flow_rows fills in where it goes.
+Flow_Item :: struct {
+	w, gap: f32,
+	x:      f32,
+	row:    int,
+}
+
+// Lays controls left to right in `avail`, wrapping onto as many rows as they need, and
+// returns the number of rows. A control wider than `avail` gets a row of its own.
+flow_rows :: proc(items: []Flow_Item, avail: f32) -> int {
+	x: f32
+	row := 0
+	for &it, i in items {
+		gap := i == 0 ? 0 : it.gap
+		if x > 0 && x + gap + it.w > avail {
+			row += 1
+			x, gap = 0, 0
+		}
+		it.x, it.row = x + gap, row
+		x = it.x + it.w
+	}
+	return row + 1
+}
+
+// The scene changed size enough that the view fitted to it no longer shows it.
+view_outgrown :: proc(fitted, now: f32) -> bool {
+	return fitted <= 0 || now > fitted * 1.25 || now < fitted * 0.6
+}
+
+// A 3D view: where it looks, from how far, half the height it shows flat, and the pane's
+// width over height.
+View_Fit :: struct {
+	target: [3]f32,
+	dist:   f32,
+	half_y: f32,
+	aspect: f32,
+}
+
+// True when a view that nobody has moved since it was fitted is in a pane of another shape.
+view_refits :: proc(fitted, now: View_Fit) -> bool {
+	untouched := fitted.target == now.target && fitted.dist == now.dist && fitted.half_y == now.half_y
+	return untouched && fitted.dist > 0 && abs(fitted.aspect - now.aspect) > 0.02
+}
+
 layout_serialize :: proc(l: Shell_Layout, sb: ^strings.Builder) {
 	fmt.sbprintln(sb, LAYOUT_HEADER)
 	fmt.sbprintfln(sb, "left %d %.0f", int(l.left_open), l.left_w)

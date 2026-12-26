@@ -14,7 +14,7 @@ import "core:strconv"
 import "core:strings"
 import "core:sync"
 import "core:time"
-import win "core:sys/windows"
+import child "../child"
 
 LLAMA_SERVERS := [?]string{
 	`C:\seekertype-target\kammi\llama-b10982\llama-server.exe`,
@@ -29,8 +29,7 @@ LLAMA_CTX :: 16384
 @(private = "file") STARTUP :: 180 * time.Second
 
 Llama :: struct {
-	process: win.HANDLE,
-	job:     win.HANDLE,
+	server:  child.Child,
 	port:    int,
 	ok:      bool,
 	error:   string, // static
@@ -45,26 +44,6 @@ Llama_Stats :: struct {
 
 // Return false to stop.
 Llama_Text_Proc :: proc(ud: rawptr, text: string) -> bool
-
-foreign import kernel32 "system:Kernel32.lib"
-@(default_calling_convention = "system")
-foreign kernel32 {
-	CreateJobObjectW :: proc(attrs: rawptr, name: win.LPCWSTR) -> win.HANDLE ---
-	SetInformationJobObject :: proc(job: win.HANDLE, class: i32, info: rawptr, len: u32) -> win.BOOL ---
-	AssignProcessToJobObject :: proc(job, process: win.HANDLE) -> win.BOOL ---
-}
-
-@(private = "file")
-Job_Limits :: struct { // JOBOBJECT_EXTENDED_LIMIT_INFORMATION
-	per_process, per_job: i64,
-	flags:                u32,
-	min_ws, max_ws:       uint,
-	active:               u32,
-	affinity:             uint,
-	priority, scheduling: u32,
-	io:                   [6]u64,
-	process_memory, job_memory, peak_process, peak_job: uint,
-}
 
 @(private = "file")
 first_file :: proc(paths: []string) -> string {
@@ -96,28 +75,17 @@ llama_open :: proc(l: ^Llama, stop: ^bool) -> bool {
 	l.port = ep.port
 
 	cmd := fmt.tprintf(`"%s" --model "%s" --host 127.0.0.1 --port %d --ctx-size %d --n-gpu-layers 99 --parallel 1 --flash-attn on --special --no-webui`, exe, model, l.port, LLAMA_CTX)
-	si := win.STARTUPINFOW{cb = size_of(win.STARTUPINFOW)}
-	pi: win.PROCESS_INFORMATION
-	CREATE_SUSPENDED :: 0x4
-	if !win.CreateProcessW(nil, win.utf8_to_wstring(cmd, context.temp_allocator), nil, nil, false, win.CREATE_NO_WINDOW | CREATE_SUSPENDED, nil, nil, &si, &pi) {
+	started: bool
+	if l.server, started = child.start(cmd); !started {
 		l.error = "The local model could not start."
 		return false
 	}
-	l.process = pi.hProcess
-	l.job = CreateJobObjectW(nil, nil)
-	limits := Job_Limits{flags = 0x2000} // kill on close
-	if l.job != nil {
-		SetInformationJobObject(l.job, 9, &limits, size_of(limits))
-		AssignProcessToJobObject(l.job, l.process)
-	}
-	win.ResumeThread(pi.hThread)
-	win.CloseHandle(pi.hThread)
 	for time.tick_since(t0) < STARTUP {
 		if sync.atomic_load(stop) {
 			llama_close(l)
 			return false
 		}
-		if win.WaitForSingleObject(l.process, 0) == win.WAIT_OBJECT_0 {
+		if !child.alive(&l.server) {
 			llama_close(l)
 			l.error = "The local model stopped while loading. The GPU may be full."
 			return false
@@ -135,17 +103,12 @@ llama_open :: proc(l: ^Llama, stop: ^bool) -> bool {
 }
 
 llama_close :: proc(l: ^Llama) {
-	if l.process != nil {
-		win.TerminateProcess(l.process, 0)
-		_ = win.WaitForSingleObject(l.process, 5000)
-		win.CloseHandle(l.process)
-	}
-	if l.job != nil do win.CloseHandle(l.job)
+	child.stop(&l.server)
 	l^ = {}
 }
 
 llama_alive :: proc(l: ^Llama) -> bool {
-	return l.ok && win.WaitForSingleObject(l.process, 0) != win.WAIT_OBJECT_0
+	return l.ok && child.alive(&l.server)
 }
 
 @(private = "file")

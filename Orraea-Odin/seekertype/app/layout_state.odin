@@ -29,6 +29,7 @@ layout_capture :: proc(a: ^App) -> core.Shell_Layout {
 		list_open = !a.layout.list_shut, list_w = a.layout.list_w, list_panel = int(u.side_panel),
 		graph_space = int(p.space), graph_map = p.map_mode, graph_edges = p.show_edges, graph_labels = p.show_labels,
 	}
+	if u.tab == .Tiles do l.dock, l.dock_tab = int(a.tiles.back_dock), int(a.tiles.back_tab) // the Tiles view is not reopened
 	// the Reader is not reopened, so save the right panel as it was before it
 	if a.tts.bar do l.right_open = a.tts.prev_drawer
 	if u.rail == .Voice {

@@ -107,6 +107,27 @@ test_models_ner_embed_memory :: proc(t: ^testing.T) {
 	memory_items_clear(&items)
 	testing.expect(t, memory_recall(&mem, "ferry crossing", "", &items))
 	testing.expect(t, len(items) > 0 && items[0].rel == "b.md", "the delta revision is recalled")
+
+	// many saves: memory starts again from the current notes, with their vectors, now and in a new session
+	mem.settle = 0
+	for k in 0 ..< 75 {
+		notes2[1].text = fmt.tprintf("%s\n\nA ferry crosses at the old salt bridge. Save %d.", NOTE_B, k)
+		testing.expect(t, memory_sync(&mem, notes2[1:], false), mem.stats.error)
+	}
+	testing.expect_value(t, mem.stats.renewed, 1)
+	memory_items_clear(&items)
+	testing.expect(t, memory_recall(&mem, "who guards the entrance", "", &items))
+	saw_num = false
+	for it in items do if it.numerical do saw_num = true
+	testing.expect(t, saw_num, "the numerical organ still contributes")
+	memory_close(&mem)
+	testing.expect(t, memory_open(&mem, dir, &m), mem.stats.error)
+	testing.expect(t, memory_sync(&mem, notes2, true), mem.stats.error)
+	memory_items_clear(&items)
+	testing.expect(t, memory_recall(&mem, "who guards the entrance", "", &items))
+	saw_num = false
+	for it in items do if it.numerical do saw_num = true
+	testing.expect(t, saw_num, "the numerical organ still contributes")
 }
 
 @(test)

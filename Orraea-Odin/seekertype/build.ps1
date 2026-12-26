@@ -4,6 +4,8 @@
 param(
 	[string]$Odin = "C:\Tools\Odin\dev-2026-12\odin.exe",
 	[string]$Out = "C:\seekertype-target",
+	[string]$Name = "seekertype.exe",
+	[switch]$LiveLibrary,
 	[switch]$Bench,
 	[switch]$AtlasBench,
 	[switch]$Run
@@ -26,28 +28,36 @@ try {
 
 	& $Odin test core @flags "-vet-packages:seeker_core" "-out:$Out\core-tests.exe"
 	if ($LASTEXITCODE -ne 0) { throw "core tests failed ($LASTEXITCODE)" }
+	# the benches of the Tiles view, on the real tiles
+	& $Odin test tiles @flags "-vet-packages:seeker_tiles" "-out:$Out\tiles-tests.exe"
+	if ($LASTEXITCODE -ne 0) { throw "tiles tests failed ($LASTEXITCODE)" }
 	& $Odin test scene @flags @gpu "-vet-packages:seeker_scene" "-out:$Out\scene-tests.exe"
 	if ($LASTEXITCODE -ne 0) { throw "scene tests failed ($LASTEXITCODE)" }
 	& $Odin test backend @flags @gpu @coll "-vet-packages:seeker_backend,seeker_scene" "-out:$Out\backend-tests.exe"
 	if ($LASTEXITCODE -ne 0) { throw "backend tests failed ($LASTEXITCODE)" }
 	# live crystals: NER, Jina and memory recall (skips itself when the crystals are absent)
-	& $Odin test models @flags @coll @sql "-vet-packages:seeker_models" "-out:$Out\models-tests.exe"
+	# the read-only Library client, against a stand-in adapter; -LiveLibrary also reads the real one
+	& $Odin test library @flags "-vet-packages:seeker_library,seeker_child" "-define:LIBRARY_LIVE=$($LiveLibrary.ToString().ToLower())" "-out:$Out\library-tests.exe"
+	if ($LASTEXITCODE -ne 0) { throw "library tests failed ($LASTEXITCODE)" }
+	& $Odin test models @flags @coll @sql "-define:ODIN_TEST_THREADS=1" "-vet-packages:seeker_models" "-out:$Out\models-tests.exe"
 	if ($LASTEXITCODE -ne 0) { throw "models tests failed ($LASTEXITCODE)" }
 
-	& $Odin build app @flags @gpu @coll @sql "-vet-packages:main,seeker_core,seeker_gfx,seeker_scene,seeker_backend,seeker_models" "-subsystem:windows" "-out:$Out\seekertype.exe"
+	& $Odin build app @flags @gpu @coll @sql "-vet-packages:main,seeker_core,seeker_gfx,seeker_scene,seeker_backend,seeker_models,seeker_library,seeker_child,seeker_tiles" "-subsystem:windows" "-out:$Out\$Name"
 	if ($LASTEXITCODE -ne 0) { throw "app build failed ($LASTEXITCODE)" }
 	New-Item -ItemType Directory -Force "$Out\shaders" | Out-Null
 	Copy-Item "$oo\graph-render-v2\shaders\v2_cull_bricks.wgsl", "$oo\graph-render-v2\shaders\v2_render_bricks.wgsl" "$Out\shaders\" -Force
 	$dll = Join-Path (Split-Path -Parent $Odin) "vendor\wgpu\lib\wgpu-windows-x86_64-msvc-release\lib\wgpu_native.dll"
-	Copy-Item $dll "$Out\" -Force
-	Write-Output "built $Out\seekertype.exe"
+	# an open SeekerType holds this file; an identical copy needs no replacing
+	$have = "$Out\wgpu_native.dll"
+	if (-not (Test-Path $have) -or (Get-FileHash $have).Hash -ne (Get-FileHash $dll).Hash) { Copy-Item $dll "$Out\" -Force }
+	Write-Output "built $Out\$Name"
 
 	if ($Bench) {
 		$ws = Join-Path $Out "bench-ws"
 		New-Item -ItemType Directory -Force $ws, (Join-Path $here "results") | Out-Null
 		foreach ($n in 2000, 20000) {
 			$json = Join-Path $here "results\bench-$n.json"
-			$p = Start-Process -FilePath "$Out\seekertype.exe" -ArgumentList @("--workspace", "`"$ws`"", "--bench", "`"$json`"", "--bench-blocks", "$n") -PassThru -Wait
+			$p = Start-Process -FilePath "$Out\$Name" -ArgumentList @("--workspace", "`"$ws`"", "--bench", "`"$json`"", "--bench-blocks", "$n") -PassThru -Wait
 			if ($p.ExitCode -ne 0) { throw "bench $n failed ($($p.ExitCode))" }
 			Write-Output "bench $n -> $json"
 		}
@@ -57,12 +67,12 @@ try {
 		New-Item -ItemType Directory -Force $ws, (Join-Path $here "results") | Out-Null
 		foreach ($cfg in @(@(50, 40, "2k"), @(400, 50, "20k"))) {
 			$json = Join-Path $here "results\atlas-bench-$($cfg[2]).json"
-			$p = Start-Process -FilePath "$Out\seekertype.exe" -ArgumentList @("--workspace", "`"$ws`"", "--atlas-bench", "`"$json`"", "--atlas-notes", "$($cfg[0])", "--atlas-paras", "$($cfg[1])") -PassThru -Wait
+			$p = Start-Process -FilePath "$Out\$Name" -ArgumentList @("--workspace", "`"$ws`"", "--atlas-bench", "`"$json`"", "--atlas-notes", "$($cfg[0])", "--atlas-paras", "$($cfg[1])") -PassThru -Wait
 			if ($p.ExitCode -ne 0) { throw "atlas bench $($cfg[2]) failed ($($p.ExitCode))" }
 			Write-Output "atlas bench $($cfg[2]) -> $json"
 		}
 	}
-	if ($Run) { Start-Process "$Out\seekertype.exe" }
+	if ($Run) { Start-Process "$Out\$Name" }
 } finally {
 	Pop-Location
 }

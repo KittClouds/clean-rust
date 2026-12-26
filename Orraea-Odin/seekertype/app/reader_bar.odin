@@ -134,7 +134,7 @@ paint_reader_bar :: proc(a: ^App, l: Center_Layout) {
 	}
 
 	// left: state and place
-	where_ := "STARTS AT THE CURSOR"
+	where_ := tts_repeats(a) ? "REPEATS THE SELECTED TEXT" : "STARTS AT THE CURSOR"
 	if t.active {
 		k := max(t.current, t.first)
 		if t.selection do where_ = fmt.tprintf("SELECTED TEXT · PASSAGE %d / %d", k + 1, len(t.plan.passages))
@@ -160,7 +160,7 @@ reader_click :: proc(a: ^App, z: Zone) -> bool {
 		case t.active && t.paused:                                 tts_pause(a, false)
 		case t.active && t.current < 0 && !a.voice.ok && t.breeze: tts_stop(a)
 		case t.active:                                             tts_pause(a, true)
-		case:                                                      tts_start(a, false)
+		case:                                                      tts_start(a, false, true)
 		}
 	case .Reader_Prev:
 		tts_chapter(a, -1)

@@ -54,6 +54,7 @@ Worker_Job :: struct {
 	notes:        []Worker_Note,
 	ents:         []Worker_Ent,
 	want_refresh: bool,
+	want_index:   bool, // a search is open: build its word index here, not on the window's thread
 }
 
 Atlas_Worker :: struct {
@@ -125,6 +126,8 @@ atlas_worker_start_locked :: proc(w: ^Atlas_Worker) {
 
 atlas_worker_push :: proc(a: ^App, job: Worker_Job) {
 	w := &a.worker
+	job := job
+	job.want_index = a.atlas.query_len > 0 || a.atlas.tab == .Search
 	sync.mutex_lock(&w.mutex)
 	atlas_worker_start_locked(w)
 	append(&w.queue, job)
@@ -272,6 +275,7 @@ atlas_worker_proc :: proc(t: ^thread.Thread) {
 			be.backend_search(b, job.query)
 			did_search = true
 		}
+		if did_refresh && job.want_index do be.backend_search_prepare(b)
 
 		worker_job_destroy(&job)
 		free_all(context.temp_allocator)

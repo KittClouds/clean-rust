@@ -1,15 +1,16 @@
 # SeekerType
 
-SeekerType is a native Windows note editor written in Odin. It rebuilds the Velotype editor and the Phoenix extensions as one modular program: block editing, the selection toolbar, entity tags, semantic highlights, narration highlights, agent document operations and lease-based saves. It has no Rust, no GPUI and no web view. It draws with Direct2D and DirectWrite through hand-written COM bindings, and it reads and writes plain Markdown files.
+SeekerType is a native Windows note editor written in Odin. It rebuilds the Velotype editor and the Phoenix extensions as one modular program: block editing, the selection toolbar, entity tags, semantic highlights, narration highlights, agent document operations and lease-based saves, with a live story graph, local AI models, a reading voice and an AI helper that works on the page. It has no Rust, no GPUI and no web view. It draws with Direct2D and DirectWrite through hand-written COM bindings, and it reads and writes plain Markdown files.
 
-Status: **proposed / HOLD**. The current build is attempt `seekertype-a002` (2026-12-20), which makes editing cost independent of note length; `seekertype-a001` was the first build. Review so far is AI-only (Claude); no human has reviewed it yet.
+Status: **proposed / HOLD**. Attempts `seekertype-a001` to `a005` are registered in the ORRÆNIX Library. The work after a005 (the Kammi page, voices, Hall of Chronicles, saved layout, the seam check of 2026-12-24, and the Tiles view) is not registered. Review so far is AI-only (Claude); no human has reviewed it.
 
 ![Note view](evidence/01-note-view.png)
 
 ## Build and run
 
 ```powershell
-.\build.ps1            # core tests (leak-tracked) + app -> C:\seekertype-target\seekertype.exe
+.\build.ps1            # every package's tests, then the app -> C:\seekertype-target\seekertype.exe
+.\build.ps1 -AtlasBench # also writes results\atlas-bench-*.json
 .\build.ps1 -Bench     # also writes results\bench-2000.json and results\bench-20000.json
 .\build.ps1 -Run       # build, then start the app
 ```
@@ -22,18 +23,31 @@ C:\seekertype-target\seekertype.exe --workspace D:\Notes --open "Chapter 1.md"
 
 The workspace is a folder of `.md` files, scanned four levels deep. Without `--workspace`, SeekerType uses `SEEKERTYPE_WORKSPACE`, or else `%USERPROFILE%\Documents\SeekerType`, and creates a Welcome note if the folder is empty. SeekerType keeps its own state in `<workspace>\.seekertype\`:
 
-| File | Purpose |
+| File or folder | Purpose |
 |---|---|
-| `entities.tsv` | tagged entities (`Kind<TAB>surface<TAB>label`) |
-| `revisions.tsv` | revision number per note |
+| `entities.tsv`, `ner.tsv` | entities you tagged (`Kind<TAB>surface<TAB>label`); entities the finder found, per note |
+| `ids.tsv`, `revisions.tsv` | the stable id of each note and folder (it survives a rename), and each note's revision |
+| `layout.txt`, `graph-style.txt` | panel sizes and what is open; graph colours and view |
+| `atlas/`, `atlas-review.log` | compiled graph scenes (rebuilt when missing); your decisions on proposed relations |
+| `memory/`, `memory-index.tsv` | the memory store that recall searches |
+| `reader.tsv` | voice, speed, casting and listening bookmarks |
+| `kammi/`, `agent-page/` | Kammi's conversations, board and unsettled page changes; requests and replies for other agents |
+| `hall/`, `hall-recovery/`, `hall-selection.json` | Hall of Chronicles working files, unsaved chapter drafts, the last chapter opened |
+| `trash/` | deleted notes and folders, until you undo |
 | `agent-inbox/`, `agent-done/`, `agent-rejected/` | agent drafts (see below) |
 
 ## Layout
 
 ```
-core/  package seeker_core   document model, Markdown, editing, history, extensions (no OS calls except workspace I/O)
-gfx/   package seeker_gfx    Direct2D / DirectWrite COM bindings, brush and label caches
-app/   package main          window, layout and paint, input, chrome, SAPI reader, clipboard, agent inbox, bench
+core/     package seeker_core     document model, Markdown, editing, history, page agent, reader and layout logic (no OS calls except workspace I/O)
+gfx/      package seeker_gfx      Direct2D / DirectWrite COM bindings, brush and label caches
+scene/    package seeker_scene    the six graph spaces, compiled as in R08
+backend/  package seeker_backend  Pharos ingest and graph, Syve lexical search, relation review
+models/   package seeker_models   entity finder, Jina embeddings, memory recall, relation judge, Breeze voice, Kammi's model
+library/  package seeker_library  read-only client for the ORRÆNIX Library
+tiles/    package seeker_tiles    the benches and the map of the Tiles view, over the unchanged research tiles
+child/    package seeker_child    helper programs that always end with the app
+app/      package main            window, panels, input, workers, clipboard, Hall, agent inbox and page, benches
 ```
 
 `core` never calls `gfx`, and `app` is the only package that does both. Each extension in `core` is a small module over the same `Editor`:
@@ -87,18 +101,67 @@ The sample story text in these screenshots was written for SeekerType.
 | Ctrl+S | save (notes also save after 1.5 s idle) |
 | Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z | undo, redo |
 | Ctrl+B / I / U / E / D | bold, italic, underline, inline code, strikethrough |
-| Ctrl+K | link panel for the selection |
+| Ctrl+K | search every note (links are made from the selection toolbar) |
 | Ctrl+0, Ctrl+1…6 | paragraph, heading 1–6 |
 | Ctrl+Enter | toggle the task under the caret |
 | Tab / Shift+Tab | indent or outdent list items |
 | Ctrl+C / X / V | plain-text clipboard |
 | Ctrl+N | new note |
 | Ctrl+\ or F2 | workspace sidebar |
-| Ctrl+J | KAMMI drawer |
+| Ctrl+J | right-hand panel (Inspector, Analytics, Kammi) |
 | Ctrl+Shift+H | cycle highlight mode |
 | Esc | stop the reader, clear the selection, or close a panel |
 | Double / triple click | select word / block |
 | Ctrl+click | open link (http, https and mailto only) |
+
+While a text box in a panel has the keyboard, or the dock is on Full and hides the note, only Ctrl+S, N, O, J, K, \, Ctrl+Shift+H and F2 still act. The note's editing keys do nothing until you are back in the note.
+
+## What is connected
+
+Each row was used in the running app on 2026-12-24, on a throwaway workspace.
+
+| In the app | Runs on |
+|---|---|
+| Graph, Story, Atlas control | `pharos-ingest`, `-substrate`, `-graph`, `-eyes`; `graph-render-v2` |
+| Build graph (entities found in the open note) | `crystallis-ner` on the GPU |
+| Search | `syve-bridge` for words, `bionic-jina` for meaning, fused into one list |
+| Verdicts on proposed relations | `bionic-nli` |
+| Memory recall (Kammi, Library, Your notes) | `orraea-memory`, `orraea-recall` |
+| Research Library (Kammi, Library) and Library answers in chat | the R02 Workbench adapter, reads of the `library` domain only |
+| Listen, Voice & Cast | `bionic-audio` (Breeze 2); a Windows voice when Breeze cannot load |
+| Hall | the local Foxglove store, read only unless started with `--hall-owner-writes` |
+| Kammi | MiniCPM5-2B under llama.cpp, from `C:\seekertype-target\kammi` |
+
+Not connected: OpenRouter, and the Qwen and Supertonic voices. R08's separate graph window and its Narrative and Compare graph scopes are not built.
+
+## The research Library
+
+Kammi's Library tab has two sides: **Your notes**, and **Research Library**, which searches the ORRÆNIX Library and opens its records. In the chat, **Library · on** sends your next questions to the Library instead of the page. Kammi then answers from up to four records and lists them under the answer, each with its own status. Click one to read it.
+
+- **It only reads.** SeekerType starts `workbench.py` with the agent identity `website-agent.json`. That identity could write elsewhere, so `library/client.odin` checks every request before sending it. Only `archive_search`, `records_list`, `record_current` and `source_read` pass, only for the `library` domain, and only with the arguments listed there. Kammi's model never chooses a tool or an argument.
+- **What is sent** is the main words of what you typed in the search box or asked with Library on. Notes, the open page and earlier messages are not sent. Text that looks like a key or password is refused.
+- **The Workbench logs those words**, with the time and the records found, in `C:\orraenix-data\telemetry\w0-read-traces.jsonl`. That is how the Workbench treats every reader; SeekerType leaves it alone.
+- **A Library question can't change anything.** Kammi gets no page and no tools for it, and a tool call in the answer is dropped. Later page work doesn't see that answer either.
+- **If nothing fits,** or the Library does not answer, SeekerType says so and the model is not asked.
+- **The helper starts with the first search** and ends after 20 idle seconds, with the app, or if the app crashes.
+
+## The Tiles view
+
+**TILES** in the header covers the page with the research tiles, alive. Three benches run the tiles' own code, imported unchanged; the fourth tab is a map. TILES again, Esc or Close puts everything back as it was, and so does opening a note.
+
+| Tab | Tile | What you do |
+|---|---|---|
+| Heal | `kintsugi-fano` | smash, scribble on or paint a picture of 32 × 32 cells; it mends itself, gold where it was broken, or gives up |
+| Trick | `apate` against `qst-v3` and Apate's Shield | choose how many signs Apate may turn, and watch the listener name the key or miss it; compare with the same number turned by chance |
+| Alive | `holotsugi-qst` | change the byte four bytes should hold, blur what they see, knock cells out; an ordinary program of the same size runs beside it |
+| Map | all of them | every tile of `Tile-Tech`, and who uses whose code; click one for what it is and its status |
+
+- **It is for exploring.** Nothing you do there is a test result, and nothing is written, registered or sent.
+- **Keys:** Space plays and pauses, → takes one step, R plays the same again, 1–4 change the tab. They act while the view covers the page.
+- **Same again is exact.** Every bench runs on its own numbers and writes down what your hand did. Alive replays the last 100 beats.
+- **Apate thinks first.** Her search takes 0.3 to 10 seconds, depending on how many signs she may turn. It runs beside the window.
+- **The map is a picture of one day.** `python -I -B tools/tile-map.py` draws it again from `Tile-Tech/tiles.json` and the `import` lines of the tiles; then build. A dot marked "Not in the catalogue" is imported by a tile or states a research status of its own.
+- Only these tiles can be played with, and tiles cannot be wired to each other by hand.
 
 ## Agent inbox
 
@@ -190,7 +253,7 @@ The six Odin layouts matched the R08 Rust compiler on 378 positions (1,134 coord
 | 20,000 paragraphs / 3,278,487 source bytes | search p50/p99 9.761/11.176 ms; tag 346.787 ms; untag rebuild 469.543 ms |
 | 20,000 paragraph cold phases | ingest/apply 520.067 ms; story 11.815 ms; scene 43.136 ms; six archives 43.286 ms |
 
-The numbers above are single recorded AtlasBench outputs, not a repeatability study. The reported frame medians track 144 Hz compositor pacing and are not isolated renderer timings. Tagging, untagging and cold start execute on the UI thread; at 20,000 paragraphs they can visibly block the window for roughly half a second. This remains a practical limitation. Fit also leaves some margin around the 3D graph. Patterns, Plot threads, Worldbuilding and Images are not implemented.
+The numbers above are single recorded AtlasBench outputs, not a repeatability study. The reported frame medians track 144 Hz compositor pacing and are not isolated renderer timings. In a003, tagging, untagging and cold start ran on the UI thread; a004 moved them to a worker. Fit leaves some margin around the 3D graph.
 
 The nine a003 real-window screenshots are in [`evidence/`](evidence/): `a003-shot1.png` through `a003-shot4.png`, `a003-story.png`, `a003-search.png`, `a003-caps.png`, `a003-story2.png` and `a003-transit-map.png`. The sample note text is original to SeekerType. A003 remains **proposed / HOLD** after AI-only review; there has been no human review.
 
@@ -226,13 +289,36 @@ Observed caveat: space-switch `engine_load_ms` measured `4.235 ms` on `HYBRID` a
 
 Custody artifacts: [`SEEKERTYPE-SOURCE-MANIFEST-A004.json`](results/SEEKERTYPE-SOURCE-MANIFEST-A004.json), [`SEEKERTYPE-A004-RECEIPT.json`](results/SEEKERTYPE-A004-RECEIPT.json) (with `.sha256` sidecar), [`build-log-a004.txt`](results/build-log-a004.txt), [`atlas-bench-2k-a004.json`](results/atlas-bench-2k-a004.json), and [`atlas-bench-20k-a004.json`](results/atlas-bench-20k-a004.json).
 
+## Saving many times (2026-12-24)
+
+Measured with `tools/pipeline-bench` on generated notes of about 8 KB, words only, no models. Logs: `results/pipeline-*.log`.
+
+| | Before | Now |
+|---|---|---|
+| Memory recall, one save after 120 saves of one note (400 notes) | 804 ms | under 0.1 ms; 49 ms when it does store |
+| Private memory after those saves | 605 MB | 56 MB (109 MB if every save is stored) |
+| A memory question no word matches, 400 notes (3.2 MB) | the program stopped | answers |
+| Replaced note text after 3,000 saves (50 notes) | kept: 110 MB | let go of when idle: 27 MB, in 39 ms |
+| A deleted note in the graph | still drawn | gone |
+| Word index after a save, search open | on the window's thread: 98 ms at 400 notes, 453 ms at 2,000 | on the worker |
+
+- `orraea-recall` indexes every stored revision of a note again each time it changes. So a note being written is stored at most once a minute, and always before a memory question. When old revisions outweigh the notes, memory starts again from the current notes in a new domain. The old one stays on disk and is no longer read. An existing workspace does this once at its next start, if it has enough old revisions.
+- `orraea-recall` works in a fixed block of memory without checking whether it is full. The block now follows the size of the notes. Above 1 MB of notes, a question with no matching word no longer reads every note for parts of words.
+- One save at 2,000 notes costs about 17 ms on the worker and does not grow with the number of saves.
+- The two language models hold about 760 MB, of which the graphics driver keeps about 270 MB after they close.
+
 ## Known limits and deviations
 
 These are stated plainly. None of them was hidden from the measurements.
 
 - **Lease, not kernel.** The header reads `DOCUMENT LEASE / REV n / <BLAKE3-12>`, not Phoenix's `KERNEL LEASE`. There is no Phoenix kernel; the lease protects against changes on disk only.
-- **KAMMI is a local drawer** for entities, highlight mode, agent provenance and note stats. It is not a model chat. Agent text arrives only through the file inbox.
-- **The reader uses Windows SAPI voices**, not Phoenix's Breeze / Qwen / Supertonic. The word highlight follows SAPI word boundaries, polled every 50 ms.
+- **Kammi runs a small model.** MiniCPM5-2B can get facts in your story wrong. That is why its changes wait for Keep or Discard.
+- **Newer run records hold no findings.** The Library keeps each registered run's name, status and hashes. The write-up is in the Workbench's notebook, which SeekerType does not read. Kammi is told this and says so. Some older records show only a title.
+- **The Library's own search does not find newer runs,** so SeekerType also matches the names of all runs. That list is refreshed every 30 minutes.
+- **A Library answer is as good as a small model.** The numbers in it say which record it leaned on, not that it read it correctly. Open the record to be sure.
+- **The reader speaks with Breeze 2.** It paints the passage being read; only the Windows fallback voice paints word by word. Cloning a voice from a recording, Qwen and Supertonic are not available.
+- **The models need this PC.** They load from `C:\seekertype-target` and the frozen model folders. Without them the editor, graph and word search still work (`--no-models`). One running copy uses about 2.5 GB of memory, and Kammi's model about 3 GB of graphics memory while loaded.
+- **Hall chapters are not in the graph, search or memory.** They open, read aloud and take edits, but saving is blocked unless you started the app with `--hall-owner-writes`; until then a draft is kept in the workspace.
 - **Some edit paths still do linear work, without touching text.** That work is cheap and not text-proportional:
   - Inserting or removing a block moves the block array, which costs about 0.1–0.2 ms at 22K blocks. Undo pays the same, about 0.16 ms per step there.
   - A change in a block's height re-places the blocks below it, which is float arithmetic only.
@@ -241,13 +327,14 @@ These are stated plainly. None of them was hidden from the measurements.
   - Autosave writes the whole note after an idle pause (54 ms export at 22K blocks).
 - **The undo cap counts steps, not bytes,** now that steps are small: 256 steps.
 - **Some content stays as Markdown source.** Images, tables, HTML, footnotes and math are Raw blocks: shown and edited as source, and kept on a round trip. Tables are not rendered as grids.
-- **Not implemented:** syntax highlighting in code blocks, IME candidate-window placement (IME text still commits), rich paste (paste is plain text), find/replace, spell check, a slash-command menu, dragging blocks, multiple windows.
-- **Unadopted agent blocks are dropped** when you switch notes or close. You are warned on close, and the draft file is kept.
+- **Not implemented:** syntax highlighting in code blocks, IME candidate-window placement (IME text still commits), rich paste (paste is plain text), find/replace, spell check, a slash-command menu, dragging blocks, multiple windows. Kammi's and the other panel boxes have no text selection or undo.
+- **Unsettled agent changes are never in the note's file.** They are kept in `.seekertype/kammi/pages/` and come back when you open the note again.
+- **Backspace at the start of a heading removes its style**, as in Velotype. The cursor is at the start of the title when a note opens, so a stray Backspace there turns the title into plain text. Ctrl+Z brings it back.
 - **Windows only** (Win32, D2D, DirectWrite, SAPI).
 
 ## Tests
 
-`core/core_test.odin` and `core/changes_test.odin` have 14 tests, run with Odin's tracking allocator (any leak fails the run):
+`build.ps1` runs 76 tests: 40 in `core`, 11 in `tiles`, 4 in `scene`, 6 in `backend`, 7 in `library` and 8 in `models`. The `tiles` tests hold every bench against the tile called directly: healing against `kintsugi-fano`'s own `heal`, Apate's plan against her own replay and her published figure, the body against `holotsugi-qst` sighting by sighting, and every "same again" against the first run. The `library` tests use a stand-in adapter that can be slow, broken, oversized or dying; `-LiveLibrary` also reads the real Library. They run with Odin's tracking allocator (any leak fails the run). The model tests load the real models, one test at a time so that they fit on the GPU beside other programs, and skip themselves when the files are absent. The core tests cover:
 
 - round-trip idempotence and inline styles;
 - editing and history;
@@ -266,6 +353,8 @@ These are stated plainly. None of them was hidden from the measurements.
 
   No edit path may fall back to a full change.
 - **delta undo** (a002): undo must restore the exact document captured when each entry opened, and redo the state after it. The oracle is a test-only probe compiled only under `odin test`.
+- the page agent (writing, striking, Keep and Discard, drafts kept over a reopen), the reader timeline and Replay, the workspace tree, trash and restore;
+- the graph toolbar's wrapping, which keys a panel's text box lets through, and the entity finder's result following a renamed note;
 - a cursor that falls behind the 64-entry ring, or a note load, reads as a full change;
 - undo memory on a 5,000-block note stays under 1 MB for 256 steps.
 

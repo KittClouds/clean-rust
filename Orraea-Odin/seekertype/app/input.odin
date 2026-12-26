@@ -33,16 +33,12 @@ on_char :: proc(a: ^App, r: rune) {
 	// panel inputs take text first
 	if t.visible && (t.panel == .Tag || t.panel == .Link) {
 		if r == '\t' do return
-		if t.input_len + n <= len(t.input) {
-			copy(t.input[t.input_len:], s)
-			t.input_len += n
-		}
-		t.error_len = 0
+		toolbar_input(t, s)
 		invalidate(a)
 		return
 	}
 	if r == '\t' do return
-	if !a.lease.valid do return
+	if !a.lease.valid || !page_has_keys(a) do return
 	// surrogate pairs arrive as two WM_CHARs; keep the high half until the low arrives
 	if r >= 0xD800 && r <= 0xDBFF {
 		a.toolbar.error_len = 0
@@ -65,6 +61,23 @@ on_char :: proc(a: ^App, r: rune) {
 
 pending_high: u16
 
+// The note is what typing goes to: no panel field has the keyboard, and the dock is not
+// covering it.
+page_has_keys :: proc(a: ^App) -> bool {
+	return a.atlas.focus == .Editor && a.atlas.dock != .Full
+}
+
+// Adds to the toolbar's Tag or Link box: one line, and all of it or nothing.
+@(private = "file")
+toolbar_input :: proc(t: ^Toolbar, s: string) {
+	line := strings.trim_space(s) if len(s) > 1 else s
+	if i := strings.index_byte(line, '\n'); i >= 0 do line = line[:i]
+	t.error_len = 0
+	if t.input_len + len(line) > len(t.input) do return
+	copy(t.input[t.input_len:], line)
+	t.input_len += len(line)
+}
+
 // ------------------------------------------------------------------ keys
 
 move_to :: proc(a: ^App, p: core.Doc_Pos, extend: bool) {
@@ -81,20 +94,25 @@ on_key :: proc(a: ^App, vk: u32) -> bool {
 	alt := key_down(win.VK_MENU)
 	ed := &a.ed
 	t := &a.toolbar
-	if side_key(a, vk) || reader_key(a, vk) || kammi_key(a, vk) || registry_editor_key(a, vk) || graph_sidebar_key(a, vk) || analytics_key(a, vk) || memory_key(a, vk) {
+	if side_key(a, vk) || reader_key(a, vk) || kammi_key(a, vk) || registry_editor_key(a, vk) || graph_sidebar_key(a, vk) || analytics_key(a, vk) || memory_key(a, vk) || tiles_key(a, vk) {
 		invalidate(a)
 		return true
 	}
 	if atlas_search_key(a, vk) do return true
 	if atlas_control_key(a, vk) do return true
 	if ctrl && vk == 'K' {
+		tiles_leave(a)
 		a.atlas.tab = .Search
 		if a.atlas.dock == .Closed do a.atlas.dock = .Split
 		a.atlas.focus = .Search
 		invalidate(a)
 		return true
 	}
-	if a.atlas.focus == .Search do return false
+	// a field that left the key unhandled, or a full-size dock over the note: the note's
+	// own editing keys must not act on text the person is not working in
+	if !page_has_keys(a) && !core.field_passes_key(ctrl, alt, vk) {
+		if a.atlas.focus != .Editor || vk != win.VK_ESCAPE do return false
+	}
 
 	// panel-local keys
 	if t.visible && t.panel != .None {
@@ -111,11 +129,18 @@ on_key :: proc(a: ^App, vk: u32) -> bool {
 				}
 				return true
 			}
+		case 'V':
+			if ctrl && !alt && (t.panel == .Tag || t.panel == .Link) {
+				if s, ok := clipboard_paste(a); ok do toolbar_input(t, s)
+				invalidate(a)
+				return true
+			}
 		case win.VK_RETURN:
 			if t.panel == .Tag && t.input_len > 0 do tag_selection(a, .Custom)
 			if t.panel == .Link do apply_link(a, false)
 			return true
 		}
+		if (t.panel == .Tag || t.panel == .Link) && !core.field_passes_key(ctrl, alt, vk) do return false
 	}
 
 	if ctrl && !alt {
@@ -314,7 +339,7 @@ on_mouse_down :: proc(a: ^App, x, y: f32, wparam: win.WPARAM) {
 	a.mouse_x, a.mouse_y = x, y
 	z := zone_at(a, x, y)
 	if z.id != .None {
-		if !layout_click(a, z) && !side_click(a, z) && !save_state_click(a, z) && !reader_click(a, z) && !kammi_click(a, z) && !memory_click(a, z) && !registry_editor_click(a, z) && !analytics_click(a, z) && !atlas_zone_click(a, z) do on_zone_click(a, z)
+		if !layout_click(a, z) && !tiles_click(a, z) && !side_click(a, z) && !save_state_click(a, z) && !reader_click(a, z) && !kammi_click(a, z) && !memory_click(a, z) && !registry_editor_click(a, z) && !analytics_click(a, z) && !atlas_zone_click(a, z) do on_zone_click(a, z)
 		invalidate(a)
 		return
 	}
@@ -401,6 +426,8 @@ on_mouse_move :: proc(a: ^App, x, y: f32) {
 		layout_drag(a, x)
 	case .Scrub:
 		reader_scrub(a, x)
+	case .Tiles:
+		tiles_drag(a)
 	case .Scrollbar:
 		drag_scroll(a, y)
 	case .Select:
@@ -505,6 +532,7 @@ on_zone_click :: proc(a: ^App, z: Zone) {
 		new_note(a)
 	case .Sidebar_Note:
 		if z.param != a.note do open_note(a, z.param)
+		else do tiles_uncover(a)
 	case .Header_Kammi:
 		if a.drawer_open && a.atlas.rail == .Kammi do a.drawer_open = false
 		else {

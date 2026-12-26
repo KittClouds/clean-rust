@@ -520,6 +520,7 @@ hall_open_chapter :: proc(a: ^App, key: string, variant: u64) -> bool {
 		crlf          = strings.contains(rec.text, "\r\n"),
 	}
 	h.active = true
+	tiles_uncover(a)
 	if draft, ok := read_recovery(a, &h.bind); ok {
 		load_into_editor(a, draft, true)
 		h.recovery_rev = a.ed.doc.revision // already on disk

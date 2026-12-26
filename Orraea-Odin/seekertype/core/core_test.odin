@@ -934,3 +934,102 @@ test_workspace_restore_destination :: proc(t: ^testing.T) {
 	_, _, _, left := workspace_trash_latest(&ws)
 	testing.expect(t, !left)
 }
+
+@(test)
+test_flow_rows_keep_every_control :: proc(t: ^testing.T) {
+	// the graph toolbar at the width two open side panels leave it
+	widths := [?]f32{60, 58, 50, 46, 68, 56, 38, 44, 76, 38, 46, 66, 54, 58, 64, 52, 92}
+	items: [len(widths)]Flow_Item
+	for w, i in widths do items[i] = {w = w, gap = 4}
+	testing.expect_value(t, flow_rows(items[:], 2000), 1)
+	for avail in ([]f32{1100, 700, 476, 240}) {
+		rows := flow_rows(items[:], avail)
+		testing.expect_value(t, items[len(items) - 1].row, rows - 1)
+		for it, i in items {
+			testing.expect(t, it.x >= 0 && it.x + it.w <= avail, "a control was cut off")
+			if i == 0 do continue
+			p := items[i - 1]
+			testing.expect(t, it.row == p.row ? it.x >= p.x + p.w + it.gap : it.row == p.row + 1 && it.x == 0)
+		}
+	}
+	// too narrow for anything: one control a row, never a loop or a lost control
+	testing.expect_value(t, flow_rows(items[:], 10), len(items))
+	testing.expect_value(t, flow_rows(nil, 100), 1)
+
+	testing.expect(t, view_outgrown(0, 5) && view_outgrown(10, 20) && view_outgrown(10, 5))
+	testing.expect(t, !view_outgrown(10, 11) && !view_outgrown(10, 8))
+	fit := View_Fit{{1, 2, 3}, 50, 20, 1.6}
+	narrow, zoomed := fit, fit
+	narrow.aspect = 0.8
+	zoomed.aspect, zoomed.dist = 0.8, 30
+	testing.expect(t, view_refits(fit, narrow))
+	testing.expect(t, !view_refits(fit, fit) && !view_refits(fit, zoomed) && !view_refits({}, {aspect = 1}))
+}
+
+@(test)
+test_field_keys_stay_out_of_the_note :: proc(t: ^testing.T) {
+	for vk in ([]u32{'0', '1', '6', 'A', 'B', 'D', 'E', 'I', 'U', 'V', 'X', 'Y', 'Z', 0x0D, 0x08, 0x2E}) {
+		testing.expect(t, !field_passes_key(true, false, vk))
+	}
+	for vk in ([]u32{0x08, 0x09, 0x0D, 0x25, 0x26, 0x28, 'S'}) do testing.expect(t, !field_passes_key(false, false, vk))
+	for vk in ([]u32{'S', 'N', 'J', 0xDC}) do testing.expect(t, field_passes_key(true, false, vk))
+	testing.expect(t, field_passes_key(false, false, 0x71)) // F2
+	testing.expect(t, !field_passes_key(true, true, 'S')) // AltGr types a letter
+}
+
+@(test)
+test_reader_replays_the_selection :: proc(t: ^testing.T) {
+	ed: Editor
+	editor_init(&ed)
+	defer editor_destroy(&ed)
+	editor_load(&ed, "# Title\n\nFirst line here.\n\nSecond line here.\n")
+	plan: Narration_Plan
+	defer narration_plan_destroy(&plan)
+	editor_set_selection(&ed, {{1, 0}, {1, 5}})
+	narration_plan_build(&plan, &ed, 0, true)
+	testing.expect_value(t, len(plan.passages), 1)
+	// the selection is gone by the time Replay is pressed; the plan still names its text
+	editor_set_selection(&ed, {{2, 3}, {2, 3}})
+	testing.expect(t, reader_repeats(&plan, ed.doc.revision, true, true))
+	p := plan.passages[0]
+	testing.expect_value(t, string(ed.doc.blocks[p.block].text[p.lo:p.hi]), "First")
+	testing.expect(t, !reader_repeats(&plan, ed.doc.revision, false, true), "a whole-note reading starts at the cursor")
+	testing.expect(t, !reader_repeats(&plan, ed.doc.revision, true, false), "nothing has ended")
+	editor_insert_text(&ed, "x")
+	testing.expect(t, !reader_repeats(&plan, ed.doc.revision, true, true), "the text changed")
+}
+
+@(test)
+test_ner_follows_a_renamed_note :: proc(t: ^testing.T) {
+	root := "C:/seekertype-target/test-ws-ner-move"
+	_ = os.remove_all(root)
+	ws: Workspace
+	testing.expect(t, workspace_open(&ws, root))
+	defer workspace_close(&ws)
+	rel, ok := workspace_create_note(&ws, "Before", "# Before\n")
+	testing.expect(t, ok)
+	id := workspace_entry_id(&ws, rel, .Note)
+	// the finder starts on Before.md; the note is renamed while it runs
+	_, err := workspace_rename(&ws, rel, .Note, "After")
+	testing.expect_value(t, err, Tree_Error.None)
+	at, found := workspace_note_by_id(&ws, id)
+	testing.expect(t, found)
+	testing.expect_value(t, at, "After.md")
+	workspace_publish_ner(&ws, at, {{.Location, "Vellmoor", 0.9}})
+	testing.expect_value(t, ws.ner[0].rel, "After.md")
+
+	// deleted meanwhile: nowhere to file it, even when a new note takes the old name
+	stamp, terr := workspace_trash(&ws, "After.md", .Note)
+	testing.expect_value(t, terr, Tree_Error.None)
+	_, _ = workspace_create_note(&ws, "After", "# Another\n")
+	_, found = workspace_note_by_id(&ws, id)
+	testing.expect(t, !found)
+	// deleted and brought back under another name: found again
+	back, _, rerr := workspace_restore(&ws, stamp)
+	testing.expect_value(t, rerr, Tree_Error.None)
+	at, found = workspace_note_by_id(&ws, id)
+	testing.expect(t, found)
+	testing.expect_value(t, at, back)
+	_, found = workspace_note_by_id(&ws, 0)
+	testing.expect(t, !found)
+}

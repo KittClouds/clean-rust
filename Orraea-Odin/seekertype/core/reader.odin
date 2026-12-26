@@ -43,6 +43,12 @@ chapter_of :: proc(chapters: []int, passage: int) -> int {
 	return c
 }
 
+// Replay and Retry read the same selected text again, wherever the cursor is by then,
+// for as long as the document has not changed under the plan.
+reader_repeats :: proc(p: ^Narration_Plan, revision: u64, selection, ended: bool) -> bool {
+	return selection && ended && len(p.passages) > 0 && p.revision == revision
+}
+
 // ------------------------------------------------------------------ timeline (R08 reader/timeline.rs)
 
 READER_PACE :: 1.0 / 16.0 // seconds per byte before anything has been heard

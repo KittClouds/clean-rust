@@ -74,6 +74,7 @@ ws_change_end :: proc(a: ^App, open_rel: string) {
 	a.lease = {}
 	save_state_reset(a)
 	tts_stop(a)
+	a.tts.ended = .None
 	if len(a.ws.notes) > 0 && open_note(a, 0) do return
 	core.editor_load(&a.ed, "")
 	a.paint_gen += 1
@@ -629,6 +630,7 @@ side_click :: proc(a: ^App, z: Zone) -> bool {
 	case .Side_Files:
 		a.sidebar_open = false
 	case .Ws_Search:
+		tiles_leave(a)
 		a.atlas.tab = .Search
 		if a.atlas.dock == .Closed do a.atlas.dock = .Split
 		a.atlas.focus = .Search

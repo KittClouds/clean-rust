@@ -1,0 +1,13 @@
+start                      private    13.6 MB  other cpu   0%  backend, 50 notes
+load                       private    22.9 MB  other cpu  22%  50 notes, 0.4 MB of text; making it 15 ms, commit 38, story 1, scene 1, archive 2 ms
+save one note              private    24.6 MB  other cpu  52%  put 0.03, commit 0.8, story 0.0, scene 0.3, archive 1.0 ms (middle of 20)
+search                     private    26.9 MB  other cpu   9%  first after a save 20.1 ms, next 3.31 ms
+            private    51.0 MB  other cpu  38%  commit 0.9, story 0.0, scene 0.3 ms; note text held 8.7 MB, current 0.4 MB, wants compacting: false
+            private    75.0 MB  other cpu  35%  commit 0.8, story 0.0, scene 0.3 ms; note text held 16.7 MB, current 0.4 MB, wants compacting: false
+            private   109.6 MB  other cpu  34%  commit 0.8, story 0.1, scene 0.3 ms; note text held 24.8 MB, current 0.4 MB, wants compacting: true
+idle compaction            private    26.8 MB  other cpu  29%  ran: true, 39 ms, private 109.6 -> 26.8 MB, note text held 0.4 MB
+delete a note              private    27.7 MB  other cpu  16%  found before true, after false; the graph shows 49 notes of 49 left
+rename a note              private    27.7 MB  other cpu   0%  found true under moved/new.md
+untag one                  private    27.7 MB  other cpu   0%  1.6 ms, compaction wanted: false
+untag 40 and compact       private    25.8 MB  other cpu  23%  ran: true, 34 ms, private 27.7 -> 25.8 MB
+closed                     private    15.6 MB  other cpu   0%  

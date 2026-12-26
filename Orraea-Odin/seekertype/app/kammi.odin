@@ -19,6 +19,7 @@ import "core:thread"
 import "core:time"
 import win "core:sys/windows"
 import core "../core"
+import lb "../library"
 import md "../models"
 
 WM_APP_KAMMI :: u32(0x8000 + 4)
@@ -28,6 +29,7 @@ KAMMI_PACE :: 420 // bytes a second onto the page: quick, but the eye can follow
 KAMMI_BEAT_MS :: 260 // a pause after each step, so a move or a deletion is seen
 KAMMI_STEPS_MAX :: 16
 KAMMI_ANSWER_MAX :: 2048 // tokens per answer
+KAMMI_LIBRARY_MAX :: 500 // an answer from a few records is short; a small model can get stuck repeating one
 KAMMI_PAGE_BYTES :: 24 * 1024
 
 Kammi_Model_State :: enum u8 {Off, Loading, Ready, Failed}
@@ -42,6 +44,7 @@ Kammi_Worker :: struct {
 	// requests, under mutex
 	load, release: bool,
 	prompt: string, // owned; "" = none
+	limit:  int, // tokens this answer may take
 	// results, under mutex
 	state:  Kammi_Model_State,
 	error:  string, // static
@@ -69,6 +72,8 @@ Kammi :: struct {
 	outside:  Maybe(Kammi_Outside),
 	name:     string, // owned: who is at the page
 	uses_page: bool,
+	library:  bool, // the next question goes to the research Library, not the page
+	looking:  bool, // waiting for its records
 	turn:     u64,
 	prompt:   strings.Builder,
 	out:      strings.Builder, // the answer being read
@@ -114,7 +119,7 @@ worker_proc :: proc(t: ^thread.Thread) {
 			post(w)
 			continue
 		}
-		prompt := w.prompt
+		prompt, limit := w.prompt, w.limit
 		w.prompt, w.load = "", false
 		need := !md.llama_alive(&l)
 		if need do w.state, w.error = .Loading, ""
@@ -133,7 +138,7 @@ worker_proc :: proc(t: ^thread.Thread) {
 		if prompt != "" {
 			st: md.Llama_Stats
 			ok := false
-			if l.ok do st, ok = md.llama_complete(&l, prompt, KAMMI_ANSWER_MAX, &w.cancel, on_text, w)
+			if l.ok do st, ok = md.llama_complete(&l, prompt, limit, &w.cancel, on_text, w)
 			sync.mutex_lock(&w.mutex)
 			w.stats, w.good, w.done = st, ok, true
 			if !ok && !sync.atomic_load(&w.cancel) && l.ok && !md.llama_alive(&l) do w.state, w.error = .Failed, "The local model stopped."
@@ -195,7 +200,7 @@ kammi_model_state :: proc(a: ^App) -> (s: Kammi_Model_State, error: string, load
 }
 
 @(private = "file")
-ask :: proc(a: ^App) {
+ask :: proc(a: ^App, limit := KAMMI_ANSWER_MAX) {
 	k := &a.kammi
 	worker_start(a)
 	strings.builder_reset(&k.out)
@@ -207,6 +212,7 @@ ask :: proc(a: ^App) {
 	w.done, w.good = false, false
 	delete(w.prompt)
 	w.prompt = strings.clone(strings.to_string(k.prompt))
+	w.limit = limit
 	sync.cond_signal(&w.cond)
 	sync.mutex_unlock(&w.mutex)
 }
@@ -341,10 +347,30 @@ turn_begin_md :: proc(sb: ^strings.Builder, role, text: string) {
 	fmt.sbprintf(sb, "<|im_start|>%s\n%s<|im_end|>\n", role, text)
 }
 
+// The recent conversation, words only: the page itself carries the rest. An answer that
+// came from Library records stays out of a turn that can change the page.
+@(private = "file")
+write_history :: proc(p: ^strings.Builder, messages: []core.Kammi_Message, page: bool) {
+	for m in messages[max(len(messages) - 8, 0):] {
+		if m.text == "" || m.state == .Failed do continue
+		words := core.kammi_plain(core.brief(m.text, 1200))
+		if page && m.library && m.role == .Agent do words = "(I answered this from the research Library.)"
+		if m.role == .User do turn_begin_md(p, "user", words)
+		else do turn_begin_md(p, "assistant", strings.concatenate({"<think>\n\n</think>\n\n", words}, context.temp_allocator))
+	}
+}
+
+@(private = "file")
+write_system :: proc(a: ^App, role, tools: string) {
+	extra := strings.trim_space(a.kammi.book.instructions)
+	turn_begin_md(&a.kammi.prompt, "system", strings.concatenate({role, extra != "" ? "\n\nThe user's own instructions:\n" : "", core.kammi_plain(extra), tools}, context.temp_allocator))
+}
+
 @(private = "file") ANSWER_OPEN :: "<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
-// Sends the person's message. `again` re-asks the last one instead.
-kammi_send :: proc(a: ^App, text: string, again := false) -> bool {
+// Sends the person's message. `again` re-asks the last one instead. With `library` the
+// answer comes from Library records: no page, no tools.
+kammi_send :: proc(a: ^App, text: string, library: bool, again := false) -> bool {
 	k := &a.kammi
 	said := strings.trim_space(text)
 	if k.active || said == "" do return false
@@ -367,64 +393,90 @@ kammi_send :: proc(a: ^App, text: string, again := false) -> bool {
 	}
 	t := kammi_thread(a)
 
-	sees := !k.book.note_out && page_ready(a)
+	sees := !library && !k.book.note_out && page_ready(a)
 	if sees do open_page(a, md.LLAMA_MODEL_NAME)
 	p := &k.prompt
-	role := sees ? core.KAMMI_ROLE : core.KAMMI_ROLE_CHAT
-	extra := strings.trim_space(k.book.instructions)
-	sys := strings.concatenate({role, extra != "" ? "\n\nThe user's own instructions:\n" : "", core.kammi_plain(extra), sees ? core.KAMMI_TOOLS : ""}, context.temp_allocator)
-	turn_begin_md(p, "system", sys)
-	// recent conversation, words only: the page itself carries the rest
-	from := max(len(t.messages) - 8 - (again ? 1 : 0), 0)
-	to := again ? len(t.messages) - 1 : len(t.messages)
-	for m in t.messages[from:max(to, from)] {
-		if m.text == "" || m.state == .Failed do continue
-		words := core.kammi_plain(core.brief(m.text, 1200))
-		if m.role == .User do turn_begin_md(p, "user", words)
-		else do turn_begin_md(p, "assistant", strings.concatenate({"<think>\n\n</think>\n\n", words}, context.temp_allocator))
+	if !library {
+		write_system(a, sees ? core.KAMMI_ROLE : core.KAMMI_ROLE_CHAT, sees ? core.KAMMI_TOOLS : "")
+		write_history(p, t.messages[:len(t.messages) - (again ? 1 : 0)], sees)
 	}
-	if sees do turn_begin_md(p, "user", strings.concatenate({core.kammi_plain(core.page_context(&a.ed, note_title(a), KAMMI_PAGE_BYTES)), "\n\n", core.kammi_plain(said)}, context.temp_allocator))
+	if library { // the rest is written once the records are here
+	} else if sees do turn_begin_md(p, "user", strings.concatenate({core.kammi_plain(core.page_context(&a.ed, note_title(a), KAMMI_PAGE_BYTES)), "\n\n", core.kammi_plain(said)}, context.temp_allocator))
 	else do turn_begin_md(p, "user", core.kammi_plain(said))
-	strings.write_string(p, ANSWER_OPEN)
+	if !library do strings.write_string(p, ANSWER_OPEN)
 
 	now := kammi_now()
 	rel := kammi_note_rel(a)
 	if !again do append(&t.messages, core.Kammi_Message{role = .User, time = now, note = strings.clone(rel), text = strings.clone(said)})
-	append(&t.messages, core.Kammi_Message{role = .Agent, state = .Streaming, time = now, note = strings.clone(rel), model = strings.clone(md.LLAMA_MODEL_NAME), text = strings.clone("")})
+	append(&t.messages, core.Kammi_Message{role = .Agent, state = .Streaming, time = now, note = strings.clone(rel), model = strings.clone(md.LLAMA_MODEL_NAME), text = strings.clone(""), library = library})
 	core.workspace_save_thread(&a.ws, t)
 	k.active = true
 	k.hands = GetTickCount() - 10_000 // they asked: show them
 	k.ui.stick = true
-	ask(a)
+	k.looking = library
+	if library do library_ask(a, .Chat, .Search, said)
+	else do ask(a)
 	win.SetTimer(a.hwnd, TIMER_KAMMI, KAMMI_TICK_MS, nil)
 	invalidate(a)
 	return true
+}
+
+// The Library has answered: put its records to the model, or say there is nothing to
+// answer from. Without records the model is not asked at all.
+kammi_library_ready :: proc(a: ^App, n: ^Library_Answer) {
+	k := &a.kammi
+	if !k.active || !k.looking do return
+	k.looking = false
+	t := kammi_thread(a)
+	m := last_message(a)
+	if t == nil || m == nil || m.role != .Agent || len(t.messages) < 2 do return
+	if n.fault != .None {
+		turn_finish(a, .Failed, strings.concatenate({lb.fault_words(n.fault), " I have not answered without it."}, context.temp_allocator))
+		return
+	}
+	delete(m.words)
+	m.words = strings.join(n.results.words, ", ")
+	given := lb.pick(&n.results)
+	if len(given) == 0 {
+		turn_finish(a, .Complete, m.words == "" ? "There is nothing in that question I can search the Library for. Try naming a topic or a run." : "I found nothing about that in the research Library, so I have no record to answer from.")
+		return
+	}
+	for &r in given do append(&m.sources, core.Kammi_Source{strings.clone(r.id), strings.clone(r.revision), strings.clone(r.title), lb.record_state(&r, context.allocator)})
+	write_system(a, core.KAMMI_ROLE_LIBRARY, "")
+	write_history(&k.prompt, t.messages[:len(t.messages) - 2], false)
+	turn_begin_md(&k.prompt, "user", core.kammi_plain(lb.prompt(given, t.messages[len(t.messages) - 2].text)))
+	strings.write_string(&k.prompt, ANSWER_OPEN)
+	ask(a, KAMMI_LIBRARY_MAX)
+	invalidate(a)
 }
 
 // Asks again for the last answer, replacing it.
 kammi_retry :: proc(a: ^App) {
 	t := kammi_thread(a)
 	if t == nil || a.kammi.active do return
+	library := false
 	for len(t.messages) > 0 && t.messages[len(t.messages) - 1].role == .Agent {
 		m := pop(&t.messages)
+		library = library || m.library
 		core.kammi_message_destroy(&m)
 	}
 	if len(t.messages) == 0 do return
 	last := strings.clone(t.messages[len(t.messages) - 1].text, context.temp_allocator)
-	kammi_send(a, last, true)
+	kammi_send(a, last, library, true)
 }
 
 kammi_stop :: proc(a: ^App) {
 	k := &a.kammi
 	if !k.active do return
 	sync.atomic_store(&k.w.cancel, true)
+	if k.looking do library_cancel(a, .Chat)
 	turn_finish(a, .Interrupted, "")
 }
 
 @(private = "file")
 turn_finish :: proc(a: ^App, state: core.Kammi_State, words: string) {
 	k := &a.kammi
-	k.active = false
+	k.active, k.looking = false, false
 	win.KillTimer(a.hwnd, TIMER_KAMMI)
 	mine := k.uses_page && a.ed.agent.page.turn == k.turn
 	if mine do core.page_write_end(&a.ed)
@@ -460,6 +512,9 @@ after_agent :: proc(a: ^App, follow: bool) {
 	drain_events(a)
 	if a.ed.highlights.stale do project_entities(a)
 	if follow && !a.kammi.book.still && a.drag == .None && GetTickCount() - a.kammi.hands > 2500 {
+		// changes the person asked for happen where they can watch; an outside agent, which can
+		// start at any time, doesn't take a full-size dock away from them
+		if p := &a.ed.agent.page; a.kammi.outside == nil && p.added + p.removed > 0 do atlas_show_note(a)
 		ensure_visible(a, core.page_cursor(&a.ed), 72) // clear of the strip
 	}
 	invalidate(a)
@@ -495,6 +550,7 @@ kammi_tick :: proc(a: ^App) {
 		turn_finish(a, .Interrupted, "")
 		return
 	}
+	if k.looking do return
 	calls: []core.Kammi_Call
 	done, good := true, true
 	say: string
@@ -523,6 +579,15 @@ kammi_tick :: proc(a: ^App) {
 				invalidate(a)
 			}
 		}
+	}
+	if m := last_message(a); k.outside == nil && m != nil && m.library {
+		// record text can't make anything happen: a tool call in this answer is dropped
+		if len(calls) == 0 && !done do return
+		sync.atomic_store(&k.w.cancel, true)
+		words := m.text == "" ? "I could not answer that from the records below." : ""
+		if done && k.stats.cut && m.text != "" do words = strings.concatenate({m.text, "…\n\n(Cut off: the answer grew too long. Open the records below.)"}, context.temp_allocator)
+		turn_finish(a, .Complete, words)
+		return
 	}
 	now := GetTickCount()
 	if a.drag != .None || i32(now - k.hold) < 0 do return // hands off while the person drags

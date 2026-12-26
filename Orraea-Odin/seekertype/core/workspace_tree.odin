@@ -73,6 +73,14 @@ workspace_entry_id :: proc(ws: ^Workspace, rel: string, kind: Entry_Kind) -> u64
 	return ws.ids[entry_key(rel, kind)] or_else 0
 }
 
+// Where the note with this id is now. Work that began before a rename files its result
+// here; ok is false once the note is gone.
+workspace_note_by_id :: proc(ws: ^Workspace, id: u64) -> (rel: string, ok: bool) {
+	if id == 0 do return "", false
+	for n in ws.notes do if workspace_entry_id(ws, n.rel, .Note) == id do return n.rel, true
+	return "", false
+}
+
 @(private)
 ids_path :: proc(ws: ^Workspace) -> string {
 	p, _ := filepath.join({ws.root, META_DIR, "ids.tsv"}, context.temp_allocator)
