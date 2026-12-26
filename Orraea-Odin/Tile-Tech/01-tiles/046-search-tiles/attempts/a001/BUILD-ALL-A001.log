@@ -1,0 +1,279 @@
+=== BUILDING st_00_kitsune_fst ===
+SKF_HYGIENE_FILE src\skf_cold_h.odin float=0 do=0
+SKF_HYGIENE_FILE src\skf_test.odin float=0 do=0
+SKF_HYGIENE_FILE src\skf_tile.odin float=0 do=0
+SKF_HYGIENE_FILE src\skf_types.odin float=0 do=0
+SKF_HYGIENE_FILE cli_a001\main.odin float=0 do=0
+SKF_HYGIENE float_hits=0 do_hits=0
+SKF_TEST_MS=16192
+[INFO ] --- [2026-12-23 10:23:30] Starting test runner with 3 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-23 10:23:30] The random seed sent to every test is: 865823287411793. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-23 10:23:30] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-23 10:23:30] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 3 tests in 693.4675ms. All tests were successful.
+
+
+SKF_BUILD_OK bytes=1013248 sha256=1d88cdd06929e5ac379f1245ae269654143e7e4c199bf3bdfad69438d1f7bfa6
+SKF_DET_OK SKF-A001-RECEIPT.json sha256=b21df66e513b7b3d863800e96e289aa0c9fd905097e36b4e1ad5238bbfa7927a
+probe_atoms n=64 exit=0
+SKF_PROBE_ATOMS begin n=64
+SKF_PROBE_ATOMS end n=64 transduce_ok=true
+probe_atoms n=65 exit=-1073741795
+SKF_PROBE_ATOMS begin n=65
+C:/code land/clean-rust/Orraea-Odin/kitsune-fst/src/eba.odin(257:2) runtime assertion: len(preds) <= 64
+SKF_COLD_WRITE ok=true horizon=0 abi=0x00020500 records=4 inc_w=1 sha=fb68e897f542e761280563811713392808ec6eaab787b12bd586a0571b2c0cf3
+SKF_COLD_VERIFY ok=true horizon=0 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=fb68e897f542e761280563811713392808ec6eaab787b12bd586a0571b2c0cf3
+SKF_COLD_TAMPER_REFUSED horizon=0 receipt_ok=false
+SKF_COLD_WRITE ok=true horizon=1 abi=0x00020500 records=4 inc_w=2 sha=fb68e897f542e761280563811713392808ec6eaab787b12bd586a0571b2c0cf3
+SKF_COLD_VERIFY ok=true horizon=1 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=fb68e897f542e761280563811713392808ec6eaab787b12bd586a0571b2c0cf3
+SKF_COLD_TAMPER_REFUSED horizon=1 receipt_ok=false
+SKF_COLD_WRITE ok=true horizon=32 abi=0x00020500 records=4 inc_w=33 sha=fb68e897f542e761280563811713392808ec6eaab787b12bd586a0571b2c0cf3
+SKF_COLD_VERIFY ok=true horizon=32 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=fb68e897f542e761280563811713392808ec6eaab787b12bd586a0571b2c0cf3
+SKF_COLD_TAMPER_REFUSED horizon=32 receipt_ok=false
+SKF_COLD_BYTEFLIP_REFUSED exit=4
+{
+  "tile": "st-00-kitsune-fst-a001",
+  "donor": "kitsune-fst/src",
+  "abi": "0x00020500",
+  "magic": "0x534b4631",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "belnap": 3,
+  "no_unexplained_mismatch": true,
+  "all_ok": false,
+  "cases_checked": 1792,
+  "comparisons": 262082,
+  "mismatches": 75,
+  "mismatches_attributed_to_SKF_D2": 75,
+  "refusals_verified": 5,
+  "equiv_reported_different_without_witness_len7": 0,
+  "output_digest": "0xdfe600f0b5bf2dce",
+  "sections": [
+    {"name": "eba", "cases": 256, "comparisons": 1024, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "dict", "cases": 256, "comparisons": 75073, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "regex", "cases": 256, "comparisons": 96000, "mismatches": 75, "known_defect": 75, "first_bad_case": 91},
+    {"name": "equiv", "cases": 256, "comparisons": 384, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "compose", "cases": 256, "comparisons": 68352, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "lens", "cases": 256, "comparisons": 2048, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "rope", "cases": 256, "comparisons": 19200, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 0, "comparisons": 1, "mismatches": 0, "known_defect": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 4,
+  "donor_defects": [
+    {"id": "SKF-D1", "reproduced": true, "proc": "lazy_sft_init / eager_compile -> pred_minterms", "minimal": "literal of 65 'a' atoms", "predicates_collected": 65, "distinct_predicates": 1, "limit": 64, "effect": "assert, process dies (see SKF-A001-PROBE.txt)"},
+    {"id": "SKF-D2", "reproduced": true, "minimal": "[b] Echo | [a-c] Echo, input c, expected c (eager emits a)", "deriv_ok": true, "lazy_sft_ok": true, "eager_ok": false},
+    {"id": "SKF-D3", "reproduced": true, "minimal": "concat(eps/x, [a-b] Echo), input b, expected xb", "deriv_ok": true, "lazy_sft_ok": false, "eager_ok": false},
+    {"id": "SKF-D4", "reproduced": true, "minimal": "(([a-b] Echo) o ([a-b] +2)) o (c/x | d/z), input b, expected z", "deriv_ok": true, "lazy_sft_ok": false, "eager_ok": false}
+  ],
+  "checksum_crc32": "0x087e0574"
+}
+
+metric,value,unit,notes
+run_tile_once_ns,253166400,ns,single_invocation
+run_tile_5x_ns,1271029400,ns,sink=0x00000000087e0274
+
+TILE_OK st_00_kitsune_fst ms=41676
+=== BUILDING st_01_dragonfly_x ===
+SDX_HYGIENE_FILE src\sdx_cold_h.odin float=0 do=0
+SDX_HYGIENE_FILE src\sdx_test.odin float=0 do=0
+SDX_HYGIENE_FILE src\sdx_tile.odin float=0 do=0
+SDX_HYGIENE_FILE src\sdx_types.odin float=0 do=0
+SDX_HYGIENE_FILE cli_a001\main.odin float=0 do=0
+SDX_HYGIENE float_hits=0 do_hits=0
+SDX_TEST_MS=12153
+[INFO ] --- [2026-12-23 10:24:07] Starting test runner with 3 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-23 10:24:07] The random seed sent to every test is: 865949265400738. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-23 10:24:07] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-23 10:24:07] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 3 tests in 1.0733908s. All tests were successful.
+
+
+SDX_BUILD_OK bytes=792064 sha256=a938a511a84610676df3aac774a2b6058b37e77f3d3a490b4778eb91665a8b2d
+SDX_DET_OK SDX-A001-RECEIPT.json sha256=ba92ba38bee8f59aa0e8b7021d95118f9824a51b7e2e94c19b8f78afe86818de
+SDX_COLD_WRITE ok=true horizon=0 abi=0x00020500 records=4 inc_w=1 sha=34da886ffa0286dfeeb9fb2de3de1ff656093fd2ec934ec49a610570f64e6110
+SDX_COLD_VERIFY ok=true horizon=0 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=34da886ffa0286dfeeb9fb2de3de1ff656093fd2ec934ec49a610570f64e6110
+SDX_COLD_TAMPER_REFUSED horizon=0 receipt_ok=false
+SDX_COLD_WRITE ok=true horizon=1 abi=0x00020500 records=4 inc_w=2 sha=34da886ffa0286dfeeb9fb2de3de1ff656093fd2ec934ec49a610570f64e6110
+SDX_COLD_VERIFY ok=true horizon=1 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=34da886ffa0286dfeeb9fb2de3de1ff656093fd2ec934ec49a610570f64e6110
+SDX_COLD_TAMPER_REFUSED horizon=1 receipt_ok=false
+SDX_COLD_WRITE ok=true horizon=32 abi=0x00020500 records=4 inc_w=33 sha=34da886ffa0286dfeeb9fb2de3de1ff656093fd2ec934ec49a610570f64e6110
+SDX_COLD_VERIFY ok=true horizon=32 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=34da886ffa0286dfeeb9fb2de3de1ff656093fd2ec934ec49a610570f64e6110
+SDX_COLD_TAMPER_REFUSED horizon=32 receipt_ok=false
+SDX_COLD_BYTEFLIP_REFUSED exit=4
+{
+  "tile": "st-01-dragonfly-x-a001",
+  "donor": "dragonfly-x/src",
+  "abi": "0x00020500",
+  "magic": "0x53445831",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "belnap": 3,
+  "no_oracle_mismatch": true,
+  "all_ok": false,
+  "cases_checked": 1296,
+  "comparisons": 24173,
+  "mismatches": 0,
+  "refusals_verified": 12,
+  "oracle_matches": 1262573,
+  "output_digest": "0xef4ee4c01e7fd3b3",
+  "sections": [
+    {"name": "overlapping_single", "cases": 256, "comparisons": 1012, "mismatches": 0, "first_bad_case": -1},
+    {"name": "leftmost_single", "cases": 256, "comparisons": 768, "mismatches": 0, "first_bad_case": -1},
+    {"name": "mlp_4lane_vs_single", "cases": 256, "comparisons": 1280, "mismatches": 0, "first_bad_case": -1},
+    {"name": "long_patterns_scratch_ring", "cases": 16, "comparisons": 80, "mismatches": 0, "first_bad_case": -1},
+    {"name": "dynamic_tiers_insert_delete", "cases": 256, "comparisons": 17566, "mismatches": 0, "first_bad_case": -1},
+    {"name": "slp_compressed_scan", "cases": 256, "comparisons": 3466, "mismatches": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 0, "comparisons": 1, "mismatches": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 2,
+  "donor_defects": [
+    {"id": "SDX-D1", "reproduced": true, "proc": "dyn_delete then dyn_insert with the same id", "minimal": "insert abc id 1; scan; delete 1; insert xyz id 1; scan 'abc xyz'; expected 1 match at 4", "matches": 2, "first_start": 0, "same_bytes_reinsert_scan_errors": true},
+    {"id": "SDX-D2", "reproduced": true, "proc": "slp_scan_ac", "minimal": "pattern a with Both_Word on aaa", "static_scan_matches": 0, "slp_match_count": 3}
+  ],
+  "checksum_crc32": "0xb50ba07a"
+}
+
+metric,value,unit,notes
+run_tile_once_ns,445380900,ns,single_invocation
+run_tile_5x_ns,2370903900,ns,sink=0x00000000b50ba56a
+
+TILE_OK st_01_dragonfly_x ms=33857
+=== BUILDING st_02_dragonfly_spanner ===
+SDS_HYGIENE_FILE src\sds_cold_h.odin float=0 do=0
+SDS_HYGIENE_FILE src\sds_test.odin float=0 do=0
+SDS_HYGIENE_FILE src\sds_tile.odin float=0 do=0
+SDS_HYGIENE_FILE src\sds_types.odin float=0 do=0
+SDS_HYGIENE_FILE cli_a001\main.odin float=0 do=0
+SDS_HYGIENE float_hits=0 do_hits=0
+SDS_TEST_MS=10086
+[INFO ] --- [2026-12-23 10:24:39] Starting test runner with 3 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-23 10:24:39] The random seed sent to every test is: 866057897065820. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-23 10:24:39] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-23 10:24:39] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 3 tests in 1.6440704s. All tests were successful.
+
+
+SDS_BUILD_OK bytes=855040 sha256=d4208bf21c9264118e1c2d24195f81736d202160a79c2d05b9cde9b7abc1200c
+SDS_DET_OK SDS-A001-RECEIPT.json sha256=baa8cca22d818bd4bdab9f194742ecec9fcb925fbcb419eadcba7739d8ed3a19
+SDS_COLD_WRITE ok=true horizon=0 abi=0x00020500 records=4 inc_w=1 sha=4dd925b7e7a8c8266c1f8ac3699f9f61abf6bcabcae73f6ab32db93032a50aca
+SDS_COLD_VERIFY ok=true horizon=0 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=4dd925b7e7a8c8266c1f8ac3699f9f61abf6bcabcae73f6ab32db93032a50aca
+SDS_COLD_TAMPER_REFUSED horizon=0 receipt_ok=false
+SDS_COLD_WRITE ok=true horizon=1 abi=0x00020500 records=4 inc_w=2 sha=4dd925b7e7a8c8266c1f8ac3699f9f61abf6bcabcae73f6ab32db93032a50aca
+SDS_COLD_VERIFY ok=true horizon=1 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=4dd925b7e7a8c8266c1f8ac3699f9f61abf6bcabcae73f6ab32db93032a50aca
+SDS_COLD_TAMPER_REFUSED horizon=1 receipt_ok=false
+SDS_COLD_WRITE ok=true horizon=32 abi=0x00020500 records=4 inc_w=33 sha=4dd925b7e7a8c8266c1f8ac3699f9f61abf6bcabcae73f6ab32db93032a50aca
+SDS_COLD_VERIFY ok=true horizon=32 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=4dd925b7e7a8c8266c1f8ac3699f9f61abf6bcabcae73f6ab32db93032a50aca
+SDS_COLD_TAMPER_REFUSED horizon=32 receipt_ok=false
+SDS_COLD_BYTEFLIP_REFUSED exit=4
+{
+  "tile": "st-02-dragonfly-spanner-a001",
+  "donor": "dragonfly-spanner/src",
+  "abi": "0x00020500",
+  "magic": "0x53445331",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "belnap": 3,
+  "no_oracle_mismatch": true,
+  "all_ok": false,
+  "cases_checked": 2912,
+  "comparisons": 10193,
+  "mismatches": 0,
+  "refusals_verified": 16,
+  "rule_sets_rejected_for_size": 0,
+  "match_records_hashed": 64969,
+  "output_digest": "0x991c87badf7a5241",
+  "sections": [
+    {"name": "simple_vs_own_matcher_and_donor_oracle", "cases": 1200, "comparisons": 4800, "mismatches": 0, "first_bad_case": -1},
+    {"name": "layer2_vs_donor_oracle_only", "cases": 1200, "comparisons": 3600, "mismatches": 0, "first_bad_case": -1},
+    {"name": "wide_over_64_positions", "cases": 256, "comparisons": 1024, "mismatches": 0, "first_bad_case": -1},
+    {"name": "scan_limits", "cases": 256, "comparisons": 768, "mismatches": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 0, "comparisons": 1, "mismatches": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 2,
+  "donor_defects": [
+    {"id": "SDS-D1", "reproduced": true, "proc": "dag_enumerate_paths (scan, capture rules, at most 64 positions)", "minimal": "class0 gap(0,24) capture0(any) gap(0,24) class0 on 24 tokens of class0, max_work 4000000", "expected_matches": 2024, "oracle_matches": 2024, "returned_matches": 27, "status_work_incomplete": true, "gap_0_4_control_agrees": true},
+    {"id": "SDS-D2", "reproduced": true, "proc": "scan, anchorless rule without captures", "minimal": "alt(bind(r0, any), bind(r1, any)) on one token", "scan_records": 2, "oracle_records": 1}
+  ],
+  "checksum_crc32": "0xc3a6e9e8"
+}
+
+metric,value,unit,notes
+run_tile_once_ns,859529200,ns,single_invocation
+run_tile_5x_ns,4881818200,ns,sink=0x00000000c3a6e288
+
+TILE_OK st_02_dragonfly_spanner ms=43094
+=== BUILDING st_03_syve ===
+SSV_HYGIENE_FILE src\ssv_cold_h.odin float=0 do=0
+SSV_HYGIENE_FILE src\ssv_test.odin float=0 do=0
+SSV_HYGIENE_FILE src\ssv_tile.odin float=6 do=0
+SSV_HYGIENE_FILE src\ssv_types.odin float=0 do=0
+SSV_HYGIENE_FILE cli_a001\main.odin float=0 do=0
+SSV_HYGIENE float_hits_disallowed=0 float_lines_allowed_in_tile=6 do_hits=0
+SSV_TEST_MS=14109
+[INFO ] --- [2026-12-23 10:25:27] Starting test runner with 3 threads. Set with -define:ODIN_TEST_THREADS=n.
+[INFO ] --- [2026-12-23 10:25:27] The random seed sent to every test is: 866220058982146. Set with -define:ODIN_TEST_RANDOM_SEED=n.
+[INFO ] --- [2026-12-23 10:25:27] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-23 10:25:27] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+
+Finished 3 tests in 513.3962ms. All tests were successful.
+
+
+SSV_BUILD_OK bytes=1040384 sha256=19bd43dcc54967836dfbdcb7ce7f753ae80504c907dd1fb2184a5ec7b9fb1d07
+SSV_DET_OK SSV-A001-RECEIPT.json sha256=ff4dedfd09075272a436a991d50e5858b483bdbc54a823bbf4d3ebfc66953b91
+SSV_COLD_WRITE ok=true horizon=0 abi=0x00020500 records=4 inc_w=1 sha=6ec0526b590c79aa08e92ec14440d47d4e17754df3fb1e030276ec0ae2621916
+SSV_COLD_VERIFY ok=true horizon=0 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=6ec0526b590c79aa08e92ec14440d47d4e17754df3fb1e030276ec0ae2621916
+SSV_COLD_TAMPER_REFUSED horizon=0 receipt_ok=false
+SSV_COLD_WRITE ok=true horizon=1 abi=0x00020500 records=4 inc_w=2 sha=6ec0526b590c79aa08e92ec14440d47d4e17754df3fb1e030276ec0ae2621916
+SSV_COLD_VERIFY ok=true horizon=1 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=6ec0526b590c79aa08e92ec14440d47d4e17754df3fb1e030276ec0ae2621916
+SSV_COLD_TAMPER_REFUSED horizon=1 receipt_ok=false
+SSV_COLD_WRITE ok=true horizon=32 abi=0x00020500 records=4 inc_w=33 sha=6ec0526b590c79aa08e92ec14440d47d4e17754df3fb1e030276ec0ae2621916
+SSV_COLD_VERIFY ok=true horizon=32 abi=0x00020500 records=4 reopen_bytes=0 sha_checks=0 handles=0 sha=6ec0526b590c79aa08e92ec14440d47d4e17754df3fb1e030276ec0ae2621916
+SSV_COLD_TAMPER_REFUSED horizon=32 receipt_ok=false
+SSV_COLD_BYTEFLIP_REFUSED exit=4
+{
+  "tile": "st-03-syve-a001",
+  "donor": "syve/src",
+  "abi": "0x00020500",
+  "magic": "0x53535631",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "oracle_limit": "exhaustive oracle reuses donor score_posting and scorer_prior_scale; scoring formulas and ranking quality are not checked",
+  "belnap": 1,
+  "all_ok": true,
+  "cases_checked": 1073,
+  "comparisons": 10205,
+  "mismatches": 0,
+  "refusals_verified": 8,
+  "oracle_queries": 1560,
+  "donor_searches_compared": 7776,
+  "oracle_hits_compared": 135045,
+  "scorers_covered": 13,
+  "pruned_or_windowed_searches": 4629,
+  "blocks_or_windows_skipped_on_bound": 163836,
+  "queries_with_tied_scores_in_top_k": 125,
+  "adaptive_modes_chosen_mask": 21,
+  "output_digest": "0x1016b7d4a7f2257d",
+  "sections": [
+    {"name": "all_traversal_modes_vs_exhaustive_oracle", "cases": 256, "comparisons": 7732, "mismatches": 0, "first_bad_case": -1},
+    {"name": "adaptive_router_33000_docs_vs_exhaustive_oracle", "cases": 24, "comparisons": 96, "mismatches": 0, "first_bad_case": -1},
+    {"name": "block_codec_round_trip_delta_width_0_to_32", "cases": 792, "comparisons": 2376, "mismatches": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 1, "comparisons": 1, "mismatches": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 0,
+  "checksum_crc32": "0xbb7786bc"
+}
+
+metric,value,unit,notes
+run_tile_once_ns,222115700,ns,single_invocation
+run_tile_5x_ns,1216817700,ns,sink=0x00000000bb77828d
+
+TILE_OK st_03_syve ms=34979
+ALL_4_SEARCH_TILES_OK
+BUILD_ALL_RC=0

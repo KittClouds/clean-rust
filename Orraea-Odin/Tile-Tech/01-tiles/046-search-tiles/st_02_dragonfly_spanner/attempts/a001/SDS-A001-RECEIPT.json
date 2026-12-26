@@ -1,0 +1,32 @@
+{
+  "tile": "st-02-dragonfly-spanner-a001",
+  "donor": "dragonfly-spanner/src",
+  "abi": "0x00020500",
+  "magic": "0x53445331",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "belnap": 3,
+  "no_oracle_mismatch": true,
+  "all_ok": false,
+  "cases_checked": 2912,
+  "comparisons": 10193,
+  "mismatches": 0,
+  "refusals_verified": 16,
+  "rule_sets_rejected_for_size": 0,
+  "match_records_hashed": 64969,
+  "output_digest": "0x991c87badf7a5241",
+  "sections": [
+    {"name": "simple_vs_own_matcher_and_donor_oracle", "cases": 1200, "comparisons": 4800, "mismatches": 0, "first_bad_case": -1},
+    {"name": "layer2_vs_donor_oracle_only", "cases": 1200, "comparisons": 3600, "mismatches": 0, "first_bad_case": -1},
+    {"name": "wide_over_64_positions", "cases": 256, "comparisons": 1024, "mismatches": 0, "first_bad_case": -1},
+    {"name": "scan_limits", "cases": 256, "comparisons": 768, "mismatches": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 0, "comparisons": 1, "mismatches": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 2,
+  "donor_defects": [
+    {"id": "SDS-D1", "reproduced": true, "proc": "dag_enumerate_paths (scan, capture rules, at most 64 positions)", "minimal": "class0 gap(0,24) capture0(any) gap(0,24) class0 on 24 tokens of class0, max_work 4000000", "expected_matches": 2024, "oracle_matches": 2024, "returned_matches": 27, "status_work_incomplete": true, "gap_0_4_control_agrees": true},
+    {"id": "SDS-D2", "reproduced": true, "proc": "scan, anchorless rule without captures", "minimal": "alt(bind(r0, any), bind(r1, any)) on one token", "scan_records": 2, "oracle_records": 1}
+  ],
+  "checksum_crc32": "0xc3a6e9e8"
+}

@@ -1,0 +1,100 @@
+{
+ "rule": "settings were chosen on tuning seeds; faults seen on the first evaluation block (10001 up) led to repairs, so that block does not count as evidence; the final run uses block 900001",
+ "entries": [
+  {
+   "area": "oscillator gain",
+   "tried": "fixed, global-degree and per-node-degree shifts, u8 and u16, several bases",
+   "kept": "per-node degree, base 2, u8",
+   "rejected": "fixed gain (best worst-case spread 488 against 12 in tuning); global degree (33)",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND3.json"
+   ]
+  },
+  {
+   "area": "residual custody",
+   "tried": "per node, per edge, sparse table; edge gain with 0 to 4 extra shifts",
+   "kept": "per node for synchronization, per edge where totals must be conserved (base 4)",
+   "superseded": "edge base 3",
+   "evidence": [
+    "receipts/TUNE-ROUND4.log",
+    "receipts/TOURNAMENT-ROUND8.json"
+   ]
+  },
+  {
+   "area": "triangle wave",
+   "tried": "branch, branchless, table, packed u64, 32-lane vectors",
+   "kept": "branchless scalar in the core; packed and vector forms verified equal",
+   "evidence": [
+    "benchmarks/NATIVE-TIMING.json"
+   ]
+  },
+  {
+   "area": "max-cut",
+   "kept": "phase start with greedy polish, 8 ticks, pin 8",
+   "note": "equal-work control is as good, see N01",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND3.json"
+   ]
+  },
+  {
+   "area": "colouring repair",
+   "superseded": "min-conflict repair, 0 of 24 solved",
+   "kept": "tabu search, 24 of 24 in tuning",
+   "evidence": [
+    "receipts/TUNE-ROUND1.log",
+    "receipts/TUNE-ROUND2.log"
+   ]
+  },
+  {
+   "area": "rhythm finder",
+   "tried": "1944 weight settings per round, five rounds",
+   "kept": "up 3, down 4, bar 12, dense 6, drift 1, cap 16",
+   "rejected": "the last tournament's winner (up 1, down 1, bar 4) scores within noise of it alone and serves fewer coincidences in the pipeline (975 against 978 per 1000)",
+   "superseded": "inherited weights; up 1 down 1 bar 4 dense 2 drift 2 without the grid check",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND3.json",
+    "receipts/TOURNAMENT-ROUND5.json",
+    "receipts/TOURNAMENT-ROUND6.json",
+    "receipts/TOURNAMENT-ROUND7.json",
+    "receipts/TOURNAMENT-ROUND8.json",
+    "receipts/SPARE-BLOCK-CHECKS.json"
+   ]
+  },
+  {
+   "area": "relationship tables",
+   "kept": "two records per channel, explain-away learning; phases compared eight at a time",
+   "superseded": "record-by-record comparison (about 990 against 710 ns per tick for 32 features)",
+   "evidence": [
+    "receipts/TIMING-BEFORE-OPTIMISATION.txt",
+    "receipts/TIMING-AFTER-COUNTERPOINT-PACKING.json"
+   ]
+  },
+  {
+   "area": "compiled obligations",
+   "kept": "congruence folding, countdowns, event jumps, a one-leaf fast path",
+   "superseded": "general leaf loop for single obligations (4.4 against 2.95 ns)",
+   "evidence": [
+    "receipts/TIMING-BEFORE-OPTIMISATION.txt",
+    "receipts/TIMING-AFTER-COUNTERPOINT-PACKING.json"
+   ]
+  },
+  {
+   "area": "phase-coded bus",
+   "tried": "gap 1 to 4, single or echoed symbols, three lock levels",
+   "kept": "gap 3, single, lock 6; orders carry their own check byte",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND3.json"
+   ]
+  },
+  {
+   "area": "coordination",
+   "tried": "30 settings, no collision in any",
+   "kept": "guard 5, resend 12, beat 64",
+   "superseded": "clock news from any lower-numbered root (two roots could pull a node back and forth); replaced by numbered waves",
+   "evidence": [
+    "receipts/TOURNAMENT-ROUND8.json",
+    "receipts/ATTEMPT02-GATES.json"
+   ]
+  }
+ ]
+}

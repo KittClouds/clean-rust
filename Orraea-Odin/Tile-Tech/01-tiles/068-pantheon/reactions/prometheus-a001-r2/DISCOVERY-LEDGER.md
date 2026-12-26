@@ -1,0 +1,14 @@
+# DISCOVERY-LEDGER · PANTHEON-PROMETHEUS-a001-R2
+
+**Campaign:** `prometheus-a001-r2` (`a002`) · **Qualification:** `HOLD`
+
+| ID | Discovery | Mechanism / Causal Evidence | Quantitative Witness (`a002`) |
+|---|---|---|---|
+| **D01** | **Donor Lineage Flag Bit Inversion (`AXT` vs `DA`)** | Preflight source audit discovered `AXT_LF_CYCLE_HIT = 1<<1` vs `DA_LF_CYCLE_HIT = 1<<2` (`DA_LF_RETRACTED = 1<<1`). Explicit bit-by-bit ABI remapping prevents silent cycle-to-retraction corruption. | `PF00` + `PYTHON-VERIFICATION.json` Check 5 (`axt_lf=18 → da_lf=6 → rt_lf=18`) |
+| **D02** | **Native AXON 3-VC Spillover Asymmetry** | `PF05` exposed that `axt_xbar_push` spills `vc=0 → vc=1` (exact cap `128`) and reserves `vc=2` (`+64`, total `192`) for `vc=1/2` traffic; control & dormant returns do not enqueue. | `PF05`: `spsc=63/63`, `xbar=128+64=192/192`, `0` conservation violations across `2.105 B` enqueues |
+| **D03** | **Four-Organ Complementary Synthesis (`H07`)** | `QST-V3` + `WALSHVEIL` + `AXON` + `DENDRITE` (`DA_GS_Basis` + `Dendrite_Slot_32` Maj3 + causal feedback) synthesizes orthogonal bits inaccessible to either observer or direct fusion. | Holdout `86.08%` vs `QST 49.61%`, `WV 50.08%`, `Direct_Fusion 46.48%` (`1,121/0/0` paired wins) |
+| **D04** | **Symmetric Conflict & Bilateral Outage Survival (`H08`, `H09`)** | Dual-organ dendritic integration survives both symmetric observer corruption (`H08`) and regime shifts occurring *inside* single-observer outages (`H09`). | `H08: 96.97%` (`+13.38%` vs single obs, `+14.74%` vs Direct Fusion); `H09: 97.85%` (`+11.13%..+15.37%`) |
+| **D05** | **80% Wire Bandwidth Reduction via `C1_SampleHold` + Heartbeat** | Event-triggered sample-and-hold cuts AXON wire traffic by `80.0%` (`81.3%` on `Spec 6` holdout) at only `~1.1–1.3%` accuracy cost when protected by a periodic heartbeat (`hb=8..32`). | `Spec 6`: `94.25%` holdout on `96.7 MB` vs `Spec 0` `95.39%` on `516.4 MB` |
+| **D06** | **71.9% QST-V3 Transform Skipping at Zero Output Drift** | Native `qst_v3.parity_step` skips `1.293 B / 1.799 B` FWHT transforms across `K=16/64/256` while matching eager execution bit-for-bit (`PF11` + Python clean-room verifier). | `PF11`: `6` vs `288` transforms (`100%` exact match); `71.86%` reactor skip rate |
+| **D07** | **100% Parseval-Exact WALSHVEIL Interference Shielding** | Native `walshveil` eliminates strong cross-block interference (`±14..±21`) from an `8×8` linear operator (`64/64` vs `20/64` raw unshielded) across `1.55 B` live calls. | `1,550,336,256 / 1,550,336,256` Parseval exact (`100.00%`) |
+| **D08** | **Real Physical Cost of Distributed Transport (`-4.05%`)** | Paired comparison of `Full_Dendrite_AXON` (`95.36%`) vs zero-delay `Direct_Call_Equiv` (`99.41%`) quantifies the exact unavoidable latency/loss tax of a real non-bypassed wire. | `17,926` pairs (`30 W / 409 T / 17,487 L`, `-4.05%`) |

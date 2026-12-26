@@ -1,0 +1,39 @@
+{
+ "capacities": {
+  "nodes per graph": 65535,
+  "force per node": "below 2^30, else refused",
+  "rhythm periods": "5 to 48 ticks",
+  "rhythms at once": 4,
+  "features": 32,
+  "channels per feature": 4,
+  "records per feature and channel": 2,
+  "metamorph contexts": 4,
+  "coordinated nodes": 32,
+  "slots": "8 in the gates, 4 in the pipeline",
+  "obligation period": "below 2^40 compiled; below 4096 ticks minus one three-frame send in the pipeline",
+  "pipeline tasks": 8,
+  "cut and colouring scratch": "1024 nodes (DISCORD)"
+ },
+ "assumptions": [
+  "coordination safety holds while a hardware clock errs by at most 1 tick in 256 and messages are lost, repeated, delayed or reordered but not forged; outside that it is not claimed",
+  "a node whose clock is set back must restart through cd_remove and cd_add",
+  "one tick is the only time unit; two rhythms of the same length half a turn apart are reported as one of half the length",
+  "hashes in the state image detect damage, not a deliberate forger",
+  "the image is little-endian and tied to this struct layout and version"
+ ],
+ "known_weak_points": [
+  "liveness of coordination is measured, not proven: with 10 percent loss, duplicates and delays the worst-served node got 16 percent of its fair share and once waited 3563 ticks",
+  "rings and chains do not reliably synchronize within 4096 ticks",
+  "after the hidden schedule changes, up to a few runs per million ticks still follow the old schedule until evidence arrives",
+  "blackouts of 60 ticks end a learned rhythm in some streams",
+  "the first coincidence run takes about 2000 ticks of learning"
+ ],
+ "not_compared": [
+  "equal-memory discrete controls and separate phase accumulators for COUNTERPOINT",
+  "shared edge-class gains for SYMMETRIA",
+  "an event-interval histogram beyond the last-interval and folded-count controls for ENTRAINMENT",
+  "real AXON queues: the queue comparison uses constants by design, marked by_design in G14"
+ ],
+ "missing_inheritance": "no files from SYMPHONIA passes I, II, III or Omega exist on this machine; the two Python crucibles pasted with the order are kept verbatim in python/inherited (the first is cut off in its last function; its rebuilt ending is labelled)",
+ "evidence": "synthetic worlds only; written, run and reviewed by one AI; no independent verification; not authorized for production"
+}

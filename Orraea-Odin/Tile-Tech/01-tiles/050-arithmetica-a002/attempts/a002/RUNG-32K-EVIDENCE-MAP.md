@@ -1,0 +1,10 @@
+# Rung 32 KiB Evidence Map (`ARITHMETICA-a001` + `ARITHMETICA-a002`)
+
+**Stop Boundary Respected:** This run kept `Ophione-R1`, `Tenaea-R1`, and `Zenia-R1` strictly frozen at **`16,384 B` (4 × 4 KiB pages)**. The table below maps empirical receipts from `a001` + `a002` to the **4 candidate new 4 KiB pages (`Page 4..7`)** for a future `32 KiB` Rung-2 expansion (pending owner authorization).
+
+| Proposed New 4 KiB Page | Justifying Evidence (`a001` + `a002`) | Key Primitives Earned |
+| --- | --- | --- |
+| **Page 4 · `LATENTIA` Polynomial & Group Algebra** | `a001` A1 (`GF(257)` Tribonacci split `[43,80,135]`, `s[22]=0` deferred revoke) + `a002` B1 (`1,024/1,024` LCM accumulation, `0` silent auth on `ker C`) + `a002` B3 (`DIOPHANTIA` exact `Λ_fail`, `λ/Λ_fail = 2^{|a-b|}`) | Monic `GF(257)` poly GCD/LCM workspace, `ker(C)` refusal register, `DIOPHANTIA` saturation ledger |
+| **Page 5 · `PALINODE + POLYPHASE` Exact Rational Eye** | `a001` A2 (`894‰` Sturmian vs `600‰` periodic ceiling) + `a002` B2 (`isqrt` quadratic inequality, `Silver_c2_m2` polyphase gain `25.00` vs `20.36`, `5,120/5,120` `NonQuad` refusal) | Stern-Brocot `[lo_p/lo_q, hi_p/hi_q]` interval register, per-fiber `(train, heldout, hits)` bank, phase-offset estimator |
+| **Page 6 · `CHRONOSPECTRA + BINOMIA + GEMINI`** | `a001` A5 (Eye-10 `TP=506, FN=6, FP=0, TN=512`, short-window refit failure) + `a002` B4 (`BINOMIA` zero-log `16/16`, `4,096` torsion flags) + `a002` B5 (`D: log x / x^{-1/2}` winning MAE; `(-6,+11)` & `(0,+3)` gate refusals) | Zero-log `BINOMIA` `(h_0, h_1, h_2)` ladder, torsion-class separate tag, zero-sqrt 4-inequality unit-circle gate |
+| **Page 7 · `CHORUS + ANASTASIS` Dependency Index** | `a001` A6 (`0/8,192` corrupt, `19,072` `Question_Seed_16`, net-negative `Zenia→Ophione` rent) + `a002` B6 (`0/3,072` corrupt, Tier 1/2/3 taxonomy, `DepWoken = 6.00` vs `Random = 4.52` vs `Periodic = 4.00`) | External `D(Q)` dependency bitmask table, three-tier capsule compatibility gate, scar-preservation vault |

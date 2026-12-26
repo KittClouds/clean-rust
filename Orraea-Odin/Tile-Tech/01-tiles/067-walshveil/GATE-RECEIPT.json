@@ -1,0 +1,697 @@
+{
+    "package":  "walshveil",
+    "editions":  "WALSHVEIL-A001 + WALSHVEIL-OMEGA-V2",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "OWNER GO WALSHVEIL, 2026-12-23",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-packages:main,walshveil,walshveil_gates,walshveil_cold,walshveil_tests -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "build_seconds":  14,
+    "binary_sha256":  "48ebd7f5399577f15c906e4fa3303d4856ab1e9da56247439a561579f8436e55",
+    "binary_bytes":  936448,
+    "gates":  [
+                  {
+                      "id":  "WV-G00",
+                      "name":  "build, ABI and donor custody",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "clean build with warnings as errors; compile-time size and alignment assertions; 45 donor files unchanged across the build",
+                      "measured":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "WV-G01",
+                      "name":  "hygiene and zero allocation",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 2 checks, 0 failures; 23 files scanned: no float, no do, no divide or remainder, no context, no foreign import in src",
+                      "measured":  {
+                                       "kernel_operations":  15240,
+                                       "allocations_during_them":  0
+                                   }
+                  },
+                  {
+                      "id":  "WV-G02",
+                      "name":  "Walsh orthogonality and labels",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 102117 checks, 0 failures",
+                      "measured":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "WV-G03",
+                      "name":  "linear pinching parity",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 110 checks, 0 failures",
+                      "measured":  {
+                                       "populations":  55
+                                   }
+                  },
+                  {
+                      "id":  "WV-G04",
+                      "name":  "non-power-of-two and unequal blocks",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 245 checks, 0 failures",
+                      "measured":  {
+                                       "unequal_partitions":  120
+                                   }
+                  },
+                  {
+                      "id":  "WV-G05",
+                      "name":  "masking and isolation comparisons",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 143 checks, 0 failures",
+                      "measured":  {
+                                       "calls_isolation":  1155,
+                                       "calls_walsh":  1175,
+                                       "populations_where_isolation_needs_fewer_calls":  20
+                                   }
+                  },
+                  {
+                      "id":  "WV-G06",
+                      "name":  "sign-invariant gain",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 483 checks, 0 failures",
+                      "measured":  {
+                                       "inherited_isolation_L1_error":  1682890,
+                                       "inherited_walsh_L1_error":  0
+                                   }
+                  },
+                  {
+                      "id":  "WV-G07",
+                      "name":  "gain-corrected isolation and LayerNorm",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 165 checks, 0 failures",
+                      "measured":  {
+                                       "gain_corrected_exact":  40,
+                                       "gain_corrected_refused_at_zero_gain":  10,
+                                       "layernorm_wrong_if_forced_through":  20,
+                                       "balanced_layernorm_exact":  20
+                                   }
+                  },
+                  {
+                      "id":  "WV-G08",
+                      "name":  "full XOR-channel parity",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 730 checks, 0 failures",
+                      "measured":  {
+                                       "inherited_channels_matched":  16,
+                                       "channels_checked_two_ways":  528
+                                   }
+                  },
+                  {
+                      "id":  "WV-G09",
+                      "name":  "inverse transform",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 80 checks, 0 failures",
+                      "measured":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "WV-G10",
+                      "name":  "integer and dyadic outputs",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 224 checks, 0 failures",
+                      "measured":  {
+                                       "averages_with_a_denominator":  59,
+                                       "averages_without":  1
+                                   }
+                  },
+                  {
+                      "id":  "WV-G11",
+                      "name":  "Parseval",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 83 checks, 0 failures",
+                      "measured":  {
+                                       "inherited_zero_channel_energy":  3150714996,
+                                       "inherited_nonzero_channel_energy":  52431936336,
+                                       "unexcited_interference_energy":  0
+                                   }
+                  },
+                  {
+                      "id":  "WV-G12",
+                      "name":  "overflow and negation",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 4070 checks, 0 failures",
+                      "measured":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "WV-G13",
+                      "name":  "chromatic parity",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 337 checks, 0 failures",
+                      "measured":  {
+                                       "chain":  [
+                                                     2,
+                                                     2,
+                                                     2,
+                                                     2,
+                                                     2
+                                                 ],
+                                       "tree":  [
+                                                    2,
+                                                    3,
+                                                    2,
+                                                    2,
+                                                    2
+                                                ],
+                                       "grid":  [
+                                                    2,
+                                                    2,
+                                                    2,
+                                                    2,
+                                                    2
+                                                ],
+                                       "bipartite":  [
+                                                         2,
+                                                         2,
+                                                         2,
+                                                         2,
+                                                         2
+                                                     ],
+                                       "king_8x8":  [
+                                                        4,
+                                                        4,
+                                                        4,
+                                                        4,
+                                                        4
+                                                    ],
+                                       "complete_12":  [
+                                                           12,
+                                                           12,
+                                                           12,
+                                                           12,
+                                                           12
+                                                       ],
+                                       "disconnected":  [
+                                                            1,
+                                                            1,
+                                                            1,
+                                                            1,
+                                                            1
+                                                        ],
+                                       "directed_ring_9":  [
+                                                               3,
+                                                               3,
+                                                               3,
+                                                               3,
+                                                               3
+                                                           ],
+                                       "wheel_5":  [
+                                                       4,
+                                                       4,
+                                                       4,
+                                                       4,
+                                                       4
+                                                   ],
+                                       "sparse_64":  [
+                                                         5,
+                                                         4,
+                                                         3,
+                                                         3,
+                                                         3
+                                                     ],
+                                       "medium_40":  [
+                                                         6,
+                                                         6,
+                                                         5,
+                                                         5,
+                                                         5
+                                                     ],
+                                       "dense_24":  [
+                                                        11,
+                                                        9,
+                                                        9,
+                                                        9,
+                                                        9
+                                                    ],
+                                       "sparse_256":  [
+                                                          5,
+                                                          5,
+                                                          4,
+                                                          4,
+                                                          4
+                                                      ],
+                                       "columns":  "greedy, by degree, DSATUR, recoloured, exact search",
+                                       "minimum_proven_for":  12,
+                                       "inherited_calls":  4,
+                                       "colors_saved_by_recolouring_200_greedy_results":  104,
+                                       "blocks_moved_by_30_added_edges":  5
+                                   }
+                  },
+                  {
+                      "id":  "WV-G14",
+                      "name":  "undeclared same-colour leak",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 3 checks, 0 failures",
+                      "measured":  {
+                                       "inherited_leaking_entries":  4
+                                   }
+                  },
+                  {
+                      "id":  "WV-G15",
+                      "name":  "independent audit schedule",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 122 checks, 0 failures",
+                      "measured":  {
+                                       "audit_calls":  24,
+                                       "edges_located":  40,
+                                       "one_random_extra_bit_would_miss":  20,
+                                       "calls_isolation_64_injective_64_audited_chromatic":  28
+                                   }
+                  },
+                  {
+                      "id":  "WV-G16",
+                      "name":  "unresolved audit and cancellation",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 50 checks, 0 failures",
+                      "measured":  {
+                                       "two_sources_reported_as_alias":  40,
+                                       "coverage_of_255_with_one_silent_block":  251,
+                                       "cancelling_edges_status":  5,
+                                       "three_conspiring_sources_pass_the_audit_and_leak":  true
+                                   }
+                  },
+                  {
+                      "id":  "WV-G17",
+                      "name":  "standard and odd label bounds",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 22 checks, 0 failures",
+                      "measured":  {
+                                       "standard_16_weights_1_to_6":  [
+                                                                          1,
+                                                                          0,
+                                                                          35,
+                                                                          140,
+                                                                          273,
+                                                                          448
+                                                                      ],
+                                       "odd_16_weights_1_to_6":  [
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     140,
+                                                                     0,
+                                                                     448
+                                                                 ],
+                                       "repeated_labels_3_5_3_6_5":  [
+                                                                         0,
+                                                                         0,
+                                                                         2,
+                                                                         4,
+                                                                         1,
+                                                                         0,
+                                                                         0
+                                                                     ]
+                                   }
+                  },
+                  {
+                      "id":  "WV-G18",
+                      "name":  "EBCH16 supports",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 7 checks, 0 failures",
+                      "measured":  {
+                                       "weights_1_to_6":  [
+                                                              0,
+                                                              0,
+                                                              0,
+                                                              0,
+                                                              0,
+                                                              48
+                                                          ],
+                                       "rank":  9
+                                   }
+                  },
+                  {
+                      "id":  "WV-G19",
+                      "name":  "EBCH64 table and distance",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 66 checks, 0 failures",
+                      "measured":  {
+                                       "weights_1_to_6":  [
+                                                              0,
+                                                              0,
+                                                              0,
+                                                              0,
+                                                              0,
+                                                              20160
+                                                          ],
+                                       "supports_of_weight_5_or_less_checked":  8303632,
+                                       "probes":  8192
+                                   }
+                  },
+                  {
+                      "id":  "WV-G20",
+                      "name":  "sharpness witnesses",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 190 checks, 0 failures",
+                      "measured":  {
+                                       "ebch16_witness":  [
+                                                              0,
+                                                              1,
+                                                              2,
+                                                              5,
+                                                              11,
+                                                              12
+                                                          ],
+                                       "ebch64_witness":  [
+                                                              0,
+                                                              1,
+                                                              2,
+                                                              4,
+                                                              13,
+                                                              41
+                                                          ],
+                                       "probes_for_30_listed_quintic_terms_on_48_blocks":  4
+                                   }
+                  },
+                  {
+                      "id":  "WV-G21",
+                      "name":  "nonlinear polynomial parity",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 9424 checks, 0 failures",
+                      "measured":  {
+                                       "terms_kept":  58,
+                                       "terms_removed":  820
+                                   }
+                  },
+                  {
+                      "id":  "WV-G22",
+                      "name":  "repeated factors and output characters",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 9405 checks, 0 failures",
+                      "measured":  {
+                                       "repeated_factors":  986,
+                                       "degree_five_term_that_leaks_through_ebch16":  224
+                                   }
+                  },
+                  {
+                      "id":  "WV-G23",
+                      "name":  "HOLO parity",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 398 checks, 0 failures",
+                      "measured":  {
+                                       "inherited_wrong_bits_of_2048":  0,
+                                       "inherited_uncoded_bundle_wrong_bits":  822
+                                   }
+                  },
+                  {
+                      "id":  "WV-G24",
+                      "name":  "HOLO collisions and storage",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 96 checks, 0 failures",
+                      "measured":  {
+                                       "clipped_noticed_of_40":  40,
+                                       "coarsened_noticed_of_40":  0,
+                                       "damage_unnoticed_and_only_conditional":  40,
+                                       "bits_k_raw_coded_timeslots":  [
+                                                                          1,
+                                                                          64,
+                                                                          128,
+                                                                          64,
+                                                                          2,
+                                                                          128,
+                                                                          384,
+                                                                          128,
+                                                                          3,
+                                                                          192,
+                                                                          768,
+                                                                          192,
+                                                                          4,
+                                                                          256,
+                                                                          1024,
+                                                                          256,
+                                                                          7,
+                                                                          448,
+                                                                          2048,
+                                                                          448,
+                                                                          8,
+                                                                          512,
+                                                                          2560,
+                                                                          512,
+                                                                          16,
+                                                                          1024,
+                                                                          6144,
+                                                                          1024,
+                                                                          31,
+                                                                          1984,
+                                                                          12288,
+                                                                          1984,
+                                                                          32,
+                                                                          2048,
+                                                                          14336,
+                                                                          2048,
+                                                                          63,
+                                                                          4032,
+                                                                          28672,
+                                                                          4032,
+                                                                          64,
+                                                                          4096,
+                                                                          32768,
+                                                                          4096
+                                                                      ],
+                                       "frames_for_64_labels_even_with_one_live_item":  64
+                                   }
+                  },
+                  {
+                      "id":  "WV-G25",
+                      "name":  "selective channel parity",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 167 checks, 0 failures",
+                      "measured":  {
+                                       "channels_reached_by_4x4_kings_graph_of_16":  9,
+                                       "rows_held_zero_channel_select3_full16":  [
+                                                                                     1,
+                                                                                     4,
+                                                                                     16
+                                                                                 ]
+                                   }
+                  },
+                  {
+                      "id":  "WV-G26",
+                      "name":  "missing and corrupted frames",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 973 checks, 0 failures",
+                      "measured":  {
+                                       "odd_labels_8_items_repaired":  0,
+                                       "odd_labels_8_items_ambiguous":  16,
+                                       "spare_labels_5_items_repaired_of_16":  16,
+                                       "forgeries_that_pass_by_design":  2
+                                   }
+                  },
+                  {
+                      "id":  "WV-G27",
+                      "name":  "epoch consistency",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 82 checks, 0 failures",
+                      "measured":  {
+                                       "silent_changes_caught_by_asking_again_of_7":  7,
+                                       "silent_changes_certified_without_asking_again_of_7":  1
+                                   }
+                  },
+                  {
+                      "id":  "WV-G28",
+                      "name":  "RENT dispatch and fallback",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 7933 checks, 0 failures",
+                      "measured":  {
+                                       "REFUSE":  2800,
+                                       "DIRECT_MASK":  116,
+                                       "DIRECT_ISOLATE":  10,
+                                       "GAIN_CORRECTED_ISOLATE":  7,
+                                       "PAIRED_SIGN":  69,
+                                       "STREAM_PINCH":  5,
+                                       "SELECTIVE_SPECTRAL":  78,
+                                       "FULL_FWHT":  159,
+                                       "CHROMATIC":  254,
+                                       "AUDITED_CHROMATIC":  110,
+                                       "CODING_SHIELD":  103,
+                                       "HOLO_DEMUX":  289,
+                                       "calls_when_the_audit_fails_and_falls_back":  92,
+                                       "decisions":  4000
+                                   }
+                  },
+                  {
+                      "id":  "WV-G29",
+                      "name":  "integrated run",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 17 checks, 0 failures; the stored half of a schedule finished in a second process",
+                      "measured":  {
+                                       "calls_audited_and_asked_again":  29,
+                                       "calls_with_undeclared_edge":  93,
+                                       "coverage_of_255_when_silent":  251
+                                   }
+                  },
+                  {
+                      "id":  "WV-G30",
+                      "name":  "Cold-H continuation",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 184 checks, 0 failures; COLD_CONTINUED=true digest=7d5e0376edf6b68e root=a60dc1ea2c648fc3",
+                      "measured":  {
+                                       "state_bytes_k42_d84":  1285
+                                   }
+                  },
+                  {
+                      "id":  "WV-G31",
+                      "name":  "corruption and atomic restore",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "gates.json: 19 checks, 0 failures; IMAGE_BYTES=2268 MANIFEST_BYTES=232 COLD_SWEEP_TRIED=2529 MISSED=0 INTACT_AFTER_INTERRUPTED_WRITE=true; a flipped byte exits with 4",
+                      "measured":  {
+                                       "bytes_damaged_one_at_a_time":  1285,
+                                       "missed":  0
+                                   }
+                  },
+                  {
+                      "id":  "WV-G32",
+                      "name":  "latency and memory",
+                      "verdict":  "PARTIAL",
+                      "note":  "QUIET_HOST_BLOCKED: other work was running (cpu 28.9% before, 14.8% after), so the times are indicative only",
+                      "evidence":  "benchmarks/final.json",
+                      "measured":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "WV-G33",
+                      "name":  "negative results kept",
+                      "verdict":  "PASS",
+                      "note":  "",
+                      "evidence":  "NEGATIVE-RESULTS.json: 25 entries",
+                      "measured":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "WV-G34",
+                      "name":  "sealing and registration",
+                      "verdict":  "PARTIAL",
+                      "note":  "sealed; registration happens after sealing and is recorded in WORKBENCH-RECEIPT-WALSHVEIL.json, outside the seal",
+                      "evidence":  "ARTIFACT-MANIFEST.json, checked by reading back",
+                      "measured":  {
+
+                                   }
+                  }
+              ],
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "src_divmod":  0,
+                    "src_context":  0,
+                    "other_imports":  0
+                },
+    "tests_passed":  8,
+    "runs_byte_identical":  true,
+    "run_sha256":  {
+                       "gates":  "05e29989b33e027603b2d7a0ca4c695c966723436569652d18ba27315296a92e",
+                       "cases":  "da92b7b616a0136d9a0c8a371bf4b7e383974707f1ce175ee05e967b6f0b1338"
+                   },
+    "gates_line":  "GATES_FAILED=0 CHECKS=137947",
+    "checker":  "CHECKER=PASS CHECKS=1312 MISMATCHES=0 BY_KIND={\"pinch\": 326, \"spectrum\": 56, \"coloring\": 24, \"audit\": 6, \"labels\": 109, \"polynomial\": 160, \"holo\": 14, \"receipt\": 3, \"rent\": 600, \"inherited\": 5, \"coverage\": 9} NOT_PROVED_AGAIN=[]",
+    "deliberate_faults":  [
+                              "CAUGHT bits_ignores_negatives: gates",
+                              "CAUGHT receipt_skips_a_word: gates",
+                              "CAUGHT contract_digest_skips_domain: gates",
+                              "CAUGHT empty_block_accepted: gates",
+                              "CAUGHT odd_label_parity: gates",
+                              "CAUGHT ebch16_cube_is_a_square: gates",
+                              "CAUGHT ebch64_table_bit: gates",
+                              "CAUGHT repeated_label_unnoticed: gates",
+                              "CAUGHT sign_step_one_plane: gates",
+                              "CAUGHT negation_off_by_one: gates",
+                              "CAUGHT output_sign_missing: gates",
+                              "CAUGHT remainder_dropped: gates",
+                              "CAUGHT epoch_after_call_unchecked: gates",
+                              "CAUGHT reprobe_ignored: gates",
+                              "CAUGHT answer_range_unchecked: gates",
+                              "CAUGHT shared_labels_called_exact: gates",
+                              "CAUGHT unfinished_called_done: gates",
+                              "CAUGHT layernorm_certified: gates",
+                              "CAUGHT isolation_on_one_sign_inputs: gates",
+                              "CAUGHT short_energy_too_wide: gates",
+                              "CAUGHT long_division_remainder: gates",
+                              "CAUGHT paired_sign_not_halved: gates",
+                              "CAUGHT gain_audit_blind: gates",
+                              "CAUGHT butterfly_sign: gates",
+                              "CAUGHT odd_stage_skipped: gates",
+                              "CAUGHT filter_forgets_denominator: gates",
+                              "CAUGHT one_way_edges: gates",
+                              "CAUGHT recolor_keeps_clash: gates",
+                              "CAUGHT exact_search_misses_clash: gates",
+                              "CAUGHT exact_search_too_narrow: unit tests",
+                              "CAUGHT clash_becomes_schedule: gates",
+                              "CAUGHT even_factors_counted: gates",
+                              "CAUGHT output_character_ignored: gates",
+                              "CAUGHT last_block_not_ordered: gates",
+                              "CAUGHT weak_shield_offered: gates",
+                              "CAUGHT holo_empty_rows_unchecked: gates",
+                              "CAUGHT holo_exact_without_custody: gates",
+                              "CAUGHT holo_repeats_admitted: gates",
+                              "CAUGHT audit_misses_last_bit: gates",
+                              "CAUGHT silent_blocks_called_tested: gates",
+                              "CAUGHT ambiguity_ignored: gates",
+                              "CAUGHT audit_correction_doubled: gates",
+                              "CAUGHT relabel_reuses_label: gates",
+                              "CAUGHT select_sign: gates",
+                              "CAUGHT support_forgets_zero: gates",
+                              "CAUGHT parseval_scale: gates",
+                              "CAUGHT frame_epoch_unchecked: gates",
+                              "CAUGHT frame_conflict_accepted: gates",
+                              "CAUGHT lost_row_sign: gates",
+                              "CAUGHT repair_guesses: gates",
+                              "CAUGHT dearest_route_chosen: gates",
+                              "CAUGHT budget_ignored: gates",
+                              "CAUGHT spent_calls_forgotten: gates",
+                              "CAUGHT audit_verdict_dropped: gates",
+                              "CAUGHT refusal_leaves_numbers: gates",
+                              "CAUGHT cold_digest_ignored: gates",
+                              "CAUGHT cold_labels_unchecked: gates",
+                              "CAUGHT cold_contract_unchecked: gates",
+                              "CAUGHT cold_signs_not_resumed: gates",
+                              "CAUGHT cold_epoch_unchecked: gates",
+                              "CAUGHT cold_padding_unchecked: storage sweep",
+                              "CAUGHT sum_range_unchecked: gates",
+                              "CLEAN_CONTROL=PASS FAULTS_CAUGHT=62/62"
+                          ],
+    "timing_host":  {
+                        "verdict":  "QUIET_HOST_BLOCKED",
+                        "cpu_before_percent":  28.9,
+                        "cpu_after_percent":  14.8
+                    }
+}

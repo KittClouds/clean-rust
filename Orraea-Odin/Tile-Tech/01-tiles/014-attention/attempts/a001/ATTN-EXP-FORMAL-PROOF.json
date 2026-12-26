@@ -1,0 +1,205 @@
+{
+  "schema": "attention-exp-formal-proof-v1",
+  "precision_digits": 60,
+  "ln2_q20": {
+    "lo": 726817,
+    "hi": 726818
+  },
+  "ln2_q24": {
+    "lo": 11629079,
+    "hi": 11629080
+  },
+  "step8_q20": {
+    "lo": 90852,
+    "hi": 90853
+  },
+  "step16_q20": {
+    "lo": 45426,
+    "hi": 45427
+  },
+  "lut8_lo_q20": [
+    1048576,
+    961548,
+    881743,
+    808562,
+    741455,
+    679917,
+    623487,
+    571740
+  ],
+  "lut8_hi_q20": [
+    1048576,
+    961549,
+    881744,
+    808563,
+    741456,
+    679918,
+    623488,
+    571741
+  ],
+  "lut8_gaps": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "lut16_lo_q20": [
+    1048576,
+    1004119,
+    961548,
+    920781,
+    881743,
+    844360,
+    808562,
+    774282,
+    741455,
+    710019,
+    679917,
+    651091,
+    623487,
+    597053,
+    571740,
+    547500
+  ],
+  "lut16_hi_q20": [
+    1048576,
+    1004120,
+    961549,
+    920782,
+    881744,
+    844361,
+    808563,
+    774283,
+    741456,
+    710020,
+    679918,
+    651092,
+    623488,
+    597054,
+    571741,
+    547501
+  ],
+  "lut16_gaps": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "lut16_unit_gap_compact_64b_exact": true,
+  "lut16_q24_lo": [
+    16777216,
+    16065917,
+    15384774,
+    14732510,
+    14107900,
+    13509772,
+    12937002,
+    12388515,
+    11863283,
+    11360318,
+    10878678,
+    10417458,
+    9975792,
+    9552851,
+    9147841,
+    8760003
+  ],
+  "lut16_q24_hi": [
+    16777216,
+    16065918,
+    15384775,
+    14732511,
+    14107901,
+    13509773,
+    12937003,
+    12388516,
+    11863284,
+    11360319,
+    10878679,
+    10417459,
+    9975793,
+    9552852,
+    9147842,
+    8760004
+  ],
+  "r2_failed_anchors_preserved": {
+    "r2_lut8_idx1_recorded": 961549,
+    "true_lut8_idx1_floor": 961548,
+    "r2_lut8_idx1_excess_ulp": 1,
+    "r2_lut16_idx1_recorded": 1004123,
+    "true_lut16_idx1_floor": 1004119,
+    "r2_lut16_idx1_excess_ulp": 4,
+    "true_exp_neg_ln2_16_q20": "1004119.817661787560",
+    "true_exp_neg_ln2_8_q20": "961548.4316073813414"
+  },
+  "taylor_remainders": {
+    "taylor3_full_domain_t_ub_q20": 726838,
+    "taylor3_pos_rem_t3_div6_q20_ulp": 58205.2015,
+    "taylor3_neg_rem_t4_div24_q20_ulp": 10086.4773,
+    "taylor4_pos_rem_t5_div120_q20_ulp": 1398.3221,
+    "taylor4_neg_rem_t6_div720_q20_ulp": 161.5451,
+    "lut8_dt_ub_q20": 90861,
+    "lut8_d3_neg_rem_t3_div6_q20_ulp": 113.7055,
+    "lut8_d4_neg_rem_t5_div120_q20_ulp": 0.042688,
+    "lut16_dt_ub_q20": 45443,
+    "lut16_d3_neg_rem_t3_div6_q20_ulp": 14.2249,
+    "lut16_d3_pos_rem_t4_div24_q20_ulp": 0.154119,
+    "lut16_d4_neg_rem_t5_div120_q20_ulp": 0.00133584,
+    "leibniz_decreasing_check_full_domain": true,
+    "note_reduction_shift_error": "k <= 20 => k*(LN2_HI-LN2_LO) <= 20 Q20 ULPs; checked exactly in Odin."
+  },
+  "inv_sqrt_dk_q20": {
+    "4": {
+      "lo_q20": 524288,
+      "hi_q20": 524288,
+      "exact_q20": "524288.0"
+    },
+    "8": {
+      "lo_q20": 370727,
+      "hi_q20": 370728,
+      "exact_q20": "370727.600094732"
+    },
+    "16": {
+      "lo_q20": 262144,
+      "hi_q20": 262144,
+      "exact_q20": "262144.00"
+    },
+    "32": {
+      "lo_q20": 185363,
+      "hi_q20": 185364,
+      "exact_q20": "185363.800047366"
+    },
+    "64": {
+      "lo_q20": 131072,
+      "hi_q20": 131072,
+      "exact_q20": "131072.000"
+    },
+    "128": {
+      "lo_q20": 92681,
+      "hi_q20": 92682,
+      "exact_q20": "92681.9000236831"
+    },
+    "256": {
+      "lo_q20": 65536,
+      "hi_q20": 65536,
+      "exact_q20": "65536.0000"
+    }
+  },
+  "formal_scope_note": "Constants & alternating-series truncation remainders are formally bounded in 60-digit Decimal + exact Fraction. Fixed-point integer rounding soundness of the full Odin implementation is additionally tested exhaustively on 65,537 Q12/Q8.8 points & 8,000 intervals; machine-checked Lean/Coq theorem proof remains future work."
+}

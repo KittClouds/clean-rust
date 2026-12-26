@@ -1,0 +1,36 @@
+{
+  "tile": "st-00-kitsune-fst-a002",
+  "donor": "kitsune-fst-a002/src",
+  "abi": "0x00020500",
+  "magic": "0x534b4631",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "belnap": 1,
+  "no_unexplained_mismatch": true,
+  "all_ok": true,
+  "cases_checked": 1792,
+  "comparisons": 265583,
+  "mismatches": 0,
+  "refusals_verified": 5,
+  "equiv_reported_different_without_witness_len7": 0,
+  "output_digest": "0xcef0e7dbe95daef0",
+  "sections": [
+    {"name": "eba", "cases": 256, "comparisons": 1024, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "dict", "cases": 256, "comparisons": 78574, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "regex", "cases": 256, "comparisons": 96000, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "equiv", "cases": 256, "comparisons": 384, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "compose", "cases": 256, "comparisons": 68352, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "lens", "cases": 256, "comparisons": 2048, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "rope", "cases": 256, "comparisons": 19200, "mismatches": 0, "known_defect": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 0, "comparisons": 1, "mismatches": 0, "known_defect": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 0,
+  "donor_defects": [
+    {"id": "SKF-D1", "reproduced": false, "proc": "lazy_sft_init / eager_compile -> pred_minterms", "minimal": "literal of 65 'a' atoms", "predicates_collected": 1, "distinct_predicates": 1, "also": "300 distinct atoms"},
+    {"id": "SKF-D2", "reproduced": false, "minimal": "[b] Echo | [a-c] Echo, input c, expected c", "deriv_ok": true, "lazy_sft_ok": true, "eager_ok": true},
+    {"id": "SKF-D3", "reproduced": false, "minimal": "concat(eps/x, [a-b] Echo), input b, expected xb", "deriv_ok": true, "lazy_sft_ok": true, "eager_ok": true},
+    {"id": "SKF-D4", "reproduced": false, "minimal": "(([a-b] Echo) o ([a-b] +2)) o (c/x | d/z), input b, expected z", "deriv_ok": true, "lazy_sft_ok": true, "eager_ok": true}
+  ],
+  "checksum_crc32": "0x321eab4b"
+}

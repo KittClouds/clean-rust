@@ -1,0 +1,26 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "failed": "Python check: 2 of 833 comparisons (traffic)",
+   "cause": "the look ahead counted cells beyond the tip and below the ground as free track, so motors near the ends chose lanes differently from what was described",
+   "repair": "only cells that exist count; the search for the best policy was run again and picked the same one",
+   "evidence": "no file"
+  },
+  {
+   "attempt": 2,
+   "failed": "planted faults: 3 of 24 missed",
+   "cause": "the exact range of the long walk and the sqrt(2) part of its norm were not tested; the third fault cannot be told apart, because the final fingerprint refuses the same cases",
+   "repair": "two tests added, the third fault replaced by one that matters",
+   "evidence": "no file"
+  },
+  {
+   "attempt": 3,
+   "status": "superseded",
+   "failed": "nothing: a full build that passed all gates",
+   "cause": "its timing showed 64,843 ps per tick for the new rule against 32,031 ps for the old one",
+   "repair": "faster code for the same rule, checked against its table",
+   "evidence": "raw output sha256 e6b2486ad0472838c1761a360ce7208b2418eb43ebd6cae882a618a8990a3749, not kept"
+  }
+ ]
+}

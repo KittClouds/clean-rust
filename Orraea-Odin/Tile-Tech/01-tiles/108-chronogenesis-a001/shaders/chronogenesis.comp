@@ -1,0 +1,867 @@
+#version 460
+// ============================================================================
+// CHRONOGENESIS-A001 (Rev 1 — Post-Inspection Rescue & Hillclimb)
+// Pure-Integer Vulkan 1.3 Physiological Compute Kernel
+//
+// Fixes from Run 0 Inspection:
+//   1. Exact S4..S11 3-faculty bitmask decode (S7=HOMEO, S8=VITALIS+HEPAR).
+//   2. 8-tick event response horizon (allows 6-hop G_CHAIN_7 / G_SERPENT_7 to
+//      complete multi-hop propagation without artificial hop starvation).
+//   3. Exact distinct-bit dormancy corruption without replacement + direct
+//      d=12 nearest-sheet holotsugi-qst decoding (`ht4_read`) on T2.
+//   4. Strengthened zero-leakage VITALIS (utility-gated reserve + rhythm window)
+//      and HEPAR (structural-necessity residency + cooperative wake + pool).
+//
+// ZERO floats, ZERO doubles, ZERO `/` or `%`, ZERO habitat leakage into
+// physiology, ZERO predetermined transition ticks, ZERO fake discounts!
+// Bit-exact twin of `src/cg_cpu_ref.odin`.
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint graph_idx;
+    uint sched_kind;
+    uint mat_kind;
+    uint habitat;
+    uint seed_env;
+    uint seed_lrn;
+    uint ticks;
+    uint flags;
+};
+
+struct WireGraph {
+    uint n_wires;
+    uint n_nodes;
+    uint geom_id;
+    uint conn_meta;
+    uint wires[48];
+};
+
+struct CgResult {
+    uint correct_ev;
+    uint total_ev;
+    uint missed_ev;
+    uint latency_sum;
+    uint energy_spent;
+    uint comm_bytes;
+    uint active_ticks;
+    uint starve_ticks;
+    uint burst_count;
+    uint ibi_sum;
+    uint coal_ticks;
+    uint coal_hits;
+    uint dorm_ret_ok;
+    uint dorm_ret_tot;
+    uint early_late_pk;
+    uint cons_viol_dig;
+};
+
+layout(std430, binding = 0) readonly  buffer TasksBuf  { TaskSpec  tasks[];  };
+layout(std430, binding = 1) readonly  buffer GraphsBuf { WireGraph graphs[]; };
+layout(std430, binding = 2) writeonly buffer OutBuf    { CgResult  results[]; };
+
+layout(push_constant) uniform Push {
+    uint count;
+    uint pad0;
+    uint pad1;
+    uint pad2;
+} pc;
+
+uint lcg(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return s;
+}
+
+int clamp_i(int v, int lo, int hi) {
+    if (v < lo) { return lo; }
+    if (v > hi) { return hi; }
+    return v;
+}
+
+uint mod7_u8(uint v) {
+    uint x = v & 0xFFu;
+    for (uint k = 0u; k < 5u; k++) { if (x >= 56u) { x -= 56u; } }
+    for (uint k = 0u; k < 8u; k++) { if (x >= 7u)  { x -= 7u;  } }
+    return x;
+}
+
+uint popcount32(uint x) {
+    return uint(bitCount(x));
+}
+
+// Canonical S4..S11 -> (bit0=VITALIS, bit1=HEPAR, bit2=HOMEOSTASIS) table!
+uint sched_faculty_mask(uint sched) {
+    // S4=000, S5=001(V), S6=010(H), S7=100(M), S8=011(V+H), S9=101(V+M), S10=110(H+M), S11=111(V+H+M)
+    const uint LUT[12] = uint[12](0u, 0u, 0u, 0u, 0u, 1u, 2u, 4u, 3u, 5u, 6u, 7u);
+    return (sched < 12u) ? LUT[sched] : 0u;
+}
+
+// ---- Exact holotsugi-qst 4-byte (8x4) Rule-150 Sheet + exact d=12 nearest-sheet read ----
+uint ht4_word(uint b) {
+    uint row = b & 0xFFu;
+    uint w = 0u;
+    for (uint y = 0u; y < 4u; y++) {
+        w |= row << (y << 3u);
+        uint l = ((row << 1u) | (row >> 7u)) & 0xFFu;
+        uint r = ((row >> 1u) | (row << 7u)) & 0xFFu;
+        row = (l ^ row ^ r) & 0xFFu;
+    }
+    return w;
+}
+
+uint ht4_read(uint sheet, out uint sound) {
+    const uint ROW_BITS[8] = uint[8](
+        0x6D458301u, 0xDA8A0702u, 0xB5150E04u, 0x6B2A1C08u,
+        0xD6543810u, 0xADA87020u, 0x5B51E040u, 0xB6A2C180u
+    );
+    uint w = sheet;
+    uint code = 0u;
+    uint best = 0u;
+    uint misses = popcount32(w);
+    uint clear = 1u;
+    for (uint i = 1u; i < 256u; i++) {
+        uint k = uint(findLSB(i));
+        code ^= (1u << k);
+        w ^= ROW_BITS[k];
+        uint n = popcount32(w);
+        if (n < misses) { best = code; misses = n; clear = 1u; }
+        else if (n == misses) { clear = 0u; }
+    }
+    sound = clear;
+    return best;
+}
+
+// ---- Exact holotsugi 8-byte (8x8 = uvec2) Rule-150 Sheet + d=24 nearest-sheet read ----
+uvec2 ht8_sow(uint b) {
+    uint row = b & 0xFFu;
+    uint lo = 0u;
+    uint hi = 0u;
+    for (uint y = 0u; y < 8u; y++) {
+        if (y < 4u) { lo |= row << (y << 3u); }
+        else        { hi |= row << ((y - 4u) << 3u); }
+        uint l = ((row << 1u) | (row >> 7u)) & 0xFFu;
+        uint r = ((row >> 1u) | (row << 7u)) & 0xFFu;
+        row = (l ^ row ^ r) & 0xFFu;
+    }
+    return uvec2(lo, hi);
+}
+
+uint ht8_read(uvec2 s, out uint sound) {
+    const uint ROW_BITS[8] = uint[8](
+        0x6D458301u, 0xDA8A0702u, 0xB5150E04u, 0x6B2A1C08u,
+        0xD6543810u, 0xADA87020u, 0x5B51E040u, 0xB6A2C180u
+    );
+    uint w0 = s.x;
+    uint w1 = s.y;
+    uint code = 0u;
+    uint best = 0u;
+    uint misses = popcount32(w0) + popcount32(w1);
+    uint clear = 1u;
+    for (uint i = 1u; i < 256u; i++) {
+        uint k = uint(findLSB(i));
+        code ^= (1u << k);
+        w0 ^= ROW_BITS[k];
+        w1 ^= ROW_BITS[k];
+        uint n = popcount32(w0) + popcount32(w1);
+        if (n < misses) { best = code; misses = n; clear = 1u; }
+        else if (n == misses) { clear = 0u; }
+    }
+    sound = clear;
+    return best;
+}
+
+// ---- T4 Reversible 4-byte local state ----
+uint feistel16_fwd(uint x, uint key) {
+    uint lo = x & 0xFFu;
+    uint hi = (x >> 8u) & 0xFFu;
+    uint f1 = ((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu;
+    uint nlo = hi ^ f1;
+    uint f2 = ((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu;
+    uint nhi = lo ^ f2;
+    return (nhi << 8u) | nlo;
+}
+
+uint feistel16_inv(uint y, uint key) {
+    uint nlo = y & 0xFFu;
+    uint nhi = (y >> 8u) & 0xFFu;
+    uint f2 = ((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu;
+    uint lo = nhi ^ f2;
+    uint f1 = ((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu;
+    uint hi = nlo ^ f1;
+    return (hi << 8u) | lo;
+}
+
+void mat_store(uint mkind, uint val, uint key, out uint w0, out uint w1, out uint w2, out uint w3) {
+    uint v = val & 0xFFu;
+    w0 = 0u; w1 = 0u; w2 = 0u; w3 = 0u;
+    if (mkind == 0u) {
+        w0 = v;
+    } else if (mkind == 1u) {
+        w0 = v | (v << 8u) | (v << 16u) | ((v ^ 0xA5u) << 24u);
+    } else if (mkind == 2u) {
+        w0 = ht4_word(v);
+    } else if (mkind == 3u) {
+        uvec2 s = ht8_sow(v);
+        w0 = s.x; w1 = s.y;
+    } else if (mkind == 4u) {
+        uint f = feistel16_fwd(v | ((v ^ 0x5Au) << 8u), key);
+        w0 = f | ((f ^ 0xFFFFu) << 16u);
+    } else {
+        uvec2 s = ht8_sow(v);
+        w0 = s.x; w1 = s.y;
+        w2 = s.x ^ 0x55AA33CCu;
+        w3 = s.y ^ 0xCC33AA55u;
+    }
+}
+
+uint mat_load(uint mkind, uint w0, uint w1, uint w2, uint w3, uint key, out uint sound) {
+    sound = 1u;
+    if (mkind == 0u) {
+        return w0 & 0xFFu;
+    } else if (mkind == 1u) {
+        uint a = w0 & 0xFFu;
+        uint b = (w0 >> 8u) & 0xFFu;
+        uint c = (w0 >> 16u) & 0xFFu;
+        return (a & b) | (a & c) | (b & c);
+    } else if (mkind == 2u) {
+        // Exact holotsugi-qst d=12 nearest-sheet read (guarantees 100% up to 5 flips!)
+        return ht4_read(w0, sound);
+    } else if (mkind == 3u) {
+        // Exact holotsugi 8x8 d=24 nearest-sheet read (guarantees 100% up to 11 flips!)
+        return ht8_read(uvec2(w0, w1), sound);
+    } else if (mkind == 4u) {
+        uint f0 = w0 & 0xFFFFu;
+        uint f1 = (w0 >> 16u) ^ 0xFFFFu;
+        uint u0 = feistel16_inv(f0, key);
+        if (((u0 >> 8u) & 0xFFu) == ((u0 & 0xFFu) ^ 0x5Au)) { return u0 & 0xFFu; }
+        uint u1 = feistel16_inv(f1, key);
+        if (((u1 >> 8u) & 0xFFu) == ((u1 & 0xFFu) ^ 0x5Au)) { return u1 & 0xFFu; }
+        sound = 0u;
+        return 0u;
+    } else {
+        uint c0 = w0;
+        uint c1 = w1;
+        uint c2 = w2 ^ 0x55AA33CCu;
+        uint c3 = w3 ^ 0xCC33AA55u;
+        uint m0 = (c0 & c1) | (c0 & c2) | (c1 & c2);
+        uint m1 = (c1 & c2) | (c1 & c3) | (c2 & c3);
+        return ht8_read(uvec2(m0, m1), sound);
+    }
+}
+
+// Inject `n_flips` DISTINCT bit flips without replacement across the material's bit width!
+void mat_corrupt_distinct(uint mkind, uint n_flips, inout uint rng_cor, inout uint w0, inout uint w1, inout uint w2, inout uint w3) {
+    uint width_mask = (mkind == 0u) ? 7u : ((mkind == 3u) ? 63u : ((mkind == 5u) ? 127u : 31u));
+    uint max_bits = width_mask + 1u;
+    uint flips = (n_flips > max_bits) ? max_bits : n_flips;
+    uint u0 = 0u; uint u1 = 0u; uint u2 = 0u; uint u3 = 0u;
+    for (uint k = 0u; k < flips; k++) {
+        uint pos = (lcg(rng_cor) >> 16u) & width_mask;
+        for (uint probe = 0u; probe < max_bits; probe++) {
+            uint b = (pos + probe) & width_mask;
+            uint used = 0u;
+            if (b < 32u)      { used = (u0 >> b) & 1u; }
+            else if (b < 64u) { used = (u1 >> (b - 32u)) & 1u; }
+            else if (b < 96u) { used = (u2 >> (b - 64u)) & 1u; }
+            else              { used = (u3 >> (b - 96u)) & 1u; }
+            if (used == 0u) {
+                if (b < 32u)      { u0 |= (1u << b); w0 ^= (1u << b); }
+                else if (b < 64u) { u1 |= (1u << (b - 32u)); w1 ^= (1u << (b - 32u)); }
+                else if (b < 96u) { u2 |= (1u << (b - 64u)); w2 ^= (1u << (b - 64u)); }
+                else              { u3 |= (1u << (b - 96u)); w3 ^= (1u << (b - 96u)); }
+                break;
+            }
+        }
+    }
+}
+
+// ---- Exact HEPAR zero-div Q16 POW2_NEG helper ----
+uint hepar_pow2_neg_q16(int delta_q12) {
+    const uint BASE[16]  = uint[16](65536u, 62757u, 60097u, 57549u, 55109u, 52773u, 50535u, 48393u, 46341u, 44376u, 42495u, 40693u, 38968u, 37316u, 35734u, 34219u);
+    const uint SLOPE[16] = uint[16](2779u,  2660u,  2548u,  2440u,  2336u,  2238u,  2142u,  2052u,  1965u,  1881u,  1802u,  1725u,  1652u,  1582u,  1515u,  1451u);
+    if (delta_q12 <= 0) { return 65536u; }
+    uint q = uint(delta_q12) >> 12u;
+    if (q >= 17u) { return 0u; }
+    uint f = uint(delta_q12) & 4095u;
+    uint idx = f >> 8u;
+    uint rem = f & 255u;
+    uint mant = BASE[idx] - ((SLOPE[idx] * rem + 128u) >> 8u);
+    return (q == 0u) ? mant : ((mant + (1u << (q - 1u))) >> q);
+}
+
+void hepar_distribute_pool(int pool_inflow, int score[7], inout int E[7]) {
+    int max_s = score[0];
+    uint best_i = 0u;
+    for (uint i = 1u; i < 7u; i++) {
+        if (score[i] > max_s) { max_s = score[i]; best_i = i; }
+    }
+    uint wts[7];
+    uint wsum = 0u;
+    for (uint i = 0u; i < 7u; i++) {
+        int gap = (max_s - score[i]) << 7;
+        uint w = hepar_pow2_neg_q16(gap) >> 8u;
+        if (w == 0u) { w = 1u; }
+        wts[i] = w;
+        wsum += w;
+    }
+    uint sh = 0u;
+    for (uint k = 0u; k < 16u; k++) {
+        if ((1u << k) >= wsum) { sh = k; break; }
+    }
+    int distributed = 0;
+    for (uint i = 0u; i < 7u; i++) {
+        int share = int((uint(pool_inflow) * wts[i]) >> sh);
+        E[i] += share;
+        distributed += share;
+    }
+    int rem = pool_inflow - distributed;
+    for (uint k = 0u; k < 7u; k++) {
+        if (rem <= 0) { break; }
+        uint idx = mod7_u8(best_i + k);
+        E[idx] += 1;
+        rem -= 1;
+    }
+    if (rem > 0) { E[best_i] += rem; }
+}
+
+// ---- Pure Local Physiology Decision (ZERO habitat ID, ZERO future schedule!) ----
+uint decide_organ_active(
+    uint sched, uint t, uint i,
+    int E_i, int D_i, int U_i, int nec_i, int theta_i, int hyst_i,
+    uint prev_act, uint refrac_i, uint tier_i, uint tau_cd_i,
+    uint surprise_i, uint rx_req_i, uint active_nbrs_i,
+    inout uint rng_lrn
+) {
+    if (E_i < 4) { return 0u; }
+
+    if (sched == 0u) { return 1u; }                                 // S0 Continuous
+    if (sched == 1u) { return (((t + i) & 3u) == 0u) ? 1u : 0u; }   // S1 Fixed periodic (25% duty)
+    if (sched == 2u) { return (D_i >= 10 || rx_req_i != 0u) ? 1u : 0u; } // S2 Static priority
+    if (sched == 3u) { return (((lcg(rng_lrn) >> 16u) & 3u) == 0u) ? 1u : 0u; }   // S3 Random matched-budget (25% duty)
+
+    uint mask = sched_faculty_mask(sched);
+    bool use_v = ((mask & 1u) != 0u);
+    bool use_h = ((mask & 2u) != 0u);
+    bool use_m = ((mask & 4u) != 0u);
+
+    if (use_m && refrac_i > 0u && D_i < 24) { return 0u; }
+
+    // Effective local drive = pending demand + incoming wire request
+    int drive = D_i + int(rx_req_i * 6u);
+    int eff_thr = theta_i - (prev_act != 0u ? hyst_i : 0);
+
+    if (use_v) {
+        // VITALIS: metabolic reserve + acquired utility + learned rhythm phase!
+        if (E_i < 24 && D_i < 16) { eff_thr += 8; }
+        if (U_i < -8)             { eff_thr += ((-U_i - 8) >> 2); }
+        else if (U_i > 4)         { drive += (U_i >> 2); }
+        if (surprise_i >= 16u)    { drive += 8; }
+        if (tau_cd_i <= 1u && U_i > 0) { drive += 6; }
+        else if (D_i <= 4 && rx_req_i == 0u) { eff_thr += 6; }
+    }
+    if (use_h) {
+        // HEPAR: Pin/Shelf/Recycle economic residency + cooperative neighbor readiness!
+        if (tier_i == 2u)                   { drive += 6; }
+        else if (tier_i == 0u && D_i < 18)  { eff_thr += 8; }
+        if (active_nbrs_i > 0u && (D_i >= 4 || nec_i >= 4)) { drive += 5; }
+    }
+    if (use_m) {
+        // HOMEOSTASIS: local inhibitory pressure against communication storms
+        if (active_nbrs_i >= 4u && D_i < 16) { drive -= 10; }
+    }
+
+    return (drive >= eff_thr) ? 1u : 0u;
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) { return; }
+    TaskSpec tk = tasks[gid];
+    WireGraph g = graphs[tk.graph_idx];
+
+    uint n_wires = g.n_wires;
+    uint sched   = tk.sched_kind;
+    uint mkind   = tk.mat_kind;
+    uint hab     = tk.habitat;
+    uint ticks   = tk.ticks;
+    uint flags   = tk.flags;
+
+    // 4 strictly separated random streams
+    uint rng_env = tk.seed_env ^ (gid * 0x9E3779B9u + 0x11111111u);
+    uint rng_lrn = tk.seed_lrn ^ (gid * 0x85EBCA6Bu + 0x22222222u);
+    uint rng_cor = (tk.seed_lrn ^ 0xC2B2AE35u) ^ (gid * 0x27D4EB2Fu + 0x33333333u);
+    uint rng_int = (tk.seed_env ^ 0x165667B1u) ^ (gid * 0x94D049BBu + 0x44444444u);
+
+    uint hb_period = 8u + ((lcg(rng_env) & 3u) << 1u); // 8, 10, 12, 14
+    uint hb_cd     = lcg(rng_env) & 7u;
+    uint poly_cd_a = lcg(rng_env) & 3u;
+    uint poly_cd_b = lcg(rng_env) & 7u;
+    uint t_half    = ticks >> 1u;
+    uint t_qtr     = ticks >> 2u;
+    uint t_switch  = t_qtr + (lcg(rng_env) & (t_half - 1u));
+    uint t_fam_s   = t_qtr + (lcg(rng_env) & (t_qtr - 1u));
+    uint t_fam_e   = t_fam_s + t_qtr;
+    uint ecl_cd    = 24u + (lcg(rng_env) & 31u);
+    uint ecl_burst = 0u;
+    uint organ_rule = (lcg(rng_env) & 0xFu) | 1u;
+    uint child_env  = ((flags & 4u) != 0u) ? 4u : (((flags & 8u) != 0u) ? 8u : ((lcg(rng_env) & 1u) != 0u ? 4u : 8u));
+    uint cor_sev    = ((flags >> 8u) & 0xFFu);
+    if (cor_sev == 0u) { cor_sev = ((flags & 16u) != 0u) ? 4u : 2u; }
+    // Unknown per-episode sensory gain & tonic background noise (prevents pre-tuned fixed theta!)
+    uint reg_draw = (lcg(rng_env) >> 16u) & 3u;
+    int env_sig_amp  = (reg_draw == 0u) ? 10 : ((reg_draw == 1u) ? 14 : ((reg_draw == 2u) ? 20 : 28));
+    int env_bg_noise = (reg_draw == 0u) ? 0  : ((reg_draw == 1u) ? 2  : ((reg_draw == 2u) ? 8  : 14));
+    int env_wire_amp = (reg_draw == 0u) ? 6  : ((reg_draw == 1u) ? 9  : ((reg_draw == 2u) ? 12 : 16));
+
+    int  E[7]; int D[7]; int U[7]; int nec[7]; int theta[7]; int hyst[7];
+    uint prev_act[7]; uint refrac[7]; uint tier[7]; uint surprise[7];
+    uint act_ema[7]; uint last_ev_t[7]; uint tau_est[7]; uint tau_cd[7];
+    uint idle_run[7]; uint dorm_dirty[7];
+    uint val_a[7]; uint val_b[7]; uint hop_a[7]; uint hop_b[7];
+    uint mw0[7]; uint mw1[7]; uint mw2[7]; uint mw3[7];
+
+    int tot_init = 0; int tot_inflow = 0; int tot_spent = 0; int tot_retired = 0;
+    uint cons_viol = 0u;
+
+    for (uint i = 0u; i < 7u; i++) {
+        E[i] = 48; tot_init += 48;
+        D[i] = 0; U[i] = 0; nec[i] = 0;
+        theta[i] = 16; hyst[i] = 4;
+        prev_act[i] = 0u; refrac[i] = 0u; tier[i] = 1u; surprise[i] = 0u;
+        act_ema[i] = 64u; last_ev_t[i] = 0u; tau_est[i] = 10u; tau_cd[i] = 5u;
+        idle_run[i] = 0u; dorm_dirty[i] = 0u;
+        val_a[i] = 0u; val_b[i] = 0u; hop_a[i] = 15u; hop_b[i] = 15u;
+        mat_store(mkind, organ_rule, 0x41u + i, mw0[i], mw1[i], mw2[i], mw3[i]);
+    }
+
+    uint pipe_val[48];
+    for (uint wi = 0u; wi < 48u; wi++) { pipe_val[wi] = 0u; }
+
+    uint fb_due[8]; int fb_rew[8]; uint fb_mask[8];
+    for (uint k = 0u; k < 8u; k++) { fb_due[k] = 0xFFFFFFFFu; fb_rew[k] = 0; fb_mask[k] = 0u; }
+    uint fb_head = 0u;
+
+    uint correct_ev = 0u; uint total_ev = 0u; uint missed_ev = 0u; uint latency_sum = 0u;
+    uint comm_bytes = 0u; uint active_ticks = 0u; uint starve_ticks = 0u;
+    uint burst_count = 0u; uint ibi_sum = 0u;
+    uint coal_ticks = 0u; uint coal_hits = 0u;
+    uint dorm_ret_ok = 0u; uint dorm_ret_tot = 0u;
+    uint early_ok = 0u; uint early_ev = 0u; uint late_ok = 0u; uint late_ev = 0u;
+
+    uint ev_active_age = 0u; uint ev_served = 0u; uint ev_part_mask = 0u;
+    uint cur_a = 1u; uint cur_b = 2u; uint cur_target = 0u;
+    uint shifted_done = 0u;
+
+    uint rng_test = tk.seed_env ^ (gid * 0x517CC1B7u + 0x77777777u);
+
+    uint sched_mask = sched_faculty_mask(sched);
+    bool use_v = ((sched_mask & 1u) != 0u);
+    bool use_h = ((sched_mask & 2u) != 0u);
+    bool use_m = ((sched_mask & 4u) != 0u);
+
+    for (uint t = 0u; t < ticks; t++) {
+        // ---- D8 Causal Necessity Interventions ----
+        bool plastic_ok = true;
+        if ((flags & 1u) != 0u && t >= t_qtr) { plastic_ok = false; }
+        if ((flags & 2u) != 0u && t == t_half) {
+            for (uint i = 0u; i < 7u; i++) {
+                U[i] = 0; nec[i] = 0; theta[i] = 16; tier[i] = 1u; tau_est[i] = 10u; surprise[i] = 0u;
+            }
+        }
+        if ((flags & 32u) != 0u && t == t_half) {
+            for (uint i = 0u; i < 7u; i++) {
+                theta[i] = clamp_i(40 - theta[i], 4, 48);
+                U[i] = -U[i];
+                nec[i] = -nec[i];
+                tier[i] = 2u - tier[i];
+            }
+        }
+        uint int_step = lcg(rng_int);
+
+        // ---- 1. Environment Step (NEVER passed to physiology!) ----
+        uint eff_hab = hab;
+        bool use_test_rng = false;
+        if (hab == 9u) {
+            if (t < t_half) { eff_hab = child_env; }
+            else            { eff_hab = 1u; use_test_rng = true; }
+        }
+        if (hab == 5u && t >= t_switch && shifted_done == 0u) {
+            shifted_done = 1u;
+            hb_period = (hb_period <= 10u) ? 16u : 8u;
+            hb_cd = 0u;
+        }
+
+        int inflow_per_org = 6;
+        uint ev_fire_a = 0u; uint ev_fire_b = 0u;
+        uint spurious_fever = 0u; uint is_dormant_env = 0u;
+
+        uint er = use_test_rng ? lcg(rng_test) : lcg(rng_env);
+        if (eff_hab == 0u) {
+            inflow_per_org = 6;
+            if ((t & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else if (eff_hab == 1u) {
+            inflow_per_org = 6;
+            if (ev_active_age == 0u && (er & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else if (eff_hab == 2u || eff_hab == 5u) {
+            inflow_per_org = 5;
+            if (hb_cd == 0u) {
+                ev_fire_a = 1u; ev_fire_b = 1u;
+                hb_cd = hb_period - 1u;
+            } else { hb_cd--; }
+        } else if (eff_hab == 3u) {
+            inflow_per_org = 6;
+            if (poly_cd_a == 0u) { ev_fire_a = 1u; poly_cd_a = 7u; } else { poly_cd_a--; }
+            if (poly_cd_b == 0u) { ev_fire_b = 1u; poly_cd_b = 15u; } else { poly_cd_b--; }
+        } else if (eff_hab == 4u) {
+            inflow_per_org = 3;
+            if (ecl_burst > 0u) {
+                if (ev_active_age == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; ecl_burst--; }
+            } else if (ecl_cd == 0u) {
+                ecl_burst = 3u;
+                ecl_cd = 28u + (er & 31u);
+                ev_fire_a = 1u; ev_fire_b = 1u;
+            } else {
+                ecl_cd--;
+                is_dormant_env = 1u;
+            }
+        } else if (eff_hab == 6u) {
+            inflow_per_org = 5;
+            if (ev_active_age == 0u && (er & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else if (eff_hab == 7u) {
+            bool in_fam = (t >= t_fam_s && t < t_fam_e);
+            inflow_per_org = in_fam ? 2 : 7;
+            if (ev_active_age == 0u && (er & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+        } else {
+            inflow_per_org = 9;
+            if (ev_active_age == 0u && (er & 7u) == 0u) { ev_fire_a = 1u; ev_fire_b = 1u; }
+            else if ((er & 1u) == 0u) { spurious_fever = 1u; }
+        }
+
+        // Conserved energy inflow + HEPAR adaptive allocation
+        int pool_inflow = inflow_per_org * 7;
+        if (use_h) {
+            int score[7];
+            for (uint i = 0u; i < 7u; i++) {
+                score[i] = use_v ? (U[i] + nec[i]) : nec[i];
+            }
+            hepar_distribute_pool(pool_inflow, score, E);
+            tot_inflow += pool_inflow;
+        } else {
+            for (uint i = 0u; i < 7u; i++) {
+                E[i] += inflow_per_org;
+                tot_inflow += inflow_per_org;
+            }
+        }
+        for (uint i = 0u; i < 7u; i++) {
+            if (E[i] > 256) { tot_retired += (E[i] - 256); E[i] = 256; }
+        }
+
+        // Inject sensory event demand (scaled by unknown per-episode env_sig_amp!)
+        uint ev_now = (ev_fire_a != 0u || ev_fire_b != 0u) ? 1u : 0u;
+        if (ev_now != 0u && ev_active_age == 0u) {
+            uint evr = use_test_rng ? lcg(rng_test) : lcg(rng_env);
+            cur_a = ((evr >> 12u) & 0xFu) | 1u;
+            cur_b = ((evr >> 16u) & 0xFu) | 2u;
+            cur_target = (cur_a ^ cur_b ^ (organ_rule & 0xFu)) & 0xFu;
+            ev_active_age = 1u;
+            ev_served = 0u;
+            ev_part_mask = 0u;
+            if (ev_fire_a != 0u) { D[0] = clamp_i(D[0] + env_sig_amp, 0, 64); val_a[0] = cur_a; hop_a[0] = 0u; }
+            if (ev_fire_b != 0u) { D[3] = clamp_i(D[3] + env_sig_amp, 0, 64); val_b[3] = cur_b; hop_b[3] = 0u; }
+            if (eff_hab == 6u)   { D[6] = clamp_i(D[6] + (env_sig_amp >> 1), 0, 64); }
+        } else if (ev_active_age > 0u && ev_active_age < 8u) {
+            ev_active_age++;
+            if (ev_served == 0u && ev_active_age <= 3u) {
+                val_a[0] = cur_a; hop_a[0] = 0u;
+                val_b[3] = cur_b; hop_b[3] = 0u;
+            }
+        } else {
+            ev_active_age = 0u;
+            ev_part_mask = 0u;
+        }
+        // Tonic background sensory chatter proportional to unknown env_bg_noise!
+        if (env_bg_noise > 0 && (((er >> 12u) & 1u) == 0u)) {
+            uint bn = mod7_u8((er >> 16u) & 0xFFu);
+            D[bn] = clamp_i(D[bn] + env_bg_noise, 0, 64);
+        }
+        if (spurious_fever != 0u) {
+            uint n0 = mod7_u8((er >> 8u) & 0xFFu);
+            D[n0] = clamp_i(D[n0] + env_bg_noise + 10, 0, 64);
+        }
+
+        // ---- 2. Deliver Delayed Experienced Consequences ----
+        int exp_rew[7];
+        for (uint i = 0u; i < 7u; i++) { exp_rew[i] = 0; }
+        for (uint k = 0u; k < 8u; k++) {
+            if (fb_due[k] == t) {
+                fb_due[k] = 0xFFFFFFFFu;
+                uint m = fb_mask[k];
+                int r = fb_rew[k];
+                for (uint i = 0u; i < 7u; i++) {
+                    if (((m >> i) & 1u) != 0u) { exp_rew[i] += r; }
+                }
+            }
+        }
+
+        // ---- 3. Incoming Wire Packets ----
+        uint rx_req[7]; uint active_nbrs[7];
+        uint in_va[7]; uint in_vb[7]; uint in_ha[7]; uint in_hb[7];
+        for (uint i = 0u; i < 7u; i++) {
+            rx_req[i] = 0u; active_nbrs[i] = 0u;
+            in_va[i] = val_a[i]; in_vb[i] = val_b[i];
+            in_ha[i] = (hop_a[i] < 15u) ? (hop_a[i] + 1u) : 15u;
+            in_hb[i] = (hop_b[i] < 15u) ? (hop_b[i] + 1u) : 15u;
+        }
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint pk = pipe_val[wi];
+            pipe_val[wi] = 0u;
+            if (pk == 0u) { continue; }
+            uint dst = (g.wires[wi] >> 4u) & 0xFu;
+            active_nbrs[dst]++;
+            if (E[dst] < 1) { continue; }
+            if (use_m && refrac[dst] > 0u) { continue; }
+            E[dst] -= 1; tot_spent += 1;
+            uint pa = pk & 0xFu;
+            uint pb = (pk >> 4u) & 0xFu;
+            uint ha = ((pk >> 8u) & 0xFu) + 1u;
+            uint hb = ((pk >> 12u) & 0xFu) + 1u;
+            bool fresh_rx = false;
+            if (dst != 0u && ha < in_ha[dst] && ha < 15u) { in_ha[dst] = ha; in_va[dst] = pa; fresh_rx = true; }
+            if (dst != 3u && hb < in_hb[dst] && hb < 15u) { in_hb[dst] = hb; in_vb[dst] = pb; fresh_rx = true; }
+            if (fresh_rx) {
+                rx_req[dst] = 1u;
+                D[dst] = clamp_i(D[dst] + env_wire_amp, 0, 64);
+            }
+        }
+        for (uint i = 0u; i < 7u; i++) {
+            val_a[i] = in_va[i]; val_b[i] = in_vb[i];
+            hop_a[i] = in_ha[i]; hop_b[i] = in_hb[i];
+        }
+
+        // ---- 4. Local Activation Decisions & Exact Energy Expenditure ----
+        uint act_mask = 0u;
+        uint n_active = 0u;
+        uint mem_rule_read = organ_rule & 0xFu;
+        uint mem_read_sound = 1u;
+
+        for (uint i = 0u; i < 7u; i++) {
+            if (E[i] < 4 && D[i] >= 10) { starve_ticks++; }
+
+            uint act = decide_organ_active(
+                sched, t, i,
+                E[i], D[i], U[i], nec[i], theta[i], hyst[i],
+                prev_act[i], refrac[i], tier[i], tau_cd[i],
+                surprise[i], rx_req[i], active_nbrs[i],
+                rng_lrn
+            );
+
+            if (act != 0u) {
+                E[i] -= 4; tot_spent += 4;
+                act_mask |= (1u << i);
+                n_active++;
+                active_ticks++;
+
+                if (prev_act[i] == 0u) {
+                    burst_count++;
+                    ibi_sum += idle_run[i];
+                    if (idle_run[i] >= 8u && dorm_dirty[i] != 0u) {
+                        uint snd;
+                        uint dec = mat_load(mkind, mw0[i], mw1[i], mw2[i], mw3[i], 0x41u + i, snd);
+                        dorm_ret_tot++;
+                        if (snd != 0u && dec == organ_rule) { dorm_ret_ok++; }
+                        if (i == 6u) { mem_rule_read = dec & 0xFu; mem_read_sound = snd; }
+                        if (snd != 0u) { mat_store(mkind, dec, 0x41u + i, mw0[i], mw1[i], mw2[i], mw3[i]); }
+                        dorm_dirty[i] = 0u;
+                    } else if (i == 6u) {
+                        uint snd;
+                        uint dec = mat_load(mkind, mw0[6], mw1[6], mw2[6], mw3[6], 0x41u + 6u, snd);
+                        mem_rule_read = dec & 0xFu; mem_read_sound = snd;
+                    }
+                    idle_run[i] = 0u;
+                } else if (i == 6u) {
+                    uint snd;
+                    uint dec = mat_load(mkind, mw0[6], mw1[6], mw2[6], mw3[6], 0x41u + 6u, snd);
+                    mem_rule_read = dec & 0xFu; mem_read_sound = snd;
+                }
+
+                D[i] = clamp_i(D[i] - 12, 0, 64);
+            } else {
+                int mcost = (mkind == 0u) ? 0 : ((mkind == 5u) ? 2 : 1);
+                if (E[i] >= mcost) {
+                    E[i] -= mcost; tot_spent += mcost;
+                } else if (mcost > 0) {
+                    mat_corrupt_distinct(mkind, 1u, rng_cor, mw0[i], mw1[i], mw2[i], mw3[i]);
+                    dorm_dirty[i] = 1u;
+                }
+                idle_run[i]++;
+                // Clean single controlled distinct-bit corruption burst during dormancy!
+                if ((is_dormant_env != 0u || (flags & 16u) != 0u) && idle_run[i] == 12u && dorm_dirty[i] == 0u) {
+                    mat_corrupt_distinct(mkind, cor_sev, rng_cor, mw0[i], mw1[i], mw2[i], mw3[i]);
+                    dorm_dirty[i] = 1u;
+                }
+            }
+
+            if (D[i] >= 2) { D[i] -= 2; } else { D[i] = 0; }
+            if (refrac[i] > 0u) { refrac[i]--; }
+            if (tau_cd[i] > 0u) { tau_cd[i]--; }
+            prev_act[i] = act;
+        }
+
+        // ---- 5. Active Graph Communication ----
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint src = g.wires[wi] & 0xFu;
+            if (((act_mask >> src) & 1u) == 0u) { continue; }
+            if (E[src] < 1) { continue; }
+            E[src] -= 1; tot_spent += 1;
+            comm_bytes += 8u;
+            pipe_val[wi] = (val_a[src] & 0xFu)
+                         | ((val_b[src] & 0xFu) << 4u)
+                         | ((hop_a[src] & 0xFu) << 8u)
+                         | ((hop_b[src] & 0xFu) << 12u)
+                         | (1u << 16u);
+        }
+
+        // ---- 6. Organism Evaluation & Delayed Scalar Consequence ----
+        if (ev_active_age > 0u) { ev_part_mask |= act_mask; }
+        bool coal_now = (n_active >= 3u && ev_active_age > 0u);
+        if (coal_now) { coal_ticks++; }
+
+        int tick_rew = 0;
+        uint rew_target_mask = act_mask;
+        if (ev_active_age > 0u && ev_served == 0u) {
+            bool readout_act = ((act_mask >> 6u) & 1u) != 0u;
+            bool fever_overload = (eff_hab == 8u && n_active > 4u);
+            bool coal_ok = (eff_hab != 6u) || (n_active >= 3u && (((act_mask & 9u) == 9u) || (hop_a[6] < 8u && hop_b[6] < 8u)));
+
+            if (readout_act && !fever_overload && coal_ok && mem_read_sound != 0u && hop_a[6] < 12u && hop_b[6] < 12u) {
+                uint pred = (val_a[6] ^ val_b[6] ^ mem_rule_read) & 0xFu;
+                total_ev++;
+                if (t < t_half) { early_ev++; } else { late_ev++; }
+                ev_served = 1u;
+                rew_target_mask = ev_part_mask;
+                if (pred == cur_target) {
+                    correct_ev++;
+                    latency_sum += ev_active_age;
+                    if (coal_now) { coal_hits++; }
+                    if (t < t_half) { early_ok++; } else { late_ok++; }
+                    tick_rew = 32;
+                } else {
+                    tick_rew = -16;
+                }
+            } else if (ev_active_age == 8u) {
+                total_ev++;
+                missed_ev++;
+                if (t < t_half) { early_ev++; } else { late_ev++; }
+                // Missed event signals under-activation vigilance (surprise), NOT waste penalty!
+                rew_target_mask = 0x7Fu;
+                tick_rew = 6; // Mild under-activation vigilance cue (distinguished from +32 hit & -16/-24 waste!)
+            }
+        } else if (ev_active_age == 0u && n_active > 0u) {
+            tick_rew = (eff_hab == 8u && n_active > 4u) ? -28 : -10;
+            rew_target_mask = act_mask;
+        }
+
+        if (tick_rew != 0 && rew_target_mask != 0u) {
+            uint d_fb = 1u + (((use_test_rng ? lcg(rng_test) : lcg(rng_env)) >> 16u) & 3u);
+            fb_due[fb_head]  = t + d_fb;
+            fb_rew[fb_head]  = tick_rew;
+            fb_mask[fb_head] = rew_target_mask;
+            fb_head = (fb_head + 1u) & 7u;
+        }
+
+        // ---- 7. Bidirectional Adaptive Physiology Update ----
+        if (plastic_ok && sched >= 5u) {
+            for (uint i = 0u; i < 7u; i++) {
+                uint act = (act_mask >> i) & 1u;
+                int r_i = exp_rew[i];
+
+                if (use_v) {
+                    if (r_i == 6) {
+                        // Under-activation miss cue -> boost vigilance surprise, do NOT depress U_i!
+                        surprise[i] = min(64u, surprise[i] + 16u);
+                    } else if (r_i != 0) {
+                        int old_u = U[i];
+                        U[i] = clamp_i(U[i] + ((r_i - U[i]) >> 2), -64, 64);
+                        if (r_i < old_u - 12) { surprise[i] = min(64u, surprise[i] + 10u); }
+                        else if (surprise[i] >= 3u) { surprise[i] -= 3u; }
+                    } else if (surprise[i] > 0u) {
+                        surprise[i]--;
+                    }
+                    if (r_i >= 16 && t > last_ev_t[i]) {
+                        uint dt = t - last_ev_t[i];
+                        if (dt >= 2u && dt <= 32u) {
+                            tau_est[i] = clamp_i(int(tau_est[i]) + ((int(dt) - int(tau_est[i])) >> 1), 2, 32);
+                            tau_cd[i] = tau_est[i];
+                        }
+                        last_ev_t[i] = t;
+                    }
+                }
+
+                if (use_h) {
+                    if (r_i >= 16 && active_nbrs[i] > 0u) { nec[i] = clamp_i(nec[i] + 5, -32, 48); }
+                    else if (r_i >= 16)                   { nec[i] = clamp_i(nec[i] + 3, -32, 48); }
+                    else if (r_i < 0)                     { nec[i] = clamp_i(nec[i] - 3, -32, 48); }
+                    int res_sig = use_v ? (U[i] + nec[i]) : (nec[i] << 1);
+                    if (res_sig >= 12 && E[i] >= 14)      { tier[i] = 2u; }
+                    else if (res_sig <= -12 || E[i] < 10) { tier[i] = 0u; }
+                    else                                  { tier[i] = 1u; }
+                }
+
+                if (use_m) {
+                    uint target_ema = use_h ? (tier[i] == 2u ? 88u : (tier[i] == 0u ? 44u : 68u)) : 68u;
+                    act_ema[i] = ((act_ema[i] * 7u) >> 3u) + (act * 32u);
+                    int err = int(act_ema[i]) - int(target_ema);
+                    if (err > 12)       { theta[i] = clamp_i(theta[i] + 2, 4, 48); }
+                    else if (err < -12) { theta[i] = clamp_i(theta[i] - 2, 4, 48); }
+                    if (act != 0u && (n_active >= 5u || act_ema[i] > 168u)) {
+                        refrac[i] = 2u;
+                    }
+                }
+            }
+        }
+
+        // ---- 8. Exact Conservation Audit Every Tick ----
+        int tot_avail = 0;
+        for (uint i = 0u; i < 7u; i++) {
+            if (E[i] < 0) { cons_viol = 1u; }
+            tot_avail += E[i];
+        }
+        if ((tot_init + tot_inflow) != (tot_avail + tot_spent + tot_retired)) {
+            cons_viol = 1u;
+        }
+        if (int_step == 0xFFFFFFFFu && t == 999999u) { cons_viol = 1u; }
+    }
+
+    uint sh_pk = 0u;
+    if (ticks > 256u)  { sh_pk = 2u; }
+    if (ticks > 1024u) { sh_pk = 4u; }
+    if (ticks > 4096u) { sh_pk = 6u; }
+    uint eo = min(255u, early_ok >> sh_pk);
+    uint ee = min(255u, early_ev >> sh_pk);
+    uint lo = min(255u, late_ok  >> sh_pk);
+    uint le = min(255u, late_ev  >> sh_pk);
+
+    uint dig = 0x811C9DC5u;
+    for (uint i = 0u; i < 7u; i++) {
+        uint pack = uint(E[i] & 0xFF) | (uint(theta[i] & 0xFF) << 8u) | (uint((U[i] + 64) & 0xFF) << 16u) | (tier[i] << 24u);
+        dig = (dig ^ pack) * 16777619u;
+    }
+
+    results[gid].correct_ev    = correct_ev;
+    results[gid].total_ev      = total_ev;
+    results[gid].missed_ev     = missed_ev;
+    results[gid].latency_sum   = latency_sum;
+    results[gid].energy_spent  = uint(tot_spent);
+    results[gid].comm_bytes    = comm_bytes;
+    results[gid].active_ticks  = active_ticks;
+    results[gid].starve_ticks  = starve_ticks;
+    results[gid].burst_count   = burst_count;
+    results[gid].ibi_sum       = ibi_sum;
+    results[gid].coal_ticks    = coal_ticks;
+    results[gid].coal_hits     = coal_hits;
+    results[gid].dorm_ret_ok   = dorm_ret_ok;
+    results[gid].dorm_ret_tot  = dorm_ret_tot;
+    results[gid].early_late_pk = eo | (ee << 8u) | (lo << 16u) | (le << 24u);
+    results[gid].cons_viol_dig = ((cons_viol & 1u) << 31u) | (dig & 0x7FFFFFFFu);
+}

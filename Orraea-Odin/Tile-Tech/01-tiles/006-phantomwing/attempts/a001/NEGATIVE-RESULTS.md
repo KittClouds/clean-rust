@@ -1,0 +1,13 @@
+# Phantomwing Σ5 (`a001`) & Phantomwing-Ω (`v2`) — Negative Results & Boundaries
+
+Preserved verbatim without retuning or concealment.
+
+1. **`sealed_mux_or` (`(b^(a&(b^c)))|(d&e)`) vs `matched_beam12`:** `shadow_pw` scored **`-2.4658 pp [-3.7109, -1.2207]`** vs `matched_beam12` (`2,824` vs `2,925`, `1` vs `25` exact). A 2-wire `d & e` OR-guard is invisible to single-pin guards, so extra compute went further inside a wider ordinary beam (`matched_beam12`).
+2. **`sealed_chain_xor` (`(((a&b)^c)|d)&e`) vs `beam`:** `shadow_pw` scored **`-1.2695 pp [-2.0508, -0.5615]`** vs `beam` (`3,301` vs `3,353`, `0` exact for all arms), though `+0.71 pp [-0.17, +1.66]` vs `matched_beam12`. Because the inner expression exceeds the compact `C(18,2)` leaf-pair depth, soft AND-guard search did not beat ordinary beam on this composition.
+3. **Worst-case gate bill on `random` (`a001`) and 6-pin Shannon (`v2`):**
+   - In `a001`, `shadow_pw` billed `2,615` gates/world on `random` (vs `774` for `beam`) when XOR-peel screened correlated noise bits.
+   - In `v2`, exhaustive 6-pin Shannon split reached `11,245–11,250` gates on `w6_mux_comp` / `w6_random` (vs `888` for `beam6`). Compute-capped early stopping remains future work.
+4. **Online `D = 3 <= 4` trade-off:** On abrupt returns with distance strictly inside archive capacity (`d3_abrupt`), pure LRU `recency` beat `pw_utility` on `early32` return recall (`12,667` vs `9,794`), whereas `pw_utility` beat `recency` once `D > 4` (`d5_drift16`: `6,714` vs `6,431`; `d8_drift16`: `4,611` vs `4,533`) and preserved unfamiliar-law acquisition (`638/636` vs `597/614` fresh clone).
+5. **`v2` Naive 1st-Order Walsh Ghost-Law Detector Failure (Honest Scientific Catch):** Screening `max |W(j)| < 16` falsely flagged **`201/256` (`78.5%`)** of structured `w6_xor_peel` (`((a|b)^(c&d))^(e&f)`) instances as "ghost/random", while catching only `20/256` (`7.8%`) of `w6_random`. Nonlinear XOR compositions flatten global 1st-order Walsh spectra below random finite-sample maxima. The diagnostic was retained as a logged warning and removed from abort control.
+6. **`a001` `v2_i` `w6_mux_comp` & `w6_xor_peel` exact count = `0/256`:** Even with `+279` and `+455` held-out bit gains respectively over `beam6`/`soft`, neither topology hit exact full-64-bit recovery inside depth-3 `beam_sub5` without 2-pin peels or deeper cofactor budgets.
+7. **`a001` `independent` / `noisy_10` false promotions under `targetfit` fallback:** On `mixed`, `pw_guarded` matched `targetfit` (`17` false promos clean, `10` noisy vs `11`) when falling back to training fit on non-discriminating queries; stricter uncertainty gating would reduce false promotions further at the cost of higher abstention.

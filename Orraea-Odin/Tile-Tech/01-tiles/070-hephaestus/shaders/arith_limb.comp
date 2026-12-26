@@ -1,0 +1,55 @@
+#version 460
+layout(local_size_x = 128) in;
+
+// Pure 32-bit portable integer shader (NO GL_ARB_gpu_shader_int64!)
+layout(std430, binding = 0) readonly buffer A { uint a_in[]; };
+layout(std430, binding = 1) readonly buffer B { uint b_in[]; };
+struct ArithOut { uint lo; uint hi; uint aux0; uint aux1; };
+layout(std430, binding = 2) writeonly buffer O { ArithOut out_buf[]; };
+layout(push_constant) uniform PC { uint n, p0, p1, p2, p3, p4, p5, p6; } pc;
+
+const uint NTT_MOD = 998244353u;
+
+int sat_add_i32(int a, int b) {
+    int s = a + b;
+    bool ov_pos = (a > 0) && (b > 0) && (s < 0);
+    bool ov_neg = (a < 0) && (b < 0) && (s >= 0);
+    if (ov_pos) return 2147483647;
+    if (ov_neg) return -2147483648;
+    return s;
+}
+
+int rshift_sym_i32(int v, uint sh) {
+    int h = (1 << sh) >> 1;
+    return (v >= 0) ? ((v + h) >> sh) : -((h - v) >> sh);
+}
+
+uint mod_mul_32(uint a, uint b) {
+    uint x = a % NTT_MOD;
+    uint y = b % NTT_MOD;
+    uint res = 0u;
+    for (int k = 0; k < 30; k++) {
+        if ((y & 1u) != 0u) {
+            uint t = res + x;
+            res = (t >= NTT_MOD) ? (t - NTT_MOD) : t;
+        }
+        uint d = x + x;
+        x = (d >= NTT_MOD) ? (d - NTT_MOD) : d;
+        y >>= 1;
+        if (y == 0u) break;
+    }
+    return res;
+}
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.n) return;
+    uint a = a_in[i];
+    uint b = b_in[i];
+    uint hi, lo;
+    umulExtended(a, b, hi, lo);
+    uint s = uint(sat_add_i32(int(a), int(b)));
+    uint rs = uint(rshift_sym_i32(int(a) - int(b), 3u));
+    uint mm = mod_mul_32(a, b);
+    out_buf[i] = ArithOut(lo, hi, s ^ rs, mm);
+}

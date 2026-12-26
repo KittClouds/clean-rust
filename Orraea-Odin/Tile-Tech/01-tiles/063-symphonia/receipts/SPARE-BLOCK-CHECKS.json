@@ -1,0 +1,35 @@
+{
+ "what": "checks on spare tuning blocks (seed bases 1, 1001, .. 7001) made after attempt 4 and before the freeze; figures copied from console output",
+ "found": [
+  {
+   "finding": "hub graphs do not always synchronize (15 of 16 on two blocks)",
+   "action": "claim withdrawn: only star, complete and dense graphs must always synchronize; every other shape now reports its rate and lowers G03 to PARTIAL when it misses"
+  },
+  {
+   "finding": "coincidence obligations served in time: 876 per 1000 over 8 blocks (attempt 4 had shown 901 on its one block)",
+   "action": "cause traced in three steps",
+   "served_per_1000_after_each_step": {
+    "suspicion of new features starts at 1.25 instead of 2 times the limit": 896,
+    "membership score ceiling 24 instead of 16 in the pipeline": 916,
+    "a slower rhythm must hold half the admission score in both halves": 927,
+    "a rhythm whose every other beat keeps failing is retired": 978
+   }
+  },
+  {
+   "finding": "8 to 10 wrong runs in about 260000, all within 3000 ticks after the hidden schedule changed",
+   "action": "none: the change cannot be known before evidence of it arrives"
+  },
+  {
+   "finding": "planted-fault check missed 2 of 13 faults",
+   "action": "G04 now audits the shipped network steps (it had audited a copy of the rule); G16 now has doctored starts that imitate a false common grid"
+  },
+  {
+   "finding": "the doctored starts then exposed a real fault: a retired false grid was readmitted for ever at half evidence (30 with 40)",
+   "action": "a lopsided rhythm is no longer remembered as recently lost"
+  }
+ ],
+ "threshold_changes": [
+  "G03: hub graphs moved from must to want; ring, chain, sparse, weighted and hub misses now give PARTIAL (attempts 1 to 4 passed G03 without saying so)",
+  "G05: significance test tightened after attempt 1 (sign test at about 5 percent)"
+ ]
+}

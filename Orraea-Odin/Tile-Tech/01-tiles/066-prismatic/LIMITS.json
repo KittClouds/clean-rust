@@ -1,0 +1,39 @@
+{
+ "capacities": {
+  "unknown state bits": "64 linear, 16 as a stored population, 6 in the loop",
+  "readings held at once": 64,
+  "faulty domains": "6 by patterns; states up to rank 24",
+  "readings per fault domain": 12,
+  "fault patterns of one domain, all domains together": 4096,
+  "probe menu": 64,
+  "exact acquisition": "16 open bits, or 28 probes",
+  "mechanisms at once": 16,
+  "states per mechanism": 64,
+  "epoch history": "64 events, then the older half is forgotten and the start counts as unknown",
+  "worlds in the exact experiment planner": 64,
+  "changes per epoch": 2,
+  "faulty readings per epoch": 3,
+  "trace for machine synthesis": 96,
+  "laws searched": "one input of one known mechanism replaced by xor, add, and, rotate or set, with an affine output"
+ },
+ "assumptions": [
+  "every certificate is relative to the admitted model: the stated fault, change and instrument budgets and the listed mechanisms",
+  "readings that share a cause must be declared as one domain; undeclared sharing breaks the guarantee",
+  "a probe mask is mathematics until the rig can build it and is allowed to",
+  "hashes in the state image find damage, not a deliberate forger; the image is little-endian and tied to this layout and version"
+ ],
+ "known_weak_points": [
+  "when the true mechanism is outside the grammar, a wrong one that fits can be certified; see G31 for how often",
+  "before a change produces a contradiction, actions certified under the old mechanism can break",
+  "exact planners stop at their work limit and then give bounds or a one-step choice",
+  "the pipeline scale is small: 16 states, 3 inputs, up to 5 mechanisms"
+ ],
+ "missing_inheritance": "No code, receipts or fixtures of the earlier PRISMATIC experiments were delivered or found on this machine. receipts/FINAL-INHERITED.json sets every quoted figure beside a native gate; two were rebuilt approximately, none was reproduced from its original code",
+ "mathematical_source": "The two-state no-go example was checked against the named Lean file by its blob hash, read, and rebuilt with exact numbers in python/oracle.py. Lean itself was not run. It is arithmetic on two fixed matrices: no quantum tomography, no physical system",
+ "not_done": [
+  "no comparison with an external solver",
+  "no run on real instruments or real data",
+  "multiword rows were timed in the tournament but are not part of the core"
+ ],
+ "evidence": "synthetic worlds only; written, run and reviewed by one AI; no independent verification; not authorized for production"
+}

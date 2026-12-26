@@ -1,0 +1,6 @@
+# PRISM Discovery Ledger (Tag: Tempest)
+
+1. **`c_tog`-Invariant Crossover Law (`V2-1`):** Across `n in {6, 8, 12}` and `c_carry >= 1`, the Lens-vs-Charged-Frame crossover obeys $b^\star(n, c_{\text{tog}}, c_{\text{carry}}) = \lfloor n/2 \rfloor + c_{\text{carry}}$ independently of `c_tog in {1, 2, 3}`, yielding `4/36` strict Lens-dominance cells (`n=6, c_carry=2`).
+2. **Exact Finite-Shelter Eviction Tax (`V2-2`):** Moving from unbounded `Cold-H` to capacity-2 `LRU-2` on `n=8` `A->B->C->A` converts flat `T_cum = 1` into spiky `[1, 6, 1, 4]` and reduces `V(4)` from `226/255 -> 181/255` — proving shelter sizing directly governs developmental reversibility.
+3. **45.8% Irreducible 3-State Horizon (`V2-3` `P4-ext`):** Among `4,096` sampled `3-state` `1b -> 1b` Mealy machines, `1,876` (`45.8%`) are irreducible Tier-3 IIR machines unreachable by any `0`-state, finite-lag `Echo` FIR, or `2-state` `Hinge` — placing `Chronospindle`'s `W4B` mod-3 cycle counter strictly in Tier 3.
+4. **Compact Zero-Padding Observatory ABI:** `PRISM_Observatory_Core = 6,272 B` (`5.2x` under `32 KiB`), running all 7 chambers (`P0..P6`) + live read-only adapters in **`9 ms`** with `0` warm allocs across `128` sweeps and `0` Python `Fraction` mismatches.

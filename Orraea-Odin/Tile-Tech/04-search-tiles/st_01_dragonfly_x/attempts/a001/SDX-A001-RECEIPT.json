@@ -1,0 +1,33 @@
+{
+  "tile": "st-01-dragonfly-x-a001",
+  "donor": "dragonfly-x/src",
+  "abi": "0x00020500",
+  "magic": "0x53445831",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review": "ai_only_self_audit",
+  "belnap": 3,
+  "no_oracle_mismatch": true,
+  "all_ok": false,
+  "cases_checked": 1296,
+  "comparisons": 24173,
+  "mismatches": 0,
+  "refusals_verified": 12,
+  "oracle_matches": 1262573,
+  "output_digest": "0xef4ee4c01e7fd3b3",
+  "sections": [
+    {"name": "overlapping_single", "cases": 256, "comparisons": 1012, "mismatches": 0, "first_bad_case": -1},
+    {"name": "leftmost_single", "cases": 256, "comparisons": 768, "mismatches": 0, "first_bad_case": -1},
+    {"name": "mlp_4lane_vs_single", "cases": 256, "comparisons": 1280, "mismatches": 0, "first_bad_case": -1},
+    {"name": "long_patterns_scratch_ring", "cases": 16, "comparisons": 80, "mismatches": 0, "first_bad_case": -1},
+    {"name": "dynamic_tiers_insert_delete", "cases": 256, "comparisons": 17566, "mismatches": 0, "first_bad_case": -1},
+    {"name": "slp_compressed_scan", "cases": 256, "comparisons": 3466, "mismatches": 0, "first_bad_case": -1},
+    {"name": "refusal", "cases": 0, "comparisons": 1, "mismatches": 0, "first_bad_case": -1}
+  ],
+  "donor_defects_recorded": 2,
+  "donor_defects": [
+    {"id": "SDX-D1", "reproduced": true, "proc": "dyn_delete then dyn_insert with the same id", "minimal": "insert abc id 1; scan; delete 1; insert xyz id 1; scan 'abc xyz'; expected 1 match at 4", "matches": 2, "first_start": 0, "same_bytes_reinsert_scan_errors": true},
+    {"id": "SDX-D2", "reproduced": true, "proc": "slp_scan_ac", "minimal": "pattern a with Both_Word on aaa", "static_scan_matches": 0, "slp_match_count": 3}
+  ],
+  "checksum_crc32": "0xb50ba07a"
+}

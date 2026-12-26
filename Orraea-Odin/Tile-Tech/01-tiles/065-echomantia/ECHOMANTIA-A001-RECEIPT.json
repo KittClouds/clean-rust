@@ -1,0 +1,307 @@
+{
+    "package":  "echomantia-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "owner GO for echomantia-a001 end to end, 2026-12-23; repair, rescue and hillclimb permitted",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "gates":  {
+                  "EC-G0":  "PASS",
+                  "EC-G1":  "PASS",
+                  "EC-G2":  "PASS_WITH_CORRECTION: torus 2x4x8 has recurrence length 14, not 10; it is certified at T=32, and ring_18 (length 10) at T=24",
+                  "EC-G3":  "PASS",
+                  "EC-G4":  "PASS",
+                  "EC-G5":  "PASS",
+                  "EC-G6":  "PASS_WITH_QUIET_HOST_BLOCKED"
+              },
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "src_divmod":  0,
+                    "other_imports":  0,
+                    "world_peeks":  0
+                },
+    "tests_passed":  11,
+    "runs_byte_identical":  true,
+    "run_json_sha256":  "5f4cfbc0c81ae6df83e77f1b9e167a38d1340e4a242df067bfaefa672d989c14",
+    "snapshot_sha256":  "141799a8658403c886a4b8f53fd7725bb101260e4edb5411331257f6afa586d7",
+    "gates_line":  "EC-G0=PASS EC-G1=PASS EC-G2=PASS EC-G3=PASS EC-G4=PASS",
+    "damage_sweep":  "TAMPER_TRIED=19475 MISSED=0 RESEALED_TRIED=6424 RESEALED_MISSED=0",
+    "byte_flip_exit":  4,
+    "checker":  "ORACLE_CHECKS=15847 MISMATCHES=0",
+    "deliberate_faults":  [
+                              "CAUGHT split_step_not_halved: gates",
+                              "CAUGHT wave_forgets_previous: gates",
+                              "CAUGHT damping_rounds_down: independent checker",
+                              "CAUGHT range_not_halved: gates",
+                              "CAUGHT wrong_shift_register_tap: gates",
+                              "CAUGHT matched_filter_sign: gates",
+                              "CAUGHT butterfly_swapped: independent checker",
+                              "CAUGHT saturation_not_reported: unit tests",
+                              "CAUGHT mod257_fold: gates",
+                              "CAUGHT barrett_no_correction: gates",
+                              "CAUGHT inverse_table_entry: gates",
+                              "CAUGHT recurrence_growth_rule: gates",
+                              "CAUGHT certificate_too_eager: gates",
+                              "CAUGHT drift_called_short: gates",
+                              "CAUGHT silence_certified: unit tests",
+                              "CAUGHT rollout_sign: gates",
+                              "CAUGHT squared_aperture_is_linear: independent checker",
+                              "CAUGHT trace_skips_a_neighbour: gates",
+                              "CAUGHT pulse_probe_not_billed: gates",
+                              "CAUGHT flash_not_billed: gates",
+                              "CAUGHT sameness_claimed_unproved: gates",
+                              "CAUGHT odd_cycle_ignored: gates",
+                              "CAUGHT isometry_not_checked: gates",
+                              "CAUGHT cut_classes_merged: gates",
+                              "CAUGHT greedy_accepts_sideways: gates",
+                              "CAUGHT fiedler_sign: gates",
+                              "CAUGHT cut_compared_backwards: gates",
+                              "CAUGHT audible_shell_too_near: gates",
+                              "CAUGHT audible_shell_too_far: gates",
+                              "CAUGHT one_sided_repair: gates",
+                              "CAUGHT stops_after_one_repair: gates",
+                              "CAUGHT stale_labels_kept: unit tests",
+                              "CAUGHT seal_skips_a_word: independent checker",
+                              "CAUGHT file_seal_ignored: tamper sweep",
+                              "CAUGHT chain_not_checked: tamper sweep",
+                              "CAUGHT chart_digest_not_checked: tamper sweep",
+                              "CLEAN_CONTROL=PASS FAULTS_CAUGHT=36/36"
+                          ],
+    "memory":  {
+                   "mod257_errors":  0,
+                   "mod263_errors":  0,
+                   "inverse_errors":  0,
+                   "hot_rounds":  10000,
+                   "hot_allocations":  0,
+                   "receipt_bytes":  64,
+                   "chart_bytes":  1216
+               },
+    "noise":  [
+                  {
+                      "arm":  "equal_peak_512",
+                      "bell":  false,
+                      "dirac_peak":  512,
+                      "mls_peak":  512,
+                      "dirac_hits":  113,
+                      "mls_hits":  491
+                  },
+                  {
+                      "arm":  "equal_energy_262k",
+                      "bell":  false,
+                      "dirac_peak":  512,
+                      "mls_peak":  92,
+                      "dirac_hits":  113,
+                      "mls_hits":  53
+                  },
+                  {
+                      "arm":  "equal_energy_8126k",
+                      "bell":  false,
+                      "dirac_peak":  2850,
+                      "mls_peak":  512,
+                      "dirac_hits":  500,
+                      "mls_hits":  491
+                  },
+                  {
+                      "arm":  "equal_energy_262k_bell_noise",
+                      "bell":  true,
+                      "dirac_peak":  512,
+                      "mls_peak":  92,
+                      "dirac_hits":  66,
+                      "mls_hits":  67
+                  }
+              ],
+    "bottlenecks":  [
+                        {
+                            "name":  "tori_32_32",
+                            "found":  50,
+                            "of":  50,
+                            "gated":  true
+                        },
+                        {
+                            "name":  "grids_15_15",
+                            "found":  50,
+                            "of":  50,
+                            "gated":  true
+                        },
+                        {
+                            "name":  "tori_16_32",
+                            "found":  50,
+                            "of":  50,
+                            "gated":  true
+                        },
+                        {
+                            "name":  "open_grids_32_32",
+                            "found":  48,
+                            "of":  50,
+                            "gated":  false
+                        }
+                    ],
+    "revision":  [
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "no_change",
+                         "count":  1,
+                         "repaired":  0,
+                         "unnoticed":  0,
+                         "probes":  1
+                     },
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "every_single_cut",
+                         "count":  32,
+                         "repaired":  32,
+                         "unnoticed":  0,
+                         "probes":  118
+                     },
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "random_two_cuts",
+                         "count":  30,
+                         "repaired":  30,
+                         "unnoticed":  0,
+                         "probes":  173
+                     },
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "random_one_added",
+                         "count":  30,
+                         "repaired":  30,
+                         "unnoticed":  0,
+                         "probes":  96
+                     },
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "all_two_cuts",
+                         "count":  496,
+                         "repaired":  496,
+                         "unnoticed":  0,
+                         "probes":  2865
+                     },
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "all_one_added",
+                         "count":  88,
+                         "repaired":  88,
+                         "unnoticed":  0,
+                         "probes":  297
+                     },
+                     {
+                         "world":  "torus_4x4",
+                         "edits":  "all_one_cut_one_added",
+                         "count":  2816,
+                         "repaired":  2816,
+                         "unnoticed":  0,
+                         "probes":  15510
+                     },
+                     {
+                         "world":  "torus_4x8",
+                         "edits":  "no_change",
+                         "count":  1,
+                         "repaired":  0,
+                         "unnoticed":  0,
+                         "probes":  1
+                     },
+                     {
+                         "world":  "torus_4x8",
+                         "edits":  "every_single_cut",
+                         "count":  64,
+                         "repaired":  64,
+                         "unnoticed":  0,
+                         "probes":  299
+                     },
+                     {
+                         "world":  "cube_6",
+                         "edits":  "no_change",
+                         "count":  1,
+                         "repaired":  0,
+                         "unnoticed":  0,
+                         "probes":  1
+                     },
+                     {
+                         "world":  "cube_6",
+                         "edits":  "every_single_cut",
+                         "count":  192,
+                         "repaired":  192,
+                         "unnoticed":  0,
+                         "probes":  1674
+                     },
+                     {
+                         "world":  "tree_31",
+                         "edits":  "no_change",
+                         "count":  1,
+                         "repaired":  0,
+                         "unnoticed":  0,
+                         "probes":  1
+                     },
+                     {
+                         "world":  "tree_31",
+                         "edits":  "every_single_cut",
+                         "count":  30,
+                         "repaired":  30,
+                         "unnoticed":  0,
+                         "probes":  130
+                     }
+                 ],
+    "blind_spots":  [
+                        {
+                            "name":  "same_spectrum_swap",
+                            "status":  "OK_EXACT",
+                            "chart_right":  false
+                        },
+                        {
+                            "name":  "leaf_moved_to_a_twin",
+                            "status":  "OK_EXACT",
+                            "chart_right":  false
+                        },
+                        {
+                            "name":  "cut_beyond_seven_steps",
+                            "status":  "OK_EXACT",
+                            "chart_right":  false
+                        },
+                        {
+                            "name":  "cut_at_seven_steps",
+                            "status":  "OK_REVISED",
+                            "chart_right":  true
+                        }
+                    ],
+    "timing":  {
+                   "host":  "QUIET_HOST_BLOCKED",
+                   "cpu_before_percent":  32.9,
+                   "cpu_after_percent":  19.4,
+                   "note":  "picoseconds per call, 400 batches",
+                   "operations":  {
+                                      "WHT64":  {
+                                                    "p50_ps":  130550,
+                                                    "p95_ps":  198350
+                                                },
+                                      "MLS31_MATCH":  {
+                                                          "p50_ps":  92000,
+                                                          "p95_ps":  118700
+                                                      },
+                                      "BM257_16":  {
+                                                       "p50_ps":  164900,
+                                                       "p95_ps":  290300
+                                                   },
+                                      "HADAMARD_2PT":  {
+                                                           "p50_ps":  47700,
+                                                           "p95_ps":  54200
+                                                       },
+                                      "PARTIAL_CUBE_64":  {
+                                                              "p50_ps":  11870000,
+                                                              "p95_ps":  16560000
+                                                          },
+                                      "FIEDLER_64":  {
+                                                         "p50_ps":  70000000,
+                                                         "p95_ps":  123600000
+                                                     },
+                                      "MORPHO_CUT":  {
+                                                         "p50_ps":  5956000,
+                                                         "p95_ps":  8288000
+                                                     },
+                                      "sink_is_zero":  false
+                                  }
+               }
+}

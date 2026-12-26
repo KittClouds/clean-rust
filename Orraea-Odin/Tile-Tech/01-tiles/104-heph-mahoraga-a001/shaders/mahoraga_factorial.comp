@@ -1,0 +1,531 @@
+#version 460
+// ============================================================================
+// HEPH-MAHORAGA-A001 · Pure-Integer Vulkan 1.3 Compute Shader
+//
+// Zero floats, zero doubles, zero transcendentals.
+// Bit-exact twin of `src/mh_cpu_ref.odin`!
+// ============================================================================
+
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+
+struct TaskSpec {
+    uint a_core;
+    uint b_temp;
+    uint c_shield;
+    uint d_mem;
+    uint e_noise;
+    uint habitat;
+    uint seed;
+    uint ticks;
+};
+
+struct CellResult {
+    uint correct_all;
+    uint correct_post;
+    uint switches;
+    uint ambush_survived;
+    uint work_ops;
+    uint ctx_splits;
+    uint cross_hits;
+    uint state_digest;
+};
+
+layout(std430, binding = 0) readonly  buffer TasksBuf  { TaskSpec   tasks[];   };
+layout(std430, binding = 1) readonly  buffer DummyBuf  { uint       dummy[];   };
+layout(std430, binding = 2) writeonly buffer OutBuf    { CellResult results[]; };
+
+layout(push_constant) uniform Push {
+    uint count;
+    uint pad0;
+    uint pad1;
+    uint pad2;
+} pc;
+
+uint mh_lcg(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return s;
+}
+
+uint mh_eval_base_law(uint lid, uint x_raw, uint xp_raw) {
+    int x = int(x_raw) - 8;
+    int xp = int(xp_raw) - 8;
+    if (lid == 0u) return x_raw & 7u;
+    if (lid == 1u) return (7u - (x_raw & 7u)) & 7u;
+    if (lid == 2u) return (x_raw ^ xp_raw) & 7u;
+    if (lid == 3u) {
+        uint sq = uint(x * x);
+        return ((sq >> 2u) + (xp_raw & 3u)) & 7u;
+    }
+    if (lid == 4u) {
+        uint v = uint((x + (xp >> 1) + 12) & 7);
+        return (v ^ 5u) & 7u;
+    }
+    if (lid == 5u) return ((x_raw + xp_raw) ^ 3u) & 7u;
+    if (lid == 6u) return ((x_raw ^ 6u) + (xp_raw & 3u)) & 7u;
+    if (lid == 7u) return (uint(x * x) ^ xp_raw) & 7u;
+    if (lid == 8u) return ((x_raw >> 1u) + (xp_raw >> 1u) + 1u) & 7u;
+    if (lid == 9u) return ((x_raw + 3u) ^ (xp_raw >> 1u)) & 7u;
+    if (lid == 10u) return (7u - ((x_raw ^ xp_raw) & 7u)) & 7u;
+    if (lid == 11u) return ((x_raw & 3u) + ((xp_raw & 3u) << 1u)) & 7u;
+    if (lid == 12u) return (x_raw + xp_raw + 5u) & 7u;
+    if (lid == 13u) return (((x_raw << 1u) ^ xp_raw) + 1u) & 7u;
+    if (lid == 14u) return ((x_raw ^ (xp_raw >> 1u)) + 2u) & 7u;
+    if (lid == 15u) return uint((x - xp) + 16) & 7u;
+    return 0u;
+}
+
+uint mh_eval_law(uint lid, uint x_raw, uint xp_raw) {
+    if (lid < 16u) {
+        return mh_eval_base_law(lid, x_raw, xp_raw);
+    }
+    uint code = lid - 16u;
+    uint p1 = (code >> 2u) & 3u;
+    uint p2 = code & 3u;
+    if (x_raw >= 8u) {
+        return mh_eval_base_law(p1, x_raw, xp_raw);
+    }
+    return mh_eval_base_law(p2, x_raw, xp_raw);
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) return;
+
+    TaskSpec task = tasks[gid];
+    uint rng = task.seed ^ 0xA5A51337u;
+    if (rng == 0u) rng = 0x12345678u;
+
+    uint active_law = 0u;
+    uint ctx_law[3] = uint[3](0u, 0u, 0u);
+    uint ctx_err_mask = 0u;
+    bool ctx_split_active = false;
+
+    uint bank[4] = uint[4](0u, 0u, 0u, 0u);
+    uint blen = 1u;
+
+    uint hist_x[8]  = uint[8](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+    uint hist_xp[8] = uint[8](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+    uint hist_y[8]  = uint[8](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+
+    uint lag_mode = 0u;
+    uint lag0_hits = 0u;
+    uint lag4_hits = 0u;
+
+    uint tl_law[4]   = uint[4](0u, 1u, 2u, 3u);
+    uint tl_score[4] = uint[4](4u, 2u, 2u, 2u);
+
+    uint calm_streak = 0u;
+    uint pending_err = 0u;
+    uint lease_law = 0u;
+    bool lease_active = false;
+    uint mu_q8 = 12u;
+    uint visc_streak = 0u;
+
+    uint correct_all = 0u;
+    uint correct_post = 0u;
+    uint switches = 0u;
+    uint ambush_survived = 0u;
+    uint work_ops = 0u;
+    uint ctx_splits = 0u;
+    uint cross_hits = 0u;
+
+    uint xp_raw = 8u;
+    uint ctx3 = 0u;
+    uint env_true_hist[8] = uint[8](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+    uint env_x_hist[8]    = uint[8](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+    uint env_xp_hist[8]   = uint[8](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+
+    uint ticks = task.ticks;
+    if (ticks == 0u) ticks = 128u;
+
+    for (uint t = 0u; t < ticks; t++) {
+        uint x_raw = (mh_lcg(rng) >> 16u) & 15u;
+
+        uint y_true = 0u;
+        uint shock = 0u;
+        if (task.habitat == 0u) {
+            y_true = mh_eval_law((t >> 4u) & 3u, x_raw, xp_raw);
+        } else if (task.habitat == 1u) {
+            if (t >= 64u && t < 96u) {
+                y_true = mh_eval_law(1u, x_raw, xp_raw);
+            } else {
+                y_true = mh_eval_law(0u, x_raw, xp_raw);
+            }
+        } else if (task.habitat == 2u) {
+            uint lid = (t < 40u) ? 0u : 2u;
+            y_true = mh_eval_law(lid, x_raw, xp_raw);
+        } else if (task.habitat == 3u) {
+            y_true = mh_eval_law(ctx3, x_raw, xp_raw);
+        } else if (task.habitat == 4u) {
+            if (t < 32u) {
+                y_true = mh_eval_law(0u, x_raw, xp_raw);
+            } else if (t < 64u) {
+                y_true = mh_eval_law(2u, x_raw, xp_raw);
+            } else if (t < 96u) {
+                y_true = mh_eval_law(18u, x_raw, xp_raw);
+            } else {
+                y_true = mh_eval_law(4u, x_raw, xp_raw);
+            }
+        } else {
+            y_true = (mh_lcg(rng) >> 20u) & 7u;
+        }
+
+        uint slot_t = t & 7u;
+        env_true_hist[slot_t] = y_true;
+        env_x_hist[slot_t] = x_raw;
+        env_xp_hist[slot_t] = xp_raw;
+
+        uint pred_law = active_law;
+        if (task.c_shield == 3u && ctx_split_active) {
+            pred_law = ctx_law[ctx3];
+        } else if (task.b_temp == 3u) {
+            uint best_tl = 0u;
+            for (uint k = 1u; k < 4u; k++) {
+                if (tl_score[k] > tl_score[best_tl]) {
+                    best_tl = k;
+                }
+            }
+            pred_law = tl_law[best_tl];
+        }
+        uint y_hat = mh_eval_law(pred_law, x_raw, xp_raw);
+        work_ops += 1u;
+
+        if (y_hat == y_true) {
+            correct_all += 1u;
+            if (t >= 64u) {
+                correct_post += 1u;
+            }
+        }
+
+        uint y_obs = y_true;
+        if (task.habitat == 2u && t >= 4u) {
+            y_obs = env_true_hist[(t - 4u) & 7u];
+        }
+        if (task.habitat == 1u && t >= 32u && t < 64u) {
+            if (t == 32u || ((mh_lcg(rng) >> 16u) & 3u) == 0u) {
+                y_obs = y_obs ^ 7u;
+                shock = 1u;
+            }
+        }
+        if (task.e_noise == 1u && task.habitat != 5u) {
+            if (((mh_lcg(rng) >> 16u) & 255u) < 51u) {
+                y_obs = 0u;
+            }
+        }
+
+        hist_x[slot_t] = x_raw;
+        hist_xp[slot_t] = xp_raw;
+        hist_y[slot_t] = y_obs;
+
+        uint eval_x = x_raw;
+        uint eval_xp = xp_raw;
+        if (task.b_temp == 1u && t >= 4u) {
+            work_ops += 2u;
+            uint p0 = mh_eval_law(pred_law, x_raw, xp_raw);
+            uint p4 = mh_eval_law(pred_law, hist_x[(t - 4u) & 7u], hist_xp[(t - 4u) & 7u]);
+            if (p0 == y_obs) lag0_hits += 1u;
+            if (p4 == y_obs) lag4_hits += 1u;
+            if (lag4_hits > lag0_hits + 1u) {
+                lag_mode = 1u;
+            } else if (lag0_hits > lag4_hits + 1u) {
+                lag_mode = 0u;
+            }
+        } else if (task.b_temp == 2u && t >= 4u) {
+            work_ops += 4u;
+            uint m0 = 0u;
+            uint m4 = 0u;
+            for (uint k = 0u; k < 4u; k++) {
+                uint tk = (t - k) & 7u;
+                if (mh_eval_law(pred_law, hist_x[tk], hist_xp[tk]) == hist_y[tk]) {
+                    m0 += 1u;
+                }
+                if (t >= k + 4u) {
+                    uint tk4 = (t - k - 4u) & 7u;
+                    if (mh_eval_law(pred_law, hist_x[tk4], hist_xp[tk4]) == hist_y[tk]) {
+                        m4 += 1u;
+                    }
+                }
+            }
+            if (m4 > m0) {
+                lag_mode = 1u;
+            } else if (m0 > m4) {
+                lag_mode = 0u;
+            }
+        }
+        if ((task.b_temp == 1u || task.b_temp == 2u) && lag_mode == 1u && t >= 4u) {
+            eval_x = hist_x[(t - 4u) & 7u];
+            eval_xp = hist_xp[(t - 4u) & 7u];
+        }
+
+        if (task.b_temp == 3u) {
+            work_ops += 8u;
+            for (uint k = 0u; k < 4u; k++) {
+                bool hit_now = mh_eval_law(tl_law[k], x_raw, xp_raw) == y_obs;
+                bool hit_lag = (t >= 4u) && (mh_eval_law(tl_law[k], hist_x[(t - 4u) & 7u], hist_xp[(t - 4u) & 7u]) == y_obs);
+                if (hit_now || hit_lag) {
+                    if (tl_score[k] < 31u) tl_score[k] += 2u;
+                } else {
+                    if (tl_score[k] > 0u) tl_score[k] -= 1u;
+                }
+            }
+        }
+
+        bool obs_match = (mh_eval_law(pred_law, eval_x, eval_xp) == y_obs);
+        bool allow_adapt = !obs_match;
+
+        if (obs_match) {
+            calm_streak += 1u;
+            if (pending_err > 0u) pending_err -= 1u;
+            if (visc_streak > 0u) visc_streak -= 1u;
+            if (mu_q8 > 12u) mu_q8 -= 1u;
+            if (calm_streak == 4u && (task.d_mem >= 1u || task.a_core == 1u || task.a_core == 3u)) {
+                bool has = false;
+                for (uint bi = 0u; bi < blen; bi++) {
+                    if (bank[bi] == pred_law) has = true;
+                }
+                if (!has) {
+                    if (blen < 4u) {
+                        bank[blen] = pred_law;
+                        blen += 1u;
+                    } else {
+                        bank[0] = bank[1];
+                        bank[1] = bank[2];
+                        bank[2] = bank[3];
+                        bank[3] = pred_law;
+                    }
+                }
+            }
+        } else {
+            if (mu_q8 < 240u) mu_q8 += 4u;
+
+            if (task.c_shield == 1u) {
+                work_ops += 2u;
+                if (shock == 1u) {
+                    allow_adapt = false;
+                    ambush_survived += 1u;
+                } else if (calm_streak >= 4u && pending_err == 0u) {
+                    pending_err = 1u;
+                    allow_adapt = false;
+                } else {
+                    pending_err = 0u;
+                    if (calm_streak >= 4u) {
+                        lease_law = pred_law;
+                        lease_active = true;
+                    }
+                }
+            } else if (task.c_shield == 2u) {
+                work_ops += 2u;
+                visc_streak += 1u;
+                uint melt_bar = 1u;
+                if (mu_q8 > 96u) {
+                    melt_bar = 4u;
+                } else if (mu_q8 > 56u) {
+                    melt_bar = 3u;
+                } else if (mu_q8 > 28u) {
+                    melt_bar = 2u;
+                }
+                if (visc_streak < melt_bar) {
+                    allow_adapt = false;
+                    if (shock == 1u) ambush_survived += 1u;
+                } else {
+                    visc_streak = 0u;
+                }
+            } else if (task.c_shield == 3u) {
+                work_ops += 3u;
+                ctx_err_mask |= (1u << ctx3);
+                uint pop_ctx = (ctx_err_mask & 1u) + ((ctx_err_mask >> 1u) & 1u) + ((ctx_err_mask >> 2u) & 1u);
+                if (!ctx_split_active && pop_ctx >= 2u) {
+                    ctx_split_active = true;
+                    ctx_law[0] = active_law;
+                    ctx_law[1] = active_law;
+                    ctx_law[2] = active_law;
+                    ctx_splits += 1u;
+                }
+            }
+            calm_streak = 0u;
+        }
+
+        if (allow_adapt) {
+            bool found = false;
+            uint best_law = pred_law;
+
+            if (task.c_shield == 1u && lease_active && mh_eval_law(lease_law, eval_x, eval_xp) == y_obs) {
+                best_law = lease_law;
+                found = true;
+                work_ops += 1u;
+            }
+
+            if (!found && (task.d_mem >= 1u || task.a_core == 1u || task.a_core == 3u)) {
+                for (uint bi = 0u; bi < blen; bi++) {
+                    work_ops += 1u;
+                    uint cand = bank[bi];
+                    if (mh_eval_law(cand, eval_x, eval_xp) == y_obs) {
+                        bool ok_prev = true;
+                        if (t >= 1u && task.c_shield != 3u) {
+                            uint px = hist_x[(t - 1u) & 7u];
+                            uint pxp = hist_xp[(t - 1u) & 7u];
+                            uint py = hist_y[(t - 1u) & 7u];
+                            if (lag_mode == 1u && t >= 5u) {
+                                px = hist_x[(t - 5u) & 7u];
+                                pxp = hist_xp[(t - 5u) & 7u];
+                            }
+                            if (mh_eval_law(cand, px, pxp) != py) {
+                                ok_prev = false;
+                            }
+                        }
+                        if (ok_prev) {
+                            best_law = cand;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            uint best_hits = 0u;
+            if (found) {
+                for (uint k = 0u; k < 4u; k++) {
+                    if (t >= k) {
+                        uint tk = (t - k) & 7u;
+                        uint ex = hist_x[tk];
+                        uint exp = hist_xp[tk];
+                        if (lag_mode == 1u && t >= k + 4u) {
+                            ex = hist_x[(t - k - 4u) & 7u];
+                            exp = hist_xp[(t - k - 4u) & 7u];
+                        }
+                        if (mh_eval_law(best_law, ex, exp) == hist_y[tk]) {
+                            best_hits += 1u;
+                        }
+                    }
+                }
+            }
+            if (!found) {
+                for (uint cid = 0u; cid < 4u; cid++) {
+                    work_ops += 1u;
+                    if (mh_eval_law(cid, eval_x, eval_xp) == y_obs) {
+                        uint hits = 1u;
+                        for (uint k = 1u; k < 4u; k++) {
+                            if (t >= k) {
+                                uint tk = (t - k) & 7u;
+                                uint ex = hist_x[tk];
+                                uint exp = hist_xp[tk];
+                                if (lag_mode == 1u && t >= k + 4u) {
+                                    ex = hist_x[(t - k - 4u) & 7u];
+                                    exp = hist_xp[(t - k - 4u) & 7u];
+                                }
+                                if (mh_eval_law(cid, ex, exp) == hist_y[tk]) {
+                                    hits += 1u;
+                                }
+                            }
+                        }
+                        if (hits > best_hits) {
+                            best_hits = hits;
+                            best_law = cid;
+                            found = true;
+                        }
+                    }
+                }
+            }
+
+            if (task.d_mem == 2u && blen >= 2u && best_hits < 4u) {
+                bool cross_won = false;
+                for (uint i = 0u; i < blen; i++) {
+                    uint p1 = bank[i];
+                    if (p1 >= 4u) continue;
+                    for (uint j = 0u; j < blen; j++) {
+                        if (i == j) continue;
+                        uint p2 = bank[j];
+                        if (p2 >= 4u) continue;
+                        work_ops += 1u;
+                        uint cid = 16u + (p1 << 2u) + p2;
+                        if (mh_eval_law(cid, eval_x, eval_xp) == y_obs) {
+                            uint hits = 1u;
+                            for (uint k = 1u; k < 4u; k++) {
+                                if (t >= k) {
+                                    uint tk = (t - k) & 7u;
+                                    if (mh_eval_law(cid, hist_x[tk], hist_xp[tk]) == hist_y[tk]) {
+                                        hits += 1u;
+                                    }
+                                }
+                            }
+                            if (hits > best_hits) {
+                                best_hits = hits;
+                                best_law = cid;
+                                found = true;
+                                cross_won = true;
+                            }
+                        }
+                    }
+                }
+                if (cross_won) {
+                    cross_hits += 1u;
+                }
+            }
+
+            if ((best_hits < 4u || task.a_core == 2u) && (task.a_core == 2u || task.a_core == 3u)) {
+                bool nem_won = false;
+                for (uint nid = 4u; nid < 16u; nid++) {
+                    work_ops += 1u;
+                    if (mh_eval_law(nid, eval_x, eval_xp) == y_obs) {
+                        uint hits = 1u;
+                        for (uint k = 1u; k < 4u; k++) {
+                            if (t >= k) {
+                                uint tk = (t - k) & 7u;
+                                if (mh_eval_law(nid, hist_x[tk], hist_xp[tk]) == hist_y[tk]) {
+                                    hits += 1u;
+                                }
+                            }
+                        }
+                        if (hits > best_hits) {
+                            best_hits = hits;
+                            best_law = nid;
+                            found = true;
+                            nem_won = true;
+                        }
+                    }
+                }
+                if (nem_won) {
+                    cross_hits += 1u;
+                }
+            }
+
+            if (found && best_law != pred_law) {
+                switches += 1u;
+                if (task.c_shield == 3u && ctx_split_active) {
+                    ctx_law[ctx3] = best_law;
+                } else {
+                    active_law = best_law;
+                }
+                if (task.b_temp == 3u) {
+                    uint worst = 0u;
+                    for (uint k = 1u; k < 4u; k++) {
+                        if (tl_score[k] < tl_score[worst]) {
+                            worst = k;
+                        }
+                    }
+                    tl_law[worst] = best_law;
+                    tl_score[worst] = 6u;
+                    ctx_splits += 1u;
+                }
+            }
+        }
+
+        xp_raw = x_raw;
+        ctx3 = (ctx3 == 2u) ? 0u : (ctx3 + 1u);
+    }
+
+    uint dig = (correct_all * 2654435761u) ^ (correct_post * 2246822519u) ^ (switches * 3266489917u) ^
+               (work_ops * 668265263u) ^ (active_law * 374761393u) ^ (blen * 1597334677u) ^
+               (ctx_law[0] << 8u) ^ (ctx_law[1] << 16u) ^ (ctx_law[2] << 24u);
+
+    results[gid] = CellResult(
+        correct_all,
+        correct_post,
+        switches,
+        ambush_survived,
+        work_ops,
+        ctx_splits,
+        cross_hits,
+        dig
+    );
+}

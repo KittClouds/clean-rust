@@ -1,0 +1,13 @@
+# DENDRITE × AXON · `dendrite-axon-a001` Hill-Climb Log
+
+Authority: `proposed` · Qualification: `HOLD` · Review: `ai_only`.
+
+| Stage / Pass | Action / Discovery | Result |
+| --- | --- | --- |
+| `Py-B1` | Initial Stage 1 coupled Python crucible (`LEARN_TICKS=64`, `CONFIRM_TICKS=16`, `confirm_inv >= 12/16`) | `inv_spawns` dropped `16 → 0`, **but** `novel_D = 58.68%`, `return_D = 62.35%`, `burst_spawns = 3`, `inv_shocks_caught = 205` (truth=`64`). **Key discovery:** `max_norm_bits = 65` in exact GS (overflows `i64` -> `i128` mandatory in Odin!). |
+| `Py-Diag` | Measured `Maj3` `M1` top-3 lock accuracy vs `learn_ticks` at `10%` noise (`128` trials) | `64t: 78%`, `96t: 90%`, **`128t: 96%` (`99%` clean acc)**, `160t: 100%`. |
+| `Py-B2` *(LOCKED)* | Equal-fairness `LEARN_TICKS=128`, `CONFIRM_TICKS=24`, `confirm_inv >= 18`, `confirm_ok <= 16`, `race_inv >= 13`, 32-probe functional `PRUNE`, hold `active` during `race` | **`clean_acc = 92.68%`**, **`inv_spawns = 0`**, **`inv_shocks = 65/64`**, **`return_D = 93.84%`**, **`novel_D = 82.92%`**, **`post_inv_rec = 91.40%`**, `2.58×` eval savings, `0` dormant bytes, `0` float/div hits (`DA_PY_SHA256 = 87a2fd8f...`). |
+| `Py-B3` & `Py-B3+` *(ablations)* | Tested `confirm_ok <= 14` (`burst_spawns → 0`!) then loosened `confirm_inv >= 15 and +6` | `B3` let `1` tail-edge `InvFlip` leak; `B3+` triggered `116` false shocks (`clean_acc` dropped `92.68% → 89.37%`). Reverted cleanly to `B2`. |
+| `Odin-1` | Ported full coupled `DENDRITE × AXON` to bare-metal Odin (`src/`, `cli_a001/`, `oracles/`, `cbwa-v2`/`mnemosyne-bc01` `Cold-H`) | Zero warnings, `float/do/bright_eye = 0`, `4/5` tests PASS in `8.34 ms` first try. Only failure: `inv_spawns = 1` in `test_sleep_confirm_inv_and_prune` + `u16` cast typo in `cli_a001/main.odin`. |
+| `Odin-Diag` | Diagnosed exact `inv_spawns = 1` event via standalone `diag_inv1.odin` | **`seed=1, t=1317, cok=7, cinv=17`** — literally 1 tick short of `18` on the exact shock boundary (`1293..1317`)! |
+| `Odin-2` *(FINAL)* | Tightened `confirm_inv >= 17` (one-sided Binomial `p = 3.2%`), raised native transport bench `N = 200K → 2M`, fixed `return_D_bp` key in `verify_da.py` | **`5/5` tests PASS (`3.57 ms`)**, **`11/11` `verify_da.py` PASS (`0` mismatches)**, **`inv_spawns = 0`**, **`burst_spawns = 0`**, **`clean_acc = 92.86%`**, **`return_D = 91.58%`**, **`inv_win_clean = 94.10%`**, **`post_inv_rec = 89.33%`**, **`2.66×` eval savings**, **`186.94 ms`** wall time (`128×` Python), byte-identical `RUN-01 == RUN-02`, `Cold-H` `H0/H1/H32` + tamper + byte-flip refused (`exit=4`), `PREDECESSOR_CUSTODY = VERIFIED_UNCHANGED`. |

@@ -1,0 +1,116 @@
+{"seed_block": 900001, "contests": {
+ "bitset_width_32_unknowns": {"problems": "400 square random systems", "result": "sum of ranks (must agree); work = words added", "arms": {
+  "32-bit words": {"result": 12453, "work": 375332, "microseconds": 1758},
+  "64-bit words": {"result": 12453, "work": 187666, "microseconds": 1723},
+  "4 x 64-bit words": {"result": 12453, "work": 750664, "microseconds": 1820},
+  "one byte per bit": {"result": 12453, "work": 6005312, "microseconds": 4253}}},
+ "bitset_width_64_unknowns": {"problems": "400 square random systems", "result": "sum of ranks (must agree); work = words added", "arms": {
+  "32-bit words": {"result": 25274, "work": 1565826, "microseconds": 6934},
+  "64-bit words": {"result": 25274, "work": 782913, "microseconds": 6841},
+  "4 x 64-bit words": {"result": 25274, "work": 3131652, "microseconds": 6982},
+  "one byte per bit": {"result": 25274, "work": 50106432, "microseconds": 18910}}},
+ "row_form_at_2_bits_per_row": {"problems": "200 systems of 48 rows in 64 unknowns", "result": "sum of ranks (must agree); work = words or list entries touched", "arms": {
+  "dense rows": {"result": 8953, "work": 25935, "microseconds": 751},
+  "sorted index lists": {"result": 8953, "work": 74925, "microseconds": 3342}}},
+ "row_form_at_32_bits_per_row": {"problems": "200 systems of 48 rows in 64 unknowns", "result": "sum of ranks (must agree); work = words or list entries touched", "arms": {
+  "dense rows": {"result": 9600, "work": 220750, "microseconds": 1970},
+  "sorted index lists": {"result": 9600, "work": 6860161, "microseconds": 60482}}},
+ "basis_upkeep_adding": {"problems": "200 streams of 64 readings, 48 unknowns", "result": "sum of ranks (must agree); work = readings reduced", "arms": {
+  "incremental": {"result": 9600, "work": 12800, "microseconds": 1475},
+  "rebuilt after every reading": {"result": 9600, "work": 416000, "microseconds": 16760}}},
+ "basis_upkeep_retiring": {"problems": "32 of 64 readings retired", "result": "sum of ranks (must agree); work = readings reduced", "arms": {
+  "dependencies updated on retirement": {"result": 6400, "work": 6400, "microseconds": 1523},
+  "rebuilt after every retirement": {"result": 6400, "work": 304000, "microseconds": 26675}}},
+ "provenance": {"problems": "1600 decisions over 60 readings", "result": "valid certificates", "arms": {
+  "carried with every row": {"result": 1600, "work": 38438, "microseconds": 129},
+  "worked out when asked": {"result": 1600, "work": 1769840, "microseconds": 6141, "note": "keeps no source sets (576 bytes less); asking costs a second elimination on the turned system"}}},
+ "acquisition_6_open_bits_14_probes": {"problems": "20 menus", "result": "total cost of the exact plans", "arms": {
+  "sweep over the quotient": {"result": 304, "work": 8032, "microseconds": 74, "note": "20 of 20 solved exactly"},
+  "shortest path over the quotient": {"result": 304, "work": 8409, "microseconds": 93, "note": "20 of 20 solved exactly"},
+  "two halves of the menu": {"result": 304, "work": 3360, "microseconds": 290, "note": "20 of 20 solved exactly"},
+  "automatic": {"result": 304, "work": 8032, "microseconds": 38, "note": "20 of 20 solved exactly"},
+  "every subset of the menu": {"result": 304, "work": 327680, "microseconds": 13056, "note": "20 of 20 solved exactly"}}},
+ "acquisition_8_open_bits_40_probes": {"problems": "20 menus", "result": "total cost of the exact plans", "arms": {
+  "sweep over the quotient": {"result": 162, "work": 95872, "microseconds": 322, "note": "20 of 20 solved exactly"},
+  "shortest path over the quotient": {"result": 162, "work": 88074, "microseconds": 615, "note": "20 of 20 solved exactly"},
+  "two halves of the menu": {"result": 0, "work": 0, "microseconds": 45, "note": "0 of 20 solved exactly"},
+  "automatic": {"result": 162, "work": 95872, "microseconds": 273, "note": "20 of 20 solved exactly"},
+  "every subset of the menu": {"result": 0, "work": 0, "microseconds": 0, "note": "0 of 20 solved exactly"}}},
+ "acquisition_16_open_bits_60_probes": {"problems": "20 menus", "result": "total cost of the exact plans", "arms": {
+  "sweep over the quotient": {"result": 362, "work": 39288832, "microseconds": 85006, "note": "20 of 20 solved exactly"},
+  "shortest path over the quotient": {"result": 362, "work": 38539302, "microseconds": 292577, "note": "20 of 20 solved exactly"},
+  "two halves of the menu": {"result": 0, "work": 0, "microseconds": 183, "note": "0 of 20 solved exactly"},
+  "automatic": {"result": 362, "work": 39288832, "microseconds": 85717, "note": "20 of 20 solved exactly"},
+  "every subset of the menu": {"result": 0, "work": 0, "microseconds": 0, "note": "0 of 20 solved exactly"}}},
+ "acquisition_40_open_bits_22_probes": {"problems": "20 menus", "result": "total cost of the exact plans", "arms": {
+  "sweep over the quotient": {"result": 0, "work": 0, "microseconds": 107, "note": "0 of 20 solved exactly"},
+  "shortest path over the quotient": {"result": 0, "work": 0, "microseconds": 46, "note": "0 of 20 solved exactly"},
+  "two halves of the menu": {"result": 1141, "work": 81920, "microseconds": 393, "note": "20 of 20 solved exactly"},
+  "automatic": {"result": 1141, "work": 81920, "microseconds": 355, "note": "20 of 20 solved exactly"},
+  "every subset of the menu": {"result": 0, "work": 0, "microseconds": 0, "note": "0 of 20 solved exactly"}}},
+ "decoding_rank_4": {"problems": "60 systems, 40 readings, 2 wrong, table built fresh", "result": "decisions resolved (must agree)", "arms": {
+  "fault patterns by syndrome": {"result": 60, "work": 2580, "microseconds": 119},
+  "every state": {"result": 60, "work": 960, "microseconds": 34},
+  "automatic": {"result": 60, "work": 960, "microseconds": 22}}},
+ "decoding_rank_8": {"problems": "60 systems, 40 readings, 2 wrong, table built fresh", "result": "decisions resolved (must agree)", "arms": {
+  "fault patterns by syndrome": {"result": 60, "work": 2580, "microseconds": 108},
+  "every state": {"result": 60, "work": 15360, "microseconds": 64},
+  "automatic": {"result": 60, "work": 2580, "microseconds": 82}}},
+ "decoding_rank_13": {"problems": "60 systems, 40 readings, 2 wrong, table built fresh", "result": "decisions resolved (must agree)", "arms": {
+  "fault patterns by syndrome": {"result": 60, "work": 2580, "microseconds": 138},
+  "every state": {"result": 60, "work": 491520, "microseconds": 1189},
+  "automatic": {"result": 60, "work": 2580, "microseconds": 145}}},
+ "decoding_rank_18": {"problems": "60 systems, 40 readings, 2 wrong, table built fresh", "result": "decisions resolved (must agree)", "arms": {
+  "fault patterns by syndrome": {"result": 60, "work": 2580, "microseconds": 147},
+  "every state": {"result": 60, "work": 15728640, "microseconds": 32591},
+  "automatic": {"result": 60, "work": 2580, "microseconds": 125}}},
+ "fortification": {"problems": "up to 120 menus of 18 probes, one fault", "result": "total cost", "arms": {
+  "greedy": {"result": 5927, "work": 246160, "microseconds": 676},
+  "greedy with repair": {"result": 5419, "work": 280752, "microseconds": 796},
+  "exact": {"result": 5082, "work": 555424, "microseconds": 2792}}},
+ "distinctions": {"problems": "120 nonlinear decisions over 8 bits, 14 probes", "result": "total cost of the exact plans", "arms": {
+  "all distinctions listed": {"result": 4504, "work": 4257843, "microseconds": 9959},
+  "distinctions made on demand": {"result": 4504, "work": 8460123, "microseconds": 29011}}},
+ "instrument_synthesis": {"problems": "300 nonlinear decisions over 8 bits", "result": "total probe cost", "arms": {
+  "BIT": {"result": 2613, "work": 871, "microseconds": 81},
+  "WITNESS": {"result": 2280, "work": 2932736, "microseconds": 3925},
+  "GLOBAL": {"result": 2254, "work": 2867200, "microseconds": 3930}}},
+ "decision_form_8_inputs": {"problems": "80 structured decisions after 4 probes", "result": "decisions resolved (must agree); work = 64-state blocks or diagram nodes", "arms": {
+  "stored table": {"result": 18, "work": 320, "microseconds": 69},
+  "64 states at a time, on demand": {"result": 18, "work": 149, "microseconds": 59},
+  "decision diagram": {"result": 18, "work": 8402, "microseconds": 610}}},
+ "decision_form_12_inputs": {"problems": "80 structured decisions after 4 probes", "result": "decisions resolved (must agree); work = 64-state blocks or diagram nodes", "arms": {
+  "stored table": {"result": 15, "work": 5120, "microseconds": 208},
+  "64 states at a time, on demand": {"result": 15, "work": 1355, "microseconds": 119},
+  "decision diagram": {"result": 15, "work": 22285, "microseconds": 777}}},
+ "decision_form_16_inputs": {"problems": "80 structured decisions after 4 probes", "result": "decisions resolved (must agree); work = 64-state blocks or diagram nodes", "arms": {
+  "stored table": {"result": 12, "work": 81920, "microseconds": 3211},
+  "64 states at a time, on demand": {"result": 12, "work": 17574, "microseconds": 1580},
+  "decision diagram": {"result": 12, "work": 46731, "microseconds": 1457}}},
+ "equivalence_same_behaviour": {"problems": "200 machine pairs, 24 and 30 states", "result": "pairs called equivalent (must agree); work = state pairs or class updates", "arms": {
+  "product search": {"result": 200, "work": 15015, "microseconds": 99},
+  "partition refinement": {"result": 200, "work": 317335, "microseconds": 1557}}},
+ "equivalence_one_output_changed": {"problems": "200 machine pairs, 24 and 30 states", "result": "pairs called equivalent (must agree); work = state pairs or class updates", "arms": {
+  "product search": {"result": 37, "work": 8830, "microseconds": 74},
+  "partition refinement": {"result": 37, "work": 1054744, "microseconds": 3484}}},
+ "experiment_planning": {"problems": "200 of 200 label problems with 8 worlds and 8 tests can be solved", "result": "sum of worst-case costs", "arms": {
+  "adaptive, exact": {"result": 1134, "work": 230729, "microseconds": 7356},
+  "fixed set, exact": {"result": 1288, "work": 206154, "microseconds": 996},
+  "one step ahead": {"result": 1252, "work": 29264, "microseconds": 1348},
+  "two steps ahead": {"result": 1279, "work": 28768, "microseconds": 4285}}},
+ "mechanism_synthesis": {"problems": "200 functions of 5 inputs", "result": "answers needed", "arms": {
+  "question that splits the survivors best": {"result": 2302, "work": 6647814, "microseconds": 20406},
+  "smallest guess, corrected by counterexamples": {"result": 1490, "work": 274665, "microseconds": 200, "note": "the counterexamples come from a teacher who knows the truth and has to compare whole functions"},
+  "all 32 rows, then look up": {"result": 6400, "work": 531400, "microseconds": 279}}},
+ "pipeline_settings": {"problems": "210 worlds, 8 epochs, a third each with 0, 1, 2 strange laws", "result": "kept minus 5 x broken contracts; work = cost of experiments", "arms": {
+  "no trial period": {"result": 789, "work": 16170, "microseconds": 4456757, "note": "kept 834, broken 9, refused 200, outside the grammar 0; exact plans 5356, one-step 1274"},
+  "trial of 12": {"result": 789, "work": 16147, "microseconds": 4554188, "note": "kept 834, broken 9, refused 200, outside the grammar 0; exact plans 5360, one-step 1263"},
+  "trial of 20": {"result": 781, "work": 16531, "microseconds": 5284049, "note": "kept 821, broken 8, refused 214, outside the grammar 5; exact plans 5387, one-step 1215"},
+  "trial of 30": {"result": 783, "work": 18098, "microseconds": 7650018, "note": "kept 803, broken 4, refused 236, outside the grammar 30; exact plans 5372, one-step 1185"},
+  "trial of 38": {"result": 792, "work": 19125, "microseconds": 8683841, "note": "kept 797, broken 1, refused 245, outside the grammar 40; exact plans 5363, one-step 1172"},
+  "trial of 48": {"result": 801, "work": 19922, "microseconds": 9780198, "note": "kept 801, broken 0, refused 242, outside the grammar 41; exact plans 5363, one-step 1168"},
+  "trial of 38, one step ahead only": {"result": 794, "work": 19793, "microseconds": 10265861, "note": "kept 794, broken 0, refused 265, outside the grammar 43; exact plans 0, one-step 6606"},
+  "no trial period, one step ahead only": {"result": 757, "work": 17371, "microseconds": 6624266, "note": "kept 817, broken 12, refused 230, outside the grammar 2; exact plans 0, one-step 6925"},
+  "trial of 38, planner work 4000": {"result": 792, "work": 19125, "microseconds": 8484959, "note": "kept 797, broken 1, refused 245, outside the grammar 40; exact plans 5363, one-step 1172"},
+  "trial of 38, planner looks 6 steps": {"result": 810, "work": 19845, "microseconds": 10540678, "note": "kept 815, broken 1, refused 247, outside the grammar 44; exact plans 5429, one-step 1043"}}}
+}}

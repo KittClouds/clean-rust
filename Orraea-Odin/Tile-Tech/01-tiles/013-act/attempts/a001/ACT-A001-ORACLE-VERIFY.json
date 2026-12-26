@@ -1,0 +1,53 @@
+{
+  "schema": "act-a001-oracle-verify-v1",
+  "passed": 9,
+  "total": 9,
+  "mismatches": 0,
+  "checks": [
+    {
+      "check": "g00_abi_zero_padding",
+      "pass": true,
+      "detail": "{'interval16': 16, 'receipt64': 64, 'mother64': 64, 'pwl_rom': 32, 'flex_packed': 48, 'rom_wire': 48, 'ocellus_slots_allocated': 0}"
+    },
+    {
+      "check": "g03_g04_g05_silu_full_65536",
+      "pass": true,
+      "detail": "max_ulp=3 ssq=1640 zero=0"
+    },
+    {
+      "check": "g03_g04_g05_gelu_full_65536",
+      "pass": true,
+      "detail": "max_ulp=1 ssq=262 zero=0"
+    },
+    {
+      "check": "g02_g06_scalar_and_flexpwl",
+      "pass": true,
+      "detail": "{'scalar_mismatches': 0, 'flex_silu_dict': 12, 'flex_gelu_dict': 13, 'flex_silu_max_diff': 3, 'flex_gelu_max_diff': 3}"
+    },
+    {
+      "check": "g07_gated_full_width",
+      "pass": true,
+      "detail": "{'checks': 4096, 'prod_errs': 0, 'sat_events': 0}"
+    },
+    {
+      "check": "g08_g09_grid_and_sobol",
+      "pass": true,
+      "detail": "{'grid_checks': 395, 'grid_mismatches': 0, 'sobol64_max_err': 135, 'corr_negctrl_max_err': 1024}"
+    },
+    {
+      "check": "g10_dip_aware_vs_naive",
+      "pass": true,
+      "detail": "{'samples': 2000, 'naive_endpoint_fails': 1363, 'dip_aware_fails': 0}"
+    },
+    {
+      "check": "g13_composed_decision_parity",
+      "pass": true,
+      "detail": "{'random_mm': 0, 'random_used': 1600, 'canc_mm': 0, 'canc_used': 1600, 'large_margin_mm': 0, 'large_margin_used': 1024, 'large_margin_full': 1600, 'large_margin_save_bp': 3600, 'large_margin_stops': [0, 0, 176, 224, 0], 'soundness_errs': 0}"
+    },
+    {
+      "check": "g14_wire_malformed_reject",
+      "pass": true,
+      "detail": "{'rejected': 6, 'total': 6}"
+    }
+  ]
+}

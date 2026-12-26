@@ -1,0 +1,7 @@
+# `HEPH-MAHORAGA-A001` · Inspection and Cleanup Receipt
+
+- **Preflight:** Inspected `hephaestus/src`, `heph-m3-credit-a001`, `copywheel-a002`, `nemesis`, `quantum_mind_ocellus` v1+v2, `jester_echo_v2`, `fiber_ocellus`, `mirrorveil_v2`, and `morphogen-evo-a002`. Locked `hephaestus/src` SHA-256 (`6725f793228ea689eb9d26bc0772c3f7600a0dbe8b69c4453792b9383c75f409`).
+- **Pre-build Defect Caught & Fixed:** In initial draft of `mh_cpu_ref.odin` and `mahoraga_factorial.comp`, Path 2 (`0..3` single-tick match) could mask Path 3 (`D2_MORPHOGEN_CROSS`) on `GATE_SGN(0, 2)` because `GATE_SGN` agrees with either `LAW_0` or `LAW_2` on every single tick. Fixed both CPU reference and GLSL shader to score candidates over the 4-tick window and trigger `D2_MORPHOGEN_CROSS` / `A3_CW+NEM` whenever `best_hits < 4`.
+- **Build/Format Fixes:** Escaped `{{`/`}}` in `cli/main.odin` JSON emitter; replaced hardcoded `< 300` ops filter in `verify_mahoraga.py` with dynamic `1.5 * min_ops` lean cap.
+- **Verification:** `STATIC_SCAN 0/0/0/0`; `spirv-val` Vulkan 1.3 PASS; `1/1` Odin unit test PASS (`2.36 ms`, `0` leaks); `0 / 4,096` GPU↔CPU bit-exact parity mismatches across all `2,304` cells; `0` Vulkan validation errors (`val=true`); dual-run bit-exact root `0xe32ef1ead84d3c5e`; `MAHORAGA_ORACLE_OK=True`.
+- **Unresolved / Deferred:** `C1+C2+C3` stacked tri-shield and explicit lag-gated `B3_MT4X` remain open for `heph-mahoraga-a002`.

@@ -1,0 +1,27 @@
+{
+  "campaign": "prometheus-a001-r2",
+  "all_pf_pass": true,
+  "pf_passed": 18,
+  "pf_total": 18,
+  "adapter_ns_per_conversion": 134,
+  "fixtures": [
+    {"id": "PF00", "name": "Donor_Identity_And_ABI_RoundTrip", "passed": true, "expected": "qst=T wv=T da=T ax=T abi_rt=T abi_rej=T", "observed": "qst=true wv=true da=true ax=true abi_rt=true abi_rej=true"},
+    {"id": "PF01", "name": "Wire_Severance", "passed": true, "expected": "leaked=false sender_saw_diff=true", "observed": "leaked=false sender_saw_diff=true"},
+    {"id": "PF02", "name": "Delayed_Information_8Ticks", "passed": true, "expected": "emit_tick=10 rx_tick=18 early=false", "observed": "emit_tick=10 rx_tick=18 early=false"},
+    {"id": "PF03", "name": "Message_Suppression_C1_C2", "passed": true, "expected": "no_leak=true c1_held=true c2_fewer_updates=true", "observed": "no_leak=true c1_held=true c1_preds=48 c2_preds=2 sup=22"},
+    {"id": "PF04", "name": "Independent_Receiver_State", "passed": true, "expected": "zero_aliasing_spsc_and_xbar=true", "observed": "pass=true spsc_seq=7 xbar_seq=7"},
+    {"id": "PF05", "name": "Native_Transport_Capacity", "passed": true, "expected": "spsc=63/63 xbar_vc01=128 xbar_vc2=64 tot=192/192 viols=13 rec=true", "observed": "spsc=63/63 ord=true xbar=128+64=192/192 viols=13 rec=true/true"},
+    {"id": "PF06", "name": "Sequence_And_Duplication", "passed": true, "expected": "dup_rej=1 seq_rej=1 skips=1 base=3", "observed": "admit=true/true/true/false/false/true dup_rej=1 seq_rej=1 skips=1 base=3"},
+    {"id": "PF07", "name": "Epoch_And_Lineage", "passed": true, "expected": "sup=1->1->2 cyc>=1 retract=T ambig=T", "observed": "sup=1->1->2 cyc=1 retract=true ambig=true"},
+    {"id": "PF08", "name": "Receiver_Corruption_Handling", "passed": true, "expected": "bad1=F bad2=F crc_gap_caught=T good=T rej=2", "observed": "bad1=false bad2=false crc_gap=true good=true rej=2"},
+    {"id": "PF09", "name": "Dendritic_Causal_Contribution", "passed": true, "expected": "dendrite > max(qst, wv, direct_fusion) AND native calls > 0", "observed": "da=114/128 qst=56/128 wv=40/128 df=57/128 gs_p=127 sl_p=254"},
+    {"id": "PF10", "name": "WALSHVEIL_Causal_Contribution", "passed": true, "expected": "wv=64/64 parseval=64/64 raw_unshielded<45 ablated<64", "observed": "wv=64/64 parseval=64/64 raw=20/64 ablated=16/64"},
+    {"id": "PF11", "name": "QST_V3_Eager_vs_Skipping_Parity", "passed": true, "expected": "all_K16_64_256_match=true skip_transforms < eager_transforms", "observed": "match=true skip_tr=6 eager_tr=288"},
+    {"id": "PF12", "name": "Feedback_Sensitivity", "passed": true, "expected": "fb_events>0 nofb_events=0 traj_diff=T fb_acc>nofb_acc", "observed": "fb=113/128 (ev=126) nofb=86/128 (ev=0)"},
+    {"id": "PF13", "name": "Adaptive_Topology_All5_Ops", "passed": true, "expected": "graft=T quiesce=T wake=T fence=T detach=T live_r05=T", "observed": "g=true q=true w=true f=true d=true live_topo=13 dorm=67"},
+    {"id": "PF14", "name": "Matched_Replay_And_CorrStats", "passed": true, "expected": "same_hist=true det=true h05_corr_pos=true", "observed": "same_hist=true det=true corr_pos=true h1=c21e971c578fc754 h2=c21e971c578fc754"},
+    {"id": "PF15", "name": "Holdout_Isolation", "passed": true, "expected": "disjoint_seed_bands=true distinct_digests=true", "observed": "disjoint=true dev_dig=c8d8e4164c524e1a hold_dig=f5d570338d6d4918"},
+    {"id": "PF16", "name": "Measurement_Integrity_And_Conservation", "passed": true, "expected": "exact_match=true conservation=0_violations cov16=true", "observed": "exact=true cons=true cov16=true sent=64/64 deliv=52/52 pend=12 ok=20/20"},
+    {"id": "PF17", "name": "Negative_Control_Fault_Sensitivity", "passed": true, "expected": "6/6 injected defects detected", "observed": "6/6 detected"}
+  ]
+}

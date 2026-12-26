@@ -1,0 +1,70 @@
+{
+    "package":  "HOLOTHECA-L00-A001",
+    "authority":  "proposed",
+    "decision":  "HOLD",
+    "review":  "ai_only",
+    "source_root":  "bdeb97ae0d35ab74bfe19f42c541e205d0bc45fe9420bc0d95b8474e31c24e75",
+    "odin":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "gates":  {
+                  "L00-G01":  {
+                                  "result":  "PASS",
+                                  "evidence":  "clean build with -vet and warnings as errors; 17 files and 79 compiled procedures without floats, divides or do"
+                              },
+                  "L00-G02":  {
+                                  "result":  "PASS",
+                                  "evidence":  "records_match_map, colliding_keys; record operations in every verifier trace"
+                              },
+                  "L00-G03":  {
+                                  "result":  "PASS",
+                                  "evidence":  "graph_matches_map, falling_keys (three-level trees); FORWARD and REVERSE in every verifier trace"
+                              },
+                  "L00-G04":  {
+                                  "result":  "PASS",
+                                  "evidence":  "populations all_keys_collide, few_hash_bits, churn, bad_arguments; rolled_back_ids_stay_dead"
+                              },
+                  "L00-G05":  {
+                                  "result":  "PASS",
+                                  "evidence":  "out_of_room, snapshots_hold_still, failed_write_commits_nothing; population rollback_heavy"
+                              },
+                  "L00-G06":  {
+                                  "result":  "PASS",
+                                  "evidence":  "156070 operations in 39 traces, 5005 state digests, 0 differences"
+                              },
+                  "L00-G07":  {
+                                  "result":  "PASS",
+                                  "evidence":  "every_fault_is_named, rebuild_repairs, right_is_not_complete; VERIFY in every trace"
+                              },
+                  "L00-G08":  {
+                                  "result":  "PASS",
+                                  "evidence":  "reopens_and_goes_on; population restart_heavy; Python reads the files without the engine"
+                              },
+                  "L00-G09":  {
+                                  "result":  "PASS",
+                                  "evidence":  "damage sweep 0 wrong; 211 recovery checks; 12 kills during commits"
+                              },
+                  "L00-G10":  {
+                                  "result":  "PASS",
+                                  "evidence":  "BENCH.json: 10,000 to 1,000,000 associations in four shapes, against two baselines; medians of three runs"
+                              },
+                  "L00-G11":  {
+                                  "result":  "PASS",
+                                  "evidence":  "checkpoints/l00-a001: source, receipts and a database, with hashes"
+                              }
+              },
+    "planted_bugs":  {
+                         "planted":  43,
+                         "caught":  43,
+                         "control_clean":  true
+                     },
+    "damage":  [
+                   "files journal=2202 snapshot=1138 later_journal=812 commits=16",
+                   "journal_cuts cases=2202 committed_state=2106 refused=96 wrong=0",
+                   "journal_bit_flips cases=17616 committed_state=0 refused=17616 wrong=0",
+                   "snapshot_bit_flips cases=9104 committed_state=0 refused=9104 wrong=0",
+                   "later_journal_bit_flips cases=6496 committed_state=0 refused=6496 wrong=0",
+                   "snapshot_cuts cases=1138 committed_state=0 refused=1138 wrong=0"
+               ],
+    "verifier":  "traces=39 operations=156070 digests=5005 result_kinds=84 recovery_checks=211 failures=0",
+    "wall_seconds":  518,
+    "not_covered":  "power loss, and memory or disk faults that repeat the right checksum"
+}

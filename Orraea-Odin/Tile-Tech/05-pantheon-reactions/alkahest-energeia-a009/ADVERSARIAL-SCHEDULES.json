@@ -1,0 +1,43 @@
+{
+  "campaign": "alkahest-energeia-a009",
+  "cases": [
+    {
+      "name": "immediate_invalidation_after_activation",
+      "assumption_violated": "stationarity_no_invalidation",
+      "cycles": 100,
+      "opt_cost": 12500,
+      "online_cost": 22500,
+      "ratio_scaled_1000": 1800,
+      "exceeds_2_competitive": false,
+      "note": "Wasted activation every cycle; ratio degrades toward 1 + A/(d*k_star) and can grow unboundedly as c->0, A>>d*k."
+    },
+    {
+      "name": "variable_activation_cost_spike",
+      "assumption_violated": "constant_activation_cost",
+      "opt_cost": 55,
+      "online_cost": 451,
+      "ratio_scaled_1000": 8200,
+      "exceeds_2_competitive": true,
+      "note": "10x unexpected activation cost breaks 2-competitive guarantee immediately."
+    },
+    {
+      "name": "savings_collapse_post_activation",
+      "assumption_violated": "constant_per_eval_savings",
+      "opt_cost": 375,
+      "online_cost": 475,
+      "ratio_scaled_1000": 1266,
+      "exceeds_2_competitive": false,
+      "note": "Activation overhead never repaid once savings collapse to 0."
+    },
+    {
+      "name": "near_threshold_oscillation",
+      "assumption_violated": "stationary_horizon_without_reset",
+      "cycles": 100,
+      "opt_cost": 13000,
+      "online_cost": 22600,
+      "ratio_scaled_1000": 1738,
+      "exceeds_2_competitive": false,
+      "note": "Hysteresis/maintenance inhibition (E04) required to break oscillation."
+    }
+  ]
+}

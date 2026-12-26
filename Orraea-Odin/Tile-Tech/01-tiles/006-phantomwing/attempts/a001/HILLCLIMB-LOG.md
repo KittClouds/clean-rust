@@ -1,0 +1,11 @@
+# Phantomwing Σ5 (`a001`) & Phantomwing-Ω (`v2`) — Hillclimb Log
+
+1. **`a001` Build Flag Discovery:** Importing `cbwa-v2/src` and `mnemosyne-bc01/src` pulls transitive test references to `kitsune:.`, resolved by adding `-collection:kitsune`, `-collection:cbwa`, and `-collection:mn` in `build-a001.ps1`.
+2. **`a001` Compile Fix:** Fixed `chal.interm_count_clamp()` → `interm_count_clamp(&chal)` in `src/pw_compiler.odin` (only compile error across initial `src/`).
+3. **`a001` Unit-Test Tie Discovery:** `test_pw_retraction_and_shared_source_guard` initially used mask `0x0FFF_FFF0` where Python `sigma5` confirmed `beam == soft` (`0` train error, both missed `law`). Switched fixture to `0xf9bf_739f` where `beam = 0x0cae0000` vs `soft = 0x1eee0000 == law`.
+4. **`a001` CLI Syntax & Formatting Fixes:** Replaced two `^` XOR typos with `~` in `cli_a001/main.odin`, escaped literal JSON `{` / `}` braces inside `fmt.sbprintfln` calls.
+5. **`a001` PowerShell Corruption-Test Nesting Fix:** `Copy-Item -Recurse` into an existing `cold_h_32_corrupt` directory nested the subfolder on re-runs; added `Remove-Item -Recurse -Force` before copying so byte-flip tamper check cleanly hits `exit=4`.
+6. **`v2` Bounds-Check Catch (`-vet`, bounds ON):** `wires: [5]u64` triggered immediate index-5 trap when `skip_pin == -1` (XOR peel); expanded to `wires: [6]u64`.
+7. **`v2` Flat-Walsh Ghost Detector Catch:** Initial `v2_is_ghost_law6` blind-aborted `201/256` `w6_xor_peel` instances; switched to diagnostic logging only and made `beam6` the active incumbent floor.
+8. **`v2` Depth-3 Cofactor + MDL Fence Hillclimb:** Upgrading `v2_beam_sub5` from depth `2→3` plus adding an MDL `ce + 2 <= best_err` gate catapulted `w6_maj3_mux` from `2,923` (`0` exact) → **`3,771` (`182` exact)**, `w6_neg_guard` from `3,910` (`171` exact) → **`4,069` (`249` exact)**, and `w6_deep_and` from `3,419` (`0` exact) → **`3,880` (`174` exact)**.
+9. **`v2` Full 6-Pin Shannon Evaluation:** Expanding Step 2 from 1-wire-bias top-1 pin to checking all 6 split pins drove `w6_maj3_mux` to **`4,025/4,096` (`231/256` exact)**, `w6_mux_comp` to **`3,091`** (`+279` vs `beam`/`soft`), and `w6_xor_peel` to **`2,240`** (`+455` vs `beam`/`soft`) — hitting **`10/10` oracle PASS**. *(Note: code comment on line 402 still reads `top-3`, while the loop iterates `0 ..< 6`.)*

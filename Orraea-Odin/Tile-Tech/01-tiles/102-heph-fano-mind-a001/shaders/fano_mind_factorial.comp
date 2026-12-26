@@ -1,0 +1,551 @@
+#version 460
+// ============================================================================
+// HEPH-FANO-MIND-A001 · Pure-Integer Vulkan 1.3 Mind-Network Factorial Shader
+// ZERO FLOATS. Strictly bit-exact with `src/hfm_cpu_ref.odin`.
+//
+// Repairs applied after Run-0 inspection:
+//   1. 8-slot wire pipeline (384 u32s, `& 7u`) so delay 1..4 NEVER aliases to 0!
+//   2. 128-tick horizon with 16-tick sensory windows (allows delay 1..3 settling).
+//   3. L3_HOLO_VEIL: per-bit QST confidence integrators at sensory nodes (fixes
+//      whole-nibble collapse under 25% bit-flip noise) + zero-inertia 8x4
+//      Holotsugi Rule-150 parity sheets on internal relays (fixes H*2 hysteresis).
+//   4. Explicit UNKNOWN occlusion propagation in H3_MASKED_OCCLUSION (eliminates
+//      accidental passive latch on L0_VISIBLE so hidden/masked states truly separate).
+// ============================================================================
+layout(local_size_x = 128) in;
+
+struct TaskSpec {
+    uint graph_idx;
+    uint latent_kind;
+    uint habitat;
+    uint seed;
+    uint conn_flags;
+    uint ticks;
+    uint aux0;
+    uint aux1;
+};
+
+struct WireGraph {
+    uint n_wires;
+    uint n_nodes;
+    uint geom_id;
+    uint conn_meta;
+    uint wires[48];
+};
+
+struct CellResult {
+    uint correct_all;
+    uint eval_all;
+    uint correct_ret_a;
+    uint eval_ret_a;
+    uint msgs_sent;
+    uint crc_or_rep;
+    uint abstains;
+    uint state_digest;
+};
+
+layout(std430, binding = 0) readonly  buffer TASKS   { TaskSpec   tasks[]; };
+layout(std430, binding = 1) readonly  buffer GRAPHS  { WireGraph  graphs[]; };
+layout(std430, binding = 2) writeonly buffer RESULTS { CellResult results[]; };
+
+layout(push_constant) uniform PC { uint n, p0, p1, p2, p3, p4, p5, p6; } pc;
+
+uint lcg(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return s;
+}
+
+uint pop4(uint x) {
+    return (x & 1u) + ((x >> 1u) & 1u) + ((x >> 2u) & 1u) + ((x >> 3u) & 1u);
+}
+
+// Exact 8x4 Holotsugi-QST Rule-150 sow (32-bit toroidal code, d=12!)
+uint ht32_sow(uint b) {
+    uint row = b & 0xFFu;
+    uint sh = 0u;
+    for (uint y = 0u; y < 4u; y++) {
+        sh |= (row << (y * 8u));
+        uint l = ((row << 1u) & 0xFEu) | ((row >> 7u) & 1u);
+        uint r = ((row >> 1u) & 0x7Fu) | ((row & 1u) << 7u);
+        row = (row ^ l ^ r) & 0xFFu;
+    }
+    return sh;
+}
+
+uint ht32_broken(uint w) {
+    uint l = ((w << 1u) & 0xFEFEFEFEu) | ((w >> 7u) & 0x01010101u);
+    uint r = ((w >> 1u) & 0x7F7F7F7Fu) | ((w << 7u) & 0x80808080u);
+    uint dn = (w >> 8u) | (w << 24u);
+    return w ^ l ^ r ^ dn;
+}
+
+uint ht32_mend(uint w) {
+    for (uint it = 0u; it < 3u; it++) {
+        uint br = ht32_broken(w);
+        if (br == 0u) break;
+        uint br_l = ((br << 1u) & 0xFEFEFEFEu) | ((br >> 7u) & 0x01010101u);
+        uint br_r = ((br >> 1u) & 0x7F7F7F7Fu) | ((br << 7u) & 0x80808080u);
+        uint br_u = (br << 8u) | (br >> 24u);
+        uint maj3 = (br & br_l & br_r) | (br & br_l & br_u) | (br & br_r & br_u) | (br_l & br_r & br_u);
+        if (maj3 == 0u) break;
+        w ^= maj3;
+    }
+    return w;
+}
+
+// Per-bit QST confidence integrator: 4 bits x 4-bit counter (0..15, midpoint 8) packed in u32!
+uint qst_bit_integrate(inout uint conf_pack, uint obs4, uint allow_learn) {
+    uint out4 = 0u;
+    for (uint b = 0u; b < 4u; b++) {
+        uint sh = b * 4u;
+        uint c = (conf_pack >> sh) & 15u;
+        if (allow_learn != 0u) {
+            if (((obs4 >> b) & 1u) != 0u) {
+                if (c < 15u) c += 2u;
+                if (c > 15u) c = 15u;
+            } else {
+                c = (c >= 2u) ? (c - 2u) : 0u;
+            }
+            conf_pack = (conf_pack & ~(15u << sh)) | (c << sh);
+        }
+        if (c >= 8u) out4 |= (1u << b);
+    }
+    return out4;
+}
+
+uint feistel16_fwd(uint x, uint key) {
+    uint lo = x & 0xFFu;
+    uint hi = (x >> 8u) & 0xFFu;
+    uint f1 = (((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu);
+    uint nlo = hi ^ f1;
+    uint f2 = (((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu);
+    uint nhi = lo ^ f2;
+    return (nhi << 8u) | nlo;
+}
+
+uint feistel16_inv(uint y, uint key) {
+    uint nlo = y & 0xFFu;
+    uint nhi = (y >> 8u) & 0xFFu;
+    uint f2 = (((nlo * 7u + (key >> 2u) + 31u) ^ (nlo >> 2u)) & 0xFFu);
+    uint lo = nhi ^ f2;
+    uint f1 = (((lo * 5u + key + 17u) ^ (lo >> 3u)) & 0xFFu);
+    uint hi = nlo ^ f1;
+    return (hi << 8u) | lo;
+}
+
+uint octant_measure(uint dr) {
+    uint r = dr & 7u;
+    if (r == 0u || r == 1u || r == 7u) return 2u;
+    if (r == 3u || r == 4u || r == 5u) return 0u;
+    return 1u;
+}
+
+void main() {
+    uint tid = gl_GlobalInvocationID.x;
+    if (tid >= pc.n) return;
+
+    TaskSpec tk = tasks[tid];
+    WireGraph g = graphs[tk.graph_idx];
+
+    uint n_wires = g.n_wires;
+    uint lmode   = tk.latent_kind;
+    uint hab     = tk.habitat;
+    uint rng     = tk.seed ^ (tid * 0x9E3779B9u + 0x51ED270Bu);
+    uint ticks   = tk.ticks;
+    uint ablate_flags = (tk.conn_flags >> 24u) & 0xFFu; // bit0=freeze_plastic, bit1=disable_repair
+
+    uint vis_a[7], vis_b[7], know[7], law_est[7], phase[7], hop_a[7], hop_b[7];
+    uint shadow[7];
+    uint mask_g[7];
+    uint holo_sh[7];
+    uint qst_conf[7]; // bits 0..15: 4x4b bit-confidence for A, 16..31: 4x4b bit-confidence for B
+    uint qst_law_stk = 0u;
+    uint q_phase[7];
+
+    for (uint i = 0u; i < 7u; i++) {
+        vis_a[i] = 0u; vis_b[i] = 0u; know[i] = 0u; law_est[i] = 0u; phase[i] = 0u;
+        hop_a[i] = (i == 0u) ? 0u : 7u;
+        hop_b[i] = (i == 3u) ? 0u : 7u;
+        shadow[i] = feistel16_fwd(0u, i + 1u);
+        mask_g[i] = 0u;
+        holo_sh[i] = ht32_sow(0u);
+        qst_conf[i] = 0x88888888u; // neutral midpoint 8 on all 4+4 bits
+        q_phase[i] = (i == 0u) ? 8u : 0u;
+    }
+
+    // 8-slot wire delay pipelines: 48 wires x 8 stages = 384 u32s (delay 1..4 NEVER aliases to 0!)
+    // Packet bits:
+    //   0: valid | 1: hasA | 2: hasB | 3: masked_clearA | 4..7: a | 8..11: b |
+    //   12..14: hopA | 15..17: ph | 18..20: hopB | 21: coh | 22: masked_clearB
+    uint pipe[384];
+    for (uint k = 0u; k < 384u; k++) pipe[k] = 0u;
+
+    uint cur_a = 0u, cur_b = 0u, cur_world = 0u;
+    uint correct_all = 0u, eval_all = 0u;
+    uint correct_ret = 0u, eval_ret = 0u;
+    uint msgs_sent = 0u, crc_or_rep = 0u, abstains = 0u;
+    uint allow_learn = ((ablate_flags & 1u) == 0u) ? 1u : 0u;
+
+    for (uint t = 0u; t < ticks; t++) {
+        // 16-tick sensory window (allows multi-hop settling across delay=1..3!)
+        if ((t & 15u) == 0u) {
+            uint rv = lcg(rng);
+            cur_a = (rv >> 16u) & 15u;
+            cur_b = (rv >> 20u) & 15u;
+            cur_world = (rv >> 24u) & 1u;
+        }
+
+        // H2_ABA_FORGET: Regime A (0..47) -> Regime B (48..95) -> Return A (96..127)
+        uint regime = (hab == 2u && t >= 48u && t < 96u) ? 1u : 0u;
+
+        uint target = 0u;
+        if (hab == 2u) {
+            target = (regime == 0u) ? ((cur_a ^ cur_b ^ 5u) & 15u) : ((cur_a + cur_b + 3u) & 15u);
+        } else if (hab == 5u) {
+            target = ((cur_a ^ cur_b) ^ (cur_world != 0u ? 15u : 0u)) & 15u;
+        } else {
+            target = ((cur_a ^ cur_b) + pop4(cur_a & cur_b)) & 15u;
+        }
+
+        uint obs_a = cur_a, obs_b = cur_b;
+        uint mask_a = 0u, mask_b = 0u;
+        if (hab == 1u) {
+            for (uint bit = 0u; bit < 4u; bit++) {
+                if (((lcg(rng) >> 24u) & 3u) == 0u) obs_a ^= (1u << bit);
+                if (((lcg(rng) >> 24u) & 3u) == 0u) obs_b ^= (1u << bit);
+            }
+        } else if (hab == 3u) {
+            if ((t & 15u) >= 8u) mask_a = 1u;
+            if ((t & 15u) >= 10u) mask_b = 1u;
+        }
+
+        uint in_ph_a = (hab == 5u && cur_world != 0u) ? 4u : 0u;
+        uint send_clear_a = 0u, send_clear_b = 0u;
+
+        // Sensory node 0 (A)
+        if (mask_a == 0u) {
+            if (lmode == 3u) {
+                uint lo_c = qst_conf[0] & 0xFFFFu;
+                vis_a[0] = qst_bit_integrate(lo_c, obs_a, allow_learn);
+                qst_conf[0] = (qst_conf[0] & 0xFFFF0000u) | lo_c;
+                holo_sh[0] = ht32_sow((vis_b[0] << 4u) | vis_a[0]);
+            } else {
+                vis_a[0] = obs_a;
+            }
+            know[0] |= 1u;
+            if (lmode == 2u) mask_g[0] = (mask_g[0] & ~15u) | vis_a[0];
+            if (lmode == 4u) q_phase[0] = 8u | (in_ph_a & 7u);
+            if (lmode == 1u) shadow[0] = feistel16_fwd(vis_a[0] | (vis_b[0] << 4u), 1u);
+        } else {
+            if (lmode == 2u) {
+                vis_a[0] = mask_g[0] & 15u;
+                know[0] |= 1u;
+            } else if (lmode == 1u) {
+                vis_a[0] = feistel16_inv(shadow[0], 1u) & 15u;
+                know[0] |= 1u;
+            } else {
+                know[0] &= ~1u;
+                send_clear_a = 1u; // explicit masked UNKNOWN propagates downstream!
+            }
+        }
+
+        // Sensory node 3 (B)
+        if (mask_b == 0u) {
+            if (lmode == 3u) {
+                uint hi_c = (qst_conf[3] >> 16u) & 0xFFFFu;
+                vis_b[3] = qst_bit_integrate(hi_c, obs_b, allow_learn);
+                qst_conf[3] = (qst_conf[3] & 0x0000FFFFu) | (hi_c << 16u);
+                holo_sh[3] = ht32_sow((vis_b[3] << 4u) | vis_a[3]);
+            } else {
+                vis_b[3] = obs_b;
+            }
+            know[3] |= 2u;
+            if (lmode == 2u) mask_g[3] = (mask_g[3] & ~0xF0u) | (vis_b[3] << 4u);
+            if (lmode == 1u) shadow[3] = feistel16_fwd(vis_a[3] | (vis_b[3] << 4u), 4u);
+        } else {
+            if (lmode == 2u) {
+                vis_b[3] = (mask_g[3] >> 4u) & 15u;
+                know[3] |= 2u;
+            } else if (lmode == 1u) {
+                vis_b[3] = (feistel16_inv(shadow[3], 4u) >> 4u) & 15u;
+                know[3] |= 2u;
+            } else {
+                know[3] &= ~2u;
+                send_clear_b = 1u;
+            }
+        }
+
+        // ---- 2. Silent internal scribble bursts in H4_SCRIBBLE_BURST (mid-window ticks 40..42, 88..90, 104..106) ----
+        if (hab == 4u && ((t >= 40u && t <= 42u) || (t >= 88u && t <= 90u) || (t >= 104u && t <= 106u))) {
+            for (uint s = 0u; s < 3u; s++) {
+                uint idx = (s == 0u) ? 6u : ((lcg(rng) >> 24u) % 7u);
+                uint flip_bits = 1u << ((lcg(rng) >> 24u) & 3u);
+                vis_a[idx] ^= flip_bits;
+                vis_b[idx] ^= ((flip_bits << 1u) & 15u);
+                holo_sh[idx] ^= (1u << ((lcg(rng) >> 24u) & 31u));
+            }
+        }
+
+        // ---- 3. Internal self-repair pass (when repair not ablated!) ----
+        if ((ablate_flags & 2u) == 0u) {
+            if (lmode == 1u) {
+                for (uint i = 0u; i < 7u; i++) {
+                    if (know[i] != 0u) {
+                        uint dec = feistel16_inv(shadow[i], i + 1u);
+                        uint sa = dec & 15u, sb = (dec >> 4u) & 15u;
+                        if (sa != vis_a[i] || sb != vis_b[i]) {
+                            vis_a[i] = sa; vis_b[i] = sb;
+                            crc_or_rep += 1u;
+                        }
+                    }
+                }
+            } else if (lmode == 3u) {
+                for (uint i = 0u; i < 7u; i++) {
+                    if (ht32_broken(holo_sh[i]) != 0u) {
+                        uint healed = ht32_mend(holo_sh[i]);
+                        if (ht32_broken(healed) == 0u) {
+                            holo_sh[i] = healed;
+                            vis_a[i] = healed & 15u;
+                            vis_b[i] = (healed >> 4u) & 15u;
+                            crc_or_rep += 1u;
+                        }
+                    }
+                }
+            }
+        }
+
+        // ---- 4. Transmit across ALL compiled TileWires edges (8-slot pipeline!) ----
+        uint next_a_sum[7], next_b_sum[7], next_a_cnt[7], next_b_cnt[7];
+        uint best_ha[7], best_hb[7], clear_a_in[7], clear_b_in[7];
+        uint next_ph_x[7], next_ph_y[7], next_ph_cnt[7];
+        for (uint i = 0u; i < 7u; i++) {
+            next_a_sum[i] = 0u; next_b_sum[i] = 0u; next_a_cnt[i] = 0u; next_b_cnt[i] = 0u;
+            best_ha[i] = 7u; best_hb[i] = 7u; clear_a_in[i] = 0u; clear_b_in[i] = 0u;
+            next_ph_x[i] = 128u; next_ph_y[i] = 128u; next_ph_cnt[i] = 0u;
+        }
+
+        for (uint wi = 0u; wi < n_wires; wi++) {
+            uint wp = g.wires[wi];
+            uint src = wp & 15u;
+            uint dst = (wp >> 4u) & 15u;
+            uint wkind = (wp >> 8u) & 15u;
+            uint width = (wp >> 12u) & 15u;
+            uint delay = (wp >> 16u) & 15u;
+            if (delay == 0u) delay = 1u;
+            if (delay > 7u) delay = 7u;
+
+            uint in_slot  = wi * 8u + ((t + delay) & 7u);
+            uint out_slot = wi * 8u + (t & 7u);
+
+            uint clrA = (src == 0u) ? send_clear_a : (((know[src] & 1u) == 0u && hab == 3u && (t & 15u) >= 8u) ? 1u : 0u);
+            uint clrB = (src == 3u) ? send_clear_b : (((know[src] & 2u) == 0u && hab == 3u && (t & 15u) >= 10u) ? 1u : 0u);
+
+            if (know[src] != 0u || clrA != 0u || clrB != 0u) {
+                uint ha_out = (hop_a[src] < 6u) ? (hop_a[src] + 1u) : 7u;
+                uint hb_out = (hop_b[src] < 6u) ? (hop_b[src] + 1u) : 7u;
+                uint pkt = 1u | ((know[src] & 3u) << 1u) | (clrA << 3u) | (vis_a[src] << 4u) | (vis_b[src] << 8u)
+                         | ((ha_out & 7u) << 12u) | ((q_phase[src] & 7u) << 15u) | ((hb_out & 7u) << 18u)
+                         | (((q_phase[src] >> 3u) & 1u) << 21u) | (clrB << 22u);
+                msgs_sent += width;
+
+                uint err_bits = 0u;
+                if (hab == 1u) {
+                    if (((lcg(rng) >> 24u) & 7u) == 0u) err_bits += 1u;
+                    if (width >= 2u) {
+                        if (((lcg(rng) >> 24u) & 7u) != 0u) err_bits = 0u;
+                    }
+                    if (((lcg(rng) >> 24u) & 31u) == 0u) err_bits = 2u;
+                }
+                if (err_bits > 0u) {
+                    if (wkind == 1u) {
+                        pkt = 0u; crc_or_rep += 1u;
+                    } else if (wkind == 4u) {
+                        if (err_bits == 1u && (ablate_flags & 2u) == 0u) { crc_or_rep += 1u; }
+                        else { pkt = 0u; abstains += 1u; }
+                    } else if (wkind == 3u) {
+                        if (((lcg(rng) >> 24u) & 3u) != 0u) { pkt = 0u; crc_or_rep += 1u; }
+                        else { pkt ^= (1u << (4u + ((lcg(rng) >> 24u) & 7u))); }
+                    } else {
+                        pkt ^= (1u << (4u + ((lcg(rng) >> 24u) & 7u)));
+                    }
+                }
+                if (lmode == 4u && wkind != 4u) {
+                    pkt &= ~(1u << 21u);
+                }
+                pipe[in_slot] = pkt;
+            } else {
+                pipe[in_slot] = 0u;
+            }
+
+            uint rp = pipe[out_slot];
+            if ((rp & 1u) != 0u) {
+                uint rhasA = (rp >> 1u) & 1u;
+                uint rhasB = (rp >> 2u) & 1u;
+                uint rclrA = (rp >> 3u) & 1u;
+                uint ra    = (rp >> 4u) & 15u;
+                uint rb    = (rp >> 8u) & 15u;
+                uint rha   = (rp >> 12u) & 7u;
+                uint rph   = (rp >> 15u) & 7u;
+                uint rhb   = (rp >> 18u) & 7u;
+                uint rcoh  = (rp >> 21u) & 1u;
+                uint rclrB = (rp >> 22u) & 1u;
+
+                if (rclrA != 0u && rha <= best_ha[dst]) clear_a_in[dst] = 1u;
+                if (rclrB != 0u && rhb <= best_hb[dst]) clear_b_in[dst] = 1u;
+
+                uint wt = (wkind == 2u || width >= 2u) ? 2u : 1u;
+                if (rhasA != 0u && rha <= best_ha[dst]) {
+                    if (rha < best_ha[dst]) {
+                        best_ha[dst] = rha;
+                        next_a_sum[dst] = 0u; next_a_cnt[dst] = 0u;
+                        next_ph_x[dst] = 128u; next_ph_y[dst] = 128u; next_ph_cnt[dst] = 0u;
+                    }
+                    for (uint b = 0u; b < 4u; b++) {
+                        if (((ra >> b) & 1u) != 0u) next_a_sum[dst] += (wt << (b * 8u));
+                    }
+                    next_a_cnt[dst] += wt;
+                    if (lmode == 4u && rcoh != 0u) {
+                        uint dx = (rph == 0u) ? 4u : ((rph == 1u || rph == 7u) ? 3u : ((rph == 2u || rph == 6u) ? 2u : ((rph == 3u || rph == 5u) ? 1u : 0u)));
+                        uint dy = (rph == 2u) ? 4u : ((rph == 1u || rph == 3u) ? 3u : ((rph == 0u || rph == 4u) ? 2u : ((rph == 5u || rph == 7u) ? 1u : 0u)));
+                        next_ph_x[dst] = next_ph_x[dst] + dx - 2u;
+                        next_ph_y[dst] = next_ph_y[dst] + dy - 2u;
+                        next_ph_cnt[dst] += 1u;
+                    }
+                }
+                if (rhasB != 0u && rhb <= best_hb[dst]) {
+                    if (rhb < best_hb[dst]) {
+                        best_hb[dst] = rhb;
+                        next_b_sum[dst] = 0u; next_b_cnt[dst] = 0u;
+                    }
+                    for (uint b = 0u; b < 4u; b++) {
+                        if (((rb >> b) & 1u) != 0u) next_b_sum[dst] += (wt << (b * 8u));
+                    }
+                    next_b_cnt[dst] += wt;
+                }
+            }
+        }
+
+        // ---- 5. Integrate received messages (zero multiplicative relay inertia!) ----
+        for (uint i = 0u; i < 7u; i++) {
+            if (i != 0u) {
+                if (next_a_cnt[i] > 0u) {
+                    hop_a[i] = best_ha[i];
+                    uint ma = 0u, thr = next_a_cnt[i];
+                    for (uint b = 0u; b < 4u; b++) {
+                        uint ones = (next_a_sum[i] >> (b * 8u)) & 0xFFu;
+                        if (ones * 2u > thr) ma |= (1u << b);
+                        else if (ones * 2u == thr) ma |= (vis_a[i] & (1u << b));
+                    }
+                    vis_a[i] = ma;
+                    know[i] |= 1u;
+                    if (lmode == 2u) mask_g[i] = (mask_g[i] & ~15u) | vis_a[i];
+                    if (lmode == 4u) {
+                        if (next_ph_cnt[i] == 0u) q_phase[i] = 0u;
+                        else if (next_ph_x[i] > 128u) q_phase[i] = 8u;
+                        else if (next_ph_x[i] < 128u) q_phase[i] = 12u;
+                        else q_phase[i] = 10u;
+                    }
+                } else if (clear_a_in[i] != 0u) {
+                    if (lmode == 2u) { vis_a[i] = mask_g[i] & 15u; know[i] |= 1u; }
+                    else if (lmode == 1u) { vis_a[i] = feistel16_inv(shadow[i], i + 1u) & 15u; know[i] |= 1u; }
+                    else { know[i] &= ~1u; }
+                }
+            }
+            if (i != 3u) {
+                if (next_b_cnt[i] > 0u) {
+                    hop_b[i] = best_hb[i];
+                    uint mb = 0u, thr = next_b_cnt[i];
+                    for (uint b = 0u; b < 4u; b++) {
+                        uint ones = (next_b_sum[i] >> (b * 8u)) & 0xFFu;
+                        if (ones * 2u > thr) mb |= (1u << b);
+                        else if (ones * 2u == thr) mb |= (vis_b[i] & (1u << b));
+                    }
+                    vis_b[i] = mb;
+                    know[i] |= 2u;
+                    if (lmode == 2u) mask_g[i] = (mask_g[i] & ~0xF0u) | (vis_b[i] << 4u);
+                } else if (clear_b_in[i] != 0u) {
+                    if (lmode == 2u) { vis_b[i] = (mask_g[i] >> 4u) & 15u; know[i] |= 2u; }
+                    else if (lmode == 1u) { vis_b[i] = (feistel16_inv(shadow[i], i + 1u) >> 4u) & 15u; know[i] |= 2u; }
+                    else { know[i] &= ~2u; }
+                }
+            }
+            if (lmode == 1u && know[i] != 0u) {
+                shadow[i] = feistel16_fwd(vis_a[i] | (vis_b[i] << 4u), i + 1u);
+            } else if (lmode == 3u && know[i] != 0u) {
+                holo_sh[i] = ht32_sow((vis_b[i] << 4u) | vis_a[i]);
+            }
+        }
+
+        // ---- 6. Readout at node 6 (strictly prequential) ----
+        uint pred = 0u, did_abstain = 0u;
+        if ((know[6] & 3u) != 3u) {
+            did_abstain = 1u; abstains += 1u;
+        } else {
+            uint pa = vis_a[6], pb = vis_b[6];
+            if (hab == 2u) {
+                uint active_law = (lmode == 2u) ? ((mask_g[6] >> 8u) & 1u) : law_est[6];
+                pred = (active_law == 0u) ? ((pa ^ pb ^ 5u) & 15u) : ((pa + pb + 3u) & 15u);
+            } else if (hab == 5u) {
+                if (lmode == 4u) {
+                    if (((q_phase[6] >> 3u) & 1u) == 0u) {
+                        did_abstain = 1u; abstains += 1u;
+                    } else {
+                        uint meas = octant_measure(q_phase[6] & 7u);
+                        if (meas == 1u) { did_abstain = 1u; abstains += 1u; }
+                        else { pred = ((pa ^ pb) ^ (meas == 0u ? 15u : 0u)) & 15u; }
+                    }
+                } else {
+                    pred = (pa ^ pb) & 15u;
+                }
+            } else {
+                pred = ((pa ^ pb) + pop4(pa & pb)) & 15u;
+            }
+        }
+
+        if (t >= 16u) {
+            eval_all += 1u;
+            uint ok = (did_abstain == 0u && pred == target) ? 1u : 0u;
+            correct_all += ok;
+            uint in_win = 0u;
+            if (hab == 2u && t >= 96u && t < 112u) in_win = 1u; // immediate Return-A window!
+            else if (hab == 3u && (mask_a != 0u || mask_b != 0u)) in_win = 1u;
+            else if (hab == 4u && ((t >= 40u && t <= 45u) || (t >= 88u && t <= 93u) || (t >= 104u && t <= 109u))) in_win = 1u;
+            else if (hab == 5u && cur_world == 1u) in_win = 1u;
+            else if ((hab == 0u || hab == 1u) && t >= 64u) in_win = 1u;
+            if (in_win != 0u) { eval_ret += 1u; correct_ret += ok; }
+        }
+
+        // Lawful post-prediction feedback for H2_ABA_FORGET
+        if (hab == 2u && allow_learn != 0u && (know[6] & 3u) == 3u) {
+            uint p0 = (vis_a[6] ^ vis_b[6] ^ 5u) & 15u;
+            uint p1 = (vis_a[6] + vis_b[6] + 3u) & 15u;
+            if (lmode == 2u) {
+                uint ag = (mask_g[6] >> 8u) & 1u;
+                uint cur_p = (ag == 0u) ? p0 : p1;
+                uint alt_p = (ag == 0u) ? p1 : p0;
+                if (cur_p != target && alt_p == target) mask_g[6] ^= (1u << 8u);
+            } else if (lmode == 3u) {
+                uint cur_p = (law_est[6] == 0u) ? p0 : p1;
+                if (cur_p != target) {
+                    qst_law_stk += 1u;
+                    if (qst_law_stk >= 4u) { law_est[6] ^= 1u; qst_law_stk = 0u; }
+                } else { qst_law_stk = 0u; }
+            } else {
+                uint cur_p = (law_est[6] == 0u) ? p0 : p1;
+                uint stk = (phase[6] >> 4u) & 15u;
+                if (cur_p != target) {
+                    stk += 1u;
+                    if (stk >= 3u) { law_est[6] ^= 1u; stk = 0u; }
+                } else { stk = 0u; }
+                phase[6] = (phase[6] & 15u) | ((stk & 15u) << 4u);
+            }
+        }
+    }
+
+    uint dig = 0x811C9DC5u;
+    for (uint i = 0u; i < 7u; i++) {
+        dig = (dig ^ (vis_a[i] | (vis_b[i] << 4u) | (know[i] << 8u) | (q_phase[i] << 12u))) * 16777619u;
+    }
+    dig = (dig ^ correct_all ^ (correct_ret << 16u)) * 16777619u;
+    results[tid] = CellResult(correct_all, eval_all, correct_ret, eval_ret, msgs_sent, crc_or_rep, abstains, dig);
+}

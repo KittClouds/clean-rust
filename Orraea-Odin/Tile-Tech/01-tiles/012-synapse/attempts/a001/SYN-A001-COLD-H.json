@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-cold-h-receipt-v1",
+  "run": "synapse-a001",
+  "abi_version": "0x00020500",
+  "backing_crates": ["cbwa-v2/src", "mnemosyne-bc01/src"],
+  "verified_child_process_reopen": true,
+  "horizons": [
+    {
+      "horizon": 0,
+      "ok": true,
+      "records": 4,
+      "inc": "1->2",
+      "reopen_bytes": 0,
+      "reopen_sha": 0,
+      "live_h": 0,
+      "mom_ok": true,
+      "rec_ok": true,
+      "iv_ok": true,
+      "top_ok": true,
+      "digest": "bd6fe38be59a90beba4ec76ea99ffddd6c1ee220cbbc18ed939856257636e086",
+      "tamper_ok": false,
+      "tamper_mom_ok": false
+    },
+    {
+      "horizon": 1,
+      "ok": true,
+      "records": 4,
+      "inc": "2->3",
+      "reopen_bytes": 0,
+      "reopen_sha": 0,
+      "live_h": 0,
+      "mom_ok": true,
+      "rec_ok": true,
+      "iv_ok": true,
+      "top_ok": true,
+      "digest": "cee99a588422df2fc1b7d26d125db313575f0281b4a57ddfdb76f01fd58fbc28",
+      "tamper_ok": false,
+      "tamper_mom_ok": false
+    },
+    {
+      "horizon": 32,
+      "ok": true,
+      "records": 4,
+      "inc": "33->34",
+      "reopen_bytes": 0,
+      "reopen_sha": 0,
+      "live_h": 0,
+      "mom_ok": true,
+      "rec_ok": true,
+      "iv_ok": true,
+      "top_ok": true,
+      "digest": "309249a6d208fbefe4779b466147bd99eaea3d119844d1c9be3201d9a96a2bfa",
+      "tamper_ok": false,
+      "tamper_mom_ok": false
+    }
+  ],
+  "byte_flip_corruption": {
+    "target": "C:/orraea-odin-target/synapse/a001/cold_h_32_corrupt/gen_0000.cold_H.bin",
+    "mutation": "bytes[len - 17] ^= 0x55",
+    "exit_code": 4,
+    "refused": true
+  }
+}

@@ -1,0 +1,206 @@
+{
+ "results": [
+  {
+   "id": "N01",
+   "finding": "The task's Pass I artifacts were not found; only the Pass II script was available, so nothing from Pass I was compared",
+   "gate": "WV-G00",
+   "evidence": [
+    "fixtures/inherited"
+   ]
+  },
+  {
+   "id": "N02",
+   "finding": "Isolating blocks one at a time needs fewer calls than Walsh signs whenever the block count is not a power of two (20 of 55 linear populations), and never more",
+   "gate": "WV-G05",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N03",
+   "finding": "Isolation breaks a norm-coupled operator (L1 error 1,682,890), but dividing the gain back out repairs it exactly with the same 16 calls; the Walsh route is not the only rescue",
+   "gate": "WV-G07",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N04",
+   "finding": "k + 1 calls with one block negated each also give the exact projection under a sign-invariant gain; on a power-of-two block count that is one call more than Walsh, otherwise never more",
+   "gate": "WV-G06",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N05",
+   "finding": "LayerNorm forced through the pinch is wrong in 20 of 20 trials",
+   "gate": "WV-G07",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N06",
+   "finding": "Standard labels never flip block 0, so a gain that depends on the sign of block 0 passes the gain check under them; odd labels expose it",
+   "gate": "WV-G07",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N07",
+   "finding": "An undeclared edge under one colour leaks into 4 entries and the coloured schedule cannot see it",
+   "gate": "WV-G14",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N08",
+   "finding": "Three undeclared sources can pass the deterministic audit at full coverage and still leak",
+   "gate": "WV-G16",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N09",
+   "finding": "Two equal undeclared sources are read as one at a third block; only a separating schedule contradicts it",
+   "gate": "WV-G16",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N10",
+   "finding": "One extra random label bit would have missed 20 of 40 undeclared edges that the deterministic audit located",
+   "gate": "WV-G15",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N11",
+   "finding": "When the audit does find an edge, 28 calls are spent before the 64-call fallback: 92 in all, worse than going injective at once",
+   "gate": "WV-G28",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N12",
+   "finding": "No blanket degree-five shield exists: EBCH16 lets a degree-five term through when its output block completes a set of six, and x3^2 x9^2 passes every shield",
+   "gate": "WV-G22",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N13",
+   "finding": "EBCH16 has 48 cancelling sets of six blocks and EBCH64 has 20,160; a product over one passes untouched",
+   "gate": "WV-G20",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N14",
+   "finding": "Coded frames never save space: sixteen one-bit items take six times their raw size",
+   "gate": "WV-G24",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N15",
+   "finding": "With every row in use, coarsened frames were unpacked to wrong items without notice in 40 of 40 trials; clipping was noticed in 40 of 40",
+   "gate": "WV-G24",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N16",
+   "finding": "The first version called such unpacked items exact; now they are conditional unless every frame passed its check",
+   "gate": "WV-G24",
+   "evidence": [
+    "src/wv_holo.odin"
+   ]
+  },
+  {
+   "id": "N17",
+   "finding": "Odd labels on eight items leave eight spare rows and still cannot say which row is damaged: every row has a double (16 of 16 ambiguous)",
+   "gate": "WV-G26",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N18",
+   "finding": "A silent operator change was certified exact in 1 of 7 cases when probe 0 was not asked again",
+   "gate": "WV-G27",
+   "evidence": [
+    "receipts/gates.json"
+   ]
+  },
+  {
+   "id": "N19",
+   "finding": "Dividing the transform into column tiles did not pay: one pass over whole rows was equal or faster at all four sizes in the first tuning round",
+   "gate": "WV-G32",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "id": "N20",
+   "finding": "Transforming column by column was about 5 to 10 times slower than by rows",
+   "gate": "WV-G32",
+   "evidence": [
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "id": "N21",
+   "finding": "Parity by folding beat the population count over long arrays (275 against 358 ns per 1,024); the count was kept because the kernels only take single parities",
+   "gate": "WV-G32",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json"
+   ]
+  },
+  {
+   "id": "N22",
+   "finding": "Hand-written SIMD for the sign change won one tuning round and lost the other, so the plain loop stayed",
+   "gate": "WV-G32",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json",
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  },
+  {
+   "id": "N23",
+   "finding": "The first EBCH64 time was the time of a refusal; the timing run now fails if any timed run is refused",
+   "gate": "WV-G32",
+   "evidence": [
+    "benchmarks/tuning-1-before-fixes.json"
+   ]
+  },
+  {
+   "id": "N24",
+   "finding": "The first round of deliberate faults missed 5 of 62; tests were added for each",
+   "gate": "WV-G01",
+   "evidence": [
+    "trials/mutants.py"
+   ]
+  },
+  {
+   "id": "N25",
+   "finding": "Recolouring after DSATUR saved no colour in the tournament",
+   "gate": "WV-G13",
+   "evidence": [
+    "benchmarks/tuning-2-after-fixes.json"
+   ]
+  }
+ ]
+}

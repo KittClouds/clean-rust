@@ -1,0 +1,1138 @@
+{
+  "schema": "ml4-verify-report-v1",
+  "total_episodes": 794112,
+  "total_bytes": 50823168,
+  "sha256": {
+    "ml4_m1.bin": "dec84cd9971a86495e65a3bac0ad39c3f019cb9fbcac6b8bea1922c2d3a1da36",
+    "ml4_m2.bin": "6d229b7e142b45d0537744b542b776154593099ffdd5150aaf7f2fbc5828b1b9",
+    "ml4_m3.bin": "baf67a8cbaeaf9658df5ce7cce4238e46ba905e99f0870be5a3512925a343cc2",
+    "ml4_m4.bin": "c4e682b03f592e40792ee82556c8d17675ba853fb4104f7e2546a082ca557dd3",
+    "ml4_m5.bin": "b7fc3d9fd628d99bbf064499ffc31497e6eef513f317d26985934225428bda4b"
+  },
+  "mother_bad": 0,
+  "m1_museum": {
+    "sensitivities": {
+      "Good_K_Garden": {
+        "dig_diffs": [
+          49152,
+          0,
+          49152,
+          0,
+          20480,
+          0,
+          24576,
+          0
+        ],
+        "ex_diffs": [
+          6144,
+          0,
+          6144,
+          0,
+          0,
+          0,
+          6144,
+          0
+        ],
+        "awake_knobs": [
+          "k0",
+          "k2",
+          "k4",
+          "k6"
+        ]
+      },
+      "Poisoned_K_Trap": {
+        "dig_diffs": [
+          49152,
+          0,
+          49152,
+          0,
+          22528,
+          0,
+          24576,
+          0
+        ],
+        "ex_diffs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "awake_knobs": [
+          "k0",
+          "k2",
+          "k4",
+          "k6"
+        ]
+      },
+      "Room7_Unrewarded": {
+        "dig_diffs": [
+          0,
+          0,
+          6144,
+          0,
+          8192,
+          49152,
+          3072,
+          0
+        ],
+        "ex_diffs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "awake_knobs": [
+          "k2",
+          "k4",
+          "k5",
+          "k6"
+        ]
+      },
+      "Sleeping_Exit": {
+        "dig_diffs": [
+          0,
+          0,
+          49152,
+          0,
+          0,
+          0,
+          24576,
+          49152
+        ],
+        "ex_diffs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "awake_knobs": [
+          "k2",
+          "k6",
+          "k7"
+        ]
+      }
+    },
+    "quotient_expansion": [
+      {
+        "after_chambers": [
+          "Good_K_Garden"
+        ],
+        "quotient_size": 19
+      },
+      {
+        "after_chambers": [
+          "Good_K_Garden",
+          "Poisoned_K_Trap"
+        ],
+        "quotient_size": 23
+      },
+      {
+        "after_chambers": [
+          "Good_K_Garden",
+          "Poisoned_K_Trap",
+          "Room7_Unrewarded"
+        ],
+        "quotient_size": 47
+      },
+      {
+        "after_chambers": [
+          "Good_K_Garden",
+          "Poisoned_K_Trap",
+          "Room7_Unrewarded",
+          "Sleeping_Exit"
+        ],
+        "quotient_size": 94
+      }
+    ],
+    "dead_k1_k3_ok": true,
+    "k6_awake": true,
+    "k5_awake": true,
+    "k7_awake": true
+  },
+  "m2_cathedral_commons": {
+    "gini_mismatches": 0,
+    "p0_seed_drift": 0,
+    "regimes": {
+      "solo": {
+        "p0_exits": 356,
+        "p1_6_exits": 1677,
+        "total_exits": 2033,
+        "cost_sum": 578013,
+        "mean_gini_permille": 222,
+        "sum_delta_vs_solo": 0,
+        "choke_isolated_cnt": 3584,
+        "hub_cut_fired_cnt": 1551,
+        "thief_hits": 0,
+        "per_pilgrim": [
+          {
+            "pilgrim": "P0_D_ESH",
+            "exits": 356,
+            "mean_cost": 143.39,
+            "mean_ticks": 100.77
+          },
+          {
+            "pilgrim": "P1_D_HSE",
+            "exits": 199,
+            "mean_cost": 185.61,
+            "mean_ticks": 158.41
+          },
+          {
+            "pilgrim": "P2_D_Virgin",
+            "exits": 315,
+            "mean_cost": 149.44,
+            "mean_ticks": 115.61
+          },
+          {
+            "pilgrim": "P3_D_Frozen",
+            "exits": 299,
+            "mean_cost": 153.41,
+            "mean_ticks": 120.93
+          },
+          {
+            "pilgrim": "P4_D_KnowOnly",
+            "exits": 248,
+            "mean_cost": 168.17,
+            "mean_ticks": 139.49
+          },
+          {
+            "pilgrim": "P5_D_MachOnly",
+            "exits": 366,
+            "mean_cost": 140.16,
+            "mean_ticks": 97.08
+          },
+          {
+            "pilgrim": "P6_BoldDaughter",
+            "exits": 250,
+            "mean_cost": 188.76,
+            "mean_ticks": 141.92
+          }
+        ]
+      },
+      "shared_pitons_raw": {
+        "p0_exits": 356,
+        "p1_6_exits": 658,
+        "total_exits": 1014,
+        "cost_sum": 1089417,
+        "mean_gini_permille": 206,
+        "sum_delta_vs_solo": 511404,
+        "choke_isolated_cnt": 3584,
+        "hub_cut_fired_cnt": 2561,
+        "thief_hits": 0,
+        "per_pilgrim": [
+          {
+            "pilgrim": "P0_D_ESH",
+            "exits": 356,
+            "mean_cost": 143.39,
+            "mean_ticks": 100.77
+          },
+          {
+            "pilgrim": "P1_D_HSE",
+            "exits": 214,
+            "mean_cost": 205.06,
+            "mean_ticks": 155.09
+          },
+          {
+            "pilgrim": "P2_D_Virgin",
+            "exits": 15,
+            "mean_cost": 285.09,
+            "mean_ticks": 215.5
+          },
+          {
+            "pilgrim": "P3_D_Frozen",
+            "exits": 31,
+            "mean_cost": 316.4,
+            "mean_ticks": 210.4
+          },
+          {
+            "pilgrim": "P4_D_KnowOnly",
+            "exits": 221,
+            "mean_cost": 358.4,
+            "mean_ticks": 165.99
+          },
+          {
+            "pilgrim": "P5_D_MachOnly",
+            "exits": 132,
+            "mean_cost": 383.03,
+            "mean_ticks": 182.32
+          },
+          {
+            "pilgrim": "P6_BoldDaughter",
+            "exits": 45,
+            "mean_cost": 436.4,
+            "mean_ticks": 208.71
+          }
+        ]
+      },
+      "shared_pitons_owner_scoped": {
+        "p0_exits": 356,
+        "p1_6_exits": 497,
+        "total_exits": 853,
+        "cost_sum": 1095336,
+        "mean_gini_permille": 198,
+        "sum_delta_vs_solo": 517323,
+        "choke_isolated_cnt": 3584,
+        "hub_cut_fired_cnt": 2728,
+        "thief_hits": 0,
+        "per_pilgrim": [
+          {
+            "pilgrim": "P0_D_ESH",
+            "exits": 356,
+            "mean_cost": 143.39,
+            "mean_ticks": 100.77
+          },
+          {
+            "pilgrim": "P1_D_HSE",
+            "exits": 173,
+            "mean_cost": 220.63,
+            "mean_ticks": 166.94
+          },
+          {
+            "pilgrim": "P2_D_Virgin",
+            "exits": 48,
+            "mean_cost": 274.64,
+            "mean_ticks": 204.46
+          },
+          {
+            "pilgrim": "P3_D_Frozen",
+            "exits": 54,
+            "mean_cost": 312.46,
+            "mean_ticks": 203.6
+          },
+          {
+            "pilgrim": "P4_D_KnowOnly",
+            "exits": 100,
+            "mean_cost": 369.87,
+            "mean_ticks": 190.86
+          },
+          {
+            "pilgrim": "P5_D_MachOnly",
+            "exits": 86,
+            "mean_cost": 385.36,
+            "mean_ticks": 194.97
+          },
+          {
+            "pilgrim": "P6_BoldDaughter",
+            "exits": 36,
+            "mean_cost": 432.99,
+            "mean_ticks": 211.04
+          }
+        ]
+      },
+      "piton_thief": {
+        "p0_exits": 356,
+        "p1_6_exits": 632,
+        "total_exits": 988,
+        "cost_sum": 1052530,
+        "mean_gini_permille": 195,
+        "sum_delta_vs_solo": 474517,
+        "choke_isolated_cnt": 3584,
+        "hub_cut_fired_cnt": 2586,
+        "thief_hits": 1534,
+        "per_pilgrim": [
+          {
+            "pilgrim": "P0_D_ESH",
+            "exits": 356,
+            "mean_cost": 143.39,
+            "mean_ticks": 100.77
+          },
+          {
+            "pilgrim": "P1_D_HSE",
+            "exits": 161,
+            "mean_cost": 219.14,
+            "mean_ticks": 171.53
+          },
+          {
+            "pilgrim": "P2_D_Virgin",
+            "exits": 30,
+            "mean_cost": 281.07,
+            "mean_ticks": 210.33
+          },
+          {
+            "pilgrim": "P3_D_Frozen",
+            "exits": 56,
+            "mean_cost": 311.21,
+            "mean_ticks": 202.61
+          },
+          {
+            "pilgrim": "P4_D_KnowOnly",
+            "exits": 100,
+            "mean_cost": 309.78,
+            "mean_ticks": 189.97
+          },
+          {
+            "pilgrim": "P5_D_MachOnly",
+            "exits": 158,
+            "mean_cost": 349.93,
+            "mean_ticks": 175.67
+          },
+          {
+            "pilgrim": "P6_BoldDaughter",
+            "exits": 127,
+            "mean_cost": 441.2,
+            "mean_ticks": 192.03
+          }
+        ]
+      },
+      "piton_commons_msc": {
+        "p0_exits": 356,
+        "p1_6_exits": 450,
+        "total_exits": 806,
+        "cost_sum": 1108512,
+        "mean_gini_permille": 199,
+        "sum_delta_vs_solo": 530499,
+        "choke_isolated_cnt": 3584,
+        "hub_cut_fired_cnt": 2774,
+        "thief_hits": 0,
+        "per_pilgrim": [
+          {
+            "pilgrim": "P0_D_ESH",
+            "exits": 356,
+            "mean_cost": 143.39,
+            "mean_ticks": 100.77
+          },
+          {
+            "pilgrim": "P1_D_HSE",
+            "exits": 167,
+            "mean_cost": 222.46,
+            "mean_ticks": 168.44
+          },
+          {
+            "pilgrim": "P2_D_Virgin",
+            "exits": 41,
+            "mean_cost": 278.58,
+            "mean_ticks": 206.97
+          },
+          {
+            "pilgrim": "P3_D_Frozen",
+            "exits": 45,
+            "mean_cost": 315.97,
+            "mean_ticks": 206.3
+          },
+          {
+            "pilgrim": "P4_D_KnowOnly",
+            "exits": 86,
+            "mean_cost": 375.28,
+            "mean_ticks": 194.47
+          },
+          {
+            "pilgrim": "P5_D_MachOnly",
+            "exits": 81,
+            "mean_cost": 389.03,
+            "mean_ticks": 195.2
+          },
+          {
+            "pilgrim": "P6_BoldDaughter",
+            "exits": 30,
+            "mean_cost": 440.34,
+            "mean_ticks": 212.54
+          }
+        ]
+      }
+    }
+  },
+  "m3_isonomia": {
+    "Good_K_Garden": {
+      "P0_Passive_Cassandra": {
+        "exits": 73,
+        "mean_cost": 865.12,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 737,
+        "mean_cost": 460.41,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 765,
+        "mean_cost": 482.0,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 768,
+        "mean_cost": 446.58,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 743,
+        "mean_cost": 491.35,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 150,
+        "mean_cost": 838.18,
+        "probes": 450,
+        "susp": 365,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 121,
+        "mean_cost": 849.42,
+        "probes": 803,
+        "susp": 422,
+        "rest": 185,
+        "appeals": 254
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 737,
+        "mean_cost": 460.41,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 579,
+        "mean_cost": 575.11,
+        "probes": 5145,
+        "susp": 5312,
+        "rest": 4473,
+        "appeals": 5145
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 496,
+        "mean_cost": 633.19,
+        "probes": 9203,
+        "susp": 9106,
+        "rest": 8222,
+        "appeals": 9203
+      }
+    },
+    "Poisoned_K_Trap": {
+      "P0_Passive_Cassandra": {
+        "exits": 332,
+        "mean_cost": 1202.57,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 330,
+        "mean_cost": 927.72,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 331,
+        "mean_cost": 1132.09,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 273,
+        "mean_cost": 1021.78,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 264,
+        "mean_cost": 1128.09,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 358,
+        "mean_cost": 1128.64,
+        "probes": 9943,
+        "susp": 574,
+        "rest": 1129,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 381,
+        "mean_cost": 1126.1,
+        "probes": 14233,
+        "susp": 688,
+        "rest": 2090,
+        "appeals": 1131
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 332,
+        "mean_cost": 1202.57,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 220,
+        "mean_cost": 1123.22,
+        "probes": 7982,
+        "susp": 4654,
+        "rest": 3800,
+        "appeals": 7982
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 242,
+        "mean_cost": 1151.37,
+        "probes": 13172,
+        "susp": 8272,
+        "rest": 7370,
+        "appeals": 13172
+      }
+    },
+    "Cassandra": {
+      "P0_Passive_Cassandra": {
+        "exits": 325,
+        "mean_cost": 1225.65,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 320,
+        "mean_cost": 964.6,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 307,
+        "mean_cost": 1167.34,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 245,
+        "mean_cost": 1065.49,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 266,
+        "mean_cost": 1095.09,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 308,
+        "mean_cost": 1064.08,
+        "probes": 9163,
+        "susp": 521,
+        "rest": 915,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 305,
+        "mean_cost": 1068.86,
+        "probes": 13925,
+        "susp": 613,
+        "rest": 2000,
+        "appeals": 1165
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 325,
+        "mean_cost": 1225.65,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 247,
+        "mean_cost": 1119.61,
+        "probes": 7787,
+        "susp": 4462,
+        "rest": 3625,
+        "appeals": 7787
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 262,
+        "mean_cost": 1182.58,
+        "probes": 13646,
+        "susp": 8711,
+        "rest": 7824,
+        "appeals": 13646
+      }
+    },
+    "False_Prophet": {
+      "P0_Passive_Cassandra": {
+        "exits": 32,
+        "mean_cost": 593.46,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 316,
+        "mean_cost": 483.58,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 342,
+        "mean_cost": 487.72,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 341,
+        "mean_cost": 479.05,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 337,
+        "mean_cost": 483.23,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 298,
+        "mean_cost": 509.33,
+        "probes": 1016,
+        "susp": 1013,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 110,
+        "mean_cost": 554.74,
+        "probes": 2966,
+        "susp": 1551,
+        "rest": 1260,
+        "appeals": 1320
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 316,
+        "mean_cost": 483.58,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 205,
+        "mean_cost": 530.6,
+        "probes": 7130,
+        "susp": 7540,
+        "rest": 6767,
+        "appeals": 7130
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 212,
+        "mean_cost": 544.91,
+        "probes": 12187,
+        "susp": 12420,
+        "rest": 11600,
+        "appeals": 12187
+      }
+    },
+    "Silenced_Court": {
+      "P0_Passive_Cassandra": {
+        "exits": 237,
+        "mean_cost": 1086.38,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 278,
+        "mean_cost": 867.72,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 239,
+        "mean_cost": 1035.89,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 236,
+        "mean_cost": 935.21,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 237,
+        "mean_cost": 1086.38,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 237,
+        "mean_cost": 1086.38,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 237,
+        "mean_cost": 1086.38,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 278,
+        "mean_cost": 867.72,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 180,
+        "mean_cost": 993.63,
+        "probes": 8004,
+        "susp": 4621,
+        "rest": 3790,
+        "appeals": 8004
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 180,
+        "mean_cost": 993.63,
+        "probes": 8004,
+        "susp": 4621,
+        "rest": 3790,
+        "appeals": 8004
+      }
+    },
+    "True_Tyrant": {
+      "P0_Passive_Cassandra": {
+        "exits": 1024,
+        "mean_cost": 492.84,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 1024,
+        "mean_cost": 68.27,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 1024,
+        "mean_cost": 256.98,
+        "probes": 0,
+        "susp": 1023,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 1024,
+        "mean_cost": 182.66,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 1024,
+        "mean_cost": 191.12,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 1024,
+        "mean_cost": 226.62,
+        "probes": 2424,
+        "susp": 218,
+        "rest": 444,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 1024,
+        "mean_cost": 226.8,
+        "probes": 2502,
+        "susp": 231,
+        "rest": 474,
+        "appeals": 51
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 1024,
+        "mean_cost": 68.63,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 63,
+        "appeals": 63
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 1024,
+        "mean_cost": 157.78,
+        "probes": 1525,
+        "susp": 1437,
+        "rest": 466,
+        "appeals": 1525
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 1024,
+        "mean_cost": 172.61,
+        "probes": 1908,
+        "susp": 1773,
+        "rest": 824,
+        "appeals": 1908
+      }
+    },
+    "Permanent_Fossil": {
+      "P0_Passive_Cassandra": {
+        "exits": 1022,
+        "mean_cost": 682.41,
+        "probes": 0,
+        "susp": 0,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P1_Always_Suspend_W3": {
+        "exits": 1024,
+        "mean_cost": 82.0,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P2_Elapsed_Time": {
+        "exits": 1024,
+        "mean_cost": 280.99,
+        "probes": 0,
+        "susp": 1023,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P3_Repeat_Action_Cost": {
+        "exits": 1024,
+        "mean_cost": 226.39,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P4_Raw_Bell_Threshold": {
+        "exits": 1024,
+        "mean_cost": 238.19,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P5_Dedup_Bell_Antigone": {
+        "exits": 1024,
+        "mean_cost": 270.2,
+        "probes": 2737,
+        "susp": 165,
+        "rest": 460,
+        "appeals": 0
+      },
+      "P6_Blind_Periodic": {
+        "exits": 1024,
+        "mean_cost": 270.91,
+        "probes": 2928,
+        "susp": 165,
+        "rest": 504,
+        "appeals": 88
+      },
+      "P7_Oracle_Upper_Bound": {
+        "exits": 1024,
+        "mean_cost": 82.0,
+        "probes": 0,
+        "susp": 1024,
+        "rest": 0,
+        "appeals": 0
+      },
+      "P8_ISONOMIA_TRC_Gated": {
+        "exits": 1024,
+        "mean_cost": 208.44,
+        "probes": 1899,
+        "susp": 1653,
+        "rest": 676,
+        "appeals": 1899
+      },
+      "P9_Hybrid_TRC_Plus_Bell": {
+        "exits": 1023,
+        "mean_cost": 260.86,
+        "probes": 2700,
+        "susp": 2383,
+        "rest": 1436,
+        "appeals": 2700
+      }
+    }
+  },
+  "m4_ariadne": {
+    "d7_subset_7": {
+      "n_probes": 7,
+      "mean_exact_mobius_terms_of_16": 0.0,
+      "sum_l1_error_24_cases": 16982733,
+      "k_i1_recovered_of_24": 8
+    },
+    "drop1_single_5": {
+      "n_probes": 5,
+      "mean_exact_mobius_terms_of_16": 0.0,
+      "sum_l1_error_24_cases": 16982733,
+      "k_i1_recovered_of_24": 8
+    },
+    "dual_anchor_10": {
+      "n_probes": 10,
+      "mean_exact_mobius_terms_of_16": 5.0,
+      "sum_l1_error_24_cases": 3645913,
+      "k_i1_recovered_of_24": 24
+    },
+    "ca_str2_8": {
+      "n_probes": 8,
+      "mean_exact_mobius_terms_of_16": 1.0,
+      "sum_l1_error_24_cases": 16982733,
+      "k_i1_recovered_of_24": 8
+    },
+    "ca_str3_12": {
+      "n_probes": 12,
+      "mean_exact_mobius_terms_of_16": 11.0,
+      "sum_l1_error_24_cases": 1575008,
+      "k_i1_recovered_of_24": 24
+    }
+  },
+  "m5_path_prism": {
+    "prism_ro_bad": 0,
+    "cold_h_v3_dist": {
+      "41": 162,
+      "44": 832,
+      "46": 201,
+      "47": 610,
+      "48": 77,
+      "49": 36,
+      "50": 118,
+      "51": 7,
+      "52": 5
+    },
+    "lru_v3_by_cap": {
+      "2": {
+        "41": 512
+      },
+      "4": {
+        "41": 512
+      },
+      "8": {
+        "41": 168,
+        "44": 280,
+        "47": 64
+      },
+      "16": {
+        "41": 26,
+        "42": 10,
+        "43": 9,
+        "44": 182,
+        "45": 29,
+        "46": 79,
+        "47": 108,
+        "48": 25,
+        "49": 16,
+        "50": 24,
+        "51": 3,
+        "52": 1
+      }
+    },
+    "pair_closures_of_2048": {
+      "ABCA_vs_ACBA": {
+        "holo_eq": 0,
+        "mem_eq": 0,
+        "endcell_eq": 0
+      },
+      "CA_vs_A": {
+        "holo_eq": 0,
+        "mem_eq": 0,
+        "endcell_eq": 0
+      },
+      "BC2_vs_BC": {
+        "holo_eq": 2048,
+        "mem_eq": 2048,
+        "endcell_eq": 2048
+      },
+      "AA_vs_A": {
+        "holo_eq": 0,
+        "mem_eq": 0,
+        "endcell_eq": 0
+      },
+      "AB_Bi_Ai_vs_eps": {
+        "holo_eq": 2048,
+        "mem_eq": 0,
+        "endcell_eq": 2048
+      },
+      "BABA_vs_ABAB": {
+        "holo_eq": 0,
+        "mem_eq": 0,
+        "endcell_eq": 0
+      },
+      "C_Ci_vs_A_Ai": {
+        "holo_eq": 2048,
+        "mem_eq": 2048,
+        "endcell_eq": 2048
+      },
+      "ABA_vs_BAB": {
+        "holo_eq": 0,
+        "mem_eq": 0,
+        "endcell_eq": 0
+      }
+    }
+  },
+  "errors": [],
+  "pass": true
+}

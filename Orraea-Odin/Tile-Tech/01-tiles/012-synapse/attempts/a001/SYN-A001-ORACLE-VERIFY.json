@@ -1,0 +1,53 @@
+{
+  "schema": "synapse-a001-oracle-verify-v1",
+  "passed": 9,
+  "total": 9,
+  "mismatches": 0,
+  "checks": [
+    {
+      "check": "g00_abi_zero_padding",
+      "pass": true,
+      "detail": "{'interval16': 16, 'receipt64': 64, 'mother64': 64, 'ocellus_slots_allocated': 0}"
+    },
+    {
+      "check": "g02_exact_mac_and_xnor_negctrl",
+      "pass": true,
+      "detail": "{'exact_checks': 384, 'mismatches': 0, 'naive_xnor_fails': 126, 'naive_xnor_total': 128}"
+    },
+    {
+      "check": "g03_accumulator_bounds_and_width",
+      "pass": true,
+      "detail": "{'mismatches': 0, 'bound_1m_int8': 128000000, 'need_bits_1m': 32}"
+    },
+    {
+      "check": "g04_repr_roundtrip_and_reject",
+      "pass": true,
+      "detail": "{'roundtrip_densities_ok': 8, 'total_densities': 8, 'malformed_rejected': 7, 'malformed_total': 7}"
+    },
+    {
+      "check": "g04_bitcos_crossover",
+      "pass": true,
+      "detail": "z0=PACKED_TRIT z75=BITCOS_SPARSE"
+    },
+    {
+      "check": "g05_topk_exact_and_active_savings",
+      "pass": true,
+      "detail": "{'queries': 64, 'flips': 0, 'plane_major_save_bp': 325, 'plane_major_read_pct': 386, 'row_nat_save_bp': 987, 'row_adv_save_bp': 847, 'row_active_save_bp': 2372, 'soundness_errs': 0}"
+    },
+    {
+      "check": "g06_g07_fire_and_interval_soundness",
+      "pass": true,
+      "detail": "{'dense_static_save_bp': 623, 'dense_active_save_bp': 701, 'sparse_static_save_bp': 45, 'sparse_active_save_bp': 1762, 'indep_active_save_bp': 2726, 'flips': 0, 'soundness_errs': 0}"
+    },
+    {
+      "check": "g08_scaling_parity_and_fwht_identity",
+      "pass": true,
+      "detail": "{'scaled_topk_flips': 0, 'raw_vs_scaled_diffs': 251, 'fwht_identity_err': 0}"
+    },
+    {
+      "check": "g10_bench_resident_and_nonresident_present",
+      "pass": true,
+      "detail": "bench_rows=18"
+    }
+  ]
+}

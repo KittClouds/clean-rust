@@ -1,0 +1,283 @@
+{
+    "package":  "ferryman-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "owner GO for ferryman-a001, 2026-12-23: end to end, repair, rescue and hillclimb permitted",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "gates":  {
+                  "FM-G0":  "PASS",
+                  "FM-G1":  "PASS",
+                  "FM-G2":  "PASS",
+                  "FM-G3":  "PASS",
+                  "FM-G4":  "PASS",
+                  "FM-G5":  "PASS",
+                  "FM-G6":  "PASS",
+                  "FM-G7":  "PASS"
+              },
+    "runs_byte_identical":  true,
+    "run_json_sha256":  "d7b354d5fe7a384b2d4537749f4130f2e7b2ed8584690fcf9286e8a01d4b5cbf",
+    "snapshot_sha256":  "aa8004081a8ed15a1b315f83dc209d874d1c5de77870fcb67cf92e7fefac8e41",
+    "gates_line":  "FERRYMAN_GATES g0=true g1=true g2=true g3=true g4=true g5=true g6=true g7_native=true",
+    "tamper_sweep":  "SNAPSHOT_TAMPER_SWEEP bytes=1664 missed=0 wrong_lengths=54 missed=0 restored_loads=true",
+    "byte_flip_exit":  4,
+    "oracle":  [
+                   "FERRYMAN_ORACLE checked=63 receipts=25 mismatches=0"
+               ],
+    "mutations":  [
+                      "caught by src    certificate: negative slack accepted",
+                      "caught by src    certificate: a column used twice accepted",
+                      "caught by src    certificate: a forbidden edge accepted",
+                      "caught by src    certificate: dual sum not compared",
+                      "caught by gates  certificate: tight edges missed",
+                      "caught by gates  certificate: forbidden columns count as tight",
+                      "caught by src    certificate: huge duals accepted",
+                      "caught by src    components: link to an open vertex ignored",
+                      "caught by gates  components: closed vertices still count",
+                      "caught by src    components: low not handed up",
+                      "caught by src    second optimum: cycle left open",
+                      "caught by gates  exact duals: one round",
+                      "caught by src    hall: matching not grown",
+                      "caught by gates  hall: rows reached are left out",
+                      "caught by gates  hall: only the first stranded row",
+                      "caught by src    hall check: equal sizes pass",
+                      "caught by src    bellman-ford: backward edges ignored",
+                      "caught by src    lapjv: transfer takes too much",
+                      "caught by src    lapjv: a column asks the wrong row",
+                      "caught by gates  lapjv: row reduction lowers too far",
+                      "caught by gates  lapjv: the displaced row is lost",
+                      "caught by src    paths: first free column taken",
+                      "caught by src    paths: duals not updated",
+                      "caught by src    paths: base of a scanned row wrong",
+                      "caught by src    duals not normalized",
+                      "caught by src    a refusal still commits",
+                      "caught by gates  partner named despite a tie",
+                      "caught by src    warm start: every row kept",
+                      "caught by src    warm start: a lost edge is kept",
+                      "caught by src    warm start: auction prices taken as they are",
+                      "caught by src    warm start: no limit on broken rows",
+                      "caught by src    repair: debt ignored",
+                      "caught by src    repair: shock not noticed",
+                      "caught by src    repair: lost edge costs nothing",
+                      "caught by gates  auction: ends at eps 8",
+                      "caught by gates  auction: rows over eps are kept",
+                      "caught by src    auction: bid too high",
+                      "caught by src    auction: costs not scaled enough",
+                      "caught by gates  auction: ties not seen in full rows",
+                      "caught by gates  auction: overflow not refused",
+                      "caught by src    auction: budget not kept",
+                      "caught by gates  auction: ties not spread",
+                      "caught by gates  auction: the winner pays more than the bid",
+                      "caught by src    partial: any row may use any way out",
+                      "caught by src    partial: creation is free",
+                      "caught by gates  partial: created columns not cleared",
+                      "caught by gates  flow: sink duals not updated",
+                      "caught by gates  flow: source duals not updated",
+                      "caught by src    flow certificate: a costly edge accepted",
+                      "caught by gates  flow: overflow not refused",
+                      "caught by gates  flow: exchange through the source itself",
+                      "caught by gates  flow: second optimum missed",
+                      "caught by gates  tree: update stops a level early",
+                      "caught by gates  tree: demand moves like supply",
+                      "caught by src    tree: more than there is may move",
+                      "caught by gates  plan: list order lost",
+                      "caught by gates  plan: cost to the root",
+                      "caught by src    chain: work counters left out",
+                      "passes           no change (control)",
+                      "FERRYMAN_MUTATIONS tried=58 caught=58 control_passes=True"
+                  ],
+    "counts":  {
+                   "static_problems":  408,
+                   "static_errs":  0,
+                   "static_digest":  2176522509902852491,
+                   "lapjv_evals":  [
+                                       195935,
+                                       284928,
+                                       24722
+                                   ],
+                   "hungarian_evals":  [
+                                           271101,
+                                           373417,
+                                           292798
+                                       ],
+                   "auction_evals":  [
+                                         932224,
+                                         1593920,
+                                         110523
+                                     ],
+                   "tiny_costs":  65536,
+                   "tiny_cost_errs":  0,
+                   "tiny_ambiguous":  50104,
+                   "tiny_masks":  65536,
+                   "tiny_mask_errs":  0,
+                   "tiny_infeasible":  27713,
+                   "moving_solves":  768,
+                   "moving_errs":  0,
+                   "moving_digest":  4768962566874096628,
+                   "cold_auction_evals":  [
+                                              9672736,
+                                              5071520
+                                          ],
+                   "cold_lapjv_evals":  [
+                                            2027051,
+                                            1036705
+                                        ],
+                   "current_evals":  [
+                                         1118113,
+                                         561233
+                                     ],
+                   "current_free":  [
+                                        5500,
+                                        2743
+                                    ],
+                   "current_cold":  [
+                                        16,
+                                        8
+                                    ],
+                   "rent_evals":  [
+                                      4082212,
+                                      2069862
+                                  ],
+                   "rent_bids":  [
+                                     75494,
+                                     37568
+                                 ],
+                   "rent_cold":  [
+                                     44,
+                                     37
+                                 ],
+                   "budget_stops":  0,
+                   "shock_rent_bids_max":  0,
+                   "shock_open_bids_max":  617,
+                   "flat_naive_bids":  4974,
+                   "flat_aware_bids":  64,
+                   "flat_errs":  0,
+                   "eps_checks":  76952,
+                   "eps_errs":  0,
+                   "wide_problems":  16,
+                   "wide_errs":  0,
+                   "overflow_errs":  0,
+                   "partial_cases":  100,
+                   "partial_errs":  0,
+                   "partial_digest":  17912831282753276529,
+                   "hall_graphs":  200,
+                   "hall_errs":  0,
+                   "hall_digest":  7205436386618041411,
+                   "optima_cases":  200,
+                   "optima_errs":  0,
+                   "optima_multiple":  29,
+                   "optima_digest":  7540663796807972628,
+                   "flow_small":  100,
+                   "flow_small_errs":  0,
+                   "flow_signed":  100,
+                   "flow_signed_errs":  0,
+                   "flow_large":  20,
+                   "flow_large_errs":  0,
+                   "flow_large_augs_max":  57,
+                   "flow_large_mass_min":  43807464,
+                   "flow_tiny":  300,
+                   "flow_tiny_errs":  0,
+                   "flow_tiny_multiple":  66,
+                   "flow_refusal_errs":  0,
+                   "flow_digest":  5908351979256814301,
+                   "tree_exact":  100,
+                   "tree_exact_errs":  0,
+                   "tide_moves":  4000,
+                   "tide_errs":  0,
+                   "tide_plan_errs":  0,
+                   "tide_touched_max":  20,
+                   "tide_digest":  10045448524018849199,
+                   "receipt_bytes":  64,
+                   "hot_operations":  10000,
+                   "hot_kinds":  14,
+                   "warm_allocs":  0,
+                   "leaks":  0,
+                   "bad_frees":  0,
+                   "sink":  2099407879508407867,
+                   "tour_as_expected":  true,
+                   "snapshot_round_trip":  true
+               },
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "cpu_before_percent":  13.4,
+                   "cpu_after_percent":  12.5,
+                   "note":  "median of three rounds, picoseconds per operation",
+                   "LAPJV":  {
+                                 "p50_ps":  9112500,
+                                 "p95_ps":  14037500
+                             },
+                   "CURRENT_JV":  {
+                                      "p50_ps":  6137500,
+                                      "p95_ps":  8912500
+                                  },
+                   "AUCTION":  {
+                                   "p50_ps":  27000000,
+                                   "p95_ps":  32825000
+                               },
+                   "ESTUARY":  {
+                                   "p50_ps":  9162500,
+                                   "p95_ps":  15200000
+                               },
+                   "TREE_TIDE":  {
+                                     "p50_ps":  62500,
+                                     "p95_ps":  95117
+                                 },
+                   "LAPJV_64":  {
+                                    "p50_ps":  41262500,
+                                    "p95_ps":  56612500
+                                },
+                   "LAPJV_64_SPARSE":  {
+                                           "p50_ps":  9687500,
+                                           "p95_ps":  14037500
+                                       },
+                   "AUCTION_JACOBI":  {
+                                          "p50_ps":  29850000,
+                                          "p95_ps":  35212500
+                                      },
+                   "RENT_REPAIR":  {
+                                       "p50_ps":  15062500,
+                                       "p95_ps":  19812500
+                                   },
+                   "PARTNER":  {
+                                   "p50_ps":  29589,
+                                   "p95_ps":  40722
+                               },
+                   "PARTIAL":  {
+                                   "p50_ps":  6212500,
+                                   "p95_ps":  9850000
+                               },
+                   "TREE_PLAN":  {
+                                     "p50_ps":  11562500,
+                                     "p95_ps":  18012500
+                                 },
+                   "HALL_REFUSAL":  {
+                                        "p50_ps":  237500,
+                                        "p95_ps":  250000
+                                    },
+                   "BUDGET_REFUSAL":  {
+                                          "p50_ps":  1887500,
+                                          "p95_ps":  2450000
+                                      },
+                   "HUNGARIAN_32":  {
+                                        "p50_ps":  10862500,
+                                        "p95_ps":  18912500
+                                    },
+                   "HUNGARIAN_64":  {
+                                        "p50_ps":  120775000,
+                                        "p95_ps":  175825000
+                                    },
+                   "TIDE_REBUILD":  {
+                                        "p50_ps":  6500000,
+                                        "p95_ps":  10000000
+                                    }
+               },
+    "resources":  {
+                      "cpu_seconds":  236.3,
+                      "wall_seconds":  59.7,
+                      "peak_working_set_mib_tile":  4.9,
+                      "peak_working_set_mib_any_direct_process":  270,
+                      "note":  "cpu covers this script and everything it started; memory is sampled for directly started processes only"
+                  }
+}

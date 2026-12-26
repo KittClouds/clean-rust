@@ -1,0 +1,438 @@
+#version 460
+#extension GL_ARB_gpu_shader_int64 : require
+layout(local_size_x = 128) in;
+
+// Bit-for-bit exact Vulkan 1.3 compute shader for QST-A001 (Qst_State + Qst_Chain + Qst_Receipt_64).
+// Supports GROVER_CRYO (WHT or mean_diffusion), PARITY_CRYO, and FEISTEL_MIX (fwd/inv).
+// Zero floats, zero division, zero modulo — mirrors qst/src/{types,qst_core,cryostasis}.odin.
+
+struct QstSlot {
+    int64_t re[16];     // 0..128
+    int64_t im[16];     // 128..256
+    uint    packed0;    // frozen | (crystal_sym << 8) | (suspicion_u4 << 16) | (win_streak << 24)
+    int     prev_best;  // -1..15
+    uint    epoch_ticks;// 0..255
+    uint    pad_u;
+    uint64_t chain_root;
+    uint64_t chain_epoch;
+    uint64_t pad0;
+    uint64_t pad1;
+    uint64_t pad2;
+    uint64_t pad3;
+}; // 320 B exact (align 64)
+
+struct QstReceiptRaw { uint64_t w[8]; }; // 64 B exact
+
+layout(std430, binding = 0) buffer SLOTS { QstSlot slots[]; };
+// inp[i].x = obs_mask (u16) | (quarter_turns << 16) | (mode << 24)
+// inp[i].y = cfg flags: freeze_streak | (thaw_susp << 8) | (max_epoch << 16) | (mean_diff << 24) | (feistel_inv << 25)
+layout(std430, binding = 1) readonly buffer INP { uvec2 inp_buf[]; };
+layout(std430, binding = 2) writeonly buffer RECS { QstReceiptRaw recs[]; };
+
+layout(push_constant) uniform PC {
+    uint n;      // number of states
+    uint p0;     // ticks per state (1 for exact single-step parity, K for multi-tick benchmark)
+    uint p1;     // 0 = direct inp[i]; 1 = PRNG stream per state (benchmark mode)
+    uint p2;     // unused
+    uint p3;     // unused
+    uint p4;     // unused
+    uint p5;     // unused
+    uint p6;     // unused
+} pc;
+
+const int64_t SAFE_AMP_CEIL   = 16777216L; // 1 << 24
+const int64_t GROVER_AMP_CEIL = 524288L;   // SAFE_AMP_CEIL >> 5
+const uint64_t QST_MAGIC      = 0x51535431UL;
+
+const uint MODE_GROVER_CRYO = 0u;
+const uint MODE_PARITY_CRYO = 1u;
+const uint MODE_FEISTEL_MIX = 2u;
+
+const uint ST_COHERENT_ACTIVE    = 0u;
+const uint ST_FROZEN_CRYSTAL     = 1u;
+const uint ST_THAWED_SHIFT       = 2u;
+const uint ST_AMBIGUOUS_COHERENT = 3u;
+const uint ST_REFUSED_OVERFLOW   = 4u;
+const uint ST_REFUSED_ZERO_NORM  = 5u;
+
+const uint FL_FROZE_NOW    = 1u;
+const uint FL_MATCHED      = 2u;
+const uint FL_EPOCH_RESET  = 4u;
+const uint FL_INVERSE_STEP = 8u;
+
+const uint FEISTEL_FWD[16] = uint[16](0u,14u,5u,2u,12u,7u,11u,9u,15u,1u,3u,4u,6u,13u,8u,10u);
+const uint FEISTEL_INV[16] = uint[16](0u,9u,3u,10u,11u,2u,12u,5u,14u,7u,15u,6u,4u,13u,1u,8u);
+
+int64_t g_re[16];
+int64_t g_im[16];
+bool g_frozen;
+uint g_crystal_sym;
+uint g_suspicion;
+uint g_win_streak;
+int  g_prev_best;
+uint g_epoch_ticks;
+uint64_t g_root;
+uint64_t g_epoch;
+
+uint64_t rotl64(uint64_t x, uint r) { return (x << r) | (x >> (64u - r)); }
+
+uint64_t chain_mix(uint64_t h, uint64_t word) {
+    uint64_t z = (h ^ word) * 0x9E3779B97F4A7C15UL;
+    z = (z ^ (z >> 32)) * 0xD6E8FEB86659FD93UL;
+    return rotl64(z ^ (z >> 29), 23u) + 0x632BE59BD9B4E019UL;
+}
+
+uint64_t receipt_seal(
+    uint64_t res_u, uint64_t aux_u, uint64_t peak_u, uint64_t norm_u,
+    uint wht_ops, uint emitted_sym, uint susp, uint eticks, uint mode,
+    uint status, uint flags, out QstReceiptRaw rec
+) {
+    g_epoch += 1UL;
+    uint64_t meta0 = uint64_t(wht_ops) | (uint64_t(emitted_sym) << 32) | (uint64_t(susp) << 40) | (uint64_t(eticks) << 48) | (uint64_t(mode) << 56);
+    uint64_t meta1 = uint64_t(status) | (uint64_t(flags) << 16) | (QST_MAGIC << 32);
+    uint64_t h = chain_mix(g_root, res_u);
+    h = chain_mix(h, aux_u);
+    h = chain_mix(h, peak_u);
+    h = chain_mix(h, norm_u);
+    h = chain_mix(h, g_epoch);
+    h = chain_mix(h, meta0);
+    h = chain_mix(h, meta1);
+    g_root = h;
+    rec.w[0] = res_u;
+    rec.w[1] = aux_u;
+    rec.w[2] = peak_u;
+    rec.w[3] = norm_u;
+    rec.w[4] = g_epoch;
+    rec.w[5] = h;
+    rec.w[6] = meta0;
+    rec.w[7] = meta1;
+    return h;
+}
+
+void prepare_uniform() {
+    for (uint i = 0u; i < 16u; i++) { g_re[i] = 1L; g_im[i] = 0L; }
+}
+void prepare_eigenstate(uint sym) {
+    for (uint i = 0u; i < 16u; i++) { g_re[i] = 0L; g_im[i] = 0L; }
+    g_re[sym & 15u] = 1L;
+}
+void reset_uniform_state() {
+    prepare_uniform();
+    g_frozen = false;
+    g_crystal_sym = 0u;
+    g_suspicion = 0u;
+    g_win_streak = 0u;
+    g_prev_best = -1;
+    g_epoch_ticks = 0u;
+}
+
+void phase_kick(uint mask_bits, uint qturns) {
+    uint turns = qturns & 3u;
+    if (turns == 0u) return;
+    int64_t swap_m = -int64_t(turns & 1u);
+    int64_t neg_re = -int64_t((turns ^ (turns >> 1u)) & 1u);
+    int64_t neg_im = -int64_t(turns >> 1u);
+    for (uint i = 0u; i < 16u; i++) {
+        int64_t on = -int64_t((mask_bits >> i) & 1u);
+        int64_t cross = (g_re[i] ^ g_im[i]) & swap_m & on;
+        int64_t r = g_re[i] ^ cross;
+        int64_t m = g_im[i] ^ cross;
+        g_re[i] = (r ^ (neg_re & on)) - (neg_re & on);
+        g_im[i] = (m ^ (neg_im & on)) - (neg_im & on);
+    }
+}
+
+void wht16_re() {
+    for (uint h = 1u; h < 16u; h <<= 1u) {
+        for (uint i = 0u; i < 16u; i += (h << 1u)) {
+            for (uint j = i; j < i + h; j++) {
+                int64_t a = g_re[j];
+                int64_t b = g_re[j + h];
+                g_re[j]     = a + b;
+                g_re[j + h] = a - b;
+            }
+        }
+    }
+}
+void wht16_im() {
+    for (uint h = 1u; h < 16u; h <<= 1u) {
+        for (uint i = 0u; i < 16u; i += (h << 1u)) {
+            for (uint j = i; j < i + h; j++) {
+                int64_t a = g_im[j];
+                int64_t b = g_im[j + h];
+                g_im[j]     = a + b;
+                g_im[j + h] = a - b;
+            }
+        }
+    }
+}
+void wht_inplace() { wht16_re(); wht16_im(); }
+
+uint ctz64(uint64_t x) {
+    uint lo = uint(x & 0xFFFFFFFFUL);
+    if (lo != 0u) return uint(findLSB(lo));
+    uint hi = uint(x >> 32);
+    if (hi != 0u) return 32u + uint(findLSB(hi));
+    return 64u;
+}
+
+uint gcd2_shrink() {
+    int64_t fold = 0L;
+    for (uint i = 0u; i < 16u; i++) fold |= g_re[i] | g_im[i];
+    if ((fold & 1L) == 1L || fold == 0L) return 0u;
+    uint drop = ctz64(uint64_t(fold));
+    for (uint i = 0u; i < 16u; i++) {
+        g_re[i] >>= int(drop);
+        g_im[i] >>= int(drop);
+    }
+    return drop;
+}
+
+uint grover_diffuse() {
+    wht_inplace();
+    for (uint i = 1u; i < 16u; i++) { g_re[i] = -g_re[i]; g_im[i] = -g_im[i]; }
+    wht_inplace();
+    return gcd2_shrink();
+}
+
+uint grover_diffuse_mean() {
+    int64_t sr = 0L, si = 0L;
+    for (uint i = 0u; i < 16u; i++) { sr += g_re[i]; si += g_im[i]; }
+    for (uint i = 0u; i < 16u; i++) {
+        g_re[i] = (sr << 1) - (g_re[i] << 4);
+        g_im[i] = (si << 1) - (g_im[i] << 4);
+    }
+    return gcd2_shrink();
+}
+
+void permute_fwd() {
+    int64_t fr[16], fi[16];
+    for (uint i = 0u; i < 16u; i++) { fr[i] = g_re[i]; fi[i] = g_im[i]; }
+    for (uint i = 0u; i < 16u; i++) { uint to = FEISTEL_FWD[i]; g_re[to] = fr[i]; g_im[to] = fi[i]; }
+}
+void permute_inv() {
+    int64_t fr[16], fi[16];
+    for (uint i = 0u; i < 16u; i++) { fr[i] = g_re[i]; fi[i] = g_im[i]; }
+    for (uint i = 0u; i < 16u; i++) { uint to = FEISTEL_INV[i]; g_re[to] = fr[i]; g_im[to] = fi[i]; }
+}
+
+int64_t abs64(int64_t x) { return (x < 0L) ? -x : x; }
+
+int64_t max_abs_amp() {
+    int64_t top = 0L;
+    for (uint i = 0u; i < 16u; i++) {
+        top = max(top, abs64(g_re[i]));
+        top = max(top, abs64(g_im[i]));
+    }
+    return top;
+}
+
+void norm_and_peak(out int64_t total, out int64_t peak, out uint lane) {
+    total = 0L; peak = -1L; lane = 0u;
+    for (uint i = 0u; i < 16u; i++) {
+        int64_t m = g_re[i] * g_re[i] + g_im[i] * g_im[i];
+        total += m;
+        if (m > peak) { peak = m; lane = i; }
+    }
+}
+
+uint parity_code(uint key) {
+    uint code = 0u;
+    if ((key & 1u) != 0u) code ^= 0xAAAAu;
+    if ((key & 2u) != 0u) code ^= 0xCCCCu;
+    if ((key & 4u) != 0u) code ^= 0xF0F0u;
+    if ((key & 8u) != 0u) code ^= 0xFF00u;
+    return code;
+}
+int64_t parity_dot(uint mask, uint key) {
+    return 16L - 2L * int64_t(bitCount((mask ^ parity_code(key)) & 0xFFFFu));
+}
+
+void frozen_tick(uint thaw_susp, bool matched, out uint64_t res_u, out uint emitted, out uint status, out uint susp_out, out uint flags) {
+    res_u = uint64_t(g_crystal_sym);
+    emitted = g_crystal_sym;
+    status = ST_FROZEN_CRYSTAL;
+    flags = 0u;
+    if (matched) {
+        flags |= FL_MATCHED;
+        if (g_suspicion > 0u) g_suspicion -= 1u;
+    } else if (g_suspicion < 15u) {
+        g_suspicion += 1u;
+    }
+    susp_out = g_suspicion;
+    if (g_suspicion >= thaw_susp) {
+        reset_uniform_state();
+        status = ST_THAWED_SHIFT;
+    }
+}
+
+void coherent_tick(uint freeze_streak, int64_t total, int64_t peak, uint best, bool dominant, out uint64_t res_u, out uint emitted, out uint status, out uint eticks_out, out uint flags) {
+    res_u = uint64_t(best);
+    emitted = best;
+    status = ST_COHERENT_ACTIVE;
+    eticks_out = g_epoch_ticks;
+    flags = 0u;
+    if (!dominant || (g_win_streak != 0u && int(best) != g_prev_best)) {
+        g_win_streak = 0u;
+        g_prev_best = -1;
+        return;
+    }
+    g_win_streak += 1u;
+    g_prev_best = int(best);
+    if (g_win_streak < freeze_streak) return;
+    g_frozen = true;
+    g_crystal_sym = best;
+    g_suspicion = 0u; g_win_streak = 0u; g_epoch_ticks = 0u;
+    prepare_eigenstate(best);
+    status = ST_FROZEN_CRYSTAL;
+    flags |= FL_FROZE_NOW;
+}
+
+void qst_step(uint mode, uint obs_mask, uint qturns, uint freeze_streak, uint thaw_susp, uint max_epoch, bool mean_diff, bool feistel_inv, out QstReceiptRaw rec) {
+    uint64_t res_u = 0UL, aux_u = uint64_t(obs_mask), peak_u = 0UL, norm_u = 0UL;
+    uint wht_ops = 0u, emitted = 0u, susp_o = 0u, et_o = 0u, status = ST_COHERENT_ACTIVE, flags = 0u;
+
+    if (mode == MODE_GROVER_CRYO) {
+        if (g_frozen) {
+            peak_u = 1UL; norm_u = 1UL;
+            bool m = (((obs_mask >> g_crystal_sym) & 1u) == 1u);
+            frozen_tick(thaw_susp, m, res_u, emitted, status, susp_o, flags);
+        } else {
+            int64_t top = max_abs_amp();
+            if (top == 0L || top > GROVER_AMP_CEIL) {
+                status = (top == 0L) ? ST_REFUSED_ZERO_NORM : ST_REFUSED_OVERFLOW;
+            } else {
+                phase_kick(obs_mask, 2u);
+                if (mean_diff) {
+                    grover_diffuse_mean();
+                } else {
+                    grover_diffuse();
+                    wht_ops = 2u;
+                }
+                g_epoch_ticks += 1u;
+                int64_t tot, pk; uint best;
+                norm_and_peak(tot, pk, best);
+                norm_u = uint64_t(tot); peak_u = uint64_t(pk);
+                coherent_tick(freeze_streak, tot, pk, best, (pk << 2) >= (tot * 3L), res_u, emitted, status, et_o, flags);
+                if (status == ST_COHERENT_ACTIVE && g_win_streak == 0u && max_epoch > 0u && g_epoch_ticks >= max_epoch) {
+                    prepare_uniform();
+                    g_epoch_ticks = 0u;
+                    status = ST_AMBIGUOUS_COHERENT;
+                    flags |= FL_EPOCH_RESET;
+                }
+            }
+        }
+    } else if (mode == MODE_PARITY_CRYO) {
+        if (g_frozen) {
+            int64_t dot = parity_dot(obs_mask, g_crystal_sym);
+            peak_u = uint64_t(dot * dot); norm_u = 256UL;
+            frozen_tick(thaw_susp, abs64(dot) >= 10L, res_u, emitted, status, susp_o, flags);
+        } else {
+            prepare_uniform();
+            phase_kick(obs_mask, 2u);
+            wht_inplace();
+            wht_ops = 1u;
+            int64_t tot, pk; uint best;
+            norm_and_peak(tot, pk, best);
+            norm_u = uint64_t(tot); peak_u = uint64_t(pk);
+            coherent_tick(freeze_streak, tot, pk, best, (pk << 2) >= tot, res_u, emitted, status, et_o, flags);
+        }
+    } else { // MODE_FEISTEL_MIX
+        aux_u = uint64_t(obs_mask) | (uint64_t(qturns & 3u) << 16);
+        if (feistel_inv) flags |= FL_INVERSE_STEP;
+        int64_t top = max_abs_amp();
+        int64_t sr[16], si[16];
+        for (uint i = 0u; i < 16u; i++) { sr[i] = g_re[i]; si[i] = g_im[i]; }
+        uint drop = 0u;
+        if (top == 0L) {
+            status = ST_REFUSED_ZERO_NORM;
+        } else if (top > (SAFE_AMP_CEIL >> 4)) {
+            status = ST_REFUSED_OVERFLOW;
+        } else if (feistel_inv) {
+            permute_inv();
+            wht_inplace();
+            phase_kick(obs_mask, (0u - qturns) & 3u);
+            drop = gcd2_shrink();
+        } else {
+            phase_kick(obs_mask, qturns);
+            wht_inplace();
+            permute_fwd();
+            drop = gcd2_shrink();
+        }
+        if (status == ST_COHERENT_ACTIVE) {
+            wht_ops = 1u;
+            if (max_abs_amp() > SAFE_AMP_CEIL) {
+                status = ST_REFUSED_OVERFLOW;
+                for (uint i = 0u; i < 16u; i++) { g_re[i] = sr[i]; g_im[i] = si[i]; }
+            }
+        }
+        if (top <= SAFE_AMP_CEIL) {
+            int64_t tot, pk; uint lane;
+            norm_and_peak(tot, pk, lane);
+            norm_u = uint64_t(tot); peak_u = uint64_t(pk); emitted = lane;
+        }
+        res_u = uint64_t(drop);
+    }
+
+    receipt_seal(res_u, aux_u, peak_u, norm_u, wht_ops, emitted, susp_o, et_o, mode, status, flags, rec);
+}
+
+uint64_t sm64_next(inout uint64_t state) {
+    state += 0x9E3779B97F4A7C15UL;
+    uint64_t z = state;
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+    return z ^ (z >> 31);
+}
+
+void main() {
+    uint idx = gl_GlobalInvocationID.x;
+    if (idx >= pc.n) return;
+
+    for (uint i = 0u; i < 16u; i++) { g_re[i] = slots[idx].re[i]; g_im[i] = slots[idx].im[i]; }
+    uint p0 = slots[idx].packed0;
+    g_frozen      = ((p0 & 0xFFu) != 0u);
+    g_crystal_sym = (p0 >> 8u) & 0xFFu;
+    g_suspicion   = (p0 >> 16u) & 0xFFu;
+    g_win_streak  = (p0 >> 24u) & 0xFFu;
+    g_prev_best   = slots[idx].prev_best;
+    g_epoch_ticks = slots[idx].epoch_ticks;
+    g_root        = slots[idx].chain_root;
+    g_epoch       = slots[idx].chain_epoch;
+
+    uvec2 iv = inp_buf[idx];
+    uint obs_mask      = iv.x & 0xFFFFu;
+    uint qturns        = (iv.x >> 16u) & 3u;
+    uint mode          = (iv.x >> 24u) & 0xFFu;
+    uint freeze_streak = iv.y & 0xFFu;
+    uint thaw_susp     = (iv.y >> 8u) & 0xFFu;
+    uint max_epoch     = (iv.y >> 16u) & 0xFFu;
+    bool mean_diff     = (((iv.y >> 24u) & 1u) != 0u);
+    bool feistel_inv   = (((iv.y >> 25u) & 1u) != 0u);
+
+    uint ticks = (pc.p0 == 0u) ? 1u : pc.p0;
+    QstReceiptRaw last_rec;
+    if (pc.p1 == 0u) {
+        for (uint t = 0u; t < ticks; t++) {
+            qst_step(mode, obs_mask, qturns, freeze_streak, thaw_susp, max_epoch, mean_diff, feistel_inv, last_rec);
+        }
+    } else {
+        uint64_t rng = uint64_t(idx) ^ 0x9E3779B97F4A7C15UL;
+        for (uint t = 0u; t < ticks; t++) {
+            uint64_t r = sm64_next(rng);
+            uint target = (t < (ticks >> 1u)) ? (idx & 15u) : ((idx + 5u) & 15u);
+            uint m = (mode == MODE_PARITY_CRYO)
+                ? (parity_code(target) ^ (((r & 15UL) == 0UL) ? (1u << uint((r >> 4) & 15UL)) : 0u))
+                : (1u << target);
+            qst_step(mode, m, qturns, freeze_streak, thaw_susp, max_epoch, mean_diff, feistel_inv, last_rec);
+        }
+    }
+
+    for (uint i = 0u; i < 16u; i++) { slots[idx].re[i] = g_re[i]; slots[idx].im[i] = g_im[i]; }
+    slots[idx].packed0 = (g_frozen ? 1u : 0u) | ((g_crystal_sym & 0xFFu) << 8u) | ((g_suspicion & 0xFFu) << 16u) | ((g_win_streak & 0xFFu) << 24u);
+    slots[idx].prev_best = g_prev_best;
+    slots[idx].epoch_ticks = g_epoch_ticks;
+    slots[idx].chain_root = g_root;
+    slots[idx].chain_epoch = g_epoch;
+    recs[idx] = last_rec;
+}

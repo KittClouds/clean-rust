@@ -1,0 +1,75 @@
+{
+  "campaign": "prometheus-a001-r2",
+  "verifier": "verify_prometheus_r2.py (independent clean-room Python checker)",
+  "all_passed": true,
+  "passed": 10,
+  "total": 10,
+  "verified_areas": [
+    "Message delivery schedule & 8-tick information boundary (PF02)",
+    "Clean-room QST-V3 Parity(16,1) eager vs transform-skipping tick-for-tick equivalence",
+    "Clean-room WALSHVEIL 8x8 linear block pinch isolation & Parseval energy identity",
+    "Clean-room DENDRITE exact integer Gram-Schmidt orthogonality & residual norm",
+    "Explicit field-level ABI conversion & CYCLE_HIT/RETRACTED bit translation",
+    "Mandatory PF00-PF17 & 6/6 negative-control fault sensitivity",
+    "Matched paired ablation denominators & fixed-count deterministic replay",
+    "Exact transport conservation across entire 600s reactor",
+    "Disjoint dev/holdout seed bands, multi-history retention & >=600s monotonic runtime",
+    "Full-run empirical H05 shared correlation & H06 Markov lag-1 temporal dependence"
+  ],
+  "unverified_areas": [
+    "Every individual tick of the ~2B reactor ticks is not re-executed in Python (verified via deterministic fixed-count replay + discriminating fixtures + exact rational counters)",
+    "Hardware-level cache-line eviction timing and OS thread scheduling order (non-deterministic wall-clock throughput; compensated by deterministic worker merge and fixed-count replay mode)"
+  ],
+  "checks": [
+    {
+      "check": "1_Delivery_Schedule_And_Info_Availability",
+      "passed": true,
+      "detail": "switch=10 delay=8 early_leak=False exact_at_18=True cons=64==48+16"
+    },
+    {
+      "check": "2_Independent_QST_V3_Parity_Eager_vs_Skip",
+      "passed": true,
+      "detail": "32/32 ticks match=True skip_tr=2/2 eager_tr=32/32"
+    },
+    {
+      "check": "3_Independent_WALSHVEIL_Pinch_And_Parseval",
+      "passed": true,
+      "detail": "acc_exact=True parseval=True raw_interfered=True"
+    },
+    {
+      "check": "4_Independent_DENDRITE_Exact_i128_GS",
+      "passed": true,
+      "detail": "dot=0 norm_sq=16==16"
+    },
+    {
+      "check": "5_ABI_Field_Conversion_And_Lineage_Remap",
+      "passed": true,
+      "detail": "axt_lf=18->da_lf=6->rt_lf=18 sig=21 tag_eq=True"
+    },
+    {
+      "check": "6_Preflight_NegCtrl_And_Habitat_Dependence",
+      "passed": true,
+      "detail": "pf=18/18 neg=6/6 h05_corr_pos=True h06_lag1_pos=True"
+    },
+    {
+      "check": "7_Paired_Replay_Identity_And_Deterministic_Replay",
+      "passed": true,
+      "detail": "paired_rows=2688 mismatches=0 det_replay_exact=True digest=7b6342f0ee2dbff4"
+    },
+    {
+      "check": "8_Transport_Conservation_And_Donor_Accounting",
+      "passed": true,
+      "detail": "enq=1604975261 deliv=1553107441 pend=51867820 resid=0 viols=0"
+    },
+    {
+      "check": "9_Frozen_Holdout_MultiHistory_And_600s_Runtime",
+      "passed": true,
+      "detail": "min_dev_hists=24756 holdout_rows=1152 principal_ms=600046 disjoint=True"
+    },
+    {
+      "check": "10_Full_Reactor_Habitat_Empirical_Realism",
+      "passed": true,
+      "detail": "H05_corr_pos=True H06_lag1_pos=True H10_mean_delay=6(True) H11_reorder_all=True"
+    }
+  ]
+}

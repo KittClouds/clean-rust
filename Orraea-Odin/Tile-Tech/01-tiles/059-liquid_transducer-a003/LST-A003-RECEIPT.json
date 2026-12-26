@@ -1,0 +1,239 @@
+{
+    "package":  "lst-a003",
+    "parent":  "lst-a002",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "owner-go-lst-a001-liquid-transducer-v01 sha256 96eff0c3f2507096602b74adc80be6e5b673bd1d18e8c42cd46bc085e920e6e7",
+    "origin":  "lst-a002 plus selective plasticity, under the owner\u0027s GO for LST-a003 CRYOSTASIS; settings were fixed before the held-out seeds were run",
+    "gates":  {
+                  "LST-G0":  "PASS",
+                  "LST-G1":  "PASS",
+                  "LST-G2":  "PASS",
+                  "LST-G3":  "PASS",
+                  "LST-G4":  "PASS",
+                  "LST-G5":  "PASS",
+                  "A002-REPAIRS":  "PASS",
+                  "A003-CONTROLS-ARE-SEALED-SOURCES":  "PASS",
+                  "A003-OFF-EQUALS-A002":  "PASS",
+                  "A003-STREAM-ORACLE":  "PASS",
+                  "A003-ABLATIONS":  "PASS",
+                  "A003-LOADS-A002-COLD-H":  "PASS",
+                  "LST-G6":  "PASS"
+              },
+    "run_json_sha256":  "8b03765867d0f642e049fa80b07f25ac2fb5e168d513df7f3992bfb4c1b03960",
+    "runs_byte_identical":  true,
+    "experiment":  {
+                       "seeds":  "20001..20400, not used for any setting",
+                       "streams_per_scenario_and_noise":  400,
+                       "scenarios":  11,
+                       "noise_percent":  [
+                                             0,
+                                             5,
+                                             10,
+                                             20
+                                         ],
+                       "arms":  6,
+                       "csv_sha256":  {
+                                          "streams_0.csv":  "44c33ff1778dc6c34aacd1205489a028472faf24612fdd39d08ebd13f2e52c60",
+                                          "streams_5.csv":  "1b751f8676792b78080b937dbb0674800079b0d473e089ab89ca0597b683f759",
+                                          "streams_10.csv":  "55aff44e8606d66ef7d875c74ccd3109b4de6df0aa2abc140160d09a735ba5b7",
+                                          "streams_20.csv":  "1c51aa8845800a63504ed70935ad66e7e102b2296003b3de875d426092394792"
+                                      },
+                       "summary":  [
+                                       "CHANGE_1 noise=0% learned 30 -\u003e 400 of 400, whole melts 195 -\u003e 0",
+                                       "CHANGE_1 noise=5% learned 197 -\u003e 400 of 400, whole melts 788 -\u003e 32",
+                                       "CHANGE_1 noise=10% learned 293 -\u003e 390 of 400, whole melts 1082 -\u003e 431",
+                                       "CHANGE_1 noise=20% learned 320 -\u003e 317 of 400, whole melts 922 -\u003e 916",
+                                       "TABLES=9 STREAMS=17600 ARMS=6"
+                                   ],
+                       "stream_oracle":  [
+                                             "ORACLE_STREAM_VALUES=139392",
+                                             "ORACLE_STREAM_MISMATCHES=0"
+                                         ]
+                   },
+    "ablations":  [
+                      "ABLATION ancestor not kept: 5 tests fail",
+                      "ABLATION every local change starts a new ancestor: 1 tests fail",
+                      "ABLATION no quarantine: 1 tests fail",
+                      "ABLATION quarantine even when the whole rule is wrong: 1 tests fail",
+                      "ABLATION refreezes on one label: 2 tests fail",
+                      "ABLATION melts on one error: 8 tests fail",
+                      "ABLATION suspect feeds the normal rate: 1 tests fail",
+                      "ABLATION right labels do not clear suspicion: 1 tests fail",
+                      "ABLATION never melts whole: 4 tests fail",
+                      "ABLATION any alarm melts whole: 2 tests fail",
+                      "ABLATION liquid address feeds the alarms: 1 tests fail",
+                      "ABLATION restore forgets local changes: 1 tests fail",
+                      "ABLATION no change (control): 0 tests fail",
+                      "ABLATIONS_CAUGHT=12 CONTROL_PASSES=True"
+                  ],
+    "foreign_cold_h":  "COLD_H_FOREIGN_JOURNAL receipts=15 rules_restored=4 dropped=0",
+    "oracle":  [
+                   "ORACLE_FIELDS=111 JOURNAL_RECEIPTS=22 PROGRAMS=5",
+                   "ORACLE_VERIFY_MISMATCHES=0"
+               ],
+    "tamper_sweep":  "COLD_H_TAMPER_SWEEP tried=4304 missed=0 restored_loads=true",
+    "sibling_sha256":  {
+                           "chronocyte\\src\\chr_bitslice.odin":  "f97a8193e682afed648c38e713e84c163e6c12c83faf28af37f28c9c8a258e36",
+                           "chronocyte\\src\\chr_types.odin":  "8ae6f0f56b86d86bf88cb326eaf06681630be24167f65558afedefb25cf42427",
+                           "paladin\\src\\lattice.odin":  "2ee07aaddc1c23414a7040cf80cf7848533fb7bd30969ba3518ef25fbf446589",
+                           "liquid_transducer\\LST-A001-MANIFEST.sha256":  "938d64999df44c3337431a3ad7e0e2a69e61522ec529cd7946e5ffa3ca906b03",
+                           "liquid_transducer-a002\\LST-A002-MANIFEST.sha256":  "3eeaea6477a01e6bf5369568e87ba1d09bb8013b76fa144ae57b250ad1069e97"
+                       },
+    "counts":  {
+                   "ls1_pos":  4,
+                   "ls1_neg":  -4,
+                   "ls1_stuck":  0,
+                   "ls1_unconserved":  0,
+                   "ls1_max_asymmetry":  1,
+                   "esp_l1":  0,
+                   "esp_max_l1_64_starts":  1,
+                   "envelope_l1_liquid":  6,
+                   "envelope_l1_viscous":  21,
+                   "envelope_l1_crystal":  133,
+                   "e8_spike_repaired":  1,
+                   "e8_tie_refused":  1,
+                   "robdd_parity_lanes":  64,
+                   "robdd_parity_ops":  4,
+                   "robdd_random_rules":  4096,
+                   "robdd_random_mismatches":  0,
+                   "protocol_liquid":  200,
+                   "protocol_rigid":  116,
+                   "protocol_decays_on_unknown":  157,
+                   "protocol_skip_unknown":  200,
+                   "protocol_sequences":  65536,
+                   "protocol_sequence_errors":  0,
+                   "latch_cell":  200,
+                   "latch_rigid":  0,
+                   "latch_liquid_only":  108,
+                   "ls7_hits":  2465,
+                   "ls7_crystal":  2126,
+                   "ls7_glitch_melts":  0,
+                   "ls7_mid_ramp_locks":  0,
+                   "ls7_a_wakes":  1,
+                   "ls7_d_false_wakes":  0,
+                   "ls7_false_melts":  0,
+                   "ls7_plain_hits":  2456,
+                   "ls7_rigid_hits":  1714,
+                   "sweep_runs":  200,
+                   "sweep_all_conditions_met":  177,
+                   "sweep_min_hits":  2425,
+                   "sweep_below_2350":  0,
+                   "sweep_glitch_melts":  15,
+                   "sweep_mid_ramp_locks":  6,
+                   "sweep_mid_ramp_corrupt":  1,
+                   "sweep_runs_a_woke":  197,
+                   "sweep_d_false_wakes":  0,
+                   "sweep_false_melts":  30,
+                   "sweep_false_melts_undone":  29,
+                   "sweep_crystals":  793,
+                   "sweep_crystals_wrong":  31,
+                   "sweep_hits":  491375,
+                   "sweep_plain_hits":  489110,
+                   "sweep_return_hits":  10214,
+                   "sweep_plain_return_hits":  9568,
+                   "wake_true":  4845,
+                   "wake_novel":  17,
+                   "wake_d1":  736,
+                   "wake_d2":  439,
+                   "wake_d3":  195,
+                   "wake_d4":  74,
+                   "wake_d5":  26,
+                   "wake_d6":  7,
+                   "drift_d0":  5,
+                   "drift_d1":  100,
+                   "drift_d2":  100,
+                   "drift_d3":  100,
+                   "drift_d4":  100,
+                   "drift_d6":  100,
+                   "drift_d8":  100,
+                   "restart_wake_tick":  24,
+                   "softened_after":  27,
+                   "envelope_distinct_lanes":  8,
+                   "recall_asked":  12288,
+                   "recall_d3":  10447,
+                   "recall_d4":  10298,
+                   "recall_d5":  9283,
+                   "recall_d6":  8791,
+                   "recall_d8":  7759,
+                   "recall_rule_alone":  30601,
+                   "sweep_envelope_answers":  0,
+                   "sweep_envelope_hits":  0,
+                   "sweep_envelope_rule_hits":  0,
+                   "noisy_all_conditions_met":  135,
+                   "noisy_runs_a_woke":  182,
+                   "noisy_glitch_melts":  55,
+                   "noisy_mid_ramp_locks":  4,
+                   "noisy_d_false_wakes":  1,
+                   "noisy_false_melts":  259,
+                   "noisy_hits":  487307,
+                   "noisy_plain_hits":  480508,
+                   "change1_learned":  200,
+                   "change1_asked":  16040,
+                   "change1_hits":  15130,
+                   "warm_allocs_10k":  0,
+                   "leaks":  0,
+                   "bad_frees":  0
+               },
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "cpu_before_percent":  10.9,
+                   "cpu_after_percent":  10.4,
+                   "a002":  {
+                                "CRYSTAL_TICK":  {
+                                                     "p50_ps":  31738,
+                                                     "p95_ps":  50878
+                                                 },
+                                "COMPLEX_LIQUID":  {
+                                                       "p50_ps":  12500,
+                                                       "p95_ps":  15234
+                                                   },
+                                "PALADIN_E8_ARMOR":  {
+                                                         "p50_ps":  39453,
+                                                         "p95_ps":  45898
+                                                     },
+                                "CHRONOCYTE_ROBDD64":  {
+                                                           "p50_ps":  35253,
+                                                           "p95_ps":  50781
+                                                       },
+                                "LIQUID_TICK":  {
+                                                    "p50_ps":  43750,
+                                                    "p95_ps":  67773
+                                                }
+                            },
+                   "a003":  {
+                                "CRYSTAL_TICK":  {
+                                                     "p50_ps":  34472,
+                                                     "p95_ps":  55371
+                                                 },
+                                "COMPLEX_LIQUID":  {
+                                                       "p50_ps":  12695,
+                                                       "p95_ps":  15039
+                                                   },
+                                "PALADIN_E8_ARMOR":  {
+                                                         "p50_ps":  39550,
+                                                         "p95_ps":  44628
+                                                     },
+                                "CHRONOCYTE_ROBDD64":  {
+                                                           "p50_ps":  29492,
+                                                           "p95_ps":  53515
+                                                       },
+                                "LIQUID_TICK":  {
+                                                    "p50_ps":  44140,
+                                                    "p95_ps":  67382
+                                                },
+                                "CRYSTAL_TICK_NOISY":  {
+                                                           "p50_ps":  35253,
+                                                           "p95_ps":  54980
+                                                       }
+                            }
+               },
+    "resources":  {
+                      "cpu_seconds":  76.6,
+                      "wall_seconds":  77.4,
+                      "peak_working_set_mib":  405.2,
+                      "note":  "directly started processes; child compilers and oracle workers are not included"
+                  }
+}

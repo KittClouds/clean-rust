@@ -1,0 +1,83 @@
+{
+  "campaign": "ginger-kitsune-odin-lab-v01",
+  "run": "phantomwing-a001",
+  "tag": "Tempest",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "review_kind": "ai_only_self_audit",
+  "frozen_before_execution": true,
+  "toolchain": "Odin dev-2026-12 (709b1cf)",
+  "compile_flags": "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -vet-atomic-access -warnings-as-errors",
+  "bounds_checks": "ON",
+  "byte_ceilings": {
+    "pw_core_state_max_bytes": 16384,
+    "pw_mother_anchor_bytes": 64,
+    "pw_shadow_proposal_bytes": 64,
+    "pw_witness_receipt_bytes": 64,
+    "pw_capsule_bytes": 64,
+    "max_intermediates": 8,
+    "max_archive_slots": 4,
+    "max_beam_width": 8,
+    "ocellus_slots_allocated": 0,
+    "existing_slots_verified": "0..6 Wave1, 7..10 Wave2, 11..14 Glasswing, 15..18 Chronospindle, 19..22 PRISM"
+  },
+  "compute_ceilings": {
+    "cpu_s": 300,
+    "wall_s": 600,
+    "rss_mib": 512,
+    "warm_allocs": 0,
+    "float_hits_src": 0,
+    "do_hits_src": 0,
+    "bright_eye_hits_src": 0
+  },
+  "predecessor_pins": {
+    "phantomwing_sigma5_sha256sums_count": 28,
+    "phantomwing_sigma5_draft_sha256": "cc9addb8d19fe4c9ef8c000fb39939715d71f2ed2b025fcd6783c38967bebcbf",
+    "phantomwing_sigma5_py_sha256": "6f2fa7ae7e7f1af28a37e42fd63adccc4c547488657414b33dc1675ae8180c4a",
+    "ocellus_abi_v2_sha256": "fee121b877d7f5dea735858fe8303313a1f6251904c1ca7935792c421ec2da89",
+    "chronospindle_results_sha256": "784b8693a5408d6cdadb5cbb41e1aa83bf9f144721408a4da57277934a65c4ff",
+    "prism_source_manifest_sha256": "4eae0ab6e2924923c2f79134cf654cf3d9a38b536c1eaf0460f6dd9283e55246",
+    "glasswing_a002_results_sha256": "c46d74ebae603c4f8b2214e25020e7f7704826c1074af088c76b3312af55c480"
+  },
+  "held_out_seeds": {
+    "exp1_compiler_worlds": 512,
+    "exp1_seed_base": 3100000,
+    "exp2_witness_worlds": 2048,
+    "exp2_seed_base": 3200000,
+    "exp2_audit_worlds": 512,
+    "exp2_audit_seed_base": 3300000,
+    "exp3_sleep_worlds": 2048,
+    "exp3_sleep_seed_base": 3400000,
+    "exp3_online_worlds": 32,
+    "exp3_online_seed_base": 3500000,
+    "exp4_spectral_cases_per_n": 256,
+    "exp4_spectral_seed_base": 3600000,
+    "label_isolation_fuzz_trials": 5000,
+    "cold_h_horizons": [0, 1, 32]
+  },
+  "legacy_families": ["pair", "mux", "mixed", "dual", "poison", "flip", "random"],
+  "new_sealed_topologies": [
+    "unseen_xor_or_and",
+    "sealed_maj3_gated",
+    "sealed_mux_or",
+    "sealed_chain_xor",
+    "sealed_perm_dual",
+    "sealed_neg_parity"
+  ],
+  "acceptance_thresholds": {
+    "new_comp_paired_95ci_lo_gt_zero": true,
+    "legacy_max_regression_pp": 1.0,
+    "shared_source_false_promo_increase_max": 0,
+    "oracle_mismatches_max": 0,
+    "live_predecessor_mutations_max": 0,
+    "cold_h_reopen_payload_bytes": 0,
+    "cold_h_reopen_sha_checks": 0,
+    "cold_h_max_live_handles": 0
+  },
+  "stop_conditions": [
+    "label leakage",
+    "corruption or tamper acceptance",
+    "lost custody or predecessor mutation",
+    "compute or byte budget breach"
+  ]
+}

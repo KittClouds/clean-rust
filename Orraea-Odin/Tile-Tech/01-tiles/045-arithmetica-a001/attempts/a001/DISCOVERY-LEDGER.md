@@ -1,0 +1,8 @@
+# ARITHMETICA-a001 — Discovery Ledger
+
+1. **Exact `GF(257)` Tribonacci Splitting Discovery:** In `A1`, `Tenaea-R1` and `Zenia-R1` returned `L=2` (not `L=3`) with `40/40` zero-error rollout on `14/1,024` `Tribonacci_Mod257` seeds. Independent Python verification confirmed `x^3 - x^2 - x - 1 ≡ (x - 43)(x - 80)(x - 135) (mod 257)` and verified every single one of those `14` initial triples lay in a 2D invariant subspace annihilated by one quadratic factor (`expected 3/257 ≈ 11.95/1,024`).
+2. **Exact Causality on `s[22] ≡ 0 (mod 257)`:** In `5/1,024` `Counterfeit_Pisano_Shift_t24` seeds, `s[22] = 0`, so `s[23] + 2·s[22] ≡ s[23] + s[22]`. All `5` delayed revocations fired at the exact first observable tick `t=25` (`expected 1/257 ≈ 3.98/1,024`).
+3. **Exact Zero-FN Wheel Sieve Progression on Unseen `[10,001..20,000]`:** `mod 6 → 666‰` (`2,301` FP, `0` FN), `mod 30 → 733‰` (`1,635` FP, `0` FN), `mod 210 → 771‰` (`1,254` FP, `0` FN); square-free `{4,9,25} → 360‰` (`0` false zeros).
+4. **Eye-10 Observer-Disturbance Separation (`Zenia-R1`, `A5`):** `TP=506, FN=6, FP=0, TN=512` (`98.8%` sensitivity, `100.0%` specificity, `0` norm violations across all `8,192` `Zenia` A1+A5 episodes).
+5. **Negative Finding — Short-Window Refit Instability (`A5`) & Rent-Negative Bridge (`A6`):** Refitting Hankel-2 across a discontinuity (`Tenaea-R1`) worsened MAE (`0.1644` vs `0.1069`), and `Zenia → Ophione` bridge rent exceeded utility (`-2.1133`).
+6. **Zero-Div Integer `ARITHMETICA` Throughput:** Pure integer `Odin dev-2026-12` executed all `130,048` episodes in **`177.481 ms`** (`732.7k eps/s`) on 16T with `0` floats, `0` `do`, `0` hot-loop `/`/`%`, `0` leaks, `0` bad frees, and bit-exact `1T == 16T` / `RUN-01 == RUN-02`.

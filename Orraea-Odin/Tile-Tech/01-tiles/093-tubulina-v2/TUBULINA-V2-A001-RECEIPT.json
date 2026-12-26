@@ -1,0 +1,149 @@
+{
+    "package":  "tubulina-v2-a001",
+    "authority":  "proposed",
+    "decision":  "HOLD",
+    "review":  "AI only; no independent verification",
+    "scope":  "classical whole-number computation and models of published formulas; no claim about consciousness, biology or quantum hardware",
+    "imports":  {
+                    "package":  "tubulina-a001",
+                    "files":  8,
+                    "manifest_sha256":  "9324fa4681370c810cd578dbc43795c478df5dceecd353002d45db9bae16f497"
+                },
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors",
+    "bounds_checks":  true,
+    "unit_tests":  "Finished 6 tests in 2.7394ms. All tests were successful.",
+    "binary_sha256":  "f4f235d08fece1a622367ddbe2936cdb98e38876e4b1a6f07a057d4ff2366232",
+    "binary_bytes":  566272,
+    "raw_sha256":  "e6b2486ad0472838c1761a360ce7208b2418eb43ebd6cae882a618a8990a3749",
+    "snapshot_sha256":  "7d8aabcbf94be288845af5ebf1a9dc4b978a7469f61faa8d49cf677cc2ae4afc",
+    "gates":  {
+                  "V2-G0":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  10004,
+                                "failed":  0,
+                                "files_scanned":  12,
+                                "hits":  {
+                                             "float":  0,
+                                             "do":  0,
+                                             "divide":  0,
+                                             "remainder":  0
+                                         },
+                                "memory":  {
+                                               "receipt_bytes":  64,
+                                               "hot_calls":  10000,
+                                               "hot_allocations":  0,
+                                               "leaks":  0,
+                                               "bad_frees":  0,
+                                               "hot_chain":  13978202528158342914
+                                           },
+                                "two_runs_identical":  true
+                            },
+                  "V2-G1":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  305,
+                                "failed":  0
+                            },
+                  "V2-G2":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  1,
+                                "failed":  0
+                            },
+                  "V2-G3":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  267286,
+                                "failed":  0
+                            },
+                  "V2-G4":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  1393,
+                                "failed":  0
+                            },
+                  "V2-G5":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  28,
+                                "failed":  0
+                            },
+                  "V2-G6":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  1002,
+                                "failed":  0
+                            },
+                  "V2-G7":  {
+                                "verdict":  "PASS",
+                                "checks_in_program":  19,
+                                "failed":  0,
+                                "python_comparisons":  833,
+                                "python_mismatches":  0,
+                                "byte_flip_exit":  4,
+                                "tamper":  {
+                                               "bytes":  4640,
+                                               "changes_per_byte":  9,
+                                               "tried":  41760,
+                                               "missed":  0,
+                                               "tried_with_digest_recomputed":  41472,
+                                               "missed_with_digest_recomputed":  0,
+                                               "shortened_files":  4640,
+                                               "missed_shortened":  0
+                                           },
+                                "timing":  "QUIET",
+                                "planted":  24,
+                                "caught":  24
+                            }
+              },
+    "timing":  {
+                   "status":  "QUIET",
+                   "limit_percent":  15,
+                   "other_load_percent__before__during__after__or_-1_if_not_measured":  [
+                                                                                            13,
+                                                                                            12,
+                                                                                            14
+                                                                                        ],
+                   "tries":  1,
+                   "unit":  "picoseconds per operation, CA steps without receipts, the others with; percentiles over 1001 batch averages",
+                   "operations":  {
+                                      "CA_STEP_A001":  {
+                                                           "batch":  256,
+                                                           "p50":  32812,
+                                                           "p95":  40625
+                                                       },
+                                      "CA_STEP_BEST_RULE":  {
+                                                                "batch":  256,
+                                                                "p50":  15234,
+                                                                "p95":  21093
+                                                            },
+                                      "CA_STEP_WITH_NOTE":  {
+                                                                "batch":  256,
+                                                                "p50":  28515,
+                                                                "p95":  45703
+                                                            },
+                                      "REPAIR_64_TICKS":  {
+                                                              "batch":  4,
+                                                              "p50":  3475000,
+                                                              "p95":  5400000
+                                                          },
+                                      "TRAFFIC_32_MOTORS":  {
+                                                                "batch":  4,
+                                                                "p50":  27450000,
+                                                                "p95":  41150000
+                                                            },
+                                      "LONG_WALK_120":  {
+                                                            "batch":  1,
+                                                            "p50":  11600000,
+                                                            "p95":  16600000
+                                                        }
+                                  },
+                   "sink":  "2e3ff1e7afa87663"
+               },
+    "budget":  {
+                   "within":  true,
+                   "cpu_seconds_all_steps":  66.2,
+                   "wall_seconds_all_steps":  50.9,
+                   "gate_run":  {
+                                    "cpu_ms":  390,
+                                    "wall_ms":  426,
+                                    "peak_rss_bytes":  4415488
+                                },
+                   "note":  "processor time without linkers and helper shells; peak memory is that of the library program, not of the compiler"
+               }
+}

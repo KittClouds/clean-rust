@@ -1,0 +1,150 @@
+{
+ "standing": {
+  "works": "meets its gate on the final population",
+  "limited": "works inside a stated envelope"
+ },
+ "authority": "proposed; HOLD pending independent qualification",
+ "faculties": [
+  {
+   "id": "WV01",
+   "name": "PINCH",
+   "source": [
+    "src/wv_pinch.odin",
+    "src/wv_basis.odin"
+   ],
+   "gates": [
+    "WV-G02",
+    "WV-G03",
+    "WV-G04",
+    "WV-G05"
+   ],
+   "standing": "works",
+   "summary": "exact block projection for operators that are linear or linear times a sign-invariant gain"
+  },
+  {
+   "id": "WV02",
+   "name": "NORMLOCK",
+   "source": [
+    "src/wv_normlock.odin",
+    "src/wv_pinch.odin"
+   ],
+   "gates": [
+    "WV-G06",
+    "WV-G07"
+   ],
+   "standing": "works",
+   "summary": "norm-coupled operators; LayerNorm is refused unless every block sums to zero"
+  },
+  {
+   "id": "WV03",
+   "name": "SPECTRAL",
+   "source": [
+    "src/wv_fwht.odin"
+   ],
+   "gates": [
+    "WV-G08",
+    "WV-G09",
+    "WV-G10"
+   ],
+   "standing": "works",
+   "summary": "all channels, inverse, weighted channels with exact power-of-two denominators"
+  },
+  {
+   "id": "WV04",
+   "name": "CHROMATIC",
+   "source": [
+    "src/wv_chromatic.odin"
+   ],
+   "gates": [
+    "WV-G13",
+    "WV-G14"
+   ],
+   "standing": "limited",
+   "summary": "exact only if the declared interference graph is complete"
+  },
+  {
+   "id": "WV05",
+   "name": "CODEVEIL",
+   "source": [
+    "src/wv_codeveil.odin",
+    "src/wv_basis.odin"
+   ],
+   "gates": [
+    "WV-G17",
+    "WV-G18",
+    "WV-G19",
+    "WV-G20",
+    "WV-G21",
+    "WV-G22"
+   ],
+   "standing": "limited",
+   "summary": "shields supports of up to five distinct odd blocks; repeated factors and output signs change what counts"
+  },
+  {
+   "id": "WV06",
+   "name": "HOLO_DEMUX",
+   "source": [
+    "src/wv_holo.odin"
+   ],
+   "gates": [
+    "WV-G23",
+    "WV-G24"
+   ],
+   "standing": "limited",
+   "summary": "exact recovery, but always larger than the raw items; without checked frames the result is only conditional"
+  },
+  {
+   "id": "WV07",
+   "name": "PARALLAX",
+   "source": [
+    "src/wv_parallax.odin"
+   ],
+   "gates": [
+    "WV-G15",
+    "WV-G16"
+   ],
+   "standing": "limited",
+   "summary": "finds and locates one undeclared source per row, notices two; three can hide"
+  },
+  {
+   "id": "WV08",
+   "name": "PRISM",
+   "source": [
+    "src/wv_prism.odin"
+   ],
+   "gates": [
+    "WV-G25"
+   ],
+   "standing": "works",
+   "summary": "saves memory and transform work, never operator calls"
+  },
+  {
+   "id": "WV09",
+   "name": "AEGIS",
+   "source": [
+    "src/wv_aegis.odin",
+    "src/wv_types.odin"
+   ],
+   "gates": [
+    "WV-G11",
+    "WV-G26",
+    "WV-G27"
+   ],
+   "standing": "limited",
+   "summary": "detects accidents, not forgers; repairs only with spare channels"
+  },
+  {
+   "id": "WV10",
+   "name": "RENT",
+   "source": [
+    "src/wv_rent.odin"
+   ],
+   "gates": [
+    "WV-G28",
+    "WV-G29"
+   ],
+   "standing": "works",
+   "summary": "picks the cheapest legal route and falls back; prices were measured on this machine"
+  }
+ ]
+}

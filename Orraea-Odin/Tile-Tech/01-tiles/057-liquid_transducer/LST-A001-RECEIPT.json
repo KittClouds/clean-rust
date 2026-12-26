@@ -1,0 +1,130 @@
+{
+    "package":  "lst-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "owner-go-lst-a001-liquid-transducer-v01 sha256 96eff0c3f2507096602b74adc80be6e5b673bd1d18e8c42cd46bc085e920e6e7",
+    "origin":  "built clean from the charter; the starter package zip was not on this machine",
+    "gates":  {
+                  "LST-G0":  "PASS",
+                  "LST-G1":  "PASS",
+                  "LST-G2":  "PASS",
+                  "LST-G3":  "PASS",
+                  "LST-G4":  "PASS",
+                  "LST-G5":  "PASS",
+                  "LST-G6":  "PASS"
+              },
+    "run_json_sha256":  "77429dab8d94e14ee0aa1ce2e81cadb88b3cf879ec5c37306b9941e10d739a07",
+    "runs_byte_identical":  true,
+    "oracle":  [
+                   "ORACLE_FIELDS=88 JOURNAL_RECEIPTS=15 PROGRAMS=5",
+                   "ORACLE_VERIFY_MISMATCHES=0"
+               ],
+    "tamper_sweep":  "COLD_H_TAMPER_SWEEP tried=3156 missed=0 restored_loads=true",
+    "sibling_sha256":  {
+                           "chronocyte\\src\\chr_bitslice.odin":  "f97a8193e682afed648c38e713e84c163e6c12c83faf28af37f28c9c8a258e36",
+                           "chronocyte\\src\\chr_types.odin":  "8ae6f0f56b86d86bf88cb326eaf06681630be24167f65558afedefb25cf42427",
+                           "paladin\\src\\lattice.odin":  "2ee07aaddc1c23414a7040cf80cf7848533fb7bd30969ba3518ef25fbf446589"
+                       },
+    "counts":  {
+                   "ls1_pos":  4,
+                   "ls1_neg":  -4,
+                   "ls1_stuck":  0,
+                   "ls1_unconserved":  0,
+                   "ls1_max_asymmetry":  1,
+                   "esp_l1":  0,
+                   "esp_max_l1_64_starts":  1,
+                   "e8_spike_repaired":  1,
+                   "e8_tie_refused":  1,
+                   "robdd_parity_lanes":  64,
+                   "robdd_parity_ops":  4,
+                   "robdd_random_rules":  4096,
+                   "robdd_random_mismatches":  0,
+                   "protocol_liquid":  200,
+                   "protocol_rigid":  116,
+                   "protocol_decays_on_unknown":  157,
+                   "protocol_skip_unknown":  200,
+                   "protocol_sequences":  65536,
+                   "protocol_sequence_errors":  0,
+                   "latch_cell":  200,
+                   "latch_rigid":  0,
+                   "latch_liquid_only":  108,
+                   "ls7_hits":  2478,
+                   "ls7_crystal":  2177,
+                   "ls7_glitch_melts":  0,
+                   "ls7_mid_ramp_locks":  0,
+                   "ls7_a_wakes":  1,
+                   "ls7_d_false_wakes":  0,
+                   "ls7_false_melts":  0,
+                   "ls7_plain_hits":  2456,
+                   "ls7_rigid_hits":  1714,
+                   "sweep_runs":  200,
+                   "sweep_all_conditions_met":  174,
+                   "sweep_min_hits":  2399,
+                   "sweep_below_2350":  0,
+                   "sweep_glitch_melts":  14,
+                   "sweep_mid_ramp_locks":  6,
+                   "sweep_mid_ramp_corrupt":  3,
+                   "sweep_runs_a_woke":  193,
+                   "sweep_d_false_wakes":  0,
+                   "sweep_false_melts":  21,
+                   "sweep_false_melts_undone":  20,
+                   "sweep_crystals":  807,
+                   "sweep_crystals_wrong":  35,
+                   "sweep_hits":  491017,
+                   "sweep_plain_hits":  489329,
+                   "sweep_return_hits":  10235,
+                   "sweep_plain_return_hits":  9571,
+                   "wake_true":  4845,
+                   "wake_novel":  17,
+                   "wake_d1":  736,
+                   "wake_d2":  439,
+                   "wake_d3":  195,
+                   "wake_d4":  74,
+                   "wake_d5":  26,
+                   "wake_d6":  7,
+                   "drift_d0":  4,
+                   "drift_d1":  26,
+                   "drift_d2":  82,
+                   "drift_d3":  100,
+                   "drift_d4":  100,
+                   "drift_d6":  100,
+                   "drift_d8":  100,
+                   "restart_wake_tick":  24,
+                   "warm_allocs_10k":  0,
+                   "leaks":  0,
+                   "bad_frees":  0
+               },
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "cpu_before_percent":  10.4,
+                   "cpu_after_percent":  9.1,
+                   "CRYSTAL_TICK":  {
+                                        "p50_ps":  30371,
+                                        "p95_ps":  49511
+                                    },
+                   "COMPLEX_LIQUID":  {
+                                          "p50_ps":  12792,
+                                          "p95_ps":  15039
+                                      },
+                   "PALADIN_E8_ARMOR":  {
+                                            "p50_ps":  40332,
+                                            "p95_ps":  44433
+                                        },
+                   "CHRONOCYTE_ROBDD64":  {
+                                              "p50_ps":  36328,
+                                              "p95_ps":  53613
+                                          },
+                   "LIQUID_TICK":  {
+                                       "p50_ps":  33203,
+                                       "p95_ps":  48339
+                                   }
+               },
+    "resources":  {
+                      "cpu_seconds":  21.3,
+                      "wall_seconds":  28.5,
+                      "peak_working_set_mib":  398.8,
+                      "note":  "directly started processes; child compilers and oracle workers are not included"
+                  }
+}

@@ -1,0 +1,22 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "failed": "EN-G5: the Kraus step accepted a density matrix whose coherence is larger than any state allows",
+   "repair": "exact determinant test with 256-bit squares",
+   "evidence": "receipts/ATTEMPT01-GATES.json"
+  },
+  {
+   "attempt": 2,
+   "failed": "planted faults: 21 of 22 caught. A norm check that ignores the sqrt(2) part went unnoticed",
+   "repair": "a state with norm (2 + sqrt(2))/2 added to EN-G5. The first version of that test did not reach the check, so the next build missed the fault again; the check is now called directly",
+   "evidence": "receipts/ATTEMPT02-PLANTED-FAULTS.json"
+  },
+  {
+   "attempt": 3,
+   "failed": "build script: all gates and 22 of 22 faults passed, then writing the receipt did not finish within 400 s",
+   "repair": "a line from Get-Content carried drive objects that ConvertTo-Json kept walking; plain text is used now",
+   "evidence": "no file; seen in the session"
+  }
+ ]
+}
