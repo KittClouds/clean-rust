@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimesis</title>
+<style>
+:root { color-scheme: dark; --ink: #f1e9dc; --soft: #b9ad9e; --line: #5b4a5c; --lit: #ffc56b; --off: #35293a; --paper: #1b141f; --card: #271d2c; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 16px 40px; background: var(--paper); color: var(--ink); font: 16px/1.5 Georgia, serif; }
+main { max-width: 860px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 30px; font-weight: normal; }
+p { margin: 6px 0; color: var(--soft); max-width: 44em; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 14px 0; }
+button, select { font: 15px system-ui, sans-serif; color: inherit; background: #3a2c40; border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+button:hover { background: #4a3851; }
+button.main { background: var(--lit); border-color: var(--lit); color: #2a1a05; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+label { font: 15px system-ui, sans-serif; display: flex; gap: 8px; align-items: center; }
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.box { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+.box h2 { margin: 0 0 10px; font-size: 18px; font-weight: normal; }
+.box.real { border-color: #7fcf9b; }
+.box.fake { border-color: #ff8f7a; }
+.lights { display: grid; gap: 4px; justify-content: center; }
+.lights i { width: 100%; aspect-ratio: 1; border-radius: 5px; background: var(--off); }
+.lights i.on { background: var(--lit); }
+.lights i.differs { outline: 3px solid #ff8f7a; }
+#keys { display: grid; gap: 5px; justify-content: center; }
+#keys button { padding: 0; aspect-ratio: 1; border-radius: 7px; background: var(--off); }
+#keys button.on { background: var(--lit); border-color: var(--lit); }
+#keys button.word { aspect-ratio: auto; padding: 12px 20px; }
+#say { min-height: 3em; font-size: 18px; color: var(--ink); }
+#trail { font: 14px system-ui, sans-serif; }
+@media (max-width: 560px) { .boxes { gap: 8px; } .box { padding: 10px 6px; } }
+</style>
+<main>
+<h1>Mimesis</h1>
+<p>One of these boxes holds a real tile. In the other sits Mimesis, who has never seen the tile from inside. It could only poke it for a while, and now
+it pretends to be it. Your pokes go to both. Can you catch the fake?</p>
+<div class="row">
+<label>The tile <select id="tile"></select></label>
+<label>Mimesis may practise for <select id="budget"><option value="6">6 pokes</option><option value="25">25 pokes</option><option value="120" selected>120 pokes</option><option value="1000">1,000 pokes</option><option value="0">as long as it likes</option></select></label>
+<button id="again">Shuffle and play again</button>
+</div>
+<p id="about"></p>
+<div class="boxes">
+<div class="box" id="left"><h2>Left</h2><div class="lights"></div></div>
+<div class="box" id="right"><h2>Right</h2><div class="lights"></div></div>
+</div>
+<p id="how"></p>
+<div id="keys"></div>
+<div class="row" style="justify-content:center"><button id="any">Poke at random</button><button id="wake">Wake both up as new</button></div>
+<p id="trail" role="status"></p>
+<div class="row"><button class="main guess" data-g="left">The left one is the fake</button><button class="main guess" data-g="right">The right one is the fake</button><button class="guess" data-g="none">I can't tell them apart</button></div>
+<p id="say" role="status"></p>
+<p id="score"></p>
+</main>
+<script>
+"use strict"
+// RULE-BEGIN
+const M64 = (1n << 64n) - 1n
+const stir = x => {
+  let z = (x + 0x9E3779B9) >>> 0
+  z = Math.imul(z ^ z >>> 16, 0x85EBCA6B)
+  z = Math.imul(z ^ z >>> 13, 0xC2B2AE35)
+  return (z ^ z >>> 16) >>> 0
+}
+function diceFrom(seed) {
+  const d = Uint32Array.of(stir(seed), stir((seed ^ 0x9E3779B9) >>> 0), seed, 1)
+  const roll = () => {
+    const x = d[0] + d[1] + d[3] >>> 0
+    d[3]++
+    d[0] = d[1] ^ d[1] >>> 9
+    d[1] = d[2] + (d[2] << 3)
+    d[2] = (d[2] << 21 | d[2] >>> 11) + x
+    return x
+  }
+  for (let i = 0; i < 15; i++) roll()
+  return {roll, below: n => Math.floor(roll() * n / 4294967296), big: () => BigInt(roll()) << 32n | BigInt(roll())}
+}
+const low = n => (1n << BigInt(n)) - 1n
+const bit = (x, i) => Number(x >> BigInt(i) & 1n)
+const at = i => 1n << BigInt(i)
+
+// The real tiles. A tile is a start and a step: [state, input] -> [state, answer].
+const sheet = v => { let y = 0n, r = v; for (let k = 0; k < 8; k++) { y |= BigInt(r) << BigInt(8 * k); r = (r ^ (r << 1 | r >> 7) ^ (r >> 1 | r << 7)) & 255 } return y }
+const inspect = x => {
+  let y = 0n
+  const c = (i, j) => bit(x, (i & 7) + 8 * (j & 7))
+  for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) if (c(i - 1, j) ^ c(i, j) ^ c(i + 1, j) ^ c(i, j + 1)) y |= at(i + 8 * j)
+  return y
+}
+const heal = x => {
+  const p = [x >> 3 & 1 ^ x & 1 ^ x >> 1 & 1, x >> 4 & 1 ^ x & 1 ^ x >> 2 & 1, x >> 5 & 1 ^ x >> 1 & 1 ^ x >> 2 & 1]
+  const wrong = [-1, 3, 4, 0, 5, 1, 2, -2][p[0] | p[1] << 1 | p[2] << 2]
+  return wrong === -1 ? x & 7 : wrong === -2 ? x & 7 | 16 : (x ^ 1 << wrong) & 7 | 8
+}
+const listen = ([a, b], x) => {
+  if (x === 0 || x > 3) return [[a, b], 0]
+  a = Math.min(a + 1, 9); b = Math.min(b + 1, 9)
+  if (x === 1) a = 0
+  if (x === 2 && a <= 3) b = 0
+  return [[a, b], x === 3 && b <= 3 ? 1 : 0]
+}
+const still = f => (z, x) => [z, f(x)]
+const TILES = {
+  sheet: {ins: 8, outs: 64, start: 0, step: still(x => sheet(Number(x)))},
+  inspector: {ins: 64, outs: 64, start: 0, step: still(inspect)},
+  healer: {ins: 6, outs: 5, start: 0, step: still(x => BigInt(heal(Number(x))))},
+  listener: {ins: 3, outs: 1, start: [9, 9], memory: true, step: (z, x) => { const [n, y] = listen(z, Number(x)); return [n, BigInt(y)] }},
+  scrambler: {ins: 32, outs: 32, start: 0, step: still(x => BigInt(stir(Number(x))))},
+}
+
+class Enough extends Error {}
+// All that Mimesis gets to see of a tile.
+function box(tile, budget) {
+  let z = tile.start
+  const b = {ins: tile.ins, outs: tile.outs, pokes: 0,
+    wake() { z = tile.start },
+    poke(x) { if (budget && b.pokes >= budget) throw new Enough(); b.pokes++; let y; [z, y] = tile.step(z, x); return y },
+    ask(x) { b.wake(); return b.poke(x) }}
+  return b
+}
+
+// Wire w is on if an odd number of its terms is on; a term is on if all its wires are.
+const says = (terms, x) => { let y = 0; for (const t of terms) if ((t & x) === t) y ^= 1; return y }
+
+function learnFormulas(b, dice) {
+  const m = {kind: 0, ins: b.ins, outs: b.outs, terms: Array.from({length: b.outs}, () => []), sure: 0n}
+  const pool = []
+  const fits = (w, terms) => pool.every(([x, y]) => says(terms, x) === bit(y, w))
+  const grow = n => { while (pool.length < n) { const x = dice.big() & low(b.ins); pool.push([x, b.ask(x)]) } }
+  try {
+    const zero = b.ask(0n)
+    for (let w = 0; w < b.outs; w++) if (bit(zero, w)) m.terms[w].push(0n)
+    for (let j = 0; j < b.ins; j++) {
+      const y = b.ask(at(j)) ^ zero
+      for (let w = 0; w < b.outs; w++) if (bit(y, w)) m.terms[w].push(at(j))
+    }
+    grow(64)
+    let left = []
+    const look = () => { left = []; for (let w = 0; w < b.outs; w++) if (!fits(w, m.terms[w])) left.push(w) }
+    look()
+    if (left.length) { grow(512); look() }
+    for (const w of left) {
+      const found = fewWires(b, pool, w, bit(zero, w))
+      if (found) m.terms[w] = found
+    }
+    // The doubter
+    const wrong = new Set(left.filter(w => !fits(w, m.terms[w])))
+    for (let n = 0; n < 2048 && wrong.size < b.outs; n++) {
+      const x = dice.below(2) ? dice.big() & low(b.ins) : at(dice.below(b.ins)) ^ at(dice.below(b.ins)), y = b.ask(x)
+      for (let w = 0; w < b.outs; w++) if (!wrong.has(w) && says(m.terms[w], x) !== bit(y, w)) wrong.add(w)
+    }
+    for (let w = 0; w < b.outs; w++) if (!wrong.has(w)) m.sure |= at(w)
+  } catch (e) { if (!(e instanceof Enough)) throw e }
+  return m
+}
+function fewWires(b, pool, w, atZero) {
+  const wires = [], table = [atZero]
+  let mask = 0n
+  const index = x => wires.reduce((i, j, k) => i | bit(x, j) << k, 0)
+  const word = e => wires.reduce((x, j, k) => e >> k & 1 ? x | at(j) : x, 0n)
+  for (let i = 0; i < pool.length;) {
+    const [x, all] = pool[i], y = bit(all, w)
+    if (table[index(x)] === y) { i++; continue }
+    if (wires.length === 8) return null
+    let sure = x & mask, left = [...Array(b.ins).keys()].filter(j => bit(x & ~mask, j))
+    while (left.length > 1) {
+      const half = left.slice(left.length >> 1), h = half.reduce((s, j) => s | at(j), 0n)
+      if (bit(b.ask(sure | h), w) === y) left = half
+      else { sure |= h; left = left.slice(0, left.length >> 1) }
+    }
+    if (!left.length) return null
+    wires.push(left[0]); mask |= at(left[0])
+    for (let e = 1 << wires.length - 1; e < 1 << wires.length; e++) table[e] = bit(b.ask(word(e)), w)
+  }
+  for (let s = 1; s < table.length; s <<= 1) for (let i = 0; i < table.length; i++) if (i & s) table[i] ^= table[i ^ s]
+  const terms = []
+  table.forEach((t, e) => { if (t) terms.push(word(e)) })
+  return terms.sort((p, q) => p < q ? -1 : p > q ? 1 : 0)
+}
+
+// Two pasts are one state until some future tells them apart. Futures stand in a tree, states at its leaves.
+function learnTable(b, dice) {
+  const L = 1 << b.ins, access = [[]], next = [], say = []
+  let sure = false
+  const lead = past => { b.wake(); let y = 0n; for (const a of past) y = b.poke(BigInt(a)); return y }
+  const leaf = q => ({q})
+  let tree = leaf(0)
+  const leaves = [tree]
+  const sift = (past, node) => {
+    while (node.q === undefined) {
+      const y = lead([...past, ...node.future])
+      if (!node.kids.has(y)) { const n = leaf(access.length); access.push(past); node.kids.set(y, n); leaves.push(n) }
+      node = node.kids.get(y)
+    }
+    return node.q
+  }
+  const fill = () => { while (next.length < access.length) {
+    const q = next.length
+    next.push(new Array(L).fill(0)); say.push(new Array(L).fill(0n))
+    for (let a = 0; a < L; a++) { say[q][a] = lead([...access[q], a]); next[q][a] = sift([...access[q], a], tree) }
+  } }
+  const after = past => past.reduce((q, a) => next[q][a], 0)
+  const learn = (walk, truth) => {
+    let lo = 0, hi = walk.length - 1
+    while (hi - lo > 1) {
+      const mid = lo + hi >> 1
+      if (lead([...access[after(walk.slice(0, mid))], ...walk.slice(mid)]) === truth) lo = mid; else hi = mid
+    }
+    const from = after(walk.slice(0, lo)), old = next[from][walk[lo]], future = walk.slice(lo + 1), node = leaves[old]
+    const said = lead([...access[old], ...future])
+    delete node.q
+    node.future = future; node.kids = new Map([[said, leaves[old] = leaf(old)]])
+    for (let q = 0; q < next.length; q++) for (let a = 0; a < L; a++) if (next[q][a] === old) next[q][a] = sift([...access[q], a], node)
+    fill()
+  }
+  try {
+    fill()
+    for (let right = 0; right < 512;) {
+      const start = dice.below(2) ? access[dice.below(access.length)] : []
+      const walk = [...start], extra = 1 + dice.below(40)
+      for (let i = 0; i < extra; i++) walk.push(dice.below(L))
+      b.wake()
+      let q = 0, off = -1, truth = 0n
+      for (let i = 0; i < walk.length && off < 0; i++) {
+        truth = b.poke(BigInt(walk[i]))
+        if (truth !== say[q][walk[i]]) off = i
+        q = next[q][walk[i]]
+      }
+      if (off < 0) right++; else { right = 0; learn(walk.slice(0, off + 1), truth) }
+    }
+    sure = true
+  } catch (e) { if (!(e instanceof Enough)) throw e }
+  // Numbered as they are first reached, the states no longer show how they were found.
+  const name = new Map([[0, 0]]), line = [0], rows = []
+  for (const q of line) rows.push((next[q] || new Array(L).fill(0)).map((n, a) => {
+    if (!name.has(n)) { name.set(n, line.length); line.push(n) }
+    return [name.get(n), say[q] ? say[q][a] : 0n]
+  }))
+  return {kind: 2, ins: b.ins, outs: b.outs, rows, sure: sure ? low(b.outs) : 0n}
+}
+
+function study(tile, budget, seed) {
+  const b = box(tile, budget), m = tile.memory ? learnTable(b, diceFrom(seed)) : learnFormulas(b, diceFrom(seed))
+  m.pokes = b.pokes
+  return m
+}
+// The mask as a tile of its own
+const wear = m => ({ins: m.ins, outs: m.outs, start: 0, step: m.kind === 2 ? (z, x) => m.rows[z][Number(x)]
+  : (z, x) => [z, m.terms.reduce((y, t, w) => says(t, x) ? y | at(w) : y, 0n)]})
+const fold = (h, v) => {
+  let z = (h ^ v) * 0xBF58476D1CE4E5B9n & M64
+  z = (z ^ z >> 27n) * 0x94D049BB133111EBn & M64
+  return z ^ z >> 31n
+}
+function face(m) {
+  let h = [m.ins, m.outs].reduce((h, v) => fold(h, BigInt(v)), 0x4D494D4553495301n)
+  h = fold(fold(h, m.sure), BigInt(m.kind))
+  if (m.kind === 0) m.terms.forEach((t, w) => { if (bit(m.sure, w)) { h = fold(h, BigInt(t.length)); for (const v of t) h = fold(h, v) } })
+  else { h = fold(h, BigInt(m.rows.length)); for (const row of m.rows) for (const [n, y] of row) h = fold(fold(h, BigInt(n)), y) }
+  return h
+}
+// A walk on which two tiles answer differently, or null. Only pokes for which the page has a button.
+function difference(a, b, tries, seed) {
+  const d = diceFrom(seed)
+  for (let t = 0; t < tries; t++) {
+    let p = a.start, q = b.start
+    const walk = [], steps = a.ins === 3 ? 12 : 1
+    for (let i = 0; i < steps; i++) {
+      const x = t < a.ins && steps === 1 ? at(t) : a.ins === 3 ? BigInt(1 + d.below(4)) : d.big() & low(a.ins)
+      let u, v
+      walk.push(x);
+      [p, u] = a.step(p, x); [q, v] = b.step(q, x)
+      if (u !== v) return walk
+    }
+  }
+  return null
+}
+// RULE-END
+
+const TEXT = {
+  sheet: ["Healing sheet", "Eight switches grow a sheet of 64 cells. Each row is made from the one above it: a cell is lit if an odd number of the three above it is.", "Flip the switches.", 8, 8],
+  inspector: ["Sheet inspector", "You draw on 64 cells, and it lights up wherever a cell, its left and right neighbours and the one below add up to an odd number.", "Draw on the cells.", 8, 8],
+  healer: ["Little healer", "Six cells hold a number of three bits, twice over. It shows the number (first three lights), and says whether it mended one cell (fourth) or gave up (fifth).", "Flip the cells.", 6, 5],
+  listener: ["Listener", "It waits for A, then B, then C, with at most two others in between each. Then it lights up. It remembers what you pressed.", "Press the letters.", 4, 1],
+  scrambler: ["Scrambler", "Thirty-two switches in, thirty-two lights out, stirred until nothing is recognisable. Nobody can learn this one by poking.", "Flip the switches.", 8, 8],
+}
+const $ = id => document.getElementById(id)
+for (const k in TEXT) $("tile").add(new Option(TEXT[k][0], k))
+let real, mask, fake, sides, x, open, shown, won = 0, played = 0, round = 1
+const num = n => n.toLocaleString("en-US")
+
+function lights(id, n, wide) {
+  const g = document.querySelector(`#${id} .lights`)
+  g.style.gridTemplateColumns = `repeat(${wide}, minmax(0, ${wide > 5 ? 34 : wide > 1 ? 44 : 96}px))`
+  g.replaceChildren(...Array.from({length: n}, () => document.createElement("i")))
+}
+function start() {
+  const kind = $("tile").value
+  real = TILES[kind]
+  $("about").textContent = TEXT[kind][1]
+  $("how").textContent = TEXT[kind][2]
+  $("say").textContent = "Mimesis is practising…"
+  const seed = Math.random() * 4294967296 >>> 0
+  mask = study(real, Number($("budget").value), seed)
+  fake = wear(mask)
+  sides = seed & 1 ? {left: real, right: fake} : {left: fake, right: real}
+  x = 0n; open = true
+  for (const id of ["left", "right"]) { $(id).className = "box"; $(id).firstElementChild.textContent = id === "left" ? "Left" : "Right"; lights(id, real.outs, TEXT[kind][4]) }
+  const letters = kind === "listener"
+  const keys = letters ? [["A", 1n], ["B", 2n], ["C", 3n], ["something else", 4n]] : [...Array(real.ins).keys()].map(j => [null, at(j)])
+  $("keys").style.gridTemplateColumns = letters ? "repeat(4, auto)" : `repeat(${TEXT[kind][3]}, minmax(0, 38px))`
+  $("keys").replaceChildren(...keys.map(([word, v], j) => {
+    const k = document.createElement("button")
+    if (word) { k.textContent = word; k.className = "word"; k.onclick = () => poke(v) }
+    else { k.setAttribute("aria-label", `Switch ${j + 1}`); k.setAttribute("aria-pressed", "false"); k.onclick = () => poke(x ^ v) }
+    return k
+  }))
+  $("wake").hidden = !letters
+  wake()
+  $("say").textContent = `Mimesis had ${num(mask.pokes)} pokes. Which one is it?`
+  for (const g of document.querySelectorAll(".guess")) g.disabled = false
+}
+function wake() {
+  shown = {left: sides.left.start, right: sides.right.start}
+  $("trail").textContent = ""
+  if (real.memory) for (const i of document.querySelectorAll(".lights i")) i.className = ""
+  else poke(0n, true)
+}
+function poke(v, quiet) {
+  x = v
+  const y = {}
+  for (const id of ["left", "right"]) [shown[id], y[id]] = sides[id].step(shown[id], v)
+  const off = y.left ^ y.right
+  for (const id of ["left", "right"]) document.querySelectorAll(`#${id} .lights i`).forEach((e, w) => { e.className = (bit(y[id], w) ? "on" : "") + (!open && bit(off, w) ? " differs" : "") })
+  if (!real.memory) [...$("keys").children].forEach((k, j) => { k.classList.toggle("on", !!bit(v, j)); k.setAttribute("aria-pressed", String(!!bit(v, j))) })
+  if (real.memory && !quiet) $("trail").textContent = ($("trail").textContent + " " + (["", "A", "B", "C", "·"][Number(v)]) + (y.left | y.right ? "!" : "")).slice(-60)
+}
+function guess(g) {
+  if (!open) return
+  open = false; played++
+  const truth = sides.left === fake ? "left" : "right", all = mask.sure === low(mask.outs)
+  const walk = all ? null : difference(real, fake, 4000, round)
+  const right = walk ? g === truth : g === "none"
+  won += right
+  for (const id of ["left", "right"]) {
+    $(id).classList.add(id === truth ? "fake" : "real")
+    $(id).firstElementChild.textContent = id === truth ? "Mimesis" : "The real one"
+  }
+  let say
+  if (walk) say = right ? "Caught! " : g === "none" ? "There was a difference. " : "Fooled you. That was the real one. "
+  else say = g === "none" ? "Right. Nobody can tell them apart by poking. " : `Whatever you saw, it wasn't a difference: they give the same answers${g === truth ? ", though you did point at the copy" : ""}. `
+  const n = [...Array(mask.outs).keys()].filter(w => bit(mask.sure, w)).length
+  say += all ? `Mimesis is sure of itself after ${num(mask.pokes)} pokes.` : n ? `Mimesis was sure of ${n} of its ${mask.outs} lights.` : `Mimesis wasn't sure of anything after ${num(mask.pokes)} pokes.`
+  if (walk) { if (real.memory) wake(); for (const v of walk) poke(v); say += real.memory ? " Here is a tune on which they part." : " Here is a poke on which they part." }
+  $("say").textContent = say
+  $("score").textContent = `${won} right of ${played}`
+  for (const b of document.querySelectorAll(".guess")) b.disabled = true
+  round++
+}
+$("tile").onchange = $("budget").onchange = $("again").onclick = start
+$("wake").onclick = wake
+$("any").onclick = () => poke(real.memory ? BigInt(1 + Math.floor(Math.random() * 4)) : diceFrom(Math.random() * 4294967296 >>> 0).big() & low(real.ins))
+for (const b of document.querySelectorAll(".guess")) b.onclick = () => guess(b.dataset.g)
+start()
+</script>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MORPH-00A · The Multicellular Observatory (Basecamp I)</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --fg:#e6edf3; --muted:#8b949e; --acc:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--fg); display:flex; flex-direction:column; height:100vh; }
+  header { padding:12px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:var(--card); }
+  header h1 { font-size:15px; margin:0; font-weight:600; letter-spacing:0.3px; }
+  header span { font-size:12px; color:var(--muted); }
+  main { flex:1; display:grid; grid-template-columns:1fr 310px; gap:14px; padding:14px; overflow:hidden; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; display:flex; flex-direction:column; }
+  canvas { width:100%; height:100%; display:block; }
+  .controls { display:flex; gap:8px; align-items:center; margin-top:10px; }
+  button, input[type=file] { background:#21262d; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  button:hover { border-color:var(--acc); }
+  input[type=range] { flex:1; }
+  .stat { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #21262d; font-size:12px; }
+  .stat b { font-family:ui-monospace,monospace; }
+  .badge { display:inline-block; padding:2px 7px; border-radius:10px; font-size:11px; font-weight:600; margin-left:6px; }
+  .b-ok { background:#123c24; color:var(--ok); } .b-warn { background:#3c2d0b; color:var(--warn); } .b-bad { background:#441819; color:var(--bad); }
+  .legend { font-size:11px; color:var(--muted); margin-top:auto; line-height:1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MORPH-00A · The Multicellular Observatory <span class="badge b-warn">PROPOSED / HOLD</span></h1>
+  <span>Read-only playback driven strictly by real Odin trace · zero simulation influence</span>
+</header>
+<main>
+  <div class="panel">
+    <canvas id="cv"></canvas>
+    <div class="controls">
+      <button id="playBtn">Play</button>
+      <input id="scrub" type="range" min="0" max="0" value="0" />
+      <span id="tickLbl" style="font-family:ui-monospace,monospace;font-size:12px;min-width:66px;text-align:right">t=0</span>
+      <input id="fileIn" type="file" accept=".json" title="Load observatory_trace.json" />
+    </div>
+  </div>
+  <div class="panel">
+    <div class="stat"><span>Population</span><b id="sPop">—</b></div>
+    <div class="stat"><span>Task Competence</span><b id="sAcc">—</b></div>
+    <div class="stat"><span>Active Communities</span><b id="sComm">—</b></div>
+    <div class="stat"><span>Famine</span><b id="sFam">OFF</b></div>
+    <div class="stat"><span>Partition</span><b id="sPart">OFF</b></div>
+    <div class="stat"><span>Mean Energy R_t</span><b id="sEng">—</b></div>
+    <div class="stat"><span>Mean Skill X_t</span><b id="sSk">—</b></div>
+    <div class="stat"><span>Useful K_t (edge 0)</span><b id="sKu">—</b></div>
+    <div class="stat"><span>Spurious K_t (edge 2)</span><b id="sKs">—</b></div>
+    <div class="legend">
+      <b>Visual Encoding (Actual State):</b><br/>
+      • Node color = emergent community <code>comm_id</code> (A_t)<br/>
+      • Node radius = local energy reserve <code>R_t</code><br/>
+      • Solid ring arcs = permeability <code>K_t</code> on useful links<br/>
+      • Dashed chords = permeability <code>K_t</code> on spurious links<br/>
+      • Inner crossbars = 4-channel skill vector <code>X_t</code><br/><br/>
+      Load <code>observatory_trace.json</code> (auto-fetched if served beside this HTML) to inspect real Basecamp I dynamics.
+    </div>
+  </div>
+</main>
+<script>
+const PALETTE = ['#58a6ff','#3fb950','#d29922','#f778ba','#bc8cff','#39c5cf','#ff7b72','#79c0ff','#a5d6ff','#56d364','#e3b341','#ffa198','#d2a8ff','#7ee787','#f0883e','#c9d1d9'];
+let trace = null, idx = 0, timer = null;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const scrub = document.getElementById('scrub'), playBtn = document.getElementById('playBtn');
+
+function resize() {
+  const r = cv.parentElement.getBoundingClientRect();
+  cv.width = Math.max(300, r.width - 24);
+  cv.height = Math.max(300, r.height - 64);
+  draw();
+}
+window.addEventListener('resize', resize);
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!trace || !trace.frames.length) {
+    ctx.fillStyle = '#8b949e'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('Load observatory_trace.json to view real MORPH-00A state trajectories.', cv.width/2, cv.height/2);
+    return;
+  }
+  const fr = trace.frames[idx], N = fr.cells.length;
+  const cx = cv.width/2, cy = cv.height/2, R = Math.min(cv.width, cv.height) * 0.37;
+  const pos = fr.cells.map((c, i) => {
+    const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+    return [cx + Math.cos(a) * R, cy + Math.sin(a) * R];
+  });
+  if (fr.part) {
+    ctx.save(); ctx.setLineDash([6,6]); ctx.strokeStyle = '#f85149'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy - R - 45); ctx.lineTo(cx, cy + R + 45); ctx.stroke(); ctx.restore();
+  }
+  // Edges: edge 0 = useful ring neighbor (i+1)%N, edge 2 = spurious opposite (i+N/2)%N
+  for (let i = 0; i < N; i++) {
+    const c = fr.cells[i];
+    const ku = c.k[0] || 2, ks = c.k[2] || 2;
+    const j1 = (i + 1) % N, j2 = (i + (N>>1)) % N;
+    ctx.strokeStyle = `rgba(63,185,80,${Math.min(1, ku/128)})`;
+    ctx.lineWidth = 1 + (ku/128) * 5;
+    ctx.beginPath(); ctx.moveTo(pos[i][0], pos[i][1]); ctx.lineTo(pos[j1][0], pos[j1][1]); ctx.stroke();
+    if (ks > 4) {
+      ctx.save(); ctx.setLineDash([3,4]);
+      ctx.strokeStyle = `rgba(248,81,73,${Math.min(0.85, ks/128)})`;
+      ctx.lineWidth = 0.7 + (ks/128) * 3;
+      ctx.beginPath(); ctx.moveTo(pos[i][0], pos[i][1]); ctx.lineTo(pos[j2][0], pos[j2][1]); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  // Nodes
+  let sumE = 0, sumSk = 0, sumKu = 0, sumKs = 0;
+  for (let i = 0; i < N; i++) {
+    const c = fr.cells[i], [x, y] = pos[i];
+    const rad = 11 + Math.min(18, Math.sqrt(Math.max(0, c.e)) * 0.6);
+    ctx.fillStyle = PALETTE[c.c % PALETTE.length];
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#0d1117'; ctx.lineWidth = 2; ctx.stroke();
+    // 4-channel mini skill bars inside node
+    const bw = 3, gap = 1, bx0 = x - 7.5;
+    for (let ch = 0; ch < 4; ch++) {
+      const h = Math.max(2, (c.s[ch] / 112) * 14);
+      ctx.fillStyle = '#0d1117';
+      ctx.fillRect(bx0 + ch*(bw+gap), y + 6 - h, bw, h);
+    }
+    ctx.fillStyle = '#e6edf3'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(String(c.id), x, y - rad - 4);
+    sumE += c.e; sumSk += (c.s[0]+c.s[1]+c.s[2]+c.s[3])/4; sumKu += c.k[0]||0; sumKs += c.k[2]||0;
+  }
+  document.getElementById('tickLbl').textContent = `t=${fr.t}`;
+  document.getElementById('sPop').textContent = trace.pop;
+  document.getElementById('sAcc').textContent = `${fr.acc.toFixed(2)}%`;
+  document.getElementById('sComm').textContent = String(fr.comms);
+  document.getElementById('sFam').textContent = fr.famine ? 'ACTIVE' : 'OFF';
+  document.getElementById('sFam').style.color = fr.famine ? '#f85149' : '#3fb950';
+  document.getElementById('sPart').textContent = fr.part ? 'ACTIVE' : 'OFF';
+  document.getElementById('sPart').style.color = fr.part ? '#f85149' : '#3fb950';
+  document.getElementById('sEng').textContent = (sumE/N).toFixed(1);
+  document.getElementById('sSk').textContent = (sumSk/N).toFixed(1);
+  document.getElementById('sKu').textContent = (sumKu/N).toFixed(1);
+  document.getElementById('sKs').textContent = (sumKs/N).toFixed(1);
+}
+
+function loadTrace(obj) {
+  trace = obj; idx = 0; scrub.max = Math.max(0, obj.frames.length - 1); scrub.value = 0; draw();
+}
+scrub.oninput = () => { idx = Number(scrub.value); draw(); };
+playBtn.onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; playBtn.textContent = 'Play'; return; }
+  playBtn.textContent = 'Pause';
+  timer = setInterval(() => { if (!trace) return; idx = (idx + 1) % trace.frames.length; scrub.value = idx; draw(); }, 180);
+};
+document.getElementById('fileIn').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader(); rd.onload = () => loadTrace(JSON.parse(rd.result)); rd.readAsText(f);
+};
+fetch('observatory_trace.json').then(r => r.ok ? r.json() : null).then(d => { if (d) loadTrace(d); }).catch(()=>{});
+resize();
+</script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariadne</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 16px; background: #10161a; color: #e9e4d8; font: 16px/1.5 Georgia, serif; }
+main { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 8px 28px; align-items: start; }
+header { grid-column: 1 / 3; }
+h1 { margin: 0 0 4px; font-size: 28px; font-weight: normal; }
+p { margin: 8px 0; color: #aab4b4; max-width: 46em; }
+canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; background: #172126; touch-action: none; cursor: pointer; }
+#look { image-rendering: pixelated; aspect-ratio: 2; border-radius: 4px; }
+section { margin-bottom: 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+button, select { font: 15px system-ui, sans-serif; color: inherit; background: #22313a; border: 1px solid #46606b; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #2c3f4a; }
+button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid #e9e4d8; outline-offset: 2px; }
+label { font: 15px system-ui, sans-serif; display: flex; align-items: center; gap: 8px; }
+input[type=range] { flex: 1; min-width: 120px; accent-color: #f0b63c; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: #f0b63c; }
+#secret { font-size: 22px; min-height: 1.5em; color: #8fd6a4; margin: 0; }
+#secret.gone { color: #ff8a73; }
+#say { min-height: 4.5em; margin: 4px 0 0; }
+.key { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -1px; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } header { grid-column: 1; } }
+</style>
+<main>
+<header>
+<h1>Ariadne</h1>
+<p>The squares hold one secret together. The round healers between them keep it safe, and each sees only its neighbours. Every healer
+carries its own instructions, and those can break too. Nobody is in charge.</p>
+</header>
+<div><canvas id="sheet" width="900" height="900" tabindex="0" aria-label="The sheet. Click a square to hurt it, a healer to break it."></canvas></div>
+<div>
+<section>
+<p id="secret" role="status"></p>
+<p id="say"></p>
+</section>
+<section>
+<p>Click a square to hurt it. Click a healer to break it.</p>
+<div class="row"><label>A broken healer <select id="enemy"><option value="blank">goes blank</option><option value="junk">fills with junk</option><option value="mad">goes mad</option><option value="cancer" selected>becomes a cancer</option></select></label></div>
+<div class="row"><label><input type="checkbox" id="mend" checked> Healers mend each other</label></div>
+<div class="row"><label style="flex:1">Everything breaks <input type="range" id="harm" min="0" max="5" value="0"></label><span id="harmsay"></span></div>
+</section>
+<section class="row">
+<button id="fire">Set a corner on fire</button>
+<button id="pause">Pause</button>
+<button id="fresh">New sheet</button>
+<label>Size <select id="size"><option>5</option><option selected>9</option><option>13</option></select></label>
+<label>Speed <select id="speed"><option value="6">slow</option><option value="2" selected>calm</option><option value="1">quick</option><option value="0">fast</option></select></label>
+</section>
+<section>
+<p id="lookname"></p>
+<canvas id="look" width="16" height="8" style="cursor:default"></canvas>
+</section>
+<p><span class="key" style="background:#f0b63c"></span> a hurt square<br><span class="key" style="background:#58b8e8"></span> hurt the other way (right click, or shift)<br><span class="key" style="background:#fff3c4"></span> a healer that notices something odd</p>
+</div>
+</main>
+<script>
+"use strict"
+// RULE-BEGIN
+const WORDS = 128, LIST = 115, VALUES = 123, AGE = 127, FAR = 62, SPAN = 18, BUDGET = 6000
+const scramble = x => {
+  let z = (x + 0x9E3779B9) >>> 0
+  z = Math.imul(z ^ z >>> 16, 0x85EBCA6B)
+  z = Math.imul(z ^ z >>> 13, 0xC2B2AE35)
+  return (z ^ z >>> 16) >>> 0
+}
+function roll(d) {
+  const x = d[0] + d[1] + d[3] >>> 0
+  d[3]++
+  d[0] = d[1] ^ d[1] >>> 9
+  d[1] = d[2] + (d[2] << 3)
+  d[2] = (d[2] << 21 | d[2] >>> 11) + x
+  return x
+}
+function diceFrom(seed) {
+  const d = Uint32Array.of(scramble(seed), scramble((seed ^ 0x9E3779B9) >>> 0), seed, 1)
+  for (let i = 0; i < 15; i++) roll(d)
+  return d
+}
+const below = (d, n) => Math.floor(roll(d) * n / 4294967296)
+const chance = (d, rate) => Math.floor(roll(d) * 1000000 / 4294967296) < rate
+
+function create(d, healthy, seed) {
+  const w = {d, healthy, cells: [new Uint8Array(d * d), new Uint8Array(d * d)], tiles: [], whole: [], order: [], enemy: healthy, junk: false, tied: false, fast: true,
+    rates: {cell: 0, look: 0, tile: 0, wire: 0}, dice: diceFrom(seed), moments: 0}
+  for (let i = 0; i <= d; i++) for (let j = 0; j <= d; j++) {
+    const ii = i > 0 && i < d, jj = j > 0 && j < d
+    if (!(ii && jj || ((i + j) % 2 === 0 ? ii : jj))) continue
+    w.tiles[i * SPAN + j] = healthy.slice()
+    w.whole[i * SPAN + j] = true
+    w.order.push([i, j])
+  }
+  return w
+}
+const tileAt = (w, i, j) => i < 0 || j < 0 || i > w.d || j > w.d ? undefined : w.tiles[i * SPAN + j]
+function stone(w, i, j, di, dj, word) {
+  if (word < VALUES || !(di & dj & 1)) return 0xFFFF
+  const r = i + (di - 1 >> 1), c = j + (dj - 1 >> 1)
+  return r >= 0 && c >= 0 && r < w.d && c < w.d ? 0 : 0xFFFF
+}
+const sign4 = x => x << 28 >> 28
+const named = (di, dj) => di >= -1 && di <= 1 && dj >= -1 && dj <= 1
+function lie(k, word) { const x = scramble((k.lies ^ word) >>> 0); return x & 1 ? x >>> 16 : 0 }
+function odd(w, i, j) {
+  const cells = w.cells[i + j & 1]
+  let sum = 0
+  for (let r = Math.max(i - 1, 0); r <= Math.min(i, w.d - 1); r++) for (let c = Math.max(j - 1, 0); c <= Math.min(j, w.d - 1); c++) sum ^= cells[r * w.d + c]
+  return sum
+}
+function turnCell(w, i, j, di, dj) {
+  const r = i + (di - 1 >> 1), c = j + (dj - 1 >> 1)
+  if ((di & dj & 1) && r >= 0 && c >= 0 && r < w.d && c < w.d) w.cells[i + j & 1][r * w.d + c] ^= 1
+}
+function noteWhole(w, at) {
+  const t = w.tiles[at]
+  for (let k = 0; k < VALUES; k++) if (t[k] !== w.healthy[k]) return w.whole[at] = false
+  w.whole[at] = true
+}
+// One waking, instruction by instruction.
+function runBody(w, i, j, k) {
+  const r = new Uint16Array(16), at = i * SPAN + j, self = w.tiles[at]
+  r[15] = k.dice
+  let pc = 0, turned = false, held = -1
+  for (let n = 0; n < BUDGET && pc < WORDS; n++) {
+    const code = self[pc++], a = code >> 8 & 15, b = code >> 4 & 15, c = code & 15, low = code << 24 >> 24
+    switch (code >> 12) {
+      case 0: return
+      case 1: r[a] = code & 255; break
+      case 2: r[a] += low; break
+      case 3: {
+        const word = r[b], who = r[c], di = sign4(who >> 4), dj = sign4(who)
+        if (word >= WORDS || who > 255 || !named(di, dj)) r[a] = 0xFFFF
+        else if (!di && !dj) r[a] = self[word]
+        else if (k.wires >> (di + 1) * 3 + dj + 1 & 1) r[a] = lie(k, word)
+        else { const t = tileAt(w, i + di, j + dj); r[a] = t ? t[word] : stone(w, i, j, di, dj, word) }
+        break
+      }
+      case 4: {
+        const word = r[b], who = r[c], di = sign4(who >> 4), dj = sign4(who)
+        if (word >= WORDS || who > 255 || !named(di, dj)) break
+        const t = tileAt(w, i + di, j + dj), to = (i + di) * SPAN + j + dj
+        if (!t) break
+        let value = r[a]
+        if (to !== at) {
+          if (w.tied || held >= 0 && held !== to) break
+          held = to
+          if (k.wires >> (di + 1) * 3 + dj + 1 & 1) value = lie(k, word)
+        }
+        t[word] = value
+        if (word < VALUES) { if (value !== w.healthy[word]) w.whole[to] = false; else if (!w.whole[to]) noteWhole(w, to) }
+        break
+      }
+      case 5: r[a] = odd(w, i, j) ^ k.wrong; break
+      case 6: {
+        const who = r[a], di = sign4(who >> 4), dj = sign4(who)
+        if (turned || who > 255 || !named(di, dj)) break
+        turned = true
+        turnCell(w, i, j, di, dj)
+        break
+      }
+      case 7: r[a] = r[b] + r[c]; break
+      case 8: r[a] = r[b] - r[c]; break
+      case 9: r[a] = r[b] & r[c]; break
+      case 10: r[a] = r[b] | r[c]; break
+      case 11: r[a] = r[b] ^ r[c]; break
+      case 12: r[a] = r[b] >> (r[c] & 15); break
+      case 13: r[a] = r[b] < r[c] ? 1 : 0; break
+      case 14: if (!r[a]) pc = pc + low & 127; break
+      case 15: if (r[a]) pc = pc + low & 127
+    }
+  }
+}
+const DI = [-1, 1, 1, -1], DJ = [1, 1, -1, -1]
+// The same outcome worked out directly, when the tile and its neighbours are whole.
+function shortcut(w, i, j, k) {
+  if (!w.fast || k.wires) return false
+  for (let di = -1; di < 2; di++) for (let dj = -1; dj < 2; dj++) if (tileAt(w, i + di, j + dj) && !w.whole[(i + di) * SPAN + j + dj]) return false
+  const said = DI.map((di, side) => [0, 1].map(n => {
+    const word = VALUES + (side - n & 3), t = tileAt(w, i + di, j + DJ[side])
+    return t ? t[word] : stone(w, i, j, di, DJ[side], word)
+  }))
+  const self = w.tiles[i * SPAN + j], first = k.dice >> 4 & 1
+  let best = 90, go = -1
+  for (let n = 3; n >= 0; n--) {
+    const q = n + k.dice & 3
+    let near = FAR, way = 0
+    for (const s of [first ^ 1, first]) { const side = q + s & 3; if (said[side][s] < near) { near = said[side][s]; way = side } }
+    self[VALUES + q] = near + 1
+    if (near + 1 < best) { best = near + 1; go = near < FAR ? way : -1 }
+  }
+  let age = odd(w, i, j) ^ k.wrong ? self[AGE] + 1 & 65535 : 0
+  if (age > 2 * best) { if (go >= 0) turnCell(w, i, j, DI[go], DJ[go]); age = 0 }
+  self[AGE] = age
+  if (age) for (let q = 0; q < 4; q++) self[VALUES + q] = 0
+  return true
+}
+function strike(w, i, j) {
+  const t = w.tiles[i * SPAN + j]
+  t.set(w.enemy)
+  if (w.junk) for (let k = 0; k < WORDS; k++) t[k] = roll(w.dice) >>> 16
+  noteWhole(w, i * SPAN + j)
+}
+function wake(w) {
+  const [i, j] = w.order[below(w.dice, w.order.length)]
+  if (chance(w.dice, w.rates.cell)) {
+    const c = below(w.dice, w.d * w.d), letter = below(w.dice, 3)
+    if (letter !== 2) w.cells[0][c] ^= 1
+    if (letter !== 0) w.cells[1][c] ^= 1
+  }
+  if (chance(w.dice, w.rates.tile)) strike(w, i, j)
+  const k = {dice: roll(w.dice) >>> 16, wrong: chance(w.dice, w.rates.look) ? 1 : 0, lies: roll(w.dice), wires: 0}
+  if (w.rates.wire > 0) for (let b = 0; b < 9; b++) if (b !== 4 && chance(w.dice, w.rates.wire)) k.wires |= 1 << b
+  if (!shortcut(w, i, j, k)) runBody(w, i, j, k)
+}
+function moment(w) { for (let n = w.order.length; n > 0; n--) wake(w); w.moments++ }
+const lights = w => w.order.reduce((n, [i, j]) => n + odd(w, i, j), 0)
+const broken = w => w.order.reduce((n, [i, j]) => n + !w.whole[i * SPAN + j], 0)
+// Lets the tiles finish by themselves: 0 kept, 1 lost, 2 still lights.
+function finish(w, rest = 1000) {
+  w.rates = {cell: 0, look: 0, tile: 0, wire: 0}
+  for (let n = 0; n < rest; n++) {
+    if (!lights(w)) {
+      let flip = 0, phase = 0
+      for (let i = 0; i < w.d; i++) { flip ^= w.cells[0][i]; phase ^= w.cells[1][i * w.d] }
+      return flip | phase
+    }
+    moment(w)
+  }
+  return 2
+}
+function digest(w) {
+  let h = 0
+  for (const [i, j] of w.order) for (const v of w.tiles[i * SPAN + j]) h = scramble((h ^ v) >>> 0)
+  for (const kind of w.cells) for (const c of kind) h = scramble((h ^ c) >>> 0)
+  return scramble((h ^ w.dice[0]) >>> 0)
+}
+// The words of the rules, as the assembler makes them.
+const BODIES = {
+  healer: [7795,4609,4867,5210,5380,9727,30303,38499,6011,30582,4414,7168,6146,10495,6404,51705,47512,39314,31126,39315,31134,15248,14971,55713,59650,29088,31920,63729,8449,16752,55572,59650,29712,32192,62946,23040,6015,13936,9729,64001,5632,31044,55702,59650,27904,5632,18032,58885,5380,9727,10239,16496,62972,5384,9727,31327,6407,39322,31134,15248,6011,10239,14971,15472,47532,63747,63482,62962,0,31138,59900,7433,6152,10495,31118,14736,14713,46748,62977,11521,46746,62977,11775,63733,6408,55709,63746,19056,57577,6011,10239,15472,19579,63484,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,241,17,31,255,1,16,15,240,63,63,63,63,0],
+  mad: [6403,39327,10611,14736,26880,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,241,17,31,255,1,16,15,240,63,63,63,63,0],
+  cancer: [6403,39327,10611,14736,26880,6407,5892,51191,39319,10611,15248,6011,10239,15472,19579,63484,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,241,17,31,255,1,16,15,240,63,63,63,63,0]}
+// RULE-END
+const RATES = [0, 100, 300, 1000, 3000, 10000], RATE_SAYS = ["never", "rarely", "now and then", "often", "very often", "all the time"]
+const $ = id => document.getElementById(id)
+const sheet = $("sheet"), pen = sheet.getContext("2d"), lookPen = $("look").getContext("2d")
+const body = name => Uint16Array.from(BODIES[name] || new Array(WORDS).fill(0))
+let w, tick = 0, paused = false, lost = 0, gone = 0, hand = null, glow = new Map(), mended = 0, ill = new Set()
+
+function start() {
+  w = create(+$("size").value, body("healer"), Math.random() * 4294967296 >>> 0)
+  for (let i = 0; i < 30; i++) moment(w)
+  w.moments = lost = gone = mended = 0
+  hand = w.order[w.order.length >> 1]
+  ill.clear(); glow.clear();
+  settings()
+}
+function settings() {
+  const rate = RATES[+$("harm").value], enemy = $("enemy").value
+  w.rates = {cell: rate, look: rate, tile: rate, wire: rate}
+  w.tied = !$("mend").checked
+  w.enemy = body(enemy)
+  w.junk = enemy === "junk"
+  $("harmsay").textContent = RATE_SAYS[+$("harm").value]
+}
+// What would come out if nothing more broke and the healers finished: tried on a copy.
+function askSecret() {
+  const c = {...w, cells: w.cells.map(x => x.slice()), tiles: w.tiles.map(x => x && x.slice()), whole: w.whole.slice(), dice: w.dice.slice()}
+  return finish(c, w.tied ? 60 : 200)
+}
+const geometry = () => { const unit = 900 / (w.d + 1.1); return {unit, edge: unit * 0.55} }
+// Each tile's memory as a small picture, drawn again only when a word has changed.
+const faces = new Map(), HUE = Array.from({length: 65536}, (_, v) => v ? `hsl(${(v >> 12) * 23 + 20} ${45 + (v & 15) * 2}% ${36 + (v >> 4 & 15) * 2}%)` : "#0a0e10")
+function face(at, t) {
+  let f = faces.get(at)
+  if (!f) { f = {c: document.createElement("canvas"), was: new Uint16Array(WORDS).fill(1)}; f.c.width = 16; f.c.height = 8; faces.set(at, f) }
+  const p = f.c.getContext("2d")
+  for (let k = 0; k < VALUES; k++) if (t[k] !== f.was[k]) { p.fillStyle = HUE[t[k]]; p.fillRect(k & 15, k >> 4, 1, 1); f.was[k] = t[k] }
+  return f.c
+}
+function draw() {
+  const {unit, edge} = geometry(), d = w.d
+  pen.clearRect(0, 0, 900, 900)
+  for (let r = 0; r < d; r++) for (let c = 0; c < d; c++) {
+    const flip = w.cells[0][r * d + c], phase = w.cells[1][r * d + c], x = edge + c * unit, y = edge + r * unit, g = unit * 0.05
+    pen.fillStyle = (r + c) % 2 ? "#22323a" : "#283b44"
+    pen.beginPath(); pen.roundRect(x + g, y + g, unit - 2 * g, unit - 2 * g, unit * 0.12); pen.fill()
+    if (flip || phase) {
+      pen.fillStyle = flip ? "#f0b63c" : "#58b8e8"
+      pen.fill()
+      if (flip && phase) { pen.fillStyle = "#58b8e8"; pen.beginPath(); pen.moveTo(x + unit - g, y + g); pen.lineTo(x + unit - g, y + unit - g); pen.lineTo(x + g, y + unit - g); pen.fill() }
+    }
+  }
+  for (const [i, j] of w.order) {
+    const at = i * SPAN + j, x = edge + j * unit, y = edge + i * unit, R = unit * 0.27, light = odd(w, i, j)
+    if (light) { pen.fillStyle = "#fff3c455"; pen.beginPath(); pen.arc(x, y, R * 1.65, 0, 7); pen.fill() }
+    pen.save()
+    pen.beginPath(); pen.arc(x, y, R, 0, 7); pen.clip()
+    pen.imageSmoothingEnabled = false
+    pen.drawImage(face(at, w.tiles[at]), x - R, y - R, 2 * R, 2 * R)
+    pen.restore()
+    pen.lineWidth = unit * 0.05
+    pen.strokeStyle = light ? "#fff3c4" : !w.whole[at] ? "#ff6b52" : (i + j) % 2 ? "#58b8e8" : "#b98a2c"
+    pen.beginPath(); pen.arc(x, y, R, 0, 7); pen.stroke()
+    const g = glow.get(at)
+    if (g > 0) { pen.strokeStyle = `rgba(143,214,164,${g})`; pen.beginPath(); pen.arc(x, y, R * (1.9 - 0.8 * g), 0, 7); pen.stroke(); glow.set(at, g - 0.04) }
+  }
+  if (hand) {
+    const t = w.tiles[hand[0] * SPAN + hand[1]]
+    if (t) {
+      pen.fillStyle = "#fff"
+      pen.beginPath(); pen.arc(edge + hand[1] * unit, edge + hand[0] * unit, unit * 0.07, 0, 7); pen.fill()
+      lookPen.imageSmoothingEnabled = false
+      lookPen.drawImage(face(hand[0] * SPAN + hand[1], t), 0, 0)
+      $("lookname").textContent = w.whole[hand[0] * SPAN + hand[1]] ? "Inside the healer with the white dot: its instructions, one square each. All as they should be. Point at others." : "Inside the healer with the white dot: broken instructions."
+    }
+  }
+}
+function step() {
+  moment(w)
+  for (const [i, j] of w.order) {
+    const at = i * SPAN + j
+    if (!w.whole[at]) ill.add(at)
+    else if (ill.delete(at)) { mended++; glow.set(at, 1) }
+  }
+}
+let asked = 19, verdict = 0, inRow = 0
+function frame() {
+  if (!paused) {
+    const s = +$("speed").value
+    if (s === 0) for (let k = 0; k < 4; k++) step()
+    else if (++tick % (s * 3) === 0) step()
+  }
+  draw()
+  if (++asked % 20 === 0) {
+    verdict = askSecret()
+    inRow = verdict === 1 ? inRow + 1 : 0
+    if (inRow > 2 && !gone) gone = Math.max(w.moments, 1)
+    const sick = broken(w), on = lights(w), e = $("secret")
+    e.className = gone || verdict ? "gone" : ""
+    e.textContent = gone ? "The secret is lost." : verdict === 2 ? "Nobody is left to finish the mending." : verdict === 1 ? "The secret is in danger." : "The secret is safe."
+    $("say").textContent = gone ? `It lasted ${gone} moments. Take a new sheet to try again.`
+      : `${w.moments} moments. ${mended} healers made whole again. ` + (sick || on ? `Now: ${sick} broken, ${on} noticing something.` : "All is quiet.")
+  }
+  requestAnimationFrame(frame)
+}
+function spot(e) {
+  const box = sheet.getBoundingClientRect(), {unit, edge} = geometry()
+  const x = ((e.clientX - box.left) * 900 / box.width - edge) / unit, y = ((e.clientY - box.top) * 900 / box.height - edge) / unit
+  const i = Math.round(y), j = Math.round(x)
+  if (Math.hypot(x - j, y - i) < 0.33 && tileAt(w, i, j)) return {tile: [i, j]}
+  const r = Math.floor(y), c = Math.floor(x)
+  return r >= 0 && c >= 0 && r < w.d && c < w.d ? {cell: r * w.d + c} : {}
+}
+let turnKind = 0, dragged = null
+function touch(e, first) {
+  const s = spot(e), key = JSON.stringify(s)
+  if (key === dragged) return
+  dragged = key
+  if (s.tile) { strike(w, ...s.tile); hand = s.tile }
+  else if (s.cell !== undefined) { if (first) turnKind = e.button === 2 || e.shiftKey ? 1 : 0; w.cells[turnKind][s.cell] ^= 1 }
+}
+sheet.onpointerdown = e => { sheet.setPointerCapture(e.pointerId); dragged = null; touch(e, true) }
+sheet.onpointermove = e => { if (e.buttons) touch(e, false); else { const s = spot(e); if (s.tile) hand = s.tile } }
+sheet.oncontextmenu = e => e.preventDefault()
+$("enemy").onchange = $("mend").onchange = $("harm").oninput = settings
+$("size").onchange = $("fresh").onclick = start
+$("pause").onclick = () => { paused = !paused; $("pause").textContent = paused ? "Go on" : "Pause" }
+$("fire").onclick = () => {
+  const k = w.d + 1 >> 1, up = Math.random() < 0.5, left = Math.random() < 0.5
+  for (const [i, j] of w.order) if ((up ? i < k : i > w.d - k) && (left ? j < k : j > w.d - k)) strike(w, i, j)
+}
+start()
+frame()
+</script>
+</html>

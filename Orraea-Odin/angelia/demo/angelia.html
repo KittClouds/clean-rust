@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelia</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 16px; background: #14121b; color: #ebe6dc; font: 16px/1.5 Georgia, serif; }
+main { max-width: 1020px; margin: 0 auto; }
+h1 { margin: 0 0 8px; font-size: 28px; font-weight: normal; }
+p { margin: 10px 0; color: #b5b0bd; max-width: 46em; }
+#panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 14px 0; }
+figure { margin: 0; }
+figcaption { font: 15px system-ui, sans-serif; margin-bottom: 6px; color: #b5b0bd; }
+canvas { display: block; width: 100%; border-radius: 6px; background: #1c1926; image-rendering: pixelated; }
+#mine { touch-action: none; cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+button { font: 15px system-ui, sans-serif; color: inherit; background: #282335; border: 1px solid #514866; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #342d46; }
+button[aria-pressed=true], button.go { background: #e3b341; color: #14121b; border-color: #e3b341; }
+button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ebe6dc; outline-offset: 2px; }
+.ink { width: 34px; height: 34px; padding: 0; border-radius: 50%; }
+.ink[aria-pressed=true] { outline: 3px solid #ebe6dc; outline-offset: 2px; }
+label { font: 15px system-ui, sans-serif; display: flex; align-items: center; gap: 6px; }
+#say { min-height: 3.2em; color: #e3b341; }
+@media (max-width: 640px) { #panels { grid-template-columns: 1fr 1fr; } #panels figure:first-child { grid-column: 1 / 3; } }
+</style>
+<main>
+<h1>Angelia</h1>
+<div class="row" role="group" aria-label="Trick">
+<button data-trick="coding" aria-pressed="true">Superdense coding</button>
+<button data-trick="teleport" aria-pressed="false">Teleportation</button>
+</div>
+<p id="about"></p>
+<div id="panels">
+<figure><figcaption id="n0"></figcaption><canvas id="mine" width="24" height="24"></canvas></figure>
+<figure><figcaption id="n1"></figcaption><canvas id="way" width="24" height="24"></canvas></figure>
+<figure><figcaption id="n2"></figcaption><canvas id="theirs" width="24" height="24"></canvas></figure>
+</div>
+<div id="say" role="status"></div>
+<div class="row" id="inks" role="group" aria-label="Colour"></div>
+<div class="row">
+<button id="send"></button>
+<button id="note">Hand over the note</button>
+<button data-draw="heart">Heart</button>
+<button data-draw="rings">Rings</button>
+<button data-draw="clean">Clean sheet</button>
+</div>
+<div class="row">
+<label><input type="checkbox" id="thief"> <span id="thiefs"></span></label>
+<label>Worn pairs <input type="range" id="worn" min="0" max="75" value="0"> <span id="wornsay"></span></label>
+</div>
+</main>
+<script>
+"use strict"
+// RULE-BEGIN
+// A number is [a, b, c, d] = a + b w + c w^2 + d w^3 with w an eighth of a turn, so w^4 = -1. A state is a list of them, not scaled.
+const add = (x, y) => x.map((v, i) => v + y[i]), neg = x => x.map(v => 0 - v)
+const turned = (x, r) => { for (let i = 0; i < r; i++) x = [0 - x[3], x[0], x[1], x[2]]; return x }
+const size = x => [x[0] ** 2 + x[1] ** 2 + x[2] ** 2 + x[3] ** 2, x[0] * x[1] + x[1] * x[2] + x[2] * x[3] - x[0] * x[3]]
+const start = n => Array.from({ length: 1 << n }, (_, i) => [i ? 0 : 1, 0, 0, 0])
+const h = (s, q) => s.map((x, i) => i >> q & 1 ? add(s[i ^ 1 << q], neg(x)) : add(x, s[i ^ 1 << q]))
+const turn = (s, q, r) => s.map((x, i) => i >> q & 1 ? turned(x, r) : x)
+const cx = (s, c, t) => s.map((x, i) => i >> c & 1 ? s[i ^ 1 << t] : x)
+const flip = (s, q, kind) => { // bit 0 is X, bit 1 is Z
+  if (kind & 1) s = s.map((_, i) => s[i ^ 1 << q])
+  return kind & 2 ? turn(s, q, 4) : s
+}
+const share = (s, a, b) => cx(h(s, a), a, b), ask = (s, a, b) => h(cx(s, a, b), a)
+// Reads qubit q. The coin gets the two chances, up to a common factor, and decides.
+function look(s, q, coin) {
+  const w = [0, 1].map(v => s.reduce((t, x, i) => { const z = size(x); return (i >> q & 1) === v ? [t[0] + z[0], t[1] + z[1]] : t }, [0, 0]))
+  const v = coin(w)
+  return [v, s.map((x, i) => (i >> q & 1) === v ? x : [0, 0, 0, 0])]
+}
+// Two bits in one qubit. The thief, if there is one, reads it on the way.
+function coding(message, hit, thief, coin) {
+  let s = flip(flip(share(start(2), 0, 1), 0, hit), 0, message), saw = -1, x, z
+  if (thief) [saw, s] = look(s, 0, coin)
+  s = ask(s, 0, 1);
+  [x, s] = look(s, 1, coin);
+  [z, s] = look(s, 0, coin)
+  return { saw, got: x | z << 1 }
+}
+// Colours 0 and 1 are the poles, 2 to 9 go around the equator.
+const paint = (s, q, c) => c < 2 ? flip(s, q, c) : turn(h(s, q), q, c - 2)
+function colourOf(x, y) { // from the two amplitudes, whatever their common factor
+  const none = v => v.every(n => n === 0)
+  if (none(y)) return 0
+  if (none(x)) return 1
+  for (let r = 0; r < 8; r++) if (none(add(turned(x, r), neg(y)))) return r + 2
+  return -1
+}
+// The friend's qubit when the pair is asked, and after a turn by the bits of the note that they get to see.
+function teleport(colour, hit, coin) {
+  let s = ask(flip(share(paint(start(3), 0, colour), 1, 2), 1, hit), 0, 1), x, z;
+  [x, s] = look(s, 1, coin);
+  [z, s] = look(s, 0, coin)
+  const note = x | z << 1, has = t => colourOf(t[note >> 1 | (note & 1) << 1], t[4 | note >> 1 | (note & 1) << 1])
+  return { note, friend: [0, 1, 2, 3].map(seen => has(flip(s, 2, note & seen))) }
+}
+// RULE-END
+const el = id => document.getElementById(id), N = 24, ALL = N * N
+const coin = w => { const p = w.map(([u, v]) => u + v * Math.SQRT2); return Math.random() * (p[0] + p[1]) < p[0] ? 0 : 1 }
+const INKS = {
+  coding: ["#232a44", "#e3b341", "#d8607a", "#63b7e6"],
+  teleport: ["#f4f1ea", "#0b0a10", ...Array.from({ length: 8 }, (_, r) => `hsl(${r * 45 + 8} 72% 58%)`)]
+}
+const NOTE = ["#2a2438", "#5a4f78", "#8f83b5", "#d3caec"], BLANK = "#1c1926"
+let trick = "coding", ink, mine, way, theirs, sent, sweep = null, drawing = false, last = null
+const pictures = {}
+const say = t => { el("say").textContent = t }
+function draw(name) {
+  const teleporting = trick === "teleport", back = teleporting ? 1 : 0
+  return Array.from({ length: ALL }, (_, i) => {
+    const x = (i % N - 11.5) / 8.6, y = (11.2 - (i / N | 0)) / 8.6, r = Math.hypot(i % N - 11.5, (i / N | 0) - 11.5)
+    if (name === "heart") {
+      if ((x * x + y * y - 1) ** 3 - x * x * y ** 3 < 0) return teleporting ? 2 + (Math.floor((Math.atan2(y, x) / Math.PI + 1) * 4) & 7) : Math.hypot(x + 0.5, y - 0.55) < 0.24 ? 1 : 2
+      return teleporting ? 1 : (i % N + 2 * (i / N | 0)) % 11 === 0 ? 3 : 0
+    }
+    if (name === "rings") return teleporting ? 2 + (Math.floor(r / 1.6) & 7) : Math.floor(r / 2.2) & 3
+    return back
+  })
+}
+function put(id, cells, inks) {
+  const g = el(id).getContext("2d")
+  cells.forEach((c, i) => { g.fillStyle = c < 0 ? BLANK : inks[c]; g.fillRect(i % N, i / N | 0, 1, 1) })
+}
+function show() {
+  put("mine", mine, INKS[trick])
+  put("way", way, trick === "coding" ? ["#e9e4f2", "#2a2438"] : NOTE)
+  put("theirs", theirs, INKS[trick])
+}
+function reset() { way = Array(ALL).fill(-1); theirs = Array(ALL).fill(-1); sent = null; sweep = null; next("send") }
+function next(id) { for (const b of ["send", "note"]) { el(b).classList.toggle("go", b === id); el(b).disabled = !id || b === "note" && id === "send" } }
+function choose(t) {
+  trick = t
+  for (const b of document.querySelectorAll("[data-trick]")) b.setAttribute("aria-pressed", b.dataset.trick === t)
+  const c = t === "coding"
+  el("about").textContent = c
+    ? "Every cell of your picture holds two bits. You and a friend already share a pair for each cell. Turn your half in one of four ways, send that one qubit, and your friend reads both bits."
+    : "Every cell is a qubit, and its colour is the direction it points in. Ask it together with your half of a pair: you get two plain bits, and the qubit itself is gone. Your friend holds it, turned in one of four ways, and only your note says which. (This page can see the colours. Your friend could not: one look at a qubit gives one yes or no.)"
+  el("n0").textContent = "You (paint here)"
+  el("n1").textContent = c ? "On the way" : "Your note"
+  el("n2").textContent = "Your friend"
+  el("send").textContent = c ? "Send it" : "Teleport it"
+  el("note").hidden = c
+  el("thiefs").textContent = c ? "A thief looks at every qubit on the way" : "Half of every note gets lost"
+  el("inks").replaceChildren(...INKS[t].map((colour, i) => {
+    const b = document.createElement("button")
+    b.className = "ink"; b.style.background = colour; b.ariaLabel = "Colour " + (i + 1); b.onclick = () => pick(i)
+    return b
+  }))
+  mine = pictures[t] || (pictures[t] = draw(c ? "heart" : "rings"))
+  reset(); pick(c ? 1 : 0)
+  say(c ? "Paint something, then send it." : "Paint something, then teleport it.")
+  show()
+}
+function pick(i) { ink = i; [...el("inks").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)) }
+const wear = () => { const p = +el("worn").value / 100, r = Math.random(); return r >= p ? 0 : 1 + Math.min(2, r / p * 3 | 0) }
+function worn() { el("wornsay").textContent = el("worn").value + " %" }
+const right = (a, b) => a.reduce((n, c, i) => n + (c === b[i]), 0)
+function send() {
+  if (sent && trick === "teleport") mine = sent.from.slice()
+  reset()
+  const from = mine.slice(), thief = el("thief").checked
+  sent = { from, cells: from.map(c => trick === "coding" ? coding(c, wear(), thief, coin) : teleport(c, wear(), coin)) }
+  next("")
+  sweep = { at: 0, step: i => {
+    const c = sent.cells[i]
+    if (trick === "coding") { way[i] = thief ? c.saw : -1; theirs[i] = c.got } else { mine[i] = -1; way[i] = c.note; theirs[i] = c.friend[0] }
+  }, done: () => {
+    next(trick === "teleport" ? "note" : "send")
+    if (trick === "teleport") {
+      return say(`Your picture is gone from your side. ${right(sent.from, theirs)} of ${ALL} cells look right at your friend's, but nobody there can tell which. They need the note.`)
+    }
+    const n = right(sent.from, theirs)
+    say((n === ALL ? `All ${ALL} cells arrived: ${2 * ALL} bits with ${ALL} qubits. ` : `${n} of ${ALL} cells arrived right. `) +
+      (thief ? "The thief saw pure noise, and looking broke one bit of the two in half of the cells. In a picture, that shows." : n === ALL ? "Whoever catches the qubits on the way holds nothing at all. Let a thief try." : n * 2 > ALL ? "Without a pair, one qubit gets two bits right half the time at best." : "Without any pair you could do as well as this."))
+  } }
+  say(trick === "coding" ? "Sending one qubit per cell ..." : "Asking every qubit together with its pair ...")
+}
+function handOver() {
+  const seen = el("thief").checked ? 1 : 3
+  next("")
+  sweep = { at: 0, step: i => { theirs[i] = sent.cells[i].friend[seen] }, done: () => {
+    next("send")
+    const n = right(sent.from, theirs)
+    say(seen === 1 ? `With half of every note ${n} of ${ALL} cells came out right. On average over all directions that is as good as having no pair at all.`
+      : n === ALL ? `All ${ALL} qubits arrived exactly. The note alone was noise, your friend's picture alone was noise. Together they are your picture.` : `${n} of ${ALL} cells came out right. The worn pairs did the rest.`)
+  } }
+  say("Your friend turns every qubit as the note says ...")
+}
+function tick() {
+  if (!sweep) return
+  const now = sweep
+  for (let k = 0; k < N && now.at < ALL; k++) now.step(now.at++)
+  if (now.at === ALL) { sweep = null; now.done() }
+  show()
+}
+function brush(e) {
+  const r = el("mine").getBoundingClientRect(), to = [(e.clientX - r.left) / r.width * N, (e.clientY - r.top) / r.height * N], from = last || to
+  last = to
+  const steps = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) * 2) + 1
+  for (let s = 0; s <= steps; s++) {
+    const x = Math.round(from[0] + (to[0] - from[0]) * s / steps), y = Math.round(from[1] + (to[1] - from[1]) * s / steps)
+    for (const [i, j] of [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]]) if (i >= 0 && j >= 0 && i < N && j < N) mine[j * N + i] = ink
+  }
+  pictures[trick] = mine
+  show()
+}
+el("mine").onpointerdown = e => {
+  if (sweep) return
+  if (sent) { if (trick === "teleport") mine = sent.from.slice(); reset(); say("Changed. Send it again when you like.") }
+  drawing = true; last = null; el("mine").setPointerCapture(e.pointerId); brush(e)
+}
+el("mine").onpointermove = e => { if (drawing) brush(e) }
+el("mine").onpointerup = el("mine").onpointercancel = () => { drawing = false }
+for (const b of document.querySelectorAll("[data-trick]")) b.onclick = () => { if (sent && trick === "teleport") pictures.teleport = sent.from; el("thief").checked = false; choose(b.dataset.trick) }
+for (const b of document.querySelectorAll("[data-draw]")) b.onclick = () => { mine = pictures[trick] = draw(b.dataset.draw); reset(); say(trick === "coding" ? "Send it when you like." : "Teleport it when you like."); show() }
+el("send").onclick = send
+el("note").onclick = handOver
+el("worn").oninput = worn
+worn(); choose("coding")
+setInterval(tick, 40)
+</script>
+</html>

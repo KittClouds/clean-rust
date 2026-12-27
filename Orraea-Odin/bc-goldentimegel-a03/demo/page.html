@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile homes in the gel</title>
+<style>
+:root { --ink: #eaf3e6; --dim: #a3b8a8; --gold: #ffc94d; --deep: #0a1512; --card: #12231e; --line: #274339; --leaf: #8be0b0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1100px 700px at 75% -10%, #17453b, var(--deep) 62%) fixed var(--deep); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 6px; color: var(--gold); }
+p { margin: 0 0 12px; max-width: 74ch; }
+.dim { color: var(--dim); }
+.stage { display: grid; grid-template-columns: minmax(0, 700px) minmax(280px, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+@media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.sheet { width: min(100%, 86vh); aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 50px #0009; background: #06100d; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.card h2 { font: 600 16px/1.2 Georgia, serif; margin: 0 0 10px; color: var(--gold); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; } .row:last-child { margin-bottom: 0; }
+button { font: inherit; font-size: 15px; color: var(--ink); background: #1d3a31; border: 1px solid #3b6a59; border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+button:hover { background: #28503f; }
+button[aria-pressed=true] { background: var(--leaf); color: #0b2018; border-color: var(--leaf); }
+button.big { background: var(--gold); color: #241a05; border-color: var(--gold); font-weight: 600; } button.big:hover { background: #ffd871; }
+button:focus-visible, canvas:focus-visible, input:focus-visible { outline: 3px solid #fff6; outline-offset: 2px; }
+label { display: block; font-size: 14px; color: var(--dim); margin-bottom: 8px; } label b { color: var(--ink); font-weight: 600; } input[type=range] { width: 100%; accent-color: var(--gold); display: block; margin-top: 4px; }
+#say { min-height: 3em; margin: 0 0 10px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; } dt { color: var(--dim); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+#minds { list-style: none; margin: 0; padding: 0; font-size: 14px; } #minds li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: center; padding: 2px 0; }
+#minds i { width: 18px; height: 18px; border-radius: 50%; color: #10201a; font: 600 12px/18px "Segoe UI", sans-serif; text-align: center; font-style: normal; }
+</style>
+</head>
+<body>
+<main>
+<h1>Mobile homes in the gel</h1>
+<p>Eight lanterns write letters to each other through living goo. Between them wander little homes on wheels. A home knows only whose hands it holds. It rolls to where most of them are, <b>and by that the roads arrange themselves.</b></p>
+<div class="stage">
+  <div class="sheet"><canvas id="gel" tabindex="0" aria-label="The gel. Drag a lantern to move it. Click the goo to tear a hole."></canvas></div>
+  <div>
+    <div class="card"><p id="say" role="status" aria-live="polite"></p>
+      <dl><dt>Road that is held now</dt><dd id="held">0</dd><dt>If every road went alone</dt><dd id="alone">0</dd><dt>Letters home</dt><dd id="home">0</dd><dt>Letters lost</dt><dd id="lost">0</dd><dt>Their way, last 200 letters</dt><dd id="slow">–</dd></dl></div>
+    <div class="card"><h2>Play</h2>
+      <div class="row"><button id="melt" class="big">Melt every road</button><button id="friends">New friends</button><button id="heal">Close the holes</button><button id="fresh">A new life</button></div>
+      <label>Letters that go to just anybody: <b id="strayv"></b><input id="stray" type="range" min="0" max="100" value="10"></label>
+      <label>What a road costs: <b id="dearv"></b><input id="dear" type="range" min="0" max="8" value="2"></label>
+      <div class="row"><button id="walk" aria-pressed="true">Homes may live here</button><button id="think" aria-pressed="true">Why thinks</button><button id="young" aria-pressed="true">Minds can grow young</button><button id="fast" aria-pressed="false">Fast</button></div></div>
+    <div class="card"><h2>What the lanterns say</h2><ul id="minds"></ul></div>
+  </div>
+</div>
+<div class="card" style="margin-top:18px"><h2>What you see</h2>
+<p><b>The homes.</b> Where two roads leave on the same side, a home is born on the doorstep and holds both. Then it rolls one place at a time towards the side where more than half of its hands are, and zips the two roads into one. That such a step always makes its roads shorter is proved. Two homes that meet become one. A home with only two hands is no crossroads any more and is gone. On 5,000 random maps this made roads as short as a planner who sees everything.</p>
+<p><b>Why.</b> Every lantern asks itself whose hand is worth holding, and says its reason. Make roads dear, and the lanterns let go, one after the other. <b>The letters still arrive.</b> They wade through the bare goo, three times as slow.</p>
+<p><b>The blastema.</b> Every lantern has a stem cell for a memory. When it feels that a friendship has really changed, a ring lights up: its mind becomes young and learns anew, and its roads stay. In 240 fresh lives this hardly paid: young minds were as good as patient ones, no more. But where friends changed or roads broke, letting <b>the roads and homes</b> grow young as well made life about 11 % dearer. Forget in your head, not with your feet.</p>
+<p class="dim">Drag a lantern, or click the goo to tear a hole. All whole numbers, nothing leaves this page.</p></div>
+</main>
+<script>
+/*ENGINE*/
+/*END OF ENGINE*/
+</script>
+<script>
+const $ = id => document.getElementById(id), S = 64, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = $('gel'), c2 = cv.getContext('2d'), paper = document.createElement('canvas'); paper.width = paper.height = S; const pc = paper.getContext('2d'), image = pc.createImageData(S, S);
+const HUE = ['#ffd166', '#ff9f8a', '#9ad7ff', '#c8a8ff', '#8be0b0', '#ffb3de', '#e4e08a', '#8fe3e0'], NAME = 'ABCDEFGH', on = id => $(id).ariaPressed === 'true', rnd = n => Math.random() * n | 0;
+const DEAR = [16, 48, 128, 256, 512, 1024, 2048, 4096, 1 << 14], DEARS = ['nearly nothing', 'little', 'as in the experiment', 'twice that', 'four times', 'eight times', 'sixteen times', 'thirty-two times', 'nobody can pay it'];
+const TALK = { SURE: f => `I am sure. ${f} is worth a road.`, NOTHING_LEFT: f => `Nothing left to ask. A straight road to ${f} is there.`, NOT_WORTH_IT: f => `Not worth a road. My letters to ${f} can wade.`, NO_WORDS: () => 'I have no words for this. The goo will carry them.', NEEDS_A_FRIEND: (f, h) => h ? `I need somebody. ${h} leads to the others.` : `I need somebody. Others lead to ${f}, a little way round.` };
+let b, d, w, st, friend, cell, why, glow, tick, busy, stale, home, lost, post, recent, drag = null, holes, seen, frame = 0;
+const say = s => { $('say').textContent = s; };
+function start() {
+  b = Body(6, { life: 1 }, 4, 256); d = Ground(b); st = []; while (st.length < 8) { const q = rnd(4095), x = q & 63, y = q >> 6; if (x > 3 && x < 60 && y > 3 && y < 60 && st.every(p => apart(b.z, p, q) >= 13)) st.push(q); }
+  w = Web(b.z, st); cell = st.map(Cell); why = st.map(() => ['NO_WORDS', 0, null]); glow = st.map(() => 0); friend = st.map((_, i) => i + 1 + rnd(7) & 7); tick = 0; busy = stale = false; home = lost = 0; post = {}; recent = []; holes = []; seen = w.at.map(x => x);
+  say('A new life. The first letters wade, nobody holds a hand yet.');
+}
+function letGoAll() { for (let i = STATIONS; i < NODES; i++) if (w.at[i] >= 0) leave(w, i); }
+function day() {
+  if ((tick & 3) === 0) {
+    const i = tick >> 2 & 7; let to = friend[i]; if (rnd(100) < +$('stray').value) to = i + 1 + rnd(7) & 7;
+    const name = (tick >> 2) % 60000 + 1; if (!b.dead[st[i]] && send(b, st[i], st[to], name, name)) post[name] = { t: tick, i, to, far: apart(b.z, st[i], st[to]) };
+    const felt = wrote(cell[i], to, { mind: on('young'), body: false, hold: 4, trust: 5 }); if (felt && on('young') && tick > 1200) glow[i] = 90;
+    const rate = rates(cell[i]), top = favourite(rate);
+    let r; if (on('think')) r = decide(w, i, rate, DEAR[+$('dear').value]); else { const t = w.thread[i], changed = t[t.length - 1] !== top; if (changed) w.thread[i] = [i, top]; r = { why: 'SURE', changed }; }
+    const t = w.thread[i], last = t[t.length - 1]; why[i] = [r.why, top, r.why === 'NEEDS_A_FRIEND' && last !== top && last < 8 ? last : null]; if (r.changed) busy = stale = true;
+  }
+  w.alone = !on('walk'); if (w.alone && w.at.some((x, i) => i >= 8 && x >= 0)) { letGoAll(); busy = stale = true; }
+  if ((tick & 3) === 3) { if (busy) { busy = turn(w); stale = stale || busy; } if (stale && !busy) { lay(d, w); stale = false; } }
+  live(b); tend(d); tick++;
+  for (const x of b.reports) { const m = post[x.letter.name]; if (!m) continue; delete post[x.letter.name]; if (x.news === 'ARRIVED') { home++; came(cell[m.to], m.i); recent.push([tick - m.t, m.far]); if (recent.length > 200) recent.shift(); } else lost++; }
+}
+function house(x, y, m, i, rolling) {
+  const s = m * 1.15, hue = 130 + i * 47 % 200; c2.save(); c2.translate(x, y); if (rolling && !calm) c2.rotate(Math.sin(frame * .5 + i) * .09);
+  c2.fillStyle = `hsl(${hue} 60% 72%)`; c2.strokeStyle = '#0b1d18'; c2.lineWidth = m * .14; c2.beginPath(); c2.roundRect(-s, -s * .62, s * 2, s * 1.15, s * .3); c2.fill(); c2.stroke();
+  c2.fillStyle = `hsl(${hue} 55% 45%)`; c2.beginPath(); c2.moveTo(-s * 1.1, -s * .5); c2.quadraticCurveTo(0, -s * 1.7, s * 1.1, -s * .5); c2.fill(); c2.stroke();
+  c2.fillStyle = '#fff2b8'; c2.fillRect(-s * .6, -s * .25, s * .5, s * .42); c2.fillStyle = '#274339'; c2.fillRect(s * .2, -s * .25, s * .45, s * .75);
+  for (const q of [-.55, .55]) { c2.fillStyle = '#0b1d18'; c2.beginPath(); c2.arc(q * s, s * .62, s * .34, 0, 7); c2.fill(); c2.strokeStyle = '#d9e8dd'; c2.lineWidth = m * .09; const a = rolling && !calm ? frame * .4 : 0; c2.beginPath(); c2.moveTo(q * s - Math.cos(a) * s * .22, s * .62 - Math.sin(a) * s * .22); c2.lineTo(q * s + Math.cos(a) * s * .22, s * .62 + Math.sin(a) * s * .22); c2.stroke(); }
+  c2.restore();
+}
+const shown = {};
+function draw() {
+  frame++; const px = image.data; for (let p = 0; p < 4096; p++) { const f = 4 * p, v = Math.min(b.goo[p], 10); if (b.dead[p]) { px[f] = 5; px[f + 1] = 7; px[f + 2] = 9; } else { px[f] = 9 + v * 3; px[f + 1] = 30 + v * 8; px[f + 2] = 27 + v * 6; } px[f + 3] = 255; } pc.putImageData(image, 0, 0);
+  const W = Math.min(1400, Math.round(cv.clientWidth * devicePixelRatio)) || 700; if (cv.width !== W) cv.width = cv.height = W; const m = W / S, X = f => ((f & 63) + .5) * m, Y = f => ((f >> 6) + .5) * m;
+  c2.imageSmoothingEnabled = true; c2.drawImage(paper, 0, 0, W, W); c2.lineCap = 'round';
+  const line = (list, r) => { c2.beginPath(); for (let f = 0; f < 4096; f++) if (list(f)) { c2.moveTo(X(f), Y(f)); c2.lineTo(X(f) + (r ? 0 : m), Y(f) + (r ? m : 0)); } c2.stroke(); };
+  for (const r of [0, 1]) { c2.strokeStyle = 'rgba(255,201,77,.3)'; c2.lineWidth = m * .22; line(f => b.thick[r][f] > 0 && b.thick[r][f] < CLOSED, r); c2.strokeStyle = '#7d5b1c'; c2.lineWidth = m * .62; line(f => b.thick[r][f] >= CLOSED, r); }
+  for (const r of [0, 1]) { c2.strokeStyle = '#ffc94d'; c2.lineWidth = m * .32; line(f => b.thick[r][f] >= CLOSED, r); }
+  const to = hands(w), at = i => { if (i < 8) return [X(st[i]), Y(st[i])]; const o = shown[i], n = [X(w.at[i]), Y(w.at[i])]; if (!o || calm) return shown[i] = n; o[0] += (n[0] - o[0]) * .35; o[1] += (n[1] - o[1]) * .35; return o; };
+  const pos = []; for (let i = 0; i < NODES; i++) { if (w.at[i] < 0) { delete shown[i]; pos.push(null); } else pos.push(at(i)); }
+  c2.strokeStyle = 'rgba(234,243,230,.5)'; c2.lineWidth = m * .1; c2.setLineDash([m * .3, m * .45]); c2.beginPath(); to.forEach((h, a) => { for (const e of h) if (e > a && pos[a] && pos[e]) { c2.moveTo(...pos[a]); c2.lineTo(...pos[e]); } }); c2.stroke(); c2.setLineDash([]);
+  for (const l of b.letters) if (l) { const q = post[l.name]; c2.fillStyle = q ? HUE[q.to] : '#fff'; c2.strokeStyle = '#08120f'; c2.lineWidth = m * .1; c2.beginPath(); c2.roundRect(X(l.at) - m * .45, Y(l.at) - m * .32, m * .9, m * .64, m * .12); c2.fill(); c2.stroke(); }
+  for (let i = 8; i < NODES; i++) if (pos[i]) house(pos[i][0], pos[i][1], m, i, Math.abs(pos[i][0] - X(w.at[i])) + Math.abs(pos[i][1] - Y(w.at[i])) > m * .1);
+  st.forEach((f, i) => { const x = X(f), y = Y(f); if (glow[i] > 0) { const k = 1 - glow[i] / 90; c2.strokeStyle = `rgba(139,224,176,${1 - k})`; c2.lineWidth = m * .4; c2.beginPath(); c2.arc(x, y, m * (1.4 + k * 4), 0, 7); c2.stroke(); glow[i]--; } const g = c2.createRadialGradient(x, y, 0, x, y, m * 3); g.addColorStop(0, HUE[i] + '66'); g.addColorStop(1, HUE[i] + '00'); c2.fillStyle = g; c2.beginPath(); c2.arc(x, y, m * 3, 0, 7); c2.fill(); c2.fillStyle = HUE[i]; c2.strokeStyle = '#10201a'; c2.lineWidth = m * .18; c2.beginPath(); c2.arc(x, y, m * 1.15, 0, 7); c2.fill(); c2.stroke(); c2.fillStyle = '#10201a'; c2.font = `600 ${m * 1.5}px "Segoe UI", sans-serif`; c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.fillText(NAME[i], x, y + m * .08); });
+  if (frame % 6 === 1) {
+    $('held').textContent = roadLength(w); const pairs = new Set(); w.thread.forEach(t => { if (t.length > 1) { const e = [t[0], t[t.length - 1]].sort(); pairs.add(e[0] * 8 + e[1]); } }); $('alone').textContent = [...pairs].reduce((s, q) => s + apart(b.z, st[q >> 3], st[q & 7]), 0);
+    $('home').textContent = home.toLocaleString('en'); $('lost').textContent = lost; const s = recent.reduce((a, q) => [a[0] + q[0], a[1] + q[1]], [0, 0]); $('slow').textContent = s[1] ? (s[0] / s[1]).toFixed(2) + ' × the shortest' : '–';
+    $('minds').innerHTML = why.map(([r, f, h], i) => `<li><i style="background:${HUE[i]}">${NAME[i]}</i><span>${on('think') ? TALK[r](NAME[f], h === null ? '' : NAME[h]) : `I hold ${NAME[f]}'s hand and do not think.`}</span></li>`).join('');
+  }
+}
+const place = e => { const r = cv.getBoundingClientRect(), x = Math.max(0, Math.min(63, (e.clientX - r.left) / r.width * 64 | 0)), y = Math.max(0, Math.min(63, (e.clientY - r.top) / r.height * 64 | 0)); return Math.min(4094, y << 6 | x); };
+cv.addEventListener('pointerdown', e => {
+  const p = place(e), i = st.reduce((a, q, k) => apart(b.z, q, p) < apart(b.z, st[a], p) ? k : a, 0);
+  if (apart(b.z, st[i], p) <= 3) { drag = i; cv.setPointerCapture(e.pointerId); return; }
+  if (st.some(q => { const x = (q & 63) - (p & 63), y = (q >> 6) - (p >> 6); return x * x + y * y <= 64; })) { say('Too close to a lantern. Nobody should fall in.'); return; }
+  tear(b, p, 6); holes.push(p); stale = true; for (const l of b.letters) if (l && b.dead[l.at]) { l.at = living(d, l.at); l.mode = l.trail = 0; } // letters slip to the rim, as in the library
+  say('A hole. The roads go round it, and so do the letters.');
+});
+cv.addEventListener('pointermove', e => { if (drag === null) return; const p = place(e); if (p === st[drag] || b.dead[p] || st.some((q, k) => k !== drag && apart(b.z, q, p) < 3)) return; st[drag] = p; w.at[drag] = p; busy = stale = true; });
+for (const x of ['pointerup', 'pointercancel']) cv.addEventListener(x, () => { if (drag !== null) say(`${NAME[drag]} has moved. Watch the homes roll after it.`); drag = null; });
+$('melt').addEventListener('click', () => { for (const r of [0, 1]) for (let p = 0; p < 4096; p++) { b.goo[p] += b.thick[r][p]; b.thick[r][p] = b.life[r][p] = 0; } say('Every road is gone. The letters wade on through the goo, and the hands are still held.'); });
+$('friends').addEventListener('click', () => { friend = friend.map((f, i) => { let x; do x = i + 1 + rnd(7) & 7; while (x === f); return x; }); say(on('young') ? 'New friends for everybody. Wait for the rings: that is when a mind grows young.' : 'New friends for everybody. The old minds will need a long time to notice.'); });
+$('heal').addEventListener('click', () => { for (const p of holes) close(b, p, 6); say(holes.length ? 'Closed. The roads may go straight again.' : 'There is no hole.'); holes = []; stale = true; });
+$('fresh').addEventListener('click', start);
+for (const id of ['walk', 'think', 'young', 'fast']) $(id).addEventListener('click', () => { $(id).ariaPressed = String(!on(id)); if (id === 'walk') say(on('walk') ? 'Homes may be born again.' : 'No homes. Every road goes alone.'); if (id === 'think') say(on('think') ? 'Why thinks again.' : 'Now everybody holds the hand of whom it writes to most, whatever that costs.'); });
+const sliders = () => { $('strayv').textContent = $('stray').value + ' %'; $('dearv').textContent = DEARS[+$('dear').value]; }; for (const x of ['stray', 'dear']) $(x).addEventListener('input', sliders); sliders();
+start(); draw(); let last = 0; function film(q) { requestAnimationFrame(film); if (q - last < 30) return; last = q; const n = on('fast') ? 12 : 2; for (let i = 0; i < n; i++) day(); draw(); } requestAnimationFrame(film);
+</script>
+</body>
+</html>

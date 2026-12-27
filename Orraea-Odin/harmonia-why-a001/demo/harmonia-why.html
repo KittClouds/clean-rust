@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmonia knows why she stops</title>
+<style>
+:root{--sky:#bfe0d6;--ink:#1c2440;--red:#d9412f;--sea:#0b6e79;--gold:#f2b632;--pale:#fff4d6;--off:#3c4a72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.45 "Trebuchet MS","Gill Sans",sans-serif;min-height:100vh}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 60px}
+h1,h2{font-family:"Cooper Black","Cooper Std","Segoe UI Black","Arial Black",sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(38px,6.4vw,70px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.15}
+header p{max-width:58ch;margin:12px 0 0}
+.pick{display:flex;flex-wrap:wrap;gap:10px 14px;margin:22px 0 0;align-items:end}
+label{display:grid;gap:3px;font-size:15px}
+select,button{font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:999px;background:var(--pale);padding:8px 16px;min-height:44px;cursor:pointer;max-width:100%}
+#go{background:var(--red);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.friend{text-align:center}
+.friend svg{width:100%;max-width:190px;height:150px;display:block;margin:0 auto;transition:opacity .3s,transform .3s}
+.friend.away svg{opacity:.28;transform:translateY(8px) scale(.9)}
+.friend p{margin:8px auto 0;max-width:30ch;font-size:16px}
+.friend button{margin-top:6px}
+button[aria-pressed=true]{background:var(--ink);color:var(--pale)}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+.board{background:var(--ink);border-radius:22px;padding:14px 8px 12px;color:var(--pale)}
+.board svg{display:block;width:100%;height:auto}
+.heads{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:14px;line-height:1.2;padding:0 0 6px}
+.note{font-size:15px;margin:10px 0 0}
+#say{font-size:20px;margin:0 0 16px;min-height:3.2em}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:end}
+.bar b{font-variant-numeric:tabular-nums;font-size:21px;white-space:nowrap}
+.track{grid-column:1/-1;height:24px;border-radius:999px;background:var(--pale);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--sea);width:0}
+#a0 i{background:var(--off)}#a1 i{background:var(--gold)}
+#talk{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 22px}
+#talk li{border-top:2px solid var(--ink);padding-top:8px}
+#talk svg{display:block;width:100%;max-width:230px;height:16px;margin:5px 0}
+.under{margin-top:34px}
+code{font:600 16px/1.4 Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.foot{margin-top:34px;max-width:68ch}
+.foot p{margin:0 0 10px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}main{padding:18px 14px 40px}.board{padding:12px 2px}.heads{font-size:12.5px}.crew{gap:8px}.friend svg{height:96px}.friend p{font-size:14px;line-height:1.3}.friend button{padding:8px 10px;font-size:15px}#say{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
+@media(prefers-reduced-motion:reduce){.friend svg{transition:none}}
+.why{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.why li{border:2px solid var(--ink);border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.35;background:transparent}
+.why b{display:block;font-size:18px;line-height:1.2;margin-bottom:5px}
+.why .on{background:var(--red);color:#fff;border-color:var(--red)}
+.why .way{background:var(--gold)}
+#talk .call{border-top-color:var(--red);font-weight:700}
+#say{margin:10px 0 0;min-height:1.5em}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}#NEEDS_A_FRIEND{grid-column:1/-1}}
+@media(max-width:760px){#say{min-height:3em}.heads{font-size:12px}}
+@media(max-width:480px){.why li{padding:9px 11px;font-size:14px}.why b{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Harmonia knows why she stops</h1>
+<p>She sits between damaged wires and a neighbour who only hears clean words. She may ask the speaker, “what did you say just then?”, but asking costs. Now she can tell five reasons to stop apart, and one of them is: I need somebody.</p>
+</header>
+<div class="pick">
+<label>She helps<select id="tile"></select></label>
+<label>First go wrong like this<select id="h1"></select></label>
+<label>and then like this<select id="h2"></select></label>
+<label>She may ask<select id="purse"><option value="16">16 times</option><option value="8">8 times</option><option value="3">3 times</option></select></label>
+<button id="go">Mix it up again</button>
+</div>
+<section class="under"><h2>Why did she stop?</h2>
+<p id="say" aria-live="polite"></p>
+<ul class="why">
+<li id="SURE"><b>I am sure</b>My idea foresaw the answers, and it sounds right.</li>
+<li id="NOTHING_LEFT"><b>Nothing left to ask</b>No question could change my mind any more.</li>
+<li id="NOT_WORTH_IT"><b>Not worth another question</b>Too little hangs on it, or I have used them all.</li>
+<li id="NO_WORDS"><b>I have no words for this</b>Nothing I can say foresees the answers, and I see no trace of order.</li>
+<li id="NEEDS_A_FRIEND"><b>I need somebody</b>My words fail, but I can see who could help.</li>
+</ul></section>
+<div class="crew">
+<div class="friend"><svg viewBox="0 0 200 160" role="img" aria-label="Harmonia, round, with glasses"><ellipse cx="42" cy="88" rx="14" ry="24" fill="#d9412f"/><ellipse cx="158" cy="88" rx="14" ry="24" fill="#d9412f"/><path d="M100 34q-10-20 0-29q10 9 0 29" fill="#0b6e79"/><circle cx="100" cy="90" r="56" fill="#1c2440"/><g fill="#fff4d6"><circle cx="82" cy="86" r="7"/><circle cx="118" cy="86" r="7"/></g><path d="M84 110q16 13 32 0" fill="none" stroke="#fff4d6" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#f2b632" stroke-width="4.5"><circle cx="80" cy="86" r="16"/><circle cx="120" cy="86" r="16"/><path d="M96 84q4-4 8 0"/></g></svg>
+<h2>Harmonia</h2><p>Finds the rule or the right plugs, asks, and notices when her own words fail.</p></div>
+<div class="friend" id="f1"><svg viewBox="0 0 200 160" role="img" aria-label="Tick-Tock, a metronome with a face"><path d="M74 14h52l28 136H46z" fill="#f2b632"/><path d="M58 92h84" stroke="#1c2440" stroke-width="5"/><g id="hand"><path d="M100 90L128 14" stroke="#1c2440" stroke-width="7" stroke-linecap="round"/><circle cx="119" cy="38" r="11" fill="#d9412f"/></g><circle cx="84" cy="114" r="5" fill="#1c2440"/><circle cx="116" cy="114" r="5" fill="#1c2440"/><path d="M88 128q12 11 24 0" fill="none" stroke="#1c2440" stroke-width="5" stroke-linecap="round"/></svg>
+<h2>Tick-Tock</h2><p>Comes when the world changes at every other tick.</p><button id="b1" aria-pressed="true">Tick-Tock may come</button></div>
+<div class="friend" id="f2"><svg viewBox="0 0 200 160" role="img" aria-label="Snapshot, a camera with a face"><rect x="22" y="40" width="156" height="104" rx="20" fill="#0b6e79"/><rect x="66" y="22" width="50" height="26" rx="8" fill="#0b6e79"/><circle cx="100" cy="94" r="43" fill="#fff4d6"/><circle cx="156" cy="60" r="8" fill="#f2b632"/><circle cx="85" cy="86" r="5" fill="#1c2440"/><circle cx="115" cy="86" r="5" fill="#1c2440"/><path d="M86 102q14 11 28 0" fill="none" stroke="#1c2440" stroke-width="5" stroke-linecap="round"/></svg>
+<h2>Snapshot</h2><p>Comes when the same strange pictures keep coming back, and asks what they are called.</p><button id="b2" aria-pressed="true">Snapshot may come</button></div>
+</div>
+<div class="stage">
+<section>
+<div class="board">
+<div class="heads"><span>what was said</span><span>what arrives</span><span>what she makes of it</span><span>the word that is heard</span></div>
+<svg id="wires" viewBox="0 0 700 470" role="img" aria-label="Wires from the speaker through the mix-up and what she makes of it to the word that is heard"></svg>
+</div>
+<p class="note">In the last column, green means the right word and pink a wrong one.</p>
+</section>
+<section>
+<div class="bars">
+<div class="bar" id="a0"><span>Nobody helps</span><b></b><div class="track"><i></i></div></div>
+<div class="bar" id="a1"><span>She keeps asking until she is sure</span><b></b><div class="track"><i></i></div></div>
+<div class="bar" id="a2"><span>She knows why she stops</span><b></b><div class="track"><i></i></div></div>
+</div>
+<p class="note">Right words in 1,024 fresh moments. The counting is for you. Nobody tells her.</p>
+</section>
+</div>
+<section class="under"><h2>What happened on the way</h2><ol id="talk"></ol></section>
+<div class="foot">
+<p>None of the five signs looks at the truth. She is sure when an idea has foreseen words nobody had told her. She has no words when her ideas keep failing. And if there is some trace of order all the same, a steady tick-tock or pictures that come back, she knows whom to call.</p>
+<p>In 1,760 lives beside the 22 real tiles of the house this brought her from 70 % to 73 % right words, with fewer questions. Where she lacked something it was much: 24 to 85 % behind the lot and the checkerboard, 7 to 53 % in a foreign tongue. Where her own words would have been enough, she sometimes called too early and lost: 80 to 71 %. Try “plugged in by lot” and then “adding up in time”. She does not find the way back yet.</p>
+<p>These are the real rules of harmonia-why-a001, replayed against the Odin library.</p>
+
+</div>
+</main>
+<script>
+//<rules>
+const NOBODY = 65535, LISTEN = 1024, RECORD = 512, BLOCK = 16, AHEAD = 4, HEARD = 10, CLEARLY = 9;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const ones = x => { x -= x >>> 1 & 0x55555555; x = (x & 0x33333333) + (x >>> 2 & 0x33333333); return Math.imul(x + (x >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; };
+function diceFrom(seed) {
+  const stir = x => { let z = x + 0x9e3779b9 | 0; z = Math.imul(z ^ z >>> 16, 0x85ebca6b); z = Math.imul(z ^ z >>> 13, 0xc2b2ae35); return (z ^ z >>> 16) >>> 0; };
+  const d = { a: stir(seed), b: stir((seed ^ 0x9e3779b9) >>> 0), c: seed >>> 0, n: 1 };
+  for (let i = 0; i < 15; i++) roll(d);
+  return d;
+}
+function roll(d) {
+  const x = d.a + d.b + d.n >>> 0;
+  d.n = d.n + 1 >>> 0; d.a = (d.b ^ d.b >>> 9) >>> 0; d.b = d.c + (d.c << 3) >>> 0; d.c = ((d.c << 21 | d.c >>> 11) >>> 0) + x >>> 0;
+  return x;
+}
+const below = (d, n) => Math.floor(roll(d) * n / 4294967296);
+const turnBack = (x, by, n) => by ? (x >>> by | x << n - by) & (1 << n) - 1 : x;
+
+// ---- the friends; all with at most 30 wires here ----
+const WALSH = many(16, k => { let m = 0; for (let i = 0; i < 16; i++) m |= (ones(k & i) & 1) << i; return m; });
+const keyWord = k => k > 0 && k !== NOBODY ? k - 1 : NOBODY;
+const TILES = {
+  NEAREST_KEY: { name: 'Nearest key', wires: 16, voice: WALSH.slice(1), hear(s, x) { let k = 0, best = 99; for (let i = 0; i < 16; i++) { const n = ones(WALSH[i] ^ x); if (n < best) { best = n; k = i; } } return keyWord(k); } },
+  NEMESIS_CHAMPION: { name: "Nemesis' champion", wires: 16, voice: WALSH.slice(1), hear(s, x) {
+    let top = -1e9, at = 0, twice = false;
+    if (!s.r) s.r = new Int32Array(16);
+    for (let i = 0; i < 16; i++) { const v = s.r[i] = 8 - ones(WALSH[i] ^ x) - Math.min(8, 1 - Math.min(s.r[i], 8)); if (v > top) { top = v; at = i; twice = false; } else if (v === top) twice = true; }
+    return twice ? NOBODY : keyWord(at); } },
+  TWIN_CELL: { name: 'Twin cell, six wires', wires: 6, voice: many(8, v => { const a = v & 1, b = v >> 1 & 1, c = v >> 2 & 1; return v | (a ^ b) << 3 | (a ^ c) << 4 | (b ^ c) << 5; }), hear(s, x) {
+    const b = i => x >> i & 1, syn = b(3) ^ b(0) ^ b(1) | (b(4) ^ b(0) ^ b(2)) << 1 | (b(5) ^ b(1) ^ b(2)) << 2, at = [-1, 3, 4, 0, 5, 1, 2, -2][syn];
+    return (at >= 0 ? x ^ 1 << at : x) & 7; } },
+};
+TILES.SHY_BOX = { name: 'The shy box, a toy', wires: 30, voice: (() => { const d = diceFrom(2026); return many(128, () => (roll(d) & (1 << 30) - 1) >>> 0); })(), hear(s, x) {
+  let word = NOBODY, least = 3; this.voice.forEach((v, i) => { const off = ones(v ^ x); if (off < least) { word = i; least = off; } }); return word; } };
+const neighbour = id => { const t = TILES[id]; return { wires: t.wires, voice: t.voice, words: t.voice.length, asked: 0, state: {}, wake() { this.state = {}; }, hear(x) { return t.hear(this.state, x); } }; };
+
+// ---- the world ----
+function skyStart(w, n, seed) {
+  const o = { gusts: 0, broken: 0, voices: 1, ...w }, dice = diceFrom(seed), hurt = Array(n.wires).fill(0);
+  for (let i = 0; i < Math.floor(o.broken * n.wires / 16);) { const at = below(dice, n.wires); if (hurt[at]) continue; hurt[at] = 1 + below(dice, 3); i++; }
+  return { w: o, dice, hurt, word: [0, 0, 0, 0], left: [0, 0, 0, 0], gust: 0, calm: 0, slot: 0 };
+}
+function blow(s, n) {
+  const d = s.dice, k = s.slot; s.slot = k + 1 < s.w.voices ? k + 1 : 0;
+  if (s.left[k] <= 0) { s.left[k] = 1 + below(d, 2 * s.w.stay - 1); s.word[k] = (s.word[k] + 1 + below(d, n.words - 1)) % n.words; }
+  s.left[k]--;
+  let noise = s.w.noise, x = 0;
+  if (s.w.gusts > 0) {
+    if (s.gust === 0 && s.calm === 0) { s.gust = 1 + below(d, 9); s.calm = below(d, Math.floor(10 * (100 - s.w.gusts) / s.w.gusts) + 1); }
+    if (s.gust > 0) { s.gust--; noise = 50; } else s.calm--;
+  }
+  for (let i = 0; i < n.wires; i++) {
+    let b = n.voice[s.word[k]] >> i & 1 ^ (below(d, 100) < noise ? 1 : 0);
+    if (s.hurt[i] === 1) b = 0; else if (s.hurt[i] === 2) b = 1; else if (s.hurt[i] === 3) b ^= 1;
+    x |= b << i;
+  }
+  return { x, truth: s.word[k] };
+}
+function place(h, v, i, w) {
+  switch (h) {
+    case 'PAIRS': return (i ^ 1) < w ? i ^ 1 : i;
+    case 'REVERSED': return w - 1 - i;
+    case 'RIFFLE': return i & 1 ? (w + 1 >> 1) + (i >> 1) : i >> 1;
+    case 'STEPS': { let by = 3; while (w % by === 0) by += 2; return i * by % w; }
+    case 'FOURS': return (i | 3) < w ? i ^ 3 : i;
+    case 'ODD_BACK': return i & 1 ? w - w % 2 - i : i;
+    case 'BY_LOT': return v.lot[i];
+    case 'SOME': return v.some[i];
+    case 'OWN': return v.own[i];
+  }
+}
+function hurt(h, v, n, x, truth) {
+  const w = n.wires, all = (1 << w) - 1;
+  let y = 0;
+  switch (h) {
+    case 'NONE': return x;
+    case 'LEAK': return (x ^ x << 1) & all;
+    case 'FAR_LEAK': return (x ^ x << 2) & all;
+    case 'RUNNING': for (let i = 0, c = 0; i < w; i++) { c ^= x >> i & 1; y |= c << i; } return y;
+    case 'ROLL': return turnBack(x, v.t % w, w);
+    case 'CHECKERED': return (x ^ (v.t & 1 ? 0x55555555 : 0xAAAAAAAA)) & all;
+    case 'MIRROR': if (!(v.t & 1)) return x; for (let i = 0; i < w; i++) y |= (x >> i & 1) << w - 1 - i; return y;
+    case 'ADDS_UP': return v.sum ^= x;
+    case 'PAIR_SUM': return x ^ x << 1 & 0xAAAAAAAA & all;
+    case 'FOREIGN': return x ^ n.voice[truth] ^ v.strange[truth];
+  }
+  for (let i = 0; i < w; i++) { const p = place(h, v, i, w); y |= v.otherWay ? (x >> i & 1) << p : (x >> p & 1) << i; }
+  return y;
+}
+function wayStart(weather, harms, n, seed, own) {
+  const v = { harms, own, sky: skyStart(weather, n, seed), t: 0, sum: 0 }, d = diceFrom((seed ^ 0x5A5A0F0F) >>> 0);
+  v.otherWay = below(d, 2) === 1; v.lot = many(n.wires, i => i);
+  for (let i = n.wires - 1; i > 0; i--) { const j = below(d, i + 1); [v.lot[i], v.lot[j]] = [v.lot[j], v.lot[i]]; }
+  v.strange = many(256, () => { roll(d); return roll(d) & (1 << n.wires) - 1; });
+  v.some = many(n.wires, i => i);
+  for (let k = 0, few = Math.min(5, n.wires); k < few; k++) v.some[v.lot[k]] = v.lot[(k + 1) % few];
+  return v;
+}
+function send(v, n) {
+  const { x: plain, truth } = blow(v.sky, n);
+  let x = plain;
+  for (const h of v.harms) x = hurt(h, v, n, x, truth);
+  v.t++;
+  return { x, plain, truth };
+}
+
+// ---- the first Harmonia: six organs ----
+const REST = { turn: 0, mend: 0, memory: 0, beat: 1, patience: 0, echo: 0 };
+const same = (a, b) => a.turn === b.turn && a.mend === b.mend && a.memory === b.memory && a.beat === b.beat && a.patience === b.patience && a.echo === b.echo;
+const bodyStart = () => ({ vote: many(4, () => new Int32Array(32)), trust: new Int32Array(32).fill(512), voice: [0, 0, 0, 0], said: Array(4).fill(NOBODY), guest: Array(4).fill(NOBODY), held: [0, 0, 0, 0], slot: 0, coin: 0x9e3779b9 });
+function flipCoins(b) { // two for 64 wires; only the lower half matters here
+  let c = 0;
+  for (let i = 0; i < 2; i++) { let x = b.coin; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; b.coin = c = x >>> 0; }
+  return c;
+}
+function together(s, b, n, x) {
+  const w = n.wires, all = (1 << w) - 1, k = b.slot, spoken = b.said[k] !== NOBODY, voice = b.voice[k];
+  let y = turnBack(x, s.turn, w);
+  if (s.mend) {
+    let over = 0;
+    for (let i = 0; i < w; i++) if (b.trust[i] < -384) over |= 1 << i;
+    if (spoken) for (let i = 0; i < w; i++) b.trust[i] += ((y ^ voice) >> i & 1 ? -32 : 32) - (b.trust[i] >> 5);
+    y ^= over;
+  }
+  if (s.memory > 0) {
+    let out = 0; const vote = b.vote[k];
+    for (let i = 0; i < w; i++) { vote[i] += (y >> i & 1 ? 512 : -512) - (vote[i] >> s.memory); if (vote[i] > 0) out |= 1 << i; }
+    y = out;
+  }
+  if (s.echo > 0 && spoken) {
+    let m = flipCoins(b); const more = flipCoins(b);
+    if (s.echo === 1) m &= more; else if (s.echo === 3) m |= more; else if (s.echo === 4) m = -1;
+    y = (y & ~m | voice & m) & all;
+  }
+  n.asked++;
+  const heard = n.hear(y);
+  let word = heard;
+  if (s.patience > 0 && b.said[k] !== NOBODY && heard !== b.said[k]) {
+    if (heard === b.guest[k] && heard !== NOBODY) b.held[k]++; else { b.guest[k] = heard; b.held[k] = 0; }
+    if (heard === NOBODY || b.held[k] < s.patience) word = b.said[k];
+  } else { b.guest[k] = NOBODY; b.held[k] = 0; }
+  if (word !== b.said[k]) { b.said[k] = word; if (word !== NOBODY) b.voice[k] = n.voice[word]; }
+  b.slot = k + 1 < s.beat ? k + 1 : 0;
+  return word;
+}
+const usualOf = x => many(32, i => x.reduce((u, v) => u + 2 * (v >> i & 1), -RECORD));
+// How well the world, a little later, goes with what the friend says now. `old`: the first Harmonia's own rule for a first dark word.
+function feel(s, spare, x, usual, late, old) {
+  spare.wake();
+  const b = bodyStart(), w = spare.wires, block = new Float64Array(RECORD / BLOCK), back = s.turn ? x.map(v => turnBack(v, s.turn, w)) : x;
+  let voice = 0, spoken = false, own = 0;
+  for (let t = 0; t < RECORD; t++) {
+    const k = b.slot;
+    if (together(s, b, spare, x[t]) === NOBODY) continue;
+    if (b.voice[k] !== voice || (old ? t === 0 : !spoken)) {
+      voice = b.voice[k]; spoken = true; own = 0;
+      for (let i = 0; i < w; i++) own += usual[(i + s.turn) % w] * ((voice >> i & 1) * 2 - 1);
+    }
+    let v = 0;
+    for (let j = 1; j <= AHEAD; j++) { const at = t + late + j * s.beat; if (at < RECORD) v += (w - 2 * ones(back[at] ^ voice)) * RECORD - own; }
+    block[t / BLOCK | 0] += v;
+  }
+  return block;
+}
+const add = b => b.reduce((a, v) => a + v, 0);
+function* shapes(s, wires) {
+  yield { ...s, mend: 1 - s.mend };
+  for (let m = 0; m <= 5; m++) for (let b = 1; b <= 4; b++) yield { ...s, memory: m, beat: b };
+  for (let p = 0; p <= 3; p++) yield { ...s, patience: p };
+  for (let e = 0; e <= 4; e++) yield { ...s, echo: e };
+  for (let t = 0; t < wires; t++) yield { ...s, turn: t };
+}
+function grow(spare, x) {
+  const usual = usualOf(x), most = RECORD * RECORD * spare.wires * AHEAD;
+  let best = REST, mood = feel(best, spare, x, usual, 0, true);
+  for (let i = 0; i < 8; i++) {
+    let top = 0; const base = best, was = mood;
+    for (const s of shapes(base, spare.wires)) {
+      if (same(s, base)) continue;
+      const m = feel(s, spare, x, usual, 0, true);
+      let own = 0, sum = 0, squares = 0;
+      m.forEach((v, j) => { own += v; const d = v - was[j]; sum += d; squares += d * d; });
+      if (own * HEARD < most || sum <= 0 || sum * sum <= CLEARLY * squares || sum <= top) continue;
+      top = sum; best = s; mood = m;
+    }
+    if (!top) break;
+  }
+  return best;
+}
+
+// ---- recipes ----
+const cut = v => Math.abs(v) < 1073741824 ? v : 0;
+const SUMS = { '+': (a, b) => cut(a + b), '-': (a, b) => cut(a - b), '*': (a, b) => cut(a * b), '/': (a, b) => b > 0 && a >= 0 ? Math.floor(a / b) : 0, '%': (a, b) => b > 0 && a >= 0 ? a % b : 0, '^': (a, b) => cut(a ^ b) };
+const roundTo = (a, w) => (a % w + w) % w;
+function see(r, now, before, t, w) {
+  let y = 0;
+  for (let i = 0; i < w; i++) {
+    const p = [];
+    for (const c of r) {
+      if (c === 'i') p.push(i); else if (c === 't') p.push(t); else if (c === 'w') p.push(w); else if (c === '1') p.push(1); else if (c === '2') p.push(2);
+      else if (c === 'n') p.push(now >> roundTo(p.pop(), w) & 1); else if (c === 'b') p.push(before >> roundTo(p.pop(), w) & 1); else if (c === 'm') p.push(y >> roundTo(p.pop(), w) & 1);
+      else if (c === 'o') p.push(p.pop() & 1);
+      else { const b = p.pop(), a = p.pop(); p.push(c === 'x' ? a ^ b : c === '&' ? a & b : SUMS[c](a, b)); }
+    }
+    y |= (p[0] & 1) << i;
+  }
+  return y;
+}
+function wear(g, x, from, w) {
+  for (const r of g) { let before = 0; x = x.map((now, t) => { const y = see(r, now, before, from + t, w); before = now; return y; }); }
+  return x;
+}
+
+// ---- the shelf: every recipe of up to seven signs that does something of its own ----
+const LOOKS = 48, moment = k => 5 + k * 19, SMALL = 5, SHORT = 7;
+const gather = (x, p, at, w) => { let y = 0; for (let i = 0; i < w; i++) y |= (x >> p[at + i] & 1) << i; return y; };
+const print = (row, salt = '') => salt + String.fromCharCode(...row, ...row.map(v => v >>> 16));
+function makeShelf(w) {
+  const numbers = [], known = new Set(), end = [0, 0, 0, 0, 0, 0], N = LOOKS * w;
+  const addNumber = (recipe, value) => { const k = value.join(); if (!known.has(k)) { known.add(k); numbers.push({ recipe, value }); } };
+  const all = f => { const v = new Int32Array(N); for (let k = 0; k < LOOKS; k++) for (let i = 0; i < w; i++) v[k * w + i] = f(i, moment(k)); return v; };
+  addNumber('i', all(i => i)); addNumber('t', all((i, t) => t)); addNumber('w', all(() => w)); addNumber('1', all(() => 1)); addNumber('2', all(() => 2));
+  end[1] = numbers.length;
+  for (let size = 3; size <= SMALL; size += 2) {
+    for (let left = size - 2; left >= 1; left -= 2) {
+      const right = size - 1 - left;
+      for (let a = left > 1 ? end[left - 2] : 0; a < end[left]; a++) for (let b = right > 1 ? end[right - 2] : 0; b < end[right]; b++)
+        for (const o in SUMS) {
+          if (a < b && (o === '+' || o === '*' || o === '^')) continue;
+          const v = new Int32Array(N), f = SUMS[o], p = numbers[a].value, q = numbers[b].value;
+          for (let j = 0; j < N; j++) v[j] = f(p[j], q[j]);
+          addNumber(numbers[a].recipe + numbers[b].recipe + o, v);
+        }
+    }
+    end[size] = numbers.length;
+  }
+  const d = diceFrom(77), chance = many(2, () => many(LOOKS, () => { roll(d); return roll(d) & (1 << w) - 1; }));
+  const seen = new Set(), isNew = k => seen.has(k) ? false : (seen.add(k), true), leaf = [], made = [], rows = [], leafEnd = [0, 0];
+  let from = 0;
+  for (let size = 1; size <= SHORT; size++) {
+    if (size % 2 === 0 && size - 1 <= SMALL) {
+      for (let i = from; i < end[size - 1]; i++) {
+        const v = numbers[i].value, p = v.map(a => roundTo(a, w));
+        for (const o of 'nbmo') {
+          const y = many(LOOKS, k => {
+            if (o === 'n' || o === 'b') return gather(chance[o === 'n' ? 0 : 1][k], p, k * w, w);
+            let r = 0;
+            for (let j = 0; j < w; j++) r |= (o === 'o' ? v[k * w + j] & 1 : (r >> p[k * w + j] ^ chance[0][k] >> j) & 1) << j;
+            return r;
+          });
+          if (!isNew(print(y, o === 'm' ? 'm' : 'l'))) continue;
+          leaf.push({ o, p, light: y }); rows.push(o === 'm' ? Array(LOOKS).fill(0) : y);
+          made.push({ recipe: numbers[i].recipe + o, o: '', a: leaf.length - 1, b: 0, mine: o === 'm' });
+          leaf.at(-1).recipe = made.at(-1).recipe;
+        }
+      }
+      from = end[size - 1];
+    }
+    leafEnd[size] = leaf.length;
+    if (size < 5) continue;
+    for (let left = size - 3; left >= 2; left--) {
+      const right = size - 1 - left;
+      for (let a = leafEnd[left - 1]; a < leafEnd[left]; a++) for (let b = leafEnd[right - 1]; b < Math.min(leafEnd[right], a); b++) for (const o of 'x&') {
+        const m = { recipe: '', o, a, b, mine: leaf[a].o === 'm' || leaf[b].o === 'm' };
+        if (!isNew(print(many(LOOKS, k => through({ w, leaf }, rows, m, k)), 'l'))) continue;
+        m.recipe = leaf[a].recipe + leaf[b].recipe + o; made.push(m);
+      }
+    }
+  }
+  return { w, leaf, made };
+}
+function through(s, rows, m, k) {
+  if (!m.o) return m.mine ? 0 : rows[m.a][k];
+  const ya = rows[m.a][k], yb = rows[m.b][k];
+  if (!m.mine) return m.o === 'x' ? ya ^ yb : ya & yb;
+  const a = s.leaf[m.a], b = s.leaf[m.b]; let y = 0;
+  for (let i = 0; i < s.w; i++) {
+    const u = a.o === 'm' ? y >> a.p[k * s.w + i] & 1 : ya >> i & 1, v = b.o === 'm' ? y >> b.p[k * s.w + i] & 1 : yb >> i & 1;
+    y |= (m.o === 'x' ? u ^ v : u & v) << i;
+  }
+  return y;
+}
+const SHELVES = {}, shelfFor = w => SHELVES[w] ||= makeShelf(w);
+
+// ---- inventing ----
+const BASES = 8, KEEP = 24, GROW = 4, SIMPLE = 4, WORTH = 250;
+const crumple = (x, w) => { const y = Array(LISTEN).fill(0); for (let i = 0; i < w; i++) for (let t = 0; t < LISTEN; t++) y[t] |= x[(t + (i + 1) * 397) % LISTEN] & 1 << i; return y; };
+const signs = (g, album) => g.reduce((n, r) => n + (album.includes(r) ? 1 : r.length), 0);
+const lateBy = g => g.filter(r => !r.includes('n')).length;
+const pt = v => Math.trunc(v);
+const lightUp = (s, y) => s.leaf.map(l => l.o === 'o' ? l.light : l.o === 'm' ? [] : many(LOOKS, k => gather(y[moment(k) - (l.o === 'b' ? 1 : 0)], l.p, k * s.w, s.w)));
+function lookAll(bed, s, base) {
+  const rows = [bed.world, bed.crumpled].map(x => lightUp(s, wear(base, x, 0, s.w))), w = s.w;
+  const nearest = y => { let least = 99; for (const v of bed.voice) { const off = ones(v ^ y); if (off < least) least = off; } return least + 1; };
+  const near = y => w > 16 ? nearest(y) : bed.near[y] || (bed.near[y] = nearest(y)), under = signs(base, bed.album), best = bed.best;
+  for (const m of s.made) {
+    let looks = 0; const bar = best.length === KEEP ? best[KEEP - 1].looks : 0;
+    for (let k = 0; k < LOOKS; k++) {
+      if (k === LOOKS / 3 && looks * 6 < bar) break;
+      looks -= near(through(s, rows[0], m, k)) - 1;
+      looks += near(through(s, rows[1], m, k)) - 1;
+    }
+    if (looks <= bar) continue;
+    looks = pt(looks * (128 - SIMPLE * (under + signs([m.recipe], bed.album))) / 128);
+    if (looks <= bar) continue;
+    let at = best.length; while (at > 0 && best[at - 1].looks < looks) at--;
+    best.splice(at, 0, { glasses: [...base, m.recipe], looks }); if (best.length > KEEP) best.pop();
+  }
+  bed.looked += s.made.length;
+}
+// Yields after every shelf, so that a page can breathe. Returns her best idea.
+function* invent(bed, s, album, shape, spare) {
+  const w = spare.wires, latter = x => x.slice(RECORD);
+  Object.assign(bed, { crumpled: crumple(bed.world, w), voice: spare.voice, near: new Uint8Array(w > 16 ? 0 : 1 << w), best: [], looked: 0, album });
+  lookAll(bed, s, []); yield bed.looked;
+  const bases = album.slice(0, BASES).map(r => [r]);
+  for (const f of bed.best) { if (bases.length === BASES) break; if (f.glasses[0] !== 'in') bases.push(f.glasses); }
+  for (const b of bases) { lookAll(bed, s, b); yield bed.looked; }
+  const feelBoth = f => {
+    let v = 0;
+    [bed.world, bed.crumpled].forEach((x, side) => { const y = latter(wear(f.glasses, x, 0, w)), n = add(feel(f.shape, spare, y, usualOf(y), lateBy(f.glasses))); v += side ? -n : n; });
+    f.feels = v > 0 ? pt(v / 128) * (128 - SIMPLE * signs(f.glasses, album)) : v;
+    return f;
+  };
+  let best = feelBoth({ glasses: [], shape });
+  const attempt = f => { feelBoth(f); if (f.feels > best.feels) best = { ...f }; };
+  for (const f of bed.best) { f.shape = REST; attempt(f); }
+  const b = bed.best;
+  for (let i = 0; i < b.length; i++) { let top = i; for (let k = i + 1; k < b.length; k++) if (b[k].feels > b[top].feels) top = k; [b[i], b[top]] = [b[top], b[i]]; }
+  yield bed.looked;
+  for (const f of b.slice(0, GROW)) { f.shape = grow(spare, latter(wear(f.glasses, bed.world, 0, w))); attempt(f); }
+  return best;
+}
+function worldAgrees(bed, fresh, from, old, f, spare) {
+  if (!f.glasses.length) return false;
+  const w = spare.wires, halves = [0, RECORD], part = (x, at) => x.slice(at, at + RECORD), mood = (s, x, late) => halves.flatMap(at => { const y = part(x, at); return [...feel(s, spare, y, usualOf(y), late)]; });
+  const late = lateBy(f.glasses), was = mood(old, fresh, 0), now = mood(f.shape, wear(f.glasses, fresh, from, w), late), dark = mood(f.shape, wear(f.glasses, crumple(fresh, w), from, w), late);
+  const most = RECORD * RECORD * w * AHEAD * 2, own = add(now);
+  f.was = pt(add(was) * 1024 / most); f.is = pt(own * 1024 / most);
+  if (own * HEARD < most || f.is - f.was < WORTH && f.is < 3 * Math.max(f.was, 1)) return false;
+  const clear = other => { let sum = 0, squares = 0; now.forEach((v, i) => { const d = v - other[i]; sum += d; squares += d * d; }); return sum > 0 && sum * sum > CLEARLY * squares; };
+  return clear(was) && clear(now.map(() => 0)) && clear(dark);
+}
+// ---- Ferryman: lapjv of ferryman/src, for a square table of costs. Row i gets column answer[i] ----
+function ferry(cost, n) {
+  const price = Array(n).fill(Infinity), row = Array(n).fill(-1), owner = Array(n).fill(-1), cheapest = Array(n).fill(0);
+  const give = (i, j) => { row[i] = j; owner[j] = i; };
+  const two = i => { let best = Infinity, second = Infinity, at = -1, next = -1; for (let j = 0; j < n; j++) { const h = cost[i * n + j] - price[j]; if (h < best) { second = best; next = at; best = h; at = j; } else if (h < second) { second = h; next = j; } } return { best, second, at, next }; };
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (cost[i * n + j] < price[j]) { price[j] = cost[i * n + j]; cheapest[j] = i; }
+  const again = new Set(), free = []; let count = 0;
+  for (let j = n - 1; j >= 0; j--) if (row[cheapest[j]] < 0) give(cheapest[j], j); else again.add(cheapest[j]);
+  for (let i = 0; i < n; i++) if (row[i] < 0) free[count++] = i; else if (!again.has(i)) { const t = two(i); if (t.next >= 0) price[row[i]] -= t.second; }
+  for (let pass = 0; pass < 2; pass++) {
+    const todo = count; count = 0;
+    for (let k = 0; k < todo; k++) {
+      const i = free[k], t = two(i); let j = t.at, before = owner[j];
+      if (t.next < 0 && before >= 0) { free[count++] = i; continue; }
+      if (t.best < t.second && t.next >= 0) price[j] -= t.second - t.best; else if (before >= 0) { j = t.next; before = owner[j]; }
+      give(i, j);
+      if (before >= 0) { row[before] = -1; free[count++] = before; }
+    }
+  }
+  for (const root of free.slice(0, count)) {
+    const dist = Array(n).fill(Infinity), from = Array(n).fill(0), done = Array(n).fill(false);
+    let i = root, end = -1, near = 0, shift = 0;
+    while (end < 0) {
+      for (let j = 0; j < n; j++) {
+        if (done[j]) continue;
+        const d = cost[i * n + j] - price[j] - shift;
+        if (d >= dist[j]) continue;
+        dist[j] = d; from[j] = i;
+        if (d === near && i !== root && owner[j] < 0) { end = j; break; }
+      }
+      if (end >= 0) break;
+      let at = -1, best = Infinity;
+      for (let j = 0; j < n; j++) if (!done[j] && dist[j] < Infinity && (dist[j] < best || dist[j] === best && owner[j] < 0)) { best = dist[j]; at = j; }
+      near = best;
+      if (owner[at] < 0) end = at; else { done[at] = true; i = owner[at]; shift = cost[i * n + at] - price[at] - near; }
+    }
+    for (let j = 0; j < n; j++) if (done[j]) price[j] += dist[j] - near;
+    for (let j = end; ;) { const r = from[j], before = row[r]; give(r, j); if (r === root) break; j = before; }
+  }
+  return row;
+}
+
+// ---- Prismatic: static_greedy of prismatic/src. The test that parts most pairs in its worst answer, per cost ----
+function prism(label, tests, among) {
+  const who = many(label.length, i => i).filter(i => among >> i & 1), pairs = q => { let n = 0; q.forEach((a, i) => { for (let j = 0; j < i; j++) if (label[a] !== label[q[j]]) n++; }); return n; };
+  const parts = t => { const p = new Map(); for (const i of who) p.set(t.reads[i], [...p.get(t.reads[i]) || [], i]); return [...p.values()]; };
+  const all = pairs(who); let pick = -1, gain = 0;
+  tests.forEach((t, k) => { const g = all - Math.max(0, ...parts(t).map(pairs)); if (g > 0 && (pick < 0 || g * tests[pick].cost > gain * t.cost)) { pick = k; gain = g; } });
+  if (pick < 0) tests.forEach((t, k) => { if (parts(t).length > 1 && (pick < 0 || t.cost < tests[pick].cost)) pick = k; });
+  return pick;
+}
+
+// ---- the three together ----
+const SAMPLE = 256, CHAIN = 10, ROUNDS = 12, PIN = 24, ORDERS = 6, ORDER_SIGNS = 16, BLIND = 10, SURE = 4, AHEAD_BY = 2, MOMENTS = 64, WORLDS = 16;
+const dress = (f, x, from, w) => { const y = wear(f.glasses, x, from, w); return f.order ? y.map(v => gather(v, f.order, 0, w)) : y; };
+const listenWith = (z, f) => { const b = bodyStart(); z.spare.wake(); f.said = dress(f, z.world, 0, z.w).map(v => together(f.shape, b, z.spare, v)); };
+function feelIdea(z, f) {
+  let v = 0;
+  [z.world, z.crumpled].forEach((x, side) => { const y = dress(f, x, 0, z.w).slice(RECORD), n = add(feel(f.shape, z.spare, y, usualOf(y), lateBy(f.glasses))); v += side ? -n : n; });
+  const signs = (f.order ? ORDER_SIGNS : 0) + f.glasses.join('').length;
+  f.feels = v > 0 ? pt(v / 128) * Math.max(0, 128 - SIMPLE * signs) : v;
+}
+const alike = (a, b) => { let same = 0; for (let t = 0; t < LISTEN; t++) if (a.said[t] === b.said[t]) same++; return same * 16 >= LISTEN * 15; };
+function putIdea(list, most, f) {
+  for (let i = 0; i < list.length; i++) if (alike(list[i], f)) { if (f.feels > list[i].feels) list[i] = { ...f }; return; }
+  if (list.length < most) { list.push({ ...f }); return; }
+  let worst = 0; list.forEach((o, i) => { if (o.feels < list[worst].feels) worst = i; });
+  if (f.feels > list[worst].feels) list[worst] = { ...f };
+}
+function sortPlugs(z, world, pins, beginnings) {
+  const w = z.w, voice = z.spare.voice, x = many(SAMPLE, i => world[i * 4 + 1]), d = z.dice, best = [];
+  for (let go = 0; go < beginnings; go++) {
+    // words that go together, guessed from what no plug can change: how many lamps are lit, and in how many two moments differ
+    const cx = [], cw = [], pinned = Math.min(pins.length, CHAIN);
+    for (const p of pins.slice(0, CHAIN)) { cx.push(world[p.at]); cw.push(p.word); }
+    for (let c = 0; c < CHAIN; c++) {
+      const v = x[below(d, SAMPLE)]; let least = Infinity, ties = 0, word = 0;
+      voice.forEach((o, k) => {
+        let off = Math.abs(ones(o) - ones(v));
+        for (let p = 0; p < cx.length; p++) off += Math.abs(ones(o ^ voice[cw[p]]) - ones(v ^ cx[p]));
+        if (off < least) { least = off; ties = 0; }
+        if (off === least) { ties++; if (below(d, ties) === 0) word = k; }
+      });
+      cx.push(v); cw.push(word);
+    }
+    const cost = Array(w * w);
+    for (let i = 0; i < w; i++) for (let j = 0; j < w; j++) { let c = 0; for (let p = 0; p < cx.length; p++) c += ((voice[cw[p]] >> i ^ cx[p] >> j) & 1) * (p < pins.length ? PIN : 1); cost[i * w + j] = c; }
+    const s = { order: ferry(cost, w), loss: 0, word: [] };
+    for (let r = 0; r < ROUNDS; r++) {
+      s.loss = 0; cost.fill(0);
+      const seen = new Map(); // moments that look the same cost the same
+      for (let t = 0; t < SAMPLE; t++) seen.set(x[t], (seen.get(x[t]) || 0) + 1);
+      const wordOf = new Map();
+      for (const [v, times] of seen) {
+        const y = gather(v, s.order, 0, w); let least = 99, at = 0;
+        voice.forEach((o, k) => { const off = ones(y ^ o); if (off < least) { least = off; at = k; } });
+        wordOf.set(v, at); s.loss += least * times;
+        for (let i = 0; i < w; i++) for (let j = 0; j < w; j++) if ((voice[at] >> i ^ v >> j) & 1) cost[i * w + j] += times;
+      }
+      s.word = x.map(v => wordOf.get(v));
+      for (const p of pins) for (let i = 0; i < w; i++) for (let j = 0; j < w; j++) if ((voice[p.word] >> i ^ world[p.at] >> j) & 1) cost[i * w + j] += PIN;
+      const next = ferry(cost, w);
+      if (next.every((v, i) => v === s.order[i])) break;
+      s.order = next;
+    }
+    let keep = true;
+    for (let i = 0; i < best.length; i++) {
+      let same = 0; for (let t = 0; t < SAMPLE; t++) if (best[i].word[t] === s.word[t]) same++;
+      if (same * 16 < SAMPLE * 15) continue;
+      if (best[i].loss <= s.loss) keep = false; else best.splice(i, 1);
+      break;
+    }
+    if (!keep) continue;
+    let at = best.length; while (at > 0 && best[at - 1].loss > s.loss) at--;
+    if (at < ORDERS) { best.splice(at, 0, s); if (best.length > ORDERS) best.pop(); }
+  }
+  return best;
+}
+function sortedBehind(z, glasses, beginnings, most) {
+  let top = 0;
+  for (const o of sortPlugs(z, wear(glasses, z.world, 0, z.w), z.pins, beginnings).slice(0, most)) {
+    const f = { glasses, order: o.order, shape: REST, since: z.pins.length };
+    feelIdea(z, f);
+    if (f.feels <= 0) continue;
+    top = Math.max(top, f.feels); listenWith(z, f); putIdea(z.orders, 2 * ORDERS, f);
+  }
+  return top;
+}
+// Recipes that bring back words, whatever plug is where: two moments must differ by as much as two words can, and as often.
+function blindLook(z, s) {
+  const voice = z.spare.voice, w = z.w, PAIRS = LOOKS * (LOOKS - 1) / 2, sum = Array(65).fill(0), off = Array(65).fill(64), base = [];
+  for (const a of voice) for (const b of voice) sum[ones(a ^ b)]++;
+  const can = sum.map(v => v > 0);
+  for (let d = 0; d <= 64; d++) can.forEach((c, e) => { if (c) off[d] = Math.min(off[d], Math.abs(d - e)); });
+  for (let d = 1; d <= 64; d++) sum[d] += sum[d - 1];
+  const under = sum.map(v => Math.floor(v * PAIRS / (voice.length * voice.length))), rows = [z.world, z.crumpled].map(x => lightUp(s, x));
+  next: for (const m of s.made) {
+    if (m.recipe === 'in') continue;
+    const far = rows.map(r => {
+      const y = many(LOOKS, k => through(s, r, m, k)), count = new Int32Array(w + 1); let v = 0, soFar = 0;
+      for (let a = 1; a < LOOKS; a++) for (let b = 0; b < a; b++) count[ones(y[a] ^ y[b])]++;
+      for (let d = 0; d <= 64; d++) { const c = d <= w ? count[d] : 0; soFar += c; v += c * off[d] + Math.abs(soFar - under[d]); }
+      return v;
+    });
+    if (far[0] * 5 > far[1] * 4) continue;
+    const here = Math.floor(far[0] * (128 + SIMPLE * m.recipe.length) / 128);
+    for (const b of base) if (b.far[0] === far[0] && b.far[1] === far[1]) continue next;
+    let at = base.length; while (at > 0 && base[at - 1].here > here) at--;
+    if (at >= BLIND) continue;
+    base.splice(at, 0, { recipe: m.recipe, here, far }); if (base.length > BLIND) base.pop();
+  }
+  return base.map(b => b.recipe);
+}
+const bestOf = list => { let b = -1; list.forEach((f, i) => { if (b < 0 || f.feels > list[b].feels) b = i; }); return b; };
+const score = (z, f, since) => { const s = { right: 0, wrong: 0 }; for (const p of z.pins.slice(since)) if (f.said[p.at] === p.word) s.right++; else s.wrong++; return s; };
+function* think(z, who, bed, best, album, s, seed) {
+  Object.assign(z, { finds: [], orders: [], pins: [], dice: diceFrom(~seed >>> 0) });
+  for (const m of [best, ...bed.best]) { if (!m.glasses.length || m.feels <= 0) continue; const f = { glasses: m.glasses, shape: m.shape, since: 0 }; feelIdea(z, f); listenWith(z, f); putIdea(z.finds, KEEP, f); }
+  if (!who.ferryman) return;
+  yield 'What could it be behind a rule? Ferryman, try the plugs …';
+  const over = album.slice(0, 8);
+  for (const r of blindLook(z, s)) if (!over.includes(r)) over.push(r);
+  let top = -1, feels = 0;
+  for (let i = 0; i < over.length; i++) { z.orders = []; const f = sortedBehind(z, [over[i]], 6, 1); if (f > feels) { feels = f; top = i; } yield 'Ferryman brings every wire to where it fits …'; }
+  z.orders = []; z.base = top < 0 ? [[]] : [[], [over[top]]];
+  for (const b of z.base) { sortedBehind(z, b, 24, ORDERS); yield 'Ferryman brings every wire to where it fits …'; }
+  for (let k = 0; k < 2; k++) {
+    let b = -1; z.orders.forEach((f, i) => { if (same(f.shape, REST) && (b < 0 || f.feels > z.orders[b].feels)) b = i; });
+    if (b < 0) continue;
+    const g = { ...z.orders[b] }; g.shape = grow(z.spare, dress(g, z.world, 0, z.w).slice(RECORD)); feelIdea(z, g);
+    if (g.feels > z.orders[b].feels) z.orders[b] = g;
+    listenWith(z, z.orders[b]);
+  }
+}
+function whichMoment(z, among, any, apart = 0) {
+  const n = z.ideas.length, label = many(n, i => i), tests = [], at = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) if (alike(z.ideas[i], z.ideas[j])) { label[i] = label[j]; break; }
+  const first = below(z.dice, LISTEN / MOMENTS - 4) + 2;
+  for (let k = 0; k < MOMENTS; k++) {
+    const t = first + k * (LISTEN / MOMENTS); let cost = 4;
+    if (z.pins.some(p => Math.abs(p.at - t) <= apart)) continue;
+    z.ideas.forEach((f, i) => { if (among >> i & 1) for (let b = t - 2; b <= t + 2; b++) if (f.said[b] !== f.said[t]) cost++; });
+    tests.push({ reads: z.ideas.map(f => f.said[t]), cost }); at.push(t);
+  }
+  if (any) return at[below(z.dice, at.length)];
+  const pick = prism(label, tests, among);
+  return pick < 0 ? -1 : at[pick];
+}
+// With the new habit nothing ends the asking until something sounds right in the world she has already listened to.
+function* question(z, who, ask, old) {
+  const enough = i => !who.sure || worldSays(z, z.world, 0, old, { ...z.ideas[i] }) !== 'NO';
+  for (;;) {
+    const s = z.ideas.map(f => score(z, f, f.since)), wrong = Math.min(...s.map(v => v.wrong)), sure = i => !z.ideas[i].order && s[i].right >= SURE;
+    let race = 0, leader = -1;
+    z.ideas.forEach((f, i) => {
+      if (s[i].wrong > wrong) return;
+      race |= 1 << i;
+      if (sure(i) && (leader < 0 || z.ideas[leader].order) || leader < 0 || s[i].right > s[leader].right || s[i].right === s[leader].right && f.feels > z.ideas[leader].feels) {
+        if (leader >= 0 && sure(leader) && !sure(i)) return;
+        leader = i;
+      }
+    });
+    const apart = []; z.ideas.forEach((f, i) => { if (race >> i & 1 && !apart.some(o => alike(o, f))) apart.push(f); });
+    if (z.log.length) z.log.at(-1).left = apart.length;
+    if (z.pins.length >= ask.allowed) return leader;
+    const one = z.ideas.every((f, i) => !(race >> i & 1) || alike(f, z.ideas[leader]));
+    const stop = sure(leader) || one && (leader === 0 || s[leader].right >= score(z, z.ideas[0], z.ideas[leader].since).right + AHEAD_BY);
+    if (stop && enough(leader)) return leader;
+    if (one) race = 1 | 1 << leader;
+    let at = whichMoment(z, race);
+    if (at < 0 && who.sure) at = whichMoment(z, race, true);
+    if (at < 0) return leader;
+    const word = ask.answer(at); z.pins.push({ at, word });
+    z.log.push({ at, word, heard: new Set(z.ideas.filter((f, i) => race >> i & 1).map(f => f.said[at])).size });
+    yield 'What did you say just then?';
+    if (!who.ferryman) continue;
+    z.orders = [];
+    for (const b of z.base) sortedBehind(z, b, 8, ORDERS);
+    while (z.orders.length) {
+      const b = bestOf(z.orders), f = z.orders[b], last = z.orders.pop();
+      if (b < z.orders.length) z.orders[b] = last;
+      if (z.ideas.some(o => alike(o, f) && score(z, o, o.since).wrong === 0)) continue;
+      let seat = z.ideas.findIndex((o, i) => i > 0 && o.order && score(z, o, o.since).wrong > 0);
+      if (seat < 0) seat = z.ideas.length;
+      if (seat === WORLDS) break;
+      z.ideas[seat] = f;
+    }
+  }
+}
+function worldSays(z, fresh, from, old, f) {
+  const w = z.w, mood = (s, x, late) => [0, RECORD].flatMap(at => { const y = x.slice(at, at + RECORD); return [...feel(s, z.spare, y, usualOf(y), late)]; }), late = lateBy(f.glasses);
+  const was = mood(old, fresh, 0), now = mood(f.shape, dress(f, fresh, from, w), late), dark = mood(f.shape, dress(f, crumple(fresh, w), from, w), late), most = RECORD * RECORD * w * AHEAD * 2, own = add(now);
+  f.was = pt(add(was) * 1024 / most); f.is = pt(own * 1024 / most);
+  const clear = other => { let sum = 0, squares = 0; now.forEach((v, i) => { const d = v - (other ? other[i] : 0); sum += d; squares += d * d; }); return sum > 0 && sum * sum > CLEARLY * squares; };
+  if (own * HEARD < most || !clear() || !clear(dark)) return 'NO';
+  return f.is - f.was < WORTH && f.is < 3 * Math.max(f.was, 1) || !clear(was) ? 'SOUNDS_RIGHT' : 'SOUNDS_BETTER';
+}
+function* decide(z, who, old, fresh, from, ask) {
+  z.ideas = [{ glasses: [], shape: old, since: 0, feels: 0 }]; z.log = []; listenWith(z, z.ideas[0]);
+  const pull = (list, most) => { const left = [...list]; for (let k = 0; k < most && left.length; k++) { const [f] = left.splice(bestOf(left), 1); if (!z.ideas.some(o => alike(o, f))) z.ideas.push(f); } };
+  pull(z.finds, who.ferryman ? 7 : 15); pull(z.orders, WORLDS - z.ideas.length);
+  let pick = bestOf(z.ideas.slice(1)) + 1;
+  if (who.prismatic && (z.ideas.length > 1 || who.sure)) pick = yield* question(z, who, ask, old);
+  const idea = { ...z.ideas[pick] };
+  if (!pick) return { idea, agreed: false };
+  const says = worldSays(z, fresh, from, old, idea), mine = score(z, idea, idea.since), hers = score(z, z.ideas[0], idea.since);
+  return { idea, agreed: says === 'SOUNDS_BETTER' ? mine.right >= hers.right : says === 'SOUNDS_RIGHT' && mine.right >= hers.right + AHEAD_BY };
+}
+// Yields what she is doing, so that a page can breathe.
+function* live(id, weather, harms, seed, album, who, own) {
+  const n = neighbour(id), spare = neighbour(id), way = wayStart(weather, harms, n, seed, own), part = many(3, () => many(LISTEN, () => send(way, n)));
+  const x = part.map(p => p.map(o => o.x)), truth = part.map(p => p.map(o => o.truth)), bed = { world: x[0] }, w = n.wires, s = shelfFor(w);
+  const right = f => { const b = bodyStart(); n.wake(); return dress(f, x[2], 2 * LISTEN, w).reduce((a, v, t) => a + (together(f.shape, b, n, v) === truth[2][t] ? 1 : 0), 0); };
+  const organs = grow(spare, x[0].slice(RECORD)), me = { glasses: [], shape: organs }, find = yield* invent(bed, s, album, organs, spare), alone = { ...find };
+  const aloneAgreed = worldAgrees(bed, x[1], LISTEN, organs, alone, spare), z = { world: x[0], crumpled: crumple(x[0], w), spare, w, pins: [], log: [] };
+  let r = { idea: alone, agreed: aloneAgreed };
+  if (who.ferryman || who.prismatic) { yield* think(z, who, bed, find, album, s, seed); r = yield* decide(z, who, organs, x[1], LISTEN, { allowed: 8, answer: at => truth[0][at] }); }
+  return { ...r, organs, part, asked: z.pins.length, log: z.log, bare: right({ glasses: [], shape: REST }), plain: right(me), alone: aloneAgreed ? right(alone) : right(me), would: right(r.idea) };
+}
+// ---- why does she stop? harmonia-why/src ----
+const PROOF = 8, STREAK = 4, DOUBT = 8, ENOUGH_DOUBT = 12, PRICE = 10, MOST = 16, TURNS = 40, PICTURES = 128, SHORTEST = 3, CLEAR = 12, HELD = 64, APART = 16;
+const middleOf = (count, all) => { let n = 0; for (let d = 0; d < count.length; d++) { n += count[d]; if (n * 2 >= all) return d; } return 0; };
+function hasBeat(x) {
+  const [one, two] = [1, 2].map(by => { const c = Array(65).fill(0); for (let t = 2; t < LISTEN; t++) c[ones(x[t] ^ x[t - by])]++; return middleOf(c, LISTEN - 2); });
+  return one > 2 * two && one >= two + 2;
+}
+function findBeat(x, w) {
+  const both = new Int32Array(w * w), half = LISTEN / 2; let flip = 0;
+  for (let t = 0; t < LISTEN; t += 2) for (let i = 0; i < w; i++) for (let j = 0; j < w; j++) both[i * w + j] += (x[t] >> i ^ x[t + 1] >> j) & 1;
+  const order = ferry(Array.from(both, c => Math.min(c, half - c)), w);
+  order.forEach((j, i) => { if (both[i * w + j] > half / 2) flip |= 1 << i; });
+  return { order, flip, mask: 0 };
+}
+const evenOut = (b, x, from, w) => b ? x.map((v, t) => ((from + t & 1 ? gather(v, b.order, 0, w) ^ b.flip : v) ^ b.mask)) : x;
+function sortAndTurn(world, voice, w, pins, seed, turn) {
+  const d = diceFrom(seed), x = many(SAMPLE, i => world[i * 4 + 1]); let best = Infinity, mask = 0;
+  for (let go = 0; go < TURNS; go++) {
+    let from = pins.slice(0, CHAIN).map(p => world[p.at]), want = pins.slice(0, CHAIN).map(p => voice[p.word]), before = Infinity;
+    for (let c = 0; c < CHAIN; c++) {
+      const v = x[below(d, SAMPLE)], p = from.length; let least = Infinity, ties = 0, word = 0;
+      for (const o of voice) {
+        let off = turn ? 0 : Math.abs(ones(o) - ones(v));
+        for (let q = 0; q < p; q++) off += Math.abs(ones(o ^ want[q]) - ones(v ^ from[q]));
+        if (off < least) { least = off; ties = 0; }
+        if (off === least) { ties++; if (below(d, ties) === 0) word = o; }
+      }
+      from.push(v); want.push(word);
+    }
+    for (let round = 0; round <= ROUNDS; round++) {
+      const all = from.length + pins.length * PIN, row = many(w, () => new Int32Array(8)), column = many(w, () => new Int32Array(8)), off = new Int32Array(w * w);
+      from.forEach((v, t) => { for (let i = 0; i < w; i++) { column[i][t >> 5] |= (v >> i & 1) << (t & 31); row[i][t >> 5] |= (want[t] >> i & 1) << (t & 31); } });
+      for (let i = 0; i < w; i++) for (let j = 0; j < w; j++) {
+        let c = 0; for (let r = 0; r < 8; r++) c += ones(row[i][r] ^ column[j][r]);
+        for (const p of pins) c += ((voice[p.word] >> i ^ world[p.at] >> j) & 1) * PIN;
+        off[i * w + j] = c;
+      }
+      const order = ferry(Array.from(off, c => turn ? Math.min(c, all - c) : c), w); let over = 0, loss = 0;
+      if (turn) order.forEach((j, i) => { if (off[i * w + j] * 2 > all) over |= 1 << i; });
+      want = x.map(v => { const y = gather(v, order, 0, w) ^ over; let least = 99, word = 0; for (const o of voice) { const b = ones(y ^ o); if (b < least) { least = b; word = o; } } loss += least; return word; });
+      for (const p of pins) loss += ones(gather(world[p.at], order, 0, w) ^ over ^ voice[p.word]) * PIN;
+      from = x;
+      if (loss < best) { best = loss; mask = 0; order.forEach((j, i) => { if (over >> i & 1) mask |= 1 << j; }); }
+      if (loss >= before) break;
+      before = loss;
+    }
+  }
+  return { loss: best, mask };
+}
+const rightWayUp = (x, voice, w, pins, seed) => { const plain = sortAndTurn(x, voice, w, pins, seed, false), turned = sortAndTurn(x, voice, w, pins, seed, true); return turned.loss * 4 < plain.loss * 3 ? turned.mask : 0; };
+const nearestPicture = (g, x) => { let at = -1, off = 65; g.p.forEach((p, i) => { const d = ones(p.x ^ x); if (d < off) { at = i; off = d; } }); return { at, off }; };
+function lookAtPictures(x, w) {
+  const count = Array(65).fill(0), g = { p: [] }, stays = [];
+  for (let t = 1; t < LISTEN; t++) count[ones(x[t] ^ x[t - 1])]++;
+  const usual = middleOf(count, LISTEN), far = usual + (usual >> 1) + 1;
+  g.near = usual >> 1;
+  let start = 0, center = x[0], vote = new Int32Array(w);
+  for (let t = 0; t <= LISTEN; t++) {
+    if (t < LISTEN && (t === LISTEN - 1 || ones(x[t] ^ center) <= far || ones(x[t + 1] ^ center) <= far)) {
+      center = 0; for (let i = 0; i < w; i++) { vote[i] += (x[t] >> i & 1) * 2 - 1; if (vote[i] > 0) center |= 1 << i; }
+      continue;
+    }
+    if (t - start >= SHORTEST) stays.push({ x: center, at: start + (t - start >> 1), long: t - start, stays: 1, word: NOBODY });
+    if (t === LISTEN) break;
+    start = t; center = x[t]; vote = Int32Array.from({ length: w }, (_, i) => (x[t] >> i & 1) * 2 - 1);
+  }
+  stays.map((p, i) => ({ p, i })).sort((a, b) => b.p.long - a.p.long || a.i - b.i).forEach(({ p }) => {
+    const n = nearestPicture(g, p.x);
+    if (n.at >= 0 && n.off <= (p.long >= CLEAR ? 0 : g.near)) g.p[n.at].stays++; else if (g.p.length < PICTURES) g.p.push(p);
+  });
+  g.p.forEach(p => { p.ticks = 0; }); let off = 0;
+  for (const v of x) { const n = nearestPicture(g, v); if (n.at >= 0) { g.p[n.at].ticks++; off += n.off; } }
+  g.loose = off * 16 / LISTEN | 0;
+  return g;
+}
+const ticksOf = (g, f) => g.p.reduce((n, p) => n + (f(p) ? p.ticks : 0), 0);
+// What foreseen answers prove, in bits: a new word in full, a word told before one bit, a word that is only held nothing.
+function evidence(z, f, since, word) {
+  let bits = 0, times = 0;
+  z.pins.forEach((p, i) => {
+    const before = z.pins.slice(0, i).filter(q => q.word === p.word);
+    if (i < since || f.said[p.at] !== p.word || before.some(q => Math.abs(q.at - p.at) < HELD)) return;
+    bits += before.length ? 1 : word; times++;
+  });
+  return { bits, times };
+}
+function sortAgain(z) {
+  z.orders = [];
+  for (const b of z.base) sortedBehind(z, b, 8, ORDERS);
+  while (z.orders.length) {
+    const b = bestOf(z.orders), f = z.orders[b], last = z.orders.pop();
+    if (b < z.orders.length) z.orders[b] = last;
+    if (z.ideas.some(o => alike(o, f) && score(z, o, o.since).wrong === 0)) continue;
+    let seat = z.ideas.findIndex((o, i) => i > 0 && o.order && score(z, o, o.since).wrong > 0);
+    if (seat < 0) seat = z.ideas.length;
+    if (seat === WORLDS) break;
+    z.ideas[seat] = f;
+  }
+}
+function whoLeads(z) {
+  const s = z.ideas.map(f => score(z, f, f.since)), wrong = Math.min(...s.map(v => v.wrong)), short = i => !z.ideas[i].order && s[i].right >= SURE;
+  let race = 0, leader = -1;
+  z.ideas.forEach((f, i) => {
+    if (s[i].wrong > wrong) return;
+    race |= 1 << i;
+    if (short(i) && (leader < 0 || z.ideas[leader].order) || leader < 0 || s[i].right > s[leader].right || s[i].right === s[leader].right && f.feels > z.ideas[leader].feels) {
+      if (leader >= 0 && short(leader) && !short(i)) return;
+      leader = i;
+    }
+  });
+  const inRace = z.ideas.filter((f, i) => race >> i & 1), said = z.ideas[leader].said;
+  return { leader, race, one: inRace.every(f => alike(f, z.ideas[leader])), stake: Math.max(...inRace.map(f => f.said.reduce((n, w, t) => n + (w !== said[t] ? 1 : 0), 0))) };
+}
+function* getReady(m, z, s, album, seed) {
+  const pins = z.pins, w = z.w;
+  m.organs = grow(z.spare, m.x.slice(RECORD));
+  const bed = { world: m.x }, best = yield* invent(bed, s, album, m.organs, z.spare);
+  z.world = m.x; z.crumpled = crumple(m.x, w);
+  yield* think(z, { ferryman: true }, bed, best, album, s, seed);
+  z.pins = pins;
+  z.ideas = [{ glasses: [], shape: m.organs, since: 0, feels: 0 }]; listenWith(z, z.ideas[0]);
+  const pull = (list, most) => { const left = [...list]; for (let k = 0; k < most && left.length; k++) { const b = bestOf(left), f = left[b]; left[b] = null; left.splice(b, 1); if (!z.ideas.some(o => alike(o, f))) z.ideas.push(f); } };
+  pull(z.finds, 7); pull(z.orders, WORLDS - z.ideas.length);
+  m.doubt = m.streak = 0;
+}
+function* knowWhy(z, s, album, seed, fresh, from, ask, friends) {
+  const w = z.w, voice = z.spare.voice, words = voice.length, bits = Math.max(1, 31 - Math.clz32(words)), m = { x: z.world, beat: null }, r = { reason: '', needs: '', called: [], asked: 0, agreed: false }, dice = ~seed >>> 0;
+  z.pins = []; z.log = [];
+  yield* getReady(m, z, s, album, seed);
+  const self = r.idea = z.ideas[0], beating = hasBeat(m.x), better = (v, since) => v.right >= score(z, self, since).right + AHEAD_BY;
+  const turnOver = () => { const more = rightWayUp(m.x, voice, w, z.pins, dice); m.x = m.x.map(v => v ^ more); m.beat.mask ^= more; return more !== 0; };
+  const asks = at => { const word = ask.answer(at); z.pins.push({ at, word }); z.log.push({ at, word }); return word; };
+  let pick = 0;
+  for (;;) {
+    let { leader, race, one, stake } = whoLeads(z); pick = leader;
+    const f = z.ideas[pick], v = score(z, f, f.since), sounds = () => worldSays(z, m.x, 0, m.organs, { ...f }) !== 'NO';
+    if (z.log.length) z.log.at(-1).stake = stake;
+    const proof = evidence(z, f, f.since, bits);
+    if (proof.bits >= PROOF && proof.times >= 2 && (!m.beat && pick === 0 ? v.wrong * 3 <= v.right : better(v, f.since)) && (one || stake < PRICE || m.streak >= STREAK)) {
+      if (sounds()) { r.reason = one || m.streak >= STREAK ? 'SURE' : 'NOT_WORTH_IT'; break; }
+      if (stake === 0) { r.reason = 'NOTHING_LEFT'; break; }
+    }
+    if (z.pins.length >= ask.allowed) { r.reason = 'NOT_WORTH_IT'; break; }
+    const untried = f.since === z.pins.length && pick > 0 && m.doubt < ENOUGH_DOUBT && sounds();
+    if (m.doubt >= DOUBT && !untried || m.doubt > 0 && beating && !m.beat) {
+      r.needs = '';
+      if (beating && !m.beat) r.needs = 'BEAT'; else { m.pictures = lookAtPictures(m.x, w); if (ticksOf(m.pictures, p => p.stays > 1) * 2 >= LISTEN) r.needs = 'PICTURES'; }
+      r.reason = r.needs ? 'NEEDS_A_FRIEND' : 'NO_WORDS';
+      if (!r.needs || !friends.includes(r.needs)) break;
+      r.called.push(r.needs); z.log.push({ called: r.needs });
+      if (r.needs === 'PICTURES') {
+        const g = m.pictures;
+        for (const p of z.pins) { const n = nearestPicture(g, m.x[p.at]).at; if (n >= 0 && g.p[n].word === NOBODY) g.p[n].word = p.word; }
+        for (;;) {
+          let p = null; for (const q of g.p) if (q.word === NOBODY && q.ticks > (p ? p.ticks : 0)) p = q;
+          if (!p) { r.reason = 'NOTHING_LEFT'; break; }
+          if (p.ticks < PRICE || z.pins.length >= ask.allowed) { r.reason = 'NOT_WORTH_IT'; break; }
+          p.word = asks(p.at); yield 'What was this one called?';
+        }
+        r.byPicture = ticksOf(g, p => p.word !== NOBODY) * z.pins.length > score(z, self, 0).right * LISTEN;
+        break;
+      }
+      yield 'It goes tick, tock, tick, tock …';
+      m.beat = findBeat(m.x, w); m.x = evenOut(m.beat, m.x, 0, w); turnOver();
+      yield* getReady(m, z, s, album, seed);
+      continue;
+    }
+    if (one) race = 1 | 1 << pick;
+    let at = whichMoment(z, race, false, APART); if (at < 0) at = whichMoment(z, race, true, APART);
+    const word = asks(at), foreseen = f.said[at] === word, told = z.pins.slice(0, -1).some(p => p.word === word); z.log.at(-1).foreseen = foreseen;
+    if (foreseen) { m.streak++; if (!told) m.doubt = Math.max(0, m.doubt - 1); } else { m.streak = 0; m.doubt += 2; }
+    yield 'What did you say just then?';
+    if (m.beat && !m.streak && turnOver()) { yield* getReady(m, z, s, album, seed); continue; }
+    sortAgain(z);
+  }
+  r.asked = z.pins.length; r.beat = m.beat; r.pictures = m.pictures; r.log = z.log;
+  const x = evenOut(m.beat, fresh, from, w);
+  if (r.byPicture) {
+    const off = x.reduce((n, v) => n + nearestPicture(m.pictures, v).off, 0);
+    r.agreed = (off * 16 / LISTEN | 0) <= (m.pictures.loose * 3 / 2 | 0) + 8;
+    if (r.agreed) r.idea = { glasses: [], shape: REST }; else r.beat = null;
+    return r;
+  }
+  if (!pick && !m.beat) return r;
+  const f = { ...z.ideas[pick] }, now = score(z, f, f.since), says = m.beat && !hasBeat(fresh) ? 'NO' : worldSays(z, x, from, m.organs, f);
+  r.agreed = says !== 'NO' && (better(now, f.since) || says === 'SOUNDS_BETTER' && !m.beat && now.right >= score(z, self, f.since).right);
+  if (r.agreed) r.idea = f; else r.beat = null;
+  return r;
+}
+const wearAll = (r, x, from, n) => {
+  if (!r.agreed) return x;
+  x = evenOut(r.beat, x, from, n.wires);
+  if (r.byPicture) return x.map(v => { const i = nearestPicture(r.pictures, v).at; return i >= 0 && r.pictures.p[i].word !== NOBODY ? n.voice[r.pictures.p[i].word] : v; });
+  return dress(r.idea, x, from, n.wires);
+};
+// A whole life with friends who may be called.
+function* liveWhy(id, weather, harms, seed, album, friends, allowed, own) {
+  const n = neighbour(id), spare = neighbour(id), way = wayStart(weather, harms, n, seed, own), part = many(3, () => many(LISTEN, () => send(way, n)));
+  const x = part.map(p => p.map(o => o.x)), truth = part.map(p => p.map(o => o.truth)), w = n.wires, z = { world: x[0], crumpled: null, spare, w, pins: [], log: [] };
+  const r = yield* knowWhy(z, shelfFor(w), album, seed, x[1], LISTEN, { allowed, answer: at => truth[0][at] }, friends), b = bodyStart(), heard = wearAll(r, x[2], 2 * LISTEN, n);
+  n.wake();
+  const words = heard.map(v => together(r.idea.shape, b, n, v));
+  return { ...r, part, heard, words, right: words.reduce((a, v, t) => a + (v === truth[2][t] ? 1 : 0), 0) };
+}
+//</rules>
+const ALBUM = ['i1-ninx', 'i1-minx', '1i^n', 'wi-1-n'];
+const HARMS = { NONE: 'nothing', BY_LOT: 'plugged in by lot', CHECKERED: 'flickering checkerboard', MIRROR: 'mirrored every other time', FOREIGN: 'a foreign tongue', LEAK: 'leaking into the next wire', RUNNING: 'counting along', ROLL: 'the plug keeps rolling', ADDS_UP: 'adding up in time', SOME: 'five plugs changed places', PAIRS: 'neighbours swapped', REVERSED: 'plugged in backwards', RIFFLE: 'riffled like cards', STEPS: 'in steps of three', ODD_BACK: 'odd wires from the other end' };
+const $ = q => document.querySelector(q), SVG = 'http://www.w3.org/2000/svg';
+let seed = 7, life = null, at = 0, busy = false;
+const el = (name, a, to) => { const e = document.createElementNS(SVG, name); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; };
+const harms = () => [$('#h1').value, $('#h2').value], X = [70, 256, 443, 630], WEATHER = { noise: 5, stay: 20 };
+const friends = () => [['#b1', 'BEAT'], ['#b2', 'PICTURES']].filter(([q]) => $(q).ariaPressed === 'true').map(p => p[1]);
+// Which lamps arriving at a column feed lamp j of the next? Found by wiggling one at a time.
+function wiggles(f, x, w) { const base = f(x); return many(w, i => { const moved = f(x ^ 1 << i) ^ base; return many(w, j => j).filter(j => moved >> j & 1).slice(0, 4); }); }
+function made(y, t) { // what she makes of one moment
+  const w = TILES[life.tile].wires; if (!life.agreed) return y;
+  const even = v => evenOut(life.beat, [v], 2 * LISTEN + t, w)[0], f = life.idea, last = t ? evenOut(life.beat, [life.part[2][t - 1].x], 2 * LISTEN + t - 1, w)[0] : 0;
+  y = f.glasses.reduce((v, r, k) => see(r, v, k ? 0 : last, 2 * LISTEN + t, w), even(y));
+  return f.order ? gather(y, f.order, 0, w) : y;
+}
+function draw() {
+  const svg = $('#wires'), n = TILES[life?.tile || $('#tile').value], w = n.wires, gap = Math.min(28, 440 / w), Y = i => 24 + i * gap;
+  svg.setAttribute('viewBox', `0 0 700 ${Y(w - 1) + 24}`); svg.replaceChildren();
+  if (!life) return;
+  const t = at % LISTEN, { plain, x, truth } = life.part[2][t], heard = life.heard[t], word = life.words[t], voice = word === NOBODY ? 0 : n.voice[word];
+  const lines = el('g', { fill: 'none', 'stroke-linecap': 'round' }, svg), join = (a, i, j, on, thin) => el('path', { d: `M${X[a] + 13} ${Y(i)}C${X[a] + 90} ${Y(i)} ${X[a + 1] - 90} ${Y(j)} ${X[a + 1] - 13} ${Y(j)}`, stroke: on ? '#f2b632' : '#6d7ca8', 'stroke-width': thin ? 1.2 : 2.6 }, lines);
+  const some = (a, map, y) => map.forEach((to, i) => to.forEach(j => join(a, i, j, y >> i & 1, to.length > 2)));
+  some(0, wiggles(y => life.harms.reduce((v, h) => hurt(h, { ...life.way, t: 2 * LISTEN + t, sum: life.sums[t] }, { ...n, words: n.voice.length }, v, truth), y), plain, w), plain);
+  if (!life.byPicture || !life.agreed) some(1, wiggles(y => made(y, t), x, w), x);
+  else el('text', { x: (X[1] + X[2]) / 2, y: Y((w - 1) / 2), 'text-anchor': 'middle', fill: '#fff4d6', 'font-size': 17 }, svg).textContent = 'she knows this one';
+  for (let i = 0; i < w; i++) join(2, i, i, voice >> i & 1);
+  [plain, x, heard, voice].forEach((c, k) => { for (let i = 0; i < w; i++) el('circle', { cx: X[k], cy: Y(i), r: Math.min(12, gap * .42), fill: c >> i & 1 ? k === 3 ? word === truth ? '#63cfa6' : '#f09a8c' : '#fff4d6' : '#3c4a72' }, svg); });
+  $('#hand').setAttribute('transform', at & 1 ? 'translate(200 0) scale(-1 1)' : '');
+}
+const pc = v => Math.round(100 * v / LISTEN), FRIEND = { BEAT: 'Tick-Tock', PICTURES: 'Snapshot' };
+function show() {
+  [['#a0', life.bare], ['#a1', life.before], ['#a2', life.right]].forEach(([q, v]) => { $(q + ' i').style.width = pc(v) + '%'; $(q + ' b').textContent = pc(v) + ' %'; });
+  document.querySelectorAll('.why li').forEach(e => { e.className = e.id === life.reason ? 'on' : e.id === 'NEEDS_A_FRIEND' && life.called.length ? 'way' : ''; });
+  $('#f1').classList.toggle('away', !life.called.includes('BEAT')); $('#f2').classList.toggle('away', !life.called.includes('PICTURES'));
+  const { voice, wires } = TILES[life.tile];
+  $('#talk').replaceChildren(...life.log.map(q => {
+    const li = document.createElement('li');
+    if (q.called) { li.className = 'call'; li.textContent = q.called === 'BEAT' ? 'It goes tick, tock, tick, tock. Tick-Tock, can you come?' : 'I do not know these words, but I have seen them before. Snapshot, can you come?'; return li; }
+    const s = el('svg', { viewBox: `0 0 ${wires * 14} 14`, role: 'img', 'aria-label': 'The lamps of this word' }, li);
+    li.prepend(`Moment ${q.at}. “It was word ${q.word + 1}.”`);
+    for (let k = 0; k < wires; k++) el('circle', { cx: 7 + 14 * k, cy: 7, r: 5.5, fill: voice[q.word] >> k & 1 ? '#f2b632' : '#3c4a72' }, s);
+    li.append(q.foreseen === undefined ? 'One more picture has a name.' : q.foreseen ? 'She had foreseen it.' : 'She had not foreseen it.');
+    return li;
+  }));
+  if (!life.log.length) { const li = document.createElement('li'); li.textContent = 'Nothing needed asking this time.'; $('#talk').append(li); }
+  draw();
+}
+function verdict() {
+  const n = life.asked, times = n === 1 ? 'one question' : `${n} questions`, good = life.right > 850, came = life.called.map(c => FRIEND[c]).join(' and '), who = life.needs && FRIEND[life.needs];
+  if (life.reason === 'NEEDS_A_FRIEND') return `After ${times} I know: this is not for me alone. ${who} could help. May ${who} come?`;
+  if (life.reason === 'NO_WORDS') return `I stopped after ${times}. I have no words for this${came ? `, not even with ${came}` : ''}, and more questions would only cost you time.`;
+  if (came) return good ? `${came} came, and together we have it. ${n} questions in all.` : life.reason === 'NOT_WORTH_IT' && life.byPicture ? `${came} came, but there are more pictures than I may ask about.` : `${came} came. We tried, and some of it is still wrong.`;
+  if (life.reason === 'NOT_WORTH_IT') return n >= life.purse ? `I have used all ${times}${good ? ', and it sounds right' : ', and I am not sure'}.` : `Whichever of my ideas is right, hardly a word depends on it. I stopped after ${times}.`;
+  return good ? `Now I am sure. It took ${times}.` : 'I was sure, and yet much of it is wrong. That happens to me too.';
+}
+async function run(again) {
+  if (busy) return;
+  busy = true; $('#go').disabled = true; if (again !== false) seed++;
+  const tile = $('#tile').value, n = neighbour(tile), h = harms(), purse = +$('#purse').value;
+  const go = async job => { let s = job.next(); while (!s.done) { if (typeof s.value === 'string') $('#say').textContent = s.value; await new Promise(r => setTimeout(r, 0)); s = job.next(); } return s.value; };
+  $('#say').textContent = 'Let me listen for a while …';
+  await new Promise(r => setTimeout(r, 40));
+  const now = await go(liveWhy(tile, WEATHER, h, seed, ALBUM, friends(), purse)); $('#say').textContent = 'And how was it before? …';
+  const old = await go(live(tile, WEATHER, h, seed, ALBUM, { ferryman: true, prismatic: true, sure: true }));
+  life = { ...now, tile, harms: h, purse, before: old.agreed ? old.would : old.plain, bare: old.bare }; at = 0; busy = false; $('#go').disabled = false;
+  life.way = wayStart(WEATHER, h, n, seed); life.sums = [];
+  for (let v = wayStart(WEATHER, h, n, seed), t = 0; t < 3 * LISTEN; t++) { if (t >= 2 * LISTEN) life.sums.push(v.sum); send(v, n); }
+  $('#say').textContent = verdict(); show();
+}
+for (const id in TILES) $('#tile').append(new Option(TILES[id].name, id));
+for (const q of ['#h1', '#h2']) for (const h in HARMS) $(q).append(new Option(HARMS[h], h));
+$('#tile').value = 'NEAREST_KEY'; $('#h1').value = 'BY_LOT'; $('#h2').value = 'CHECKERED';
+for (const q of ['#tile', '#h1', '#h2', '#purse']) $(q).onchange = () => run();
+const SAYS = { '#b1': ['Tick-Tock stays home', 'Tick-Tock may come'], '#b2': ['Snapshot stays home', 'Snapshot may come'] };
+for (const q in SAYS) $(q).onclick = () => { if (busy) return; const on = $(q).ariaPressed !== 'true'; $(q).ariaPressed = on; $(q).textContent = SAYS[q][+on]; run(false); };
+$('#go').onclick = run;
+setInterval(() => { if (life && !busy && !document.hidden) { at++; draw(); } }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 4000 : 900);
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "campaign": "morphogenesis",
+  "instrument": "MORPH-00A",
+  "run_id": "morphogenesis-a001",
+  "tile_prospective": 113,
+  "research_lead": "Luz",
+  "operator": "Antigravity",
+  "authority": "proposed",
+  "qualification": "HOLD",
+  "locked_before_sealed_execution": true,
+  "seed_cohorts": {
+    "dev": "0x10010000..0x1001000F (16 seeds)",
+    "val": "0x20020000..0x2002000F (16 seeds)",
+    "sealed": "0x5EA10000..0x5EA1001F (32 seeds)"
+  },
+  "predictions": [
+    {
+      "id": "MP-01",
+      "statement": "Useful repeated interactions produce more persistent relationships than equally frequent unproductive interactions.",
+      "threshold": "mean_final_K(useful) - mean_final_K(unproductive) >= 16 AND retention_useful > retention_unproductive + 0.15 on sealed P4"
+    },
+    {
+      "id": "MP-02",
+      "statement": "Different developmental histories can produce distinct viable anatomies under identical final conditions (hysteresis/bistability).",
+      "threshold": "hysteresis_gap(high_init_final_K - low_init_final_K) >= 20 for at least one (r1, beta) parameter point in M02"
+    },
+    {
+      "id": "MP-03",
+      "statement": "Adaptive material alone (P2) is insufficient for reliable community boundary discovery across the full task population.",
+      "threshold": "P4 boundary F1 / useful-vs-spurious separation beats P2 by >= 0.10 OR P2 fails reversal/spurious-pruning threshold"
+    },
+    {
+      "id": "MP-04",
+      "statement": "Under some resource regimes, intermediate community sizes outperform both excessive fragmentation (n=1) and consolidation (n=N).",
+      "threshold": "For at least one (A, B) regime in M03, best intermediate n in [4..32] beats BOTH n=1 and n=N in net objective J(n) (lower is better)"
+    },
+    {
+      "id": "MP-05",
+      "statement": "Preserved developmental structure accelerates recovery after operational memory replacement (M05 Theseus).",
+      "threshold": "T1 (reset X, keep A+C) recovers faster or to higher competence than T6 (reset X, scramble A, reset C) by >= 5.0 pp OR <= 0.75x recovery ticks"
+    },
+    {
+      "id": "MP-06",
+      "statement": "Excessively rapid anatomical adaptation can interfere with constituent acquisition.",
+      "threshold": "High adaptation rate (fast_k_lr) yields lower final task competence than moderate adaptation rate (med_k_lr) during noisy acquisition"
+    },
+    {
+      "id": "MP-07",
+      "statement": "Specialization can improve collective economics while increasing constituent interdependence.",
+      "threshold": "P4 specialization_index > P0 AND J_collective(P4) < J_isolated(P0) AND partner_removal_drop(P4) > partner_removal_drop(P0) + 5.0 pp"
+    },
+    {
+      "id": "MP-08",
+      "statement": "Collective individuality cannot be reliably established through synchronization or predictive information alone.",
+      "threshold": "External common-cause synchronized units achieve high raw predictive info I(S_t; S_{t+H}) yet fail causal intervention test (classified NO_IDENTIFIABLE_INDIVIDUAL)"
+    }
+  ],
+  "discovery_ladder": {
+    "Level_I_Association": "MP-01 PASS in P4 vs P5 sham control",
+    "Level_II_Collective_Competence": "P4 beats P0 and P5 on matched task/resource budget in M01/M03/M04",
+    "Level_III_Developmental_Autonomy": "M06 viable with D_exec=0.0 AND M05 T1 beats T6",
+    "Level_IV_Acquired_Interdependence": "MP-07 PASS without assigned roles + measurable developmental regeneration",
+    "Level_V_Candidate_Individuality": "M07 separates interdependent P4 from independent, external-sync, colony, and random partitions with MP-08 PASS"
+  },
+  "stop_boundary": "Basecamp I only. Zero recursive multicellularity, zero executive integration, zero Lacey cell integration, zero production promotion."
+}

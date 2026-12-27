@@ -1,0 +1,22 @@
+# DENDRACLAVE a002 | Lock 1
+Proposed, AI self-reviewed, HOLD. Standalone native Odin DLL; separate Python mathematical oracle and host. No runtime donors. a001 is historical labelled-only comparison material; none of its performance figures carry over. All populations are synthetic.
+
+## What was learned
+With the same six observed transitions (origin and unit inputs per law), explicit reset-session persistence made all 276 unordered pairs of distinct two-bit bijections identifiable. Stripping those links left only 96 identified, 36 equivalent and 144 underdetermined. This is an exhaustive post-freeze audit of this design, not a general unlabelled recovery rate. The two-bit permutation family is affine: there are four translations and six invertible linear parts, exhausting 24 permutations.
+
+| Population | Linked ID | Unlinked ID | Equivalent | Underdetermined | New map exact | Rewind |
+|---|---:|---:|---:|---:|---:|---:|
+| Development 64 |64|26|10|28|64|8,192|
+| Admission 64 |64|21|10|33|64|8,192|
+| Local sealed 256 |256|78|41|137|256|32,768|
+
+- D01: each seed checked 256 query predictions for a random d16 affine frame and all 256 inputs for d8 quadratic (37 features). Deficiency and contradictions checked separately. All four one-pair d1 bijection controls forced the other output; unrestricted did not.
+- D02: equal eight-event controls retain four deficient families, one linked family, two switched rivals with identical multisets. Adding only a two-observation link across reset inputs to the complete switched observations separates A and B. Not saying two events alone identify arbitrary maps. Joint distinctness forces the deficient partner in one fixture and rejects repeated complete identical maps. Fixed collision: unique grammar yet two possible event assignments. Full completion sets and per-session output sets match independent partition enumeration. Matched privileged Python ablation identified all 256 sealed pairs, same as linked. Oracle fits two labelled classes instead of testing 276 joint pairs; no time ratio inferred.
+- D03: 256 A→B→C→A cycles, 768 residual change alarms across 768 changes. C modifies only half of B's domain. Three archived maps, original index restored after checking the returning frame. Residual alarm is the conventional first-mismatch detector. Public persistence windows, not autonomous segmentation. No sample savings credited to resurrection.
+- D04: exact state, event and parent recovery on 32,768 sealed edges with individually unambiguous endpoints. Branch pointers stored, not inferred. Collision control refuses event selection. Raw 129 four-bit states =65 B, ordinary snapshots and XOR deltas each 65 B packed plus 128 B parents. Archive: 32 B Grammar +128 B local event choices +128 B parents +1 B root +32 B inverse, no kernel coordinates =321 B. Fixed format, no additional directory. **65/321=0.202×, misses 4×** even with a one-byte-per-state comparator (129/321).
+- D05: 256/256 previously unobserved maps exact on all 16 states, 256/256 generated words unique in the bounded ball. Commuting flips control yields correct new map but two histories (mask 24); no unique history claim there. **416 vs 1,280 observations (67.5% fewer), not a 50% work win.** 14 tables ×16 B=224 B; 416 builds ×192 ordered application steps=79,872 plus 6,262 prefix comparisons, excluding deduplication. Cold independent GF(2) fits: 2,304 pivot visits; including full table expansion 14,592. Different primitives, not cycles. Even unit-weight comparison misses. Learned generators treated as available in transfer, not gratis cold discovery.
+- D06: 64 fixed fiber checks: 32 multi-state, 8 unreachable, 8 single-state with ambiguous event, 16 unique. Zero fabricated predecessors. High erased coordinate retained in Chronicle (16 bits for 16 cases), restores 16/16; repeated projection idempotent. Local fibers only, not a general cross-branch smoother.
+- D07: conflicting observations refuted without rewriting admitted events or committing an inconsistent window. A zero residual is membership, not proof of a regime.
+- D08: sealed random tables produced 3,833 REFUTED and 263 coincident matches out of 4,096 observations. No claim of random-law learning.
+
+See FREEZE.json, public.json, sealed.json (local seed reveal), audit.json, lean.json and inspection. Local hash commitment and deterministic replay are not independent custody or independent scientific review.

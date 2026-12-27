@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfect ToobGel</title>
+<style>
+:root{--peach:#f7c6ad;--ink:#2b1436;--gold:#ffc53d;--cream:#fff3df;--red:#d8344a;--plum:#6c2f7d;--teal:#1d7a78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--peach);color:var(--ink);font:500 17px/1.45 "Trebuchet MS","Gill Sans",sans-serif;min-height:100vh}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 60px}
+h1,h2,h3{font-family:"Cooper Black","Cooper Std","Segoe UI Black","Arial Black",sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(40px,7.4vw,84px);line-height:.95}
+h2{font-size:clamp(25px,3.6vw,38px);line-height:1.08;text-wrap:balance}
+h3{font-size:21px;line-height:1.2}
+p{margin:10px 0 0;max-width:64ch}
+select,button{font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:999px;background:var(--cream);padding:8px 16px;min-height:44px;cursor:pointer;max-width:100%}
+.warm{background:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid var(--plum);outline-offset:2px}
+label{display:grid;gap:3px;font-size:15px;max-width:100%}
+label select{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:18px;align-items:end}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.sheet{background:var(--ink);color:var(--cream);border-radius:26px;padding:16px}
+.sheet .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sheet b{font-size:30px;font-variant-numeric:tabular-nums;white-space:nowrap}
+canvas{display:block;width:100%;touch-action:manipulation;cursor:crosshair}
+.sheet canvas{aspect-ratio:1;margin-top:8px}
+.sheet p{font-size:15px;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.key{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.key i{display:inline-block;width:22px;height:10px;border-radius:9px;margin-right:7px;vertical-align:1px}
+section{margin-top:54px}
+.wall{background:var(--ink);border-radius:22px;padding:14px 12px;margin-top:18px;overflow:hidden}
+.wall canvas{height:170px}
+#told{font-size:20px;min-height:3em;margin-top:14px}
+code{font:600 17px/1.4 Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.law{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:20px}
+.law p{font-size:16px;margin-top:6px}
+.law div{border-top:3px solid var(--ink);padding-top:10px}
+@media(max-width:820px){.law{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding:18px 14px 40px}.two{grid-template-columns:minmax(0,1fr)}.sheet{padding:12px}}
+@media(max-width:460px){.row label{width:100%}.law{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Perfect ToobGel</h1>
+<p>A sheet of goo where eight stations want to talk. Tubes grow where a word needs one, share the way, melt when nobody comes, and grow again when something tears them. No crumb of goo is ever made or lost.</p>
+<div class="row">
+<label>What kind of day<select id="world"></select></label>
+<label>Who lives beside it<select id="rival"></select></label>
+<label>How fast<select id="pace"><option value="1">slowly</option><option value="3" selected>easily</option><option value="12">quickly</option></select></label>
+<button id="go" class="warm">Start a new day</button>
+<button id="pause">Hold still</button>
+</div>
+<div class="two">
+<div class="sheet"><div class="top"><h3>ToobGel</h3><b id="n0"></b></div><canvas id="c0" role="img" aria-label="The sheet of ToobGel"></canvas><p id="t0"></p></div>
+<div class="sheet"><div class="top"><h3 id="who"></h3><b id="n1"></b></div><canvas id="c1" role="img" aria-label="The sheet beside it"></canvas><p id="t1"></p></div>
+</div>
+<ul class="key"><li><i style="background:#ffc53d"></i>closed tube</li><li><i style="background:#ff7a59"></i>tube with a scar</li><li><i style="background:#a266b4"></i>goo</li><li><i style="background:#fff"></i>a word under way</li><li><i style="background:#48c9c0"></i>somebody is hungry here</li></ul>
+<div class="row">
+<button id="blow">Let a storm blow</button><button id="hurt">Hurt a word</button><button id="mend">Fill the holes</button>
+</div>
+<p>Tap a sheet to poke a hole. Whatever you do happens to both.</p>
+
+<section>
+<h2>Twelve bytes that know who was hit, and when</h2>
+<p>This is one tube cut open: 13 strands, 315 rows, 4,095 places. At every tick each place becomes the sum of its four neighbours and of what it was before. Tap it to hurt it, let time run until the damage is everywhere, then ask the shadow. It has never seen the wall since.</p>
+<div class="wall"><canvas id="w" role="img" aria-label="The wall of one tube, cut open"></canvas></div>
+<div class="row">
+<button id="hit1" class="warm">Hurt it somewhere</button><button data-run="1">1 tick</button><button data-run="50">50 ticks</button><button data-run="1000">1,000 ticks</button><button id="ask">Who was it, and when?</button><button id="heal">Make it whole</button>
+</div>
+<p id="told" aria-live="polite"></p>
+<p>The shadow: <code id="shadow"></code></p>
+</section>
+
+<section>
+<h2>One law, four kinds of numbers</h2>
+<div class="law">
+<div><h3>Bits</h3><p>The wall. One shadow alone tells 16,777,215 hurts apart: every place at every one of 4,097 moments, and not one difference is left over.</p></div>
+<div><h3>Numbers round a prime</h3><p>The wave. Modulo 2<sup>61</sup> − 1 a half step is a turn of the bits, so a quantum walk stays exact for ever and runs back to the start.</p></div>
+<div><h3>Crumbs</h3><p>The goo. Thirteen close a tube. They flow towards hunger, and that one rule is worth more than any other organ.</p></div>
+<div><h3>Waiting times</h3><p>The scent. The call that comes first shows the way, and tubes are quicker than goo. So ways grow together.</p></div>
+</div>
+<p>In the judging ToobGel brought 90 % of the words in time over nine kinds of days, plain tubes 46 %, and tubes everywhere for nothing 99 %. Real famine stays hard: 56 %. Scars made no difference. This is mathematics on a sheet, not biology.</p>
+</section>
+</main>
+<script>
+//<rules>
+const DIMERS = 4095, EYE = [1, 19, 27, 15], EXP = new Uint16Array(2 * DIMERS), LOG = new Uint16Array(4096)
+{ let v = 1; for (let i = 0; i < DIMERS; i++) { EXP[i] = EXP[i + DIMERS] = v; LOG[v] = i; v <<= 1; if (v >> 12) v ^= 0x1053 } }
+const mul = (x, y) => x && y ? EXP[LOG[x] + LOG[y]] : 0, over = (x, y) => x ? EXP[LOG[x] + DIMERS - LOG[y]] : 0
+const POWER = EYE.map(e => Uint16Array.from({ length: DIMERS }, (_, i) => EXP[e * i % DIMERS]))
+const TRACE = POWER.map(p => p[3] ^ p[DIMERS - 3] ^ p[13] ^ p[DIMERS - 13]), WHEN = new Uint16Array(4097)
+const direction = (p, q) => q ? over(p, q) : 4096
+const COLUMN = TRACE.map((t, e) => { let c = [1, 0]; const l = []; for (let k = 0; k < 4097; k++) { l.push(c); if (!e) WHEN[direction(...c)] = k; c = [mul(t, c[0]) ^ c[1], c[0]] } return l })
+const column = (e, ago) => ago < 0 ? [0, 1] : COLUMN[e][ago]
+const newWall = () => ({ a: new Uint8Array(DIMERS), b: new Uint8Array(DIMERS) })
+function tickWall(w) {
+  const n = w.b, a = w.a
+  for (let i = 0; i < DIMERS; i++) n[i] ^= a[i < 3 ? i + DIMERS - 3 : i - 3] ^ a[i + 3 < DIMERS ? i + 3 : i + 3 - DIMERS] ^ a[i < 13 ? i + DIMERS - 13 : i - 13] ^ a[i + 13 < DIMERS ? i + 13 : i + 13 - DIMERS]
+  w.a = n; w.b = a
+}
+function shadowOf(w) {
+  const s = EYE.map(() => [0, 0])
+  for (let i = 0; i < DIMERS; i++) { if (w.a[i]) for (let e = 0; e < 4; e++) s[e][0] ^= POWER[e][i]; if (w.b[i]) for (let e = 0; e < 4; e++) s[e][1] ^= POWER[e][i] }
+  return s
+}
+const shadowTick = s => s.forEach((v, e) => { s[e] = [mul(TRACE[e], v[0]) ^ v[1], v[0]] })
+function whoAndWhen(p, q) { const k = WHEN[direction(p, q)], c = COLUMN[0][k]; return { dimer: LOG[c[0] ? over(p, c[0]) : over(q, c[1])], ago: k < 4096 ? k : -1 } }
+const ofHurt = (h, e) => { const c = column(e, h.ago), b = POWER[e][h.dimer]; return [mul(c[0], b), mul(c[1], b)] }
+function fits(d, h, g) { for (let e = 1; e < 4; e++) { const x = ofHurt(h, e), y = g ? ofHurt(g, e) : [0, 0]; if ((x[0] ^ y[0]) !== d[e][0] || (x[1] ^ y[1]) !== d[e][1]) return false } return true }
+function findOut(d, window) {
+  const wrong = d.map((v, e) => v[0] | v[1] ? e : -1).filter(e => e >= 0)
+  if (!wrong.length) return { verdict: 'WELL', hurt: [] }
+  if (wrong.length === 1) return { verdict: 'THE_SHADOW', hurt: [], eye: wrong[0] }
+  if (d[0][0] | d[0][1]) { const h = whoAndWhen(...d[0]); if (fits(d, h)) return { verdict: 'ONE', hurt: [h] } }
+  for (let ago = -1; ago < window; ago++) { const c = column(0, ago); for (let i = 0; i < DIMERS; i++) {
+    const p = d[0][0] ^ mul(c[0], EXP[i]), q = d[0][1] ^ mul(c[1], EXP[i]); if (!(p | q)) continue
+    const g = whoAndWhen(p, q); if (g.ago >= window || g.ago < ago || g.ago === ago && g.dimer === i) continue
+    const h = { dimer: i, ago }; if (fits(d, h, g)) return { verdict: 'TWO', hurt: [h, g] }
+  } }
+  return { verdict: 'LOST', hurt: [] }
+}
+function undo(w, h) {
+  if (h.ago < 0) { w.b[h.dimer] ^= 1; return }
+  const x = newWall(); x.a[h.dimer] = 1; for (let k = 0; k < h.ago; k++) tickWall(x)
+  for (let i = 0; i < DIMERS; i++) { w.a[i] ^= x.a[i]; w.b[i] ^= x.b[i] }
+}
+const difference = (w, s) => shadowOf(w).map((v, e) => [v[0] ^ s[e][0], v[1] ^ s[e][1]])
+function heal(w, s, window) {
+  const d = difference(w, s), f = findOut(d, window)
+  for (const h of f.hurt) undo(w, h)
+  if (f.verdict === 'THE_SHADOW') s[f.eye] = s[f.eye].map((x, k) => x ^ d[f.eye][k])
+  return f
+}
+
+const SIDE = 24, PLACES = SIDE * SIDE, CLOSED = 13, FEED = 3, WISH = 4, CARDS = 63, STATIONS = 8
+const BEST = { slow: 1, slower: 2, call: 14, life: 18, purse: 40, pull: 4, hunger: 24, scar: 4, scarMax: 25, fade: 96, lanes: 6, melts: true, detours: true, ahead: true, feeds: true, shares: true, heals: true }
+const WAYS = {
+  TOOBGEL: {}, OLD_TUBES: { detours: false, melts: false, pull: 0, scar: 0, purse: 10000 }, NO_SCENT: { detours: false }, NO_MELTING: { melts: false }, NO_SCARS: { scar: 0 },
+  NO_SHADOW: { heals: false }, NO_SHARING: { slower: 1 }, ONE_LANE: { lanes: 1 }, NOT_AHEAD: { ahead: false }, NO_FEEDING: { feeds: false }, SCARS_FIRST: { shares: false }, NO_PULL: { pull: 0 }, NO_PATIENCE: { purse: 10000 },
+}
+const PLANS = {
+  CALM: {}, STORM: { gust: 3, spots: 3, crumbs: 6 }, HOLES: { hole: 256 }, MOVING: { change: 256, crumbs: 2 }, HURT_WORDS: { flip: 4, kept: 24, pairs: 2 }, FAMINE: { crumbs: 1 }, RUSH: { pairs: 14, every: 8 },
+  SILENCE: { silence: true, crumbs: 2, gust: 12 }, ALL_AT_ONCE: { crumbs: 2, change: 512, gust: 6, spots: 3, hole: 512, flip: 8, kept: 12 },
+}
+const WORLDS = Object.keys(PLANS)
+const nextTo = (p, w) => w === 0 ? (p % SIDE < SIDE - 1 ? p + 1 : -1) : w === 1 ? (p < PLACES - SIDE ? p + SIDE : -1) : w === 2 ? (p % SIDE > 0 ? p - 1 : -1) : p >= SIDE ? p - SIDE : -1
+const tubeAt = (p, w) => 2 * (w === 2 ? p - 1 : w === 3 ? p - SIDE : p) + (w & 1) // tube 2p goes right from p, 2p + 1 goes down
+const hasTube = t => t & 1 ? t >> 1 < PLACES - SIDE : (t >> 1) % SIDE < SIDE - 1
+const endsOf = t => [t >> 1, (t >> 1) + (t & 1 ? SIDE : 1)]
+const far = (a, b) => Math.abs(a % SIDE - b % SIDE) + Math.abs((a / SIDE | 0) - (b / SIDE | 0))
+function newSheet(habits, station, crumbs) {
+  const g = { habits, station, goo: new Int32Array(PLACES).fill(crumbs), dead: new Uint8Array(PLACES), thick: new Int32Array(2 * PLACES), life: new Int32Array(2 * PLACES), scar: new Int32Array(2 * PLACES), wish: new Int32Array(2 * PLACES),
+    home: new Int8Array(PLACES).fill(-1), wishes: new Uint8Array(PLACES), hunger: new Uint8Array(PLACES), wall: newWall(), now: 0, arrived: [], healed: 0, lost: 0 }
+  g.heard = station.map(() => new Int32Array(PLACES).fill(-1)); g.since = station.map(() => new Int32Array(PLACES)); g.way = station.map(() => new Uint8Array(PLACES).fill(4))
+  station.forEach((p, s) => { g.home[p] = s }); g.shadow = shadowOf(g.wall)
+  return g
+}
+const FIELDS = [['word', 0, 16], ['name', 16, 12], ['place', 28, 10], ['to', 38, 3], ['state', 41, 2], ['keep', 43, 1]], EMPTY = { word: 0, name: 0, place: 0, to: 0, state: 0, keep: 0 }
+const stateOf = (g, i) => g.wall.a[i * 64 + 41] | g.wall.a[i * 64 + 42] << 1
+function card(g, i) { const c = {}; for (const [k, at, n] of FIELDS) { let v = 0; for (let b = 0; b < n; b++) v |= g.wall.a[i * 64 + at + b] << b; c[k] = v } c.state = Math.min(c.state, 2); return c }
+function put(g, d, v) { if (g.wall.a[d] !== v) { g.wall.a[d] = v; for (let e = 0; e < 4; e++) g.shadow[e][0] ^= POWER[e][d] } }
+function write(g, i, c) { for (const [k, at, n] of FIELDS) for (let b = 0; b < n; b++) put(g, i * 64 + at + b, c[k] >> b & 1); for (let b = 44; b < 64; b++) put(g, i * 64 + b, 0) }
+function look(g) {
+  if (!g.habits.heals) return
+  const f = heal(g.wall, g.shadow, 1)
+  if (f.verdict === 'LOST') { g.lost++; g.shadow = shadowOf(g.wall) } else if (f.verdict !== 'WELL') g.healed++
+}
+function say(g, from, to, word, name, keep = 0) {
+  look(g)
+  for (let i = 0; i < CARDS; i++) if (!stateOf(g, i)) { write(g, i, { word, name, place: g.station[from], to, state: 1, keep }); return true }
+  return false
+}
+function ask(g, at, to, name) {
+  look(g)
+  for (let i = 0; i < CARDS; i++) if (stateOf(g, i) >= 2) { const c = card(g, i); if (c.name === name && c.place === g.station[at]) return say(g, at, to, c.word, name) }
+  return false
+}
+function drop(g, t, n) { const [a, b] = endsOf(t), half = n >> 1; if (g.dead[a]) g.goo[b] += n; else if (g.dead[b]) g.goo[a] += n; else { g.goo[a] += n - half; g.goo[b] += half } }
+function hit(g, t, power, to) {
+  if (!hasTube(t)) return
+  const n = Math.min(power, g.thick[t]); if (!n) return
+  if (g.thick[t] >= CLOSED) g.scar[t] = Math.min(g.scar[t] + g.habits.scar, g.habits.scarMax)
+  g.thick[t] -= n
+  if (g.dead[to]) drop(g, t, n); else g.goo[to] += n
+}
+function hole(g, middle, radius) {
+  const near = p => (p % SIDE - middle % SIDE) ** 2 + ((p / SIDE | 0) - (middle / SIDE | 0)) ** 2
+  let pushed = 0
+  for (let p = 0; p < PLACES; p++) if (near(p) <= radius * radius && g.home[p] < 0) g.dead[p] = 1
+  for (let p = 0; p < PLACES; p++) {
+    if (g.dead[p]) { pushed += g.goo[p]; g.goo[p] = 0 }
+    for (const t of [2 * p, 2 * p + 1]) {
+      if (!hasTube(t)) continue
+      const [a, b] = endsOf(t); if (!g.dead[a] && !g.dead[b]) continue
+      if (g.dead[a] && g.dead[b]) pushed += g.thick[t]; else g.goo[g.dead[a] ? b : a] += g.thick[t]
+      g.thick[t] = g.life[t] = g.scar[t] = g.wish[t] = 0
+    }
+  }
+  while (pushed > 0) { let some = false; for (let p = 0; p < PLACES; p++) if (pushed > 0 && !g.dead[p] && near(p) <= (radius + 2) ** 2) { g.goo[p]++; pushed--; some = true } if (!some) break }
+}
+function scent(g) {
+  const h = g.habits
+  for (let s = 0; s < STATIONS; s++) {
+    const heard = g.heard[s], since = g.since[s], way = g.way[s], home = g.station[s]
+    if (g.now % h.call === (s * h.call / STATIONS | 0)) heard[home] = since[home] = g.now
+    for (let p = 0; p < PLACES; p++) {
+      if (g.dead[p] || p === home) continue
+      let best = heard[p], bestWay = 4, through = false
+      for (let w = 0; w < 4; w++) {
+        const q = nextTo(p, w)
+        if (q < 0 || g.dead[q] || heard[q] < best || heard[q] < 0 || heard[q] === heard[p]) continue
+        const closed = g.thick[tubeAt(p, w)] >= CLOSED
+        if (since[q] + (closed ? 1 : g.hunger[p] > 0 ? h.slower : h.slow) > g.now) continue
+        if (heard[q] > best || closed && !through) { best = heard[q]; bestWay = w; through = closed }
+      }
+      if (bestWay < 4) { heard[p] = best; since[p] = g.now; way[p] = bestWay }
+    }
+  }
+}
+function straight(p, to) { const x = to % SIDE - p % SIDE, y = (to / SIDE | 0) - (p / SIDE | 0); return x ? (x > 0 ? 0 : 2) : y > 0 ? 1 : 3 }
+function words(g) {
+  const used = new Uint8Array(4 * PLACES), h = g.habits
+  g.arrived = []
+  for (let i = 0; i < CARDS; i++) {
+    if (stateOf(g, i) !== 1) continue
+    const c = card(g, i), p = c.place
+    if (p >= PLACES) continue
+    if (p === g.station[c.to]) { if (c.keep) { c.state = 2; write(g, i, c) } else write(g, i, EMPTY); g.arrived.push(c); continue }
+    const w = h.detours ? g.way[c.to][p] : straight(p, g.station[c.to]); if (w > 3) continue
+    const q = nextTo(p, w); if (q < 0 || g.dead[q]) continue
+    const t = tubeAt(p, w)
+    if (g.thick[t] < CLOSED) { if (g.hunger[p] > 0 && g.since[c.to][p] - g.heard[c.to][p] > h.purse) continue; g.wish[t] = WISH; if (h.ahead) g.wishes[p] |= 1 << c.to; continue }
+    const lane = 2 * t + (w >> 1); if (used[lane] >= h.lanes) continue
+    used[lane]++; g.life[t] = h.life; c.place = q; write(g, i, c)
+  }
+}
+function runAhead(g) {
+  const old = g.wishes; g.wishes = new Uint8Array(PLACES)
+  for (let p = 0; p < PLACES; p++) if (old[p]) for (let s = 0; s < STATIONS; s++) {
+    if (!(old[p] >> s & 1) || p === g.station[s]) continue
+    const w = g.habits.detours ? g.way[s][p] : straight(p, g.station[s]); if (w > 3) continue
+    const q = nextTo(p, w); if (q < 0 || g.dead[q] || g.dead[p]) continue
+    const t = tubeAt(p, w); if (g.thick[t] < CLOSED) g.wish[t] = WISH
+    g.wishes[q] |= 1 << s
+  }
+}
+function crumbs(g) {
+  const ends = new Uint8Array(PLACES), h = g.habits, old = g.hunger.slice(), all = 2 * PLACES
+  for (let t = 0; t < all; t++) if (g.thick[t] >= CLOSED) { const [a, b] = endsOf(t); ends[a]++; ends[b]++ }
+  for (let p = 0; p < PLACES; p++) { let m = 1; for (let w = 0; w < 4; w++) { const q = nextTo(p, w); if (q >= 0 && old[q] > m) m = old[q] } g.hunger[p] = m - 1 }
+  const fading = g.now % h.fade === 0
+  for (let t = 0; t < all; t++) {
+    if (!hasTube(t)) continue
+    const both = endsOf(t), [a, b] = both
+    if (fading && g.scar[t] > 0) g.scar[t]--
+    const wanted = g.wish[t] > 0 || g.life[t] > 0
+    if (g.wish[t] > 0) g.wish[t]--
+    if (g.life[t] > 0) g.life[t]--
+    if (wanted && !g.dead[a] && !g.dead[b]) {
+      for (const e of both) { const n = Math.min(CLOSED + (h.shares && g.hunger[e] > 0 ? 0 : g.scar[t]) - g.thick[t], FEED, g.goo[e]); if (n > 0) { g.goo[e] -= n; g.thick[t] += n } }
+      if (g.thick[t] < CLOSED) for (const e of both) if (g.goo[e] < FEED) g.hunger[e] = h.hunger
+      continue
+    }
+    if (wanted || !g.thick[t] || g.thick[t] >= CLOSED && !h.melts) continue
+    const loose = ends[a] === 1 && g.home[a] < 0 || ends[b] === 1 && g.home[b] < 0
+    if (g.thick[t] < CLOSED || loose || g.hunger[a] > 0 || g.hunger[b] > 0) { const n = Math.min(g.thick[t], FEED); g.thick[t] -= n; drop(g, t, n) }
+  }
+  const down = g.now & 1, second = g.now >> 1 & 1
+  for (let p = 0; p < PLACES; p++) if (hasTube(2 * p + down) && ((down ? p / SIDE | 0 : p % SIDE) & 1) === second) share(g, 2 * p + down)
+  if (h.feeds) for (let t = 0; t < all; t++) if (g.thick[t] >= CLOSED) share(g, t)
+}
+function share(g, t) {
+  const [a, b] = endsOf(t); if (g.dead[a] || g.dead[b]) return
+  let n = g.goo[a] - g.goo[b] + ((a >> 1) + (g.now >> 2) & 1) >> 1
+  if (g.habits.pull > 0 && g.hunger[a] !== g.hunger[b]) { const more = (g.goo[a] + g.goo[b]) * g.habits.pull + 2 >> 2; n = g.hunger[b] > g.hunger[a] ? more - g.goo[b] : g.goo[a] - more }
+  g.goo[a] -= n; g.goo[b] += n
+}
+function step(g) { look(g); if (g.habits.detours) scent(g); words(g); if (g.habits.ahead) runAhead(g); crumbs(g); g.now++ }
+const matter = g => g.goo.reduce((x, y) => x + y, 0) + g.thick.reduce((x, y) => x + y, 0)
+
+const M = (1n << 64n) - 1n
+const dice = seed => { let s = BigInt(seed); const roll = () => { s = s + 0x9E3779B97F4A7C15n & M; let z = s; z = (z ^ z >> 30n) * 0xBF58476D1CE4E5B9n & M; z = (z ^ z >> 27n) * 0x94D049BB133111EBn & M; return z ^ z >> 31n }; return { below: n => Number(roll() >> 33n) % n, word: () => Number(roll() & 65535n) } }
+const LIFE = 2048
+// One life, tick by tick. The weather and the talkers never hear what the tubes do.
+function* live(world, habits, seed) {
+  const p = { crumbs: 8, pairs: 4, every: 16, change: 0, gust: 0, hole: 0, flip: 0, spots: 0, kept: 0, silence: false, ...PLANS[world] }
+  const d = dice(seed * 1000 + 7), sky = dice(seed * 1000 + 13 + WORLDS.indexOf(world) * 101), station = []
+  while (station.length < STATIONS) { const at = d.below(PLACES); if (station.every(q => far(q, at) >= 6)) station.push(at) }
+  const g = newSheet(habits, station, p.crumbs), said = [], r = { wanted: 0, right: 0, wrong: 0, steps: 0, least: 0 }, all = [], kept = [], spot = []
+  for (let a = 0; a < STATIONS; a++) for (let b = 0; b < a; b++) all.push([a, b])
+  for (let i = 27; i > 0; i--) { const j = d.below(i + 1);[all[i], all[j]] = [all[j], all[i]] }
+  for (let i = 0; i < 4; i++) { const x = sky.below(SIDE - 5); spot.push([x, sky.below(SIDE - 5)]) }
+  let name = 0
+  const tell = (from, to, word, k = -1) => {
+    name = name % 4000 + 1; r.wanted++
+    const f = far(station[from], station[to]), id = k >= 0 ? 4001 + k : name
+    if (k >= 0 ? ask(g, from, to, id) : say(g, from, to, word, id)) said[id] = { word, to, open: true, late: g.now + 2 * f + 16, start: g.now, far: f }
+  }
+  for (let t = 0; t < LIFE; t++) {
+    if (p.gust && t % p.gust === 0) {
+      let x = sky.below(SIDE - 5), y = sky.below(SIDE - 5); const power = 4 + sky.below(13), to = sky.below(PLACES)
+      if (p.spots) [x, y] = spot[sky.below(p.spots)]
+      for (let dy = 0; dy < 6; dy++) for (let dx = 0; dx < 6; dx++) for (const down of [0, 1]) hit(g, 2 * ((y + dy) * SIDE + x + dx) + down, power, to)
+    }
+    if (p.hole && t % p.hole === p.hole >> 1) {
+      g.dead.fill(0)
+      for (let i = 0; i < 50; i++) { const m = sky.below(PLACES), size = 3 + sky.below(2); if (station.every(s => far(s, m) > size + 1)) { hole(g, m, size); break } }
+    }
+    if (p.flip && t % p.flip === 0) { const i = sky.below(2 * DIMERS); (i < DIMERS ? g.wall.a : g.wall.b)[i % DIMERS] ^= 1 }
+    for (let k = 0; k < p.kept; k++) {
+      if (t === k * 8) { const word = d.word(), at = d.below(STATIONS), home = (at + 1 + d.below(STATIONS - 1)) % STATIONS; kept[k] = { word, at, home }; say(g, home, at, word, 4001 + k, 1) }
+      if (t >= 512 && t < LIFE - 128 && t % 128 === k * 5) tell(kept[k].at, kept[k].home, kept[k].word, k)
+    }
+    if (!(p.silence && t % 1024 >= 256 || t >= LIFE - 64)) {
+      const turn = p.change ? (t / p.change | 0) % 3 : 0
+      for (let i = 0; i < p.pairs; i++) for (let back = 0; back < 2; back++) if ((t + i * 5 + back * 3) % p.every === 0) { const q = all[(turn * p.pairs + i) % 28]; tell(q[back], q[1 - back], d.word()) }
+    }
+    step(g)
+    for (const c of g.arrived) {
+      if (c.keep) continue
+      const s = said[c.name]
+      if (!s || !s.open || s.to !== c.to || s.word !== c.word) { r.wrong++; continue }
+      s.open = false
+      if (g.now <= s.late) { r.right++; r.steps += g.now - s.start; r.least += s.far }
+    }
+    yield { g, r }
+  }
+}
+//</rules>
+
+const $ = id => document.getElementById(id)
+const DAYS = { CALM: 'a calm day', STORM: 'storms in the same places', HOLES: 'holes that open and close', MOVING: 'friends change, little goo', HURT_WORDS: 'words get hurt', FAMINE: 'famine', RUSH: 'everybody talks at once', SILENCE: 'long silence, then talk', ALL_AT_ONCE: 'all of it at once' }
+const RIVALS = { OLD_TUBES: 'plain straight tubes', NO_PULL: 'goo that does not hear hunger', NO_SCENT: 'no scent', NO_MELTING: 'tubes that never melt', NO_SHARING: 'nobody shares a way', NO_SHADOW: 'no shadow', NOT_AHEAD: 'wishes do not run ahead', NO_SCARS: 'no scars', NO_PATIENCE: 'no patience', ONE_LANE: 'one lane each way' }
+for (const k in DAYS) $('world').add(new Option(DAYS[k], k)); $('world').value = 'MOVING'
+for (const k in RIVALS) $('rival').add(new Option(RIVALS[k], k))
+let lives = [], shown = [], still = false, seed = 5
+function begin() {
+  seed = 1 + Math.floor(Math.random() * 1e6)
+  lives = ['TOOBGEL', $('rival').value].map(y => live($('world').value, { ...BEST, ...WAYS[y] }, seed)); shown = lives.map(l => l.next().value)
+  $('who').textContent = RIVALS[$('rival').value].replace(/^./, c => c.toUpperCase()); still = false; $('pause').textContent = 'Hold still'; paint()
+}
+function paint() {
+  shown.forEach((s, k) => {
+    const c = $('c' + k), n = c.clientWidth * Math.min(2, devicePixelRatio || 1) | 0; if (!n) return
+    if (c.width !== n) c.width = c.height = n
+    const x = c.getContext('2d'), u = n / (SIDE + .6), at = p => [(p % SIDE + .8) * u, ((p / SIDE | 0) + .8) * u], g = s.g
+    x.clearRect(0, 0, n, n)
+    for (let p = 0; p < PLACES; p++) {
+      const [X, Y] = at(p); if (g.dead[p]) continue
+      x.fillStyle = g.hunger[p] > g.habits.hunger - 3 ? '#48c9c0' : '#a266b4'; x.globalAlpha = g.goo[p] ? .5 + Math.min(.5, g.goo[p] / 14) : .3; x.beginPath(); x.arc(X, Y, u * (.06 + Math.min(.56, .16 * Math.sqrt(g.goo[p]))), 0, 7); x.fill()
+    }
+    x.globalAlpha = 1; x.lineCap = 'round'
+    for (let t = 0; t < 2 * PLACES; t++) if (g.thick[t]) {
+      const [a, b] = endsOf(t), closed = g.thick[t] >= CLOSED
+      x.strokeStyle = !closed ? '#b98a4a' : g.scar[t] ? '#ff7a59' : '#ffc53d'; x.globalAlpha = closed ? 1 : .5; x.lineWidth = u * .02 * Math.min(26, g.thick[t]); x.beginPath(); x.moveTo(...at(a)); x.lineTo(...at(b)); x.stroke()
+    }
+    x.globalAlpha = 1
+    g.station.forEach((p, i) => { const [X, Y] = at(p); x.fillStyle = '#d8344a'; x.beginPath(); x.arc(X, Y, u * .62, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = `bold ${u * .8}px "Trebuchet MS",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ABCDEFGH'[i], X, Y + u * .04) })
+    x.fillStyle = '#fff'; x.strokeStyle = '#2b1436'; x.lineWidth = u * .08
+    for (let i = 0; i < CARDS; i++) if (stateOf(g, i) === 1) { const q = card(g, i); if (q.place >= PLACES || q.place === g.station[q.to]) continue; const [X, Y] = at(q.place), a = i * 2.4; x.beginPath(); x.arc(X + Math.cos(a) * u * .16, Y + Math.sin(a) * u * .16, u * .2, 0, 7); x.fill(); x.stroke() }
+    const r = s.r; $('n' + k).textContent = r.wanted ? Math.round(100 * r.right / r.wanted) + ' %' : ' '
+    let tubes = 0; for (const t of g.thick) tubes += t >= CLOSED
+    $('t' + k).textContent = `${r.right} of ${r.wanted} words came right and in time. ${tubes} tubes. ${matter(g)} crumbs.${g.healed ? ` Healed ${g.healed} times.` : ''}`
+  })
+}
+let last = 0, tickets = 0
+function turn(now) {
+  const dt = Math.min(80, now - last); last = now
+  if (!still && lives.length) { tickets += dt / 1000 * 8 * +$('pace').value; let any = false; while (tickets >= 1) { tickets--; lives.forEach((l, k) => { const v = l.next(); if (!v.done) shown[k] = v.value }); any = true } if (any) paint() }
+  requestAnimationFrame(turn)
+}
+$('go').onclick = $('world').onchange = $('rival').onchange = begin
+$('pause').onclick = () => { still = !still; $('pause').textContent = still ? 'Go on' : 'Hold still' }
+const each = f => { shown.forEach(s => f(s.g)); paint() }
+$('blow').onclick = () => { const x = Math.random() * 12 | 0, y = Math.random() * 12 | 0, to = Math.random() * PLACES | 0; each(g => { for (let dy = 0; dy < 12; dy++) for (let dx = 0; dx < 12; dx++) for (const down of [0, 1]) hit(g, 2 * ((y + dy) * SIDE + x + dx) + down, 13, to) }) }
+$('hurt').onclick = () => { const g0 = shown[0].g, some = []; for (let i = 0; i < CARDS; i++) if (stateOf(g0, i)) some.push(i); const at = (some.length ? some[Math.random() * some.length | 0] : 0) * 64 + (Math.random() * 16 | 0); each(g => { g.wall.a[at] ^= 1 }) }
+$('mend').onclick = () => each(g => g.dead.fill(0))
+for (const k of [0, 1]) $('c' + k).onclick = e => { const b = e.target.getBoundingClientRect(), u = b.width / (SIDE + .6), x = Math.min(SIDE - 1, (e.clientX - b.left) / u - .3 | 0), y = Math.min(SIDE - 1, (e.clientY - b.top) / u - .3 | 0); each(g => hole(g, y * SIDE + x, 2)) }
+
+let wall, clean, shade, answer, hits, passed
+const NUMBER = n => n.toLocaleString('en-US')
+function wallAnew() { wall = newWall(); for (let i = 0; i < DIMERS; i++) { wall.a[i] = Math.random() < .5; wall.b[i] = Math.random() < .5 } clean = { a: wall.a.slice(), b: wall.b.slice() }; shade = shadowOf(wall); answer = null; hits = 0; passed = 0 }
+function paintWall() {
+  const c = $('w'), k = Math.min(2, devicePixelRatio || 1); c.width = c.clientWidth * k; c.height = c.clientHeight * k
+  const x = c.getContext('2d'), W = c.width / 315, H = c.height / 13
+  for (let i = 0; i < DIMERS; i++) { const s = i * 9 % 13, z = ((i - s * 3 + DIMERS) / 13 | 0) % 315, off = wall.a[i] !== clean.a[i] || wall.b[i] !== clean.b[i]; x.fillStyle = off ? '#ff4d5e' : wall.a[i] ? '#ffc53d' : '#5b2f6b'; x.fillRect(z * W, s * H, Math.max(1, W - .5), H - 1) }
+  if (answer) for (const h of answer.hurt) { const s = h.dimer * 9 % 13, z = ((h.dimer - s * 3 + DIMERS) / 13 | 0) % 315; x.strokeStyle = '#fff'; x.lineWidth = 3 * k; x.beginPath(); x.arc((z + .5) * W, (s + .5) * H, 11 * k, 0, 7); x.stroke() }
+  $('shadow').textContent = shade.map(v => v.map(n => n.toString(16).padStart(3, '0')).join('')).join(' ')
+}
+function wallHit(i) { wall.a[i] ^= 1; hits++; answer = null; $('told').textContent = `${hits === 1 ? 'One place is' : hits + ' places are'} hurt. Now let time run.`; paintWall() }
+$('hit1').onclick = () => wallHit(Math.random() * DIMERS | 0)
+$('w').onclick = e => { const b = e.target.getBoundingClientRect(); wallHit((((e.clientY - b.top) / b.height * 13 | 0) * 3 + ((e.clientX - b.left) / b.width * 315 | 0) * 13) % DIMERS) }
+for (const b of document.querySelectorAll('[data-run]')) b.onclick = () => {
+  for (let k = 0; k < +b.dataset.run; k++) { tickWall(wall); tickWall(clean); shadowTick(shade) } passed += +b.dataset.run; answer = null
+  let n = 0; for (let i = 0; i < DIMERS; i++) n += wall.a[i] !== clean.a[i] || wall.b[i] !== clean.b[i]
+  $('told').textContent = `${NUMBER(passed)} ticks have passed. ${n ? NUMBER(n) + ' of 4,095 places are wrong now.' : 'Everything is as it should be.'}`; paintWall()
+}
+const said_ = f => ({ WELL: 'Nobody was hurt.', LOST: 'That was more than two hits, or two that are long ago. I don’t know, so I leave everything as it is.', THE_SHADOW: 'The shadow itself was hit.' })[f.verdict] ||
+  f.hurt.map(h => { const s = h.dimer * 9 % 13, z = ((h.dimer - s * 3 + DIMERS) / 13 | 0) % 315; return `strand ${s + 1}, row ${z + 1}, ${h.ago > 0 ? NUMBER(h.ago) + (h.ago === 1 ? ' tick ago' : ' ticks ago') : 'just now'}` }).join(', and ').replace(/^./, c => c.toUpperCase()) + '.'
+$('ask').onclick = () => { answer = findOut(difference(wall, shade), 64); $('told').textContent = said_(answer); paintWall() }
+$('heal').onclick = () => {
+  const f = heal(wall, shade, 64), whole = wall.a.every((v, i) => v === clean.a[i]) && wall.b.every((v, i) => v === clean.b[i])
+  if (whole) hits = 0
+  $('told').textContent = f.verdict === 'LOST' ? said_(f) : f.verdict === 'WELL' ? 'It is whole already.' : `${said_(f)} ${whole ? 'Taken back, and every place is right again.' : ''}`; answer = null; paintWall()
+  if (f.verdict === 'LOST') { $('told').textContent += ' Here is a fresh wall.'; wallAnew(); paintWall() }
+}
+addEventListener('resize', () => { paint(); paintWall() })
+wallAnew(); $('told').textContent = 'Everything is as it should be.'; begin(); paintWall(); requestAnimationFrame(turn)
+</script>
+</body>
+</html>

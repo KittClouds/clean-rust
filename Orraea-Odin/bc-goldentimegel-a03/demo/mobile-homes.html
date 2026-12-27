@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile homes in the gel</title>
+<style>
+:root { --ink: #eaf3e6; --dim: #a3b8a8; --gold: #ffc94d; --deep: #0a1512; --card: #12231e; --line: #274339; --leaf: #8be0b0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1100px 700px at 75% -10%, #17453b, var(--deep) 62%) fixed var(--deep); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 6px; color: var(--gold); }
+p { margin: 0 0 12px; max-width: 74ch; }
+.dim { color: var(--dim); }
+.stage { display: grid; grid-template-columns: minmax(0, 700px) minmax(280px, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+@media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.sheet { width: min(100%, 86vh); aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 50px #0009; background: #06100d; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.card h2 { font: 600 16px/1.2 Georgia, serif; margin: 0 0 10px; color: var(--gold); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; } .row:last-child { margin-bottom: 0; }
+button { font: inherit; font-size: 15px; color: var(--ink); background: #1d3a31; border: 1px solid #3b6a59; border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+button:hover { background: #28503f; }
+button[aria-pressed=true] { background: var(--leaf); color: #0b2018; border-color: var(--leaf); }
+button.big { background: var(--gold); color: #241a05; border-color: var(--gold); font-weight: 600; } button.big:hover { background: #ffd871; }
+button:focus-visible, canvas:focus-visible, input:focus-visible { outline: 3px solid #fff6; outline-offset: 2px; }
+label { display: block; font-size: 14px; color: var(--dim); margin-bottom: 8px; } label b { color: var(--ink); font-weight: 600; } input[type=range] { width: 100%; accent-color: var(--gold); display: block; margin-top: 4px; }
+#say { min-height: 3em; margin: 0 0 10px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; } dt { color: var(--dim); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+#minds { list-style: none; margin: 0; padding: 0; font-size: 14px; } #minds li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: center; padding: 2px 0; }
+#minds i { width: 18px; height: 18px; border-radius: 50%; color: #10201a; font: 600 12px/18px "Segoe UI", sans-serif; text-align: center; font-style: normal; }
+</style>
+</head>
+<body>
+<main>
+<h1>Mobile homes in the gel</h1>
+<p>Eight lanterns write letters to each other through living goo. Between them wander little homes on wheels. A home knows only whose hands it holds. It rolls to where most of them are, <b>and by that the roads arrange themselves.</b></p>
+<div class="stage">
+  <div class="sheet"><canvas id="gel" tabindex="0" aria-label="The gel. Drag a lantern to move it. Click the goo to tear a hole."></canvas></div>
+  <div>
+    <div class="card"><p id="say" role="status" aria-live="polite"></p>
+      <dl><dt>Road that is held now</dt><dd id="held">0</dd><dt>If every road went alone</dt><dd id="alone">0</dd><dt>Letters home</dt><dd id="home">0</dd><dt>Letters lost</dt><dd id="lost">0</dd><dt>Their way, last 200 letters</dt><dd id="slow">–</dd></dl></div>
+    <div class="card"><h2>Play</h2>
+      <div class="row"><button id="melt" class="big">Melt every road</button><button id="friends">New friends</button><button id="heal">Close the holes</button><button id="fresh">A new life</button></div>
+      <label>Letters that go to just anybody: <b id="strayv"></b><input id="stray" type="range" min="0" max="100" value="10"></label>
+      <label>What a road costs: <b id="dearv"></b><input id="dear" type="range" min="0" max="8" value="2"></label>
+      <div class="row"><button id="walk" aria-pressed="true">Homes may live here</button><button id="think" aria-pressed="true">Why thinks</button><button id="young" aria-pressed="true">Minds can grow young</button><button id="fast" aria-pressed="false">Fast</button></div></div>
+    <div class="card"><h2>What the lanterns say</h2><ul id="minds"></ul></div>
+  </div>
+</div>
+<div class="card" style="margin-top:18px"><h2>What you see</h2>
+<p><b>The homes.</b> Where two roads leave on the same side, a home is born on the doorstep and holds both. Then it rolls one place at a time towards the side where more than half of its hands are, and zips the two roads into one. That such a step always makes its roads shorter is proved. Two homes that meet become one. A home with only two hands is no crossroads any more and is gone. On 5,000 random maps this made roads as short as a planner who sees everything.</p>
+<p><b>Why.</b> Every lantern asks itself whose hand is worth holding, and says its reason. Make roads dear, and the lanterns let go, one after the other. <b>The letters still arrive.</b> They wade through the bare goo, three times as slow.</p>
+<p><b>The blastema.</b> Every lantern has a stem cell for a memory. When it feels that a friendship has really changed, a ring lights up: its mind becomes young and learns anew, and its roads stay. In 240 fresh lives this hardly paid: young minds were as good as patient ones, no more. But where friends changed or roads broke, letting <b>the roads and homes</b> grow young as well made life about 11 % dearer. Forget in your head, not with your feet.</p>
+<p class="dim">Drag a lantern, or click the goo to tear a hole. All whole numbers, nothing leaves this page.</p></div>
+</main>
+<script>
+/*ENGINE*/
+// The gel in JavaScript: the same steps as src/line, book, ways and body (without armour and twins). oracles/page_replay.js compares the two.
+const NEVER = 1 << 24;
+function Sheet(k) { const side = 1 << k; return { k, side, n: side * side - 1 }; }
+function round(z, p) { while (p >= z.n) p -= z.n; while (p < 0) p += z.n; return p; }
+
+// ---- The book ----
+function Book(k, full) {
+  const z = Sheet(k), b = { z, time: [0, 1, 2], law: [], sits: [], born: [] };
+  for (let j = 1; j <= k; j++) { if (j > 1) b.time.push(1 << j); if (j < k && (full || j === 1 || j === k - 1)) b.time.push(3 << (j - 1)); }
+  b.rungs = b.time.length;
+  for (let r = 0; r < b.rungs; r++) b.sits.push([]);
+  for (let m = 0; m < b.rungs; m++) for (let j = 0; j < k; j++) {
+    const early = b.time.indexOf(b.time[m] - (1 << j)), late = b.time.indexOf(b.time[m] + (1 << j));
+    if (early < 0 || late < 0) continue;
+    const c = b.law.length;
+    b.law.push({ early, mid: m, late, s: [round(z, 1 << j), round(z, z.side << j)] });
+    for (const r of [early, m, late]) b.sits[r].push({ c, mid: r === m });
+  }
+  for (let r = 2; r < b.rungs; r++) b.law.forEach((c, i) => { if (c.late === r && b.time[c.mid] < b.time[r] && b.time[c.early] < b.time[r]) b.born[r] = i; });
+  b.checks = b.law.length;
+  b.cells = new Uint32Array(b.rungs * z.n); b.lost = new Uint32Array(z.n);
+  b.missing = new Uint8Array(b.checks * z.n); b.wrong = new Uint32Array(b.checks * z.n); b.queue = new Int32Array(b.checks * z.n);
+  b.fare = new Int32Array(b.rungs * z.n); b.via = new Int32Array(b.rungs * z.n);
+  return b;
+}
+function six(b, j, p, out) {
+  const z = b.z, c = b.law[j], m = c.mid * z.n;
+  out[0] = c.early * z.n + p; out[1] = c.late * z.n + p;
+  out[2] = m + round(z, p + c.s[0]); out[3] = m + round(z, p - c.s[0]); out[4] = m + round(z, p + c.s[1]); out[5] = m + round(z, p - c.s[1]);
+  return out;
+}
+function checksOf(b, r, p, out) {
+  let m = 0; const z = b.z;
+  for (const q of b.sits[r]) {
+    if (!q.mid) { out[m++] = q.c * z.n + p; continue; }
+    const s = b.law[q.c].s;
+    out[m++] = q.c * z.n + round(z, p + s[0]); out[m++] = q.c * z.n + round(z, p - s[0]); out[m++] = q.c * z.n + round(z, p + s[1]); out[m++] = q.c * z.n + round(z, p - s[1]);
+  }
+  return m;
+}
+function settle(b) {
+  const n = b.z.n, done = new Set([0, 1]), e = new Int32Array(6);
+  while (done.size < b.rungs) for (let r = 2; r < b.rungs; r++) {
+    const j = b.born[r], c = b.law[j];
+    if (done.has(r) || !done.has(c.mid) || !done.has(c.early)) continue;
+    for (let p = 0; p < n; p++) { six(b, j, p, e); b.cells[e[1]] = b.cells[e[0]] ^ b.cells[e[2]] ^ b.cells[e[3]] ^ b.cells[e[4]] ^ b.cells[e[5]]; }
+    done.add(r);
+  }
+}
+const isLost = (b, x) => b.lost[x % b.z.n] >>> (x / b.z.n | 0) & 1;
+function look(b) {
+  const n = b.z.n, e = new Int32Array(6);
+  for (let j = 0; j < b.checks; j++) for (let p = 0; p < n; p++) {
+    let m = 0, v = 0; six(b, j, p, e);
+    for (let i = 0; i < 6; i++) { m += isLost(b, e[i]); v ^= b.cells[e[i]]; }
+    b.missing[j * n + p] = m; b.wrong[j * n + p] = v;
+  }
+}
+function doubt(b, strict, f) {
+  const n = b.z.n, all = b.checks * n, at = new Int32Array(64), before = f.doubted;
+  let trouble = false;
+  for (let i = 0; i < all; i++) if (b.wrong[i] !== 0 && b.missing[i] === 0) { trouble = true; break; }
+  if (!trouble && !strict) return false;
+  for (let r = 0; r < b.rungs; r++) for (let p = 0; p < n; p++) {
+    if (b.lost[p] >>> r & 1) continue;
+    const m = checksOf(b, r, p, at); let good = false, bad = false;
+    for (let i = 0; i < m; i++) if (b.missing[at[i]] === 0) { if (b.wrong[at[i]] === 0) good = true; else bad = true; }
+    if (!good && (bad || strict)) { b.lost[p] |= 1 << r; b.cells[r * n + p] = 0; f.doubted++; }
+  }
+  return f.doubted > before;
+}
+function grow(b, f) { // f.order: the cells in the order in which they grew back, f.ends: where each round ends
+  const n = b.z.n, at = new Int32Array(64), e = new Int32Array(6); let head = 0, tail = 0;
+  for (let c = 0; c < b.checks * n; c++) if (b.missing[c] === 1) b.queue[tail++] = c;
+  while (head < tail) {
+    for (const end = tail; head < end; head++) {
+      const c = b.queue[head]; if (b.missing[c] !== 1) continue;
+      six(b, c / n | 0, c % n, e);
+      for (let i = 0; i < 6; i++) {
+        const x = e[i]; if (!isLost(b, x)) continue;
+        const r = x / n | 0, p = x % n, v = b.wrong[c];
+        b.lost[p] &= ~(1 << r); b.cells[x] ^= v; f.order.push(x);
+        const m = checksOf(b, r, p, at);
+        for (let y = 0; y < m; y++) { b.wrong[at[y]] ^= v; if (--b.missing[at[y]] === 1) b.queue[tail++] = at[y]; }
+        break;
+      }
+    }
+    f.ends.push(f.order.length);
+  }
+}
+function mend(b) {
+  const n = b.z.n;
+  for (let p = 0; p < n; p++) for (let r = 0; r < b.rungs; r++) if (b.lost[p] >>> r & 1) b.cells[r * n + p] = 0;
+  const cells = b.cells.slice(), lost = b.lost.slice(); let f;
+  for (const strict of [false, true]) {
+    f = { doubted: 0, order: [], ends: [], strict };
+    if (strict) { b.cells.set(cells); b.lost.set(lost); }
+    look(b); if (doubt(b, strict, f)) look(b);
+    grow(b, f);
+    f.whole = b.lost.every(x => x === 0) && b.wrong.every(x => x === 0);
+    if (f.whole) break;
+  }
+  return f;
+}
+function fares(b) {
+  const n = b.z.n, e = new Int32Array(6), F = b.fare;
+  for (let x = 0; x < b.rungs * n; x++) F[x] = isLost(b, x) ? NEVER : 1;
+  for (let again = true; again;) {
+    again = false;
+    for (let j = 0; j < b.checks; j++) for (let p = 0; p < n; p++) {
+      six(b, j, p, e); let sum = 0; for (let i = 0; i < 6; i++) sum += F[e[i]];
+      if (sum === 6 || sum >= 2 * NEVER) continue;
+      for (let i = 0; i < 6; i++) if (sum - F[e[i]] < F[e[i]]) { F[e[i]] = sum - F[e[i]]; b.via[e[i]] = j * n + p; again = true; break; }
+    }
+  }
+}
+function questions(b, x0, most) { // null: it cannot be told, or it takes too many
+  if (b.fare[x0] >= NEVER) return null;
+  const n = b.z.n, ask = [x0], e = new Int32Array(6);
+  for (;;) {
+    let d = -1; ask.forEach((x, i) => { if (b.fare[x] > 1 && (d < 0 || b.fare[x] > b.fare[ask[d]])) d = i; });
+    if (d < 0) return ask;
+    const x = ask[d]; ask[d] = ask[ask.length - 1]; ask.pop();
+    six(b, b.via[x] / n | 0, b.via[x] % n, e);
+    for (let i = 0; i < 6; i++) { if (e[i] === x) continue; const o = ask.indexOf(e[i]); if (o >= 0) { ask[o] = ask[ask.length - 1]; ask.pop(); continue; } if (ask.length === most) return null; ask.push(e[i]); }
+  }
+}
+
+// ---- The ways ----
+const FREE = 0, LEFT_HAND = 1, RIGHT_HAND = 2, CLOSED = 13, FEED = 3;
+function beside(z, p, way) {
+  const x = p & (z.side - 1);
+  if (way === 0) return x < z.side - 1 ? p + 1 : -1;
+  if (way === 1) return p < z.side * (z.side - 1) ? p + z.side : -1;
+  if (way === 2) return x > 0 ? p - 1 : -1;
+  return p >= z.side ? p - z.side : -1;
+}
+const apart = (z, p, q) => Math.abs((p & (z.side - 1)) - (q & (z.side - 1))) + Math.abs((p >> z.k) - (q >> z.k));
+function isOpen(z, dead, p, way) { const q = beside(z, p, way); return q >= 0 && dead[q] === 0; }
+function nearer(z, p, to) { const x = (to & (z.side - 1)) - (p & (z.side - 1)), y = (to >> z.k) - (p >> z.k); return [x === 0 ? -1 : x > 0 ? 0 : 2, y === 0 ? -1 : y > 0 ? 1 : 3]; }
+function along(z, dead, w) {
+  const side = w.mode === LEFT_HAND ? -1 : 1;
+  for (let r = 0; r < 4; r++) { const turn = side * (1 - r), way = w.head + turn & 3; if (isOpen(z, dead, w.at, way)) { w.turns += turn; return way; } }
+  return -1;
+}
+function think(z, dead, w, likes) { // [what, way]
+  if (w.at === w.to) return ['ARRIVED', 0];
+  if (w.mode !== FREE && apart(z, w.at, w.to) < w.best) w.mode = FREE;
+  if (w.mode === FREE) {
+    const can = nearer(z, w.at, w.to).map(c => c >= 0 && isOpen(z, dead, w.at, c) ? c : -1);
+    if (can[0] < 0 && can[1] < 0) return ['WALL', 0];
+    if (can[0] < 0) return ['STEP', can[1]];
+    if (can[1] < 0) return ['STEP', can[0]];
+    const a = likes >> can[0] & 1, c = likes >> can[1] & 1;
+    if (a !== c) return ['STEP', a > c ? can[0] : can[1]];
+    return ['STEP', w.head === can[1] ? can[1] : can[0]];
+  }
+  const way = along(z, dead, w);
+  return way < 0 || w.at === w.met && way === w.first ? ['NO_WAY', 0] : ['STEP', way];
+}
+function takeHand(z, dead, w, left) {
+  const m = nearer(z, w.at, w.to), wall = m[0] >= 0 ? m[0] : m[1];
+  w.mode = left ? LEFT_HAND : RIGHT_HAND; w.best = apart(z, w.at, w.to); w.met = w.at; w.head = (left ? wall + 1 : wall - 1) & 3;
+  const way = along(z, dead, w); w.turns = 0;
+  if (way < 0) return ['NO_WAY', 0];
+  w.first = way; return ['STEP', way];
+}
+
+// ---- The body ----
+const GOOD = { wade: 3, lanes: 6, life: 64, hunger: 24, call: 32, tubes: true, slip: false };
+function Body(k, h, crumbs, slots) {
+  const z = Sheet(k), n = z.n + 1, b = { z, h: { ...GOOD, ...h }, dead: new Uint8Array(n), goo: new Int32Array(n).fill(crumbs), thick: [new Int16Array(n), new Int16Array(n)], life: [new Int16Array(n), new Int16Array(n)],
+    hungry: new Uint8Array(n), old: new Uint8Array(n), used: new Uint8Array(4 * n), letters: new Array(slots).fill(null), reports: [], now: 0, weather: 0, scent: [] };
+  b.dead[z.n] = 1; b.goo[z.n] = 0;
+  for (let i = 0; i < 16; i++) b.scent.push({ goal: -1, heat: 0, since: 0, call: 0, far: new Uint16Array(n), num: new Uint8Array(n), way: new Uint8Array(n), front: new Int32Array(n), tubeAt: 0, gooAt: 0, end: 0 });
+  return b;
+}
+function matter(b) { let m = 0; for (let p = 0; p <= b.z.n; p++) m += b.goo[p] + b.thick[0][p] + b.thick[1][p]; return m; }
+function send(b, from, to, name, load) {
+  if (b.dead[from]) return false;
+  const i = b.letters.indexOf(null); if (i < 0) return false;
+  b.letters[i] = { at: from, to, from, mode: 0, head: 0, best: 0, met: 0, first: 0, turns: 0, name, load, weather: 0, rest: 0, steps: 0, trail: 0, heard: 0 };
+  return true;
+}
+const tubeOf = (z, p, way) => way === 0 ? [0, p] : way === 1 ? [1, p] : way === 2 ? [0, p - 1] : [1, p - z.side];
+function closedTube(b, p, way) { const [w, q] = tubeOf(b.z, p, way); return b.thick[w][q] >= CLOSED; }
+function warm(b, goal) {
+  let cold = b.scent[0];
+  for (const s of b.scent) { if (s.goal === goal) { s.heat = Math.min(s.heat + 256, 4096); return; } if (s.heat < cold.heat) cold = s; }
+  if (cold.heat > 0 || b.h.call === 0) return;
+  cold.goal = goal; cold.heat = 256; cold.since = -1; cold.end = 0; cold.far.fill(0); cold.num.fill(0); cold.way.fill(4);
+}
+function callOut(b) {
+  const z = b.z;
+  for (const s of b.scent) {
+    if (s.goal < 0) continue;
+    if (s.heat > 0) s.heat--;
+    if (b.dead[s.goal]) continue;
+    if (s.since < 0 || s.gooAt === s.end && b.now - s.since >= b.h.call && s.heat > 0) {
+      s.since = b.now; s.tubeAt = 0; s.gooAt = 0; s.call = s.call + 1 & 255; s.far[s.goal] = 0; s.num[s.goal] = s.call; s.way[s.goal] = 0; s.front[0] = s.goal; s.end = 1; continue;
+    }
+    const pass = (p, tubes) => { for (let w = 0; w < 4; w++) {
+      const q = beside(z, p, w);
+      if (q < 0 || b.dead[q] || s.num[q] === s.call && s.way[q] < 4 || tubes && !closedTube(b, p, w)) continue;
+      s.far[q] = Math.min(b.now - s.since, 65535); s.num[q] = s.call; s.way[q] = w + 2 & 3; s.front[s.end++] = q;
+    } };
+    const end = s.end;
+    for (; s.tubeAt < end; s.tubeAt++) if (!b.dead[s.front[s.tubeAt]]) pass(s.front[s.tubeAt], b.h.wade > 1);
+    for (; s.gooAt < end && b.now - s.since - s.far[s.front[s.gooAt]] >= b.h.wade; s.gooAt++) if (!b.dead[s.front[s.gooAt]]) pass(s.front[s.gooAt], false);
+  }
+}
+function sniff(b, l) {
+  for (const s of b.scent) {
+    if (s.goal !== l.to) continue;
+    const far = s.far[l.at], call = s.num[l.at], way = s.way[l.at];
+    if (way > 3 || call === l.heard && far >= l.trail || !isOpen(b.z, b.dead, l.at, way)) return -1;
+    if (call !== l.heard && (call - l.heard & 255) > 127 && l.trail !== 0) return -1;
+    l.trailNow = [far, call]; return way;
+  }
+  return -1;
+}
+function stepTo(b, l, way) {
+  const lane = 4 * l.at + way;
+  if (b.used[lane] >= b.h.lanes) return false;
+  b.used[lane]++;
+  const [w, q] = tubeOf(b.z, l.at, way);
+  b.life[w][q] = b.h.life; l.rest = b.thick[w][q] >= CLOSED ? 0 : b.h.wade - 1;
+  l.at = beside(b.z, l.at, way); l.head = way; l.steps = l.steps + 1 & 65535;
+  return true;
+}
+function letters(b) {
+  const z = b.z; b.used.fill(0);
+  for (let i = 0; i < b.letters.length; i++) {
+    let l = b.letters[i]; if (!l) continue;
+    if (b.dead[l.at]) { b.reports.push({ news: 'FELL_IN', letter: l }); b.letters[i] = null; continue; }
+    if (l.rest > 0) { l.rest--; continue; }
+    if (l.mode !== FREE && l.weather !== b.weather) l.mode = FREE;
+    let likes = 0;
+    if (b.h.tubes) for (let w = 0; w < 4; w++) if (beside(z, l.at, w) >= 0 && closedTube(b, l.at, w)) likes |= 1 << w;
+    const before = { ...l }, s = sniff(b, l);
+    if (s >= 0 && l.at !== l.to) { [l.trail, l.heard] = l.trailNow; l.mode = FREE; const was = { ...before }; if (!stepTo(b, l, s)) b.letters[i] = was; continue; }
+    let [what, way] = think(z, b.dead, l, likes);
+    if (what === 'WALL') { l.weather = b.weather; [what, way] = takeHand(z, b.dead, l, false); }
+    if (what === 'ARRIVED') { warm(b, l.at); b.reports.push({ news: 'ARRIVED', letter: l }); b.letters[i] = null; }
+    else if (what === 'NO_WAY') { b.reports.push({ news: 'NO_WAY', shutIn: l.turns === (l.mode === LEFT_HAND ? -4 : 4), letter: l }); b.letters[i] = null; }
+    else if (!stepTo(b, l, way)) { if (before.mode === FREE && l.mode !== FREE) l.mode = FREE; else { before.weather = l.weather; b.letters[i] = before; } }
+  }
+}
+function tear(b, middle, radius) {
+  const z = b.z, x = middle & (z.side - 1), y = middle >> z.k;
+  const near = (p, r) => { const dx = (p & (z.side - 1)) - x, dy = (p >> z.k) - y; return dx * dx + dy * dy <= r * r; };
+  for (let p = 0; p < z.n; p++) if (near(p, radius)) b.dead[p]++;
+  let pushed = 0;
+  for (let p = 0; p < z.n; p++) {
+    if (b.dead[p]) { pushed += b.goo[p]; b.goo[p] = 0; }
+    for (let w = 0; w < 2; w++) {
+      const q = beside(z, p, w), t = b.thick[w][p];
+      if (q < 0 || t === 0 || !b.dead[p] && !b.dead[q]) continue;
+      if (!b.dead[p]) b.goo[p] += t; else if (!b.dead[q]) b.goo[q] += t; else pushed += t;
+      b.thick[w][p] = 0; b.life[w][p] = 0;
+    }
+  }
+  for (let wide = radius + 1; pushed > 0 && wide < 3 * z.side; wide++) for (let again = true; again && pushed > 0;) { again = false; for (let p = 0; p < z.n; p++) if (pushed > 0 && !b.dead[p] && near(p, wide)) { b.goo[p]++; pushed--; again = true; } }
+  b.weather = b.weather + 1 & 65535;
+}
+function close(b, middle, radius) {
+  const z = b.z, x = middle & (z.side - 1), y = middle >> z.k;
+  for (let p = 0; p < z.n; p++) { const dx = (p & (z.side - 1)) - x, dy = (p >> z.k) - y; if (dx * dx + dy * dy <= radius * radius) b.dead[p]--; }
+  b.weather = b.weather + 1 & 65535;
+}
+function crumbs(b) {
+  const z = b.z, n = z.n;
+  [b.hungry, b.old] = [b.old, b.hungry]; const H = b.hungry, O = b.old;
+  for (let p = 0; p < n; p++) { let h = 1; for (let w = 0; w < 4; w++) { const q = beside(z, p, w); if (q >= 0 && O[q] > h) h = O[q]; } H[p] = h - 1; }
+  for (let w = 0; w < 2; w++) for (let p = 0; p < n; p++) {
+    const T = b.thick[w], L = b.life[w]; if (T[p] === 0 && L[p] === 0) continue;
+    const q = w === 0 ? p + 1 : p + z.side;
+    if (L[p] > 0) {
+      L[p]--; if (T[p] >= CLOSED || b.dead[p] || b.dead[q]) continue;
+      for (const e of [p, q]) { const m = Math.min(CLOSED - T[p], FEED, b.goo[e]); b.goo[e] -= m; T[p] += m; }
+      if (T[p] < CLOSED) for (const e of [p, q]) if (b.goo[e] < FEED) H[e] = b.h.hunger;
+    } else if (T[p] < CLOSED || Math.max(H[p], H[q]) > 0) { const m = Math.min(T[p], FEED); T[p] -= m; b.goo[p] += m >> 1; b.goo[q] += m - (m >> 1); }
+  }
+  const w = b.now & 1, second = b.now >> 1 & 1;
+  for (let p = 0; p < n; p++) {
+    if (((w === 0 ? p & (z.side - 1) : p >> z.k) & 1) !== second) continue;
+    const q = beside(z, p, w); if (q < 0 || b.dead[p] || b.dead[q]) continue;
+    const all = b.goo[p] + b.goo[q];
+    b.goo[p] = H[q] > H[p] ? 0 : H[p] > H[q] ? all : all + (b.now >> 2 & 1) >> 1; b.goo[q] = all - b.goo[p];
+  }
+}
+function live(b) { b.reports = []; callOut(b); letters(b); if (b.h.tubes) crumbs(b); b.now++; }
+// Camp three: homes that walk, Why's mind and a blastema. The same whole numbers as src/*.odin; page_replay.js holds the two together.
+const STATIONS = 8, NODES = 24, LONG = 14, UNHEARD = 1 << 20, LETTER = 256, UNIT = 7, FINE = 4, QUICK = 2, PATIENT = 5, ALWAYS = 255, GRACE = 96;
+const REASONS = ['SURE', 'NOTHING_LEFT', 'NOT_WORTH_IT', 'NO_WORDS', 'NEEDS_A_FRIEND'];
+function Web(z, at) { return { z, at: Int32Array.from({ length: NODES }, (_, i) => i < STATIONS ? at[i] : -1), thread: Array.from({ length: STATIONS }, () => []), alone: false, still: false }; }
+const between = (w, a, b) => apart(w.z, w.at[a], w.at[b]);
+function hands(w, but) { const to = Array.from({ length: NODES }, () => new Set()); w.thread.forEach((t, k) => { if (k !== but) for (let i = 1; i < t.length; i++) { to[t[i - 1]].add(t[i]); to[t[i]].add(t[i - 1]); } }); return to.map(s => [...s].sort((a, b) => a - b)); }
+function roadLength(w) { let s = 0; hands(w).forEach((h, a) => { for (const b of h) if (b > a) s += between(w, a, b); }); return s; }
+function straighten(t) { for (let i = 0; i < t.length; i++) { const j = t.lastIndexOf(t[i]); if (j > i) t.splice(i, j - i); } }
+function putBetween(w, a, b, home) {
+  for (const t of w.thread) for (let i = 1; i < t.length; i++) if (t[i - 1] === a && t[i] === b || t[i - 1] === b && t[i] === a) { if (t.length === LONG) return false; t.splice(i, 0, home); i++; }
+  w.thread.forEach(straighten); return true;
+}
+function leave(w, home) { w.thread = w.thread.map(t => t.filter(x => x !== home)); w.at[home] = -1; }
+function turn(w) {
+  let busy = false; const xy = i => [w.at[i] & w.z.side - 1, w.at[i] >> w.z.k], step = (more, less, all) => 2 * more > all ? 1 : 2 * less > all ? -1 : 0;
+  for (let h = STATIONS; h < NODES; h++) {
+    if (w.at[h] < 0) continue;
+    const mine = hands(w)[h], all = mine.length; if (all <= 2) { leave(w, h); busy = true; continue; }
+    const [x, y] = xy(h); let r = 0, l = 0, d = 0, u = 0;
+    for (const i of mine) { const [a, b] = xy(i); r += a > x; l += a < x; d += b > y; u += b < y; }
+    let dx = step(r, l, all), dy = step(d, u, all); if (dx && dy) { if (Math.abs(r - l) >= Math.abs(d - u)) dy = 0; else dx = 0; }
+    const p = (y + dy << w.z.k) + x + dx; if ((dx || dy) && p < w.z.n) { w.at[h] = p; busy = true; }
+    for (let i = 0; i < NODES; i++) if (i !== h && w.at[i] === w.at[h]) { w.thread = w.thread.map(t => { t = t.map(q => q === h ? i : q); straighten(t); return t; }); w.at[h] = -1; busy = true; break; }
+  }
+  if (!w.alone) for (let v = 0; v < NODES; v++) if (w.at[v] >= 0) busy = share(w, v) || busy;
+  return busy;
+}
+function share(w, v) {
+  const to = hands(w)[v], xy = i => [w.at[i] & w.z.side - 1, w.at[i] >> w.z.k], [x, y] = xy(v); let most = 1, fa = -1, fb = -1, fx = 0, fy = 0;
+  const common = (o, a, b) => Math.min(a, b) > o ? Math.min(a, b) - o : Math.max(a, b) < o ? Math.max(a, b) - o : 0;
+  for (const a of to) for (const b of to) { if (b <= a) continue; const [ax, ay] = xy(a), [bx, by] = xy(b), dx = common(x, ax, bx), dy = common(y, ay, by), s = Math.abs(dx) + Math.abs(dy); if (s > most) { most = s; fa = a; fb = b; fx = dx; fy = dy; } }
+  if (fa < 0) return false;
+  const was = w.thread.map(t => t.slice()), p = (y + fy << w.z.k) + x + fx;
+  if (p === w.at[fa] || p === w.at[fb]) { const [a, b] = p === w.at[fa] ? [fa, fb] : [fb, fa]; if (putBetween(w, v, b, a)) return true; w.thread = was; return false; }
+  const free = w.at.indexOf(-1, STATIONS); if (free < 0 || p >= w.z.n) return false;
+  if (putBetween(w, v, fa, free) && putBetween(w, v, fb, free)) { w.at[free] = (y + (fx ? 0 : Math.sign(fy)) << w.z.k) + x + Math.sign(fx); return true; }
+  w.thread = was; return false;
+}
+function askRound(w, from, but) {
+  const to = hands(w, but), far = new Array(NODES).fill(UNHEARD), back = new Array(NODES).fill(0), done = new Set(); let own = 0;
+  if (but >= 0) { const t = w.thread[but]; for (let i = 1; i < t.length; i++) if (!to[t[i - 1]].includes(t[i])) own += between(w, t[i - 1], t[i]); }
+  far[from] = 0; back[from] = from;
+  for (;;) { let n = -1; far.forEach((f, i) => { if (!done.has(i) && f < UNHEARD && (n < 0 || f < far[n])) n = i; }); if (n < 0) return { far, back, own }; done.add(n); for (const i of to[n]) { const d = far[n] + between(w, n, i); if (d < far[i]) { far[i] = d; back[i] = n; } } }
+}
+function decide(w, i, rate, unit = 1 << UNIT) { // unit: what one tube costs. The page lets you change it
+  const was = w.thread[i], late = (j, way, r) => { const l = between(w, i, j); return (Math.min(way, 3 * l) - l) * r; }; let top = 0, sum = 0; rate.forEach((x, j) => { sum += x; if (x > rate[top]) top = j; });
+  const all = []; for (let x = 0; x < STATIONS; x++) all.push(askRound(w, x, i)); const { far, back, own } = all[i];
+  let least = 0, best = -1; rate.forEach((x, j) => { if (j !== i) least += late(j, far[j], x); });
+  for (let x = 0; x < STATIONS; x++) { if (x === i) continue; const d = between(w, i, x); let cost = d * unit; rate.forEach((y, j) => { if (j !== i) cost += late(j, Math.min(far[j], d + all[x].far[j]), y); }); if (cost < least) { least = cost; best = x; } }
+  if (was.length > 1 && was[0] === i) { const now = askRound(w, i, -1).far; let keep = (own - (own >> 3)) * unit; rate.forEach((x, j) => { if (j !== i) keep += late(j, now[j], x); }); if (own > 0 && keep <= least) return { why: was[was.length - 1] === top ? 'SURE' : 'NEEDS_A_FRIEND', changed: false }; }
+  let t = [], why;
+  if (best >= 0) { t = [i, best]; why = best === top ? 'SURE' : 'NEEDS_A_FRIEND'; }
+  else if (far[top] < 3 * between(w, i, top)) { why = far[top] === between(w, i, top) ? 'NOTHING_LEFT' : 'NEEDS_A_FRIEND'; const way = [top]; for (let p = top; p !== i;) way.push(p = back[p]); if (way.length <= LONG && rate[top] > 0) t = way.reverse(); }
+  else why = rate[top] * 3 < sum ? 'NO_WORDS' : 'NOT_WORTH_IT';
+  w.thread[i] = t; return { why, changed: t.join() !== was.join() };
+}
+function Cell() { const m = () => [new Int32Array(STATIONS), new Int32Array(STATIONS)]; return { fast: m(), slow: m(), home: 0, guest: 0, held: 0 }; }
+const favourite = c => c.reduce((top, x, j) => x > c[top] ? j : top, 0);
+function came(c, from) { c.fast[1][from] += LETTER << FINE - QUICK; c.slow[1][from] += LETTER << FINE + 1 >> PATIENT + 1; }
+function wrote(c, to, n = { mind: true, body: false, hold: 4, trust: 5 }) { // true: it has felt a change
+  for (const x of c.fast) for (let j = 0; j < STATIONS; j++) x[j] -= x[j] >> QUICK; for (const x of c.slow) for (let j = 0; j < STATIONS; j++) x[j] -= x[j] >> PATIENT;
+  if (to < 0) return false; c.fast[0][to] += LETTER << FINE - QUICK; c.slow[0][to] += LETTER << FINE + 1 >> PATIENT + 1;
+  const now = favourite(c.fast[0]); if (now === c.home) { c.held = 0; return false; } if (now === c.guest) c.held++; else { c.guest = now; c.held = 1; }
+  if (c.held < n.hold || c.fast[0][now] < n.trust << 5 + FINE) return false;
+  c.home = now; c.held = 0; if (n.mind) c.slow[0] = c.fast[0].slice(); return true;
+}
+const rates = (c, quick) => { const m = quick ? c.fast : c.slow; return Array.from(m[0], (x, j) => x + m[1][j] >> FINE); };
+function letGo(w, i) { for (const x of w.thread[i].slice()) if (x >= STATIONS) leave(w, x); w.thread[i] = []; }
+function Ground(b) { const n = b.z.n + 1; return { b, want: [new Uint8Array(n), new Uint8Array(n)], far: new Int32Array(n), queue: new Int32Array(n) }; }
+function pave(d, from, to) {
+  const z = d.b.z, { far, queue } = d; far.fill(-1); far[to] = 0; queue[0] = to;
+  search: for (let head = 0, tail = 1; head < tail; head++) { const p = queue[head]; for (let w = 0; w < 4; w++) { const q = beside(z, p, w); if (q >= 0 && d.b.dead[q] === 0 && far[q] < 0) { far[q] = far[p] + 1; queue[tail++] = q; if (q === from) break search; } } }
+  if (far[from] < 0) return false; let last = -1;
+  for (let p = from; p !== to;) { let way = -1, best = -1; for (let w = 0; w < 4; w++) { const q = beside(z, p, w); if (q < 0 || far[q] < 0 || far[q] !== far[p] - 1) continue; const [l, r] = tubeOf(z, p, w), v = 2 * (d.want[l][r] === ALWAYS) + (w === last); if (v > best) { best = v; way = w; } } const [l, r] = tubeOf(z, p, way); d.want[l][r] = ALWAYS; last = way; p = beside(z, p, way); }
+  return true;
+}
+function living(d, p) { if (!d.b.dead[p]) return p; let best = 1 << 30, at = p; for (let q = 0; q < d.b.z.n; q++) if (!d.b.dead[q]) { const a = apart(d.b.z, p, q); if (a < best) { best = a; at = q; } } return at; }
+function lay(d, w) { for (const x of d.want) for (let p = 0; p < x.length; p++) if (x[p] === ALWAYS) x[p] = GRACE; hands(w).forEach((h, a) => { for (const b of h) if (b > a) pave(d, living(d, w.at[a]), living(d, w.at[b])); }); }
+function tend(d) { for (let w = 0; w < 2; w++) { const x = d.want[w], thick = d.b.thick[w], life = d.b.life[w]; for (let p = 0; p < x.length; p++) { if (x[p] > 0) { life[p] = 2; if (x[p] !== ALWAYS && --x[p] === 0) life[p] = 0; } if (x[p] === 0 && life[p] === 0 && thick[p] >= CLOSED) { thick[p]--; d.b.goo[p]++; } } } }
+/*END OF ENGINE*/
+</script>
+<script>
+const $ = id => document.getElementById(id), S = 64, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = $('gel'), c2 = cv.getContext('2d'), paper = document.createElement('canvas'); paper.width = paper.height = S; const pc = paper.getContext('2d'), image = pc.createImageData(S, S);
+const HUE = ['#ffd166', '#ff9f8a', '#9ad7ff', '#c8a8ff', '#8be0b0', '#ffb3de', '#e4e08a', '#8fe3e0'], NAME = 'ABCDEFGH', on = id => $(id).ariaPressed === 'true', rnd = n => Math.random() * n | 0;
+const DEAR = [16, 48, 128, 256, 512, 1024, 2048, 4096, 1 << 14], DEARS = ['nearly nothing', 'little', 'as in the experiment', 'twice that', 'four times', 'eight times', 'sixteen times', 'thirty-two times', 'nobody can pay it'];
+const TALK = { SURE: f => `I am sure. ${f} is worth a road.`, NOTHING_LEFT: f => `Nothing left to ask. A straight road to ${f} is there.`, NOT_WORTH_IT: f => `Not worth a road. My letters to ${f} can wade.`, NO_WORDS: () => 'I have no words for this. The goo will carry them.', NEEDS_A_FRIEND: (f, h) => h ? `I need somebody. ${h} leads to the others.` : `I need somebody. Others lead to ${f}, a little way round.` };
+let b, d, w, st, friend, cell, why, glow, tick, busy, stale, home, lost, post, recent, drag = null, holes, seen, frame = 0;
+const say = s => { $('say').textContent = s; };
+function start() {
+  b = Body(6, { life: 1 }, 4, 256); d = Ground(b); st = []; while (st.length < 8) { const q = rnd(4095), x = q & 63, y = q >> 6; if (x > 3 && x < 60 && y > 3 && y < 60 && st.every(p => apart(b.z, p, q) >= 13)) st.push(q); }
+  w = Web(b.z, st); cell = st.map(Cell); why = st.map(() => ['NO_WORDS', 0, null]); glow = st.map(() => 0); friend = st.map((_, i) => i + 1 + rnd(7) & 7); tick = 0; busy = stale = false; home = lost = 0; post = {}; recent = []; holes = []; seen = w.at.map(x => x);
+  say('A new life. The first letters wade, nobody holds a hand yet.');
+}
+function letGoAll() { for (let i = STATIONS; i < NODES; i++) if (w.at[i] >= 0) leave(w, i); }
+function day() {
+  if ((tick & 3) === 0) {
+    const i = tick >> 2 & 7; let to = friend[i]; if (rnd(100) < +$('stray').value) to = i + 1 + rnd(7) & 7;
+    const name = (tick >> 2) % 60000 + 1; if (!b.dead[st[i]] && send(b, st[i], st[to], name, name)) post[name] = { t: tick, i, to, far: apart(b.z, st[i], st[to]) };
+    const felt = wrote(cell[i], to, { mind: on('young'), body: false, hold: 4, trust: 5 }); if (felt && on('young') && tick > 1200) glow[i] = 90;
+    const rate = rates(cell[i]), top = favourite(rate);
+    let r; if (on('think')) r = decide(w, i, rate, DEAR[+$('dear').value]); else { const t = w.thread[i], changed = t[t.length - 1] !== top; if (changed) w.thread[i] = [i, top]; r = { why: 'SURE', changed }; }
+    const t = w.thread[i], last = t[t.length - 1]; why[i] = [r.why, top, r.why === 'NEEDS_A_FRIEND' && last !== top && last < 8 ? last : null]; if (r.changed) busy = stale = true;
+  }
+  w.alone = !on('walk'); if (w.alone && w.at.some((x, i) => i >= 8 && x >= 0)) { letGoAll(); busy = stale = true; }
+  if ((tick & 3) === 3) { if (busy) { busy = turn(w); stale = stale || busy; } if (stale && !busy) { lay(d, w); stale = false; } }
+  live(b); tend(d); tick++;
+  for (const x of b.reports) { const m = post[x.letter.name]; if (!m) continue; delete post[x.letter.name]; if (x.news === 'ARRIVED') { home++; came(cell[m.to], m.i); recent.push([tick - m.t, m.far]); if (recent.length > 200) recent.shift(); } else lost++; }
+}
+function house(x, y, m, i, rolling) {
+  const s = m * 1.15, hue = 130 + i * 47 % 200; c2.save(); c2.translate(x, y); if (rolling && !calm) c2.rotate(Math.sin(frame * .5 + i) * .09);
+  c2.fillStyle = `hsl(${hue} 60% 72%)`; c2.strokeStyle = '#0b1d18'; c2.lineWidth = m * .14; c2.beginPath(); c2.roundRect(-s, -s * .62, s * 2, s * 1.15, s * .3); c2.fill(); c2.stroke();
+  c2.fillStyle = `hsl(${hue} 55% 45%)`; c2.beginPath(); c2.moveTo(-s * 1.1, -s * .5); c2.quadraticCurveTo(0, -s * 1.7, s * 1.1, -s * .5); c2.fill(); c2.stroke();
+  c2.fillStyle = '#fff2b8'; c2.fillRect(-s * .6, -s * .25, s * .5, s * .42); c2.fillStyle = '#274339'; c2.fillRect(s * .2, -s * .25, s * .45, s * .75);
+  for (const q of [-.55, .55]) { c2.fillStyle = '#0b1d18'; c2.beginPath(); c2.arc(q * s, s * .62, s * .34, 0, 7); c2.fill(); c2.strokeStyle = '#d9e8dd'; c2.lineWidth = m * .09; const a = rolling && !calm ? frame * .4 : 0; c2.beginPath(); c2.moveTo(q * s - Math.cos(a) * s * .22, s * .62 - Math.sin(a) * s * .22); c2.lineTo(q * s + Math.cos(a) * s * .22, s * .62 + Math.sin(a) * s * .22); c2.stroke(); }
+  c2.restore();
+}
+const shown = {};
+function draw() {
+  frame++; const px = image.data; for (let p = 0; p < 4096; p++) { const f = 4 * p, v = Math.min(b.goo[p], 10); if (b.dead[p]) { px[f] = 5; px[f + 1] = 7; px[f + 2] = 9; } else { px[f] = 9 + v * 3; px[f + 1] = 30 + v * 8; px[f + 2] = 27 + v * 6; } px[f + 3] = 255; } pc.putImageData(image, 0, 0);
+  const W = Math.min(1400, Math.round(cv.clientWidth * devicePixelRatio)) || 700; if (cv.width !== W) cv.width = cv.height = W; const m = W / S, X = f => ((f & 63) + .5) * m, Y = f => ((f >> 6) + .5) * m;
+  c2.imageSmoothingEnabled = true; c2.drawImage(paper, 0, 0, W, W); c2.lineCap = 'round';
+  const line = (list, r) => { c2.beginPath(); for (let f = 0; f < 4096; f++) if (list(f)) { c2.moveTo(X(f), Y(f)); c2.lineTo(X(f) + (r ? 0 : m), Y(f) + (r ? m : 0)); } c2.stroke(); };
+  for (const r of [0, 1]) { c2.strokeStyle = 'rgba(255,201,77,.3)'; c2.lineWidth = m * .22; line(f => b.thick[r][f] > 0 && b.thick[r][f] < CLOSED, r); c2.strokeStyle = '#7d5b1c'; c2.lineWidth = m * .62; line(f => b.thick[r][f] >= CLOSED, r); }
+  for (const r of [0, 1]) { c2.strokeStyle = '#ffc94d'; c2.lineWidth = m * .32; line(f => b.thick[r][f] >= CLOSED, r); }
+  const to = hands(w), at = i => { if (i < 8) return [X(st[i]), Y(st[i])]; const o = shown[i], n = [X(w.at[i]), Y(w.at[i])]; if (!o || calm) return shown[i] = n; o[0] += (n[0] - o[0]) * .35; o[1] += (n[1] - o[1]) * .35; return o; };
+  const pos = []; for (let i = 0; i < NODES; i++) { if (w.at[i] < 0) { delete shown[i]; pos.push(null); } else pos.push(at(i)); }
+  c2.strokeStyle = 'rgba(234,243,230,.5)'; c2.lineWidth = m * .1; c2.setLineDash([m * .3, m * .45]); c2.beginPath(); to.forEach((h, a) => { for (const e of h) if (e > a && pos[a] && pos[e]) { c2.moveTo(...pos[a]); c2.lineTo(...pos[e]); } }); c2.stroke(); c2.setLineDash([]);
+  for (const l of b.letters) if (l) { const q = post[l.name]; c2.fillStyle = q ? HUE[q.to] : '#fff'; c2.strokeStyle = '#08120f'; c2.lineWidth = m * .1; c2.beginPath(); c2.roundRect(X(l.at) - m * .45, Y(l.at) - m * .32, m * .9, m * .64, m * .12); c2.fill(); c2.stroke(); }
+  for (let i = 8; i < NODES; i++) if (pos[i]) house(pos[i][0], pos[i][1], m, i, Math.abs(pos[i][0] - X(w.at[i])) + Math.abs(pos[i][1] - Y(w.at[i])) > m * .1);
+  st.forEach((f, i) => { const x = X(f), y = Y(f); if (glow[i] > 0) { const k = 1 - glow[i] / 90; c2.strokeStyle = `rgba(139,224,176,${1 - k})`; c2.lineWidth = m * .4; c2.beginPath(); c2.arc(x, y, m * (1.4 + k * 4), 0, 7); c2.stroke(); glow[i]--; } const g = c2.createRadialGradient(x, y, 0, x, y, m * 3); g.addColorStop(0, HUE[i] + '66'); g.addColorStop(1, HUE[i] + '00'); c2.fillStyle = g; c2.beginPath(); c2.arc(x, y, m * 3, 0, 7); c2.fill(); c2.fillStyle = HUE[i]; c2.strokeStyle = '#10201a'; c2.lineWidth = m * .18; c2.beginPath(); c2.arc(x, y, m * 1.15, 0, 7); c2.fill(); c2.stroke(); c2.fillStyle = '#10201a'; c2.font = `600 ${m * 1.5}px "Segoe UI", sans-serif`; c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.fillText(NAME[i], x, y + m * .08); });
+  if (frame % 6 === 1) {
+    $('held').textContent = roadLength(w); const pairs = new Set(); w.thread.forEach(t => { if (t.length > 1) { const e = [t[0], t[t.length - 1]].sort(); pairs.add(e[0] * 8 + e[1]); } }); $('alone').textContent = [...pairs].reduce((s, q) => s + apart(b.z, st[q >> 3], st[q & 7]), 0);
+    $('home').textContent = home.toLocaleString('en'); $('lost').textContent = lost; const s = recent.reduce((a, q) => [a[0] + q[0], a[1] + q[1]], [0, 0]); $('slow').textContent = s[1] ? (s[0] / s[1]).toFixed(2) + ' × the shortest' : '–';
+    $('minds').innerHTML = why.map(([r, f, h], i) => `<li><i style="background:${HUE[i]}">${NAME[i]}</i><span>${on('think') ? TALK[r](NAME[f], h === null ? '' : NAME[h]) : `I hold ${NAME[f]}'s hand and do not think.`}</span></li>`).join('');
+  }
+}
+const place = e => { const r = cv.getBoundingClientRect(), x = Math.max(0, Math.min(63, (e.clientX - r.left) / r.width * 64 | 0)), y = Math.max(0, Math.min(63, (e.clientY - r.top) / r.height * 64 | 0)); return Math.min(4094, y << 6 | x); };
+cv.addEventListener('pointerdown', e => {
+  const p = place(e), i = st.reduce((a, q, k) => apart(b.z, q, p) < apart(b.z, st[a], p) ? k : a, 0);
+  if (apart(b.z, st[i], p) <= 3) { drag = i; cv.setPointerCapture(e.pointerId); return; }
+  if (st.some(q => { const x = (q & 63) - (p & 63), y = (q >> 6) - (p >> 6); return x * x + y * y <= 64; })) { say('Too close to a lantern. Nobody should fall in.'); return; }
+  tear(b, p, 6); holes.push(p); stale = true; for (const l of b.letters) if (l && b.dead[l.at]) { l.at = living(d, l.at); l.mode = l.trail = 0; } // letters slip to the rim, as in the library
+  say('A hole. The roads go round it, and so do the letters.');
+});
+cv.addEventListener('pointermove', e => { if (drag === null) return; const p = place(e); if (p === st[drag] || b.dead[p] || st.some((q, k) => k !== drag && apart(b.z, q, p) < 3)) return; st[drag] = p; w.at[drag] = p; busy = stale = true; });
+for (const x of ['pointerup', 'pointercancel']) cv.addEventListener(x, () => { if (drag !== null) say(`${NAME[drag]} has moved. Watch the homes roll after it.`); drag = null; });
+$('melt').addEventListener('click', () => { for (const r of [0, 1]) for (let p = 0; p < 4096; p++) { b.goo[p] += b.thick[r][p]; b.thick[r][p] = b.life[r][p] = 0; } say('Every road is gone. The letters wade on through the goo, and the hands are still held.'); });
+$('friends').addEventListener('click', () => { friend = friend.map((f, i) => { let x; do x = i + 1 + rnd(7) & 7; while (x === f); return x; }); say(on('young') ? 'New friends for everybody. Wait for the rings: that is when a mind grows young.' : 'New friends for everybody. The old minds will need a long time to notice.'); });
+$('heal').addEventListener('click', () => { for (const p of holes) close(b, p, 6); say(holes.length ? 'Closed. The roads may go straight again.' : 'There is no hole.'); holes = []; stale = true; });
+$('fresh').addEventListener('click', start);
+for (const id of ['walk', 'think', 'young', 'fast']) $(id).addEventListener('click', () => { $(id).ariaPressed = String(!on(id)); if (id === 'walk') say(on('walk') ? 'Homes may be born again.' : 'No homes. Every road goes alone.'); if (id === 'think') say(on('think') ? 'Why thinks again.' : 'Now everybody holds the hand of whom it writes to most, whatever that costs.'); });
+const sliders = () => { $('strayv').textContent = $('stray').value + ' %'; $('dearv').textContent = DEARS[+$('dear').value]; }; for (const x of ['stray', 'dear']) $(x).addEventListener('input', sliders); sliders();
+start(); draw(); let last = 0; function film(q) { requestAnimationFrame(film); if (q - last < 30) return; last = q; const n = on('fast') ? 12 : 2; for (let i = 0; i < n; i++) day(); draw(); } requestAnimationFrame(film);
+</script>
+</body>
+</html>

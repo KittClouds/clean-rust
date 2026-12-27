@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synodia</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; padding: 14px 16px; background: #11131a; color: #e6e3da; font: 16px/1.5 Georgia, serif; }
+main { max-width: 620px; margin: 0 auto; }
+h1 { margin: 0; font-size: 28px; font-weight: normal; }
+p { margin: 6px 0 14px; color: #aeb0b8; }
+canvas { display: block; width: min(100%, max(300px, 100vh - 330px)); margin: 0 auto; touch-action: none; cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+button, select { font: 15px system-ui, sans-serif; color: inherit; background: #222634; border: 1px solid #4a5069; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #2d3346; }
+button[aria-pressed=true] { background: #e3b341; color: #11131a; border-color: #e3b341; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #e3b341; outline-offset: 2px; }
+label { font: 15px system-ui, sans-serif; }
+#say { min-height: 4.5em; margin-top: 8px; color: #e3b341; }
+#score { font: 15px system-ui, sans-serif; color: #aeb0b8; }
+</style>
+<main>
+<h1>Synodia</h1>
+<p>One quantum bit is hidden in this sheet, in no cell but in all of them together. Drag to damage cells. The sheet never learns which ones you hit. It only sees lights where damage begins and ends. Every light must find a partner or leave: gold ones above or below, blue ones at the sides.</p>
+<canvas id="c" width="1100" height="1100" aria-label="The sheet of cells"></canvas>
+<div id="say" role="status"></div>
+<div class="row" role="group" aria-label="Brush">
+<button data-tool="flip" aria-pressed="true">Flip</button>
+<button data-tool="turn" aria-pressed="false">Turn</button>
+<button data-tool="lose" aria-pressed="false">Lose</button>
+<label>Sheet <select id="size"><option value="5">5 x 5</option><option value="9" selected>9 x 9</option><option value="13">13 x 13</option><option value="17">17 x 17</option></select></label>
+</div>
+<div class="row">
+<button data-rain="5">Hit 5 %</button>
+<button data-rain="10">Hit 10 %</button>
+<button data-rain="18">Hit 18 %</button>
+<button id="hole">Lose a big square</button>
+</div>
+<div class="row">
+<label><input type="checkbox" id="wait"> Wait while I damage things</label>
+<button id="go">Heal now</button>
+<button id="again">Start over</button>
+</div>
+<div id="score"></div>
+</main>
+<script>
+"use strict"
+// RULE-BEGIN
+// kind 0: flips, seen by one colour of tiles, may leave above and below. kind 1: turns, the other colour, left and right.
+function graph(d, kind) {
+  const at = new Map(), tiles = [], a = [], b = []
+  for (let i = 0; i <= d; i++) for (let j = 0; j <= d; j++) {
+    const row = i > 0 && i < d, col = j > 0 && j < d
+    if ((i + j) % 2 === kind && (row && col || (kind ? col : row))) { at.set(i * (d + 1) + j, tiles.length); tiles.push([i, j]) }
+  }
+  for (let r = 0; r < d; r++) for (let c = 0; c < d; c++) {
+    let p = r * (d + 1) + c, q = p + d + 2
+    if ((r + c) % 2 !== kind) { p++; q-- }
+    let one = at.has(p) ? at.get(p) : -1, two = at.has(q) ? at.get(q) : -1
+    if (one < 0) [one, two] = [two, one]
+    a.push(one); b.push(two)
+  }
+  const around = tiles.map(() => [])
+  for (let e = 0; e < d * d; e++) { around[a[e]].push(e); if (b[e] >= 0) around[b[e]].push(e) }
+  return { d, kind, tiles, a, b, around }
+}
+function lights(g, hits) {
+  const m = new Uint8Array(g.tiles.length)
+  for (let e = 0; e < hits.length; e++) if (hits[e]) { m[g.a[e]] ^= 1; if (g.b[e] >= 0) m[g.b[e]] ^= 1 }
+  return m
+}
+// Every light grows until its patch holds an even number of lights or touches the way out. Returns the repair and the growth.
+function heal(g, seen, lost) {
+  const n = g.tiles.length, E = g.a.length, up = [], size = [], odd = [], rim = [], grown = new Uint8Array(E), stages = []
+  for (let v = 0; v < n; v++) { up.push(v); size.push(1); odd.push(seen[v]); rim.push(false) }
+  const root = v => { while (up[v] !== v) { up[v] = up[up[v]]; v = up[v] } return v }
+  const join = e => {
+    let x = root(g.a[e])
+    if (g.b[e] < 0) { rim[x] = true; return }
+    let y = root(g.b[e])
+    if (x === y) return
+    if (size[x] < size[y]) [x, y] = [y, x]
+    up[y] = x; size[x] += size[y]; odd[x] ^= odd[y]; rim[x] = rim[x] || rim[y]
+  }
+  for (let e = 0; e < E; e++) if (lost && lost[e]) grown[e] = 2
+  for (let e = 0; e < E; e++) if (grown[e] === 2) join(e)
+  for (;;) {
+    const restless = up.map((_, v) => { const r = root(v); return odd[r] && !rim[r] ? 1 : 0 })
+    if (!restless.some(x => x)) break
+    for (let e = 0; e < E; e++) if (grown[e] < 2) grown[e] = Math.min(2, grown[e] + restless[g.a[e]] + (g.b[e] < 0 ? 0 : restless[g.b[e]]))
+    for (let e = 0; e < E; e++) if (grown[e] === 2) join(e)
+    stages.push(grown.slice())
+  }
+  const been = new Uint8Array(n), parent = new Int32Array(n).fill(-1), order = []
+  for (let e = 0; e < E; e++) if (grown[e] === 2 && g.b[e] < 0 && !been[g.a[e]]) { been[g.a[e]] = 1; parent[g.a[e]] = e; order.push(g.a[e]) }
+  let from = 0
+  for (let v = 0; v <= n; v++) {
+    for (; from < order.length; from++) for (const e of g.around[order[from]]) {
+      if (grown[e] !== 2 || g.b[e] < 0) continue
+      const far = g.b[e] === order[from] ? g.a[e] : g.b[e]
+      if (!been[far]) { been[far] = 1; parent[far] = e; order.push(far) }
+    }
+    if (v < n && !been[v]) { been[v] = 1; order.push(v) }
+  }
+  const fix = new Uint8Array(E), left = seen.slice()
+  for (const v of order.reverse()) {
+    const e = parent[v]
+    if (!left[v] || e < 0) continue
+    fix[e] = 1; left[v] = 0
+    if (g.b[e] >= 0) left[g.b[e] === v ? g.a[e] : g.b[e]] ^= 1
+  }
+  return { fix, stages }
+}
+// Does what is left run from edge to edge?
+function crossed(g, left) {
+  let odd = 0
+  for (let e = 0; e < left.length; e++) if (left[e] && (g.kind ? e % g.d === 0 : e < g.d)) odd ^= 1
+  return odd === 1
+}
+// RULE-END
+const el = id => document.getElementById(id), g2 = el("c").getContext("2d"), W = 1100, EDGE = 60
+const NAMES = ["flip", "turn"], LIGHT = ["#ffc94d", "#6fc3ff"]
+let d, graphs, hits, lost, plan, stage, resting, holding = false, tool = "flip", last = null, touched, ended = null, calm = 0
+let safe = 0, harmed = 0, fewest = {}
+const say = t => { el("say").textContent = t }
+function start() {
+  d = +el("size").value
+  graphs = [graph(d, 0), graph(d, 1)]
+  clear()
+  say("Drag across the cells. Flips make gold lights, turns make blue ones.")
+  score(); show()
+}
+function clear() {
+  hits = [new Uint8Array(d * d), new Uint8Array(d * d)]; lost = new Uint8Array(d * d); touched = new Set()
+  plan = null; resting = true; ended = null
+}
+function score() {
+  const f = fewest[d]
+  el("score").textContent = `Healed ${safe}, lost ${harmed}. ` + (f ? `Your fewest hits to change the hidden bit of ${d} x ${d}: ${f}.` : `Can you change the hidden bit of ${d} x ${d}? Fewer than ${(d + 1) / 2} cells never do it.`)
+}
+const X = c => EDGE + (c + 0.5) * (W - 2 * EDGE) / d, T = j => EDGE + j * (W - 2 * EDGE) / d
+function show() {
+  const u = (W - 2 * EDGE) / d, now = graphs.map((g, k) => lights(g, hits[k]))
+  g2.fillStyle = "#11131a"; g2.fillRect(0, 0, W, W)
+  graphs.forEach((g, k) => { // the tiles
+    g2.fillStyle = k ? "#1d2a3b" : "#2c271c"
+    for (const [i, j] of g.tiles) {
+      g2.beginPath()
+      if (i > 0 && i < d && j > 0 && j < d) g2.rect(T(j) - u / 2, T(i) - u / 2, u, u)
+      else if (k) g2.arc(T(j), i ? T(i) - u / 2 : T(i) + u / 2, u / 2, i ? 0 : Math.PI, i ? Math.PI : 0)
+      else g2.arc(j ? T(j) - u / 2 : T(j) + u / 2, T(i), u / 2, j ? -Math.PI / 2 : Math.PI / 2, j ? Math.PI / 2 : -Math.PI / 2)
+      g2.fill()
+    }
+  })
+  const ends = (g, e) => {
+    const [i, j] = g.tiles[g.a[e]], r = e / d | 0, c = e % d
+    const p = [T(j), T(i)], q = g.b[e] < 0 ? [2 * X(c) - p[0], 2 * X(r) - p[1]] : [T(g.tiles[g.b[e]][1]), T(g.tiles[g.b[e]][0])]
+    return [p, q]
+  }
+  if (plan) graphs.forEach((g, k) => { // growth, then the repair
+    const s = plan[k].stages, grown = s[Math.min(stage, s.length - 1)]
+    g2.lineCap = "round"
+    const line = (e, part) => {
+      const [p, q] = ends(g, e)
+      g2.beginPath(); g2.moveTo(...p); g2.lineTo(p[0] + (q[0] - p[0]) * part, p[1] + (q[1] - p[1]) * part); g2.stroke()
+    }
+    g2.strokeStyle = k ? "#6fc3ff3a" : "#ffc94d3a"; g2.lineWidth = u * 0.42
+    if (grown) for (let e = 0; e < d * d; e++) if (grown[e]) {
+      if (grown[e] === 2) line(e, 1)
+      else {
+        const [p, q] = ends(g, e), mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [i, j] = [g.a[e], g.b[e]]
+        const from = plan[k].reach(stage, i) || j < 0 ? p : q
+        g2.beginPath(); g2.moveTo(...from); g2.lineTo(...mid); g2.stroke()
+      }
+    }
+    if (stage >= plan.long) {
+      g2.strokeStyle = LIGHT[k]; g2.lineWidth = u * 0.12
+      for (let e = 0; e < d * d; e++) if (plan[k].fix[e]) line(e, 1)
+    }
+  })
+  for (let e = 0; e < d * d; e++) { // the cells
+    const x = X(e % d), y = X(e / d | 0), f = hits[0][e], t = hits[1][e]
+    g2.beginPath(); g2.arc(x, y, u * 0.2, 0, 7)
+    if (lost[e]) { g2.fillStyle = "#11131a"; g2.fill(); g2.setLineDash([u * 0.09, u * 0.09]); g2.strokeStyle = "#8b90a5"; g2.lineWidth = 3; g2.stroke(); g2.setLineDash([]) }
+    else { g2.fillStyle = f && t ? "#cfd6c0" : f ? "#b98a25" : t ? "#3d7fb0" : "#454b61"; g2.fill() }
+    if (ended && (ended[0][e] || ended[1][e])) { g2.beginPath(); g2.arc(x, y, u * 0.31, 0, 7); g2.strokeStyle = "#ff6b5e"; g2.lineWidth = u * 0.07; g2.stroke() }
+  }
+  graphs.forEach((g, k) => { // the lights
+    if (plan && stage > plan.long) return
+    g.tiles.forEach(([i, j], v) => {
+      if (!now[k][v]) return
+      const x = T(j), y = T(i), glow = g2.createRadialGradient(x, y, 0, x, y, u * 0.42)
+      glow.addColorStop(0, "#ffffff"); glow.addColorStop(0.3, LIGHT[k]); glow.addColorStop(1, LIGHT[k] + "00")
+      g2.fillStyle = glow; g2.beginPath(); g2.arc(x, y, u * 0.42, 0, 7); g2.fill()
+    })
+  })
+  g2.strokeStyle = ended ? "#ff6b5e" : "#e3b341"; g2.lineWidth = 4; g2.setLineDash(ended ? [30, 18] : [])
+  g2.strokeRect(12, 12, W - 24, W - 24); g2.setLineDash([])
+}
+function hit(e, how) {
+  if (ended || plan) { clear() }
+  if (how === "lose") {
+    if (!lost[e]) { lost[e] = 1; for (const k of [0, 1]) if (Math.random() < 0.5) hits[k][e] ^= 1 }
+  } else hits[how === "flip" ? 0 : 1][e] ^= 1
+  if (hits[0][e] || hits[1][e] || lost[e]) touched.add(e); else touched.delete(e)
+  resting = false; calm = 0
+}
+function count() {
+  const n = graphs.reduce((s, g, k) => s + lights(g, hits[k]).reduce((x, y) => x + y, 0), 0)
+  say(`${touched.size} of ${d * d} cells damaged. The sheet sees ${n} ${n === 1 ? "light" : "lights"}.`)
+}
+function begin() {
+  const whole = graphs.map((g, k) => { const m = lights(g, hits[k]); return Object.assign(heal(g, m, lost), { m }) })
+  // Which places a patch had reached at a stage, to draw half-grown edges from the right side.
+  whole.forEach((p, k) => {
+    const g = graphs[k]
+    p.reach = (s, v) => p.m[v] || g.around[v].some(e => p.stages[Math.min(s, p.stages.length - 1)][e] === 2)
+  })
+  plan = whole; plan.long = Math.max(...whole.map(p => p.stages.length)); stage = 0
+}
+function finish() {
+  const left = hits.map((h, k) => h.map((x, e) => x ^ plan[k].fix[e])), bad = graphs.map((g, k) => crossed(g, left[k]))
+  resting = true
+  const same = left.every(l => l.every(x => !x)), n = touched.size, any = lost.some(x => x)
+  if (bad[0] || bad[1]) {
+    harmed++; ended = left.map((l, k) => bad[k] ? l : l.fill(0))
+    if (!any && (!fewest[d] || n < fewest[d])) fewest[d] = n
+    say(`The lights are gone, but the hidden bit has changed. Your damage and the repair together run from edge to edge (red). You did it with ${n} ${n === 1 ? "cell" : "cells"}.`)
+  } else {
+    safe++
+    say(same ? `Healed. ${n} ${n === 1 ? "cell was" : "cells were"} damaged, and the repair hit exactly those.` : `Healed. The repair went another way than your damage, and it does not matter: the two only make closed loops, and no question about the hidden bit can tell.`)
+  }
+  score(); show()
+}
+function tick() {
+  if (holding || resting) return
+  if (!plan) { if (el("wait").checked || ++calm < 4) return; begin(); show(); return }
+  stage++
+  if (stage === plan.long + 3) finish(); else if (stage <= plan.long + 1) show()
+}
+function touch(e) {
+  const r = el("c").getBoundingClientRect(), at = [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * W], from = last || at
+  last = at
+  const u = (W - 2 * EDGE) / d, steps = Math.max(1, Math.ceil(Math.hypot(at[0] - from[0], at[1] - from[1]) / u * 4))
+  for (let s = 0; s <= steps; s++) {
+    const c = Math.floor((from[0] + (at[0] - from[0]) * s / steps - EDGE) / u), q = Math.floor((from[1] + (at[1] - from[1]) * s / steps - EDGE) / u)
+    if (c < 0 || q < 0 || c >= d || q >= d || touch.seen.has(q * d + c)) continue
+    touch.seen.add(q * d + c); hit(q * d + c, tool)
+  }
+  if (!resting) count()
+  show()
+}
+el("c").onpointerdown = e => { holding = true; last = null; touch.seen = new Set(); el("c").setPointerCapture(e.pointerId); touch(e) }
+el("c").onpointermove = e => { if (holding) touch(e) }
+el("c").onpointerup = el("c").onpointercancel = () => { holding = false; last = null; calm = 0 }
+for (const b of document.querySelectorAll("[data-tool]")) b.onclick = () => { tool = b.dataset.tool; for (const o of document.querySelectorAll("[data-tool]")) o.setAttribute("aria-pressed", o === b) }
+for (const b of document.querySelectorAll("[data-rain]")) b.onclick = () => {
+  clear()
+  for (let e = 0; e < d * d; e++) if (Math.random() * 100 < +b.dataset.rain) { const k = Math.random() * 3 | 0; if (k !== 1) hit(e, "flip"); if (k !== 0) hit(e, "turn") }
+  resting = false; count(); show()
+}
+el("hole").onclick = () => {
+  clear()
+  const r0 = Math.random() * 2 | 0, c0 = Math.random() * 2 | 0
+  for (let r = 0; r < d - 1; r++) for (let c = 0; c < d - 1; c++) hit((r + r0) * d + c + c0, "lose")
+  count(); show()
+}
+el("go").onclick = () => { if (!resting && !plan) { begin(); show() } }
+el("size").onchange = el("again").onclick = start
+start()
+setInterval(tick, 160)
+</script>
+</html>

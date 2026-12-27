@@ -1,0 +1,9 @@
+# NOETICA a001 | Locks 2/3 | proposed, partial, HOLD
+Public diagnostics only. Native Odin DLL with Python harness, independent direct enumeration and a Python-only physical simulator. receipt.json holds exact arrays and evaluator truth for review, never input to the observer.
+
+- N01–03: LH and merged LA agree with Python at 1,024/1,024 addresses. All four selected maxima exact. At H=128, A=2 one nonconstant character permits direct synthesis without scanning; proxy 388 vs LA 1,152 vs LH 33,024. H=A=256: 66,309 vs 66,304 vs 65,792. Proxy units: H merges + 256 visits + pair updates + DC/key visits + scan terms and comparisons. Not total cost. 64/64 affine frames reconstructed. Uniform draws and spike controls are Python baselines.
+- N04: 2,880/2,880 pulse boundaries and 1,000/1,000 mixed menus matched oracle. Balanced H=2 accepts total penalty below 128 only. Six reads plus recovery at L/B 2/3: 7 vs 12 ticks, cumulative 6 vs 6; 3/5: 8 vs 12, cumulative 13 vs 21. Unit recovery, fixed safe comparator cools between reads. No safe path ended displaced or damaged. Unsafe trajectories are counterfactual only.
+- N05: 16/16 full interiors recovered (>=90% here). Removing row 12 leaves only low three bits forced for rows 1,3,6. Additional 15-row tomography: native tied greedy and rank. See negative ledger.
+- N06: old calibration plus fresh signal succeeds 8/8 with shared orientation, abstains 16/16 without it. Conditional reuse only, not learned transfer.
+- N07: orientation rows [3] vs [3,2] vs [3, forbidden 2]: 4 equivalent, 4 identified, 4 impossible under scar. Zero false certifications and persistent scars. N08: all six single bit errors in triples recovered, inconsistent 2:2 refuted. Bounded bit errors, not continuous jitter.
+- Lean 4.37.1 objective.lean: two_world_cutoff proved with Quot.sound, Classical.choice, propext; warm_pair proved without axioms. Neither proves kernel correctness. No independently reviewed or sealed-seed claim.

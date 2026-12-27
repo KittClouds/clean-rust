@@ -1,0 +1,9 @@
+# Inspection and custody
+
+Repository writes are confined to Orraea-Odin/chrono_delta. Runtime imports use local modules and Odin core. The timing sampler binds the Windows Kernel32 system API. The existing CHRONOCYTE shear convention was inspected read-only. SYNAPSE harness and persistence scaffolding were adapted locally. No cross-layer runtime imports, git commits, pushes or production integration.
+
+Output lives under C:\orraea-odin-target\chrono_delta. The primary run directories retain identical input bytes, JSON and snapshots. The oracle script generates synthetic observations using standard-library Python. The CLI assumes trusted local fixture framing. The input digest is 22DCACA52C203388EA9F8DC4174D3D0502EE8D15C07DF7149376007931AC93BC. The binary digest is C3E6A757E9B724E72F0887B57B2BC8687F6BFB9A060C3F6A338DF9A34938D187.
+
+The attempt1 and attempt2 directories retain the stopped runs' diagnostic evidence and binaries. Keep them for review. The final direct child CPU total was 6.421875 seconds and the final script elapsed time was 9.7600253 seconds. Maximum sampled working set was 273,846,272 bytes during compilation. The two failed invocations ended after approximately seven seconds each. Their incomplete resource totals are outside the final receipt. These per-child measurements do not certify an aggregate process-tree peak.
+
+The manifest includes source and run artifacts and excludes itself. Verify each line by computing Get-FileHash on the absolute path starting at character 66 and comparing with the first 64 characters. Preserve this target before rebuilding if historical bytes are needed. Snapshots use SHA-256 and an externally expected receipt root. This detects local changes under a trusted reference, without providing cryptographic authority against replacement of both reference and payload.

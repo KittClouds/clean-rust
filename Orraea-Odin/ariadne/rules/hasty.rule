@@ -1,0 +1,124 @@
+# The healing rule without patience: a light goes at once.
+
+zero = r0       # registers are 0 at the start
+near = r1       # the smallest number heard
+one = r2
+three = r3
+best = r4       # distance to the nearest light in any quarter
+i = r5
+q = r6          # a quarter of the sheet: right, below, left, above
+w = r7          # a word of the memory
+s = r8
+t = r9
+x = r10
+who = r11       # a neighbour: dy * 16 + dx
+way = r12       # where the smallest number came from
+go = r13        # where the nearest light is
+list = r14
+dice = r15      # the physics rolls this one before every waking
+age = r6
+y = r12
+votes = r13
+
+        set list 115
+        set one 1
+        set three 3
+        set best 90
+        set i 4
+
+# ---- how far is the nearest light in each quarter? Each number is made of those of two neighbours further on, never the other way
+quarter: inc i -1
+        add q i dice
+        and q q three
+        set w 123
+        add w w q
+        set near 62
+        set way 0
+        set s 2
+hear:   inc s -1
+        set t 4                 # a coin decides which of the two is asked first
+        shr t dice t
+        xor t t s
+        and t t one
+        add t t q
+        and t t three
+        add t t list
+        get who t zero
+        get x w who
+        less t x near
+        jz t farther
+        add near x zero
+        add way who zero
+farther: jnz s hear
+        inc near 1
+        put near w zero
+        less t near best
+        jz t next
+        add best near zero
+        add go way zero
+next:   jnz i quarter
+
+# ---- am I a light myself? Then wait more than twice as long as the other one is far, and go one step
+        look x
+        set w 127
+        get age w zero
+        inc age 1
+        jnz x lit
+        set age 0
+lit:    set t 0
+        less t t age
+        jz t stay
+        turn go
+        set age 0
+stay:   put age w zero
+        jz age mend
+        set i 4
+show:   inc i -1
+        inc w -1
+        put zero w zero
+        jnz i show
+
+# ---- does a neighbour carry another rule? Ask all eight who is right
+mend:   set i 8
+visit:  inc i -1
+        add x i dice
+        set t 7
+        and t t x
+        add t t list
+        get who t zero
+        set w 123
+same:   inc w -1
+        get x w who
+        get y w zero
+        xor t x y
+        jnz t differs
+more:   jnz w same
+none:   jnz i visit
+        rest
+
+differs: add t x one
+        jz t none               # stone
+        set votes 9
+        set s 8
+ask:    inc s -1
+        add t s list
+        get t t zero
+        get t w t
+        xor q t y
+        jnz q notme
+        inc votes 1
+notme:  xor q t x
+        jnz q nothim
+        inc votes -1
+nothim: jnz s ask
+        set t 8
+        less t t votes
+        jnz t hand
+        put x w zero            # most say the neighbour is right
+        jz zero more
+hand:   set w 123                # write the whole rule over the neighbour
+give:   inc w -1
+        get y w zero
+        put y w who
+        jnz w give
+        rest

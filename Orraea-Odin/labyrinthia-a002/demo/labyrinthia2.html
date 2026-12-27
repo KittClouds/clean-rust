@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labyrinthia: the wave and the map</title>
+<style>
+:root { color-scheme: dark; --wave: #c98500; --foot: #3987e5; --ink: #eceae4; --soft: #aab0b8; --room: #151a20; }
+body { margin: 0; padding: 16px; background: #0d1014; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1060px; margin: 0 auto; }
+h1 { margin: 0 0 8px; font: 28px Georgia, serif; }
+h2 { margin: 28px 0 4px; font: 21px Georgia, serif; }
+p { margin: 10px 0; color: var(--soft); max-width: 48em; }
+#boards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+#boards.one { grid-template-columns: minmax(0, 680px); }
+#boards.one figure:last-child { display: none; }
+figure { margin: 0; }
+figcaption { font-size: 15px; margin-bottom: 4px; color: var(--soft); min-height: 1.5em; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+canvas { display: block; width: 100%; border-radius: 6px; background: var(--room); }
+#wave { touch-action: none; cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+.knobs { gap: 8px 22px; }
+button, select { font: inherit; font-size: 15px; color: inherit; background: #222932; border: 1px solid #46515e; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #2d3641; }
+button[aria-pressed=true], button.go { background: #e8b04b; color: #14110a; border-color: #e8b04b; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+label { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+#say { min-height: 3em; font-size: 17px; }
+table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 18px 5px 0; border-bottom: 1px solid #2a323c; font-weight: normal; }
+th { color: var(--soft); }
+.wide { overflow-x: auto; }
+#under { position: relative; margin: 10px 0; }
+#plot { height: 320px; background: none; }
+#tip { position: absolute; top: 12px; pointer-events: none; background: #222932; border: 1px solid #46515e; border-radius: 4px; padding: 4px 8px; font-size: 14px; }
+@media (max-width: 640px) { #boards { gap: 8px; } figcaption { min-height: 4.5em; } td, th { padding-right: 10px; } }
+</style>
+<main>
+<h1>Labyrinthia: the wave and the map</h1>
+<div class="row" role="group" aria-label="Game">
+<button data-game="race" aria-pressed="true">Find the hidden door</button>
+<button data-game="draw" aria-pressed="false">Let it draw the way out</button>
+</div>
+<p id="about"></p>
+<div class="row">
+<button id="play" class="go">Start</button>
+<button id="fresh">New maze</button>
+<button id="many">Run 100 races at once</button>
+<button id="open">Take all walls away</button>
+</div>
+<div id="say" role="status"></div>
+<div id="boards">
+<figure><figcaption id="cw"></figcaption><canvas id="wave" width="768" height="768"></canvas></figure>
+<figure><figcaption id="cf"></figcaption><canvas id="foot" width="768" height="768"></canvas></figure>
+</div>
+<div class="row knobs">
+<label>Size <select id="size"></select></label>
+<label>Loops <select id="loops"></select></label>
+<label>Speed <input type="range" id="speed" min="0" max="9" value="4"></label>
+</div>
+<div class="wide"><table id="table"></table></div>
+<h2>Who is faster depends on the size</h2>
+<p>Average ticks until the door is found, over many mazes of each kind, from the sealed run. Each line stands for four times as many ticks as the one below it.</p>
+<div class="row" role="group" aria-label="Kind of maze" id="kinds"></div>
+<div id="under"><canvas id="plot"></canvas><div id="tip" hidden></div></div>
+<div class="wide"><table id="numbers"></table></div>
+<p>The wave is calculated, so this computer finds the door faster the ordinary way. One tick is one step for the one on foot and one step for a real wave. Neither is told where the door is. Both know what kind of maze it is: the wave uses that to choose when to look.</p>
+</main>
+<script>
+"use strict"
+// RULE-BEGIN
+// Doors: 0 up, 1 right, 2 down, 3 left. The cell behind a door, or -1 at the rim.
+function beside(side, cell, d) {
+  const r = Math.floor(cell / side) + [-1, 0, 1, 0][d], c = cell % side + [0, 1, 0, -1][d]
+  return r < 0 || c < 0 || r >= side || c >= side ? -1 : r * side + c
+}
+function setDoor(side, open, cell, d, v) {
+  const there = beside(side, cell, d)
+  if (there < 0) return false
+  open[4 * cell + d] = open[4 * there + (d ^ 2)] = v
+  return true
+}
+function dig(side, loops, below) {
+  const open = Array(4 * side * side).fill(false), seen = Array(side * side).fill(false), way = [0]
+  seen[0] = true
+  while (way.length) {
+    const cell = way[way.length - 1], ways = [0, 1, 2, 3].filter(d => { const t = beside(side, cell, d); return t >= 0 && !seen[t] })
+    if (!ways.length) { way.pop(); continue }
+    const d = ways[below(ways.length)], there = beside(side, cell, d)
+    setDoor(side, open, cell, d, true)
+    seen[there] = true
+    way.push(there)
+  }
+  for (let cell = 0; cell < side * side; cell++) for (const d of [1, 2]) if (beside(side, cell, d) >= 0 && !open[4 * cell + d] && below(100) < loops) setDoor(side, open, cell, d, true)
+  return open
+}
+// The wave: a number for each open door, and one at the mouth, which sits at cell 0 and is 1 / narrow as wide as a door.
+function newWave(side, open, door, narrow) {
+  const n = 4 * side * side, to = new Int32Array(n), ways = new Uint8Array(side * side)
+  for (let q = 0; q < n; q++) { to[q] = open[q] ? 4 * beside(side, q >> 2, q & 3) + (q & 3 ^ 2) : -1; ways[q >> 2] += open[q] ? 1 : 0 }
+  return { x: new Float64Array(n), y: new Float64Array(n), mouth: 1, to, ways, door, width: 1 / narrow }
+}
+function mixCell(w, c, a) { // twice the middle minus the old number; the cell with the door only turns its signs
+  if (c === w.door) { for (let d = 0; d < 4; d++) a[d] = -a[d]; return }
+  let s = a[0] + a[1] + a[2] + a[3]
+  if (c === 0) { s = 2 * (s + w.width * w.mouth) / (w.ways[0] + w.width * w.width); w.mouth = w.width * s - w.mouth }
+  else if (w.ways[c]) s = 2 * s / w.ways[c]
+  for (let d = 0; d < 4; d++) a[d] = w.to[4 * c + d] < 0 ? 0 : s - a[d]
+}
+const four = [0, 0, 0, 0]
+function step(w) {
+  for (let c = 0; c < w.ways.length; c++) {
+    for (let d = 0; d < 4; d++) four[d] = w.x[4 * c + d]
+    mixCell(w, c, four)
+    for (let d = 0; d < 4; d++) if (w.to[4 * c + d] >= 0) w.y[w.to[4 * c + d]] = four[d]
+  }
+  w.mouth = -w.mouth
+  ;[w.x, w.y] = [w.y, w.x]
+}
+function unstep(w) {
+  w.mouth = -w.mouth
+  for (let c = 0; c < w.ways.length; c++) {
+    for (let d = 0; d < 4; d++) four[d] = w.to[4 * c + d] < 0 ? 0 : w.x[w.to[4 * c + d]]
+    mixCell(w, c, four)
+    for (let d = 0; d < 4; d++) w.y[4 * c + d] = four[d]
+  }
+  ;[w.x, w.y] = [w.y, w.x]
+}
+function turnOver(w, c) { for (let q = 4 * c; q < 4 * c + 4; q++) w.x[q] = -w.x[q] }
+const chance = (w, c) => w.x[4 * c] ** 2 + w.x[4 * c + 1] ** 2 + w.x[4 * c + 2] ** 2 + w.x[4 * c + 3] ** 2
+const afterEchoes = (p, k) => Math.sin((2 * k + 1) * Math.asin(Math.sqrt(Math.min(1, p)))) ** 2
+const price = (t, k) => (2 * k + 1) * t + 2 * k + 1
+function expected(plan, course) { // average ticks until found, trying one after the other and then from the front again
+  let left = 1, paid = 0
+  for (const [t, k] of plan) { paid += left * price(t, k); left *= 1 - afterEchoes(course[t], k) }
+  return left < 1 ? paid / (1 - left) : Infinity
+}
+// One try as a row of single ticks: run, turn the door, run back, turn the mouth, run again ..., look. Returns what the next tick is.
+function nextTick(t, k, i) {
+  if (i >= price(t, k) - 1) return "look"
+  if (i < t) return "forth"
+  const j = (i - t) % (2 * t + 2)
+  return j === 0 ? "door" : j <= t ? "back" : j === t + 1 ? "mouth" : "forth"
+}
+function tick(w, what) {
+  if (what === "forth") step(w)
+  else if (what === "back") unstep(w)
+  else if (what === "door") turnOver(w, w.door)
+  else if (what === "mouth") w.mouth = -w.mouth
+}
+// On foot with chalk and a map: always to the nearest cell seen but never entered. Returns every cell it goes through, or null.
+function mapWay(to, door, below) {
+  const n = to.length >> 2, entered = new Uint8Array(n), mark = new Int32Array(n), from = new Int32Array(n), far = new Int32Array(n), all = [0]
+  entered[0] = 1
+  for (let cell = 0, round = 1; cell !== door; round++) {
+    const queue = [cell], found = []
+    mark[cell] = round; far[cell] = 0
+    let reach = -1
+    for (let i = 0; i < queue.length; i++) {
+      const c = queue[i]
+      if (reach >= 0 && far[c] >= reach) break
+      for (let q = 4 * c; q < 4 * c + 4; q++) {
+        const t = to[q] >> 2
+        if (to[q] < 0 || mark[t] === round) continue
+        mark[t] = round; from[t] = c; far[t] = far[c] + 1
+        if (entered[t]) queue.push(t); else { reach = far[t]; found.push(t) }
+      }
+    }
+    if (!found.length) return null
+    const goal = found[below(found.length)], back = []
+    for (let c = goal; c !== cell; c = from[c]) back.push(c)
+    while (back.length) all.push(back.pop())
+    cell = goal
+    entered[cell] = 1
+  }
+  return all
+}
+// RULE-END
+// DATA-BEGIN
+const DATA = {
+  "8.0": {"plan": [[26, 3], [37, 2], [54, 4]], "mean": 2139, "map": 37, "best_on_foot": 32, "below_map": 0, "count": 200},
+  "8.20": {"plan": [[25, 2], [16, 3], [34, 3]], "mean": 444, "map": 38, "best_on_foot": 32, "below_map": 0, "count": 200},
+  "8.35": {"plan": [[21, 2], [30, 2], [13, 3]], "mean": 2704, "map": 38, "best_on_foot": 32, "below_map": 0, "count": 200},
+  "8.60": {"plan": [[25, 2], [2, 1], [14, 3]], "mean": 166, "map": 37, "best_on_foot": 32, "below_map": 0, "count": 200},
+  "8.100": {"plan": [[13, 3], [5, 3], [22, 2]], "mean": 125, "map": 35, "best_on_foot": 32, "below_map": 0, "count": 200},
+  "16.0": {"plan": [[159, 8], [116, 1], [81, 1]], "mean": 26662729, "map": 171, "best_on_foot": 128, "below_map": 0, "count": 200},
+  "16.20": {"plan": [[42, 5], [70, 4], [96, 4]], "mean": 860, "map": 158, "best_on_foot": 128, "below_map": 0, "count": 200},
+  "16.35": {"plan": [[39, 4], [62, 3], [50, 4]], "mean": 581, "map": 155, "best_on_foot": 128, "below_map": 0, "count": 200},
+  "16.60": {"plan": [[53, 2], [34, 4], [23, 4]], "mean": 415, "map": 143, "best_on_foot": 128, "below_map": 0, "count": 200},
+  "16.100": {"plan": [[47, 2], [29, 4], [11, 4]], "mean": 316, "map": 137, "best_on_foot": 128, "below_map": 0, "count": 200},
+  "32.0": {"plan": [[261, 3], [318, 8], [318, 8]], "mean": 467323322, "map": 776, "best_on_foot": 512, "below_map": 0, "count": 200},
+  "32.20": {"plan": [[162, 4], [135, 6], [90, 8]], "mean": 2595, "map": 633, "best_on_foot": 512, "below_map": 0, "count": 200},
+  "32.35": {"plan": [[3, 1], [105, 4], [75, 7]], "mean": 1589, "map": 646, "best_on_foot": 512, "below_map": 4, "count": 200},
+  "32.60": {"plan": [[111, 3], [123, 3], [78, 4]], "mean": 940, "map": 637, "best_on_foot": 512, "below_map": 20, "count": 200},
+  "32.100": {"plan": [[99, 3], [9, 4], [108, 2]], "mean": 760, "map": 586, "best_on_foot": 512, "below_map": 44, "count": 200},
+  "64.20": {"plan": [[300, 6], [352, 6], [256, 8]], "mean": 6846, "map": 2780, "best_on_foot": 2048, "below_map": 1, "count": 120},
+  "64.35": {"plan": [[288, 4], [260, 5], [308, 5]], "mean": 3383, "map": 2561, "best_on_foot": 2048, "below_map": 29, "count": 120},
+  "64.60": {"plan": [[204, 3], [256, 3], [36, 6]], "mean": 2409, "map": 2477, "best_on_foot": 2048, "below_map": 67, "count": 120},
+  "64.100": {"plan": [[208, 3], [200, 3], [24, 5]], "mean": 1733, "map": 2278, "best_on_foot": 2048, "below_map": 97, "count": 120},
+  "128.20": {"plan": [[712, 6], [736, 7], [648, 8]], "mean": 13374, "map": 11066, "best_on_foot": 8192, "below_map": 26, "count": 80},
+  "128.35": {"plan": [[552, 5], [616, 5], [528, 7]], "mean": 7591, "map": 11109, "best_on_foot": 8192, "below_map": 68, "count": 80},
+  "128.60": {"plan": [[496, 3], [496, 4], [448, 4]], "mean": 5460, "map": 10446, "best_on_foot": 8192, "below_map": 74, "count": 80},
+  "128.100": {"plan": [[416, 3], [384, 4], [440, 3]], "mean": 3836, "map": 8991, "best_on_foot": 8192, "below_map": 77, "count": 80},
+  "256.35": {"plan": [[1036, 6], [1232, 5], [126, 8]], "mean": 17584, "map": 38347, "best_on_foot": 32768, "below_map": 37, "count": 40},
+  "256.60": {"plan": [[980, 4], [924, 5], [868, 6]], "mean": 11032, "map": 41236, "best_on_foot": 32768, "below_map": 40, "count": 40}
+}
+// DATA-END
+const el = id => document.getElementById(id), below = n => Math.floor(Math.random() * n)
+const SIZES = [8, 16, 32, 64, 128], LOOPS = [0, 20, 35, 60, 100], NARROW = 3
+const PER_FRAME = [0.1, 0.25, 0.5, 1, 4, 10, 25, 60, 150, 400]
+const ABOUT = {
+  race: "The door is somewhere in the maze, and nobody knows where. The wave comes in through a small mouth in the top left corner. When it has run for a while it sends an echo: the door turns the sign of what is there, everything runs back home, and out again, stronger. The one on foot has chalk and a perfect memory. In small mazes the map wins. In big ones the wave does.",
+  draw: "Add the wave up over time, and everything that sloshes about cancels. What stays is a current from the mouth to the door, the same that would flow if the maze were made of wire. In a maze with only one way it lights exactly the way out. With loops it splits. Drag along the lines to draw a wall or rub one out, and watch it find its way again."
+}
+let game = "race", side = 64, loops = 60, open, door, w, sum, running = false, ticks, plan, attempt, inTry, trail, waveDone, footDone, score = { wave: 0, foot: 0, even: 0 }, facts, owed = 0, touchedMaze = false, walls = null
+const say = text => { el("say").textContent = text }
+const num = v => v === Infinity ? "never" : v >= 1e6 ? "over a million" : Math.round(v).toLocaleString("en")
+const pc = v => v < 0.0001 ? "under 0.01 %" : (100 * v).toFixed(v < 0.1 ? 2 : 1) + " %"
+const planFor = () => (DATA[`${side}.${loops}`] || DATA[`${side}.20`] || { plan: [[side, 2], [2 * side, 3], [side, 3]] }).plan
+const footWay = () => mapWay(w.to, door, below)
+
+function restart() {
+  w = newWave(side, open, door, game === "draw" ? 2 : NARROW)
+  sum = new Float64Array(w.x.length)
+  ticks = attempt = inTry = 0
+  waveDone = footDone = 0
+  plan = planFor()
+  trail = game === "race" ? footWay() : null
+  owed = 0
+  draw()
+}
+function build() {
+  open = dig(side, loops, below)
+  door = 1 + below(side * side - 1)
+  touchedMaze = false
+  changed()
+}
+function changed() { walls = null; facts = null; score = { wave: 0, foot: 0, even: 0 }; restart(); if (game === "race") measure() }
+function courseOf() {
+  const v = newWave(side, open, door, NARROW), last = Math.max(...plan.map(p => p[0])), c = [0]
+  for (let t = 1; t <= last; t++) { step(v); c[t] = chance(v, door) }
+  return c
+}
+function measure() { // what both need on average in this very maze
+  const course = courseOf(), wave = expected(plan, course), n = side > 64 ? 25 : side > 32 ? 60 : 300
+  let feet = 0
+  for (let i = 0; i < n; i++) { const way = footWay(); if (!way) { feet = Infinity; break } feet += (way.length - 1) / n }
+  facts = { course, wave, feet }
+  tell()
+}
+function tell() {
+  const row = (name, a, b) => `<tr><td>${name}</td><td>${a}</td><td>${b}</td></tr>`
+  el("table").hidden = game !== "race"
+  if (facts) el("table").innerHTML = `<thead><tr><th></th><th>Average ticks in this maze</th><th>Races won here</th></tr></thead><tbody>` + row(`<span class="dot" style="background:var(--wave)"></span>The wave`, num(facts.wave), score.wave) +
+    row(`<span class="dot" style="background:var(--foot)"></span>On foot with a map`, num(facts.feet), score.foot) + row("The best anybody on foot can do, if every cell is as likely", num(side * side / 2), "") + "</tbody>"
+}
+function waveTick() {
+  const [t, k] = plan[attempt % 3], what = nextTick(t, k, inTry)
+  if (what !== "look") { tick(w, what); inTry++; return }
+  let left = Math.random()
+  left -= chance(w, door)
+  if (left < 0) { waveDone = ticks; return }
+  attempt++
+  inTry = 0
+  w = newWave(side, open, door, NARROW)
+}
+function forward() {
+  ticks++
+  if (game === "draw") { step(w); for (let q = 0; q < sum.length; q++) sum[q] += w.x[q]; return }
+  if (!waveDone) waveTick()
+  if (!footDone && trail && ticks >= trail.length - 1) footDone = ticks
+  if (waveDone && (footDone || !trail)) {
+    running = false
+    const who = !footDone || waveDone < footDone ? "wave" : waveDone > footDone ? "foot" : "even"
+    score[who]++
+    tell()
+    say(`The wave needed ${num(waveDone)} ticks and ${attempt + 1} ${attempt ? "tries" : "try"}, the one on foot ${footDone ? num(footDone) : "cannot get there"}. ` + { wave: "The wave wins!", foot: "The map wins!", even: "A draw." }[who] + " Press Start for another race in the same maze.")
+  }
+}
+el("many").onclick = () => {
+  if (!facts) return
+  let wave = 0, foot = 0
+  const chances = plan.map(([t, k]) => [afterEchoes(facts.course[t], k), price(t, k)])
+  for (let i = 0; i < 100; i++) {
+    let a = 0
+    for (let j = 0; ; j++) { const [p, cost] = chances[j % 3]; a += cost; if (Math.random() < p || a > 1e9) break }
+    const way = footWay(), b = way ? way.length - 1 : Infinity
+    if (a < b) wave++; else if (b < a) foot++
+  }
+  score.wave += wave; score.foot += foot
+  tell()
+  say(`100 races in this maze: the wave won ${wave}, the map won ${foot}${wave + foot < 100 ? `, and ${100 - wave - foot} were even` : ""}.`)
+}
+el("play").onclick = () => {
+  if (!running && waveDone) restart()
+  running = !running
+  if (running) say("")
+  draw()
+}
+el("fresh").onclick = () => { running = game === "draw"; build(); say(running ? "" : "Press Start.") }
+el("open").onclick = () => { for (let c = 0; c < side * side; c++) for (let d = 0; d < 4; d++) setDoor(side, open, c, d, true); touchedMaze = true; changed() }
+el("size").onchange = () => { side = +el("size").value; running = game === "draw"; build() }
+el("loops").onchange = () => { loops = +el("loops").value; running = game === "draw"; build() }
+for (const s of SIZES) el("size").add(new Option(`${s} × ${s}`, s))
+for (const l of LOOPS) el("loops").add(new Option(l === 0 ? "none, only one way" : l === 100 ? "no walls at all" : `${l} % of the walls opened`, l))
+for (const b of document.querySelectorAll("[data-game]")) b.onclick = () => setGame(b.dataset.game)
+function setGame(g) {
+  game = g
+  for (const b of document.querySelectorAll("[data-game]")) b.setAttribute("aria-pressed", b.dataset.game === g)
+  side = g === "race" ? 64 : 16
+  loops = g === "race" ? 60 : 0
+  el("size").value = side; el("loops").value = loops
+  el("boards").className = g === "draw" ? "one" : ""
+  el("many").style.display = g === "draw" ? "none" : ""
+  el("about").textContent = ABOUT[g]
+  running = g === "draw"
+  build()
+  tell()
+  say(g === "race" ? "Press Start." : "")
+}
+// Drawing walls: the first line touched decides whether walls are drawn or rubbed out.
+let pen = null
+const board = el("wave")
+function touched(e) {
+  const r = board.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * side, y = (e.clientY - r.top) / r.height * side
+  if (x < 0 || y < 0 || x >= side || y >= side) return null
+  const c = Math.floor(x), v = Math.floor(y), dx = x - c, dy = y - v, gaps = [dy, 1 - dx, 1 - dy, dx], d = gaps.indexOf(Math.min(...gaps))
+  return { cell: v * side + c, d, near: gaps[d] < 0.28 }
+}
+board.onpointerdown = e => {
+  const h = touched(e)
+  if (!h) return
+  if (!h.near) { if (h.cell) { door = h.cell; running = game === "draw"; changed(); if (game === "race") say("The door has moved. Press Start.") } return }
+  if (beside(side, h.cell, h.d) < 0) return
+  board.setPointerCapture(e.pointerId)
+  pen = { v: !open[4 * h.cell + h.d] }
+  paint(h)
+}
+function paint(h) {
+  if (!h || !h.near || beside(side, h.cell, h.d) < 0 || open[4 * h.cell + h.d] === pen.v) return
+  setDoor(side, open, h.cell, h.d, pen.v)
+  touchedMaze = true
+  walls = null
+  running = game === "draw"
+  restart()
+}
+board.onpointermove = e => { if (pen) paint(touched(e)) }
+board.onpointerup = board.onpointercancel = () => { if (pen) { pen = null; if (game === "race") { changed(); say(facts.feet === Infinity ? "Now there is no way to the door." : "Press Start.") } } }
+
+const RAMP = { wave: [[21, 26, 32], [122, 80, 8], [214, 146, 20], [255, 236, 190]], foot: [[21, 26, 32], [24, 72, 130], [57, 135, 229], [214, 232, 255]] }
+function shade(ramp, v) {
+  const x = Math.min(2.999, Math.max(0, v) * 3), i = Math.floor(x), f = x - i
+  return ramp[i].map((a, k) => Math.round(a + (ramp[i + 1][k] - a) * f))
+}
+const small = document.createElement("canvas")
+function drawWalls(S) {
+  walls = document.createElement("canvas")
+  walls.width = walls.height = S
+  const g = walls.getContext("2d"), u = S / side
+  if (side <= 32) {
+    g.strokeStyle = "rgba(150,165,180,0.13)"; g.lineWidth = 1
+    g.beginPath()
+    for (let i = 1; i < side; i++) { g.moveTo(i * u, 0); g.lineTo(i * u, S); g.moveTo(0, i * u); g.lineTo(S, i * u) }
+    g.stroke()
+  }
+  g.strokeStyle = side > 32 ? "rgba(190,200,210,0.4)" : "#d3d9df"; g.lineWidth = Math.max(1, Math.min(4, u / 6)); g.lineCap = "round"
+  g.beginPath()
+  for (let k = 0; k < side * side; k++) {
+    const x = k % side * u, y = Math.floor(k / side) * u
+    if (!open[4 * k + 1]) { g.moveTo(x + u, y); g.lineTo(x + u, y + u) }
+    if (!open[4 * k + 2]) { g.moveTo(x, y + u); g.lineTo(x + u, y + u) }
+  }
+  g.moveTo(0, S); g.lineTo(0, 0); g.lineTo(S, 0)
+  g.stroke()
+}
+function drawBoard(id, colour, token) {
+  const c = el(id), g = c.getContext("2d"), S = c.width, u = S / side
+  small.width = small.height = side
+  const picture = new ImageData(side, side)
+  for (let k = 0; k < side * side; k++) picture.data.set([...colour(k), 255], 4 * k)
+  small.getContext("2d").putImageData(picture, 0, 0)
+  g.imageSmoothingEnabled = false
+  g.drawImage(small, 0, 0, S, S)
+  if (!walls) drawWalls(S)
+  g.drawImage(walls, 0, 0)
+  const spot = (k, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc((k % side + 0.5) * u, (Math.floor(k / side) + 0.5) * u, r, 0, 7); g.fill() }
+  if (id === "wave") spot(0, Math.max(3, u * 0.16), "#ffffff")
+  if (token !== undefined) spot(token, Math.max(5, u * 0.3), "#ffffff")
+  const m = Math.max(0, 7 - u / 2) // a small cell gets a frame larger than itself
+  g.strokeStyle = "#3fbf7f"; g.lineWidth = Math.max(2.5, S / 200)
+  g.strokeRect(door % side * u + u * 0.17 - m, Math.floor(door / side) * u + u * 0.17 - m, u * 0.66 + 2 * m, u * 0.66 + 2 * m)
+}
+function draw() {
+  const dot = v => `<span class="dot" style="background:var(--${v})"></span>`, bright = new Float64Array(side * side)
+  let top = 1e-300
+  for (let k = 0; k < bright.length; k++) { for (let q = 4 * k; q < 4 * k + 4; q++) bright[k] += (game === "draw" ? sum[q] : w.x[q]) ** 2; if (k || ticks < 2) top = Math.max(top, bright[k]) } // the first cell is often far brighter than the rest
+  drawBoard("wave", k => shade(RAMP.wave, (bright[k] / top) ** (game === "draw" ? 0.5 : 0.35)))
+  if (game === "draw") {
+    el("cw").innerHTML = `${dot("wave")}<b>The wave added up</b> over ${num(ticks)} ticks`
+  } else {
+    const [t, k] = plan[attempt % 3], what = nextTick(t, k, inTry), i = inTry < t ? 0 : Math.floor((inTry - t) / (2 * t + 2)) + 1
+    el("cw").innerHTML = `${dot("wave")}<b>The wave</b>, ` + (waveDone ? `there after ${num(waveDone)}` : `tick ${num(ticks)}, try ${attempt + 1}: ` + (what === "look" ? "looks" : inTry < t ? "runs out" : `echo ${Math.min(i, k)} of ${k}, ` + (what === "forth" || what === "mouth" ? "out again" : "back home")) + `, ${pc(chance(w, door))} at the door`)
+    const here = trail && trail[Math.min(ticks, trail.length - 1)], last = new Int32Array(side * side).fill(-1)
+    if (trail) for (let j = 0; j <= Math.min(ticks, trail.length - 1); j++) last[trail[j]] = j
+    drawBoard("foot", c => last[c] < 0 ? RAMP.foot[0] : shade(RAMP.foot, 0.28 + 0.4 / (1 + (ticks - last[c]) / side)), trail ? here : 0)
+    el("cf").innerHTML = `${dot("foot")}<b>On foot with a map</b>, ` + (!trail ? "no way to the door" : footDone ? `there after ${num(footDone)}` : `tick ${num(ticks)}`)
+  }
+  el("play").textContent = running ? "Pause" : ticks && !waveDone ? "Go on" : "Start"
+}
+
+// The picture of sizes
+let kind = 60
+const LINES = [["map", "On foot with a map", "#3987e5"], ["mean", "The wave", "#c98500"], ["best_on_foot", "The best on foot", "#aab0b8"]]
+const rows = () => [...SIZES, 256].filter(s => DATA[`${s}.${kind}`]).map(s => ({ s, ...DATA[`${s}.${kind}`] }))
+for (const l of LOOPS.slice(1)) {
+  const b = document.createElement("button")
+  b.textContent = l === 100 ? "No walls" : `${l} % loops`
+  b.onclick = () => { kind = l; numbers(); plot() }
+  b.dataset.kind = l
+  el("kinds").append(b)
+}
+const short = v => Math.round(v).toLocaleString("en")
+function numbers() {
+  for (const b of document.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", +b.dataset.kind === kind)
+  el("numbers").innerHTML = "<thead><tr><th>Size</th><th>The wave</th><th>On foot with a map</th><th>The best on foot</th><th>Mazes where the wave is cheaper than the map</th></tr></thead><tbody>" +
+    rows().map(r => `<tr><td>${r.s} × ${r.s}</td><td>${short(r.mean)}</td><td>${short(r.map)}</td><td>${short(r.best_on_foot)}</td><td>${r.below_map} of ${r.count}</td></tr>`).join("") + "</tbody>"
+}
+function plot(hover) {
+  const c = el("plot"), scale = window.devicePixelRatio || 1, W = c.clientWidth, H = 320, L = 62, R = W < 560 ? 14 : 150
+  c.width = W * scale; c.height = H * scale
+  const g = c.getContext("2d"), data = rows()
+  if (!data.length) return
+  g.scale(scale, scale)
+  const lo = 4, hi = 16, X = s => L + (Math.log2(s) - 3) / 5 * (W - L - R), Y = v => H - 30 - (Math.log2(v) - lo) / (hi - lo) * (H - 44)
+  g.font = "13px system-ui, sans-serif"; g.strokeStyle = "#2a323c"; g.fillStyle = "#aab0b8"; g.lineWidth = 1
+  g.textAlign = "right"
+  for (let e = lo; e <= hi; e += 2) { g.beginPath(); g.moveTo(L, Y(2 ** e)); g.lineTo(W - R, Y(2 ** e)); g.stroke(); g.fillText(short(2 ** e), L - 8, Y(2 ** e) + 4) }
+  g.textAlign = "center"
+  for (const s of [8, 16, 32, 64, 128, 256]) g.fillText(s + (W < 560 ? "" : " × " + s), X(s), H - 8)
+  const ends = []
+  for (const [key, name, colour] of LINES) {
+    g.strokeStyle = colour; g.lineWidth = 2; g.setLineDash(key === "best_on_foot" ? [5, 5] : [])
+    g.beginPath()
+    data.forEach((r, i) => i ? g.lineTo(X(r.s), Y(r[key])) : g.moveTo(X(r.s), Y(r[key])))
+    g.stroke()
+    g.setLineDash([])
+    if (key !== "best_on_foot") for (const r of data) { g.fillStyle = colour; g.beginPath(); g.arc(X(r.s), Y(r[key]), 4.5, 0, 7); g.fill() }
+    ends.push([name, X(data.at(-1).s), Y(data.at(-1)[key])])
+  }
+  g.fillStyle = "#eceae4"; g.textAlign = "left"
+  ends.sort((a, b) => a[2] - b[2]).forEach((e, i) => { if (i) e[2] = Math.max(e[2], ends[i - 1][2] + 17) })
+  if (R > 100) for (const [name, x, y] of ends) g.fillText(name, x + 12, y + 4)
+  el("tip").hidden = hover === undefined
+  if (hover !== undefined) {
+    const r = data.reduce((a, b) => Math.abs(X(b.s) - hover) < Math.abs(X(a.s) - hover) ? b : a)
+    g.strokeStyle = "#7f8a96"; g.lineWidth = 1
+    g.beginPath(); g.moveTo(X(r.s), 8); g.lineTo(X(r.s), H - 30); g.stroke()
+    el("tip").innerHTML = `${r.s} × ${r.s}<br>wave ${short(r.mean)}<br>map ${short(r.map)}<br>best on foot ${short(r.best_on_foot)}`
+    el("tip").style.left = Math.min(X(r.s) + 10, W - 170) + "px"
+  }
+}
+el("plot").onpointermove = e => plot(e.clientX - el("plot").getBoundingClientRect().left)
+el("plot").onpointerleave = () => plot()
+addEventListener("resize", () => plot())
+function frame() {
+  if (running) {
+    owed += PER_FRAME[+el("speed").value]
+    const began = performance.now()
+    let moved = false
+    while (running && owed >= 1 && performance.now() - began < 25) { forward(); owed--; moved = true }
+    if (owed > 1) owed = 0
+    if (moved) draw()
+  }
+  requestAnimationFrame(frame)
+}
+setGame("race")
+numbers()
+plot()
+requestAnimationFrame(frame)
+</script>
+</html>

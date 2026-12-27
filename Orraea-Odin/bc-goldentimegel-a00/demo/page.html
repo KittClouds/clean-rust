@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldenTimeGel, base camp</title>
+<style>
+:root { --ink: #f4e9d2; --dim: #bba985; --gold: #ffc94d; --deep: #15100a; --card: #221a10; --line: #4a3a20; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 700px at 30% -10%, #3a2a12, var(--deep) 65%) fixed var(--deep); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 6px; color: var(--gold); }
+p { margin: 0 0 12px; max-width: 70ch; }
+.dim { color: var(--dim); }
+.stage { display: grid; grid-template-columns: minmax(0, 660px) minmax(260px, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.sheet { position: relative; width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 50px #0009; background: #000; }
+.sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#pic { image-rendering: pixelated; }
+#top { cursor: crosshair; touch-action: none; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.card h2 { font: 600 16px/1.2 Georgia, serif; margin: 0 0 10px; color: var(--gold); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.row:last-child { margin-bottom: 0; }
+button, label.file { font: inherit; font-size: 15px; color: var(--ink); background: #33270f; border: 1px solid #6d5426; border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+button:hover, label.file:hover { background: #47361a; }
+button[aria-pressed=true] { background: var(--gold); color: #241a05; border-color: var(--gold); }
+button.big { background: var(--gold); color: #241a05; border-color: var(--gold); font-weight: 600; }
+button.big:hover { background: #ffd871; }
+button:focus-visible, label.file:focus-within, #top:focus-visible { outline: 3px solid #fff3; outline-offset: 2px; }
+label.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#say { min-height: 3em; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; }
+dt { color: var(--dim); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+#past { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+#past figure { margin: 0; text-align: center; font-size: 12px; color: var(--dim); }
+#past canvas { width: 66px; height: 66px; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--line); display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>GoldenTimeGel, base camp</h1>
+<p>A picture lives in this gel, and letters run through golden tubes over it. <b>Drag across it to tear it.</b> The letters find a way round. When the skin closes, the picture grows back from the rim, out of the gel's memory of its own past.</p>
+<div class="stage">
+  <div>
+    <div class="sheet"><canvas id="pic"></canvas><canvas id="top" tabindex="0" aria-label="The sheet. Drag to tear a hole."></canvas></div>
+  </div>
+  <div>
+    <div class="card"><h2>What is going on</h2><p id="say" role="status" aria-live="polite"></p>
+      <dl><dt>Letters home</dt><dd id="home">0</dd><dt>On the way</dt><dd id="way">0</dd><dt>Fell into a new hole, sent again</dt><dd id="fell">0</dd><dt>“There is no way”, and it was true</dt><dd id="noway">0</dd><dt>Said so wrongly</dt><dd id="lied">0</dd></dl></div>
+    <div class="card"><h2>Hurt it</h2>
+      <div class="row" id="brush" aria-label="Size of the hole"><button data-r="1" aria-pressed="false">small</button><button data-r="2" aria-pressed="true">middle</button><button data-r="4" aria-pressed="false">huge</button></div>
+      <div class="row"><button id="ring">Wall in a lantern</button><button id="spoil">Spoil a quarter</button><button id="lose">Lose 60 %</button></div></div>
+    <div class="card"><h2>Help it</h2>
+      <div class="row"><button id="heal" class="big">Let it heal</button><button id="dream">Look under the wound</button></div>
+      <div class="row"><button id="self" aria-pressed="true">Closes by itself</button><button id="moment" aria-pressed="false">One tick ago</button></div></div>
+    <div class="card"><h2>The gel</h2>
+      <div class="row" id="size" aria-label="Side of the sheet"><button data-k="5" aria-pressed="false">32</button><button data-k="6" aria-pressed="true">64</button><button data-k="7" aria-pressed="false">128</button></div>
+      <div class="row"><button id="tubes" aria-pressed="true">Tubes</button><button id="calls" aria-pressed="true">Lanterns call</button><button id="fresh">Fresh sheet</button><label class="file">My own picture<input type="file" id="file" accept="image/*"></label></div></div>
+  </div>
+</div>
+<div class="card" style="margin-top:18px"><h2>Its memory: the same sheet, many ticks ago</h2>
+<p class="dim">Only the first two are free: a picture for now, and another one for the tick before. All the others follow by one rule: <i>next = the four neighbours + what I was before</i>. The rule also holds in leaps of 2, 4, 8, 16 … so a small piece here and a far one there can always tell each other what is missing.</p>
+<div id="past"></div></div>
+<p class="dim">Nothing leaves this page, not even your own picture. Whole numbers only. A child of ToobGel and Holotsugi. It is mathematics on a sheet, and no claim about biology or quantum hardware.</p>
+</main>
+<script>
+/*ENGINE*/
+/*END OF ENGINE*/
+</script>
+<script>
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pic = $('pic').getContext('2d'), topc = $('top').getContext('2d');
+let k = 6, S, z, body, book, keep, lamps, wounds, flight, name, count, spoiled, dreaming, healing, moment = 0, own = null, brush = 2, image, gold, asked = null, faresOld = true, tickNo, rings;
+const say = t => { $('say').textContent = t; };
+const any = n => Math.random() * n | 0;
+
+// Two pictures: evening for now, night for one tick ago
+function paint(night) {
+  const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }), u = S / 64;
+  if (own) { const m = Math.min(own.width, own.height); g.drawImage(own, (own.width - m) / 2, (own.height - m) / 2, m, m, 0, 0, S, S); if (night) { g.globalCompositeOperation = 'multiply'; g.fillStyle = '#5468c8'; g.fillRect(0, 0, S, S); } }
+  else {
+    const sky = g.createLinearGradient(0, 0, 0, 42 * u);
+    (night ? ['#070b24', '#182257', '#41508c'] : ['#3b1f52', '#c2553f', '#ffc35a']).forEach((x, i) => sky.addColorStop(i / 2, x));
+    g.fillStyle = sky; g.fillRect(0, 0, S, S);
+    if (night) { g.fillStyle = '#fff6d8'; for (let i = 0; i < 60; i++) g.fillRect((i * 37 % 64) * u, (i * 23 % 31) * u, i % 7 ? u * .6 : u, i % 7 ? u * .6 : u); }
+    g.fillStyle = night ? '#f3eed2' : '#fff0b0'; g.beginPath(); g.arc((night ? 46 : 38) * u, (night ? 13 : 27) * u, (night ? 5 : 8) * u, 0, 7); g.fill();
+    const hill = (y, h, f, c1) => { g.fillStyle = c1; g.beginPath(); g.moveTo(0, S); for (let x = 0; x <= 64; x++) g.lineTo(x * u, (y - h * Math.abs(Math.sin(x * f + y)) - h * .3 * Math.sin(x * f * 2.7)) * u); g.lineTo(S, S); g.fill(); };
+    hill(38, 9, .09, night ? '#232c5c' : '#7d3a50'); hill(42, 6, .16, night ? '#171f45' : '#4f2743');
+    const sea = g.createLinearGradient(0, 42 * u, 0, S); sea.addColorStop(0, night ? '#2b3a78' : '#e08a4a'); sea.addColorStop(1, night ? '#0a1030' : '#43203f');
+    g.fillStyle = sea; g.fillRect(0, 43 * u, S, S);
+    g.fillStyle = night ? '#dfe3ff' : '#ffe08a'; for (let i = 0; i < 16; i++) { const w = (9 - i * .4 + 3 * Math.sin(i * 2.3)) * u; g.fillRect((night ? 46 : 38) * u - w / 2, (44 + i * 1.25) * u, w, .7 * u); }
+    g.fillStyle = night ? '#05070f' : '#2a1526'; g.beginPath(); g.moveTo(8 * u, 52 * u); g.lineTo(24 * u, 52 * u); g.lineTo(21 * u, 56 * u); g.lineTo(11 * u, 56 * u); g.fill(); g.fillRect(15.5 * u, 40 * u, u, 12 * u);
+    g.fillStyle = night ? '#7f8bd0' : '#ffd98c'; g.beginPath(); g.moveTo(17 * u, 40 * u); g.lineTo(24 * u, 50 * u); g.lineTo(17 * u, 50 * u); g.fill();
+  }
+  const d = g.getImageData(0, 0, S, S).data, out = new Uint32Array(S * S); for (let i = 0; i < out.length; i++) out[i] = d[4 * i] | d[4 * i + 1] << 8 | d[4 * i + 2] << 16; return out;
+}
+function start() {
+  S = 1 << k; z = Sheet(k);
+  body = Body(k, { tubes: $('tubes').ariaPressed === 'true', call: $('calls').ariaPressed === 'true' ? 32 : 0 }, 6, 400);
+  book = Book(k, true); book.cells.set(paint(false).subarray(0, z.n), 0); book.cells.set(paint(true).subarray(0, z.n), z.n); settle(book); keep = book.cells.slice();
+  lamps = []; for (let i = 0; lamps.length < 7; i++) { const p = (4 + any(S - 8)) * S + 4 + any(S - 8); if (i > 500 || lamps.every(q => apart(z, p, q) > S / 3)) lamps.push(p); }
+  wounds = []; flight = new Map(); name = 0; count = { home: 0, fell: 0, noway: 0, lied: 0 }; spoiled = false; dreaming = null; healing = null; asked = null; faresOld = true; tickNo = 0; rings = [];
+  gold = new Float32Array(S * S);
+  $('pic').width = $('pic').height = S; image = pic.createImageData(S, S); fit(); past();
+  say('Seven lanterns write to each other. Tubes grow where letters run.');
+}
+function fit() { const r = $('top').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); $('top').width = $('top').height = Math.max(200, r.width * d | 0); }
+function past() {
+  const box = $('past'); if (box.children.length !== book.rungs) { box.replaceChildren(...book.time.map(() => { const f = document.createElement('figure'); f.append(document.createElement('canvas'), document.createElement('figcaption')); return f; })); }
+  const order = book.time.map((t, r) => r).sort((a, b) => book.time[a] - book.time[b]);
+  order.forEach((r, i) => {
+    const f = box.children[i], c = f.firstChild; c.width = c.height = S; const m = new ImageData(S, S);
+    for (let p = 0; p < S * S; p++) { const v = p < z.n && !(book.lost[p] >>> r & 1) ? book.cells[r * z.n + p] : 0; m.data.set([v & 255, v >> 8 & 255, v >> 16 & 255, 255], 4 * p); }
+    c.getContext('2d').putImageData(m, 0, 0); f.lastChild.textContent = book.time[r] === 0 ? 'now' : book.time[r] === 1 ? '1 tick ago' : book.time[r] + ' ago';
+  });
+}
+
+// ---- Hurting ----
+const all = () => 2 ** book.rungs - 1;
+function wound(p, r) {
+  if (p < 0 || p >= z.n || healing) return;
+  tear(body, p, r); wounds.push({ p, r, till: tickNo + 420 });
+  for (let q = 0; q < z.n; q++) if (body.dead[q]) { book.lost[q] = all(); gold[q] = 0; }
+  faresOld = true; dreaming = null; asked = null;
+}
+function mendNow() {
+  if (healing) return;
+  const before = book.cells.slice(0, 2 * z.n), lostBefore = book.lost.slice(), f = mend(book);
+  const right = f.whole && book.cells.every((v, i) => v === keep[i]);
+  const when = new Int32Array(2 * z.n), front = f.order.filter(x => x < 2 * z.n); front.forEach((x, i) => { when[x] = 1 + (i / front.length * 90 | 0); }); // the true order in which they grew, as 90 pictures
+  asked = null; healing = { before, lostBefore, when, waves: f.ends.length, at: 0, right, whole: f.whole, doubted: f.doubted };
+  if (calm) healing.at = 91;
+  if (!right) say(f.whole ? 'It believes it is whole, and it is not.' : 'That was too much, and it says so itself: it is not whole. Take a fresh sheet.');
+}
+function healed() {
+  const h = healing; healing = null; spoiled = false;
+  for (let p = 0; p < z.n; p++) { if (h.when[p] && (h.lostBefore[p] & 1 || h.before[p] !== book.cells[p])) gold[p] = 1; if (body.dead[p]) { book.lost[p] = all(); } }
+  faresOld = true; past();
+  if (h.right) say(h.doubted ? `Whole again, every point of it. ${h.doubted.toLocaleString('en')} cells were wrong or doubtful, and it found them by itself.` : `Whole again, every point of it, in ${h.waves} waves from the rim inwards.`);
+}
+function closeAll() {
+  if (healing) return;
+  if (!wounds.length && !spoiled) { say('Nothing hurts. Tear it a little first.'); return; }
+  for (const w of wounds) close(body, w.p, w.r); wounds = []; dreaming = null; mendNow();
+}
+
+// ---- One picture of the film ----
+function truth(from, to) { const seen = new Uint8Array(S * S), todo = [from]; seen[from] = 1; while (todo.length) { const p = todo.pop(); if (p === to) return true; for (let w = 0; w < 4; w++) { const q = beside(z, p, w); if (q >= 0 && !body.dead[q] && !seen[q]) { seen[q] = 1; todo.push(q); } } } return false; }
+function step() {
+  tickNo++;
+  if (tickNo % (k === 5 ? 14 : 8) === 0) { const a = any(7), b = (a + 1 + any(6)) % 7; post(lamps[a], lamps[b]); }
+  if ($('self').ariaPressed === 'true' && !healing) { const over = wounds.filter(w => w.till <= tickNo); if (over.length) { for (const w of over) close(body, w.p, w.r); wounds = wounds.filter(w => w.till > tickNo); dreaming = null; mendNow(); } }
+  live(body);
+  for (const r of body.reports) {
+    const l = r.letter; flight.delete(l.name);
+    if (r.news === 'ARRIVED') count.home++;
+    else if (r.news === 'FELL_IN') { count.fell++; post(l.from, l.to); }
+    else { if (truth(l.at, l.to)) count.lied++; else count.noway++; rings.push({ p: l.to, at: 0 }); if (count.noway % 9 === 1) say(r.shutIn ? 'A letter came home: “I have been all the way round. That lantern is walled in.”' : 'A letter came home: “I have been all the way round. I am the one who is walled in.”'); }
+  }
+}
+function post(from, to) { name = name % 60000 + 1; if (send(body, from, to, name, 0)) flight.set(name, tickNo); }
+function draw() {
+  const d = image.data, off = moment * z.n;
+  if (healing) { if (++healing.at > 92) healed(); }
+  const h = healing;
+  for (let p = 0; p < S * S; p++) {
+    let v = 0, ghost = 1;
+    if (p < z.n) {
+      const x = off + p;
+      if (body.dead[p]) { if (dreaming && dreaming[x] >= 0) { v = dreaming[x]; ghost = .62; } }
+      else if (h && h.when[x] > h.at) { v = h.lostBefore[p] >>> moment & 1 ? 0x101010 : h.before[x]; }
+      else if (h && h.when[x] && h.when[x] > h.at - 4) v = 0x4dc9ff;
+      else v = book.lost[p] >>> moment & 1 ? 0x101010 : book.cells[x];
+    }
+    const s = p < z.n ? gold[p] * .55 : 0; if (gold[p] > .16) gold[p] *= .992;
+    d[4 * p] = ((v & 255) * (1 - s) + 255 * s) * ghost; d[4 * p + 1] = ((v >> 8 & 255) * (1 - s) + 201 * s) * ghost; d[4 * p + 2] = ((v >> 16 & 255) * (1 - s) + 77 * s) * ghost + (ghost < 1 ? 26 : 0); d[4 * p + 3] = 255;
+  }
+  pic.putImageData(image, 0, 0);
+  const W = $('top').width, u = W / S, g = topc, X = p => ((p & (S - 1)) + .5) * u, Y = p => ((p >> k) + .5) * u;
+  g.clearRect(0, 0, W, W); g.lineCap = 'round';
+  for (const [wide, color] of [[.62, '#0007'], [.34, '#ffc94d']]) { g.strokeStyle = color; g.lineWidth = Math.max(1, wide * u); g.beginPath(); for (let w = 0; w < 2; w++) for (let p = 0; p < z.n; p++) if (body.thick[w][p] >= CLOSED) { const q = w ? p + S : p + 1; g.moveTo(X(p), Y(p)); g.lineTo(X(q), Y(q)); } g.stroke(); }
+  g.strokeStyle = '#ffdf8f'; g.lineWidth = Math.max(1, u * .16); g.beginPath();
+  for (let p = 0; p < z.n; p++) if (body.dead[p]) for (let w = 0; w < 4; w++) { const q = beside(z, p, w); if (q < 0 || body.dead[q]) continue; const x = X(p), y = Y(p), a = u / 2; if (w === 0) { g.moveTo(x + a, y - a); g.lineTo(x + a, y + a); } else if (w === 1) { g.moveTo(x - a, y + a); g.lineTo(x + a, y + a); } else if (w === 2) { g.moveTo(x - a, y - a); g.lineTo(x - a, y + a); } else { g.moveTo(x - a, y - a); g.lineTo(x + a, y - a); } }
+  g.stroke();
+  for (const l of body.letters) if (l) { g.fillStyle = l.mode ? '#8fe9ff' : '#ffffff'; g.beginPath(); g.arc(X(l.at), Y(l.at), Math.max(2.2, u * .36), 0, 7); g.fill(); g.strokeStyle = '#2a1a00'; g.lineWidth = 1; g.stroke(); }
+  for (const p of lamps) { const off2 = body.dead[p]; g.fillStyle = off2 ? '#333' : '#fff3c4'; g.strokeStyle = off2 ? '#777' : '#c98a00'; g.lineWidth = Math.max(2, u * .22); g.beginPath(); g.arc(X(p), Y(p), Math.max(5, u * .8), 0, 7); g.fill(); g.stroke(); }
+  rings = rings.filter(r => r.at < 1); for (const r of rings) { r.at += .03; g.strokeStyle = `rgba(200,150,255,${1 - r.at})`; g.lineWidth = 3; g.beginPath(); g.arc(X(r.p), Y(r.p), u * (1 + 3 * r.at), 0, 7); g.stroke(); }
+  if (asked) {
+    g.strokeStyle = '#9ff3ff'; g.lineWidth = 1.5; g.fillStyle = '#9ff3ff';
+    for (const x of asked.ask) { const p = x % z.n; g.beginPath(); g.moveTo(X(p), Y(p)); g.lineTo(X(asked.p), Y(asked.p)); g.globalAlpha = .45; g.stroke(); g.globalAlpha = 1; g.beginPath(); g.arc(X(p), Y(p), Math.max(3, u * .4), 0, 7); g.fill(); }
+    const v = asked.v; g.fillStyle = `rgb(${v & 255},${v >> 8 & 255},${v >> 16 & 255})`; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(X(asked.p), Y(asked.p), Math.max(10, u * 1.6), 0, 7); g.fill(); g.stroke();
+  }
+  $('home').textContent = count.home; $('way').textContent = body.letters.reduce((s, l) => s + (l ? 1 : 0), 0); $('fell').textContent = count.fell; $('noway').textContent = count.noway; $('lied').textContent = count.lied;
+}
+function tellFares() { if (faresOld) { fares(book); faresOld = false; } }
+function lookAt(p) { // ask others what is under the wound here
+  asked = null; if (healing || spoiled || p < 0 || p >= z.n || !body.dead[p]) return;
+  tellFares(); const a = questions(book, moment * z.n + p, 1024);
+  if (!a) { say('Nobody can say what is here: the wound is too wide, or the answer would take more than a thousand questions.'); return; }
+  asked = { p, ask: a, v: a.reduce((s, x) => s ^ book.cells[x], 0) }; say(`Under the wound: ${a.length} cells elsewhere were asked, and together they know this colour.`);
+}
+
+// ---- Hands ----
+let down = false, last = -1;
+const at = e => { const r = $('top').getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * S), y = Math.floor((e.clientY - r.top) / r.height * S); return x < 0 || y < 0 || x >= S || y >= S ? -1 : y * S + x; };
+const radius = () => Math.max(1, Math.round(brush * S / 32));
+$('top').addEventListener('pointerdown', e => { const p = at(e); if (p >= 0 && p < z.n && body.dead[p]) { lookAt(p); return; } down = true; last = p; $('top').setPointerCapture(e.pointerId); wound(p, radius()); });
+$('top').addEventListener('pointermove', e => { const p = at(e); if (down) { if (p >= 0 && last >= 0 && apart(z, p, last) >= radius()) { wound(p, radius()); last = p; } } else if (e.pointerType === 'mouse') { if (p >= 0 && p < z.n && body.dead[p]) { if (!asked || asked.p !== p) lookAt(p); } else asked = null; } });
+for (const x of ['pointerup', 'pointercancel']) $('top').addEventListener(x, () => { if (down && wounds.length) { past(); say('Torn. The letters have to find another way. Point into the wound to ask what was there.'); } down = false; });
+$('top').addEventListener('pointerleave', () => { asked = null; });
+$('top').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wound(any(z.n), radius()); past(); } });
+const choose = (box, f) => $(box).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $(box).children) x.ariaPressed = x === b; f(b.dataset); });
+choose('brush', d => { brush = +d.r; }); choose('size', d => { k = +d.k; start(); });
+const toggle = (id, f) => $(id).addEventListener('click', () => { const on = $(id).ariaPressed !== 'true'; $(id).ariaPressed = on; f(on); });
+toggle('self', on => { for (const w of wounds) w.till = tickNo + 420; say(on ? 'Wounds close by themselves after a while.' : 'Wounds stay open until you let them heal.'); });
+toggle('moment', on => { moment = on ? 1 : 0; dreaming = null; asked = null; say(on ? 'This is what the gel was one tick ago: another picture, kept in the same cells.' : 'Back to now.'); });
+toggle('tubes', on => { body.h.tubes = on; if (!on) { for (let w = 0; w < 2; w++) for (let p = 0; p < z.n; p++) { body.goo[p] += body.thick[w][p]; body.thick[w][p] = 0; body.life[w][p] = 0; } } say(on ? 'Tubes grow again.' : 'No tubes: every letter wades through goo, three times as slowly.'); });
+toggle('calls', on => { body.h.call = on ? 32 : 0; if (!on) for (const s of body.scent) { s.goal = -1; s.heat = 0; } say(on ? 'The lanterns call, and letters follow the call.' : 'Nobody calls. Every letter finds its way alone, with one hand on the wall.'); });
+$('heal').addEventListener('click', closeAll); $('fresh').addEventListener('click', start);
+$('dream').addEventListener('click', () => {
+  if (!wounds.length || healing) { say('There is no open wound to look under.'); return; }
+  if (spoiled) { say('Some of the cells it would ask are spoiled. Let it heal first.'); return; }
+  tellFares(); dreaming = new Int32Array(2 * z.n).fill(-1); let told = 0, sum = 0, cells = 0;
+  for (let p = 0; p < z.n; p++) if (body.dead[p]) { cells++; const a = questions(book, moment * z.n + p, 300); if (a) { told++; sum += a.length; dreaming[moment * z.n + p] = a.reduce((s, x) => s ^ book.cells[x], 0); } }
+  say(`The wound is still open, and this is what lies under it. ${told} of ${cells} cells could be told${told ? `, by about ${Math.round(sum / told)} questions each` : ''}.`);
+});
+$('ring').addEventListener('click', () => {
+  if (healing) return; const p = lamps[any(7)], x = p & (S - 1), y = p >> k;
+  for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (Math.max(Math.abs(a), Math.abs(b)) === 3) { const u = x + a, v = y + b; if (u >= 0 && v >= 0 && u < S && v < S) wound(v * S + u, 0); }
+  past(); say('One lantern is walled in now. Letters to it go all the way round before they say that there is no way.');
+});
+function harm(share, gone) {
+  if (healing) return;
+  if (wounds.length) { say('One thing at a time: let the wounds heal first.'); return; }
+  for (let r = 0; r < book.rungs; r++) for (let p = 0; p < z.n; p++) if (Math.random() < share) { if (gone) book.lost[p] |= 1 << r; else book.cells[r * z.n + p] ^= 1 + any(0xFFFFFF); }
+  spoiled = true; faresOld = true; past(); say(gone ? 'Six of ten cells are gone, in all of its memory too. Now let it heal.' : 'A quarter of all cells lie now, in its memory too, and nobody told it which. Let it heal.');
+}
+$('spoil').addEventListener('click', () => harm(.25, false)); $('lose').addEventListener('click', () => harm(.6, true));
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const i = new Image(), url = URL.createObjectURL(f); i.onload = () => { own = i; start(); URL.revokeObjectURL(url); say('Your picture lives in the gel now. Tear it, it will be all right.'); }; i.onerror = () => say('This file is not a picture that I can open.'); i.src = url; });
+addEventListener('resize', fit);
+start();
+let before = 0; function film(t) { requestAnimationFrame(film); if (t - before < (calm ? 60 : 30)) return; before = t; step(); draw(); } requestAnimationFrame(film);
+</script>
+</body>
+</html>

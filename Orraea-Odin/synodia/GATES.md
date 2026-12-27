@@ -18,5 +18,13 @@ Two libraries. `stab/`: exact stabilizer states of up to 1,024 qubits. `src/`: t
 | SY-G7 | lost cells whose places are known: at 40 % bigger is better, at 60 % worse. Published: 50 %. Any lost square smaller than d x d in both directions is healed, at every place, for d = 5, 7, 9 |
 | SY-G8 | on the full engine: a logical qubit in a sheet of d = 13 is teleported to another sheet while 3 % of all cells are hit by X, Y or Z. It arrives more often than a bare qubit, for all six axis states. A loop of any size around particles reads whether their number is odd |
 | SY-G9 | sealed file: one flipped bit refused with exit code 4, sweep of all bytes with none missed; two runs byte-identical |
+| SY-G10 | whispering: X, Y and Z equally likely, 15 % of cells hit in all. A cell that one healer flips counts as lost for the other. This must fail less often than two healers that do not talk, for d = 9 and 13 and both healers |
 
 A checker in Python with its own engine recomputes the sampled shots, and finds lightest repairs by another method.
+
+## Changes
+
+- SY-G6, after the first run: at 2 % the union healer gave 229, 231 and 173 failures of 6,000 for d = 5, 7 and 9, so the mark was
+  missed by two cases. That is within chance (about 21 either way). The 2 % trials now have 30,000 shots with new seeds. The mark itself is unchanged.
+- SY-G1 failed at first because of an error in the comparison vector (a missing bracket), not in the engine.
+- SY-G8 also compares every hop on the engine with a count of the errors alone.

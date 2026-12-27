@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blastema, the stem cell Nemesis</title>
+<style>
+:root{--bg:#f3f2ec;--ink:#23262a;--dim:#646a70;--line:#d6d2c6;--card:#fffefa;--a:#2f7f79;--b:#c2542d;--key:#23262a;--hit:#2f7f79;--miss:#cf4a35}
+@media(prefers-color-scheme:dark){:root{--bg:#16191c;--ink:#ece9e1;--dim:#9ba1a7;--line:#353b41;--card:#1f2327;--a:#56b0a8;--b:#ee8459;--key:#fff;--hit:#56b0a8;--miss:#ef6f59}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+h1{font:600 30px/1.2 Georgia,serif;margin:0 0 6px}p{margin:0 0 14px;max-width:70ch}.dim{color:var(--dim)}
+#top{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:center;margin:18px 0}
+@media(max-width:760px){#top{grid-template-columns:minmax(0,1fr)}}
+#dish{width:100%;aspect-ratio:1;display:block;touch-action:manipulation}
+#job{font:600 26px/1.25 system-ui,sans-serif;margin:0 0 2px;min-height:1.25em}
+.race{display:grid;gap:12px;margin-top:18px}.row b{float:right;font-variant-numeric:tabular-nums}.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden;clear:both}.track i{display:block;height:100%;background:var(--dim)}.row.stem .track i{background:var(--a)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;margin-bottom:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--dim)}label b{color:var(--ink)}select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:42px}
+button{cursor:pointer}button:hover{border-color:var(--a)}button.main{background:#a9441f;border-color:#a9441f;color:#fff}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}input[type=range]{width:210px;max-width:100%;accent-color:var(--a);height:28px}
+#tape{width:100%;height:64px;display:block}
+</style>
+</head>
+<body><main>
+<h1>Blastema, the stem cell Nemesis</h1>
+<p>The key sits behind one of sixteen petals, and the world lies about which one. The cell never sees the key. It has three feelings: how noisy the world tastes, how often its own answers are borne out, and how often they have had to move house. From these it switches on one of the two hunting programs it was born with. It can switch back at any moment.</p>
+<div id="top">
+<canvas id="dish" width="880" height="880" role="img" aria-label="The cell and its sixteen petals"></canvas>
+<div><p id="job"></p><p class="dim" id="why"></p><div class="race" id="race"></div></div>
+</div>
+<div class="bar">
+<label>What it hunts<select id="prey"><option value="0">A hidden pattern</option><option value="1">A flashing target</option></select></label>
+<label><span>The world lies <b id="nv"></b></span><input id="noise" type="range" min="0" max="45" value="20"></label>
+<label><span>The key moves every <b id="sv"></b></span><input id="stay" type="range" min="0" max="5" value="3"></label>
+<label>It moves<select id="beat"><option value="0">At odd moments</option><option value="1">To a steady beat</option></select></label>
+<label><span>Speed <b id="qv"></b></span><input id="quick" type="range" min="0" max="7" value="2"></label>
+</div>
+<div class="bar"><button class="main" id="shake">Throw it into another world</button><button id="wipe">Knock it out</button><button id="pause">Pause</button></div>
+<canvas id="tape" width="1000" height="64" role="img" aria-label="Which program was on during the last thousand ticks"></canvas>
+<p class="dim">The strip shows the last 1,000 ticks. Its height and colour show the program that was on; a red tick underneath means the answer was wrong.</p>
+<p class="dim">Things to try. Set the lies to 0 and let the key move about every 10 ticks: the cell with the third feeling goes quick, the one without it stays patient. Then switch to a steady beat at 10 ticks and watch the dancer. It learned to count to ten and gets nearly everything right. Move to 15 ticks and it is lost again.</p>
+</main>
+<script>
+"use strict";
+const $=q=>document.getElementById(q),TEXT={"stemmoved": "2 2 4 6\n2204 3221 4072 4999 5917 7784 8029 \n-203 32 742 808 930 1441 4104 \n-328 260 443 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 1 0 1 1 1 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 1 0 1 0 1 1 1 0 1 1 1 0 1 1 1 \n1 1 1 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1 1 1 0 1 1 1 0 1 1 1 0 0 0 1 \n0 0 0 0 1 0 1 1 0 0 0 0 0 0 1 1 0 0 0 1 0 1 1 1 0 1 1 1 0 1 0 1 \n1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 1 0 1 1 1 1 1 1 0 0 0 0 0 \n1 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 \n6  3 0 7 5 5 4 1 13 14 8 15 1 4 16 15 0 1 17\n5  0 4 3 4 13 0 3 14 6 1 15 13 0 1 16\n", "stem": "2 2 0 3\n2157 2175 3364 3899 6713 7594 8447 \n-1217 -352 -136 875 1027 2130 4822 \n40 80 140 \n0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 \n0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 \n1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 \n1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 \n1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 \n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 \n0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 \n7  3 5 1 1 7 13 3 0 14 1 15 4 8 16 5 4 17 16 0 1 18\n5  0 4 3 4 13 0 3 14 6 1 15 13 0 1 16\n", "dancer": "2 2 4 4\n1001 3386 3863 4831 5595 7021 8068 \n8 240 622 674 946 2056 4409 \n-179 724 819 \n1 1 1 0 1 1 1 0 1 1 1 0 0 0 0 0 0 1 1 0 0 1 0 0 0 0 0 0 0 0 0 1 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 1 1 1 1 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 1 1 1 1 1 1 1 0 1 1 1 1 0 1 1 1 \n1 1 1 1 1 1 1 1 1 1 0 0 1 0 0 0 0 0 1 1 0 1 1 1 1 1 1 1 1 1 1 0 \n0 0 0 1 0 0 0 0 0 0 0 1 0 0 1 1 0 0 1 1 0 1 1 1 1 1 1 1 0 1 1 1 \n0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1 1 1 1 1 0 0 0 0 0 0 0 0 \n0 0 0 1 0 0 0 0 1 0 0 1 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 1 0 0 0 0 1 1 1 1 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 \n5  0 3 7 3 0 13 1 14 4 4 15 2 0 1 16\n7  2 3 4 4 0 13 0 9 13 7 15 8 3 6 14 1 17 13 0 1 18\n", "moodymoved": "1 4 4 6\n2049 3072 4096 5120 5632 6144 6656 \n512 768 1024 1280 1536 1792 2032 \n120 240 570 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n12  2 3 7 3 13 0 1 14 4 1 12 7 0 11 16 7 17 8 2 18 3 3 19 18 3 10 20 3 21 14 4 22 15 0 1 23\n", "plain": "1 5 0 3\n2049 3072 4096 5120 5632 6144 6656 \n512 768 1024 1280 1536 1792 2032 \n40 80 140 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n12  7 1 6 2 13 0 3 14 7 2 5 3 7 14 0 4 1 16 0 17 18 0 19 3 2 20 18 1 15 4 4 21 22 0 23 1\n", "nemesis": "1 5 0 3\n2049 3072 4096 5120 5632 6144 6656 \n512 768 1024 1280 1536 1792 2032 \n40 80 140 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n4  3 0 7 1 13 4 4 3 14 0 1 15\n"},NAMES={"cells": [["stemmoved", "Stem cell, three feelings"], ["stem", "Stem cell, two feelings"], ["dancer", "The dancer, who learned a beat of ten"], ["moodymoved", "One program, three feelings"], ["plain", "One program, no feelings"], ["nemesis", "Nemesis's best all-rounder"]], "jobs": ["Patient program on", "Quick program on"], "note": "Things to try. Set the lies to 0 and let the key move about every 10 ticks: the cell with the third feeling goes quick, the one without it stays patient. Then switch to a steady beat at 10 ticks and watch the dancer. It learned to count to ten and gets nearly everything right. Move to 15 ticks and it is lost again."};
+const LANES=16,CONST=[0,1,2,4,8,16,32,64],STAYS=[10,15,25,50,100,200];
+const clip=v=>v>127?127:v<-128?-128:v;
+const OPS=[(a,b)=>clip(a+b),(a,b)=>clip(a-b),(a,b)=>a^b,Math.min,Math.max,a=>a>>1,a=>a>>2,a=>a>>3,a=>a>>4];
+function read(text){const w=text.trim().split(/\s+/).map(Number);let p=0;const take=n=>w.slice(p,p+=n),g={};[g.n,g.slow,g.third,g.nslow]=take(4);g.taste=take(7);g.trust=take(7);g.news=take(3);g.fate=[...Array(8)].map(()=>[...Array(8)].map(()=>take(4)));g.jobs=[];
+ for(let i=0;i<g.n;i++){const n=take(1)[0];g.jobs.push([...Array(n)].map(()=>take(3)))}return g}
+function born(g){return{g,r:Array(LANES).fill(0),taste:3072,trust:1280,news:0,job:-1,answer:0,stranger:0,home:0,guest:0,held:0,ok:[]}}
+const over=(cuts,v)=>cuts.reduce((n,c)=>n+(v>=c),0),byte=v=>Math.max(0,Math.min(127,v));
+function step(c,x,key){const g=c.g;
+ c.taste+=(x.reduce((a,b)=>a+b)*256-c.taste)>>g.slow;c.trust+=(x[c.answer]*256-c.trust)>>g.slow;
+ if(g.third===1||g.third===2)c.news+=(Math.max(0,x[c.stranger]-x[c.answer])*256-c.news)>>g.nslow;
+ const job=g.fate[over(g.taste,c.taste)][over(g.trust,c.trust)][over(g.news,c.news)];
+ c.job=job;
+ const m=[byte((c.taste-2048)>>6),byte(c.trust>>4),byte(c.news>>4)];
+ c.r=c.r.map((r,i)=>{const v=[r,x[i],...CONST,...m];for(const[o,a,b]of g.jobs[job])v.push(OPS[o](v[a],v[b]));return v[v.length-1]});
+ const top=Math.max(...c.r);c.answer=top>-128?c.r.indexOf(top):0;
+ if(g.third===1){let loud=-1;x.forEach((v,i)=>{if(i!==c.answer&&v>loud){loud=v;c.stranger=i}})}else if(g.third===2)c.stranger=c.answer+5&15;
+ else if(g.third===4){if(c.answer===c.home)c.held=0;else if(c.answer===c.guest)c.held++;else{c.guest=c.answer;c.held=1}
+  const moved=c.held===4;if(moved){c.home=c.answer;c.held=0}c.news+=(8192*moved-c.news)>>g.nslow}
+ return top>-128&&c.r.filter(r=>r===top).length===1&&c.answer===key}
+const bit=n=>{let c=0;while(n){n&=n-1;c++}return c},walsh=k=>{let m=0;for(let i=0;i<16;i++)if(bit(i&k)&1)m|=1<<i;return m};
+const ROWS=[...Array(16).keys()].map(walsh);
+function see(mask,prey){return ROWS.map((w,i)=>prey?(mask>>i&1)*8:Math.abs(8-bit(mask^w)))}
+let cells,key=5,left=30,paused=false,tape=[],x=Array(16).fill(0),owed=0,last=0;
+const lie=()=>Math.random()*100<+$("noise").value,any=n=>Math.floor(Math.random()*n),stay=()=>STAYS[+$("stay").value],beat=()=>$("beat").value==="1",next=()=>beat()?stay():1+any(2*stay()-1);
+function tick(){
+ if(left>=(beat()?stay()+1:2*stay()))left=next();
+ if(left<=0){const k=any(14)+1;key=k+(k>=key);left=next()}left--;
+ const prey=+$("prey").value;let mask;
+ if(prey)mask=1<<(lie()?(key+1+any(15))&15:key);else{mask=ROWS[key];for(let i=0;i<16;i++)if(lie())mask^=1<<i}
+ x=see(mask,prey);
+ for(const c of cells){c.ok.push(+step(c,x,key));if(c.ok.length>1000)c.ok.shift()}
+ const s=cells[0];tape.push([s.job,s.ok[s.ok.length-1]]);if(tape.length>1000)tape.shift()}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){const c=cells[0],k=$("dish").getContext("2d"),W=880,tint=css(c.job?"--b":"--a");
+ k.clearRect(0,0,W,W);k.save();k.translate(W/2,W/2);
+ const low=Math.min(...c.r),top=Math.max(...c.r),span=Math.max(8,top-low);
+ for(let i=0;i<16;i++){k.save();k.rotate(i*Math.PI/8);
+  const f=(c.r[i]-low)/span,len=60+230*f;
+  k.globalAlpha=.25+.75*f;k.fillStyle=tint;k.beginPath();k.ellipse(0,-110-len/2,34,len/2,0,0,7);k.fill();
+  k.globalAlpha=1;k.fillStyle=css("--dim");k.beginPath();k.arc(0,-420,3+x[i]*1.3,0,7);k.fill();
+  if(i===key){k.strokeStyle=css("--key");k.lineWidth=6;k.beginPath();k.arc(0,-420,18,0,7);k.stroke()}
+  k.restore()}
+ k.fillStyle=tint;k.beginPath();k.arc(0,0,92,0,7);k.fill();
+ k.fillStyle=css("--bg");k.beginPath();const a=c.answer*Math.PI/8;k.arc(Math.sin(a)*46,-Math.cos(a)*46,20,0,7);k.fill();k.restore();
+ const t=$("tape").getContext("2d");t.clearRect(0,0,1000,64);const A=css("--a"),B=css("--b"),M=css("--miss");
+ tape.forEach(([j,ok],i)=>{const at=1000-tape.length+i;t.fillStyle=j?B:A;t.fillRect(at,j?0:16,1.2,j?44:28);if(!ok){t.fillStyle=M;t.fillRect(at,50,1.2,14)}});
+ $("job").textContent=NAMES.jobs[c.job]||"Newborn";$("job").style.color=tint;
+ $("why").textContent=`It tastes ${(c.taste/256).toFixed(1)} where a truthful world tastes of 8, and trusts its answers ${Math.max(0,Math.round(c.trust/20.48))} out of 100.${c.g.third===4?` Moves of the key in 100 ticks: it feels about ${Math.max(0,c.news/81.92).toFixed(0)}, the truth is ${(100/stay()).toFixed(1).replace(".0","")}.`:""} Quick program on for ${Math.round(100*tape.reduce((a,[j])=>a+j,0)/(tape.length||1))}% of the last ${tape.length.toLocaleString("en")} ticks.`;
+ cells.forEach((c,i)=>{const p=100*c.ok.reduce((a,b)=>a+b,0)/(c.ok.length||1);$("b"+i).textContent=p.toFixed(1)+"%";$("i"+i).style.width=p+"%"})}
+function fresh(){for(const c of cells)c.ok=[];tape=[]}
+function labels(){$("nv").textContent=$("noise").value+"% of the time";$("sv").textContent=(beat()?"":"about ")+stay()+" ticks";$("qv").textContent=2**(+$("quick").value+2)+" ticks a second"}
+cells=NAMES.cells.map(([f])=>born(read(TEXT[f])));
+$("race").innerHTML=NAMES.cells.map(([f,n],i)=>`<div class="row ${i?"":"stem"}"><span>${n}</span><b id="b${i}"></b><div class="track"><i id="i${i}"></i></div></div>`).join("");
+for(const q of["noise","stay","quick","prey","beat"])$(q).oninput=()=>{labels();if(q!=="quick")fresh();draw()};
+$("shake").onclick=()=>{$("prey").value=any(2);$("noise").value=any(41);$("stay").value=any(6);$("beat").value=any(2);labels();fresh();draw()};
+$("wipe").onclick=()=>{for(const c of cells)Object.assign(c,born(c.g),{ok:c.ok});draw()};
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Go on":"Pause"};
+function frame(now){const dt=Math.min(100,now-last);last=now;if(!paused){owed+=dt/1000*2**(+$("quick").value+2);let n=Math.floor(owed);owed-=n;while(n-->0)tick();draw()}requestAnimationFrame(frame)}
+labels();draw();requestAnimationFrame(frame);
+</script>
+</body></html>

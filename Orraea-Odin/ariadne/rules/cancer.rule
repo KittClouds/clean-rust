@@ -1,0 +1,24 @@
+# Writes itself over a neighbour at every waking, and turns one of its own cells.
+zero = r0
+w = r7
+t = r9
+y = r12
+who = r11
+dice = r15
+        set t 3
+        and t t dice
+        inc t 115
+        get t t zero
+        turn t
+        set t 7
+        set w 4
+        shr w dice w
+        and t t w
+        inc t 115
+        get who t zero
+        set w 123
+give:   inc w -1
+        get y w zero
+        put y w who
+        jnz w give
+        rest

@@ -1,0 +1,87 @@
+{
+    "package":  "angelia-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "Owner, 2026-12-26: teleportation and superdense coding, the two classics themselves, first please",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "41b59d51d04dded80c9f8724bdd9f07e02c89b269173523dcba3215e3ed9c894",
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "div_mod_hits":  0,
+                    "other_imports":  0
+                },
+    "hygiene_files":  8,
+    "tests_passed":  6,
+    "gates_failed":  0,
+    "checks":  47189,
+    "records":  28,
+    "chain_head":  "09007df4e0d551ec",
+    "runs_byte_identical":  true,
+    "run_sha256":  "e37651a01c6ccf897748858b0bc6fe81d4829ad3511847657485801ef4060975",
+    "snapshot_sha256":  "9679ae403ee74a9d8ad400d3b1d38555f996f00ea097298acfa4b8452996cc4e",
+    "gates":  [
+                  "AN-G0 PASS  allocations in 10,000 warm rounds: 0",
+                  "AN-G1 PASS  2001 messages, each after all four notes: every one arrives exactly, every note has chance 1/4",
+                  "AN-G2 PASS  before the note the friend\u0027s qubit is pure luck in every direction; the sender keeps only the note",
+                  "AN-G3 PASS  4 of 4 messages arrive through one qubit; a thief learns nothing in 26 directions and leaves the friend right half the time",
+                  "AN-G4 PASS  969 worn pairs: both classics make exactly the errors of the pair",
+                  "AN-G5 PASS  without a pair 2/3 and 1/2 at best; 480 of 969 worn pairs beat both, exactly those with a weight above 1/2",
+                  "AN-G6 PASS  no note 3/6, one bit 4/6, both bits 6/6 on average",
+                  "AN-G7 PASS  a T done before the message exists reaches it after all four notes; without the note 1 in 4; a note sent in one qubit works",
+                  "AN-G8 PASS  two worn pairs into one: better for the 7 of 17 weights between 1/2 and 1; below 1/2 no merged pair gets above 1/2",
+                  "CHECKS=47189 FAILED=0 RECORDS=28 CHAIN_HEAD=09007df4e0d551ec",
+                  "LEAKS=0 BAD_FREES=0"
+              ],
+    "byte_flip":  "BYTE_FLIP fault=DIGEST (exit 4)",
+    "tamper_sweep":  "TAMPER_BYTES=1840 TRIED=36544 MISSED=0 FAULTS=[.NONE = 0, .SIZE = 3748, .HEAD = 108, .DIGEST = 16488, .CHAIN = 16200]",
+    "checker":  [
+                    "CHECKER VALUES=253 RECEIPTS=28 MISMATCHES=0"
+                ],
+    "page_rule":  "PAGE_RULE COMPARED=1032 DIFFERENT=0",
+    "planted_faults":  [
+                           "FAULTS PLANTED=43 CAUGHT=43 BY_TESTS=37 BY_GATES=3 BY_CHECKER=3"
+                       ],
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "cpu_before_permille":  115,
+                   "cpu_after_permille":  146,
+                   "peak_working_set_bytes":  4116480,
+                   "TELEPORT":  {
+                                    "p50_ps":  263600,
+                                    "p95_ps":  359800
+                                },
+                   "SUPERDENSE":  {
+                                      "p50_ps":  46100,
+                                      "p95_ps":  81800
+                                  },
+                   "TELEPORT_ERRORS":  {
+                                           "p50_ps":  8640000,
+                                           "p95_ps":  9100000
+                                       },
+                   "MERGE":  {
+                                 "p50_ps":  8780000,
+                                 "p95_ps":  16240000
+                             },
+                   "seen":  0
+               },
+    "cpu_counted_by_job_object":  true,
+    "cpu_seconds":  337.9,
+    "wall_seconds":  120,
+    "peak_resident_mib":  {
+                              "build":  273,
+                              "tests":  304.7,
+                              "run1":  4.3,
+                              "run2":  4.2,
+                              "flip":  4.1,
+                              "sweep":  4.1,
+                              "checker":  16.8,
+                              "page":  13.5,
+                              "timing":  4.1,
+                              "faults":  16.6
+                          },
+    "largest_process_peak_commit_bytes":  777031680
+}

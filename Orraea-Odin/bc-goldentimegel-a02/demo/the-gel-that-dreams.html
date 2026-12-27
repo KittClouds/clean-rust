@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gel that dreams</title>
+<style>
+:root { --ink: #f4e9d2; --dim: #bba985; --gold: #ffc94d; --deep: #15100a; --card: #221a10; --line: #4a3a20; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 700px at 30% -10%, #2a1f45, var(--deep) 65%) fixed var(--deep); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1160px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 6px; color: var(--gold); }
+p { margin: 0 0 12px; max-width: 72ch; }
+.dim { color: var(--dim); }
+.stage { display: grid; grid-template-columns: minmax(0, 700px) minmax(260px, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+@media (max-width: 720px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.sheet { position: relative; width: min(100%, 86vh); aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 50px #0009; background: #000; }
+canvas#top { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.card h2 { font: 600 16px/1.2 Georgia, serif; margin: 0 0 10px; color: var(--gold); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.row:last-child { margin-bottom: 0; }
+button, label.file { font: inherit; font-size: 15px; color: var(--ink); background: #33270f; border: 1px solid #6d5426; border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+button:hover, label.file:hover { background: #47361a; }
+button[aria-pressed=true] { background: var(--gold); color: #241a05; border-color: var(--gold); }
+button.big { background: var(--gold); color: #241a05; border-color: var(--gold); font-weight: 600; }
+button.big:hover { background: #ffd871; }
+button:focus-visible, label.file:focus-within, canvas:focus-visible { outline: 3px solid #fff3; outline-offset: 2px; }
+label.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#say { min-height: 4.5em; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; }
+dt { color: var(--dim); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+figure { margin: 0; }
+#nights { width: 100%; height: auto; display: block; }
+#nights text { fill: var(--dim); font: 11px "Segoe UI", system-ui, sans-serif; }
+.key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--dim); margin-top: 4px; }
+.key i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main>
+<h1>The gel that dreams</h1>
+<p>Letters run between lanterns, and where they run, golden roads grow. Every night some small gels forget everything they are. Their roads melt, new ones grow under the same letters, and in the morning the others tell them how it was. <b>The cheaper body stays.</b></p>
+<div class="stage">
+  <div><div class="sheet"><canvas id="top" tabindex="0" aria-label="The gel. Click a small gel to send it to sleep."></canvas></div></div>
+  <div>
+    <div class="card"><h2 id="when">Growing up</h2><p id="say" role="status" aria-live="polite"></p>
+      <dl><dt>Matter in roads, with dreams</dt><dd id="up">–</dd><dt>Without dreams</dt><dd id="base">–</dd><dt>Letters home</dt><dd id="home">0</dd><dt>Their way against the shortest</dt><dd id="slow">–</dd><dt>Dreams kept / given back</dt><dd id="kept">0 / 0</dd></dl></div>
+    <div class="card"><h2>Matter in roads, night by night</h2><figure><svg id="nights" viewBox="0 0 320 130" role="img" aria-label="Matter in roads after every night"></svg></figure>
+      <div class="key"><span><i style="background:#ffc94d"></i>with dreams</span><span><i style="background:#8d9bd6"></i>same letters, no dreams</span></div></div>
+    <div class="card"><h2>You decide</h2>
+      <div class="row"><button id="sleep" class="big">Sweet dreams</button><button id="friends">New friends</button><button id="fresh">A new life</button></div>
+      <div class="row" id="who"><button data-w="homes" aria-pressed="true">The homes choose 8</button><button data-w="lot" aria-pressed="false">Lots choose 8</button><button data-w="half" aria-pressed="false">31 by lot</button></div>
+      <div class="row"><button id="self" aria-pressed="true">Sleep every night</button><button id="fast" aria-pressed="true">Fast</button><button id="flip">Knock a bit in every home</button><button id="showhomes" aria-pressed="true">Show homes</button></div></div>
+  </div>
+</div>
+<div class="card" style="margin-top:18px"><h2>What you see</h2>
+<p><b>Homes</b> are the little lamps in the middle of every small gel. Each is one byte. It says how much road there is for every letter that comes by: dark is a busy road, bright is old road that hardly anybody walks. Bright ones dream first. A home changes its word only when it hears another one three times in a row, and any single bit of the word that gets knocked over is mended. In thirty judged lives their choice was only a little better than drawing lots. It is the forgetting itself that helps.</p>
+<p><b>Nobody falls asleep unless the others could wake them.</b> A sleeper has lost its picture, its past and its roads. The picture on the left lives in the same cells as the roads: they are the two faintest bits of its blue.</p>
+<p class="dim">Click a small gel to send it to sleep yourself. The second life without dreams really runs along, unseen, with the same letters. All whole numbers, nothing leaves this page, and no claim about how brains sleep.</p></div>
+</main>
+<script>
+/*ENGINE*/
+// The gel in JavaScript: the same steps as src/line, book, ways and body (without armour and twins). oracles/page_replay.js compares the two.
+const NEVER = 1 << 24;
+function Sheet(k) { const side = 1 << k; return { k, side, n: side * side - 1 }; }
+function round(z, p) { while (p >= z.n) p -= z.n; while (p < 0) p += z.n; return p; }
+
+// ---- The book ----
+function Book(k, full) {
+  const z = Sheet(k), b = { z, time: [0, 1, 2], law: [], sits: [], born: [] };
+  for (let j = 1; j <= k; j++) { if (j > 1) b.time.push(1 << j); if (j < k && (full || j === 1 || j === k - 1)) b.time.push(3 << (j - 1)); }
+  b.rungs = b.time.length;
+  for (let r = 0; r < b.rungs; r++) b.sits.push([]);
+  for (let m = 0; m < b.rungs; m++) for (let j = 0; j < k; j++) {
+    const early = b.time.indexOf(b.time[m] - (1 << j)), late = b.time.indexOf(b.time[m] + (1 << j));
+    if (early < 0 || late < 0) continue;
+    const c = b.law.length;
+    b.law.push({ early, mid: m, late, s: [round(z, 1 << j), round(z, z.side << j)] });
+    for (const r of [early, m, late]) b.sits[r].push({ c, mid: r === m });
+  }
+  for (let r = 2; r < b.rungs; r++) b.law.forEach((c, i) => { if (c.late === r && b.time[c.mid] < b.time[r] && b.time[c.early] < b.time[r]) b.born[r] = i; });
+  b.checks = b.law.length;
+  b.cells = new Uint32Array(b.rungs * z.n); b.lost = new Uint32Array(z.n);
+  b.missing = new Uint8Array(b.checks * z.n); b.wrong = new Uint32Array(b.checks * z.n); b.queue = new Int32Array(b.checks * z.n);
+  b.fare = new Int32Array(b.rungs * z.n); b.via = new Int32Array(b.rungs * z.n);
+  return b;
+}
+function six(b, j, p, out) {
+  const z = b.z, c = b.law[j], m = c.mid * z.n;
+  out[0] = c.early * z.n + p; out[1] = c.late * z.n + p;
+  out[2] = m + round(z, p + c.s[0]); out[3] = m + round(z, p - c.s[0]); out[4] = m + round(z, p + c.s[1]); out[5] = m + round(z, p - c.s[1]);
+  return out;
+}
+function checksOf(b, r, p, out) {
+  let m = 0; const z = b.z;
+  for (const q of b.sits[r]) {
+    if (!q.mid) { out[m++] = q.c * z.n + p; continue; }
+    const s = b.law[q.c].s;
+    out[m++] = q.c * z.n + round(z, p + s[0]); out[m++] = q.c * z.n + round(z, p - s[0]); out[m++] = q.c * z.n + round(z, p + s[1]); out[m++] = q.c * z.n + round(z, p - s[1]);
+  }
+  return m;
+}
+function settle(b) {
+  const n = b.z.n, done = new Set([0, 1]), e = new Int32Array(6);
+  while (done.size < b.rungs) for (let r = 2; r < b.rungs; r++) {
+    const j = b.born[r], c = b.law[j];
+    if (done.has(r) || !done.has(c.mid) || !done.has(c.early)) continue;
+    for (let p = 0; p < n; p++) { six(b, j, p, e); b.cells[e[1]] = b.cells[e[0]] ^ b.cells[e[2]] ^ b.cells[e[3]] ^ b.cells[e[4]] ^ b.cells[e[5]]; }
+    done.add(r);
+  }
+}
+const isLost = (b, x) => b.lost[x % b.z.n] >>> (x / b.z.n | 0) & 1;
+function look(b) {
+  const n = b.z.n, e = new Int32Array(6);
+  for (let j = 0; j < b.checks; j++) for (let p = 0; p < n; p++) {
+    let m = 0, v = 0; six(b, j, p, e);
+    for (let i = 0; i < 6; i++) { m += isLost(b, e[i]); v ^= b.cells[e[i]]; }
+    b.missing[j * n + p] = m; b.wrong[j * n + p] = v;
+  }
+}
+function doubt(b, strict, f) {
+  const n = b.z.n, all = b.checks * n, at = new Int32Array(64), before = f.doubted;
+  let trouble = false;
+  for (let i = 0; i < all; i++) if (b.wrong[i] !== 0 && b.missing[i] === 0) { trouble = true; break; }
+  if (!trouble && !strict) return false;
+  for (let r = 0; r < b.rungs; r++) for (let p = 0; p < n; p++) {
+    if (b.lost[p] >>> r & 1) continue;
+    const m = checksOf(b, r, p, at); let good = false, bad = false;
+    for (let i = 0; i < m; i++) if (b.missing[at[i]] === 0) { if (b.wrong[at[i]] === 0) good = true; else bad = true; }
+    if (!good && (bad || strict)) { b.lost[p] |= 1 << r; b.cells[r * n + p] = 0; f.doubted++; }
+  }
+  return f.doubted > before;
+}
+function grow(b, f) { // f.order: the cells in the order in which they grew back, f.ends: where each round ends
+  const n = b.z.n, at = new Int32Array(64), e = new Int32Array(6); let head = 0, tail = 0;
+  for (let c = 0; c < b.checks * n; c++) if (b.missing[c] === 1) b.queue[tail++] = c;
+  while (head < tail) {
+    for (const end = tail; head < end; head++) {
+      const c = b.queue[head]; if (b.missing[c] !== 1) continue;
+      six(b, c / n | 0, c % n, e);
+      for (let i = 0; i < 6; i++) {
+        const x = e[i]; if (!isLost(b, x)) continue;
+        const r = x / n | 0, p = x % n, v = b.wrong[c];
+        b.lost[p] &= ~(1 << r); b.cells[x] ^= v; f.order.push(x);
+        const m = checksOf(b, r, p, at);
+        for (let y = 0; y < m; y++) { b.wrong[at[y]] ^= v; if (--b.missing[at[y]] === 1) b.queue[tail++] = at[y]; }
+        break;
+      }
+    }
+    f.ends.push(f.order.length);
+  }
+}
+function mend(b) {
+  const n = b.z.n;
+  for (let p = 0; p < n; p++) for (let r = 0; r < b.rungs; r++) if (b.lost[p] >>> r & 1) b.cells[r * n + p] = 0;
+  const cells = b.cells.slice(), lost = b.lost.slice(); let f;
+  for (const strict of [false, true]) {
+    f = { doubted: 0, order: [], ends: [], strict };
+    if (strict) { b.cells.set(cells); b.lost.set(lost); }
+    look(b); if (doubt(b, strict, f)) look(b);
+    grow(b, f);
+    f.whole = b.lost.every(x => x === 0) && b.wrong.every(x => x === 0);
+    if (f.whole) break;
+  }
+  return f;
+}
+function fares(b) {
+  const n = b.z.n, e = new Int32Array(6), F = b.fare;
+  for (let x = 0; x < b.rungs * n; x++) F[x] = isLost(b, x) ? NEVER : 1;
+  for (let again = true; again;) {
+    again = false;
+    for (let j = 0; j < b.checks; j++) for (let p = 0; p < n; p++) {
+      six(b, j, p, e); let sum = 0; for (let i = 0; i < 6; i++) sum += F[e[i]];
+      if (sum === 6 || sum >= 2 * NEVER) continue;
+      for (let i = 0; i < 6; i++) if (sum - F[e[i]] < F[e[i]]) { F[e[i]] = sum - F[e[i]]; b.via[e[i]] = j * n + p; again = true; break; }
+    }
+  }
+}
+function questions(b, x0, most) { // null: it cannot be told, or it takes too many
+  if (b.fare[x0] >= NEVER) return null;
+  const n = b.z.n, ask = [x0], e = new Int32Array(6);
+  for (;;) {
+    let d = -1; ask.forEach((x, i) => { if (b.fare[x] > 1 && (d < 0 || b.fare[x] > b.fare[ask[d]])) d = i; });
+    if (d < 0) return ask;
+    const x = ask[d]; ask[d] = ask[ask.length - 1]; ask.pop();
+    six(b, b.via[x] / n | 0, b.via[x] % n, e);
+    for (let i = 0; i < 6; i++) { if (e[i] === x) continue; const o = ask.indexOf(e[i]); if (o >= 0) { ask[o] = ask[ask.length - 1]; ask.pop(); continue; } if (ask.length === most) return null; ask.push(e[i]); }
+  }
+}
+
+// ---- The ways ----
+const FREE = 0, LEFT_HAND = 1, RIGHT_HAND = 2, CLOSED = 13, FEED = 3;
+function beside(z, p, way) {
+  const x = p & (z.side - 1);
+  if (way === 0) return x < z.side - 1 ? p + 1 : -1;
+  if (way === 1) return p < z.side * (z.side - 1) ? p + z.side : -1;
+  if (way === 2) return x > 0 ? p - 1 : -1;
+  return p >= z.side ? p - z.side : -1;
+}
+const apart = (z, p, q) => Math.abs((p & (z.side - 1)) - (q & (z.side - 1))) + Math.abs((p >> z.k) - (q >> z.k));
+function isOpen(z, dead, p, way) { const q = beside(z, p, way); return q >= 0 && dead[q] === 0; }
+function nearer(z, p, to) { const x = (to & (z.side - 1)) - (p & (z.side - 1)), y = (to >> z.k) - (p >> z.k); return [x === 0 ? -1 : x > 0 ? 0 : 2, y === 0 ? -1 : y > 0 ? 1 : 3]; }
+function along(z, dead, w) {
+  const side = w.mode === LEFT_HAND ? -1 : 1;
+  for (let r = 0; r < 4; r++) { const turn = side * (1 - r), way = w.head + turn & 3; if (isOpen(z, dead, w.at, way)) { w.turns += turn; return way; } }
+  return -1;
+}
+function think(z, dead, w, likes) { // [what, way]
+  if (w.at === w.to) return ['ARRIVED', 0];
+  if (w.mode !== FREE && apart(z, w.at, w.to) < w.best) w.mode = FREE;
+  if (w.mode === FREE) {
+    const can = nearer(z, w.at, w.to).map(c => c >= 0 && isOpen(z, dead, w.at, c) ? c : -1);
+    if (can[0] < 0 && can[1] < 0) return ['WALL', 0];
+    if (can[0] < 0) return ['STEP', can[1]];
+    if (can[1] < 0) return ['STEP', can[0]];
+    const a = likes >> can[0] & 1, c = likes >> can[1] & 1;
+    if (a !== c) return ['STEP', a > c ? can[0] : can[1]];
+    return ['STEP', w.head === can[1] ? can[1] : can[0]];
+  }
+  const way = along(z, dead, w);
+  return way < 0 || w.at === w.met && way === w.first ? ['NO_WAY', 0] : ['STEP', way];
+}
+function takeHand(z, dead, w, left) {
+  const m = nearer(z, w.at, w.to), wall = m[0] >= 0 ? m[0] : m[1];
+  w.mode = left ? LEFT_HAND : RIGHT_HAND; w.best = apart(z, w.at, w.to); w.met = w.at; w.head = (left ? wall + 1 : wall - 1) & 3;
+  const way = along(z, dead, w); w.turns = 0;
+  if (way < 0) return ['NO_WAY', 0];
+  w.first = way; return ['STEP', way];
+}
+
+// ---- The body ----
+const GOOD = { wade: 3, lanes: 6, life: 64, hunger: 24, call: 32, tubes: true, slip: false };
+function Body(k, h, crumbs, slots) {
+  const z = Sheet(k), n = z.n + 1, b = { z, h: { ...GOOD, ...h }, dead: new Uint8Array(n), goo: new Int32Array(n).fill(crumbs), thick: [new Int16Array(n), new Int16Array(n)], life: [new Int16Array(n), new Int16Array(n)],
+    hungry: new Uint8Array(n), old: new Uint8Array(n), used: new Uint8Array(4 * n), letters: new Array(slots).fill(null), reports: [], now: 0, weather: 0, scent: [] };
+  b.dead[z.n] = 1; b.goo[z.n] = 0;
+  for (let i = 0; i < 16; i++) b.scent.push({ goal: -1, heat: 0, since: 0, call: 0, far: new Uint16Array(n), num: new Uint8Array(n), way: new Uint8Array(n), front: new Int32Array(n), tubeAt: 0, gooAt: 0, end: 0 });
+  return b;
+}
+function matter(b) { let m = 0; for (let p = 0; p <= b.z.n; p++) m += b.goo[p] + b.thick[0][p] + b.thick[1][p]; return m; }
+function send(b, from, to, name, load) {
+  if (b.dead[from]) return false;
+  const i = b.letters.indexOf(null); if (i < 0) return false;
+  b.letters[i] = { at: from, to, from, mode: 0, head: 0, best: 0, met: 0, first: 0, turns: 0, name, load, weather: 0, rest: 0, steps: 0, trail: 0, heard: 0 };
+  return true;
+}
+const tubeOf = (z, p, way) => way === 0 ? [0, p] : way === 1 ? [1, p] : way === 2 ? [0, p - 1] : [1, p - z.side];
+function closedTube(b, p, way) { const [w, q] = tubeOf(b.z, p, way); return b.thick[w][q] >= CLOSED; }
+function warm(b, goal) {
+  let cold = b.scent[0];
+  for (const s of b.scent) { if (s.goal === goal) { s.heat = Math.min(s.heat + 256, 4096); return; } if (s.heat < cold.heat) cold = s; }
+  if (cold.heat > 0 || b.h.call === 0) return;
+  cold.goal = goal; cold.heat = 256; cold.since = -1; cold.end = 0; cold.far.fill(0); cold.num.fill(0); cold.way.fill(4);
+}
+function callOut(b) {
+  const z = b.z;
+  for (const s of b.scent) {
+    if (s.goal < 0) continue;
+    if (s.heat > 0) s.heat--;
+    if (b.dead[s.goal]) continue;
+    if (s.since < 0 || s.gooAt === s.end && b.now - s.since >= b.h.call && s.heat > 0) {
+      s.since = b.now; s.tubeAt = 0; s.gooAt = 0; s.call = s.call + 1 & 255; s.far[s.goal] = 0; s.num[s.goal] = s.call; s.way[s.goal] = 0; s.front[0] = s.goal; s.end = 1; continue;
+    }
+    const pass = (p, tubes) => { for (let w = 0; w < 4; w++) {
+      const q = beside(z, p, w);
+      if (q < 0 || b.dead[q] || s.num[q] === s.call && s.way[q] < 4 || tubes && !closedTube(b, p, w)) continue;
+      s.far[q] = Math.min(b.now - s.since, 65535); s.num[q] = s.call; s.way[q] = w + 2 & 3; s.front[s.end++] = q;
+    } };
+    const end = s.end;
+    for (; s.tubeAt < end; s.tubeAt++) if (!b.dead[s.front[s.tubeAt]]) pass(s.front[s.tubeAt], b.h.wade > 1);
+    for (; s.gooAt < end && b.now - s.since - s.far[s.front[s.gooAt]] >= b.h.wade; s.gooAt++) if (!b.dead[s.front[s.gooAt]]) pass(s.front[s.gooAt], false);
+  }
+}
+function sniff(b, l) {
+  for (const s of b.scent) {
+    if (s.goal !== l.to) continue;
+    const far = s.far[l.at], call = s.num[l.at], way = s.way[l.at];
+    if (way > 3 || call === l.heard && far >= l.trail || !isOpen(b.z, b.dead, l.at, way)) return -1;
+    if (call !== l.heard && (call - l.heard & 255) > 127 && l.trail !== 0) return -1;
+    l.trailNow = [far, call]; return way;
+  }
+  return -1;
+}
+function stepTo(b, l, way) {
+  const lane = 4 * l.at + way;
+  if (b.used[lane] >= b.h.lanes) return false;
+  b.used[lane]++;
+  const [w, q] = tubeOf(b.z, l.at, way);
+  b.life[w][q] = b.h.life; l.rest = b.thick[w][q] >= CLOSED ? 0 : b.h.wade - 1;
+  l.at = beside(b.z, l.at, way); l.head = way; l.steps = l.steps + 1 & 65535;
+  return true;
+}
+function letters(b) {
+  const z = b.z; b.used.fill(0);
+  for (let i = 0; i < b.letters.length; i++) {
+    let l = b.letters[i]; if (!l) continue;
+    if (b.dead[l.at]) { b.reports.push({ news: 'FELL_IN', letter: l }); b.letters[i] = null; continue; }
+    if (l.rest > 0) { l.rest--; continue; }
+    if (l.mode !== FREE && l.weather !== b.weather) l.mode = FREE;
+    let likes = 0;
+    if (b.h.tubes) for (let w = 0; w < 4; w++) if (beside(z, l.at, w) >= 0 && closedTube(b, l.at, w)) likes |= 1 << w;
+    const before = { ...l }, s = sniff(b, l);
+    if (s >= 0 && l.at !== l.to) { [l.trail, l.heard] = l.trailNow; l.mode = FREE; const was = { ...before }; if (!stepTo(b, l, s)) b.letters[i] = was; continue; }
+    let [what, way] = think(z, b.dead, l, likes);
+    if (what === 'WALL') { l.weather = b.weather; [what, way] = takeHand(z, b.dead, l, false); }
+    if (what === 'ARRIVED') { warm(b, l.at); b.reports.push({ news: 'ARRIVED', letter: l }); b.letters[i] = null; }
+    else if (what === 'NO_WAY') { b.reports.push({ news: 'NO_WAY', shutIn: l.turns === (l.mode === LEFT_HAND ? -4 : 4), letter: l }); b.letters[i] = null; }
+    else if (!stepTo(b, l, way)) { if (before.mode === FREE && l.mode !== FREE) l.mode = FREE; else { before.weather = l.weather; b.letters[i] = before; } }
+  }
+}
+function tear(b, middle, radius) {
+  const z = b.z, x = middle & (z.side - 1), y = middle >> z.k;
+  const near = (p, r) => { const dx = (p & (z.side - 1)) - x, dy = (p >> z.k) - y; return dx * dx + dy * dy <= r * r; };
+  for (let p = 0; p < z.n; p++) if (near(p, radius)) b.dead[p]++;
+  let pushed = 0;
+  for (let p = 0; p < z.n; p++) {
+    if (b.dead[p]) { pushed += b.goo[p]; b.goo[p] = 0; }
+    for (let w = 0; w < 2; w++) {
+      const q = beside(z, p, w), t = b.thick[w][p];
+      if (q < 0 || t === 0 || !b.dead[p] && !b.dead[q]) continue;
+      if (!b.dead[p]) b.goo[p] += t; else if (!b.dead[q]) b.goo[q] += t; else pushed += t;
+      b.thick[w][p] = 0; b.life[w][p] = 0;
+    }
+  }
+  for (let wide = radius + 1; pushed > 0 && wide < 3 * z.side; wide++) for (let again = true; again && pushed > 0;) { again = false; for (let p = 0; p < z.n; p++) if (pushed > 0 && !b.dead[p] && near(p, wide)) { b.goo[p]++; pushed--; again = true; } }
+  b.weather = b.weather + 1 & 65535;
+}
+function close(b, middle, radius) {
+  const z = b.z, x = middle & (z.side - 1), y = middle >> z.k;
+  for (let p = 0; p < z.n; p++) { const dx = (p & (z.side - 1)) - x, dy = (p >> z.k) - y; if (dx * dx + dy * dy <= radius * radius) b.dead[p]--; }
+  b.weather = b.weather + 1 & 65535;
+}
+function crumbs(b) {
+  const z = b.z, n = z.n;
+  [b.hungry, b.old] = [b.old, b.hungry]; const H = b.hungry, O = b.old;
+  for (let p = 0; p < n; p++) { let h = 1; for (let w = 0; w < 4; w++) { const q = beside(z, p, w); if (q >= 0 && O[q] > h) h = O[q]; } H[p] = h - 1; }
+  for (let w = 0; w < 2; w++) for (let p = 0; p < n; p++) {
+    const T = b.thick[w], L = b.life[w]; if (T[p] === 0 && L[p] === 0) continue;
+    const q = w === 0 ? p + 1 : p + z.side;
+    if (L[p] > 0) {
+      L[p]--; if (T[p] >= CLOSED || b.dead[p] || b.dead[q]) continue;
+      for (const e of [p, q]) { const m = Math.min(CLOSED - T[p], FEED, b.goo[e]); b.goo[e] -= m; T[p] += m; }
+      if (T[p] < CLOSED) for (const e of [p, q]) if (b.goo[e] < FEED) H[e] = b.h.hunger;
+    } else if (T[p] < CLOSED || Math.max(H[p], H[q]) > 0) { const m = Math.min(T[p], FEED); T[p] -= m; b.goo[p] += m >> 1; b.goo[q] += m - (m >> 1); }
+  }
+  const w = b.now & 1, second = b.now >> 1 & 1;
+  for (let p = 0; p < n; p++) {
+    if (((w === 0 ? p & (z.side - 1) : p >> z.k) & 1) !== second) continue;
+    const q = beside(z, p, w); if (q < 0 || b.dead[p] || b.dead[q]) continue;
+    const all = b.goo[p] + b.goo[q];
+    b.goo[p] = H[q] > H[p] ? 0 : H[p] > H[q] ? all : all + (b.now >> 2 & 1) >> 1; b.goo[q] = all - b.goo[p];
+  }
+}
+function live(b) { b.reports = []; callOut(b); letters(b); if (b.h.tubes) crumbs(b); b.now++; }
+// Gels inside gels in JavaScript: the same steps as src/nest.odin and src/maps.odin, on top of base camp's engine.js. oracles/page_replay.js compares the two.
+// The page does not have the cures by voting, so it may leave alone what the library heals.
+function Nest(ks) {
+  const t = { ks, layers: ks.length, total: 1 << 2 * ks.reduce((a, b) => a + b, 0), side: 1 << ks.reduce((a, b) => a + b, 0), book: [], shift: [], first: [], rungs: 2 };
+  let at = 0;
+  for (const k of ks) { const b = Book(k, true); t.book.push(b); t.shift.push(at); t.first.push(t.rungs); at += 2 * k; t.rungs += b.rungs - 2; }
+  t.cells = new Uint32Array(t.rungs * t.total); t.lost = new Uint32Array(t.total);
+  t.doubt = new Uint8Array(t.total); t.sure = new Uint8Array(t.total); t.tried = new Map();
+  t.is = new Uint8Array(t.total); for (let p = 0; p < t.total; p++) t.is[p] = ks.every((k, i) => (p >> t.shift[i] & t.book[i].z.n) !== t.book[i].z.n) ? 1 : 0;
+  t.starts = ks.map((k, i) => { const s = []; for (let p = 0; p < t.total; p++) if (t.is[p] && (p >> t.shift[i] & t.book[i].z.n) === 0) s.push(p); return s; });
+  t.echo = ks.map((k, i) => [0, 1].map(from => { const b = t.book[i]; b.cells.fill(0); b.cells[from * b.z.n] = 1; settle(b); const e = []; for (let x = 2 * b.z.n; x < b.cells.length; x++) if (b.cells[x]) e.push([x / b.z.n | 0, x % b.z.n]); return e; }));
+  return t;
+}
+const rowOf = (t, i, r) => r < 2 ? r : t.first[i] + r - 2;
+function fetchFibre(t, i, p) { const b = t.book[i], n = b.z.n, s = t.shift[i]; for (let r = 0; r < b.rungs; r++) { const at = rowOf(t, i, r) * t.total + p; for (let x = 0; x < n; x++) b.cells[r * n + x] = t.cells[at + (x << s)]; } return b; }
+function settleNest(t) {
+  for (let i = 0; i < t.layers; i++) for (const p of t.starts[i]) {
+    const b = fetchFibre(t, i, p), n = b.z.n; settle(b);
+    for (let r = 2; r < b.rungs; r++) { const at = rowOf(t, i, r) * t.total + p; for (let x = 0; x < n; x++) t.cells[at + (x << t.shift[i])] = b.cells[r * n + x]; }
+  }
+}
+function writeCell(t, p, moment, change) { // tells how many cells were touched
+  t.cells[moment * t.total + p] ^= change; let touched = 1;
+  for (let i = 0; i < t.layers; i++) {
+    const n = t.book[i].z.n, s = t.shift[i], x = p >> s & n, start = p - (x << s);
+    for (const [r, y] of t.echo[i][moment]) t.cells[rowOf(t, i, r) * t.total + start + ((x + y >= n ? x + y - n : x + y) << s)] ^= change;
+    touched += t.echo[i][moment].length;
+  }
+  return touched;
+}
+function soundFibre(b) { const e = new Int32Array(6), n = b.z.n, c = b.cells; for (let j = 0; j < b.checks; j++) for (let p = 0; p < n; p++) { six(b, j, p, e); if (c[e[0]] ^ c[e[1]] ^ c[e[2]] ^ c[e[3]] ^ c[e[4]] ^ c[e[5]]) return false; } return true; }
+function brokenNest(t) { let n = 0; for (let i = 0; i < t.layers; i++) for (const p of t.starts[i]) if (!soundFibre(fetchFibre(t, i, p))) n++; return n; }
+// tell(layer, first place of the fibre, places in the order in which they came back) for every fibre that changed
+function mendNest(t, tell = () => {}) {
+  t.doubt.fill(0); t.sure.fill(0); t.tried.clear();
+  const f = { whole: false, rounds: 0, alone: 0, helped: 0, left: 0, doubted: 0 }; let trust = false;
+  for (;;) {
+    let moved = false;
+    for (let i = 0; i < t.layers; i++) for (const p of t.starts[i]) if (mendFibre(t, i, p, trust, f, tell)) moved = true;
+    f.rounds++; f.left = f.doubted = 0;
+    for (let p = 0; p < t.total; p++) { for (let l = t.lost[p]; l; l &= l - 1) f.left++; if (t.doubt[p]) f.doubted++; }
+    if (!f.left && !f.doubted) { f.whole = !moved || brokenNest(t) === 0; if (f.whole || !moved) return f; }
+    if (!moved) { if (trust) return f; trust = true; } else trust = false;
+    if (f.rounds === 40) return f;
+  }
+}
+function mendFibre(t, i, p, trust, f, tell) {
+  const b = t.book[i], n = b.z.n, s = t.shift[i], all = (1 << b.rungs) - 1, bit = 1 << i;
+  let some = false, none = true, vouched = true;
+  for (let x = 0; x < n; x++) {
+    const q = p + (x << s), l = t.lost[q]; let m = (l & 3 | l >>> t.first[i] << 2) & all, others = false;
+    for (let j = 0; j < t.layers; j++) if (j !== i) { const o = q - ((q >> t.shift[j] & t.book[j].z.n) << t.shift[j]); if (!trust && t.doubt[o] >> j & 1) m |= 3; if (t.sure[o] >> j & 1) others = true; }
+    if (!others || m & 3) vouched = false;
+    b.lost[x] = m; if (m) some = true; if (m !== all) none = false;
+  }
+  if (none) return false;
+  fetchFibre(t, i, p);
+  if (!some && soundFibre(b)) { const was = t.doubt[p] & bit; t.doubt[p] &= ~bit; t.sure[p] |= bit; return was !== 0; }
+  let look = vouched ? 7 : 3; for (let r = 0; r < b.rungs; r++) for (let x = 0; x < n; x++) { look = Math.imul(look ^ (b.lost[x] >>> r & 1 ? 0 : b.cells[r * n + x] + 1), 0x5bd1e995); look ^= look >>> 15; }
+  const key = p * 4 + i; if (t.tried.get(key) === look) return false;
+  let whole = vouched && follows(b, false), order = null;
+  if (!whole) {
+    const lost = b.lost.slice(), m = mend(b); whole = m.whole; order = m.order;
+    if (!whole && vouched) { fetchFibre(t, i, p); whole = follows(b, true); }
+    if (!whole) {
+      t.tried.set(key, look); t.sure[p] &= ~bit;
+      fetchFibre(t, i, p); b.lost.set(lost); for (let r = 0; r < b.rungs; r++) for (let x = 0; x < n; x++) if (lost[x] >>> r & 1) b.cells[r * n + x] = 0;
+      globalLook(b); let wrong = false; for (let c = 0; !wrong && c < b.checks * n; c++) if (b.wrong[c] && b.missing[c] === 0) wrong = true;
+      if (!wrong) { const g = { order: [], ends: [] }; grow(b, g); order = g.order; for (let c = 0; !wrong && c < b.checks * n; c++) if (b.wrong[c] && b.missing[c] === 0) wrong = true; }
+      if (wrong) { const was = t.doubt[p] & bit; t.doubt[p] |= bit; return was === 0; }
+    }
+  }
+  let moved = false;
+  if (t.doubt[p] & bit) { moved = true; t.doubt[p] &= ~bit; }
+  if (whole) { t.sure[p] |= bit; if (i === 0 && f.rounds === 0) f.alone++; else f.helped++; }
+  for (let r = 0; r < b.rungs; r++) {
+    const row = rowOf(t, i, r);
+    for (let x = 0; x < n; x++) {
+      const q = p + (x << s), c = row * t.total + q;
+      if (b.lost[x] >>> r & 1) continue;
+      const gone = t.lost[q] >>> row & 1;
+      if (gone || t.cells[c] !== b.cells[r * n + x]) {
+        if (!gone && r < 2) for (let j = 0; j < t.layers; j++) if (j !== i) t.sure[q - ((q >> t.shift[j] & t.book[j].z.n) << t.shift[j])] &= ~(1 << j);
+        t.cells[c] = b.cells[r * n + x]; t.lost[q] &= ~(1 << row); moved = true;
+      }
+    }
+  }
+  if (moved) tell(i, p, order);
+  return moved;
+}
+const globalLook = b => look(b); // inside mendFibre `look` is something else
+function follows(b, anyway) {
+  const n = b.z.n, was = b.cells.slice(); let there = 0, agree = 0;
+  settle(b);
+  for (let r = 2; r < b.rungs; r++) for (let x = 0; x < n; x++) if (!(b.lost[x] >>> r & 1)) { there++; if (b.cells[r * n + x] === was[r * n + x]) agree++; }
+  if (2 * agree < there && !anyway) { b.cells.set(was); return false; }
+  b.lost.fill(0); return true;
+}
+
+// ---- Two maps ----
+const UNHEARD = 1 << 30;
+function besideNest(t, p, way) {
+  let q = p;
+  for (let i = 0; i < t.layers; i++) {
+    const z = t.book[i].z, c = p >> t.shift[i] & z.n, d = beside(z, c, way);
+    if (d >= 0) return q + (d - c << t.shift[i]);
+    const e = way === 0 ? c - (z.side - 1) : way === 2 ? c + (z.side - 1) : way === 1 ? c & z.side - 1 : c | z.side - 1 << z.k;
+    q += e - c << t.shift[i];
+  }
+  return -1;
+}
+function xy(t, p) { let x = 0, y = 0; for (let i = t.layers - 1; i >= 0; i--) { const z = t.book[i].z, c = p >> t.shift[i] & z.n; x = x << z.k | c & z.side - 1; y = y << z.k | c >> z.k; } return [x, y]; }
+function spot(t, x, y) { let p = 0; for (let i = 0; i < t.layers; i++) { const z = t.book[i].z; p |= ((y & z.side - 1) << z.k | x & z.side - 1) << t.shift[i]; x >>= z.k; y >>= z.k; } return p; }
+function Rooms(t) { const m = { t, small: t.book[0].z.n + 1, dead: new Uint8Array(t.total), room: new Int32Array(t.total).fill(-1), queue: new Int32Array(t.total), from: new Int32Array(t.book[0].z.n + 1) }; for (let p = 0; p < t.total; p++) if (!t.is[p]) m.dead[p] = 1; return m; }
+function lookRound(m, gel) {
+  const z = m.t.book[0].z, Q = m.queue;
+  for (let p = gel; p < gel + m.small; p++) m.room[p] = -1;
+  for (let first = gel; first < gel + m.small; first++) {
+    if (m.dead[first] || m.room[first] >= 0) continue;
+    m.room[first] = first; Q[0] = first; let tail = 1;
+    for (let head = 0; head < tail; head++) for (let w = 0; w < 4; w++) { const d = beside(z, Q[head] - gel, w); if (d >= 0 && !m.dead[gel + d] && m.room[gel + d] < 0) { m.room[gel + d] = first; Q[tail++] = gel + d; } }
+  }
+}
+function callRooms(m, goal, far) {
+  far.fill(UNHEARD); if (m.dead[goal]) return 0;
+  const z = m.t.book[0].z, Q = m.queue; far[m.room[goal]] = 0; Q[0] = m.room[goal]; let tail = 1;
+  for (let head = 0; head < tail; head++) {
+    const r = Q[head], gel = r & ~(m.small - 1);
+    for (let w = 0; w < 4; w++) for (let i = 0; i < z.side; i++) {
+      const p = gel + (w === 0 ? i << z.k | z.side - 1 : w === 2 ? i << z.k : w === 1 ? z.side - 1 << z.k | i : i);
+      if (m.room[p] !== r) continue;
+      const q = besideNest(m.t, p, w); if (q < 0 || m.dead[q] || far[m.room[q]] !== UNHEARD) continue;
+      far[m.room[q]] = far[r] + 1; Q[tail++] = m.room[q];
+    }
+  }
+  return tail;
+}
+function plan(m, far, from, goal) { // [what, places]
+  if (from === goal) return ['ARRIVED', []];
+  if (m.dead[from] || far[m.room[from]] === UNHEARD) return ['NO_WAY', []];
+  const t = m.t, z = t.book[0].z, gel = from & ~(m.small - 1), here = far[m.room[from]], F = m.from.fill(-1), Q = m.queue, [gx, gy] = xy(t, goal);
+  F[from - gel] = from - gel; Q[0] = from - gel; let best = UNHEARD, last = -1, door = -1, level = 0, end = 1, tail = 1;
+  search: for (let head = 0; head < tail; head++) {
+    if (head === end) { level++; end = tail; }
+    const c = Q[head]; if (here === 0 && gel + c === goal) { last = c; break search; }
+    for (let w = 0; w < 4; w++) {
+      const d = beside(z, c, w);
+      if (d >= 0) { if (!m.dead[gel + d] && F[d] < 0) { F[d] = c; Q[tail++] = d; } continue; }
+      if (here === 0) continue;
+      const q = besideNest(t, gel + c, w); if (q < 0 || m.dead[q] || far[m.room[q]] >= here) continue;
+      const [x, y] = xy(t, q), price = level + 1 + Math.abs(x - gx) + Math.abs(y - gy); if (price < best) { best = price; last = c; door = q; }
+    }
+  }
+  const path = []; for (let c = last; c !== from - gel; c = F[c]) path.push(gel + c); path.reverse(); if (door >= 0) path.push(door);
+  return ['STEP', path];
+}
+// The gel that dreams in JavaScript: the same steps as src/dream.odin and src/home.odin, on top of a00's engine.js and a01's nest.js. oracles/page_replay.js compares.
+const WINDOW = 128;
+function Dreamer(t, b) { const z = b.z, flat = new Int32Array(t.total); for (let p = 0; p < t.total; p++) { const [x, y] = xy(t, p); flat[p] = y << z.k | x; } const small = t.book[0].z.n + 1; return { t, b, flat, small, gels: t.book[1].z.n, homes: new Uint8Array(t.total / small).fill(homeOf(0, 0)), passed: new Int32Array(t.total / small) }; }
+const anatomy = (d, p) => (d.b.thick[0][d.flat[p]] >= CLOSED ? 1 : 0) | (d.b.thick[1][d.flat[p]] >= CLOSED ? 2 : 0);
+function note(d) { let n = 0; for (let p = 0; p < d.t.total; p++) if (d.t.is[p]) { const v = (d.t.cells[p] ^ anatomy(d, p)) & 3; if (v) { writeCell(d.t, p, 0, v); n++; } } return n; }
+function meltTube(b, w, f) { b.goo[f] += b.thick[w][f]; b.thick[w][f] = 0; b.life[w][f] = 0; }
+function forget(d, who) { const t = d.t; for (let p = 0; p < t.total; p++) if (who[p / d.small | 0] && t.is[p]) { t.lost[p] = (1 << t.rungs) - 1; for (let r = 0; r < t.rungs; r++) t.cells[r * t.total + p] = 0; meltTube(d.b, 0, d.flat[p]); meltTube(d.b, 1, d.flat[p]); } }
+const recall = d => mendNest(d.t).whole;
+function putBack(d) {
+  const { t, b } = d;
+  for (let p = 0; p < t.total; p++) if (t.is[p]) for (let w = 0; w < 2; w++) { const f = d.flat[p], q = beside(b.z, f, w); if (!(t.cells[p] >> w & 1)) meltTube(b, w, f); else if (q >= 0 && !b.dead[f] && !b.dead[q]) b.life[w][f] = Math.max(b.life[w][f], b.h.life); }
+}
+const bound = b => { let s = 0; for (const l of b.thick) for (const x of l) s += x; return s; };
+// new and old: {bound, ticks, least}. Whole numbers, and small enough for these to be exact
+function better(a, o) {
+  if (!a.least || !o.least || !o.bound) return false;
+  const u = BigInt(a.bound) * 10000n, s = BigInt(a.ticks) * BigInt(o.least) * 10000n, u0 = BigInt(o.bound), s0 = BigInt(o.ticks) * BigInt(a.least);
+  return u <= 10100n * u0 && s <= 10100n * s0 && u * s0 + s * u0 <= 19800n * u0 * s0;
+}
+function homeOf(v, doubt) { const a = v & 1, b = v >> 1 & 1, c = v >> 2 & 1; return v & 7 | (a ^ b) << 3 | (a ^ c) << 4 | (b ^ c) << 5 | doubt << 6; }
+function homeWord(x) { // [word, sure]
+  const a = x & 1, b = x >> 1 & 1, c = x >> 2 & 1, e = (x >> 3 & 1 ^ a ^ b) | (x >> 4 & 1 ^ a ^ c) << 1 | (x >> 5 & 1 ^ b ^ c) << 2;
+  return [(e === 3 ? x ^ 1 : e === 5 ? x ^ 2 : e === 6 ? x ^ 4 : x) & 7, e !== 7];
+}
+function tellHome(x, news) { const [v, sure] = homeWord(x), doubt = x >> 6; return sure && v === (news & 7) ? homeOf(v, 0) : doubt >= 2 ? homeOf(news, 0) : sure ? homeOf(v, doubt + 1) : x & 63 | doubt + 1 << 6; }
+function listen(d) { const u = d.b.used; for (let p = 0; p < d.t.total; p++) { const f = 4 * d.flat[p]; d.passed[p / d.small | 0] += u[f] + u[f + 1] + u[f + 2] + u[f + 3]; } }
+function speak(d) {
+  for (let g = 0; g < d.homes.length; g++) {
+    let road = 0, v = 0; for (let p = g * d.small; p < (g + 1) * d.small; p++) { const a = anatomy(d, p); road += (a & 1) + (a >> 1); }
+    while (v < 7 && road << 4 >= d.passed[g] * (v + 1) && road > 0) v++;
+    d.homes[g] = tellHome(d.homes[g], v); d.passed[g] = 0;
+  }
+}
+function canWake(d, who) { const b = d.t.book[1]; b.cells.fill(0); for (let x = 0; x < d.gels; x++) b.lost[x] = who[x] ? (1 << b.rungs) - 1 : 0; return mend(b).whole; }
+// dice: {s: BigInt}
+function fallAsleep(d, byWord, count, dice, who) {
+  who.fill(0); const refused = new Uint8Array(d.gels), ticket = x => { const [v] = homeWord(d.homes[x]); return byWord ? v * v : 1; }; let asleep = 0;
+  while (asleep < count) {
+    let all = 0; for (let x = 0; x < d.gels; x++) if (!who[x] && !refused[x]) all += ticket(x);
+    if (!all) break;
+    dice.s = BigInt.asUintN(64, dice.s * 6364136223846793005n + 1442695040888963407n);
+    let draw = Number((dice.s >> 32n) * BigInt(all) >> 32n);
+    for (let x = 0; x < d.gels; x++) { if (who[x] || refused[x]) continue; const w = ticket(x); if (draw >= w) { draw -= w; continue; } who[x] = 1; if (canWake(d, who)) asleep++; else { who[x] = 0; refused[x] = 1; } break; }
+  }
+  return asleep;
+}
+/*END OF ENGINE*/
+</script>
+<script>
+const $ = id => document.getElementById(id), S = 64, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, NIGHT = 1024, WATCH = 384;
+const cv = $('top'), g2 = cv.getContext('2d'), paper = document.createElement('canvas'); paper.width = paper.height = S; const pc = paper.getContext('2d'), image = pc.createImageData(S, S);
+let t, b, still, d, st, pairs, births, dice, who, asleep, tick, old, now, now0, nights, count, picture, chosen = 'homes', dream, dawn, waiting, frame = 0, ghost;
+const say = s => { $('say').textContent = s; };
+const rnd = n => Math.random() * n | 0;
+function scene() { // a small night
+  const c = document.createElement('canvas'); c.width = c.height = S; const q = c.getContext('2d'), sky = q.createLinearGradient(0, 0, 0, S);
+  ['#1a1440', '#43327a', '#94588f', '#d58a78'].forEach((v, i) => sky.addColorStop(i / 3, v)); q.fillStyle = sky; q.fillRect(0, 0, S, S);
+  q.fillStyle = '#fff2c4'; q.beginPath(); q.arc(47, 15, 7, 0, 7); q.fill(); q.fillStyle = '#2a1f5a'; q.beginPath(); q.arc(44, 13, 6.4, 0, 7); q.fill();
+  q.fillStyle = '#fff'; for (let i = 0; i < 26; i++) q.fillRect(i * 37 % 64, i * 23 % 34, 1, 1);
+  for (const [h, f, c1] of [[42, 5, '#4a2f66'], [50, 8, '#2e1d47'], [57, 11, '#1b112c']]) { q.fillStyle = c1; q.beginPath(); q.moveTo(0, S); for (let x = 0; x <= S; x++) q.lineTo(x, h + Math.sin(x / S * f + h) * 4); q.lineTo(S, S); q.fill(); }
+  return q.getImageData(0, 0, S, S).data;
+}
+function friends() { pairs = []; for (let i = 0; i < 8; i++) { let a, c; do { a = rnd(8); c = rnd(8); } while (a === c || pairs.some(p => p[0] === a && p[1] === c)); pairs.push([st[a], st[c]]); } }
+function start() {
+  t = Nest([3, 3]); b = Body(6, { slip: true }, 4, 256); still = Body(6, { slip: true }, 4, 256); d = Dreamer(t, b); const px = scene(); picture = new Uint32Array(4096);
+  for (let p = 0; p < 4096; p++) { const f = d.flat[p]; if (!t.is[p]) { b.dead[f] = still.dead[f] = 1; b.goo[f] = still.goo[f] = 0; continue; } t.cells[p] = picture[p] = (px[4 * f] << 16 | px[4 * f + 1] << 8 | px[4 * f + 2]) & ~3; t.cells[4096 + p] = Math.random() * 16777216; }
+  settleNest(t); st = []; for (let j = 0; st.length < 8 && j < 9999; j++) { const q = rnd(4095); if (!b.dead[q] && st.every(x => apart(b.z, x, q) >= 13)) st.push(q); }
+  friends(); births = new Int32Array(65536); dice = { s: BigInt(rnd(1e9)) }; who = new Uint8Array(64); asleep = false; tick = 0; old = null; now = zero(); now0 = zero(); nights = []; count = { home: 0, kept: 0, back: 0 }; dream = 0; waiting = false; ghost = null; dawn = null;
+  say('At first the letters wade through goo. Roads grow where they walk.'); chart(); for (const x of ['up', 'base', 'slow']) $(x).textContent = '–';
+}
+const zero = () => ({ bound: 0, ticks: 0, least: 0 });
+function lieDown(only) {
+  if (asleep) { say('They are asleep already. Shh.'); return; }
+  if (!old) { say('It is still growing up. One quiet evening first.'); waiting = true; return; }
+  let n; note(d); ghost = [new Uint8Array(4096), new Uint8Array(4096)]; for (let p = 0; p < 4096; p++) { const a = anatomy(d, p); ghost[0][d.flat[p]] = a & 1; ghost[1][d.flat[p]] = a >> 1; }
+  if (only !== undefined) { who.fill(0); who[only] = 1; n = 1; } else n = fallAsleep(d, chosen === 'homes', chosen === 'half' ? 31 : 8, dice, who);
+  if (!n) { if (chosen === 'homes') say('No home says that anything old lies about. Nobody has to dream.'); dream = 0; tick0 = tick; return; }
+  forget(d, who); asleep = true; tick0 = tick; now = zero(); now0 = zero();
+  say(`${n} small gel${n > 1 ? 's' : ''} asleep. Picture, past and roads are gone there. The thin lines are what the others remember.`);
+}
+let tick0 = 0;
+function wakeUp() {
+  const sleepers = who.slice(), whole = recall(d), blind = old.bound === 1e9, good = better(now, old); asleep = false; let same = whole;
+  for (let p = 0; p < 4096; p++) if (t.is[p] && (t.cells[p] & ~3) >>> 0 !== picture[p]) same = false;
+  if (good) { note(d); count.kept++; } else { putBack(d); count.back++; }
+  const less = Math.round((1 - now.bound / old.bound) * 1000) / 10;
+  if (good) old = now;
+  nights.push([old.bound / 24, now0.bound / 24]); if (nights.length > 24) nights.shift(); chart();
+  dawn = { sleepers, at: 40, good }; ghost = null;
+  say((blind ? 'The world changed while they slept, so nobody can compare. The new roads stay.' : good ? (less > 0 ? `A good dream: ${less.toFixed(1)} % less matter in the roads, and it stays.` : 'A good dream: the letters are faster now, and it stays.') : 'Not better than before. The others give the old roads back.') + (same ? ' The picture is back, every bit of it.' : ' But the picture is not whole. That should never happen!'));
+}
+function day() {
+  tick++; const since = tick - tick0;
+  if (tick === 2048) { tick0 = tick; now = zero(); now0 = zero(); }
+  if (tick % 4 === 0) { const p = pairs[tick / 4 % 8], name = tick / 4 % 65000 + 1; births[name] = tick; send(b, p[0], p[1], name, name); send(still, p[0], p[1], name, name); }
+  live(b); live(still); listen(d); if (tick % WINDOW === 0) speak(d);
+  const look_ = tick > 2048 && since > NIGHT - WATCH && since <= NIGHT;
+  for (const x of b.reports) if (x.news === 'ARRIVED') { count.home++; if (look_) { now.ticks += b.now - births[x.letter.name]; now.least += apart(b.z, x.letter.from, x.letter.to); } }
+  if (look_ && tick % 16 === 0) { now.bound += bound(b); now0.bound += bound(still); }
+  if (tick > 2048 && since === NIGHT) {
+    if (now.ticks) $('slow').textContent = (now.ticks / now.least).toFixed(2) + ' ×';
+    if (asleep) wakeUp(); else { const first = !old; old = now; note(d); nights.push([now.bound / 24, now0.bound / 24]); if (nights.length > 24) nights.shift(); chart(); if (first) say('Grown up. Now it has something to dream about.'); }
+    tick0 = tick; now = zero(); now0 = zero(); dream = 60;
+  }
+  if (tick > 2048 && !asleep && old && since === 90 && ($('self').ariaPressed === 'true' || waiting)) { waiting = false; lieDown(); }
+}
+function chart() {
+  const svg = $('nights'), n = nights.length; if (!n) { svg.innerHTML = '<text x="160" y="66" text-anchor="middle">the first night is still to come</text>'; return; }
+  const top_ = Math.max(...nights.flat()) * 1.08, X = i => 40 + (n > 1 ? i / (n - 1) : 0) * 268, Y = v => 112 - v / top_ * 100;
+  let s = ''; const step_ = top_ > 4000 ? 2000 : top_ > 1800 ? 1000 : 500; for (let v = 0; v <= top_; v += step_) s += `<line x1="40" x2="308" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff18"/><text x="34" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (const [k, c, name] of [[1, '#8d9bd6', 'without dreams'], [0, '#ffc94d', 'with dreams']]) { s += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${nights.map((v, i) => X(i) + ',' + Y(v[k])).join(' ')}"/>`; nights.forEach((v, i) => { s += `<circle cx="${X(i)}" cy="${Y(v[k])}" r="${i === n - 1 ? 4 : 2.5}" fill="${c}"/><circle cx="${X(i)}" cy="${Y(v[k])}" r="10" fill="transparent"><title>evening ${i + 1}, ${name}: ${Math.round(v[k])}</title></circle>`; }); }
+  svg.innerHTML = s + '<text x="174" y="127" text-anchor="middle">nights</text>';
+  $('up').textContent = Math.round(nights[n - 1][0]).toLocaleString('en'); $('base').textContent = Math.round(nights[n - 1][1]).toLocaleString('en'); $('kept').textContent = `${count.kept} / ${count.back}`;
+}
+function draw() {
+  frame++; const px = image.data;
+  for (let p = 0; p < 4096; p++) { const f = 4 * d.flat[p], v = t.is[p] && !(t.lost[p] & 1) ? t.cells[p] : 0; px[f] = (v >> 16) * .5; px[f + 1] = (v >> 8 & 255) * .5; px[f + 2] = (v & 255) * .55; px[f + 3] = 255; }
+  pc.putImageData(image, 0, 0); const W = Math.min(1400, Math.round(cv.clientWidth * devicePixelRatio)) || 700; if (cv.width !== W) cv.width = cv.height = W;
+  const m = W / S, G = W / 8; g2.imageSmoothingEnabled = false; g2.drawImage(paper, 0, 0, W, W); g2.lineCap = 'round';
+  const X = f => ((f & 63) + .5) * m, Y = f => ((f >> 6) + .5) * m;
+  for (let i = 0; i < 64; i++) { // night falls on those who sleep, and dawn
+    const x = (i & 7) * G, y = (i >> 3) * G; if (i === 63) { g2.fillStyle = '#0d0a16'; g2.fillRect(x, y, G, G); continue; }
+    if (asleep && who[i]) { const k = calm ? .5 : .5 + .5 * Math.sin(frame * .05 + i * 1.7), r = g2.createRadialGradient(x + G / 2, y + G / 2, 0, x + G / 2, y + G / 2, G * .75); r.addColorStop(0, `rgba(120,96,220,${.32 + .2 * k})`); r.addColorStop(1, 'rgba(28,18,70,.75)'); g2.fillStyle = r; g2.fillRect(x, y, G, G); }
+    if (dawn && dawn.sleepers[i]) { g2.fillStyle = dawn.good ? `rgba(255,214,120,${dawn.at / 70})` : `rgba(150,170,255,${dawn.at / 70})`; g2.fillRect(x, y, G, G); }
+  }
+  g2.strokeStyle = 'rgba(255,255,255,.09)'; g2.lineWidth = 1; g2.beginPath(); for (let i = 1; i < 8; i++) { g2.moveTo(i * G, 0); g2.lineTo(i * G, W); g2.moveTo(0, i * G); g2.lineTo(W, i * G); } g2.stroke();
+  const line = (list, w) => { g2.beginPath(); for (let f = 0; f < 4096; f++) if (list(f)) { g2.moveTo(X(f), Y(f)); g2.lineTo(X(f) + (w ? 0 : m), Y(f) + (w ? m : 0)); } g2.stroke(); };
+  if (ghost) { g2.strokeStyle = 'rgba(190,180,255,.55)'; g2.lineWidth = m * .1; g2.setLineDash([m * .12, m * .3]); for (const w of [0, 1]) line(f => ghost[w][f] && b.thick[w][f] < CLOSED, w); g2.setLineDash([]); }
+  for (const w of [0, 1]) { g2.strokeStyle = 'rgba(255,180,60,.35)'; g2.lineWidth = m * .2; line(f => b.thick[w][f] > 0 && b.thick[w][f] < CLOSED, w); g2.strokeStyle = '#8a6420'; g2.lineWidth = m * .5; line(f => b.thick[w][f] >= CLOSED, w); g2.strokeStyle = '#ffc94d'; g2.lineWidth = m * .26; line(f => b.thick[w][f] >= CLOSED, w); }
+  if ($('showhomes').ariaPressed === 'true') for (let i = 0; i < 63; i++) { const [v] = homeWord(d.homes[i]), x = ((i & 7) + .5) * G, y = ((i >> 3) + .5) * G; g2.fillStyle = `hsl(${265 - v * 6}, 85%, ${16 + v * 9}%)`; g2.strokeStyle = 'rgba(214,196,255,.75)'; g2.lineWidth = Math.max(1, m * .1); g2.beginPath(); g2.roundRect(x - m * .62, y - m * .62, m * 1.24, m * 1.24, m * .3); g2.fill(); g2.stroke(); if (flash > 0) { g2.strokeStyle = `rgba(255,120,120,${flash / 30})`; g2.lineWidth = m * .25; g2.stroke(); } }
+  for (const l of b.letters) if (l) { g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(X(l.at), Y(l.at), m * .34, 0, 7); g2.fill(); }
+  for (const f of st) { g2.fillStyle = '#fff3c4'; g2.strokeStyle = '#b57e14'; g2.lineWidth = m * .25; g2.beginPath(); g2.arc(X(f), Y(f), m * .72, 0, 7); g2.fill(); g2.stroke(); }
+  if (dawn && --dawn.at <= 0) dawn = null; if (flash > 0) flash--;
+  $('when').textContent = tick <= 2048 ? 'Growing up' : asleep ? 'Night' : 'Day'; $('home').textContent = count.home.toLocaleString('en');
+}
+let flash = 0;
+function gelAt(e) { const r = cv.getBoundingClientRect(); return ((e.clientY - r.top) / r.height * 8 | 0) << 3 | ((e.clientX - r.left) / r.width * 8 | 0); }
+cv.addEventListener('click', e => { const i = gelAt(e); if (i === 63) { say('This one does not exist. The law wants a ring of 63.'); return; } if (!old || asleep) { lieDown(); waiting = false; return; } lieDown(i); });
+$('sleep').addEventListener('click', () => lieDown());
+$('friends').addEventListener('click', () => { friends(); if (old && !asleep) { old = null; tick0 = tick; now = zero(); now0 = zero(); } else if (asleep) old = { bound: 1e9, ticks: 3, least: 1 }; // nothing to compare with: this dream is kept
+  say('Now others write to each other. Some roads lead to where nobody goes any more. Watch the homes light up.'); });
+$('fresh').addEventListener('click', start);
+$('who').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; chosen = x.dataset.w; for (const y of $('who').children) y.ariaPressed = String(y === x); });
+for (const id of ['self', 'fast', 'showhomes']) $(id).addEventListener('click', () => { $(id).ariaPressed = String($(id).ariaPressed !== 'true'); });
+$('flip').addEventListener('click', () => { const was = [...d.homes].map(x => homeWord(x)[0]).join(''); for (let i = 0; i < 64; i++) d.homes[i] ^= 1 << rnd(6); flash = 30; say([...d.homes].map(x => homeWord(x)[0]).join('') === was ? 'One bit knocked over in every home, and not one word is different.' : 'Some homes had been knocked before, and two bits are one too many. In three hearings they will know again.'); });
+start(); draw(); let last = 0; function film(q) { requestAnimationFrame(film); if (q - last < 30) return; last = q; const n = $('fast').ariaPressed === 'true' ? 12 : 1; for (let i = 0; i < n; i++) day(); draw(); } requestAnimationFrame(film);
+</script>
+</body>
+</html>

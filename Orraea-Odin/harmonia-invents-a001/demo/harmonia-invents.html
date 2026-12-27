@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmonia invents</title>
+<style>
+:root{--sun:#f4b02a;--ink:#2a1138;--tomato:#e2502b;--teal:#0f6f70;--rose:#f7c9b6;--pale:#ffe6a3;--off:#51306a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.45 "Trebuchet MS","Gill Sans",sans-serif;min-height:100vh}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 60px}
+h1,h2{font-family:"Cooper Black","Cooper Std","Segoe UI Black","Arial Black",sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.15}
+header p{max-width:54ch;margin:12px 0 0}
+.pick{display:flex;flex-wrap:wrap;gap:10px 14px;margin:22px 0 0;align-items:end}
+label{display:grid;gap:3px;font-size:15px}
+select,button{font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:999px;background:var(--pale);padding:8px 16px;min-height:44px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],#go{background:var(--ink);color:var(--pale)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;margin-top:28px;align-items:start}
+.board{background:var(--ink);border-radius:22px;padding:14px 10px 12px;color:var(--pale)}
+.board svg{display:block;width:100%;height:auto}
+.heads{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:15px;line-height:1.2;padding:0 0 6px}
+.note{font-size:15px;margin:10px 0 0}
+#friend{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+#say{font-size:19px;text-align:center;margin:4px 0 0;min-height:4.2em}
+.bars{margin-top:26px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:10em 1fr 4em;gap:12px;align-items:center}
+.bar b{font-variant-numeric:tabular-nums;font-size:22px;white-space:nowrap}
+.track{height:30px;border-radius:999px;background:var(--pale);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--teal);width:0}
+#a0 .track i{background:var(--tomato)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;align-items:start}
+.two ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.two li{display:grid;grid-template-columns:1.6em 1fr;gap:8px}
+code{font:600 16px/1.4 Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.foot{margin-top:36px;max-width:66ch}
+.foot p{margin:0 0 10px}
+@media(max-width:760px){.stage,.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.2em 1fr 3.9em}main{padding:18px 14px 40px}.board{padding:12px 4px}.heads{font-size:14px}#say{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}#specs{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Harmonia invents</h1>
+<p>Plug the wires in wrong. She gets no list of cures, only tiny parts: this lamp, that lamp, a moment ago, plus, minus, times. From these she makes up her own glasses, and nobody tells her whether they are right.</p>
+</header>
+<div class="pick">
+<label>She helps<select id="tile"></select></label>
+<label>First go wrong like this<select id="h1"></select></label>
+<label>and then like this<select id="h2"></select></label>
+<button id="book" aria-pressed="true">Her notebook</button>
+<button id="paint" aria-pressed="false">Allow painted glasses</button>
+<button id="go">Let her invent</button>
+</div>
+<div class="stage">
+<section>
+<div class="board">
+<div class="heads"><span>what was said</span><span>what arrives</span><span>through her glasses</span><span>the word her friend hears</span></div>
+<svg id="wires" viewBox="0 0 640 470" role="img" aria-label="Sixteen wires, from the speaker through the mix-up and her glasses to her friend"></svg>
+</div>
+<p class="note">Click two lamps under “what arrives” to swap their plugs yourself. A red arc in her glasses means: she looks at a lamp she has already cleaned.</p>
+</section>
+<section>
+<svg id="friend" viewBox="0 0 320 270" overflow="visible" role="img" aria-label="Harmonia">
+<g><ellipse cx="82" cy="140" rx="22" ry="36" fill="#e2502b"/><ellipse cx="238" cy="140" rx="22" ry="36" fill="#e2502b"/><path d="M160 58q-16-30 0-44q16 14 0 44" fill="#0f6f70"/></g>
+<circle cx="160" cy="142" r="78" fill="#2a1138"/>
+<g><g fill="#f7c9b6"><circle cx="206" cy="72" r="10"/><circle cx="222" cy="84" r="10"/><circle cx="216" cy="102" r="10"/><circle cx="197" cy="102" r="10"/><circle cx="190" cy="84" r="10"/></g><circle cx="206" cy="88" r="8" fill="#e2502b"/></g>
+<g fill="#ffe6a3"><circle cx="134" cy="136" r="10"/><circle cx="186" cy="136" r="10"/></g>
+<path d="M136 170q24 20 48 0" fill="none" stroke="#ffe6a3" stroke-width="5" stroke-linecap="round"/>
+<g id="specs" fill="none" stroke="#f4b02a" stroke-width="6"><circle cx="132" cy="136" r="23"/><circle cx="188" cy="136" r="23"/><path d="M155 134q5-5 10 0M109 132l-22-6M211 132l22-6"/></g>
+</svg>
+<p id="say" aria-live="polite"></p>
+</section>
+</div>
+<div class="bars">
+<div class="bar" id="a0"><span>Without her</span><div class="track"><i></i></div><b></b></div>
+<div class="bar" id="a1"><span>With her</span><div class="track"><i></i></div><b></b></div>
+</div>
+<div class="two">
+<section><h2>Her glasses</h2><ol id="made"></ol></section>
+<section><h2>Her notebook</h2><ol id="pages"></ol><p class="note">Four pages, all written by herself while she played with toys. What stands here is one word to her, so she can build on it.</p></section>
+</div>
+<div class="foot">
+<p>First she looks through about 66,000 recipes and asks of each: could my friend have said that? Then the best ones are tried on. Then fresh moments decide, which had no part in the finding.</p>
+<p>Every recipe is also held up to a crumpled world, where each wire comes from another time and nobody speaks. Whoever hears words there has painted them on the glass. Allow that, and the painted ones crowd out her real ideas.</p>
+<p>Some mix-ups turn every word into another real word. Then it sounds right and is wrong, and she cannot know. Where the plugs follow no rule at all, she finds nothing short to say about them.</p>
+<p>The bars count 1,024 moments that she has not seen while inventing. The counting is for you: nobody tells her.</p>
+<p>These are the real rules of harmonia-invents-a001, replayed against the Odin library. In judged lives beside 22 tiles, worlds with two childhood mix-ups at once went from 12 % right to 67 % with her notebook, and to 38 % without it.</p>
+</div>
+</main>
+<script>
+//<rules>
+const NOBODY = 65535, LISTEN = 1024, RECORD = 512, BLOCK = 16, AHEAD = 4, HEARD = 10, CLEARLY = 9;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const ones = x => { x -= x >>> 1 & 0x55555555; x = (x & 0x33333333) + (x >>> 2 & 0x33333333); return Math.imul(x + (x >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; };
+function diceFrom(seed) {
+  const stir = x => { let z = x + 0x9e3779b9 | 0; z = Math.imul(z ^ z >>> 16, 0x85ebca6b); z = Math.imul(z ^ z >>> 13, 0xc2b2ae35); return (z ^ z >>> 16) >>> 0; };
+  const d = { a: stir(seed), b: stir((seed ^ 0x9e3779b9) >>> 0), c: seed >>> 0, n: 1 };
+  for (let i = 0; i < 15; i++) roll(d);
+  return d;
+}
+function roll(d) {
+  const x = d.a + d.b + d.n >>> 0;
+  d.n = d.n + 1 >>> 0; d.a = (d.b ^ d.b >>> 9) >>> 0; d.b = d.c + (d.c << 3) >>> 0; d.c = ((d.c << 21 | d.c >>> 11) >>> 0) + x >>> 0;
+  return x;
+}
+const below = (d, n) => Math.floor(roll(d) * n / 4294967296);
+const turnBack = (x, by, n) => by ? (x >>> by | x << n - by) & (1 << n) - 1 : x;
+
+// ---- the friends; all with at most 16 wires here ----
+const WALSH = many(16, k => { let m = 0; for (let i = 0; i < 16; i++) m |= (ones(k & i) & 1) << i; return m; });
+const keyWord = k => k > 0 && k !== NOBODY ? k - 1 : NOBODY;
+const TILES = {
+  NEAREST_KEY: { name: 'Nearest key', wires: 16, voice: WALSH.slice(1), hear(s, x) { let k = 0, best = 99; for (let i = 0; i < 16; i++) { const n = ones(WALSH[i] ^ x); if (n < best) { best = n; k = i; } } return keyWord(k); } },
+  NEMESIS_CHAMPION: { name: "Nemesis' champion", wires: 16, voice: WALSH.slice(1), hear(s, x) {
+    let top = -1e9, at = 0, twice = false;
+    if (!s.r) s.r = new Int32Array(16);
+    for (let i = 0; i < 16; i++) { const v = s.r[i] = 8 - ones(WALSH[i] ^ x) - Math.min(8, 1 - Math.min(s.r[i], 8)); if (v > top) { top = v; at = i; twice = false; } else if (v === top) twice = true; }
+    return twice ? NOBODY : keyWord(at); } },
+  TWIN_CELL: { name: 'Twin cell, six wires', wires: 6, voice: many(8, v => { const a = v & 1, b = v >> 1 & 1, c = v >> 2 & 1; return v | (a ^ b) << 3 | (a ^ c) << 4 | (b ^ c) << 5; }), hear(s, x) {
+    const b = i => x >> i & 1, syn = b(3) ^ b(0) ^ b(1) | (b(4) ^ b(0) ^ b(2)) << 1 | (b(5) ^ b(1) ^ b(2)) << 2, at = [-1, 3, 4, 0, 5, 1, 2, -2][syn];
+    return (at >= 0 ? x ^ 1 << at : x) & 7; } },
+};
+const neighbour = id => { const t = TILES[id]; return { wires: t.wires, voice: t.voice, words: t.voice.length, asked: 0, state: {}, wake() { this.state = {}; }, hear(x) { return t.hear(this.state, x); } }; };
+
+// ---- the world ----
+function skyStart(w, n, seed) {
+  const o = { gusts: 0, broken: 0, voices: 1, ...w }, dice = diceFrom(seed), hurt = Array(n.wires).fill(0);
+  for (let i = 0; i < Math.floor(o.broken * n.wires / 16);) { const at = below(dice, n.wires); if (hurt[at]) continue; hurt[at] = 1 + below(dice, 3); i++; }
+  return { w: o, dice, hurt, word: [0, 0, 0, 0], left: [0, 0, 0, 0], gust: 0, calm: 0, slot: 0 };
+}
+function blow(s, n) {
+  const d = s.dice, k = s.slot; s.slot = k + 1 < s.w.voices ? k + 1 : 0;
+  if (s.left[k] <= 0) { s.left[k] = 1 + below(d, 2 * s.w.stay - 1); s.word[k] = (s.word[k] + 1 + below(d, n.words - 1)) % n.words; }
+  s.left[k]--;
+  let noise = s.w.noise, x = 0;
+  if (s.w.gusts > 0) {
+    if (s.gust === 0 && s.calm === 0) { s.gust = 1 + below(d, 9); s.calm = below(d, Math.floor(10 * (100 - s.w.gusts) / s.w.gusts) + 1); }
+    if (s.gust > 0) { s.gust--; noise = 50; } else s.calm--;
+  }
+  for (let i = 0; i < n.wires; i++) {
+    let b = n.voice[s.word[k]] >> i & 1 ^ (below(d, 100) < noise ? 1 : 0);
+    if (s.hurt[i] === 1) b = 0; else if (s.hurt[i] === 2) b = 1; else if (s.hurt[i] === 3) b ^= 1;
+    x |= b << i;
+  }
+  return { x, truth: s.word[k] };
+}
+function place(h, v, i, w) {
+  switch (h) {
+    case 'PAIRS': return (i ^ 1) < w ? i ^ 1 : i;
+    case 'REVERSED': return w - 1 - i;
+    case 'RIFFLE': return i & 1 ? (w + 1 >> 1) + (i >> 1) : i >> 1;
+    case 'STEPS': { let by = 3; while (w % by === 0) by += 2; return i * by % w; }
+    case 'FOURS': return (i | 3) < w ? i ^ 3 : i;
+    case 'ODD_BACK': return i & 1 ? w - w % 2 - i : i;
+    case 'BY_LOT': return v.lot[i];
+    case 'OWN': return v.own[i];
+  }
+}
+function hurt(h, v, n, x, truth) {
+  const w = n.wires, all = (1 << w) - 1;
+  let y = 0;
+  switch (h) {
+    case 'NONE': return x;
+    case 'LEAK': return (x ^ x << 1) & all;
+    case 'FAR_LEAK': return (x ^ x << 2) & all;
+    case 'RUNNING': for (let i = 0, c = 0; i < w; i++) { c ^= x >> i & 1; y |= c << i; } return y;
+    case 'THIRD': return v.t % 3 === v.third ? ~x & all : x;
+    case 'ROLL': return turnBack(x, v.t % w, w);
+    case 'CHECKERED': return (x ^ (v.t & 1 ? 0x5555 : 0xAAAA)) & all;
+    case 'MIRROR': if (!(v.t & 1)) return x; for (let i = 0; i < w; i++) y |= (x >> i & 1) << w - 1 - i; return y;
+    case 'ADDS_UP': return v.sum ^= x;
+    case 'PAIR_SUM': return x ^ x << 1 & 0xAAAA & all;
+    case 'FOREIGN': return x ^ n.voice[truth] ^ v.strange[truth];
+    case 'WALL': return turnBack(x, v.wall, w);
+  }
+  for (let i = 0; i < w; i++) { const p = place(h, v, i, w); y |= v.otherWay ? (x >> i & 1) << p : (x >> p & 1) << i; }
+  return y;
+}
+function blindTurn(n) {
+  next: for (let by = 1; by < n.wires; by++) {
+    let moved = false;
+    for (let w = 0; w < n.words; w++) { const at = n.voice.indexOf(turnBack(n.voice[w], by, n.wires)); if (at < 0) continue next; moved ||= at !== w; }
+    if (moved) return by;
+  }
+  return 0;
+}
+function wayStart(weather, harms, n, seed, own) {
+  const v = { harms, own, sky: skyStart(weather, n, seed), t: 0, sum: 0, wall: 0 }, d = diceFrom((seed ^ 0x5A5A0F0F) >>> 0);
+  v.third = below(d, 3); v.otherWay = below(d, 2) === 1; v.lot = many(n.wires, i => i);
+  for (let i = n.wires - 1; i > 0; i--) { const j = below(d, i + 1); [v.lot[i], v.lot[j]] = [v.lot[j], v.lot[i]]; }
+  v.strange = many(256, () => { roll(d); return roll(d) & (1 << n.wires) - 1; });
+  if (harms[0] === 'WALL') v.wall = blindTurn(n);
+  return v;
+}
+function send(v, n) {
+  const { x: plain, truth } = blow(v.sky, n);
+  let x = plain;
+  for (const h of v.harms) x = hurt(h, v, n, x, truth);
+  v.t++;
+  return { x, plain, truth };
+}
+
+// ---- the first Harmonia: six organs ----
+const REST = { turn: 0, mend: 0, memory: 0, beat: 1, patience: 0, echo: 0 };
+const same = (a, b) => a.turn === b.turn && a.mend === b.mend && a.memory === b.memory && a.beat === b.beat && a.patience === b.patience && a.echo === b.echo;
+const bodyStart = () => ({ vote: many(4, () => new Int32Array(16)), trust: new Int32Array(16).fill(512), voice: [0, 0, 0, 0], said: Array(4).fill(NOBODY), guest: Array(4).fill(NOBODY), held: [0, 0, 0, 0], slot: 0, coin: 0x9e3779b9 });
+function flipCoins(b) { // two for 64 wires; only the lower half matters here
+  let c = 0;
+  for (let i = 0; i < 2; i++) { let x = b.coin; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; b.coin = c = x >>> 0; }
+  return c;
+}
+function together(s, b, n, x) {
+  const w = n.wires, all = (1 << w) - 1, k = b.slot, spoken = b.said[k] !== NOBODY, voice = b.voice[k];
+  let y = turnBack(x, s.turn, w);
+  if (s.mend) {
+    let over = 0;
+    for (let i = 0; i < w; i++) if (b.trust[i] < -384) over |= 1 << i;
+    if (spoken) for (let i = 0; i < w; i++) b.trust[i] += ((y ^ voice) >> i & 1 ? -32 : 32) - (b.trust[i] >> 5);
+    y ^= over;
+  }
+  if (s.memory > 0) {
+    let out = 0; const vote = b.vote[k];
+    for (let i = 0; i < w; i++) { vote[i] += (y >> i & 1 ? 512 : -512) - (vote[i] >> s.memory); if (vote[i] > 0) out |= 1 << i; }
+    y = out;
+  }
+  if (s.echo > 0 && spoken) {
+    let m = flipCoins(b); const more = flipCoins(b);
+    if (s.echo === 1) m &= more; else if (s.echo === 3) m |= more; else if (s.echo === 4) m = -1;
+    y = (y & ~m | voice & m) & all;
+  }
+  n.asked++;
+  const heard = n.hear(y);
+  let word = heard;
+  if (s.patience > 0 && b.said[k] !== NOBODY && heard !== b.said[k]) {
+    if (heard === b.guest[k] && heard !== NOBODY) b.held[k]++; else { b.guest[k] = heard; b.held[k] = 0; }
+    if (heard === NOBODY || b.held[k] < s.patience) word = b.said[k];
+  } else { b.guest[k] = NOBODY; b.held[k] = 0; }
+  if (word !== b.said[k]) { b.said[k] = word; if (word !== NOBODY) b.voice[k] = n.voice[word]; }
+  b.slot = k + 1 < s.beat ? k + 1 : 0;
+  return word;
+}
+const usualOf = x => many(16, i => x.reduce((u, v) => u + 2 * (v >> i & 1), -RECORD));
+// How well the world, a little later, goes with what the friend says now. `old`: the first Harmonia's own rule for a first dark word.
+function feel(s, spare, x, usual, late, old) {
+  spare.wake();
+  const b = bodyStart(), w = spare.wires, block = new Float64Array(RECORD / BLOCK), back = s.turn ? x.map(v => turnBack(v, s.turn, w)) : x;
+  let voice = 0, spoken = false, own = 0;
+  for (let t = 0; t < RECORD; t++) {
+    const k = b.slot;
+    if (together(s, b, spare, x[t]) === NOBODY) continue;
+    if (b.voice[k] !== voice || (old ? t === 0 : !spoken)) {
+      voice = b.voice[k]; spoken = true; own = 0;
+      for (let i = 0; i < w; i++) own += usual[(i + s.turn) % w] * ((voice >> i & 1) * 2 - 1);
+    }
+    let v = 0;
+    for (let j = 1; j <= AHEAD; j++) { const at = t + late + j * s.beat; if (at < RECORD) v += (w - 2 * ones(back[at] ^ voice)) * RECORD - own; }
+    block[t / BLOCK | 0] += v;
+  }
+  return block;
+}
+const add = b => b.reduce((a, v) => a + v, 0);
+function* shapes(s, wires) {
+  yield { ...s, mend: 1 - s.mend };
+  for (let m = 0; m <= 5; m++) for (let b = 1; b <= 4; b++) yield { ...s, memory: m, beat: b };
+  for (let p = 0; p <= 3; p++) yield { ...s, patience: p };
+  for (let e = 0; e <= 4; e++) yield { ...s, echo: e };
+  for (let t = 0; t < wires; t++) yield { ...s, turn: t };
+}
+function grow(spare, x) {
+  const usual = usualOf(x), most = RECORD * RECORD * spare.wires * AHEAD;
+  let best = REST, mood = feel(best, spare, x, usual, 0, true);
+  for (let i = 0; i < 8; i++) {
+    let top = 0; const base = best, was = mood;
+    for (const s of shapes(base, spare.wires)) {
+      if (same(s, base)) continue;
+      const m = feel(s, spare, x, usual, 0, true);
+      let own = 0, sum = 0, squares = 0;
+      m.forEach((v, j) => { own += v; const d = v - was[j]; sum += d; squares += d * d; });
+      if (own * HEARD < most || sum <= 0 || sum * sum <= CLEARLY * squares || sum <= top) continue;
+      top = sum; best = s; mood = m;
+    }
+    if (!top) break;
+  }
+  return best;
+}
+
+// ---- recipes ----
+const cut = v => Math.abs(v) < 1073741824 ? v : 0;
+const SUMS = { '+': (a, b) => cut(a + b), '-': (a, b) => cut(a - b), '*': (a, b) => cut(a * b), '/': (a, b) => b > 0 && a >= 0 ? Math.floor(a / b) : 0, '%': (a, b) => b > 0 && a >= 0 ? a % b : 0, '^': (a, b) => cut(a ^ b) };
+const roundTo = (a, w) => (a % w + w) % w;
+function see(r, now, before, t, w) {
+  let y = 0;
+  for (let i = 0; i < w; i++) {
+    const p = [];
+    for (const c of r) {
+      if (c === 'i') p.push(i); else if (c === 't') p.push(t); else if (c === 'w') p.push(w); else if (c === '1') p.push(1); else if (c === '2') p.push(2);
+      else if (c === 'n') p.push(now >> roundTo(p.pop(), w) & 1); else if (c === 'b') p.push(before >> roundTo(p.pop(), w) & 1); else if (c === 'm') p.push(y >> roundTo(p.pop(), w) & 1);
+      else if (c === 'o') p.push(p.pop() & 1);
+      else { const b = p.pop(), a = p.pop(); p.push(c === 'x' ? a ^ b : c === '&' ? a & b : SUMS[c](a, b)); }
+    }
+    y |= (p[0] & 1) << i;
+  }
+  return y;
+}
+function wear(g, x, from, w) {
+  for (const r of g) { let before = 0; x = x.map((now, t) => { const y = see(r, now, before, from + t, w); before = now; return y; }); }
+  return x;
+}
+
+// ---- the shelf: every recipe of up to seven signs that does something of its own ----
+const LOOKS = 48, moment = k => 5 + k * 19, SMALL = 5, SHORT = 7;
+const gather = (x, p, at, w) => { let y = 0; for (let i = 0; i < w; i++) y |= (x >> p[at + i] & 1) << i; return y; };
+const print = (row, salt = '') => salt + String.fromCharCode(...row);
+function makeShelf(w) {
+  const numbers = [], known = new Set(), end = [0, 0, 0, 0, 0, 0], N = LOOKS * w;
+  const addNumber = (recipe, value) => { const k = value.join(); if (!known.has(k)) { known.add(k); numbers.push({ recipe, value }); } };
+  const all = f => { const v = new Int32Array(N); for (let k = 0; k < LOOKS; k++) for (let i = 0; i < w; i++) v[k * w + i] = f(i, moment(k)); return v; };
+  addNumber('i', all(i => i)); addNumber('t', all((i, t) => t)); addNumber('w', all(() => w)); addNumber('1', all(() => 1)); addNumber('2', all(() => 2));
+  end[1] = numbers.length;
+  for (let size = 3; size <= SMALL; size += 2) {
+    for (let left = size - 2; left >= 1; left -= 2) {
+      const right = size - 1 - left;
+      for (let a = left > 1 ? end[left - 2] : 0; a < end[left]; a++) for (let b = right > 1 ? end[right - 2] : 0; b < end[right]; b++)
+        for (const o in SUMS) {
+          if (a < b && (o === '+' || o === '*' || o === '^')) continue;
+          const v = new Int32Array(N), f = SUMS[o], p = numbers[a].value, q = numbers[b].value;
+          for (let j = 0; j < N; j++) v[j] = f(p[j], q[j]);
+          addNumber(numbers[a].recipe + numbers[b].recipe + o, v);
+        }
+    }
+    end[size] = numbers.length;
+  }
+  const d = diceFrom(77), chance = many(2, () => many(LOOKS, () => { roll(d); return roll(d) & (1 << w) - 1; }));
+  const seen = new Set(), isNew = k => seen.has(k) ? false : (seen.add(k), true), leaf = [], made = [], rows = [], leafEnd = [0, 0];
+  let from = 0;
+  for (let size = 1; size <= SHORT; size++) {
+    if (size % 2 === 0 && size - 1 <= SMALL) {
+      for (let i = from; i < end[size - 1]; i++) {
+        const v = numbers[i].value, p = v.map(a => roundTo(a, w));
+        for (const o of 'nbmo') {
+          const y = many(LOOKS, k => {
+            if (o === 'n' || o === 'b') return gather(chance[o === 'n' ? 0 : 1][k], p, k * w, w);
+            let r = 0;
+            for (let j = 0; j < w; j++) r |= (o === 'o' ? v[k * w + j] & 1 : (r >> p[k * w + j] ^ chance[0][k] >> j) & 1) << j;
+            return r;
+          });
+          if (!isNew(print(y, o === 'm' ? 'm' : 'l'))) continue;
+          leaf.push({ o, p, light: y }); rows.push(o === 'm' ? Array(LOOKS).fill(0) : y);
+          made.push({ recipe: numbers[i].recipe + o, o: '', a: leaf.length - 1, b: 0, mine: o === 'm' });
+          leaf.at(-1).recipe = made.at(-1).recipe;
+        }
+      }
+      from = end[size - 1];
+    }
+    leafEnd[size] = leaf.length;
+    if (size < 5) continue;
+    for (let left = size - 3; left >= 2; left--) {
+      const right = size - 1 - left;
+      for (let a = leafEnd[left - 1]; a < leafEnd[left]; a++) for (let b = leafEnd[right - 1]; b < Math.min(leafEnd[right], a); b++) for (const o of 'x&') {
+        const m = { recipe: '', o, a, b, mine: leaf[a].o === 'm' || leaf[b].o === 'm' };
+        if (!isNew(print(many(LOOKS, k => through({ w, leaf }, rows, m, k)), 'l'))) continue;
+        m.recipe = leaf[a].recipe + leaf[b].recipe + o; made.push(m);
+      }
+    }
+  }
+  return { w, leaf, made };
+}
+function through(s, rows, m, k) {
+  if (!m.o) return m.mine ? 0 : rows[m.a][k];
+  const ya = rows[m.a][k], yb = rows[m.b][k];
+  if (!m.mine) return m.o === 'x' ? ya ^ yb : ya & yb;
+  const a = s.leaf[m.a], b = s.leaf[m.b]; let y = 0;
+  for (let i = 0; i < s.w; i++) {
+    const u = a.o === 'm' ? y >> a.p[k * s.w + i] & 1 : ya >> i & 1, v = b.o === 'm' ? y >> b.p[k * s.w + i] & 1 : yb >> i & 1;
+    y |= (m.o === 'x' ? u ^ v : u & v) << i;
+  }
+  return y;
+}
+const SHELVES = {}, shelfFor = w => SHELVES[w] ||= makeShelf(w);
+
+// ---- inventing ----
+const BASES = 8, KEEP = 24, GROW = 4, SIMPLE = 4, WORTH = 250;
+const crumple = (x, w) => { const y = Array(LISTEN).fill(0); for (let i = 0; i < w; i++) for (let t = 0; t < LISTEN; t++) y[t] |= x[(t + (i + 1) * 397) % LISTEN] & 1 << i; return y; };
+const signs = (g, album) => g.reduce((n, r) => n + (album.includes(r) ? 1 : r.length), 0);
+const lateBy = g => g.filter(r => !r.includes('n')).length;
+const pt = v => Math.trunc(v);
+function lookAll(bed, s, base) {
+  const w = s.w, rows = [bed.world, bed.crumpled].map(x => {
+    const y = wear(base, x, 0, w);
+    return s.leaf.map(l => l.o === 'o' ? l.light : l.o === 'm' ? [] : many(LOOKS, k => gather(y[moment(k) - (l.o === 'b' ? 1 : 0)], l.p, k * w, w)));
+  });
+  const near = y => bed.near[y] || (bed.near[y] = 1 + Math.min(...bed.voice.map(v => ones(v ^ y)))), under = signs(base, bed.album), best = bed.best;
+  for (const m of s.made) {
+    let looks = 0; const bar = best.length === KEEP ? best[KEEP - 1].looks : 0;
+    for (let k = 0; k < LOOKS; k++) {
+      if (k === LOOKS / 3 && looks * 6 < bar) break;
+      looks -= near(through(s, rows[0], m, k)) - 1;
+      if (!bed.painted) looks += near(through(s, rows[1], m, k)) - 1;
+    }
+    if (bed.painted) looks += LOOKS * w;
+    if (looks <= bar) continue;
+    looks = pt(looks * (128 - SIMPLE * (under + signs([m.recipe], bed.album))) / 128);
+    if (looks <= bar) continue;
+    let at = best.length; while (at > 0 && best[at - 1].looks < looks) at--;
+    best.splice(at, 0, { glasses: [...base, m.recipe], looks }); if (best.length > KEEP) best.pop();
+  }
+  bed.looked += s.made.length;
+}
+// Yields after every shelf, so that a page can breathe. Returns her best idea.
+function* invent(bed, s, album, shape, spare) {
+  const w = spare.wires, latter = x => x.slice(RECORD);
+  Object.assign(bed, { crumpled: crumple(bed.world, w), voice: spare.voice, near: new Uint8Array(1 << w), best: [], looked: 0, album });
+  lookAll(bed, s, []); yield bed.looked;
+  const bases = album.slice(0, BASES).map(r => [r]);
+  for (const f of bed.best) { if (bases.length === BASES) break; if (f.glasses[0] !== 'in') bases.push(f.glasses); }
+  for (const b of bases) { lookAll(bed, s, b); yield bed.looked; }
+  const feelBoth = f => {
+    let v = 0;
+    [bed.world, bed.crumpled].forEach((x, side) => { if (side && bed.painted) return; const y = latter(wear(f.glasses, x, 0, w)), n = add(feel(f.shape, spare, y, usualOf(y), lateBy(f.glasses))); v += side ? -n : n; });
+    f.feels = v > 0 ? pt(v / 128) * (128 - SIMPLE * signs(f.glasses, album)) : v;
+    return f;
+  };
+  let best = feelBoth({ glasses: [], shape });
+  const attempt = f => { feelBoth(f); if (f.feels > best.feels) best = { ...f }; };
+  for (const f of bed.best) { f.shape = REST; attempt(f); }
+  const b = bed.best;
+  for (let i = 0; i < b.length; i++) { let top = i; for (let k = i + 1; k < b.length; k++) if (b[k].feels > b[top].feels) top = k; [b[i], b[top]] = [b[top], b[i]]; }
+  yield bed.looked;
+  for (const f of b.slice(0, GROW)) { f.shape = grow(spare, latter(wear(f.glasses, bed.world, 0, w))); attempt(f); }
+  return best;
+}
+function worldAgrees(bed, fresh, from, old, f, spare) {
+  if (!f.glasses.length) return false;
+  const w = spare.wires, halves = [0, RECORD], part = (x, at) => x.slice(at, at + RECORD), mood = (s, x, late) => halves.flatMap(at => { const y = part(x, at); return [...feel(s, spare, y, usualOf(y), late)]; });
+  const late = lateBy(f.glasses), was = mood(old, fresh, 0), now = mood(f.shape, wear(f.glasses, fresh, from, w), late), dark = mood(f.shape, wear(f.glasses, crumple(fresh, w), from, w), late);
+  const most = RECORD * RECORD * w * AHEAD * 2, own = add(now);
+  f.was = pt(add(was) * 1024 / most); f.is = pt(own * 1024 / most);
+  if (own * HEARD < most || f.is - f.was < WORTH && f.is < 3 * Math.max(f.was, 1)) return false;
+  const clear = other => { let sum = 0, squares = 0; now.forEach((v, i) => { const d = v - other[i]; sum += d; squares += d * d; }); return sum > 0 && sum * sum > CLEARLY * squares; };
+  return clear(was) && clear(now.map(() => 0)) && (bed.painted || clear(dark));
+}
+function* live(id, weather, harms, seed, album, painted, own) {
+  const n = neighbour(id), spare = neighbour(id), way = wayStart(weather, harms, n, seed, own), part = many(3, () => many(LISTEN, () => send(way, n)));
+  const x = part.map(p => p.map(o => o.x)), truth = part[2].map(o => o.truth), bed = { world: x[0], painted };
+  const right = (g, s) => { const b = bodyStart(); n.wake(); return wear(g, x[2], 2 * LISTEN, n.wires).reduce((a, v, t) => a + (together(s, b, n, v) === truth[t] ? 1 : 0), 0); };
+  const organs = grow(spare, x[0].slice(RECORD)), find = yield* invent(bed, shelfFor(n.wires), album, organs, spare), agreed = worldAgrees(bed, x[1], LISTEN, organs, find, spare);
+  return { ...find, organs, agreed, part, looked: bed.looked, alone: right([], REST), plain: right([], organs), would: right(find.glasses, find.shape) };
+}
+//</rules>
+
+const ALBUM = ['i1-ninx', 'i1-minx', '1i^n', 'wi-1-n'];
+const HARMS = { NONE: 'nothing', PAIRS: 'neighbours swapped', REVERSED: 'plugged in backwards', LEAK: 'leaking into the next wire', RUNNING: 'counting along', RIFFLE: 'riffled like cards', ROLL: 'the plug keeps rolling', STEPS: 'in steps of three', FOURS: 'fours turned round', FAR_LEAK: 'leaking two wires on', CHECKERED: 'flickering checkerboard', ADDS_UP: 'adding up in time', PAIR_SUM: 'pair sums', MIRROR: 'mirrored every other time', THIRD: 'every third time turned over', BY_LOT: 'plugged in by lot', OWN: 'your own plugging' };
+// Names for people. She has none of these.
+const NAMES = { 'wi-1-n': 'read from the other end', '1i^n': 'swap every two neighbours', '2i^n': 'swap every two pairs', 'i1-ninx': 'take away the wire before', 'i1-minx': 'take away what I just cleaned next to it', 'it-n': 'follow the plug as it rolls', 'ibinx': 'take away the moment before', '1i^minx': 'clean the first of each pair, then the second with it', 'ibin&': 'believe only what shone twice', 'it-oinx': 'undo the checkerboard', 'ii+i+n': 'walk back in threes', 'wminx': 'measure everything against the first wire', 'in': 'look straight through', 'ib': 'wait one moment' };
+const $ = q => document.querySelector(q), SVG = 'http://www.w3.org/2000/svg';
+function words(r) {
+  const p = [], sign = { '*': '×', '/': '÷', '%': 'mod', '^': 'xor', '-': '−', x: 'differs from', '&': 'and' };
+  for (const c of r) {
+    if ('itw12'.includes(c)) p.push(c);
+    else if ('nbmo'.includes(c)) { const a = p.pop().replace(/^\((.*)\)$/, '$1'); p.push({ n: `lamp[${a}]`, b: `lamp a moment ago[${a}]`, m: `my own[${a}]`, o: `is ${a} odd` }[c]); }
+    else { const b = p.pop(), a = p.pop(); p.push('x&'.includes(c) ? `${a} ${sign[c]} ${b}` : `(${a} ${sign[c] || c} ${b})`); }
+  }
+  return p[0];
+}
+// Which lamps does wire i look at?
+function lamps(r, i, t, w) {
+  const p = [], from = [];
+  for (const c of r) {
+    if ('itw12'.includes(c)) p.push({ i, t, w, 1: 1, 2: 2 }[c]);
+    else if ('nbm'.includes(c)) { from.push({ kind: c, at: roundTo(p.pop(), w) }); p.push(0); }
+    else if (c === 'o') { p.pop(); p.push(0); } else { const b = p.pop(), a = p.pop(); p.push('x&'.includes(c) ? 0 : SUMS[c](a, b)); }
+  }
+  return from.filter(f => f.kind !== 'm' || f.at < i);
+}
+let seed = 7, life = null, at = 0, picked = -1, own = many(16, i => i), busy = false;
+const el = (name, a, to) => { const e = document.createElementNS(SVG, name); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; };
+const harms = () => [$('#h1').value, $('#h2').value], X = [70, 236, 402, 568];
+function draw() {
+  const svg = $('#wires'), n = TILES[$('#tile').value], w = n.wires, gap = Math.min(28, 440 / w), Y = i => 24 + i * gap, focus = document.activeElement?.dataset?.wire;
+  svg.setAttribute('viewBox', `0 0 640 ${Y(w - 1) + 24}`); svg.replaceChildren();
+  if (!life) return;
+  const t = at % LISTEN, tick = 2 * LISTEN + t, g = life.agreed ? life.glasses : [], cols = [life.part[2][t].plain, life.part[2][t].x];
+  const lines = el('g', { fill: 'none', 'stroke-linecap': 'round' }, svg), join = (a, y0, b, y1, on, thin) => el('path', { d: `M${a + 13} ${y0}C${a + 80} ${y0} ${b - 80} ${y1} ${b - 13} ${y1}`, stroke: on ? '#f4b02a' : '#7c5a94', 'stroke-width': thin ? 1.2 : 2.6 }, lines);
+  // the mix-up, wire by wire: which one arrives where? Found by wiggling one lamp at a time.
+  const clean = life.part[2][t].plain, again = x => { const v = { ...life.way, t: tick, sum: life.sums[t] }; return harms().reduce((y, h) => hurt(h, v, { ...n, words: n.voice.length }, y, 0), x); }, base = again(clean);
+  for (let i = 0; i < w; i++) { const moved = again(clean ^ 1 << i) ^ base; if (ones(moved) <= 4) for (let j = 0; j < w; j++) if (moved >> j & 1) join(X[0], Y(i), X[1], Y(j), clean >> i & 1, ones(moved) > 2); }
+  const y = life.seen[t];
+  cols.push(y);
+  // two pairs of glasses are drawn as one: wiggle the lamps that arrive
+  for (let i = 0; i < w; i++) {
+    const looks = g.length === 1 ? lamps(g[0], i, tick, w) : g.length ? lamps(g[1], i, tick, w).flatMap(f => f.kind === 'm' ? [f] : lamps(g[0], f.at, tick, w).map(q => ({ ...q, kind: q.kind === 'm' ? 'b' : f.kind === 'b' ? 'b' : q.kind }))) : [{ kind: 'n', at: i }];
+    for (const f of looks) if (f.kind === 'm') el('path', { d: `M${X[2] - 13} ${Y(f.at)}Q${X[2] - 40 - 5 * (i - f.at)} ${(Y(f.at) + Y(i)) / 2} ${X[2] - 13} ${Y(i)}`, stroke: '#e2502b', 'stroke-width': 2 }, lines);
+      else join(X[1], Y(f.at), X[2], Y(i), cols[1] >> f.at & 1, f.kind === 'b');
+  }
+  const word = life.words[t], voice = word === NOBODY ? 0 : n.voice[word], good = word === life.part[2][t].truth;
+  for (let i = 0; i < w; i++) join(X[2], Y(i), X[3], Y(i), voice >> i & 1);
+  cols.push(voice);
+  cols.forEach((c, k) => { for (let i = 0; i < w; i++) {
+    const a = { cx: X[k], cy: Y(i), r: Math.min(12, gap * .42), fill: c >> i & 1 ? k === 3 ? good ? '#5cc9b4' : '#e88f7f' : '#ffe6a3' : '#51306a' };
+    if (k === 1) Object.assign(a, { 'data-wire': i, tabindex: 0, role: 'button', 'aria-label': `Plug ${i + 1}`, style: 'cursor:pointer', stroke: picked === i ? '#e2502b' : 'none', 'stroke-width': 5 });
+    el('circle', a, svg);
+  } });
+  if (focus !== undefined) svg.querySelector(`[data-wire="${focus}"]`)?.focus({ preventScroll: true });
+}
+const pc = v => Math.round(100 * v / LISTEN);
+function show() {
+  const on = life && life.agreed && !busy;
+  $('#specs').style.cssText = on ? '' : 'opacity:0;transform:translateY(-70px)';
+  const set = (q, v) => { $(q + ' i').style.width = pc(v) + '%'; $(q + ' b').textContent = life ? pc(v) + ' %' : ''; };
+  if (life) { set('#a0', life.alone); set('#a1', life.agreed ? life.would : life.plain); }
+  $('#made').replaceChildren(...(on ? life.glasses : []).map((r, i) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('div'), c = document.createElement('code'); a.textContent = i + 1; c.textContent = words(r); b.append((NAMES[r] ? NAMES[r][0].toUpperCase() + NAMES[r].slice(1) + (ALBUM.includes(r) && $('#book').ariaPressed === 'true' ? ', from her notebook' : '') : 'Something of her own'), document.createElement('br'), c); li.append(a, b); return li; }));
+  if (!on) $('#made').innerHTML = '<li><span></span><div>None at the moment.</div></li>';
+  draw();
+}
+function verdict() {
+  const h = harms().filter(v => v !== 'NONE'), gain = life.would - life.plain, L = 'Without the counting below, she would never know.';
+  if (!life.agreed && gain > 200 && life.would > 850) return 'I had the right glasses in my hand and put them down again. My friend already heard real words, only the wrong ones, so I could not tell the difference.';
+  if (!life.agreed) return life.plain > 850 ? 'Nothing is wrong here, so I leave everything as it is.' : life.alone < 500 && h.length ? 'I tried a lot, but the world did not agree with any of it. I keep my own ears.' : 'My ideas are not clearly better than my own ears. I keep them off.';
+  if (gain < 20) return `This sounds right to me and to my friend. But it is wrong! These are real words, only not the ones that were said. ${L}`;
+  return life.would > 850 ? (life.glasses.length > 1 ? 'Two tricks, one over the other. Now I understand almost everything!' : 'I made these myself, and now I understand almost everything!') : 'Not perfect, but the world says it is much better than before.';
+}
+async function run() {
+  if (busy) return;
+  busy = true; $('#go').disabled = true; picked = -1;
+  const tile = $('#tile').value, noise = 5, n = neighbour(tile), job = live(tile, { noise, stay: 20 }, harms(), ++seed, $('#book').ariaPressed === 'true' ? ALBUM : [], $('#paint').ariaPressed === 'true', own);
+  $('#specs').style.cssText = 'opacity:0;transform:translateY(-70px)'; $('#say').textContent = 'Let me think of something …';
+  await new Promise(r => setTimeout(r, 60));
+  let step = job.next();
+  while (!step.done) { $('#say').textContent = `I have looked through ${step.value.toLocaleString('en')} recipes …`; await new Promise(r => setTimeout(r, 0)); step = job.next(); }
+  life = step.value; at = 0; busy = false; $('#go').disabled = false;
+  life.way = wayStart({ noise, stay: 20 }, harms(), n, seed, own); life.sums = life.part[2].map(() => 0);
+  const g = life.agreed ? life.glasses : [], s = life.agreed ? life.shape : life.organs, b = bodyStart();
+  life.seen = wear(g, life.part[2].map(o => o.x), 2 * LISTEN, n.wires); life.words = life.seen.map(x => together(s, b, n, x));
+  $('#say').textContent = verdict(); show();
+}
+for (const id in TILES) $('#tile').append(new Option(TILES[id].name, id));
+for (const q of ['#h1', '#h2']) for (const h in HARMS) $(q).append(new Option(HARMS[h], h));
+$('#h1').value = 'LEAK'; $('#h2').value = 'REVERSED';
+$('#pages').replaceChildren(...ALBUM.map((r, i) => { const li = document.createElement('li'); li.innerHTML = `<span>${i + 1}</span><div>${NAMES[r] ? NAMES[r][0].toUpperCase() + NAMES[r].slice(1) : 'Something of her own'}<br><code>${words(r)}</code></div>`; return li; }));
+for (const q of ['#tile', '#h1', '#h2']) $(q).onchange = () => { if (q === '#tile') own = many(TILES[$('#tile').value].wires, i => i); run(); };
+for (const q of ['#book', '#paint']) $(q).onclick = () => { $(q).ariaPressed = $(q).ariaPressed !== 'true'; run(); };
+$('#go').onclick = run;
+const plug = e => {
+  const i = e.target.dataset?.wire; if (i === undefined || busy) return;
+  if (picked < 0) { picked = Number(i); draw(); return; }
+  if (picked === Number(i)) { picked = -1; draw(); return; }
+  if ($('#h1').value !== 'OWN') { own = many(TILES[$('#tile').value].wires, k => k); $('#h1').value = 'OWN'; $('#h2').value = 'NONE'; }
+  [own[picked], own[i]] = [own[i], own[picked]]; run();
+};
+$('#wires').onclick = plug; $('#wires').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); plug(e); } };
+setInterval(() => { if (life && !busy && !document.hidden) { at++; draw(); } }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 4000 : 900);
+run();
+</script>
+</body>
+</html>

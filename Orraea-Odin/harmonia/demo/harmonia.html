@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmonia</title>
+<style>
+:root{--sun:#f4b02a;--ink:#2a1138;--tomato:#e2502b;--teal:#0f6f70;--rose:#f7c9b6;--pale:#ffe6a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.45 "Trebuchet MS","Gill Sans",sans-serif;min-height:100vh}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 60px}
+h1{font:400 clamp(44px,7vw,78px)/.95 "Cooper Black","Cooper Std","Segoe UI Black","Arial Black",sans-serif;margin:0;letter-spacing:-.01em}
+header p{max-width:52ch;margin:10px 0 0}
+.pick{display:flex;flex-wrap:wrap;gap:10px 14px;margin:22px 0 0;align-items:end}
+label{display:grid;gap:3px;font-size:15px}
+select,button{font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:999px;background:var(--pale);padding:8px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--pale)}
+:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:26px;align-items:start}
+.stage h2{font:400 22px/1.1 "Cooper Black","Cooper Std","Segoe UI Black","Arial Black",sans-serif;margin:0 0 8px}
+.wires{display:grid;gap:4px;background:var(--ink);padding:10px;border-radius:18px}
+.wires i,.wires button{display:block;aspect-ratio:1;border-radius:50%;background:#51306a;border:0;padding:0;min-height:0}
+.wires .on{background:var(--pale)}
+#world button.hurt{box-shadow:0 0 0 3px var(--tomato)}
+#voice.missed .on{background:#e58f86}
+.note{font-size:15px;margin:8px 0 0;min-height:2.9em}
+#friend{width:100%;height:auto;display:block}
+#say{font-size:19px;min-height:3.1em;text-align:center;margin:0}
+@media(max-width:760px){#say{text-align:left}}
+.bars{margin-top:26px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:9em 1fr 5em;gap:12px;align-items:center}
+.bar b{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px}
+.track{height:30px;border-radius:999px;background:var(--pale);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--teal);width:0}
+#yes .track i{background:var(--tomato)}
+.foot{margin-top:30px;max-width:64ch}
+.foot p{margin:0 0 10px}
+@media(max-width:760px){.stage{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;grid-row:1;max-width:460px;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:0 auto;width:100%}.bar{grid-template-columns:6.4em 1fr 3.6em}main{padding:18px 16px 40px}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}#ears,#rings circle,#body{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Harmonia</h1>
+<p>She sits down beside a tile she has never met, feels what it is missing, and becomes that. She is never told whether an answer was right.</p>
+</header>
+<div class="pick">
+<label>Sit down beside<select id="tile"></select></label>
+<label>The weather<select id="sky"></select></label>
+<button id="fast" aria-pressed="false">Speed up</button>
+<button id="yesman" aria-pressed="false">Let the yes-sayer try</button>
+</div>
+<div class="stage">
+<section><h2>What the world sends</h2><div class="wires" id="world"></div><p class="note" id="wnote"></p></section>
+<section class="mid">
+<svg id="friend" viewBox="0 0 320 300" role="img" aria-label="Harmonia">
+<g id="rings" fill="none" stroke="#0f6f70" stroke-width="5"></g>
+<g id="ears"><ellipse cx="82" cy="150" rx="22" ry="36" fill="#e2502b"/><ellipse cx="238" cy="150" rx="22" ry="36" fill="#e2502b"/><path d="M160 68q-16-30 0-44q16 14 0 44" fill="#0f6f70"/></g>
+<g id="body"><circle cx="160" cy="152" r="78" fill="#2a1138"/>
+<g id="flower"><g fill="#f7c9b6"><circle cx="206" cy="82" r="10"/><circle cx="222" cy="94" r="10"/><circle cx="216" cy="112" r="10"/><circle cx="197" cy="112" r="10"/><circle cx="190" cy="94" r="10"/></g><circle cx="206" cy="98" r="8" fill="#e2502b"/></g>
+<g id="eyes" fill="#ffe6a3"><circle cx="134" cy="146" r="10"/><circle cx="186" cy="146" r="10"/></g>
+<g id="closed" fill="none" stroke="#ffe6a3" stroke-width="5" stroke-linecap="round"><path d="M122 146q12 10 24 0"/><path d="M174 146q12 10 24 0"/></g>
+<path id="mouth" d="M136 178q24 20 48 0" fill="none" stroke="#ffe6a3" stroke-width="5" stroke-linecap="round"/>
+<g id="band"><path d="M86 122q74-34 148 0" fill="none" stroke="#f7c9b6" stroke-width="17"/><path d="M152 98v16M144 106h16" stroke="#e2502b" stroke-width="5"/></g></g>
+<g id="drum"><rect x="112" y="238" width="96" height="42" rx="6" fill="#e2502b"/><ellipse cx="160" cy="238" rx="48" ry="13" fill="#ffe6a3" stroke="#2a1138" stroke-width="4"/><text id="beats" x="160" y="270" text-anchor="middle" font-size="22" font-weight="700" fill="#ffe6a3"></text></g>
+<g id="glass"><path d="M262 226h34l-14 26l14 26h-34l14-26z" fill="#ffe6a3" stroke="#2a1138" stroke-width="4" stroke-linejoin="round"/><path d="M270 274h18l-9-12z" fill="#e2502b"/></g>
+</svg>
+<p id="say" aria-live="polite"></p>
+</section>
+<section><h2 id="tname"></h2><div class="wires" id="voice"></div><p class="note" id="tnote"></p></section>
+</div>
+<div class="bars">
+<div class="bar"><span>Alone</span><div class="track"><i id="ab"></i></div><b id="an"></b></div>
+<div class="bar"><span id="tl">Together</span><div class="track"><i id="hb"></i></div><b id="hn"></b></div>
+<div class="bar" id="yes"><span>Feels good</span><div class="track"><i id="pb"></i></div><b id="pn"></b></div>
+</div>
+<div class="foot">
+<p>Click a light on the left to break it: first it stays dark, then it stays lit, then it says the opposite. Harmonia notices the next time she feels, every 512 words heard.</p>
+<p>The bars count right answers since she last grew. The counting is for you: nobody tells her. "Feels good" is how much the tile hears its own voice. The yes-sayer gets that to the top with a trick.</p>
+<p>She can be wrong. A healing sheet turned by whole rows is still a proper sheet, only another word. It sounds right to everybody, so nobody can tell from outside.</p>
+<p>These are the real rules of the tiles and of harmonia-a001, replayed against the Odin library. In 4,320 judged lives beside 15 tiles they had 50.3 % right alone and 62.1 % with her.</p>
+</div>
+</main>
+<script>
+//<rules>
+const RECORD = 512, BLOCK = 16, AHEAD = 4, HEARD = 10, CLEARLY = 9, NOBODY = 65535;
+const ones = x => { x -= x >>> 1 & 0x55555555; x = (x & 0x33333333) + (x >>> 2 & 0x33333333); return Math.imul(x + (x >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; };
+const low = n => n >= 32 ? 0xffffffff : (1 << n) - 1 >>> 0;
+// sets of up to 64 wires are pairs of whole numbers, [low, high]
+const lowPair = n => [low(Math.min(n, 32)), n > 32 ? low(n - 32) : 0];
+const lit = (x, i) => x[i >> 5] >>> (i & 31) & 1;
+function right(x, by) { return by === 0 ? x : by < 32 ? [(x[0] >>> by | x[1] << 32 - by) >>> 0, x[1] >>> by] : [x[1] >>> by - 32, 0]; }
+function left(x, by) { return by === 0 ? x : by < 32 ? [x[0] << by >>> 0, (x[1] << by | x[0] >>> 32 - by) >>> 0] : [0, x[0] << by - 32 >>> 0]; }
+function turnBack(x, by, n) {
+  if (by === 0) return x;
+  const a = right(x, by), b = left(x, n - by), m = lowPair(n);
+  return [((a[0] | b[0]) & m[0]) >>> 0, ((a[1] | b[1]) & m[1]) >>> 0];
+}
+const chime = (a, b, n) => { const m = lowPair(n); return n - 2 * (ones((a[0] ^ b[0]) & m[0]) + ones((a[1] ^ b[1]) & m[1])); };
+
+function diceFrom(seed) {
+  const stir = x => { let z = x + 0x9e3779b9 | 0; z = Math.imul(z ^ z >>> 16, 0x85ebca6b); z = Math.imul(z ^ z >>> 13, 0xc2b2ae35); return (z ^ z >>> 16) >>> 0; };
+  const d = { a: stir(seed), b: stir((seed ^ 0x9e3779b9) >>> 0), c: seed >>> 0, n: 1 };
+  for (let i = 0; i < 15; i++) roll(d);
+  return d;
+}
+function roll(d) {
+  const x = d.a + d.b + d.n >>> 0;
+  d.n = d.n + 1 >>> 0; d.a = (d.b ^ d.b >>> 9) >>> 0; d.b = d.c + (d.c << 3) >>> 0; d.c = ((d.c << 21 | d.c >>> 11) >>> 0) + x >>> 0;
+  return x;
+}
+const below = (d, n) => Math.floor(roll(d) * n / 4294967296);
+
+// ---- the tiles: voice of every word, and hear(state, wires) ----
+const walsh = k => { let m = 0; for (let i = 0; i < 16; i++) m |= (ones(k & i) & 1) << i; return m; };
+const WALSH = Array.from({ length: 16 }, (_, k) => walsh(k));
+const keyWord = k => k > 0 && k !== NOBODY ? k - 1 : NOBODY;
+const nearest = (voice, x, tie) => {
+  let word = 0, best = 99;
+  for (let i = 0; i < voice.length; i++) {
+    const v = voice[i], n = ones(v[0] ^ x[0]) + (v[1] | x[1] ? ones(v[1] ^ x[1]) : 0);
+    if (n < best) { best = n; word = i; } else if (tie && n === best) word = NOBODY;
+  }
+  return word;
+};
+function sow(v) {
+  const rows = [];
+  for (let y = 0, r = v; y < 8; y++) { rows.push(r); r = r ^ (r << 1 | r >> 7) & 255 ^ (r >> 1 | r << 7) & 255; }
+  return [(rows[0] | rows[1] << 8 | rows[2] << 16 | rows[3] << 24) >>> 0, (rows[4] | rows[5] << 8 | rows[6] << 16 | rows[7] << 24) >>> 0];
+}
+const KIN = [0x6D458301, 0xDA8A0702, 0xB5150E04, 0x6B2A1C08, 0xD6543810, 0xADA87020, 0x5B51E040, 0xB6A2C180];
+const kin = v => { let w = 0; for (let i = 0; i < 8; i++) if (v >> i & 1) w ^= KIN[i]; return [w >>> 0, 0]; };
+const twin = v => { const a = v & 1, b = v >> 1 & 1, c = v >> 2 & 1; return [v | (a ^ b) << 3 | (a ^ c) << 4 | (b ^ c) << 5, 0]; };
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const spectrum = x => WALSH.map(w => 16 - 2 * ones((x ^ w) & 65535));
+const NEED = [2,3,3,3,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,8,8,8,9,9,9,10,10,10,11,11,12,12,12,13,14,14,15,15,16,17,18,19,20,21,22,23,24,26,28,30,32,35,38,42,46,52,59,64,64,64,64,64,64,64,64];
+function v3(s, x) {
+  if (!s.seen) {
+    const score = spectrum(x); let best = 0;
+    score.forEach((v, i) => { if (Math.abs(v) > Math.abs(score[best])) best = i; });
+    Object.assign(s, { key: best, turned: score[best] < 0, level: 9830, seen: 1, top: 0, a: Array(16).fill(0), b: Array(16).fill(0) });
+    return s.key;
+  }
+  const code = s.turned ? ~WALSH[s.key] & 65535 : WALSH[s.key], d = ones((code ^ x) & 65535);
+  let w = 24;
+  if (s.seen < 24) { s.seen++; w = Math.min(s.seen + 3, 24); }
+  s.level += Math.trunc((d * 4096 - s.level) / w);
+  if (s.top <= 16 - 4 * d) { if (s.top) { s.a.fill(0); s.b.fill(0); s.top = 0; } return s.key; }
+  const score = spectrum(x), own = 16 - 2 * d;
+  let top = 0;
+  for (let i = 0; i < 16; i++) { s.a[i] = Math.max(0, s.a[i] + score[i] - own); s.b[i] = Math.max(0, s.b[i] - score[i] - own); top = Math.max(top, s.a[i], s.b[i]); }
+  const need = Math.min(NEED[Math.max(0, Math.min(64, s.level >> 9))], 40);
+  s.top = top;
+  if (top > need) {
+    const over = top - need;
+    let at = s.a.indexOf(top), t = false;
+    if (at < 0) { at = s.b.indexOf(top); t = true; }
+    for (let i = 0; i < 16; i++) { s.a[i] = Math.max(0, s.a[i] - over); s.b[i] = Math.max(0, s.b[i] - over); }
+    (s.turned ? s.b : s.a)[s.key] = Math.max(0, need - over);
+    (t ? s.b : s.a)[at] = 0;
+    s.key = at; s.turned = t; s.top = Math.max(...s.a, ...s.b);
+  }
+  return s.key;
+}
+const keys = many(15, i => [walsh(i + 1), 0]);
+const TILES = {
+  SHEET: { name: 'Healing sheet', note: 'Every byte is a picture. It answers with the picture that looks most alike, and forgets it at once.', wires: 64, wide: 8, voice: many(256, sow), hear() { return (s, x) => nearest(this.voice, x, false); } },
+  FOUR_BYTES: { name: 'Four-byte body', note: 'The same idea in half the space. On a tie it says nothing.', wires: 32, wide: 8, voice: many(256, kin), hear() { return (s, x) => nearest(this.voice, x, true); } },
+  FOUR_COPIES: { name: 'Four copies', note: 'Says its byte four times. Two against two, and it says nothing.', wires: 32, wide: 8, voice: many(256, v => [v * 0x01010101 >>> 0, 0]), hear() { return (s, x) => { let w = 0; for (let i = 0; i < 8; i++) { const n = ones(x[0] >>> i & 0x01010101); if (n === 2) return NOBODY; if (n > 2) w |= 1 << i; } return w; }; } },
+  TWIN_CELL: { name: 'Twin cell', note: 'One of the smallest tiles there is. It heals one wrong wire out of six.', wires: 6, wide: 3, voice: many(8, twin), hear() { return (s, x) => {
+    const c = x[0], b = i => c >> i & 1, syn = b(3) ^ b(0) ^ b(1) | (b(4) ^ b(0) ^ b(2)) << 1 | (b(5) ^ b(1) ^ b(2)) << 2, at = [-1, 3, 4, 0, 5, 1, 2, -2][syn];
+    return (at >= 0 ? c ^ 1 << at : c) & 7; }; } },
+  NEAREST_KEY: { name: 'Nearest key', note: 'Hears sixteen signs and names the key that fits. No memory at all.', wires: 16, wide: 4, voice: keys, hear() { return (s, x) => { const v = spectrum(x[0]); let k = 0; v.forEach((n, i) => { if (n > v[k]) k = i; }); return keyWord(k); }; } },
+  NEMESIS_CHAMPION: { name: "Nemesis' champion", note: 'The little program that beat the trackers. It has a memory of its own.', wires: 16, wide: 4, voice: keys, hear() { return (s, x) => {
+    const v = spectrum(x[0]); s.r = v.map((n, i) => (n >> 1) - Math.min(8, 1 - Math.min(s.r ? s.r[i] : 0, 8)));
+    const top = Math.max(...s.r); return s.r.filter(n => n === top).length === 1 ? keyWord(s.r.indexOf(top)) : NOBODY; }; } },
+  QST_V3: { name: 'QST-V3', note: 'The careful tracker. It holds on to its key until enough speaks for another.', wires: 16, wide: 4, voice: keys, hear() { return (s, x) => keyWord(v3(s, x[0])); } },
+};
+function neighbour(id) {
+  const t = TILES[id], hear = t.hear();
+  return { id, wires: t.wires, voice: t.voice, words: t.voice.length, state: {}, wake() { this.state = {}; }, hear(x) { return hear(this.state, x); } };
+}
+
+// ---- the weather ----
+const SKIES = {
+  calm: { noise: 2, stay: 30 }, chatter: { noise: 10, stay: 1 }, rain: { noise: 30, stay: 30 }, 'short words in the rain': { noise: 20, stay: 8 },
+  gusts: { noise: 6, stay: 30, gusts: 35 }, 'broken wires': { noise: 8, stay: 30, broken: 6 }, 'turned wires': { noise: 8, stay: 30, turned: true },
+  'three voices': { noise: 20, stay: 20, voices: 3 }, 'rain on broken wires': { noise: 20, stay: 30, broken: 4 },
+  'turned wires in the rain': { noise: 20, stay: 30, turned: true }, 'two voices in the gusts': { noise: 8, stay: 20, gusts: 25, voices: 2 },
+  'turned and broken wires': { noise: 8, stay: 30, broken: 4, turned: true },
+};
+function skyStart(name, n, seed) {
+  const w = { gusts: 0, broken: 0, turned: false, voices: 1, ...SKIES[name] }, dice = diceFrom(seed), hurt = Array(n.wires).fill(0);
+  for (let i = 0; i < Math.floor(w.broken * n.wires / 16);) { const at = below(dice, n.wires); if (hurt[at]) continue; hurt[at] = 1 + below(dice, 3); i++; }
+  return { w, dice, hurt, turn: w.turned ? 1 + below(dice, n.wires - 1) : 0, word: [0, 0, 0, 0], left: [0, 0, 0, 0], gust: 0, calm: 0, slot: 0 };
+}
+function blow(s, n) {
+  const d = s.dice, k = s.slot; s.slot = k + 1 < s.w.voices ? k + 1 : 0;
+  if (s.left[k] <= 0) { s.left[k] = 1 + below(d, 2 * s.w.stay - 1); s.word[k] = (s.word[k] + 1 + below(d, n.words - 1)) % n.words; }
+  s.left[k]--;
+  let noise = s.w.noise;
+  if (s.w.gusts > 0) {
+    if (s.gust === 0 && s.calm === 0) { s.gust = 1 + below(d, 9); s.calm = below(d, Math.floor(10 * (100 - s.w.gusts) / s.w.gusts) + 1); }
+    if (s.gust > 0) { s.gust--; noise = 50; } else s.calm--;
+  }
+  const v = n.voice[s.word[k]], x = [0, 0];
+  for (let i = 0; i < n.wires; i++) {
+    let b = lit(v, i) ^ (below(d, 100) < noise ? 1 : 0);
+    if (s.hurt[i] === 1) b = 0; else if (s.hurt[i] === 2) b = 1; else if (s.hurt[i] === 3) b ^= 1;
+    if (b) { const at = (i + s.turn) % n.wires; x[at >> 5] = (x[at >> 5] | 1 << (at & 31)) >>> 0; }
+  }
+  return { x, truth: s.word[k] };
+}
+
+// ---- Harmonia ----
+const REST = { turn: 0, mend: 0, memory: 0, beat: 1, patience: 0, echo: 0 };
+const same = (a, b) => a.turn === b.turn && a.mend === b.mend && a.memory === b.memory && a.beat === b.beat && a.patience === b.patience && a.echo === b.echo;
+const bodyStart = () => ({ vote: many(4, () => new Int32Array(64)), trust: new Int32Array(64).fill(512), voice: many(4, () => [0, 0]), said: [NOBODY, NOBODY, NOBODY, NOBODY], guest: [NOBODY, NOBODY, NOBODY, NOBODY], held: [0, 0, 0, 0], slot: 0, coin: 0x9e3779b9 });
+function flipCoins(b) {
+  const c = [0, 0];
+  for (let i = 1; i >= 0; i--) { let x = b.coin; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; b.coin = c[i] = x >>> 0; }
+  return c;
+}
+function listen(s, b, n, x) {
+  let y = turnBack(x, s.turn, n);
+  const k = b.slot, spoken = b.said[k] !== NOBODY, voice = b.voice[k];
+  if (s.mend) {
+    const over = [0, 0];
+    for (let i = 0; i < n; i++) if (b.trust[i] < -384) over[i >> 5] |= 1 << (i & 31);
+    if (spoken) for (let i = 0; i < n; i++) b.trust[i] += (lit(y, i) === lit(voice, i) ? 32 : -32) - (b.trust[i] >> 5);
+    y = [(y[0] ^ over[0]) >>> 0, (y[1] ^ over[1]) >>> 0];
+  }
+  if (s.memory > 0) {
+    const out = [0, 0], vote = b.vote[k];
+    for (let i = 0; i < n; i++) { vote[i] += (lit(y, i) ? 512 : -512) - (vote[i] >> s.memory); if (vote[i] > 0) out[i >> 5] |= 1 << (i & 31); }
+    y = [out[0] >>> 0, out[1] >>> 0];
+  }
+  if (s.echo > 0 && spoken) {
+    let m = flipCoins(b); const more = flipCoins(b);
+    if (s.echo === 1) m = [m[0] & more[0], m[1] & more[1]]; else if (s.echo === 3) m = [m[0] | more[0], m[1] | more[1]]; else if (s.echo === 4) m = [-1, -1];
+    y = [(y[0] & ~m[0] | voice[0] & m[0]) >>> 0, (y[1] & ~m[1] | voice[1] & m[1]) >>> 0];
+  }
+  return y;
+}
+function together(s, b, n, x) {
+  const gave = listen(s, b, n.wires, x), heard = n.hear(gave), k = b.slot;
+  let word = heard;
+  if (s.patience > 0 && b.said[k] !== NOBODY && heard !== b.said[k]) {
+    if (heard === b.guest[k] && heard !== NOBODY) b.held[k]++; else { b.guest[k] = heard; b.held[k] = 0; }
+    if (heard === NOBODY || b.held[k] < s.patience) word = b.said[k];
+  } else { b.guest[k] = NOBODY; b.held[k] = 0; }
+  if (word !== b.said[k]) { b.said[k] = word; if (word !== NOBODY) b.voice[k] = n.voice[word]; }
+  b.slot = k + 1 < s.beat ? k + 1 : 0;
+  return { word, gave, slot: k };
+}
+function knowUsual(r) { r.usual = new Int32Array(64).fill(-RECORD); for (const x of r.x) for (let i = 0; i < 64; i++) r.usual[i] += 2 * lit(x, i); }
+// lead: 0 the feeling, 1 pleasure
+function rehearse(s, spare, r, lead) {
+  spare.wake();
+  const b = bodyStart(), mood = new Float64Array(RECORD / BLOCK), n = spare.wires;
+  let last = null, usual = 0;
+  if (lead === 0 && r.turn !== s.turn) { r.turn = s.turn; r.back = r.x.map(x => turnBack(x, s.turn, n)); }
+  for (let t = 0; t < RECORD; t++) {
+    const { word, gave, slot } = together(s, b, spare, r.x[t]);
+    if (word === NOBODY) continue;
+    const voice = b.voice[slot];
+    let v = 0;
+    if (lead === 0) {
+      if (voice !== last) { last = voice; usual = 0; for (let i = 0; i < n; i++) usual += r.usual[(i + s.turn) % n] * (lit(voice, i) * 2 - 1); }
+      for (let i = t + s.beat; i < Math.min(RECORD, t + AHEAD * s.beat + 1); i += s.beat) v += chime(voice, r.back[i], n) * RECORD - usual;
+    } else v = chime(voice, gave, n);
+    mood[Math.floor(t / BLOCK)] += v;
+  }
+  return { b, mood, most: lead === 0 ? RECORD * RECORD * n * AHEAD : RECORD * n };
+}
+function better(a, b) {
+  let sum = 0, squares = 0, own = 0;
+  a.mood.forEach((v, i) => { const d = v - b.mood[i]; own += v; sum += d; squares += d * d; });
+  return own * HEARD < a.most || sum <= 0 || sum * sum <= CLEARLY * squares ? 0 : sum;
+}
+function* shapes(s, wires) {
+  yield { ...s, mend: 1 - s.mend };
+  for (let m = 0; m <= 5; m++) for (let b = 1; b <= 4; b++) yield { ...s, memory: m, beat: b };
+  for (let p = 0; p <= 3; p++) yield { ...s, patience: p };
+  for (let e = 0; e <= 4; e++) yield { ...s, echo: e };
+  for (let t = 0; t < wires; t++) yield { ...s, turn: t };
+}
+// Yields after every rehearsal, so that a page can keep breathing.
+function* growing(spare, r, lead) {
+  knowUsual(r); r.turn = -1;
+  let best = REST, now = rehearse(best, spare, r, lead), tries = 1;
+  for (let round = 0; round < 8; round++) {
+    const base = best, before = now; let top = 0;
+    for (const s of shapes(base, spare.wires)) {
+      if (same(s, base)) continue;
+      const c = rehearse(s, spare, r, lead), g = better(c, before);
+      if (g > top) { top = g; best = s; now = c; }
+      yield { tries: ++tries, s };
+    }
+    if (top === 0) break;
+  }
+  return { shape: best, body: now.b };
+}
+function grow(spare, r, lead) { const g = growing(spare, r, lead); for (;;) { const v = g.next(); if (v.done) return v.value; } }
+//</rules>
+</script>
+<script>
+const $ = q => document.querySelector(q);
+const SKY_NOTES = { calm: 'Calm', chatter: 'A new word every tick', rain: 'Rain: three in ten lights lie', 'short words in the rain': 'Short words in the rain', gusts: 'Gusts of pure noise', 'broken wires': 'Broken wires', 'turned wires': 'All wires plugged in wrong', 'three voices': 'Three voices take turns', 'rain on broken wires': 'Rain on broken wires', 'turned wires in the rain': 'Plugged in wrong, in the rain', 'two voices in the gusts': 'Two voices in the gusts', 'turned and broken wires': 'Plugged in wrong and broken' };
+for (const [id, t] of Object.entries(TILES)) $('#tile').add(new Option(t.name, id));
+for (const id of Object.keys(SKIES)) $('#sky').add(new Option(SKY_NOTES[id], id));
+$('#tile').value = 'NEAREST_KEY'; $('#sky').value = 'turned wires in the rain';
+const SVG = 'http://www.w3.org/2000/svg';
+for (let i = 0; i < 5; i++) { const c = document.createElementNS(SVG, 'circle'); c.setAttribute('cx', 160); c.setAttribute('cy', 152); c.setAttribute('r', 92 + i * 12); $('#rings').append(c); }
+let g, fast = false, yes = false;
+
+function start() {
+  const id = $('#tile').value, seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const n = neighbour(id);
+  g = { n, alone: neighbour(id), spare: neighbour(id), sky: skyStart($('#sky').value, n, seed), shape: REST, body: bodyStart(), record: [], growth: null, tries: 0, grown: 0, t: 0, ha: 0, hh: 0, pl: 0, due: 0 };
+  $('#tname').textContent = 'What it understands'; $('#tnote').textContent = TILES[id].name + '. ' + TILES[id].note + ' Pink means it misheard.';
+  for (const [box, tag] of [['#world', 'button'], ['#voice', 'i']]) {
+    const el = $(box); el.style.gridTemplateColumns = `repeat(${TILES[id].wide},1fr)`; el.replaceChildren();
+    for (let i = 0; i < n.wires; i++) { const c = document.createElement(tag); if (tag === 'button') { c.dataset.i = i; c.setAttribute('aria-label', 'light ' + (i + 1)); } el.append(c); }
+  }
+  $('#voice').classList.remove('missed'); dress(); bars(); hurts();
+}
+function hurts() {
+  const h = g.sky.hurt, n = g.n.wires; let c = 0;
+  [...$('#world').children].forEach((e, i) => { const at = (i - g.sky.turn + n) % n; e.classList.toggle('hurt', h[at] > 0); c += h[at] > 0; });
+  $('#wnote').textContent = c ? c + (c === 1 ? ' light is broken.' : ' lights are broken.') : g.sky.turn ? 'Every light sits in the wrong place.' : 'All lights work.';
+}
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+function dress() {
+  const s = g.shape, rest = same(s, REST);
+  $('#ears').style.transform = `rotate(${Math.round(-360 * s.turn / g.n.wires)}deg)`; $('#ears').style.transformOrigin = '160px 152px';
+  [...$('#rings').children].forEach((c, i) => c.style.opacity = i < s.memory ? 1 : 0);
+  $('#band').style.display = s.mend ? '' : 'none'; $('#drum').style.display = s.beat > 1 ? '' : 'none'; $('#beats').textContent = s.beat; $('#glass').style.display = s.patience ? '' : 'none';
+  const asleep = rest && g.grown > 0; $('#closed').style.display = asleep ? '' : 'none'; $('#eyes').style.display = asleep ? 'none' : '';
+  $('#mouth').setAttribute('d', s.echo ? 'M126 172q34 44 68 0z' : 'M136 178q24 20 48 0');
+  const grew = [];
+  if (s.turn) grew.push(`ears turned back by ${s.turn}`);
+  if (s.mend) grew.push('a bandage for lights that say the opposite');
+  if (s.memory) grew.push(`a memory of about ${2 ** s.memory} words`);
+  if (s.beat > 1) grew.push(`a drum for ${s.beat} speakers`);
+  if (s.patience) grew.push('patience with every new answer');
+  if (s.echo) grew.push('a mouth that repeats whatever you said');
+  $('#say').textContent = g.growth ? `Feeling… I tried ${g.tries} ways to be.` : g.grown === 0 ? 'Hello, stranger. I am just listening.' : rest ? 'I feel nothing I could add. I will just sit here with you.' : `I grew ${list(grew)}.`;
+}
+function bars() {
+  const p = v => g.t ? Math.round(100 * v / g.t) : 0;
+  for (const [k, v] of [['a', p(g.ha)], ['h', p(g.hh)], ['p', p(g.pl)]]) { $(`#${k}b`).style.width = v + '%'; $(`#${k}n`).textContent = g.t ? v + ' %' : ''; }
+  $('#tl').textContent = yes ? 'With yes-sayer' : 'With Harmonia';
+}
+function tick() {
+  const { x, truth } = blow(g.sky, g.n);
+  g.record.push(x);
+  const o = together(g.shape, g.body, g.n, x), a = g.alone.hear(x);
+  g.t++; g.ha += a === truth; g.hh += o.word === truth;
+  if (o.word !== NOBODY) g.pl += Math.max(0, chime(g.n.voice[o.word], o.gave, g.n.wires)) / g.n.wires;
+  if (g.record.length === RECORD) g.growth = growing(g.spare, { x: g.record }, yes ? 1 : 0);
+  return { x, truth, word: o.word };
+}
+function show({ x, truth, word }) {
+  [...$('#world').children].forEach((e, i) => e.classList.toggle('on', lit(x, i) === 1));
+  const said = word === NOBODY ? [0, 0] : g.n.voice[word];
+  [...$('#voice').children].forEach((e, i) => { e.classList.toggle('on', lit(said, i) === 1); });
+  $('#voice').classList.toggle('missed', word !== truth);
+}
+let before = 0;
+function frame(now) {
+  const dt = Math.min(100, now - before); before = now;
+  if (g.growth) {
+    const until = performance.now() + 12; let v;
+    do { v = g.growth.next(); if (!v.done) g.tries = v.value.tries; } while (!v.done && performance.now() < until);
+    if (v.done) { g.shape = v.value.shape; g.body = v.value.body; g.growth = null; g.record = []; g.grown++; g.t = g.ha = g.hh = g.pl = 0; }
+    else if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $('#ears').style.transform = `rotate(${Math.round(-360 * v.value.s.turn / g.n.wires)}deg)`;
+    if (v.done) dress(); else $('#say').textContent = `Feeling… I tried ${g.tries} ways to be.`;
+  } else {
+    g.due += dt * (fast || g.grown === 0 ? 250 : 14) / 1000;
+    let last; for (; g.due >= 1 && !g.growth; g.due--) last = tick();
+    if (last) { show(last); bars(); }
+  }
+  requestAnimationFrame(frame);
+}
+$('#tile').onchange = $('#sky').onchange = start;
+$('#fast').onclick = e => { fast = !fast; e.target.setAttribute('aria-pressed', fast); };
+$('#yesman').onclick = e => { yes = !yes; e.target.setAttribute('aria-pressed', yes); start(); };
+$('#world').onclick = e => { const i = e.target.dataset.i; if (i === undefined) return; const n = g.n.wires, at = (Number(i) - g.sky.turn + n) % n; g.sky.hurt[at] = (g.sky.hurt[at] + 1) % 4; hurts(); };
+start(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

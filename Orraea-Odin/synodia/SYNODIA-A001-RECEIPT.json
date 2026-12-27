@@ -1,0 +1,135 @@
+{
+    "package":  "synodia-a001",
+    "campaign":  "ginger-kitsune-odin-lab-v01",
+    "authority":  "proposed",
+    "qualification":  "HOLD",
+    "review":  "ai_only_self_audit",
+    "charter":  "Owner, 2026-12-26: both in one go, please build (surface code and large stabilizer engine)",
+    "compiler":  "C:\\Tools\\Odin\\dev-2026-12\\odin.exe version dev-2026-12-nightly:709b1cf",
+    "build_flags":  "-o:speed -microarch:native -vet -vet-nil-deref -vet-uninitialized -warnings-as-errors, bounds checks on",
+    "binary_sha256":  "739492c669fd93e7d04a4ce1a57f049070ea788df139a5be6252f0f9d372f76a",
+    "hygiene":  {
+                    "float_hits":  0,
+                    "do_hits":  0,
+                    "div_mod_hits":  0,
+                    "other_imports":  0
+                },
+    "hygiene_files":  13,
+    "tests_passed":  11,
+    "gates_failed":  0,
+    "checks":  203992,
+    "records":  125,
+    "chain_head":  "1a3549e6c8151a05",
+    "runs_byte_identical":  true,
+    "run_sha256":  "04b012c5845093796613e9f5d28a543f2a8d25388f2637339b368760da2988f4",
+    "snapshot_sha256":  "09d919c48592c94dd7218edca7211af7e00106911dfc4d085b2503bbe042bfac",
+    "gates":  [
+                  "SY-G0 PASS  allocations in 10,000 warm rounds: 0",
+                  "SY-G1 PASS  300 random circuits agree with the exact vectors; 263 of 1800 measurements were certain",
+                  "SY-G2 PASS  30000 gates on 1,024 qubits and back; GHZ of 1,024; 6 of 6 states arrive after 511 teleports",
+                  "SY-G3 PASS  d = 3 to 17: checks commute, all hold on the engine, shortest unseen chain is d",
+                  "SY-G4 PASS  all 39972 ways to flip up to (d-1)/2 cells are healed by both, d = 3, 5, 7",
+                  "SY-G7 PASS  lost squares, second part: 14400 of (d-1) x (d-1), all healed",
+                  "SY-G8 PASS  stored qubits arrived 1191 of 1200, bare ones 22644 of 24000; 300 loops read right, 128 of them odd",
+                  "SY-G5 PASS  flips only; failures of 20,000",
+                  "  union d=5   4.0%: 348  6.0%: 900  8.0%: 1750  9.0%: 2200  10.0%: 2737  11.0%: 3293  12.0%: 3857",
+                  "  union d=9   4.0%: 119  6.0%: 635  8.0%: 1655  9.0%: 2366  10.0%: 3242  11.0%: 3899  12.0%: 4884",
+                  "  union d=13  4.0%: 37  6.0%: 390  8.0%: 1458  9.0%: 2266  10.0%: 3394  11.0%: 4384  12.0%: 5367",
+                  "  match d=5   4.0%: 284  6.0%: 761  8.0%: 1531  9.0%: 1971  10.0%: 2427  11.0%: 2969  12.0%: 3578",
+                  "  match d=9   4.0%: 75  6.0%: 442  8.0%: 1300  9.0%: 1833  10.0%: 2667  11.0%: 3282  12.0%: 4194",
+                  "  match d=13  4.0%: 22  6.0%: 266  8.0%: 1031  9.0%: 1701  10.0%: 2704  11.0%: 3558  12.0%: 4592",
+                  "SY-G6 PASS  flips and misread checks, d rounds; failures of 6,000, at 2 % of 30,000",
+                  "  union d=5   1.0%: 43  2.0%: 1149  2.5%: 402  3.0%: 629  4.0%: 1161",
+                  "  union d=7   1.0%: 19  2.0%: 1080  2.5%: 423  3.0%: 815  4.0%: 1516",
+                  "  union d=9   1.0%: 3  2.0%: 902  2.5%: 499  3.0%: 909  4.0%: 1978",
+                  "  match d=5   1.0%: 30  2.0%: 993  2.5%: 344  3.0%: 534  4.0%: 1005",
+                  "  match d=7   1.0%: 15  2.0%: 700  2.5%: 307  3.0%: 555  4.0%: 1245",
+                  "  match d=9   1.0%: 3  2.0%: 520  2.5%: 306  3.0%: 599  4.0%: 1503",
+                  "SY-G7 PASS  lost cells, first part; failures of 20,000",
+                  "  union d=5   30.0%: 806  40.0%: 2499  50.0%: 4985  60.0%: 7490",
+                  "  union d=9   30.0%: 184  40.0%: 1513  50.0%: 4948  60.0%: 8524",
+                  "  union d=13  30.0%: 41  40.0%: 940  50.0%: 5002  60.0%: 9120",
+                  "  match d=5   30.0%: 793  40.0%: 2458  50.0%: 4961  60.0%: 7490",
+                  "  match d=9   30.0%: 184  40.0%: 1525  50.0%: 4957  60.0%: 8535",
+                  "  match d=13  30.0%: 42  40.0%: 904  50.0%: 4975  60.0%: 9186",
+                  "SY-G10 PASS  X, Y and Z; failures of 20,000",
+                  "  union d=9  whispers=0  12.0%: 3230  15.0%: 5654  18.0%: 8242",
+                  "  union d=13 whispers=0  12.0%: 2800  15.0%: 5895  18.0%: 9219",
+                  "  match d=9  whispers=0  12.0%: 2445  15.0%: 4659  18.0%: 7206",
+                  "  match d=13 whispers=0  12.0%: 2016  15.0%: 4719  18.0%: 8045",
+                  "  union d=9  whispers=1  12.0%: 2250  15.0%: 4531  18.0%: 7129",
+                  "  union d=13 whispers=1  12.0%: 1826  15.0%: 4641  18.0%: 8108",
+                  "  match d=9  whispers=1  12.0%: 1814  15.0%: 3841  18.0%: 6278",
+                  "  match d=13 whispers=1  12.0%: 1243  15.0%: 3523  18.0%: 6707",
+                  "  union d=9  whispers=3  12.0%: 2049  15.0%: 4280  18.0%: 6810",
+                  "  union d=13 whispers=3  12.0%: 1514  15.0%: 4198  18.0%: 7510",
+                  "  match d=9  whispers=3  12.0%: 1776  15.0%: 3803  18.0%: 6209",
+                  "  match d=13 whispers=3  12.0%: 1205  15.0%: 3457  18.0%: 6584",
+                  "CHECKS=203992 FAILED=0 RECORDS=125 CHAIN_HEAD=1a3549e6c8151a05",
+                  "LEAKS=0 BAD_FREES=0"
+              ],
+    "byte_flip":  "BYTE_FLIP fault=DIGEST (exit 4)",
+    "tamper_sweep":  "TAMPER_BYTES=8048 TRIED=160704 MISSED=0 FAULTS=[.NONE = 0, .SIZE = 16164, .HEAD = 108, .DIGEST = 72360, .CHAIN = 72072]",
+    "checker":  [
+                    "EXACT failure rates at d = 5 in percent (union, match, best possible healer), simulated union, match",
+                    "     4 %  1.6671 1.3676 1.3675   1.740 1.420",
+                    "     6 %  4.5726 3.8844 3.8829   4.500 3.805",
+                    "     8 %  8.7833 7.6842 7.6734   8.750 7.655",
+                    "     9 %  11.2483 9.9689 9.9459   11.000 9.855",
+                    "    10 %  13.8723 12.4416 12.3897   13.685 12.135",
+                    "    11 %  16.5951 15.0472 14.9580   16.465 14.845",
+                    "    12 %  19.3602 17.7317 17.6014   19.285 17.890",
+                    "CHECKER VALUES=33 HEALINGS=5280 PROVED_LIGHTEST=944 RECEIPTS=125 MISMATCHES=0"
+                ],
+    "page_rule":  "PAGE_RULE REPAIRS=5896 DIFFERENT=0",
+    "planted_faults":  [
+                           "FAULTS PLANTED=46 CAUGHT=46 BY_TESTS=43 BY_GATES=2 BY_CHECKER=1"
+                       ],
+    "timing":  {
+                   "host":  "QUIET_HOST",
+                   "cpu_before_permille":  104,
+                   "cpu_after_permille":  113,
+                   "peak_working_set_bytes":  5566464,
+                   "CX_1024":  {
+                                   "p50_ps":  30200,
+                                   "p95_ps":  35100
+                               },
+                   "MEASURE_1024":  {
+                                        "p50_ps":  24860000,
+                                        "p95_ps":  36500000
+                                    },
+                   "UNION_D13_8PCT":  {
+                                          "p50_ps":  7675000,
+                                          "p95_ps":  10715000
+                                      },
+                   "MATCH_D13_8PCT":  {
+                                          "p50_ps":  46055000,
+                                          "p95_ps":  67605000
+                                      },
+                   "UNION_D9_9ROUNDS_2PCT":  {
+                                                 "p50_ps":  29420000,
+                                                 "p95_ps":  43720000
+                                             },
+                   "MATCH_D9_9ROUNDS_2PCT":  {
+                                                 "p50_ps":  196040000,
+                                                 "p95_ps":  338920000
+                                             },
+                   "seen":  0
+               },
+    "cpu_counted_by_job_object":  true,
+    "cpu_seconds":  1126.5,
+    "wall_seconds":  275,
+    "peak_resident_mib":  {
+                              "build":  289.4,
+                              "tests":  311.6,
+                              "run1":  13.5,
+                              "run2":  13.4,
+                              "flip":  4.1,
+                              "sweep":  4.2,
+                              "checker":  23.1,
+                              "page":  26.1,
+                              "timing":  5.3,
+                              "faults":  20.3
+                          },
+    "largest_process_peak_commit_bytes":  798056448
+}

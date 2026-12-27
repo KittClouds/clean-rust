@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does forgetting pay?</title>
+<style>
+:root { --ink: #eaf3e6; --dim: #a3b8a8; --gold: #ffc94d; --deep: #0a1512; --card: #12231e; --line: #274339; --leaf: #8be0b0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1100px 700px at 75% -10%, #17453b, var(--deep) 62%) fixed var(--deep); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 6px; color: var(--gold); }
+h2 { font: 600 19px/1.25 Georgia, serif; margin: 0 0 8px; color: var(--gold); }
+p { margin: 0 0 12px; max-width: 74ch; } .dim { color: var(--dim); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 16px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px 22px; } fieldset { border: 0; margin: 0; padding: 0; } legend { color: var(--dim); font-size: 14px; padding: 0; margin-bottom: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-size: 15px; color: var(--ink); background: #1d3a31; border: 1px solid #3b6a59; border-radius: 9px; padding: 6px 12px; cursor: pointer; } button:hover { background: #28503f; } button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed=true] { background: var(--leaf); color: #0b2018; border-color: var(--leaf); }
+button.big { background: var(--gold); color: #241a05; border-color: var(--gold); font-weight: 600; } button.big:hover { background: #ffd871; }
+button:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 3px solid #fff6; outline-offset: 2px; }
+.twins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; } figure { margin: 0; min-width: 0; } figcaption { font-size: 15px; margin-bottom: 6px; } figcaption b { color: var(--gold); }
+.twins canvas { width: 100%; aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); background: #06100d; display: block; }
+#say { font-size: 18px; margin: 14px 0 4px; min-height: 1.5em; }
+.chart { position: relative; } #race { width: 100%; height: 300px; display: block; cursor: crosshair; }
+#tip { position: absolute; pointer-events: none; background: #06100df2; border: 1px solid #3b6a59; border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.4; display: none; white-space: nowrap; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--dim); margin-top: 4px; } .key i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 6px; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; } th { text-align: left; color: var(--dim); font-weight: 400; padding: 4px 12px 4px 0; vertical-align: bottom; } td { padding: 3px 12px 3px 0; white-space: nowrap; }
+.bar { display: inline-block; height: 12px; border-radius: 0 4px 4px 0; background: #58a98a; vertical-align: middle; margin-right: 8px; } .best .bar { background: var(--gold); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; } @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+summary { cursor: pointer; color: var(--dim); font-size: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>When does forgetting pay?</h1>
+<p>Two gels live the same life and get the same letters. At the start the right one <b>molts</b>: its roads melt to goo and have to grow again. That is cheap for a moment, then its letters are late, and it falls into debt. The question is whether its new roads ever pay the debt back.</p>
+<div class="card"><div class="pick">
+  <fieldset><legend>The old roads were made by</legend><div class="row" id="roads"></div></fieldset>
+  <fieldset><legend>What happens then</legend><div class="row" id="sky"></div></fieldset>
+  <fieldset><legend>The one that molts has</legend><div class="row" id="head"></div></fieldset>
+  <fieldset><legend>&nbsp;</legend><div class="row"><button id="fresh" class="big">Another life</button><button id="again">Molt once more, now</button><button id="fast" aria-pressed="false">Fast</button></div></fieldset>
+</div></div>
+<div class="twins"><figure><figcaption><b>Keeps its roads</b> <span id="ka"></span></figcaption><canvas id="a" role="img" aria-label="The gel that keeps its roads"></canvas></figure><figure><figcaption><b>Molts</b> <span id="kb"></span></figcaption><canvas id="b" role="img" aria-label="The gel that molts"></canvas></figure></div>
+<p id="say" role="status" aria-live="polite"></p>
+<div class="card chart"><h2>What molting has saved so far</h2>
+  <canvas id="race" tabindex="0" role="img" aria-label="Balance of molting over time. The table below has the numbers."></canvas><div id="tip"></div>
+  <div class="key"><span><i style="border-top:3px solid #ffc94d"></i>the life above, now</span><span><i style="border-top:2px solid #eaf3e6"></i>mean of 48 other lives</span><span><i style="border-top:1px solid #6f8f80"></i>each of those lives</span></div>
+  <details><summary>The numbers for all eighteen cases</summary><div class="scroll"><table id="all"></table></div></details>
+  <p class="dim" style="margin:8px 0 0">In tube-ticks: one tube held for one tick. A letter that is late costs 64 for every tick. Above the line molting has paid off.</p></div>
+<div class="card"><h2>And molting again and again?</h2><p>The same two bodies while friends change without end. Cost of a tick, less is better.</p><div class="two scroll" id="rhythm"></div></div>
+<div class="card"><h2>A thousand nights</h2><p>When neighbours keep a compressed memory of each other (camp two), a gel can forget everything and be told again. Does that memory wear out? Every day some cells are spoilt, and nobody notices. Then up to half of the 63 gels forget. This is how many nights the memory stayed whole, in the middle one of 12 lives.</p><div class="scroll"><table id="nights"></table></div><p style="margin:10px 0 0" id="moral"></p></div>
+<div class="card"><h2>What came out</h2><!--TEXT--><p class="dim">All whole numbers in the gels, nothing leaves this page.</p></div>
+</main>
+<script>
+/*ENGINE*/
+/*END OF ENGINE*/
+</script>
+<script>
+const DATA = /*DATA*/null/*END OF DATA*/;
+(() => {
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, HUE = ['#ffd166', '#ff9f8a', '#9ad7ff', '#c8a8ff', '#8be0b0', '#ffb3de', '#e4e08a', '#8fe3e0'], NAME = 'ABCDEFGH', END = 16384;
+const ROADS = [['tidy', 'homes that roll', 'HOMES tidy'], ['lot', 'homes put down by chance', 'HOMES messy'], ['trodden', 'letters, trodden trails', 'TRAILS messy']], SKY = [['CALM', 'nothing'], ['CHANGE', 'all friends change once'], ['UPHEAVAL', 'friends change again and again']], HEAD = [['old', 'its old memory'], ['young', 'a young memory']];
+const want = { roads: 'trodden', sky: 'CALM', head: 'old' }; let seed = 1 + Math.random() * 1e6 | 0, job = 0, A = null, B = null, tick = 0, saved = 0, line = [], cost = [[], []], hover = null, shown = [{}, {}], molts = 1;
+const n0 = x => Math.round(x).toLocaleString('en');
+const chip = (box, list, key) => { for (const [v, t] of list) { const e = document.createElement('button'); e.textContent = t; e.dataset.v = v; e.addEventListener('click', () => { want[key] = v; mark(); begin(); }); $(box).append(e); } };
+function mark() { for (const k of ['roads', 'sky', 'head']) for (const e of $(k).children) e.ariaPressed = String(want[k] === e.dataset.v); const none = want.roads === 'trodden'; for (const e of $('head').children) { e.disabled = none; if (none) e.ariaPressed = 'false'; } $('head').title = none ? 'Letters tread their trails without asking anybody\'s memory.' : ''; }
+const kept = {};
+async function begin() {
+  const me = ++job, k = want.roads + seed; A = B = null; line = []; race();
+  if (!kept[k]) { const w = World(want.roads !== 'trodden', want.roads === 'lot', seed); for (let t = 0; t < 8192; t++) { if (t === 6144) w.restless = false; day(w); if (t % 128 === 127) { $('say').textContent = `They are growing up together … ${Math.round(t / 81.92)} %`; paint($('a'), w, 0); paint($('b'), w, 1); await new Promise(r => setTimeout(r)); if (me !== job) return; } } kept[k] = w; }
+  const e = twin(kept[k]); shock(e, want.sky, seed); for (let t = 0; t < 192; t++) day(e); handOver(e, want.roads !== 'trodden');
+  A = twin(e); B = twin(e); if (want.head === 'young' && want.roads !== 'trodden') youngHead(B); youngFeet(B); tick = saved = 0; molts = 1; line = [[0, 0]]; cost = [[], []]; shown = [{}, {}];
+}
+function step() { const c = [A, B].map(w => { w.tubes = w.late = w.built = 0; day(w); return w.tubes / 13 + 64 * w.late; }); saved += c[0] - c[1]; tick++; c.forEach((x, i) => { cost[i].push(x); if (cost[i].length > 512) cost[i].shift(); }); if (tick % 32 === 0) line.push([tick, saved]); }
+function house(c2, x, y, m, i) {
+  const s = m * 1.2, hue = 130 + i * 47 % 200; c2.save(); c2.translate(x, y); c2.fillStyle = `hsl(${hue} 60% 72%)`; c2.strokeStyle = '#0b1d18'; c2.lineWidth = m * .14; c2.beginPath(); c2.roundRect(-s, -s * .62, s * 2, s * 1.15, s * .3); c2.fill(); c2.stroke();
+  c2.fillStyle = `hsl(${hue} 55% 45%)`; c2.beginPath(); c2.moveTo(-s * 1.1, -s * .5); c2.quadraticCurveTo(0, -s * 1.7, s * 1.1, -s * .5); c2.fill(); c2.stroke(); c2.fillStyle = '#fff2b8'; c2.fillRect(-s * .6, -s * .25, s * .5, s * .42); c2.fillStyle = '#0b1d18'; for (const q of [-.55, .55]) { c2.beginPath(); c2.arc(q * s, s * .62, s * .34, 0, 7); c2.fill(); } c2.restore();
+}
+const paper = document.createElement('canvas'); paper.width = paper.height = 64; const pc = paper.getContext('2d'), image = pc.createImageData(64, 64);
+function paint(cv, w, side) {
+  const b = w.b, px = image.data, c2 = cv.getContext('2d'); for (let p = 0; p < 4096; p++) { const f = 4 * p, v = Math.min(b.goo[p], 10); if (b.dead[p]) { px[f] = 6; px[f + 1] = 17; px[f + 2] = 15; } else { px[f] = 9 + v * 3; px[f + 1] = 30 + v * 8; px[f + 2] = 27 + v * 6; } px[f + 3] = 255; } pc.putImageData(image, 0, 0);
+  const W = Math.min(900, Math.round(cv.clientWidth * devicePixelRatio)) || 400; if (cv.width !== W) cv.width = cv.height = W; const m = W / 64, X = f => ((f & 63) + .5) * m, Y = f => ((f >> 6) + .5) * m; c2.drawImage(paper, 0, 0, W, W); c2.lineCap = 'round';
+  const roads = (r, color, wide, ok) => { c2.strokeStyle = color; c2.lineWidth = m * wide; c2.beginPath(); for (let f = 0; f < 4096; f++) if (ok(b.thick[r][f])) { c2.moveTo(X(f), Y(f)); c2.lineTo(X(f) + (r ? 0 : m), Y(f) + (r ? m : 0)); } c2.stroke(); };
+  for (const r of [0, 1]) { roads(r, 'rgba(255,201,77,.3)', .25, t => t > 0 && t < CLOSED); roads(r, '#7d5b1c', .75, t => t >= CLOSED); } for (const r of [0, 1]) roads(r, '#ffc94d', .4, t => t >= CLOSED);
+  for (const l of b.letters) if (l) { const q = w.out.get(l.name); c2.fillStyle = q ? HUE[q[3]] : '#fff'; c2.strokeStyle = '#08120f'; c2.lineWidth = m * .12; c2.beginPath(); c2.roundRect(X(l.at) - m * .55, Y(l.at) - m * .4, m * 1.1, m * .8, m * .15); c2.fill(); c2.stroke(); }
+  if (w.homes) for (let i = 8; i < NODES; i++) { const f = w.web.at[i], o = shown[side]; if (f < 0) { delete o[i]; continue; } const g = o[i] = o[i] && !calm ? [o[i][0] + ((f & 63) - o[i][0]) * .35, o[i][1] + ((f >> 6) - o[i][1]) * .35] : [f & 63, f >> 6]; house(c2, (g[0] + .5) * m, (g[1] + .5) * m, m, i); }
+  w.st.forEach((f, i) => { c2.fillStyle = HUE[i]; c2.strokeStyle = '#10201a'; c2.lineWidth = m * .2; c2.beginPath(); c2.arc(X(f), Y(f), m * 1.35, 0, 7); c2.fill(); c2.stroke(); c2.fillStyle = '#10201a'; c2.font = `600 ${m * 1.8}px "Segoe UI", sans-serif`; c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.fillText(NAME[i], X(f), Y(f) + m * .1); });
+}
+const which = () => `${ROADS.find(r => r[0] === want.roads)[2]} ${want.sky} ${want.roads === 'trodden' ? 'old' : want.head}`;
+function race() {
+  const cv = $('race'), d = devicePixelRatio, W = cv.clientWidth, H = cv.clientHeight, c = cv.getContext('2d'); if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); } c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+  const D = DATA && DATA.cases[which()], L = 64, R = 14, T = 10, U = 26, step_ = END / 32; let lo = -5e4, hi = 5e4; const see = v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }; if (D) D.lives.forEach(l => l.forEach(v => see(v * 100))); line.forEach(p => see(p[1])); const pad = (hi - lo) * .04; lo -= pad; hi += pad;
+  const x = t => L + t / END * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - U), raw = (hi - lo) / 5, ten = 10 ** Math.floor(Math.log10(raw)), g = [1, 2, 5, 10].find(k => k * ten >= raw) * ten; c.font = '12px "Segoe UI", sans-serif'; c.textBaseline = 'middle';
+  for (let v = Math.ceil(lo / g) * g; v <= hi; v += g) { c.strokeStyle = v === 0 ? '#a3b8a8' : '#1f362e'; c.lineWidth = v === 0 ? 1.5 : 1; c.beginPath(); c.moveTo(L, y(v)); c.lineTo(W - R, y(v)); c.stroke(); c.fillStyle = '#a3b8a8'; c.textAlign = 'right'; c.fillText(v === 0 ? '0' : (v > 0 ? '+' : '−') + (Math.abs(v) >= 1e6 ? Math.abs(v) / 1e6 + 'M' : Math.abs(v) / 1e3 + 'k'), L - 8, y(v)); }
+  c.textAlign = 'center'; for (let t = 0; t <= END; t += 4096) { c.textAlign = t === END ? 'right' : 'center'; c.fillText(t ? n0(t) + (t === END ? ' ticks' : '') : 'molt', x(t), H - 10); }
+  const draw = (pts, color, wide) => { c.strokeStyle = color; c.lineWidth = wide; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(x(p[0]), y(p[1])) : c.moveTo(x(p[0]), y(p[1]))); c.stroke(); };
+  if (D) { D.lives.forEach(l => draw([[0, 0], ...l.map((v, i) => [(i + 1) * step_, v * 100])], 'rgba(111,143,128,.4)', 1)); draw([[0, 0], ...D.mean.map((v, i) => [(i + 1) * step_, v * 100])], '#eaf3e6', 2); }
+  if (line.length > 1) { draw(line, '#ffc94d', 3); const p = line[line.length - 1]; c.fillStyle = '#ffc94d'; c.beginPath(); c.arc(x(Math.min(p[0], END)), y(p[1]), 5, 0, 7); c.fill(); }
+  const tip = $('tip'); if (hover === null || !D) { tip.style.display = 'none'; return; } const i = Math.max(0, Math.min(31, Math.round((hover - L) / (W - L - R) * 32) - 1)), t = (i + 1) * step_, mine = line.find(p => p[0] >= t), up = D.lives.filter(l => l[i] > 0).length; c.strokeStyle = '#eaf3e680'; c.lineWidth = 1; c.beginPath(); c.moveTo(x(t), T); c.lineTo(x(t), H - U); c.stroke();
+  tip.innerHTML = `<b>${n0(t)} ticks after the molt</b><br>mean of 48: ${D.mean[i] > 0 ? '+' : ''}${n0(D.mean[i] * 100)}<br>in the plus: ${up} of 48${mine ? `<br>this life: ${mine[1] > 0 ? '+' : ''}${n0(mine[1])}` : ''}`; tip.style.display = 'block'; tip.style.left = Math.min(W - tip.offsetWidth - 4, Math.max(4, x(t) + 14)) + 'px'; tip.style.top = cv.offsetTop + 12 + 'px';
+}
+$('race').addEventListener('pointermove', e => { hover = e.offsetX; race(); }); $('race').addEventListener('pointerleave', () => { hover = null; race(); });
+$('race').addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { const w = ($('race').clientWidth - 78) / 32; hover = Math.max(64 + w, Math.min(64 + 32 * w, (hover ?? 64) + s * w)); race(); e.preventDefault(); } });
+let frame = 0;
+function words() {
+  const m = q => q.reduce((a, b) => a + b, 0) / (q.length || 1); $('ka').textContent = `· costs ${n0(m(cost[0]))} a tick`; $('kb').textContent = `· costs ${n0(m(cost[1]))} a tick`;
+  $('say').textContent = tick >= END ? `The life is over. Molting ${saved > 0 ? 'has saved ' + n0(saved) : 'has cost ' + n0(-saved)} tube-ticks in the end.` : saved < 0 ? `Tick ${n0(tick)}. In debt: ${n0(-saved)} tube-ticks still to pay back.` : tick < 600 ? `Tick ${n0(tick)}. A gel without roads has no upkeep. The late letters are still to come …` : `Tick ${n0(tick)}. In the plus: molting has saved ${n0(saved)} tube-ticks.`;
+}
+function film() { requestAnimationFrame(film); if (!A) return; const n = $('fast').ariaPressed === 'true' ? 24 : 4; for (let i = 0; i < n && tick < END; i++) step(); if (frame++ % 2 === 0) { paint($('a'), A, 0); paint($('b'), B, 1); } if (frame % 6 === 1) { words(); race(); } }
+$('fresh').addEventListener('click', () => { seed = 1 + Math.random() * 1e6 | 0; for (const k in kept) delete kept[k]; begin(); });
+$('again').addEventListener('click', () => { if (!B || tick >= END) return; youngFeet(B); molts++; });
+$('fast').addEventListener('click', () => { $('fast').ariaPressed = String($('fast').ariaPressed !== 'true'); });
+addEventListener('resize', race);
+chip('roads', ROADS, 'roads'); chip('sky', SKY, 'sky'); chip('head', HEAD, 'head'); mark();
+if (DATA) {
+  $('all').innerHTML = '<tr><th>roads made by</th><th>what happens</th><th>memory</th><th>saved in the first 1,024 ticks</th><th>saved in the end</th><th>paid back in</th></tr>' + Object.entries(DATA.cases).map(([k, v]) => { const [b, r, s, h] = k.split(' '); return `<tr><td>${b === 'HOMES' ? r === 'tidy' ? 'rolling homes' : 'homes by chance' : r === 'tidy' ? 'homes, then letters' : 'letters'}</td><td>${s.toLowerCase()}</td><td>${b === 'HOMES' ? h : '–'}</td><td>${n0(v.mean[1] * 100)}</td><td>${n0(v.mean[31] * 100)}</td><td>${v.paid} of 48 lives</td></tr>`; }).join('');
+  const names = { never: 'never', once: 'once', if_messy: 'only if messy', fade: 'idle roads fade' }, most = Math.max(...Object.values(DATA.rhythm).flatMap(o => Object.values(o)));
+  $('rhythm').innerHTML = Object.entries(DATA.rhythm).map(([b, o]) => { const best = Math.min(...Object.values(o)); return `<table><tr><th style="width:9em">${b === 'HOMES' ? 'Homes that roll' : 'Trodden trails'}</th><th>cost of a tick</th></tr>${Object.entries(o).map(([k, v]) => `<tr class="${v === best ? 'best' : ''}"><td>${names[k] || 'every ' + n0(+k)}</td><td style="width:100%"><span class="bar" style="width:${v / most * 70}%"></span>${n0(v)}</td></tr>`).join('')}</table>`; }).join('');
+  $('nights').innerHTML = '<tr><th>asleep at a time</th><th>cells spoilt a day</th><th>sleeps as it is</th><th>heals first, then sleeps</th></tr>' + DATA.nights.map(([a, h, x, y]) => `<tr><td>${a} of 63</td><td>${h}</td><td>${x === 1000 ? 'all 1,000' : x}</td><td>${y === 1000 ? 'all 1,000' : y}</td></tr>`).join('');
+}
+begin(); requestAnimationFrame(film);
+window.peek = { run(n) { for (let i = 0; i < n && tick < END; i++) step(); paint($('a'), A, 0); paint($('b'), B, 1); words(); race(); return { tick, saved: Math.round(saved), lost: A.n.lost + B.n.lost, matter: [matter(A.b), matter(B.b)] }; }, ready: () => !!A };
+})();
+</script>
+</body>
+</html>

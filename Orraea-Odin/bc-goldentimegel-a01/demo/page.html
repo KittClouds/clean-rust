@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gels inside gels</title>
+<style>
+:root { --ink: #f4e9d2; --dim: #bba985; --gold: #ffc94d; --deep: #15100a; --card: #221a10; --line: #4a3a20; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 700px at 30% -10%, #3a2a12, var(--deep) 65%) fixed var(--deep); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1160px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font: 600 30px/1.15 Georgia, serif; margin: 0 0 6px; color: var(--gold); }
+p { margin: 0 0 12px; max-width: 72ch; }
+.dim { color: var(--dim); }
+.stage { display: grid; grid-template-columns: minmax(0, 700px) minmax(260px, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+@media (max-width: 720px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.sheet { position: relative; width: min(100%, 86vh); aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 50px #0009; background: #000; }
+canvas#top { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.card h2 { font: 600 16px/1.2 Georgia, serif; margin: 0 0 10px; color: var(--gold); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.row:last-child { margin-bottom: 0; }
+button, label.file { font: inherit; font-size: 15px; color: var(--ink); background: #33270f; border: 1px solid #6d5426; border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+button:hover, label.file:hover { background: #47361a; }
+button[aria-pressed=true] { background: var(--gold); color: #241a05; border-color: var(--gold); }
+button.big { background: var(--gold); color: #241a05; border-color: var(--gold); font-weight: 600; }
+button.big:hover { background: #ffd871; }
+button:focus-visible, label.file:focus-within, canvas:focus-visible { outline: 3px solid #fff3; outline-offset: 2px; }
+label.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#say { min-height: 4.5em; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; }
+dt { color: var(--dim); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.past { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px; }
+.past figure { margin: 0; text-align: center; font-size: 12px; color: var(--dim); }
+.past canvas { width: 88px; height: 88px; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--line); display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Gels inside gels</h1>
+<p>This picture is one big gel. Each of its 63 places is a whole small gel, with its own picture, its own past and its own healing. <b>Tear out half of them, let it heal, and dive into one.</b></p>
+<div class="stage">
+  <div>
+    <div class="sheet"><canvas id="top" tabindex="0" aria-label="The big gel. What a drag or a click does is chosen beside it."></canvas></div>
+  </div>
+  <div>
+    <div class="card"><h2>What is going on</h2><p id="say" role="status" aria-live="polite"></p>
+      <dl><dt>Letters home</dt><dd id="home">0</dd><dt>“There is no way”, and it was true</dt><dd id="noway">0</dd><dt>Wrong answers</dt><dd id="lied">0</dd><dt>One dot of paint touches</dt><dd id="cost">–</dd><dt>The same in one flat gel</dt><dd>38,243 cells</dd></dl></div>
+    <div class="card"><h2>Your hand</h2>
+      <div class="row" id="hand"><button data-h="tear" aria-pressed="true">Tear</button><button data-h="rip" aria-pressed="false">Pull out a gel</button><button data-h="paint" aria-pressed="false">Paint</button><button data-h="dive" aria-pressed="false">Dive in</button></div>
+      <div class="row"><button id="out" hidden>Back up again</button></div></div>
+    <div class="card"><h2>Be rough</h2>
+      <div class="row"><button id="half">Pull out half of all gels</button><button id="lie">Fill some with nonsense</button><button id="lose">Lose 60 %</button></div></div>
+    <div class="card"><h2>Be kind</h2>
+      <div class="row"><button id="heal" class="big">Let it heal</button><button id="self" aria-pressed="false">Heal by itself</button></div>
+      <div class="row"><button id="letters" aria-pressed="true">Letters</button><button id="seams" aria-pressed="true">Seams</button><button id="fresh">Fresh picture</button><label class="file">My own picture<input type="file" id="file" accept="image/*"></label></div></div>
+  </div>
+</div>
+<div class="card" style="margin-top:18px"><h2>Two memories</h2>
+<p class="dim">Now, and one tick ago. These two are all that is really kept. Both memories below follow from them.</p><div id="free" class="past"></div>
+<p class="dim">What every <b>small gel</b> remembers by itself. A torn place asks others in the same small gel.</p><div id="small" class="past"></div>
+<p class="dim">What the <b>big gel</b> remembers. Here whole gels are added up, so you see them shine through each other. A gel that is gone altogether comes back from these.</p><div id="big" class="past"></div></div>
+<p class="dim">The dark square at the lower right does not exist: the law wants a ring of 63. In every small gel the last dot is missing for the same reason. Nothing leaves this page, not even your own picture. Whole numbers only, and no claim about biology or quantum hardware.</p>
+</main>
+<script>
+/*ENGINE*/
+/*END OF ENGINE*/
+</script>
+<script>
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const top_ = $('top'), g2 = top_.getContext('2d'), S = 256, D = 32, sheet = document.createElement('canvas'); sheet.width = sheet.height = S;
+const s2 = sheet.getContext('2d'), image = s2.createImageData(S, S), glow = new Uint8Array(S * S);
+let t, rooms, keep, spots, lamps, far, post, count, hurt = false, healing = null, hand = 'tear', own = null, view = { x: 0, y: 0, w: S }, want = view, tickNo = 0, stale = true, truthSeen, brush = null, quietAt = 0, colour = 0;
+const say = s => { $('say').textContent = s; };
+const PAINTS = [0x6fe3ff, 0xff7ac3, 0x9dff7a, 0xffffff, 0xffa23d];
+
+function paint(night) { // two pictures: evening for now, night for one tick ago
+  const c = document.createElement('canvas'); c.width = c.height = S; const q = c.getContext('2d');
+  if (own && !night) { const m = Math.min(own.width, own.height); q.drawImage(own, (own.width - m) / 2, (own.height - m) / 2, m, m, 0, 0, S, S); }
+  else {
+    const sky = q.createLinearGradient(0, 0, 0, S * .62); (night ? ['#070b2a', '#1b2a63', '#40508f'] : ['#38204f', '#b34a4c', '#f3a556']).forEach((v, i) => sky.addColorStop(i / 2, v)); q.fillStyle = sky; q.fillRect(0, 0, S, S);
+    q.fillStyle = night ? '#f3f4ff' : '#ffe9a6'; q.beginPath(); q.arc(S * .62, S * (night ? .22 : .42), S * (night ? .07 : .12), 0, 7); q.fill();
+    let z = 7; const rnd = () => (z = Math.imul(z, 48271) % 2147483647, (z >>> 0) % 1000 / 1000);
+    if (night) for (let i = 0; i < 90; i++) { q.fillRect(rnd() * S | 0, rnd() * S * .5 | 0, 1 + (i % 9 === 0), 1); }
+    for (const [h, f, c1] of [[.47, 5, night ? '#1a2450' : '#8c3f55'], [.54, 9, night ? '#121a3c' : '#56294a']]) { q.fillStyle = c1; q.beginPath(); q.moveTo(0, S); for (let x = 0; x <= S; x++) q.lineTo(x, S * h + Math.sin(x / S * f + h * 20) * 14 + Math.sin(x / S * f * 2.7) * 7); q.lineTo(S, S); q.fill(); }
+    const sea = q.createLinearGradient(0, S * .62, 0, S); (night ? ['#26346f', '#0a1030'] : ['#d2784e', '#4b2348']).forEach((v, i) => sea.addColorStop(i, v)); q.fillStyle = sea; q.fillRect(0, S * .62, S, S);
+    q.fillStyle = night ? '#c9d2ff' : '#ffdf9a'; for (let i = 0; i < 40; i++) { const y = S * .635 + i * 2.3, w = (i * 7919 % 13 + 5) * (1 + i / 30); q.globalAlpha = .75 - i * .015; q.fillRect(S * .62 - w / 2 + Math.sin(i * 2) * 4, y, w, 1.2); } q.globalAlpha = 1;
+    q.fillStyle = night ? '#0a0d22' : '#251327'; q.beginPath(); q.moveTo(S * .15, S * .76); q.lineTo(S * .43, S * .76); q.lineTo(S * .39, S * .81); q.lineTo(S * .19, S * .81); q.fill(); q.fillRect(S * .285, S * .53, 2, S * .24);
+    q.fillStyle = night ? '#a9b2dd' : '#ffd48a'; q.beginPath(); q.moveTo(S * .3, S * .54); q.lineTo(S * .41, S * .74); q.lineTo(S * .3, S * .74); q.fill(); q.fillStyle = night ? '#7f88b8' : '#e59a5e'; q.beginPath(); q.moveTo(S * .278, S * .57); q.lineTo(S * .2, S * .74); q.lineTo(S * .278, S * .74); q.fill();
+    q.fillStyle = night ? '#ffd76a' : '#251327'; for (const [x, y] of [[.8, .22], [.84, .25], [.76, .26], [.22, .2], [.26, .23]]) { if (night) { q.fillRect(x * S, (y + .33) * S, 2, 2); continue; } q.lineWidth = 1.4; q.strokeStyle = '#251327'; q.beginPath(); q.arc(x * S - 4, y * S, 4, 3.5, 6); q.arc(x * S + 4, y * S, 4, 3.5, 6); q.stroke(); }
+  }
+  const px = q.getImageData(0, 0, S, S).data, out = new Uint32Array(S * S); for (let i = 0; i < S * S; i++) out[i] = px[4 * i] << 16 | px[4 * i + 1] << 8 | px[4 * i + 2]; return out;
+}
+function start() {
+  if (!t) { t = Nest([5, 3]); spots = new Int32Array(S * S); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) spots[y * S + x] = spot(t, x, y); }
+  rooms = Rooms(t); t.lost.fill(0); t.cells.fill(0);
+  const a = paint(false), b = paint(true); for (let i = 0; i < S * S; i++) { const p = spots[i]; if (t.is[p]) { t.cells[p] = a[i]; t.cells[t.total + p] = b[i]; } }
+  settleNest(t); keep = t.cells.slice(0, 2 * t.total);
+  lamps = [[40, 38], [210, 30], [128, 96], [30, 150], [226, 140], [104, 226], [180, 206], [70, 100]].map(([x, y]) => spot(t, x, y)); far = lamps.map(() => new Int32Array(t.total)); truthSeen = new Uint8Array(t.total);
+  post = []; count = { home: 0, noway: 0, lied: 0 }; healing = null; hurt = false; stale = true; glow.fill(0); view = want = { x: 0, y: 0, w: S }; $('out').hidden = true;
+  roads(null); $('cost').textContent = (1 + t.echo[0][0].length + t.echo[1][0].length).toLocaleString('en') + ' cells';
+  say('63 small gels, one big one. Letters run from lantern to lantern with two maps: one from gel to gel, one inside the gel they are in.');
+}
+function roads(gels) { for (const s of gels || t.starts[0]) lookRound(rooms, s); lamps.forEach((l, i) => callRooms(rooms, l, far[i])); for (const l of post) l.path = null; }
+const ALL = () => (1 << t.rungs) - 1;
+function wound(places) { // skin and memory are gone there
+  const gels = new Set(); healing = null;
+  for (const p of places) { if (!t.is[p] || lamps.includes(p)) continue; if (!rooms.dead[p]) gels.add(p & ~1023); rooms.dead[p] = 1; t.lost[p] = ALL(); for (let r = 0; r < t.rungs; r++) t.cells[r * t.total + p] = 0; }
+  if (gels.size) { hurt = true; stale = true; quietAt = tickNo + 70; roads([...gels]); }
+}
+const gelPlaces = g => Array.from({ length: 1023 }, (_, i) => g + i);
+function round_(x, y, r) { const a = []; for (let v = Math.max(0, y - r | 0); v <= Math.min(S - 1, y + r); v++) for (let u = Math.max(0, x - r | 0); u <= Math.min(S - 1, x + r); u++) if ((u - x) ** 2 + (v - y) ** 2 <= r * r) a.push(spots[v * S + u]); return a; }
+function healNow() {
+  if (healing) return;
+  const before = t.cells.slice(0, t.total), gone = new Uint8Array(t.total); let bad = 0; for (let p = 0; p < t.total; p++) { gone[p] = t.lost[p] & 1; }
+  const alone = [], from = []; const a = performance.now();
+  const f = mendNest(t, (layer, p, order) => { if (layer === 0) alone.push([p, order]); else from.push(p); });
+  const ms = performance.now() - a; let right = f.whole; for (let i = 0; right && i < keep.length; i++) if (keep[i] !== t.cells[i]) right = false;
+  const when = new Int32Array(t.total).fill(-1); // the picture in which a place appears. First those who heal alone, in the order in which they did, then what the others bring back
+  let solo = 0, whole = new Set(); for (const [p, order] of alone) if (order) { const cells = order.filter(x => x < 1023); cells.forEach((x, i) => { when[p + x] = 1 + 45 * i / cells.length | 0; }); if (cells.length) solo++; }
+  from.forEach((p, i) => { for (let g = 0; g < 63; g++) { const q = p + (g << 10); if (when[q] < 0 && before[q] !== t.cells[q] || gone[q] && when[q] < 0) when[q] = 50 + ((p * 619) % 1023) / 1023 * 70 | 0; } });
+  for (let p = 0; p < t.total; p++) if (t.is[p] && when[p] < 0 && (gone[p] || before[p] !== t.cells[p])) when[p] = 122;
+  const all = new Set(); for (let p = 0; p < t.total; p++) if (gone[p]) all.add(p >> 10); for (const g of all) { let n = 0; for (let x = 0; x < 1023; x++) n += gone[(g << 10) + x]; if (n > 1000) whole.add(g); }
+  healing = { before, gone, when, at: 0, f, right, ms, solo, lostGels: whole.size };
+  say(whole.size ? `Small wounds close from inside. The ${whole.size} gels that are gone cannot help themselves: the others remember them.` : 'Every small gel heals by itself first. What it cannot do, the others do.');
+}
+function healed() {
+  const h = healing; healing = null; stale = true;
+  if (!h.right) { say(h.f.whole ? 'It says it is whole, but it is not. That should never happen!' : 'That was too much, and it says so honestly: it is not whole again. Take a fresh picture, or keep the ruins.'); hurt = true; return; }
+  const gels = new Set(); for (let p = 0; p < t.total; p++) if (rooms.dead[p] && t.is[p]) { rooms.dead[p] = 0; gels.add(p & ~1023); }
+  hurt = false; roads([...gels]);
+  say(h.lostGels ? `Whole again, every point of it. ${h.lostGels} whole gel${h.lostGels > 1 ? 's' : ''} came back from the memory of the others.` : 'Whole again, every point of it.');
+}
+// ---- Letters ----
+function truth(from, to) { const seen = truthSeen.fill(0), todo = [from]; seen[from] = 1; while (todo.length) { const p = todo.pop(); if (p === to) return true; for (let w = 0; w < 4; w++) { const q = besideNest(t, p, w); if (q >= 0 && !rooms.dead[q] && !seen[q]) { seen[q] = 1; todo.push(q); } } } return false; }
+function step() {
+  tickNo++;
+  for (let i = 0; i < glow.length; i++) if (glow[i]) glow[i] = glow[i] > 5 ? glow[i] - 5 : 0;
+  if (healing) { if (++healing.at > 126) healed(); }
+  else if (hurt && $('self').ariaPressed === 'true' && tickNo > quietAt) healNow();
+  if ($('letters').ariaPressed !== 'true') { post = []; return; }
+  if (post.length < 34 && tickNo % 5 === 0) { const a = Math.random() * 8 | 0, b = Math.random() * 8 | 0; if (a !== b) post.push({ at: lamps[a], to: b, path: null, i: 0, trail: [] }); }
+  post = post.filter(l => {
+    for (let n = 0; n < 2; n++) {
+      if (rooms.dead[l.at]) return false;
+      if (!l.path || l.i === l.path.length) {
+        const [what, path] = plan(rooms, far[l.to], l.at, lamps[l.to]);
+        if (what === 'ARRIVED') { count.home++; return false; }
+        if (what === 'NO_WAY') { if (truth(l.at, lamps[l.to])) count.lied++; else count.noway++; return false; }
+        l.path = path; l.i = 0;
+      }
+      l.at = l.path[l.i++]; l.trail.push(l.at); if (l.trail.length > 26) l.trail.shift();
+    }
+    return true;
+  });
+}
+// ---- Drawing ----
+function colourOf(p) { const h = healing; if (h) { const w = h.when[p]; if (w >= 0 && h.at < w) return h.gone[p] ? -1 : h.before[p]; } else if (t.lost[p] & 1) return -1; return t.cells[p]; }
+function draw() {
+  const px = image.data, h = healing;
+  for (let i = 0; i < S * S; i++) {
+    const p = spots[i]; let v = 0x15100a;
+    if (t.is[p]) { v = colourOf(p); if (v < 0) v = 0x050307; if (h && h.when[p] >= 0) { const d = h.at - h.when[p]; if (d >= 0 && d < 9) { const k = 1 - d / 9; v = (v >> 16 & 255) * (1 - k) + 255 * k << 16 | (v >> 8 & 255) * (1 - k) + 205 * k << 8 | (v & 255) * (1 - k) + 90 * k; } } }
+    else if (p >> 10 !== 63) v = 0x7a5d22;
+    px[4 * i] = v >> 16; px[4 * i + 1] = v >> 8 & 255; px[4 * i + 2] = v & 255; px[4 * i + 3] = 255;
+  }
+  s2.putImageData(image, 0, 0);
+  const W = Math.min(1400, Math.round(top_.clientWidth * devicePixelRatio)) || 700; if (top_.width !== W) top_.width = top_.height = W;
+  const e = calm ? 1 : .16; view = { x: view.x + (want.x - view.x) * e, y: view.y + (want.y - view.y) * e, w: view.w + (want.w - view.w) * e };
+  const m = W / view.w, X = x => (x - view.x) * m, Y = y => (y - view.y) * m, deep = Math.max(0, 1 - (view.w - D) / 100);
+  g2.imageSmoothingEnabled = false; g2.fillStyle = '#000'; g2.fillRect(0, 0, W, W); g2.drawImage(sheet, view.x, view.y, view.w, view.w, 0, 0, W, W);
+  if ($('seams').ariaPressed === 'true') {
+    g2.lineWidth = Math.max(1, m * .12); g2.strokeStyle = 'rgba(255,201,77,.42)'; g2.beginPath(); for (let i = 1; i < 8; i++) { g2.moveTo(X(i * D), 0); g2.lineTo(X(i * D), W); g2.moveTo(0, Y(i * D)); g2.lineTo(W, Y(i * D)); } g2.stroke();
+    if (deep > .1) { g2.strokeStyle = `rgba(255,255,255,${.1 * deep})`; g2.lineWidth = 1; g2.beginPath(); for (let i = Math.floor(view.x); i < view.x + view.w + 1; i++) { g2.moveTo(X(i), 0); g2.lineTo(X(i), W); } for (let i = Math.floor(view.y); i < view.y + view.w + 1; i++) { g2.moveTo(0, Y(i)); g2.lineTo(W, Y(i)); } g2.stroke(); }
+  }
+  const r = Math.max(1.6, Math.min(m * .3, 9)); g2.lineCap = g2.lineJoin = 'round';
+  for (const l of post) { if (l.trail.length < 2) continue; for (let i = 1; i < l.trail.length; i++) { const [a, b] = xy(t, l.trail[i - 1]), [c, d] = xy(t, l.trail[i]); g2.strokeStyle = `rgba(255,214,110,${i / l.trail.length * .85})`; g2.lineWidth = r * .9; g2.beginPath(); g2.moveTo(X(a + .5), Y(b + .5)); g2.lineTo(X(c + .5), Y(d + .5)); g2.stroke(); } const [x, y] = xy(t, l.at); g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(X(x + .5), Y(y + .5), r, 0, 7); g2.fill(); }
+  for (const l of lamps) { const [x, y] = xy(t, l); g2.fillStyle = '#fff3c4'; g2.strokeStyle = '#b57e14'; g2.lineWidth = r * .7; g2.beginPath(); g2.arc(X(x + .5), Y(y + .5), r * 2, 0, 7); g2.fill(); g2.stroke(); }
+  $('home').textContent = count.home; $('noway').textContent = count.noway; $('lied').textContent = count.lied;
+  if (stale && !healing && tickNo % 6 === 0) { stale = false; past(); }
+}
+const thumbs = [];
+function past() {
+  if (!thumbs.length) { const add = (box, row, text) => { const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = c.height = S; f.append(c, text); $(box).append(f); thumbs.push([c.getContext('2d'), row]); }, ago = v => v === 0 ? 'now' : v === 1 ? '1 tick ago' : v + ' ago'; add('free', 0, 'now'); add('free', 1, '1 tick ago'); t.book.forEach((b, i) => b.time.forEach((v, r) => { if (r > 1) add(i ? 'big' : 'small', rowOf(t, i, r), ago(v)); })); }
+  const im = s2.createImageData(S, S), px = im.data;
+  for (const [c, row] of thumbs) { for (let i = 0; i < S * S; i++) { const p = spots[i], v = t.is[p] && !(t.lost[p] >>> row & 1) ? t.cells[row * t.total + p] : 0; px[4 * i] = v >> 16; px[4 * i + 1] = v >> 8 & 255; px[4 * i + 2] = v & 255; px[4 * i + 3] = 255; } c.putImageData(im, 0, 0); }
+}
+// ---- Hands ----
+function here(e) { const r = top_.getBoundingClientRect(); return [view.x + (e.clientX - r.left) / r.width * view.w, view.y + (e.clientY - r.top) / r.height * view.w]; }
+function dive(x, y) { const u = Math.floor(x / D), v = Math.floor(y / D); if (u === 7 && v === 7) { say('This one does not exist. The law wants a ring of 63.'); return; } want = { x: u * D - 1, y: v * D - 1, w: D + 2 }; $('out').hidden = false; say('You are inside one small gel. All of it is the picture of a single place of the big one. It lives and heals here on its own.'); }
+function up() { want = { x: 0, y: 0, w: S }; $('out').hidden = true; say('Back up. Down there everything goes on.'); }
+function act(x, y, first) {
+  if (x < 0 || y < 0 || x >= S || y >= S) return;
+  if (hand === 'dive') { if (first) (want.w < S ? up : dive)(x, y); return; }
+  if (healing) return;
+  const inside = view.w < 60;
+  if (hand === 'tear') { wound(round_(x, y, inside ? 2 : 9)); if (first) say('Torn. The letters look for another way at once: only the gels you touched have to draw their map again.'); }
+  else if (hand === 'rip') { const g = spots[(y | 0) * S + (x | 0)] >> 10; if (g !== 63) { wound(gelPlaces(g << 10)); say('A whole gel is gone, with everything it ever remembered. The others still know it.'); } }
+  else {
+    let n = 0; const v = PAINTS[colour]; for (const p of round_(x, y, inside ? .6 : 2.2)) if (t.is[p] && !(t.lost[p] & 1) && t.cells[p] !== v) { const d = (t.cells[p] ^ v) >>> 0; n += writeCell(t, p, 0, d); keep[p] ^= d; }
+    if (n) { stale = true; brush += n; say(`Painted, and both memories know it already. ${brush.toLocaleString('en')} cells touched so far.`); }
+  }
+}
+let down = null;
+top_.addEventListener('pointerdown', e => { top_.setPointerCapture(e.pointerId); const [x, y] = here(e); down = [x, y]; if (hand === 'paint') { colour = (colour + 1) % PAINTS.length; brush = 0; } act(x, y, true); });
+top_.addEventListener('pointermove', e => { if (!down) return; const [x, y] = here(e), n = Math.ceil(Math.hypot(x - down[0], y - down[1]) / (view.w / 90)); for (let i = 1; i <= n; i++) act(down[0] + (x - down[0]) * i / n, down[1] + (y - down[1]) * i / n, false); down = [x, y]; });
+for (const n of ['pointerup', 'pointercancel']) top_.addEventListener(n, () => { down = null; });
+top_.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = here(e); if (e.deltaY < 0 && want.w === S) dive(x, y); else if (e.deltaY > 0 && want.w < S) up(); }, { passive: false });
+top_.addEventListener('keydown', e => { if (e.key === 'Escape') up(); if (e.key === 'Enter') healNow(); });
+$('hand').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hand = b.dataset.h; for (const x of $('hand').children) x.ariaPressed = String(x === b); say({ tear: 'Drag to tear.', rip: 'Click a gel, and it is gone.', paint: 'Drag to paint. Every dot is written into both memories at once.', dive: 'Click a gel to go inside. The wheel does it too.' }[hand]); });
+for (const id of ['self', 'letters', 'seams']) $(id).addEventListener('click', () => { $(id).ariaPressed = String($(id).ariaPressed !== 'true'); });
+$('out').addEventListener('click', up);
+$('heal').addEventListener('click', () => { if (!hurt) { say('Nothing hurts. Tear it first.'); return; } healNow(); });
+$('half').addEventListener('click', () => { if (healing) return; const g = t.starts[0].slice().sort(() => Math.random() - .5).slice(0, 31), a = []; for (const s of g) a.push(...gelPlaces(s)); wound(a); say('31 of 63 gels are gone. Nothing of them is left anywhere but in the others.'); });
+$('lie').addEventListener('click', () => { if (healing) return; healing = null; const g = t.starts[0].slice().sort(() => Math.random() - .5).slice(0, 7); for (const s of g) for (let x = 0; x < 1023; x++) for (let r = 0; r < t.rungs; r++) t.cells[r * t.total + s + x] = Math.random() * 16777216; hurt = stale = true; quietAt = tickNo + 70; say('7 gels talk nonsense now, in their memories too, and nobody told the big one which.'); });
+$('lose').addEventListener('click', () => { if (healing) return; const n = new Uint32Array(t.total); for (let p = 0; p < t.total; p++) if (t.is[p]) { for (let r = 0; r < t.rungs; r++) if (Math.random() < .6) { n[p] |= 1 << r; t.cells[r * t.total + p] = 0; } t.lost[p] |= n[p]; } hurt = stale = true; quietAt = tickNo + 70; say('60 of 100 cells are gone, all over, in the memories too.'); });
+$('fresh').addEventListener('click', () => { own = null; start(); });
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const i = new Image(), url = URL.createObjectURL(f); i.onload = () => { own = i; start(); URL.revokeObjectURL(url); say('Your picture lives in the gels now. Be rough with it.'); }; i.src = url; });
+start(); draw(); past();
+let before = 0; function film(now) { requestAnimationFrame(film); if (now - before < (calm ? 60 : 30)) return; before = now; step(); draw(); } requestAnimationFrame(film);
+</script>
+</body>
+</html>
